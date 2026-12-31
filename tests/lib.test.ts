@@ -27,8 +27,8 @@ describe('searchStrains', () => {
     expect(searchStrains(list, 'ogkush').map((s) => s.id)).toEqual(['og-kush'])
     expect(searchStrains(list, 'SOUR-d').map((s) => s.id)).toEqual(['sour-diesel'])
   })
-  it('puts names that start with the query first', () => {
-    expect(searchStrains(list, 'kush').map((s) => s.id)).toEqual(['kush-mints', 'bubba-kush', 'og-kush'])
+  it('puts names that start with the query first, then short names', () => {
+    expect(searchStrains(list, 'kush').map((s) => s.id)).toEqual(['kush-mints', 'og-kush', 'bubba-kush'])
   })
   it('returns everything for an empty query', () => {
     expect(searchStrains(list, ' ')).toHaveLength(4)
