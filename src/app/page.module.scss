@@ -14,20 +14,6 @@
   }
 }
 
-.copy {
-  order: 1;
-
-  p {
-    max-width: 42ch;
-    margin: 0 0 1.75rem;
-    font-size: 1.25rem;
-  }
-
-  @include from($bp-md) {
-    order: 0;
-  }
-}
-
 .nugget {
   width: 100%;
   height: 52svh;
@@ -37,46 +23,146 @@
   }
 }
 
-.paths {
-  display: grid;
-
-  @include from($bp-md) {
-    grid-template-columns: 1.4fr 1fr;
+.lead {
+  p {
+    max-width: 48ch;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
   }
 }
 
-.path {
-  display: block;
-  padding: 4rem var(--gutter);
-  text-decoration: none;
+.specimens {
+  padding: 6rem var(--gutter);
+}
 
-  &:first-child {
-    background: $leaf;
-    color: $trichome;
+.evidence {
+  display: grid;
+  gap: 2rem 5rem;
+  padding: 6rem var(--gutter);
+  background: $leaf;
+  color: $trichome;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   }
 
-  &:last-child {
-    background: $mist;
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  h2 {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-decoration-color: transparent;
-    text-underline-offset: 0.2em;
+  li {
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba($trichome, 0.3);
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    p {
+      margin: 0 0 0.4rem;
+    }
   }
 
-  &:hover h2 {
-    text-decoration-color: currentcolor;
+  h3 {
+    font-size: 1.5rem;
+
+    a {
+      text-decoration-color: $limegreen;
+      text-decoration-thickness: 3px;
+    }
   }
 
-  &:focus-visible {
-    outline-offset: -6px;
+  a:focus-visible {
     outline-color: $limegreen;
   }
+}
 
-  p {
-    max-width: 46ch;
-    margin: 0;
+.history {
+  display: grid;
+  align-items: center;
+  gap: 2rem 4rem;
+  padding: 6rem var(--gutter);
+  background: $mist;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  path {
+    fill: $trichome;
+  }
+
+  circle {
+    fill: rgba($leaf, 0.55);
+  }
+
+  .landrace {
+    fill: $limegreen;
+    stroke: $leaf;
+    stroke-width: 2;
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border-radius: 0.6rem;
+  background: $leaf;
+  color: $trichome;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.aromas {
+  padding: 6rem var(--gutter);
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0 3rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    align-items: center;
+    column-gap: 0.9rem;
+    padding: 0.9rem 0;
+    text-decoration: none;
+
+    span {
+      grid-row: span 2;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+    }
+
+    strong {
+      font-size: 1.2rem;
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+
+    &:hover strong {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
   }
 }

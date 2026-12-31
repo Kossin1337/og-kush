@@ -1,0 +1,90 @@
+@use '../../styles/tokens' as *;
+
+.trigger {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 2px solid $leaf;
+  border-radius: 0.5rem;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $leaf;
+    color: $trichome;
+  }
+}
+
+.dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.9rem;
+  background: $trichome;
+  color: $leaf;
+
+  &::backdrop {
+    background: rgba($leaf, 0.75);
+  }
+
+  ul {
+    max-height: 55vh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.7rem 1.25rem;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      background: $limegreen;
+    }
+  }
+
+  small {
+    flex: none;
+  }
+}
+
+.bar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 2px solid $leaf;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.5rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.2rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.status {
+  margin: 0;
+
+  &:not(:empty) {
+    padding: 1rem 1.25rem;
+  }
+}

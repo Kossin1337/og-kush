@@ -1,0 +1,15 @@
+import type { MetadataRoute } from 'next'
+import { papers, strains, terpenes } from '@/lib/data'
+import { SITE_URL } from '@/lib/site'
+
+const SECTIONS = ['', '/strains', '/compare', '/terpenes', '/history', '/research', '/learn', '/methodology']
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    ...SECTIONS,
+    ...strains.map(({ id }) => `/strains/${id}`),
+    ...terpenes.map(({ id }) => `/terpenes/${id}`),
+    ...papers.map(({ id }) => `/research/${id}`),
+  ]
+  return paths.map((path) => ({ url: `${SITE_URL}${path}` }))
+}

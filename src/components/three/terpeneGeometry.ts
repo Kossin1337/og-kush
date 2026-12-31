@@ -4,7 +4,7 @@ import { BufferAttribute, BufferGeometry } from 'three'
  * One gland cell: a rounded pod with `sides` lobes in cross-section
  * (2 = monoterpene, 3 = sesquiterpene). Base at y 0, tip at y 1, about 1 unit wide.
  */
-export function createPetalGeometry(sides: 2 | 3, around = 18, along = 7): BufferGeometry {
+export function createPetalGeometry(sides: 2 | 3, around = 14, along = 5): BufferGeometry {
   const position: number[] = []
   const color: number[] = []
   const index: number[] = []

@@ -1,8 +1,10 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Anybody, Instrument_Sans } from 'next/font/google'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import AgeGate from '@/components/AgeGate'
+import SiteHeader from '@/components/layout/SiteHeader'
+import { SITE_URL } from '@/lib/site'
 import './globals.scss'
 import styles from './layout.module.scss'
 
@@ -10,15 +12,33 @@ const display = Anybody({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], varia
 const body = Instrument_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-body' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: 'OG Kush: cannabis strains, terpenes and the evidence', template: '%s | OG Kush' },
   description: 'Strain chemistry, terpene research and strain history, with a source for every claim.',
+  openGraph: { siteName: 'OG Kush', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 }
 
-const NAV = [
-  { href: '/strains', label: 'Strains' },
-  { href: '/terpenes', label: 'Terpenes' },
-  { href: '/history', label: 'History' },
-  { href: '/research', label: 'Research' },
+export const viewport: Viewport = { themeColor: '#32cd32' }
+
+const FOOTER = [
+  {
+    title: 'Explore',
+    links: [
+      { href: '/strains', label: 'Strains' },
+      { href: '/compare', label: 'Compare strains' },
+      { href: '/terpenes', label: 'Terpenes' },
+      { href: '/history', label: 'History' },
+    ],
+  },
+  {
+    title: 'Evidence',
+    links: [
+      { href: '/research', label: 'Research library' },
+      { href: '/learn', label: 'Guides' },
+      { href: '/methodology', label: 'How we check facts' },
+    ],
+  },
 ]
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -28,29 +48,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className={styles.skip} href="#main">
           Skip to content
         </a>
-        <header className={styles.header}>
-          <Link href="/" className={styles.brand}>
-            OG Kush
-          </Link>
-          <nav aria-label="Main">
-            <ul className={styles.nav}>
-              {NAV.map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
+        <SiteHeader />
         <main id="main">{children}</main>
         <footer className={styles.footer}>
-          <p>
+          <p className={styles.notice}>
             This site summarises published research. It is not medical advice, and it does not sell cannabis. Talk to a
             doctor before using cannabis for a health condition, and check the law where you live.
           </p>
-          <p>
-            <Link href="/methodology">How we check facts</Link>
-          </p>
+          {FOOTER.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2>{title}</h2>
+              <ul>
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </footer>
         <AgeGate />
       </body>

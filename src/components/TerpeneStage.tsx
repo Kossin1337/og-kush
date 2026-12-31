@@ -8,7 +8,7 @@ const TerpeneForm = dynamic(() => import('./three/TerpeneForm'), { ssr: false })
 
 export default function TerpeneStage({ className, seed, ...data }: TerpeneWeights & { className?: string; seed: string }) {
   return (
-    <div className={className} role="img" aria-label="3D form generated from the terpene profile listed below">
+    <div className={className}>
       <TerpeneForm className={styles.fill} seed={seed} {...data} />
     </div>
   )

@@ -1,0 +1,35 @@
+import { lineage, papers, strains, terpenes } from '@/lib/data'
+import type { SearchEntry } from '@/lib/siteSearch'
+
+export const dynamic = 'force-static'
+
+const PAGES: SearchEntry[] = [
+  { kind: 'Page', title: 'Compare strains', href: '/compare', keywords: 'versus side by side' },
+  { kind: 'Page', title: 'Guides', href: '/learn', keywords: 'learn entourage effect indica sativa safety basics' },
+  { kind: 'Page', title: 'How we check facts', href: '/methodology', keywords: 'methodology sources evidence corrections' },
+]
+
+/** Loaded the first time someone opens search, so ordinary page views do not pay for it. */
+export function GET() {
+  const strainIds = new Set(strains.map(({ id }) => id))
+  const entries: SearchEntry[] = [
+    ...strains.map((s) => ({ kind: 'Strain' as const, title: s.name, href: `/strains/${s.id}`, keywords: s.aliases.join(' ') })),
+    ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: t.aroma.join(' ') })),
+    ...PAGES,
+    ...lineage.nodes
+      .filter(({ id }) => !strainIds.has(id))
+      .map((n) => ({
+        kind: 'History' as const,
+        title: n.name,
+        href: `/history?strain=${n.id}`,
+        keywords: [n.origin?.place, n.origin?.country, n.breeder].filter(Boolean).join(' '),
+      })),
+    ...papers.map((p) => ({
+      kind: 'Paper' as const,
+      title: p.title,
+      href: `/research/${p.id}`,
+      keywords: [p.authors, p.year, p.terpenes].flat().filter(Boolean).join(' '),
+    })),
+  ]
+  return Response.json(entries)
+}

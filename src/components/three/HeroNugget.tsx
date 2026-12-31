@@ -38,6 +38,8 @@ export interface HeroNuggetProps {
   className?: string
   /** Stops the auto-spin. Dragging still works. */
   paused?: boolean
+  /** Called once the first frame is on screen, so a still image underneath can be removed. */
+  onReady?: () => void
 }
 
 function instanced(geometry: BufferGeometry, material: Material, set: InstanceSet, attributes: Record<string, [Float32Array, number]> = {}): InstancedMesh {
@@ -232,7 +234,7 @@ function Bud({ quality, spin, autoSpin }: { quality: NuggetQuality; spin: RefObj
   )
 }
 
-export default function HeroNugget({ className, paused = false }: HeroNuggetProps) {
+export default function HeroNugget({ className, paused = false, onReady }: HeroNuggetProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const spin = useRef<SpinState>(createSpin(0.4))
   const redraw = useRef<() => void>(() => {})
@@ -303,6 +305,7 @@ export default function HeroNugget({ className, paused = false }: HeroNuggetProp
             state.gl.toneMapping = NeutralToneMapping
             state.gl.toneMappingExposure = cfg.light.exposure
             redraw.current = () => state.invalidate()
+            requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
           }}
         >
           <StudioLight />

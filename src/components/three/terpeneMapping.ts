@@ -52,7 +52,7 @@ export const RANKED_CELLS = 150
 const MIN_LENGTH = 0.18
 const MAX_LENGTH = 0.85
 /** Share at which a cell reaches full length. */
-const FULL_SHARE = 0.6
+const FULL_SHARE = 0.5
 /** Part of each ranked band left empty as a gap. */
 const RANKED_GAP = 0.2
 

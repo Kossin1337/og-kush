@@ -165,7 +165,7 @@ function draw(form: Form): void {
   form.group.rotation.y = form.yaw
   form.camera.aspect = width / height
   // Every form uses the same distance, so sizes can be compared between strains.
-  form.camera.position.set(0, 2.1, 8.9).multiplyScalar(Math.max(1, height / width))
+  form.camera.position.set(0, 1.95, 8.3).multiplyScalar(Math.max(1, height / width))
   form.camera.lookAt(0, 0, 0)
   form.camera.updateProjectionMatrix()
 

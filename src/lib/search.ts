@@ -4,7 +4,7 @@ export interface SearchableStrain {
   aliases: string[]
 }
 
-const normalise = (text: string) =>
+export const normalise = (text: string) =>
   text
     .toLowerCase()
     .normalize('NFD')
