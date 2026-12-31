@@ -1,20 +1,51 @@
 # Independent fact-check of history and lineage
 
-**In short:** the timeline and the family tree hold up well, but ten events and twelve strain entries needed a factual fix. The two worst were a breeder presented as an outside critic of their own strain, and a US law entry that December 2026 had overtaken. Everything was checked through search excerpts only (31 December 2026): no page was opened, and no `verification` status was raised.
+**In short:** the timeline and the family tree hold up well. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
 
-## What was checked
+## Round 2: pages opened and read
+
+Leafly, Wikipedia, PubMed and PubMed Central could be opened. A source is marked `full-text` only if its page was read, and `abstract` if only the abstract was.
+
+| | Total | With a source read in full | Abstract at best | Search excerpts only |
+|---|---|---|---|---|
+| Events | 40 | 27 | 9 | 4 |
+| Strains and landraces | 187 | 122 | 2 | 63 |
+| Links | 270 | 109 | 0 | 161 |
+
+Reading a Leafly or Wikipedia page confirms what it says, not that it is true.
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| Tax Act 1937 | Anslinger "led the push for it" | Often credited, but first opposed a federal law and gave way to pressure | [Hall and Yeates](https://pubmed.ncbi.nlm.nih.gov/41402137/) (abstract) |
+| Sunset Sherbet, Gelato | "Around 2014", "after about 2014" | 2012 and June 2014 | [Leafly interview](https://www.leafly.com/news/strains-products/cookies-cakes-marijuana-family-strains-appreciation) |
+| Pink Panties | Maker not named | Sherbinski: Burmese x Larry OG; new disputed link | same |
+| Granddaddy Purple | Obtained in Mendocino | Ken Estes says from Pomo growers in Humboldt; both shown | [Leafly interview](https://www.leafly.com/news/strains-products/ken-estes-granddaddy-purple-interview) |
+| Tangie | "By 2011", made with DNA Genetics | Bred by the Crockett family, on their farm by 2006-2008; DNA sold the seeds later | [Leafly](https://www.leafly.com/news/strains-products/tangie-marijuana-family-strains-appreciation) |
+| Permanent Marker | 2022, Biscotti x Sherbet x Jealousy | Bred 2019-2021, clones sold January 2022 | [Leafly](https://www.leafly.com/news/strains-products/permanent-marker-2023-leafly-strain-of-the-year) |
+| Runtz | "By 2020" | First seen December 2017; parentage "widely held", not certain | [Leafly](https://www.leafly.com/news/strains-products/runtz-2020-leafly-strain-of-the-year) |
+| Dutch Treat | North American "despite its name" | Leafly says Amsterdam; others say Canada | [Leafly](https://www.leafly.com/strains/dutch-treat) |
+| Vietnamese | No record of any kind | Fields in the south cleared from 1969; the variety itself still has no record | [Wikipedia](https://en.wikipedia.org/wiki/Cannabis_in_Vietnam) |
+| Domestication | One origin only | A 2018 study argues for several | [Zhang](https://pmc.ncbi.nlm.nih.gov/articles/PMC6309158) (abstract) |
+| Paraquat | Panic only | 13 of 61 samples contaminated in March 1978; no recognised poisonings | [Landrigan](https://pubmed.ncbi.nlm.nih.gov/6859364/) (abstract) |
+| Map | Yanghai, Jirzankal and Malana marked by the nearest town | Exact sites | the two papers; [Wikipedia](https://en.wikipedia.org/wiki/Malana,_Himachal_Pradesh) |
+
+Dates were also corrected for GSC, Blue Dream, Mimosa, Ice Cream Cake, the hippie trail and Thai sticks. Ten links (Sunset Sherbet, Gelato, Permanent Marker, Mimosa, and Tangie from California Orange) are now `documented`, because the breeder gives the cross in an interview.
+
+**The famous disputed strains stay disputed.** The pages read did not settle OG Kush, Chemdog, Sour Diesel, Haze or Blue Dream. Leafly even puts the Chemdog show in Colorado, not Indiana. For Skunk #1, Wikipedia supports the usual three-way cross, but its breeder history still rests on personal accounts.
+
+## Round 1: what was checked
 
 | Item | Checked | Confirmed | Corrected | Not searched this round |
 |---|---|---|---|---|
 | Timeline events | 40 | 28 | 10 | 2 (domestication, Yanghai: rest on [06](06-validation.md)) |
 | "Documented" links | 9 | 9 | 0 | 0 |
-| New strains and landraces | 90 of 108 | 80 | 10 | 18, listed below |
+| New strains and landraces | 90 of 108 | 80 | 10 | 18 (see the end) |
 | Older entries reread | 79 | - | 2 | most were only read; about ten were searched |
 | Map pins | 87 strains, 33 events | all in the stated country (script); towns compared by eye | 1 moved (FDA) | - |
 
 "Confirmed" means that the main claims appeared in search excerpts, not that every detail did. Links between strains were checked through the entries searched, not all 145 new ones one by one. Another 18 stories were reworded only to remove internal terms such as "pin" and "links here", and one gained a source.
 
-## Corrections
+## Round 1: corrections
 
 | Item | Was | Now | Source |
 |---|---|---|---|
@@ -42,7 +73,9 @@
 
 ## Could not be confirmed (left as they were)
 
-- **Entries not searched (18):** Strawberry Diesel, Sour Bubble, Valley Fire, Mama Thai, Terple, Cherry Blossom, Pure Guava, Miami White Kush, Purple Cream; Vietnamese, Laotian, Burmese, Aceh, Chocolate Thai, Manga Rosa, Kandahar, Chinese landraces, Afghan Kush.
+- **No readable source yet (8):** Valley Fire, Mama Thai, Terple, Pure Guava, Miami White Kush, Purple Cream, Laotian, Manga Rosa. The other ten entries missed in round 1 now have at least one page read. For Vietnamese, Burmese, Aceh, Kandahar and Afghan Kush it covers the country or plant type, not the named variety.
+- **Nine older `documented` links:** they rest on Sensi Seeds, Brothers Grimm and Bedrocan pages that could not be opened.
+- **Four events:** New Spain, the Mississippi farm, Blueberry and Cheese rest on search excerpts alone. The Lalibela pipe paper itself was not read either.
 - **Thin details:** Critical Mass's late-1990s date, Cereal Milk's 2019 date (one source), the failed Soviet eradication in the Chu Valley, and Michoacán being "virtually extinct" (one newspaper line). RS-11 is given by some as Pink Guava x OZ Kush.
 - **Cookies' founding year:** the company says 2010, two listings say 2012; the event says "around 2010".
 - **Ganja reaching Jamaica in 1845:** proof is thin, and the label says so.
