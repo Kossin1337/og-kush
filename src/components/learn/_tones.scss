@@ -1,5 +1,4 @@
 @use '../../styles/tokens' as *;
-@use '../research/lamp' as *;
 
 /// The colour of a guide, read from `data-tone`. The same on the index, on the guide and under "Keep reading".
 @mixin tones {
@@ -13,7 +12,7 @@
   }
 
   &[data-tone='lime'] {
-    @include lamp(55%, 60%, 90% 95%);
+    @include stage(55%, 60%, 90% 95%);
   }
 
   &[data-tone='lemon'] {

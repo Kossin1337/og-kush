@@ -3,7 +3,7 @@ import Hero from '@/components/home/Hero'
 import Shelf from '@/components/home/Shelf'
 import SpreadMap from '@/components/home/SpreadMap'
 import { guides } from '@/components/learn/guides'
-import { inkOn } from '@/components/terpenes/ink'
+import { fieldOf } from '@/components/terpenes/ink'
 import OutcomeTag from '@/components/terpenes/OutcomeTag'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 import { type StrainCardData, toCard } from '@/lib/strainCards'
@@ -87,14 +87,17 @@ export default function Home() {
       <section className={styles.smells} aria-labelledby="smells-title">
         <h2 id="smells-title">Follow your nose</h2>
         <ul>
-          {smellWall.map(({ id, name, smell }) => (
-            <li key={id}>
-              <Link href={`/terpenes/${id}`} style={{ background: terpeneColor(id), color: inkOn(terpeneColor(id)) }}>
-                <strong>{smell}</strong>
-                <span>{name}</span>
-              </Link>
-            </li>
-          ))}
+          {smellWall.map(({ id, name, smell }) => {
+            const { background, ink } = fieldOf(terpeneColor(id))
+            return (
+              <li key={id}>
+                <Link href={`/terpenes/${id}`} style={{ background, color: ink }}>
+                  <strong>{smell}</strong>
+                  <span>{name}</span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </section>
 

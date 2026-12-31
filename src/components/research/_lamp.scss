@@ -1,7 +1,0 @@
-@use '../../styles/tokens' as *;
-
-/// The same light as `stage`, with a softer shade at the edges. $canopy under $leaf is only 3.6:1, which is too
-/// little for small text. This edge gives 4.9:1, so words can stand anywhere on it.
-@mixin lamp($x: 50%, $y: 40%, $size: 62% 78%) {
-  background: radial-gradient($size at $x $y, $glow 0%, #82ec4c 30%, $limegreen 62%, #1fae2e 118%) $limegreen;
-}

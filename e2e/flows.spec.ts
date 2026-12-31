@@ -41,7 +41,7 @@ test('the hero search opens the matching strain', async ({ page }) => {
   await expect(async () => {
     await field.fill('')
     await field.fill('sour d')
-    await expect(page.getByRole('link', { name: 'Sour Diesel', exact: true })).toBeVisible({ timeout: 1000 })
+    await expect(page.getByRole('search').getByRole('link', { name: 'Sour Diesel', exact: true })).toBeVisible({ timeout: 1000 })
   }).toPass()
   await field.press('Enter')
   await expect(page).toHaveURL(/\/strains\/sour-diesel$/)

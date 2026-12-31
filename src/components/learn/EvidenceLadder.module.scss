@@ -1,5 +1,4 @@
 @use '../../styles/tokens' as *;
-@use '../research/lamp' as *;
 
 /* The best evidence for people comes first and is set largest. */
 .ladder {
@@ -22,7 +21,7 @@
     }
 
     &:first-child {
-      @include lamp(80%, 30%, 80% 160%);
+      @include stage(80%, 30%, 80% 160%);
     }
 
     &:nth-child(2) {

@@ -1,5 +1,4 @@
 @use '../../styles/tokens' as *;
-@use './lamp' as *;
 
 /* Five steps towards a person. The step this study stands on is lit and stands taller. */
 .scale {
@@ -32,7 +31,7 @@
     }
 
     &[aria-current] {
-      @include lamp(50%, 35%, 80% 80%);
+      @include stage(50%, 35%, 80% 80%);
       flex-grow: 1.5;
       height: clamp(8.5rem, 21vw, 17rem);
       font-size: clamp(0.85rem, 2.2vw, 1.75rem);

@@ -1,5 +1,4 @@
 @use '../../../styles/tokens' as *;
-@use '../../../components/research/lamp' as *;
 @use '../../../components/terpenes/lit' as *;
 
 @mixin display {
@@ -10,7 +9,7 @@
 
 /* The finding is the page. Behind it, huge, stands who or what was studied. */
 .stage {
-  @include lamp(78%, 46%, 58% 78%);
+  @include stage(78%, 46%, 58% 78%);
   position: relative;
   display: flex;
   flex-direction: column;

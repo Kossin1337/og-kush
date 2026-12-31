@@ -1,5 +1,4 @@
 @use '../../styles/tokens' as *;
-@use '../../components/research/lamp' as *;
 
 @mixin display {
   font-family: var(--font-display), serif;
@@ -10,7 +9,7 @@
 /* ---------- Opening: every paper as a page, dark as far as we got ---------- */
 
 .stage {
-  @include lamp(62%, 42%, 74% 84%);
+  @include stage(62%, 42%, 74% 84%);
   padding: 6.5rem var(--gutter) 2.5rem;
 
   h1 {
@@ -312,7 +311,7 @@
     padding: 5rem var(--gutter);
 
     &:first-child {
-      @include lamp(70%, 30%, 90% 100%);
+      @include stage(70%, 30%, 90% 100%);
     }
   }
 

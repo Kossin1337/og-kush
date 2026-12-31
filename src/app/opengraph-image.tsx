@@ -27,7 +27,6 @@ export default async function OpenGraphImage() {
       >
         <div style={word}>Know</div>
         <div style={word}>weed</div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- next/image does not work here */}
         <img
           alt=""
           src={`data:image/png;base64,${bud.toString('base64')}`}

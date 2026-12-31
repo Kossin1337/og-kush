@@ -1,5 +1,4 @@
 @use '../../styles/tokens' as *;
-@use '../research/lamp' as *;
 @use './tones' as *;
 
 @mixin display {
@@ -248,7 +247,7 @@ $column: 47rem;
   background: $mist;
 
   &[data-figure='label-quiz'] {
-    @include lamp(50%, 45%, 75% 80%);
+    @include stage(50%, 45%, 75% 80%);
   }
 
   &[data-figure='explained-share'] {

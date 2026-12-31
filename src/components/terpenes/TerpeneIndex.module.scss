@@ -1,9 +1,8 @@
 @use '../../styles/tokens' as *;
-@use '../research/lamp' as *;
 @use './lit' as *;
 
 .stage {
-  @include lamp(74%, 34%, 58% 82%);
+  @include stage(74%, 34%, 58% 82%);
   overflow: hidden;
 }
 

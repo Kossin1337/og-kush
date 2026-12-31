@@ -1,8 +1,7 @@
 @use '../../styles/tokens' as *;
-@use '../../components/research/lamp' as *;
 
 .intro {
-  @include lamp(72%, 30%, 60% 110%);
+  @include stage(72%, 30%, 60% 110%);
   padding: 6.5rem var(--gutter) 2.25rem;
 
   h1 {
