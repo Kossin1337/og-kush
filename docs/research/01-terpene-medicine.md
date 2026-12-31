@@ -1,8 +1,8 @@
 # Terpenes and medicine: what the evidence supports
 
-**In short:** we found no trial showing that a terpene, taken as part of cannabis, treats a medical condition. The best human evidence is for oral lavender oil, which is a different product. Most other claims rest on mice or cells.
+**In short:** we found no trial showing that a terpene, taken as part of cannabis, treats a medical condition. The best human evidence is for oral lavender oil, which is a different product. Most other terpene claims rest on mice or cells. Cannabis medicines themselves have solid evidence for a few uses only. Several harms are well documented too, though many of those studies are observational.
 
-Papers are cited by their id in `data/papers.json` (45 papers). **All of them were checked through search excerpts only**, because this session could not open the papers. Read the full text before quoting a number in public copy.
+Papers are cited by their id in `data/papers.json` (120 papers). **All of them were checked through search excerpts only**, because this session could not open the papers. Read the full text before quoting a number in public copy.
 
 ## Best supported
 
@@ -11,27 +11,78 @@ Papers are cited by their id in `data/papers.json` (45 papers). **All of them we
 | Oral lavender oil (Silexan) reduces anxiety versus placebo | Meta-analysis of 5 trials: response rate ratio 1.34 (`dold-2023-silexan-meta`) | About 37% linalool. Not linalool alone, not inhaled, not cannabis. One author is affiliated with Schwabe |
 | Strain names and indica/sativa labels are poor guides to chemistry | 396 names, 3 chemical types (`reimann-philipp-2020-nomenclature`); labels do not consistently match chemistry (`smith-2022-phytochemical-diversity`); no genome-wide indica/sativa split (`watts-2021-labels-genetics`) | Labels are not pure noise: myrcene explained 21.2% of the variation in labelling |
 | Strongly heated terpenes form toxicants | Methacrolein and, for most but not linalool, benzene in simulated dabbing (`meehan-atrash-2017-dabbing`, `meehan-atrash-2019-aerosol`) | Lab measurements, no health outcomes. Modelled risk was still lower than for smoking |
-| Oxidized limonene and linalool can cause skin allergy | 5.0% and 5.9% of 4,731 patch-tested patients (`audrain-2014-oxidized-terpenes-allergy`) | Dermatology patients, skin contact only |
+| Oxidized limonene, linalool and geraniol can cause skin allergy | 5.0% and 5.9% of 4,731 patch-tested patients (`audrain-2014-oxidized-terpenes-allergy`); up to 8% of 1,476 for geraniol (`hagvall-2018-oxidized-geraniol`) | Dermatology patients, skin contact only |
 
 ## Early or weak
 
 - **Limonene and THC anxiety:** 15 mg vaporized d-limonene lowered "anxious" and "paranoid" ratings after 30 mg THC. Only 12 people received that dose, and the STAI-S anxiety scale missed significance (p = 0.08) (`spindle-2024-limonene-thc`). It is promising but needs replication.
-- **Beta-caryophyllene and CB2:** one lab found strong, selective CB2 binding (`gertsch-2008-bcp-cb2`). Later work found it weak (`finlay-2020-no-entourage`) or negligible (`wiley-2024-minor-cannabinoids-terpenes`). It eased pain in mice (`klauke-2014-bcp-pain`). The one human trial we include concerns food addiction, with a borderline result (`alizadeh-2022-bcp-food-addiction`). At least one other exists and is not in our data: a 2019 Korean trial in 66 people with *H. pylori*, which found less nausea and stomach pain but no eradication.
+- **Beta-caryophyllene and CB2:** one lab found strong, selective CB2 binding (`gertsch-2008-bcp-cb2`). Later work found it weak (`finlay-2020-no-entourage`) or negligible (`wiley-2024-minor-cannabinoids-terpenes`). It eased pain in mice (`klauke-2014-bcp-pain`). Two human trials exist in our data: one on food addiction with a borderline result (`alizadeh-2022-bcp-food-addiction`), and one in 66 people with *H. pylori* that did not clear the infection but eased nausea and stomach pain (`shim-2019-bcp-hpylori`).
 - **Inhaled lavender:** linked to lower anxiety, but most trials had a high risk of bias (`donelli-2019-lavender-meta`).
 - **Myrcene and sedation:** it lengthened drug-induced sleep in mice at 200 mg/kg (`do-vale-2002-myrcene`), while 1 g/kg by mouth changed nothing in another rodent study (`myrcene-1991-neurobehavioral`). A pilot in 10 people found worse divided attention in a driving simulator, but did not measure sleep (`johnson-2023-myrcene-driving`).
 - **CBD plus terpenes for insomnia:** 1.3 percentage points more slow-wave and REM sleep than placebo. With no CBD-only arm, the terpenes' share is unknown (`wang-2025-cbd-terpenes-sleep`).
-- **Humulene, terpinolene, ocimene, nerolidol, guaiol, geraniol:** animal or cell data only in our search. A review of 340 humulene papers found no clinical study (`dalavaye-2024-humulene-review`).
+- **Myrcene and pain:** it eased pain in rats and mice (`mcdougall-2022-myrcene-arthritis`, `alayoubi-2025-myrcene-neuropathic`, `schwarz-2025-terpene-blends`). No human trial was found.
+- **Geraniol:** one trial in 56 people with irritable bowel syndrome: 52.0% responded, against 16.7% on placebo (`ricci-2022-geraniol-ibs`). A special supplement, not cannabis.
+- **Smelling single terpenes:** small body-signal changes in 24 people for linalool (`hoferl-2006-linalool-stress`) and 13 for alpha-pinene (`ikei-2016-pinene-hrv`). Neither shows less anxiety.
+- **Limonene and breast cancer:** it reached breast tissue in 43 women, without a placebo group or any sign of benefit to patients (`miller-2013-limonene-breast`). Do not present this as a treatment.
+- **Eucalyptol, borneol:** small to mid-sized trials outside cannabis, in asthma, COPD and pain after surgery (`juergens-2003-cineole-asthma`, `worth-2009-cineole-copd`, `wang-2017-borneol-analgesia`).
+- **Humulene, terpinolene, ocimene, nerolidol, guaiol, camphene:** no human trial of an effect in our search. A review of 340 humulene papers found no clinical study (`dalavaye-2024-humulene-review`).
 
 ## The entourage effect: unproven
 
 | For | Against |
 |---|---|
 | Hypothesis set out in `russo-2011-taming-thc` | No terpene effect at CB1/CB2 in two labs (`santiago-2019-absence-entourage`, `finlay-2020-no-entourage`) or at TRPA1/TRPV1 (`heblinski-2020-trp`) |
-| Terpenes activated CB1, some with synergy, in frog egg cells (`raz-2023-cb1-synergy`; four authors reportedly work for a cannabis company) | Terpenes did not make THC more potent in rats; humulene made it less so (`carey-2024-terpenes-thc-rats`) |
+| Terpenes activated CB1, some with synergy, in frog egg cells (`raz-2023-cb1-synergy`; four authors reportedly work for a cannabis company). The same lab extended this to CB2 (`raz-2026-cb1-cb2-synergy`) | Terpenes did not make THC more potent in rats; humulene made it less so (`carey-2024-terpenes-thc-rats`). In cultured nerve cells, four of five terpenoids had no notable effect (`dvorakova-2022-neurons`) |
 | Cannabinoid-like effects and pain relief in mice (`lavigne-2021-cannabimimetic`, `schwarz-2024-terpenes-pain`) | Alpha-pinene did not protect memory from THC in people (`pinene-thc-2025-memory`) |
+| In rats, limonene eased THC attention problems, but only at the lower THC dose (`moore-2026-pinene-limonene-attention`) | In the same rats, alpha-pinene helped or harmed depending on the dose. CBD did not protect drivers from THC (`arkell-2020-driving`) or reliably soften its mental effects (`hindley-2020-thc-symptoms`) |
 | Limonene lowered ratings of THC anxiety in 12 people (`spindle-2024-limonene-thc`) | Reviews call it unproven (`andre-2024-entourage-review`), limited and inconsistent in preclinical work (`donzelli-2026-entourage-sr`, human trials out of scope), and not to be assumed for any product (`cogan-2026-entourage-clinical`) |
 
 Fair wording for the site: "Some terpenes may change how THC feels. In people, one small study found this for limonene at a high dose; another found no effect for alpha-pinene."
+
+## Strains, labels and smell
+
+- **Names:** plants sold under one name often differ in DNA (`schwabe-2019-strain-reliability`, `sawler-2015-genetic-structure`) and in terpenes (`booth-2020-terpene-variation`). Classing by chemistry was proposed in 2012 (`hazekamp-2012-chemovar`).
+- **Measured strain profiles** come from studies that used different units and few samples (`janta-2024-volatilomics`, `zager-2019-gene-networks`, `wishart-2024-commercial-cannabis`). Do not compare numbers between them.
+- **THC labels:** in Colorado, 56.7% of flower was within 15% of its label, against 96.0% of concentrates (`giordano-2025-label-accuracy`). Another study found flower about 23% below the lowest label value (`schwabe-2023-inflated-thc`). We found no study of whether terpene labels are accurate.
+- **Storage:** terpenes fade quickly; whole flower at 4 °C kept best (`milay-2020-storage`, `raeber-2025-terpene-stability`). A strain's listed profile may not match an old jar.
+- **Smell:** the skunk note comes from sulfur compounds, not terpenes (`oswald-2021-vsc-skunk`). Trace compounds separate exotic aromas (`oswald-2023-exotic-aroma`). Terpenes were weak predictors of smell; terpinolene was the exception (`isaacson-2025-aroma-lexicon`).
+- **Origins:** genomes point to first domestication in East Asia in the early Neolithic (`ren-2021-domestication`). This does not verify any modern strain's family tree.
+
+## Cannabis medicine: what trials show
+
+These trials mostly used measured medicines, not dispensary flower. No result can be assigned to a strain.
+
+| Use | Evidence level | What it shows |
+|---|---|---|
+| Certain rare epilepsies | Strong for purified CBD | Convulsive seizures roughly halved in Dravet syndrome (`devinsky-2017-dravet`); an umbrella review agrees (`solmi-2023-umbrella`) |
+| Spasticity in multiple sclerosis | Moderate, short term | Nabiximols probably helps (`filippini-2022-cochrane-ms`) |
+| Nausea from chemotherapy | Low to moderate | Better than placebo in old trials (`smith-2015-cochrane-cinv`); helped as an add-on in a modern one (`grimison-2024-cinv`) |
+| Chronic pain | Moderate to high that the effect is small | Small to very small benefit (`wang-2021-chronic-pain`) |
+| Nerve pain | Low or very low | No clear evidence of major relief (`ates-2026-cochrane-neuropathic`) |
+| Sleep | Mixed | Small benefit in people with chronic pain (`aminilari-2022-sleep`). CBD did not beat placebo on insomnia severity (`narayan-2024-cbd-insomnia`). One THC and CBD dose shortened sleep (`suraev-2026-thc-cbd-sleep`) |
+| Anxiety, PTSD | Conflicting or null | No benefit in the largest review (`wilson-2026-mental-health`) or a PTSD trial (`bonn-miller-2021-ptsd`). A smaller CBD review was positive (`han-2024-cbd-anxiety`) |
+
+## Harms: give them equal space
+
+| Harm | What the evidence shows | Limits |
+|---|---|---|
+| Dependence | About 22% of users have a cannabis use disorder (`leung-2020-cud`); 17.1% vs 8.6% after 12 weeks with a medical card (`gilman-2022-card-trial`) | Card trial was not blinded |
+| Psychosis | Daily use: about 3 times the odds; daily strong cannabis: nearly 5 times (`di-forti-2019-psychosis`, `petrilli-2022-potency`). One THC dose caused brief symptoms in healthy people (`hindley-2020-thc-symptoms`) | The long-term link is observational |
+| Teenage use | Higher odds of later depression and suicidal thoughts (`gobbi-2019-adolescent`) | Observational |
+| Driving | Impaired for about 3 to 10 hours (`mccartney-2021-impairment`), and people misjudge it (`marcotte-2022-driving`) | Crash-risk estimates vary (`asbridge-2012-collision`) |
+| Pregnancy | Higher odds of preterm birth, low birth weight and small babies (`lo-2025-pregnancy`) | Observational |
+| Heart and stroke | Higher risk of heart attack-type events, stroke and cardiac death (`storck-2025-cardiovascular`) | Mostly cross-sectional |
+| Medicines | Interactions reported with warfarin, valproate, tacrolimus and sirolimus (`nachnani-2024-interactions`) | Mostly case reports |
+| Liver, vomiting | CBD raised liver enzymes in 8 of 151 healthy adults (`florian-2025-cbd-liver`); repeated vomiting syndrome (`sorensen-2017-chs`) | Enzymes recovered after stopping |
+
+## Where sources conflict
+
+- **Two species or not:** `hillig-2004-chemotaxonomy` supports separate sativa and indica species. Genetic work on commercial strains finds no clean split.
+- **Teenage use and IQ:** `meier-2012-iq` found a drop of about 8 points. `jackson-2016-twins-iq` found that users declined no more than their non-using twins.
+- **Crash risk:** 1.92 in `asbridge-2012-collision`; 1.36 in a later reanalysis by Rogeberg and Elvik (not in our data).
+- **CBD and anxiety:** `han-2024-cbd-anxiety` is positive, `wilson-2026-mental-health` is not. Show both.
+- **Drying losses:** the 31%, 45% and 55% figures in `ross-1996-drying-loss` are for volatile oil. They are widely repeated as terpene loss.
+- **Lavender and breast growth in boys:** `henley-2007-gynecomastia` rests on three cases, and critics dispute it.
 
 ## Myths to avoid
 
@@ -45,7 +96,8 @@ Fair wording for the site: "Some terpenes may change how THC feels. In people, o
 
 - **Alpha-pinene:** a 2026 US National Toxicology Program report on 2-year inhalation found "clear evidence" of carcinogenic activity in female rats (mammary gland) and in mice (Harderian gland, liver, lung), and "some evidence" in male rats (bladder) (`ntp-2026-alpha-pinene-tr606`).
 - **Myrcene:** clear evidence of kidney tumours in male rats and liver tumours in male mice at high oral doses (`ntp-2010-myrcene-tr557`).
-- Neither report shows harm from cannabis use, but both belong next to any benefit claim.
+- **Limonene:** kidney tumours in male rats, not in female rats or male mice, thought to be specific to male rats (`ntp-1990-limonene-tr347`).
+- None of these reports shows harm from cannabis use, but they belong next to any benefit claim.
 
 ## Rules for site copy
 
@@ -53,6 +105,23 @@ Fair wording for the site: "Some terpenes may change how THC feels. In people, o
 - Never turn a strain's terpene profile into a predicted effect or treatment.
 - Show null results as prominently as positive ones. Findings that start with `NULL RESULT`, `SAFETY` or `SUPPORTS ENTOURAGE` can drive badges.
 
+## The `topics` field
+
+Every paper has a `topics` array, used for filtering. Only these values are allowed:
+
+`entourage`, `anxiety`, `sleep`, `pain`, `inflammation`, `memory`, `cancer-lab`, `labels`, `chemistry`, `genetics`, `aroma`, `safety`, `cannabis-medicine`, `cannabis-harms`, `driving`
+
+- `cannabis-medicine` is for trials and reviews of cannabis or cannabinoids as treatment. `cannabis-harms` is for harms from using them. `safety` is for toxicity, allergy, contaminants and drug interactions of a compound or product.
+- `cancer-lab` means laboratory or tissue findings. It never means a treatment.
+- A topic says what a paper studied, not that it found a benefit.
+- Three papers fit no topic and have an empty array: `alizadeh-2022-bcp-food-addiction`, `sousa-2023-ocimene` and `vallianou-2011-camphene-lipids`.
+
+`systematic-review` describes the method, not the subject. Some pool animal or cell studies only, such as `donzelli-2026-entourage-sr`.
+
+## Terpenes we added and left out
+
+Eucalyptol, borneol and camphene were added because each has a relevant study. The eucalyptol and borneol trials did not involve cannabis. Fenchol and valencene were left out: we found only one preclinical paper for each.
+
 ## Chemistry notes
 
-`boilingPointC` is filled only where a source gave a single normal-pressure value. It is `null` where sources gave a range, disagreed, or used reduced pressure: beta-caryophyllene (about 245-264 °C), beta-pinene (163-167 °C), humulene, bisabolol, nerolidol and guaiol. These values are not vaporizer settings. All SMILES were seen in a chemical database or supplier listing and match the stated formula.
+`boilingPointC` is filled only where a source gave a single normal-pressure value. It is `null` where sources gave a range, disagreed, or used reduced pressure: beta-caryophyllene (about 245-264 °C), beta-pinene (163-167 °C), humulene, bisabolol, nerolidol, guaiol and borneol (210-213 °C, one source 201 °C). These values are not vaporizer settings. All SMILES were seen in a chemical database or supplier listing and match the stated formula.

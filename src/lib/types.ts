@@ -29,6 +29,7 @@ export interface Paper {
   url: string | null
   evidenceLevel: EvidenceLevel
   terpenes: string[]
+  topics?: string[]
   finding: string
   limitations: string | null
   verification: Verification
@@ -53,7 +54,23 @@ export interface TerpeneProfile {
   method: string | null
   values: Record<string, number>
   sourceIds: string[]
+  /** Standard deviation per terpene, when the source gives it. */
+  spread?: Record<string, number>
+  sources?: Source[]
   verification: Verification
+}
+
+/** `min` is null when the source gives only an upper limit; equal min and max mean one reported figure. */
+export interface CannabinoidRange {
+  min: number | null
+  max: number
+  unit: string
+}
+
+export interface Cannabinoids {
+  thc: CannabinoidRange | null
+  cbd: CannabinoidRange | null
+  sources: Source[]
 }
 
 export interface Strain {
@@ -64,7 +81,9 @@ export interface Strain {
   terpeneProfile: TerpeneProfile | null
   dominantTerpenes?: string[]
   dominantSources?: Source[]
-  cannabinoids: unknown
+  aromas?: string[]
+  aromaSources?: Source[]
+  cannabinoids: Cannabinoids | null
   notes: string | null
 }
 

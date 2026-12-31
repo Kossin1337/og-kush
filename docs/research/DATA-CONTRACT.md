@@ -29,3 +29,10 @@ IDs are kebab-case and shared across files (`og-kush`, `beta-caryophyllene`).
 When a source gives an order but no amounts, `terpeneProfile` is `null` and the strain carries
 `dominantTerpenes[]` (highest first) plus `dominantSources[]`. If a source says only "pinene", use the id `pinene`;
 never guess the isomer.
+
+## Optional strain fields
+- `terpeneProfile.spread` - `{ terpeneId: standard deviation }`; `terpeneProfile.sources[]` - the source entries
+- `aromas[]` with `aromaSources[]`
+- `cannabinoids` - `{ thc, cbd, sources[] }`, each `{ min, max, unit }` or `null`. `min: null` means only an upper limit was given.
+
+A profile needs at least four measured terpenes; fewer count as a ranking.

@@ -1,8 +1,8 @@
 # History and lineage of cannabis strains
 
-Data: `data/lineage.json` (18 landraces, 61 cultivars, 128 parent-child links). Researched on 31 December 2026 from web search results only; no page was opened, so every source is marked `search-snippet`.
+Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 269 parent-child links) and `data/timeline.json` (40 events in 7 eras). Researched on 31 December 2026 from web search results only; no page was opened, so every source is marked `search-snippet`.
 
-**In short:** the plant's deep history rests on academic work, but strain pedigrees do not. Almost all come from breeders, seed shops and retold stories. Only 4 of the 128 links rest on the breeder's own published listing, and no parentage here was confirmed by a genetic study.
+**In short:** the plant's deep history rests on academic work, but strain pedigrees do not. Almost all come from breeders, seed shops and retold stories. Only 9 of the 269 links rest on the breeder's own published account or a study by the producer, and no parentage here was confirmed by a genetic study.
 
 ## Domestication
 - **Where the plant came from.** A review of fossil pollen places the origin of cannabis on the northeastern Tibetan Plateau, near Qinghai Lake [1]. This concerns the wild plant, not farming.
@@ -12,6 +12,13 @@ Data: `data/lineage.json` (18 landraces, 61 cultivars, 128 parent-child links). 
 
 ## The landrace era
 Landraces are local farm populations, not uniform varieties. McPartland and Small separate South Asian (var. *indica*) from Central Asian (var. *afghanica*) drug plants. They report that 50 years of crossbreeding have erased the difference in what is sold now as "Sativa" and "Indica", and that the original populations are critically endangered [6]. Morocco shows how fast this happens: by 2013, imported hybrids had largely replaced the Rif's traditional kif variety [7].
+
+The tree now also covers regions that strain sites tend to skip:
+- **Bangladesh.** Growers in Naogaon formed a cooperative in 1917 and grew "Rajshahi ganja" legally until 1987.
+- **Kazakhstan and Kyrgyzstan.** Wild cannabis covers about 400,000 hectares of the Chu Valley, by a 2006 UN figure. Its origin is unsettled.
+- **Lesotho.** Use goes back to at least the 16th century, and in 2017 it was the first African country to license medical growing.
+- **Iran and China.** These are the only landrace groups here with genetic studies behind them. Iranian plants form five groups of their own [14].
+- **Under pressure.** Reports from the Parvati Valley in India, Mpondoland in South Africa and the Rif in Morocco describe the same pattern: outside seed replaces or crosses with the local plant.
 
 ## The hippie trail and the first breeders, 1960s-1980s
 - Young travellers reached Afghanistan and Nepal. Thai sticks, Colombian and Mexican cannabis reached the US through smuggling and the Vietnam War [8]. Breeders then crossed Afghan plants with these tropical types.
@@ -30,6 +37,12 @@ No breeder's record settles the parentage of any of the three.
 ## The Cookies era, late 2000s onward
 **GSC**, from San Francisco's Cookie Fam, joined OG Kush with a plant called "F1 Durb", whose link to Durban Poison is disputed, and became a brand as much as a plant. Sunset Sherbet, Gelato, Wedding Cake, Runtz and Jealousy followed. In our tree these all lead back to GSC or OG Kush, though some of those links are disputed.
 
+The newest hits are crosses within a few families. Permanent Marker (Leafly's Strain of the Year 2023) has Gelato or Sherbet in every branch, and Cereal Milk has GSC on both sides. Super Boof (2024) joins the citrus line of Tangie to the purple line of Granddaddy Purple. For Hash Burger (2025) we have not traced the parents.
+
+## CBD and medical lines
+- **Sour Tsunami, Harle-Tsu and Canna-Tsu** came from Lawrence Ringo's collective in Southern Humboldt, which bred for CBD on purpose. Charlotte's Web, ACDC and Harlequin have separate origins.
+- **Bedrocan**, the Dutch pharmacy variety, was developed from a Jack Herer background according to a 2012 study [15]. The parents of the four other Bedrocan varieties are not published.
+
 ## Where the stories conflict
 
 | Strain | Competing accounts |
@@ -45,6 +58,14 @@ No breeder's record settles the parentage of any of the three.
 | Cannatonic | MK Ultra x G13 Haze, or Reina Madre x NYC Diesel. |
 | Amnesia Haze | Two different Dutch plants sold under one name. |
 | G13 | The government-lab escape story has no evidence behind it. |
+| Tahoe OG, Larry OG | A cut of OG Kush, or OG Kush x SFV OG. |
+| Master Kush | Claimed by more than one Dutch seed company. |
+| Strawberry Cough | Kyle Kushman says he was given the clone; Strawberry Fields x Haze is unconfirmed. |
+| Bruce Banner | OG Kush or Cold Creek Kush as the first parent. |
+| Cinderella 99 | The Shiva Skunk father is the breeder's own account; the Jack Herer seed behind its mother is only reputed. |
+| Purple Cream, Cherry Blossom, Terple | Several unrelated plants share each name. |
+| Red Congolese | African, or a Mexican and Afghan blend. |
+| Ethiopian, Kilimanjaro, Vietnamese | Sources disagree on the country or region of origin. |
 
 ## A strain name is not an identity
 - Of 30 strains bought in dispensaries in three US states, most included at least one sample that did not match genetically. Sativa, Hybrid and Indica labels did not match genetic groups [11].
@@ -54,11 +75,15 @@ No breeder's record settles the parentage of any of the three.
 **For the site:** show the family tree as reported history, draw disputed links differently, and never infer terpenes or effects from ancestry.
 
 ## How to read the data
-- **Links.** `documented` means the breeder's own listing or description. `widely-reported` means the most common account. `disputed` means a competing, minority or unproven claim. Some links skip an unlisted intermediate (for example Alien Cookies in MAC).
+- **Links.** `documented` means the breeder's own listing or description. `widely-reported` means the most common account. `disputed` means a competing, minority or unproven claim. Some links skip an unlisted intermediate, named in the story where known (for example Snowman in Gary Payton, or Slurricane in Terple).
 - **Nodes.** `disputed` means the origin story or breeder is contested, even where some parents are agreed.
-- **Pins.** Coordinates come from the GeoNames city list. Where the origin is a region, the place name says which town the pin marks. 29 entries have no pin because no place could be defended; the interface needs a "location unknown" state.
+- **Pins.** Coordinates come from the GeoNames city list. Where the origin is a region, the place name says which town the pin marks. 100 of the 187 entries have no pin because no place could be defended (15 of them landraces); the interface needs a "location unknown" state.
 - **Dates.** "By 2016" is the earliest date seen in a source, not a release date.
-- **Placeholders.** `mexican-landrace` and `colombian-landrace` stand for pedigrees that name only the country.
+- **Placeholders.** `mexican-landrace`, `colombian-landrace` and `hawaiian` also stand for pedigrees that name only the place.
+- **No parents.** 11 cultivars have no links because their parents are unknown, unpublished or too thinly sourced.
+- **Wild types.** `ruderalis` and part of `chinese-landrace` and `chu-valley` are wild or feral, but are stored as `landrace` because the format has two kinds only.
+- **Shared names.** An entry describes the best-known plant of that name. A sample in the strain data may be a different one.
+- **Timeline.** Events are in date order. `year` is a sorting value; show `yearLabel`, which carries the uncertainty.
 - **Titles.** Where the search tool returned no usable page title, `title` is a short description of the page.
 
 ## Sources
@@ -75,5 +100,12 @@ No breeder's record settles the parentage of any of the three.
 11. Schwabe and McGlaughlin 2019, *Journal of Cannabis Research*: https://pmc.ncbi.nlm.nih.gov/articles/PMC7815053
 12. Sawler et al. 2015, *PLoS ONE*: https://pmc.ncbi.nlm.nih.gov/articles/PMC4550350
 13. Watts et al. 2021, *Nature Plants*: https://pmc.ncbi.nlm.nih.gov/articles/PMC8516649
+14. Iranian landraces: https://link.springer.com/10.1038/s41598-017-15816-5 ; https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11748290/
+15. Hazekamp and Fischedick 2012: https://bedrocan.com/wp-content/uploads/2012-cannabis-from-cultivar-to-chemovar_hazekamp.pdf
 
-Sources for individual strains are attached to each entry in `data/lineage.json`.
+Sources for individual strains and events are attached to each entry in the two data files.
+
+## Gaps
+- West Africa, Uganda, Rwanda, Kenya, the Philippines, Kashmir, Uzbekistan and Paraguay have cannabis histories, but we found no source solid enough for a landrace entry.
+- Strain databases, shop pages and SEO-style guides supply about seven in ten source links. They copy each other, so several links do not mean independent confirmation.
+- Many popular strains still have no release year or place of origin.

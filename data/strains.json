@@ -20,13 +20,44 @@
         "humulene": 1.5,
         "bisabolol": 0.5
       },
+      "spread": {
+        "alpha-pinene": 0.4,
+        "beta-pinene": 0.4,
+        "myrcene": 2.5,
+        "limonene": 2.5,
+        "linalool": 1.0,
+        "beta-caryophyllene": 1.1,
+        "humulene": 0.4,
+        "bisabolol": 0.2
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "earthy",
+      "woody",
+      "herbal"
+    ],
+    "aromaSources": [
+      {
+        "title": "Human olfactory discrimination of genetic variation within Cannabis strains",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.942694/full",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 10 samples from one California dispensary: alpha-pinene 0.4±0.4, beta-pinene 0.9±0.4, myrcene 7.1±2.5, limonene 5.4±2.5, linalool 1.8±1.0, beta-caryophyllene 4.0±1.1, humulene 1.5±0.4, bisabolol 0.5±0.2. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "tahoe-og",
@@ -49,13 +80,45 @@
         "humulene": 1.8,
         "bisabolol": 0.5
       },
+      "spread": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 0.2,
+        "myrcene": 4.6,
+        "limonene": 1.3,
+        "linalool": 0.6,
+        "beta-caryophyllene": 0.8,
+        "humulene": 0.3,
+        "bisabolol": 0.1
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "lemon",
+      "pine",
+      "skunky",
+      "fuel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Tahoe OG strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/tahoe-og",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 5 samples from one California dispensary: alpha-pinene 0.5±0.3, beta-pinene 1.2±0.2, myrcene 8.8±4.6, limonene 6.8±1.3, linalool 2.1±0.6, beta-caryophyllene 4.6±0.8, humulene 1.8±0.3, bisabolol 0.5±0.1. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "sour-diesel",
@@ -77,13 +140,45 @@
         "humulene": 1.6,
         "bisabolol": 0.9
       },
+      "spread": {
+        "beta-pinene": 0.3,
+        "myrcene": 1.1,
+        "limonene": 1.1,
+        "linalool": 0.3,
+        "beta-caryophyllene": 1.3,
+        "humulene": 0.5,
+        "bisabolol": 0.3
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "pungent",
+      "fuel",
+      "citrus",
+      "earthy",
+      "peppery"
+    ],
+    "aromaSources": [
+      {
+        "title": "Sour Diesel strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/sour-diesel",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 10 samples from one California dispensary: beta-pinene 0.6±0.3, myrcene 2.8±1.1, limonene 4.4±1.1, linalool 1.1±0.3, beta-caryophyllene 4.0±1.3, humulene 1.6±0.5, bisabolol 0.9±0.3. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Leafly's directory says hybrid, but its articles call it a sativa. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Leafly's directory says hybrid, but its articles call it a sativa. A second study (Zager et al. 2019) found myrcene ahead of caryophyllene and limonene in its Sour Diesel, with 11.3% THCA by dry weight. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "blue-dream",
@@ -103,13 +198,42 @@
         "beta-caryophyllene": 2.3,
         "humulene": 1.4
       },
+      "spread": {
+        "alpha-pinene": 1.3,
+        "beta-pinene": 0.5,
+        "myrcene": 2.8,
+        "limonene": 0.8,
+        "linalool": 0.3,
+        "beta-caryophyllene": 0.6,
+        "humulene": 0.3
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "herbal",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Human olfactory discrimination of genetic variation within Cannabis strains",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.942694/full",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 19 samples from one California dispensary: alpha-pinene 4.2±1.3, beta-pinene 2.0±0.5, myrcene 7.5±2.8, limonene 1.1±0.8, linalool 0.7±0.3, beta-caryophyllene 2.3±0.6, humulene 1.4±0.3. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 88.5% of Blue Dream products fell in the myrcene/pinene cluster, which agrees with this profile. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 88.5% of Blue Dream products fell in the myrcene/pinene cluster, which agrees with this profile. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "girl-scout-cookies",
@@ -131,13 +255,29 @@
         "beta-caryophyllene": 6.7,
         "humulene": 3.2
       },
+      "spread": {
+        "beta-pinene": 0.2,
+        "myrcene": 0.5,
+        "limonene": 1.0,
+        "linalool": 0.6,
+        "beta-caryophyllene": 1.3,
+        "humulene": 0.6
+      },
       "sourceIds": [
         "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
       ],
       "verification": "search-snippet"
     },
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 16 samples from one California dispensary: beta-pinene 0.5±0.2, myrcene 1.8±0.5, limonene 3.4±1.0, linalool 1.5±0.6, beta-caryophyllene 6.7±1.3, humulene 3.2±0.6. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "jack-herer",
@@ -162,13 +302,45 @@
         "beta-caryophyllene": 2.6,
         "humulene": 1.4
       },
+      "spread": {
+        "beta-pinene": 0.3,
+        "myrcene": 0.6,
+        "limonene": 0.4,
+        "ocimene": 0.7,
+        "terpinolene": 3.0,
+        "beta-caryophyllene": 0.7,
+        "humulene": 0.4
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "earthy",
+      "hashy",
+      "skunky",
+      "pine",
+      "fruity"
+    ],
+    "aromaSources": [
+      {
+        "title": "31 Best Weed Strains of All Time, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/31-best-weed-strains-of-all-time-the-greatest-hits-of-cannabis/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 9 samples from one California dispensary: beta-pinene 0.7±0.3, myrcene 0.9±0.6, limonene 0.9±0.4, ocimene 1.1±0.7, terpinolene 8.3±3.0, beta-caryophyllene 2.6±0.7, humulene 1.4±0.4. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: bisabolol. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: bisabolol. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "trainwreck",
@@ -190,13 +362,46 @@
         "beta-caryophyllene": 1.5,
         "humulene": 0.5
       },
+      "spread": {
+        "alpha-pinene": 0.2,
+        "beta-pinene": 0.3,
+        "myrcene": 2.3,
+        "limonene": 1.9,
+        "ocimene": 1.7,
+        "terpinolene": 4.8,
+        "linalool": 0.4,
+        "beta-caryophyllene": 0.4,
+        "humulene": 0.3
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "lemon",
+      "pine",
+      "herbal",
+      "musky"
+    ],
+    "aromaSources": [
+      {
+        "title": "Trainwreck strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/trainwreck",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 7 samples from one California dispensary: alpha-pinene 0.9±0.2, beta-pinene 1.5±0.3, myrcene 3.7±2.3, limonene 3.4±1.9, ocimene 2.6±1.7, terpinolene 9.6±4.8, linalool 0.4±0.4, beta-caryophyllene 1.5±0.4, humulene 0.5±0.3. Not detected: bisabolol. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Not detected: bisabolol. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "bubba-kush",
@@ -216,13 +421,30 @@
         "humulene": 1.8,
         "bisabolol": 0.9
       },
+      "spread": {
+        "beta-pinene": 0.3,
+        "myrcene": 0.8,
+        "limonene": 1.1,
+        "linalool": 0.4,
+        "beta-caryophyllene": 1.9,
+        "humulene": 1.1,
+        "bisabolol": 0.5
+      },
       "sourceIds": [
         "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
       ],
       "verification": "search-snippet"
     },
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 7 samples from one California dispensary: beta-pinene 0.3±0.3, myrcene 1.7±0.8, limonene 3.0±1.1, linalool 0.7±0.4, beta-caryophyllene 4.1±1.9, humulene 1.8±1.1, bisabolol 0.9±0.5. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "master-kush",
@@ -244,13 +466,29 @@
         "humulene": 1.1,
         "bisabolol": 1.1
       },
+      "spread": {
+        "beta-pinene": 0.4,
+        "myrcene": 0.3,
+        "limonene": 1.3,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.2,
+        "bisabolol": 0.2
+      },
       "sourceIds": [
         "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
       ],
       "verification": "search-snippet"
     },
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 5 samples from one California dispensary: beta-pinene 0.6±0.4, myrcene 1.3±0.3, limonene 3.2±1.3, beta-caryophyllene 2.7±0.5, humulene 1.1±0.2, bisabolol 1.1±0.2. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "gorilla-glue-4",
@@ -274,13 +512,58 @@
         "humulene": 2.5,
         "bisabolol": 0.9
       },
+      "spread": {
+        "beta-pinene": 0.3,
+        "myrcene": 1.3,
+        "limonene": 1.1,
+        "linalool": 0.3,
+        "beta-caryophyllene": 1.5,
+        "humulene": 0.5,
+        "bisabolol": 0.2
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
-    "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 10 samples from one California dispensary: beta-pinene 0.6±0.3, myrcene 3.8±1.3, limonene 4.2±1.1, linalool 0.9±0.3, beta-caryophyllene 7.8±1.5, humulene 2.5±0.5, bisabolol 0.9±0.2. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "pine",
+      "chocolate",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "GG4 strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/gg4",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 17,
+        "max": 25,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "GG4 strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/gg4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "chemdog",
@@ -302,13 +585,45 @@
         "humulene": 2.2,
         "bisabolol": 1.0
       },
+      "spread": {
+        "beta-pinene": 0.2,
+        "myrcene": 3.2,
+        "limonene": 1.1,
+        "linalool": 0.2,
+        "beta-caryophyllene": 1.8,
+        "humulene": 0.6,
+        "bisabolol": 0.3
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "pungent",
+      "earthy",
+      "diesel",
+      "pine",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Chemdog strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/chemdog",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 6 samples from one California dispensary: beta-pinene 0.8±0.2, myrcene 3.0±3.2, limonene 4.2±1.1, linalool 0.9±0.2, beta-caryophyllene 6.4±1.8, humulene 2.2±0.6, bisabolol 1.0±0.3. Below limit of quantification (<0.4 mg/g): alpha-pinene, terpinolene. Not detected: ocimene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. The myrcene SD is larger than its mean: samples with this name were very inconsistent. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, terpinolene. Not detected: ocimene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. The myrcene SD is larger than its mean: samples with this name were very inconsistent. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "gelato",
@@ -329,13 +644,44 @@
         "beta-caryophyllene": 2.1,
         "humulene": 1.1
       },
+      "spread": {
+        "alpha-pinene": 0.1,
+        "beta-pinene": 0.2,
+        "myrcene": 0.6,
+        "limonene": 1.6,
+        "ocimene": 0.2,
+        "linalool": 0.9,
+        "beta-caryophyllene": 1.4,
+        "humulene": 0.3
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "creamy",
+      "earthy",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Gelato vs. Runtz, Barney's Farm",
+        "url": "https://www.barneysfarm.com/us/blog/gelato-vs-runtz-which-strain-family-actually-hits-better",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 5 samples from one California dispensary: alpha-pinene 1.0±0.1, beta-pinene 1.6±0.2, myrcene 1.8±0.6, limonene 9.1±1.6, ocimene 0.1±0.2, linalool 3.1±0.9, beta-caryophyllene 2.1±1.4, humulene 1.1±0.3. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Leafly instead lists caryophyllene as dominant for this name. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Leafly instead lists caryophyllene as dominant for this name. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "grape-ape",
@@ -355,13 +701,30 @@
         "beta-caryophyllene": 3.5,
         "humulene": 1.0
       },
+      "spread": {
+        "alpha-pinene": 1.0,
+        "beta-pinene": 0.3,
+        "myrcene": 3.7,
+        "ocimene": 0.6,
+        "linalool": 0.4,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.1
+      },
       "sourceIds": [
         "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
       ],
       "verification": "search-snippet"
     },
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 8 samples from one California dispensary: alpha-pinene 2.0±1.0, beta-pinene 0.5±0.3, myrcene 7.3±3.7, ocimene 1.2±0.6, linalool 1.1±0.4, beta-caryophyllene 3.5±0.5, humulene 1.0±0.1. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "purple-urkle",
@@ -381,13 +744,44 @@
         "beta-caryophyllene": 3.5,
         "humulene": 1.0
       },
+      "spread": {
+        "alpha-pinene": 0.6,
+        "beta-pinene": 0.1,
+        "myrcene": 3.1,
+        "ocimene": 0.4,
+        "linalool": 0.1,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.2
+      },
       "sourceIds": [
         "fischedick-2017"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "grape",
+      "berry",
+      "sweet",
+      "skunky"
+    ],
+    "aromaSources": [
+      {
+        "title": "Purple Urkle strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/purple-urkle",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Fischedick 2017, Table 2 (doi 10.1089/can.2016.0040, https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/): mean±SD in mg/g over 5 samples from one California dispensary: alpha-pinene 3.2±0.6, beta-pinene 0.9±0.1, myrcene 11.4±3.1, ocimene 1.7±0.4, linalool 1.4±0.1, beta-caryophyllene 3.5±0.5, humulene 1.0±0.2. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "white-widow",
@@ -406,13 +800,43 @@
         "beta-caryophyllene": 3300,
         "humulene": 870
       },
+      "spread": {
+        "alpha-pinene": 3,
+        "beta-pinene": 10,
+        "myrcene": 1000,
+        "limonene": 30,
+        "beta-caryophyllene": 400,
+        "humulene": 80
+      },
       "sourceIds": [
         "lee-2023"
       ],
+      "sources": [
+        {
+          "title": "Identification of Terpene Compositions in the Leaves and Inflorescences of Hybrid Cannabis Species Using Headspace-Gas Chromatography/Mass Spectrometry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "spicy",
+      "woody",
+      "sweet",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "White Widow, Green House Seed Company",
+        "url": "https://shop.greenhouseseeds.nl/award-winning-seeds/high-times-cannabis-cup/white-widow/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
     "cannabinoids": null,
-    "notes": "Lee et al. 2023, Molecules 28(24):8082, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/): mean±SD in ug/g: alpha-pinene 64±3, beta-pinene 110±10, myrcene 2000±1000, limonene 150±30, beta-caryophyllene 3300±400, humulene 870±80. Only these six terpenes were quantified, so a missing terpene means not measured, not absent. Sample count and dry-weight basis not confirmed. Unit and method differ from the mg/g GC-FID strains: compare proportions only. Other samples disagree: a 19-flower HS-SPME-GC-MS study (https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/) reports terpinolene as the major volatile of its White Widow (12.94% of peak area), and Leafly ranks myrcene first. Type is Leafly's label, not a chemical class."
+    "notes": "Only six terpenes were measured, so a missing terpene means not measured, not absent. The number of samples and the dry-weight basis are not confirmed. The unit and method differ from most other strains here, so compare proportions, not amounts. Other samples disagree: a study of 19 dried flowers (PMC11622677) found terpinolene at 12.9% of its White Widow signal, and Leafly ranks myrcene first. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "granddaddy-purple",
@@ -423,8 +847,6 @@
     ],
     "type": "indica",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Fischedick 2017 places it in the myrcene-dominant 'Purple' class with alpha-pinene secondary, which agrees; its row of amounts was not seen. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -443,7 +865,24 @@
         "sourceType": "academic",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "grape",
+      "berry",
+      "sweet",
+      "earthy",
+      "floral"
+    ],
+    "aromaSources": [
+      {
+        "title": "Granddaddy Purple strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/granddaddy-purple",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Fischedick 2017 places it in the myrcene-dominant 'Purple' class with alpha-pinene secondary, which agrees; its row of amounts was not seen. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "durban-poison",
@@ -451,8 +890,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A University of Colorado news piece on Smith et al. 2022 calls this name 'consistently inconsistent' between products (https://www.colorado.edu/today/2022/05/19/whats-your-weed-label-doesnt-tell-you-much-study-suggests). Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "terpinolene",
       "myrcene",
@@ -465,7 +902,22 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "citrus",
+      "sweet",
+      "lemon"
+    ],
+    "aromaSources": [
+      {
+        "title": "Human olfactory discrimination of genetic variation within Cannabis strains",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.942694/full",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A University of Colorado news piece on Smith et al. 2022 calls this name 'consistently inconsistent' between products (https://www.colorado.edu/today/2022/05/19/whats-your-weed-label-doesnt-tell-you-much-study-suggests). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "northern-lights",
@@ -474,9 +926,45 @@
       "NL"
     ],
     "type": "indica",
-    "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A 19-flower HS-SPME-GC-MS study instead grouped its Northern Light sample with limonene-type flowers (PMC11622677). Type is Leafly's label, not a chemical class.",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 5,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 5.6,
+        "beta-pinene": 4.3,
+        "myrcene": 9.94,
+        "limonene": 8.34,
+        "terpinolene": 0.44,
+        "linalool": 2.53,
+        "beta-caryophyllene": 9.58,
+        "humulene": 4.24,
+        "nerolidol": 0.89,
+        "bisabolol": 0.17
+      },
+      "spread": {
+        "alpha-pinene": 0.38,
+        "beta-pinene": 0.33,
+        "myrcene": 0.27,
+        "terpinolene": 0.04,
+        "linalool": 0.46,
+        "humulene": 0.09,
+        "nerolidol": 0.06,
+        "bisabolol": 0.01
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -489,7 +977,24 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "earthy",
+      "woody",
+      "pine",
+      "herbal",
+      "fruity"
+    ],
+    "aromaSources": [
+      {
+        "title": "31 Best Weed Strains of All Time, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/31-best-weed-strains-of-all-time-the-greatest-hits-of-cannabis/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. An ocimene value exists in the study but was not visible to us. The flower was labelled \"Northern Light\". Leafly ranks myrcene, caryophyllene and limonene highest, which agrees. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "wedding-cake",
@@ -499,9 +1004,47 @@
       "Pink Cookies"
     ],
     "type": "hybrid",
-    "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). One HS-SPME-GC-MS sample was described as having terpinolene as a major volatile (6.75% of peak area, PMC11622677), which conflicts with this ranking. Type is Leafly's label, not a chemical class.",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 5,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 2.76,
+        "beta-pinene": 3.58,
+        "myrcene": 7.79,
+        "limonene": 7.76,
+        "terpinolene": 6.75,
+        "linalool": 3.47,
+        "beta-caryophyllene": 12.89,
+        "humulene": 3.97,
+        "nerolidol": 0.14,
+        "guaiol": 0.07,
+        "bisabolol": 0.24
+      },
+      "spread": {
+        "alpha-pinene": 0.16,
+        "beta-pinene": 0.19,
+        "myrcene": 0.42,
+        "terpinolene": 0.24,
+        "linalool": 0.21,
+        "humulene": 1.9,
+        "nerolidol": 0.04,
+        "guaiol": 0.02,
+        "bisabolol": 0.07
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
     "dominantTerpenes": [
       "beta-caryophyllene",
       "limonene",
@@ -514,7 +1057,24 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "vanilla",
+      "sweet",
+      "sour",
+      "earthy",
+      "skunky"
+    ],
+    "aromaSources": [
+      {
+        "title": "Wedding Cake, Barney's Farm",
+        "url": "https://www.barneysfarm.com/wedding-cake-511",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. An ocimene value exists in the study but was not visible to us. Leafly also ranks caryophyllene first, then limonene and myrcene, but does not mention the terpinolene found here. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "green-crack",
@@ -525,8 +1085,6 @@
     ],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -539,7 +1097,9 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "harlequin",
@@ -547,8 +1107,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Lewis, Russo & Smith 2018 (doi 10.1055/s-0043-122240) report 0.45% myrcene out of 1.1% total terpenoids and THC:CBD of 1:2.2 for one Harlequin; a single terpene value is not a profile, so terpeneProfile stays null. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -567,7 +1125,43 @@
         "sourceType": "academic",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "earthy",
+      "herbal",
+      "pine",
+      "mango",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Harlequin strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/harlequin",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 4,
+        "max": 7,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 8,
+        "max": 16,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "7 high-CBD cannabis strains you should know about, Weedmaps",
+          "url": "https://weedmaps.com/news/2019/05/7-high-cbd-cannabis-strains-you-should-know-about/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Lewis, Russo & Smith 2018 (doi 10.1055/s-0043-122240) report 0.45% myrcene out of 1.1% total terpenoids and THC:CBD of 1:2.2 for one Harlequin. A single terpene value is not a full profile. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "acdc",
@@ -577,8 +1171,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CBD-dominant. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -591,7 +1183,22 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "cherry",
+      "diesel",
+      "mandarin"
+    ],
+    "aromaSources": [
+      {
+        "title": "AC/DC strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/ac-dc",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CBD-dominant. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "charlottes-web",
@@ -599,8 +1206,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CBD variety. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -613,7 +1218,9 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CBD variety. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "cannatonic",
@@ -621,8 +1228,6 @@
     "aliases": [],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -635,7 +1240,43 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "strawberry",
+      "cherry",
+      "mandarin",
+      "grape",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Cannatonic strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/cannatonic",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": null,
+        "max": 6,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": null,
+        "max": 17,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Cannatonic strain, Weedmaps",
+          "url": "https://weedmaps.com/strains/cannatonic",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The cannabinoid figures are the upper ends reported for some plants. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "haze",
@@ -645,8 +1286,6 @@
     ],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -658,8 +1297,35 @@
         "url": "https://www.leafly.com/strains/haze",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Oldtimer's Haze, ACE Seeds",
+        "url": "https://www.aceseeds.org/en/seeds/oldtimers-haze-regular-seeds/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 8,
+        "max": 12,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": null,
+        "max": 0.05,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Oldtimer's Haze, ACE Seeds",
+          "url": "https://www.aceseeds.org/en/seeds/oldtimers-haze-regular-seeds/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds reports myrcene at about two thirds of the lighter terpenes in its Oldtimer's Haze, with ocimene and alpha-pinene next. The THC and CBD figures are for that same Oldtimer's Haze line. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "skunk-1",
@@ -671,8 +1337,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "limonene",
@@ -685,7 +1349,22 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "earthy",
+      "musky",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "31 Best Weed Strains of All Time, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/31-best-weed-strains-of-all-time-the-greatest-hits-of-cannabis/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The breeder Sensi Seeds also puts myrcene first. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "ak-47",
@@ -695,8 +1374,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Fischedick 2017 places it in the 'High myrcene' class, which agrees; no row of amounts was seen. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -715,7 +1392,9 @@
         "sourceType": "academic",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Fischedick 2017 places it in the 'High myrcene' class, which agrees; no row of amounts was seen. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "super-lemon-haze",
@@ -725,8 +1404,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly calls it both sativa and sativa-dominant hybrid. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "terpinolene",
       "beta-caryophyllene",
@@ -738,8 +1415,30 @@
         "url": "https://www.leafly.com/strains/super-lemon-haze",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Super Lemon Haze, Green House Seed Company",
+        "url": "https://shop.greenhouseseeds.nl/feminised-cannabis-seeds/1-seed-pack/super-lemon-haze/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "lemon",
+      "citrus",
+      "woody",
+      "pine"
+    ],
+    "aromaSources": [
+      {
+        "title": "Super Lemon Haze, Green House Seed Company",
+        "url": "https://shop.greenhouseseeds.nl/feminised-cannabis-seeds/1-seed-pack/super-lemon-haze/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly calls it both sativa and sativa-dominant hybrid. The breeder Green House lists the same caryophyllene and terpinolene, plus limonene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "super-silver-haze",
@@ -749,8 +1448,6 @@
     ],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). One HS-SPME-GC-MS sample instead had terpinolene as the major volatile (10.02% of peak area, PMC11622677). Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -762,8 +1459,49 @@
         "url": "https://www.leafly.com/strains/super-silver-haze",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Super Silver Haze, Green House Seed Company",
+        "url": "https://shop.greenhouseseeds.nl/feminised-cannabis-seeds/1-seed-pack/super-silver-haze/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "pine",
+      "woody",
+      "skunky",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Super Silver Haze, Green House Seed Company",
+        "url": "https://shop.greenhouseseeds.nl/feminised-cannabis-seeds/1-seed-pack/super-silver-haze/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 16,
+        "max": 16,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.03,
+        "max": 0.03,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Super Silver Haze strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). One HS-SPME-GC-MS sample instead had terpinolene as the major volatile (10.02% of peak area, PMC11622677). The breeder Green House also lists myrcene first, then limonene and alpha-pinene. The THC figure comes from one lab report, not from a range of batches. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "amnesia-haze",
@@ -771,8 +1509,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Not the same as Leafly's 'Amnesia Lemon Haze', which is terpinolene-dominant. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -785,7 +1521,22 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "lemon",
+      "earthy",
+      "peppery"
+    ],
+    "aromaSources": [
+      {
+        "title": "Amnesia Haze, Royal Queen Seeds",
+        "url": "https://www.royalqueenseeds.com/cannabis-plants/clones/amnesia-haze",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Not the same as Leafly's 'Amnesia Lemon Haze', which is terpinolene-dominant. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "pineapple-express",
@@ -793,8 +1544,6 @@
     "aliases": [],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -806,8 +1555,16 @@
         "url": "https://www.leafly.com/strains/pineapple-express",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Pineapple Express strain info and terpene profile, CannMenus",
+        "url": "https://cannmenus.com/strains/pineapple-express",
+        "sourceType": "community",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CannMenus, which averages published lab certificates, puts beta-pinene first instead. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "strawberry-cough",
@@ -815,8 +1572,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -828,8 +1583,27 @@
         "url": "https://www.leafly.com/strains/strawberry-cough",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "strawberry"
+    ],
+    "aromaSources": [
+      {
+        "title": "Strawberry Cough, Dutch Passion",
+        "url": "https://dutch-passion.us/cannabis-seeds/strawberry-cough",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Fischedick 2017 places it in a myrcene-led group with more ocimene than limonene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "tangie",
@@ -837,8 +1611,6 @@
     "aliases": [],
     "type": "sativa",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "terpinolene",
@@ -851,7 +1623,23 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "tangerine",
+      "earthy",
+      "musky",
+      "peppery"
+    ],
+    "aromaSources": [
+      {
+        "title": "Tangie, DNA Genetics",
+        "url": "https://dnagenetics.com/tangie/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. In Smith et al. 2022, only 62.5% of Tangie products fell in one chemical cluster, so this name varies a lot. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "zkittlez",
@@ -862,8 +1650,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "beta-caryophyllene",
       "linalool",
@@ -876,7 +1662,9 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "runtz",
@@ -886,8 +1674,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "beta-caryophyllene",
       "limonene",
@@ -899,8 +1685,29 @@
         "url": "https://www.leafly.com/strains/runtz",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Runtz strain info and terpene profile, CannMenus",
+        "url": "https://cannmenus.com/strains/runtz",
+        "sourceType": "community",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "tropical",
+      "candy",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Runtz, Barney's Farm",
+        "url": "https://www.barneysfarm.com/runtz-631",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). CannMenus, which averages published lab certificates, puts limonene first instead. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "do-si-dos",
@@ -911,8 +1718,6 @@
     ],
     "type": null,
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly's type labels conflict (indica vs indica-hybrid), so type is null.",
     "dominantTerpenes": [
       "limonene",
       "beta-caryophyllene",
@@ -925,7 +1730,9 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly's type labels conflict (indica vs indica-hybrid), so none is given here."
   },
   {
     "id": "purple-punch",
@@ -934,9 +1741,45 @@
       "Punch"
     ],
     "type": "hybrid",
-    "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 96% of Purple Punch products fell in the caryophyllene/limonene cluster (61.8% expected by chance), which agrees. Type is Leafly's label, not a chemical class.",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 5,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 0.82,
+        "beta-pinene": 0.83,
+        "myrcene": 3.17,
+        "limonene": 7.04,
+        "terpinolene": 0.4,
+        "linalool": 8.83,
+        "beta-caryophyllene": 15.47,
+        "humulene": 5.92,
+        "nerolidol": 0.33,
+        "bisabolol": 0.22
+      },
+      "spread": {
+        "alpha-pinene": 0.08,
+        "beta-pinene": 0.09,
+        "myrcene": 0.24,
+        "terpinolene": 0.04,
+        "linalool": 0.38,
+        "humulene": 0.07,
+        "nerolidol": 0.08,
+        "bisabolol": 0.06
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
     "dominantTerpenes": [
       "beta-caryophyllene",
       "limonene",
@@ -955,7 +1798,9 @@
         "sourceType": "academic",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. An ocimene value exists in the study but was not visible to us. Leafly ranks caryophyllene, limonene and pinene highest. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 96% of Purple Punch products fell in the caryophyllene/limonene cluster, which agrees on the leading terpene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "gmo-cookies",
@@ -965,8 +1810,6 @@
     ],
     "type": "hybrid",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "beta-caryophyllene",
       "limonene",
@@ -978,8 +1821,31 @@
         "url": "https://www.leafly.com/strains/gmo-cookies",
         "sourceType": "community",
         "verification": "search-snippet"
+      },
+      {
+        "title": "GMO strain review with lab report, Hytiva",
+        "url": "https://www.hytiva.com/strains/hybrid/gmo",
+        "sourceType": "community",
+        "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 25,
+        "max": 25,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "GMO strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/gmo",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A single lab report on Hytiva also had caryophyllene on top. The THC figure comes from one lab report, not from a range of batches. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "blueberry",
@@ -989,8 +1855,6 @@
     ],
     "type": "indica",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "myrcene",
       "beta-caryophyllene",
@@ -1003,7 +1867,9 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "hindu-kush",
@@ -1013,8 +1879,6 @@
     ],
     "type": "indica",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "limonene",
       "beta-caryophyllene",
@@ -1027,7 +1891,23 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "earthy",
+      "sandalwood",
+      "pine",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "11 Best Indica Strains, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/11-best-indica-strains/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "afghani",
@@ -1038,8 +1918,6 @@
     ],
     "type": "indica",
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class.",
     "dominantTerpenes": [
       "terpinolene",
       "myrcene",
@@ -1052,7 +1930,23 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "earthy",
+      "sweet",
+      "spicy",
+      "hashy"
+    ],
+    "aromaSources": [
+      {
+        "title": "31 Best Weed Strains of All Time, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/31-best-weed-strains-of-all-time-the-greatest-hits-of-cannabis/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "cheese",
@@ -1060,8 +1954,6 @@
     "aliases": [],
     "type": null,
     "terpeneProfile": null,
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type not confirmed in search results.",
     "dominantTerpenes": [
       "myrcene",
       "pinene",
@@ -1074,6 +1966,2741 @@
         "sourceType": "community",
         "verification": "search-snippet"
       }
-    ]
+    ],
+    "aromas": [
+      "cheese",
+      "earthy",
+      "skunky",
+      "fruity"
+    ],
+    "aromaSources": [
+      {
+        "title": "Cheese strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/cheese",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. No type label could be confirmed."
+  },
+  {
+    "id": "mr-nice",
+    "name": "Mr. Nice",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 6,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "beta-pinene": 0.4,
+        "myrcene": 3.6,
+        "limonene": 3.4,
+        "ocimene": 0.4,
+        "beta-caryophyllene": 3.0,
+        "humulene": 0.8,
+        "bisabolol": 0.5
+      },
+      "spread": {
+        "beta-pinene": 0.3,
+        "myrcene": 0.8,
+        "limonene": 1.2,
+        "ocimene": 0.3,
+        "beta-caryophyllene": 1.4,
+        "humulene": 0.5,
+        "bisabolol": 0.3
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "godfather",
+    "name": "Godfather",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 7,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 2.9,
+        "beta-pinene": 1.0,
+        "myrcene": 12.0,
+        "limonene": 1.9,
+        "linalool": 0.9,
+        "beta-caryophyllene": 1.6,
+        "humulene": 0.5
+      },
+      "spread": {
+        "alpha-pinene": 1.0,
+        "beta-pinene": 0.3,
+        "myrcene": 4.0,
+        "limonene": 0.6,
+        "linalool": 0.4,
+        "beta-caryophyllene": 0.3,
+        "humulene": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: bisabolol. The study places it in its \"High myrcene\" group. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "blue-cookies",
+    "name": "Blue Cookies",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 6,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "myrcene": 1.0,
+        "limonene": 2.5,
+        "linalool": 0.9,
+        "beta-caryophyllene": 6.0,
+        "humulene": 2.8
+      },
+      "spread": {
+        "myrcene": 0.3,
+        "limonene": 0.9,
+        "linalool": 0.3,
+        "beta-caryophyllene": 0.6,
+        "humulene": 0.3
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. The pinene amounts were not visible in what we could read. The study groups it with Girl Scout Cookies. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "miami-white-kush",
+    "name": "Miami White Kush",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 6,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.8,
+        "beta-pinene": 1.4,
+        "myrcene": 3.5,
+        "limonene": 8.3,
+        "linalool": 1.7,
+        "beta-caryophyllene": 6.8,
+        "humulene": 2.0,
+        "bisabolol": 0.7
+      },
+      "spread": {
+        "alpha-pinene": 0.4,
+        "beta-pinene": 0.4,
+        "myrcene": 1.7,
+        "limonene": 1.3,
+        "linalool": 0.6,
+        "beta-caryophyllene": 0.9,
+        "humulene": 0.3,
+        "bisabolol": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): ocimene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "purple-cream",
+    "name": "Purple Cream",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 9,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 2.1,
+        "beta-pinene": 0.5,
+        "myrcene": 7.1,
+        "ocimene": 1.2,
+        "linalool": 1.0,
+        "beta-caryophyllene": 3.7,
+        "humulene": 1.0
+      },
+      "spread": {
+        "alpha-pinene": 0.4,
+        "beta-pinene": 0.2,
+        "myrcene": 1.4,
+        "ocimene": 0.3,
+        "linalool": 0.2,
+        "beta-caryophyllene": 0.9,
+        "humulene": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene. The study places it in its \"Purple\" group. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "purple-princess",
+    "name": "Purple Princess",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 9,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 2.7,
+        "beta-pinene": 0.7,
+        "myrcene": 8.9,
+        "ocimene": 1.7,
+        "linalool": 1.2,
+        "beta-caryophyllene": 4.1,
+        "humulene": 1.1
+      },
+      "spread": {
+        "alpha-pinene": 0.6,
+        "beta-pinene": 0.1,
+        "myrcene": 1.5,
+        "ocimene": 0.5,
+        "linalool": 0.2,
+        "beta-caryophyllene": 1.2,
+        "humulene": 0.3
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. The study places it in its \"Purple\" group. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "sunset-sherbet",
+    "name": "Sunset Sherbet",
+    "aliases": [
+      "Sherbert",
+      "Sherbet"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 7,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.6,
+        "beta-pinene": 1.1,
+        "myrcene": 1.5,
+        "limonene": 5.2,
+        "linalool": 2.0,
+        "beta-caryophyllene": 6.4,
+        "humulene": 2.7
+      },
+      "spread": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 0.2,
+        "myrcene": 0.6,
+        "limonene": 0.9,
+        "linalool": 0.6,
+        "beta-caryophyllene": 2.0,
+        "humulene": 0.8
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. The measured flower was sold as \"Sherbert\". The study lists \"Sunset Sherbert\" as a separate label in the same chemical group, so treat the match as likely, not certain. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "strawberry-haze",
+    "name": "Strawberry Haze",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 5,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 1.1,
+        "beta-pinene": 0.8,
+        "myrcene": 7.5,
+        "limonene": 2.4,
+        "ocimene": 3.8,
+        "linalool": 1.2,
+        "beta-caryophyllene": 2.7,
+        "humulene": 1.2,
+        "bisabolol": 0.6
+      },
+      "spread": {
+        "alpha-pinene": 0.1,
+        "beta-pinene": 0.1,
+        "myrcene": 1.4,
+        "limonene": 0.5,
+        "ocimene": 0.4,
+        "linalool": 0.1,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.3,
+        "bisabolol": 0.1
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: terpinolene. Ocimene is trans-ocimene; nerolidol and guaiol were not in the reported panel."
+  },
+  {
+    "id": "blackberry-kush",
+    "name": "Blackberry Kush",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.015,
+        "beta-pinene": 0.086,
+        "myrcene": 2.35,
+        "limonene": 0.29,
+        "linalool": 0.082,
+        "terpinolene": 0.019,
+        "beta-caryophyllene": 0.13,
+        "humulene": 0.03
+      },
+      "spread": {
+        "alpha-pinene": 0.001,
+        "beta-pinene": 0.005,
+        "myrcene": 0.2,
+        "limonene": 0.02,
+        "linalool": 0.005,
+        "terpinolene": 0.001,
+        "beta-caryophyllene": 0.01,
+        "humulene": 0.002
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: ocimene, nerolidol. The flower buds held 13.56% THCA and 0.45% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "black-lime",
+    "name": "Black Lime",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 1.99,
+        "beta-pinene": 0.5,
+        "myrcene": 4.34,
+        "limonene": 0.89,
+        "linalool": 0.079,
+        "terpinolene": 0.034,
+        "ocimene": 0.039,
+        "beta-caryophyllene": 0.24,
+        "humulene": 0.06,
+        "nerolidol": 0.06
+      },
+      "spread": {
+        "alpha-pinene": 0.12,
+        "beta-pinene": 0.034,
+        "myrcene": 0.36,
+        "limonene": 0.08,
+        "linalool": 0.004,
+        "terpinolene": 0.003,
+        "ocimene": 0.003,
+        "beta-caryophyllene": 0.023,
+        "humulene": 0.005,
+        "nerolidol": 0.004
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "The flower buds held 15.02% THCA and 0.12% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "canna-tsu",
+    "name": "Canna-Tsu",
+    "aliases": [
+      "Canna Tsu"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.38,
+        "beta-pinene": 0.18,
+        "myrcene": 1.7,
+        "limonene": 0.16,
+        "linalool": 0.052,
+        "terpinolene": 0.019,
+        "beta-caryophyllene": 0.21,
+        "humulene": 0.051
+      },
+      "spread": {
+        "alpha-pinene": 0.039,
+        "beta-pinene": 0.025,
+        "myrcene": 0.15,
+        "limonene": 0.021,
+        "linalool": 0.005,
+        "terpinolene": 0.002,
+        "beta-caryophyllene": 0.022,
+        "humulene": 0.005
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: ocimene, nerolidol. This is a CBD-leaning strain. The flower buds held 3.19% THCA and 7.76% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "cherry-chem",
+    "name": "Cherry Chem",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.016,
+        "beta-pinene": 0.056,
+        "myrcene": 1.61,
+        "limonene": 0.23,
+        "linalool": 0.13,
+        "terpinolene": 0.019,
+        "beta-caryophyllene": 0.74,
+        "humulene": 0.2
+      },
+      "spread": {
+        "alpha-pinene": 0.001,
+        "beta-pinene": 0.003,
+        "myrcene": 0.049,
+        "limonene": 0.015,
+        "linalool": 0.003,
+        "terpinolene": 0.001,
+        "beta-caryophyllene": 0.012,
+        "humulene": 0.011
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: ocimene, nerolidol. The flower buds held 16.55% THCA and 0.079% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "valley-fire",
+    "name": "Valley Fire",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.044,
+        "beta-pinene": 0.11,
+        "myrcene": 2.24,
+        "limonene": 0.65,
+        "linalool": 0.16,
+        "terpinolene": 0.02,
+        "ocimene": 0.006,
+        "beta-caryophyllene": 0.23,
+        "humulene": 0.087
+      },
+      "spread": {
+        "alpha-pinene": 0.008,
+        "beta-pinene": 0.013,
+        "myrcene": 0.28,
+        "limonene": 0.098,
+        "linalool": 0.027,
+        "terpinolene": 0.003,
+        "ocimene": 0.001,
+        "beta-caryophyllene": 0.034,
+        "humulene": 0.014
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol. The flower buds held 13.89% THCA and 0.037% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "mama-thai",
+    "name": "Mama Thai",
+    "aliases": [
+      "Mamma Thai"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.007,
+        "beta-pinene": 0.026,
+        "myrcene": 0.11,
+        "limonene": 0.03,
+        "linalool": 0.023,
+        "terpinolene": 0.13,
+        "ocimene": 0.13,
+        "beta-caryophyllene": 0.12,
+        "humulene": 0.068
+      },
+      "spread": {
+        "alpha-pinene": 0.001,
+        "beta-pinene": 0.002,
+        "myrcene": 0.009,
+        "limonene": 0.003,
+        "linalool": 0.002,
+        "terpinolene": 0.016,
+        "ocimene": 0.014,
+        "beta-caryophyllene": 0.013,
+        "humulene": 0.008
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol. Total terpenes were low, so small differences decide the order. The flower buds held 5.91% THCA and 0.016% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "terple",
+    "name": "Terple",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.82,
+        "beta-pinene": 0.31,
+        "myrcene": 2.96,
+        "limonene": 0.23,
+        "linalool": 0.067,
+        "terpinolene": 0.02,
+        "ocimene": 0.086,
+        "beta-caryophyllene": 0.15,
+        "humulene": 0.058
+      },
+      "spread": {
+        "alpha-pinene": 0.051,
+        "beta-pinene": 0.022,
+        "myrcene": 0.25,
+        "limonene": 0.019,
+        "linalool": 0.006,
+        "terpinolene": 0.002,
+        "ocimene": 0.007,
+        "beta-caryophyllene": 0.009,
+        "humulene": 0.003
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol. The flower buds held 13.72% THCA and 0.067% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "white-cookies",
+    "name": "White Cookies",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% dry weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.2,
+        "beta-pinene": 0.04,
+        "myrcene": 1.14,
+        "limonene": 1.53,
+        "linalool": 0.57,
+        "terpinolene": 0.041,
+        "ocimene": 0.015,
+        "beta-caryophyllene": 0.6,
+        "humulene": 0.15
+      },
+      "spread": {
+        "alpha-pinene": 0.032,
+        "beta-pinene": 0.007,
+        "myrcene": 0.17,
+        "limonene": 0.24,
+        "linalool": 0.072,
+        "ocimene": 0.002,
+        "beta-caryophyllene": 0.068,
+        "humulene": 0.018
+      },
+      "sourceIds": [
+        "zager-2019-gene-networks"
+      ],
+      "sources": [
+        {
+          "title": "Gene Networks Underlying Cannabinoid and Terpenoid Accumulation in Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol. The flower buds held 26.33% THCA and 0.088% CBDA by dry weight; these are the acids that heat turns into THC and CBD. The number of samples and the lab method were not visible in what we could read."
+  },
+  {
+    "id": "lemon-skunk",
+    "name": "Lemon Skunk",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "alpha-pinene": 1849,
+        "beta-pinene": 522,
+        "myrcene": 1387,
+        "limonene": 951,
+        "ocimene": 214,
+        "terpinolene": 31,
+        "linalool": 215,
+        "beta-caryophyllene": 271,
+        "humulene": 169,
+        "bisabolol": 235
+      },
+      "spread": {
+        "alpha-pinene": 768,
+        "beta-pinene": 219,
+        "myrcene": 286,
+        "limonene": 118,
+        "ocimene": 38,
+        "terpinolene": 7,
+        "linalool": 58,
+        "beta-caryophyllene": 167,
+        "humulene": 96,
+        "bisabolol": 178
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "aromas": [
+      "lemon",
+      "earthy",
+      "skunky",
+      "spicy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Lemon Skunk 256, DNA Genetics",
+        "url": "https://dnagenetics.com/lemon-skunk-256-marijuana-strain/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "The breeder DNA Genetics describes its Lemon Skunk as limonene-led, which this sample was not. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "chocolope",
+    "name": "Chocolope",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "alpha-pinene": 199,
+        "beta-pinene": 312,
+        "myrcene": 1369,
+        "limonene": 2644,
+        "ocimene": 1382,
+        "terpinolene": 300,
+        "linalool": 382,
+        "beta-caryophyllene": 314,
+        "humulene": 362
+      },
+      "spread": {
+        "alpha-pinene": 134,
+        "beta-pinene": 65,
+        "myrcene": 1273,
+        "limonene": 380,
+        "ocimene": 1776,
+        "terpinolene": 123,
+        "linalool": 444,
+        "beta-caryophyllene": 211,
+        "humulene": 163
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "aromas": [
+      "earthy",
+      "sweet",
+      "coffee"
+    ],
+    "aromaSources": [
+      {
+        "title": "Chocolope, DNA Genetics",
+        "url": "https://dnagenetics.com/chocolope/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Not detected: bisabolol. The spread for ocimene is larger than its mean, so the plants differed a lot. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "afghan-kush",
+    "name": "Afghan Kush",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "beta-pinene": 615,
+        "myrcene": 6222,
+        "limonene": 525,
+        "ocimene": 316,
+        "terpinolene": 33,
+        "linalool": 149,
+        "beta-caryophyllene": 743,
+        "humulene": 820,
+        "bisabolol": 24
+      },
+      "spread": {
+        "beta-pinene": 166,
+        "myrcene": 1674,
+        "limonene": 151,
+        "ocimene": 103,
+        "terpinolene": 24,
+        "linalool": 42,
+        "beta-caryophyllene": 129,
+        "humulene": 163,
+        "bisabolol": 35
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: alpha-pinene. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "cbd-skunk-haze",
+    "name": "CBD Skunk Haze",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "alpha-pinene": 1409,
+        "beta-pinene": 563,
+        "myrcene": 7680,
+        "limonene": 627,
+        "ocimene": 191,
+        "terpinolene": 35,
+        "linalool": 55,
+        "beta-caryophyllene": 156,
+        "humulene": 140,
+        "bisabolol": 327
+      },
+      "spread": {
+        "alpha-pinene": 2,
+        "beta-pinene": 50,
+        "myrcene": 1065,
+        "limonene": 77,
+        "ocimene": 201,
+        "terpinolene": 5,
+        "linalool": 21,
+        "beta-caryophyllene": 23,
+        "humulene": 28,
+        "bisabolol": 18
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "blue-cheese",
+    "name": "Blue Cheese",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "alpha-pinene": 1024,
+        "beta-pinene": 517,
+        "myrcene": 4268,
+        "limonene": 314,
+        "terpinolene": 12,
+        "linalool": 149,
+        "beta-caryophyllene": 242,
+        "humulene": 220,
+        "bisabolol": 10
+      },
+      "spread": {
+        "alpha-pinene": 206,
+        "beta-pinene": 108,
+        "myrcene": 275,
+        "limonene": 42,
+        "terpinolene": 1,
+        "linalool": 23,
+        "beta-caryophyllene": 51,
+        "humulene": 45,
+        "bisabolol": 11
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: ocimene. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "purple-kush",
+    "name": "Purple Kush",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 9,
+      "method": "GC-MS, dry flowers of three clones",
+      "values": {
+        "alpha-pinene": 86,
+        "beta-pinene": 1337,
+        "myrcene": 5683,
+        "limonene": 2405,
+        "terpinolene": 35,
+        "linalool": 503,
+        "beta-caryophyllene": 348,
+        "humulene": 108,
+        "bisabolol": 93
+      },
+      "spread": {
+        "alpha-pinene": 25,
+        "beta-pinene": 104,
+        "myrcene": 1583,
+        "limonene": 726,
+        "terpinolene": 11,
+        "linalool": 128,
+        "beta-caryophyllene": 69,
+        "humulene": 21,
+        "bisabolol": 26
+      },
+      "sourceIds": [
+        "booth-2020-terpene-variation"
+      ],
+      "sources": [
+        {
+          "title": "Terpene Synthases and Terpene Variation in Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: ocimene. It was grown under different conditions from the other strains in the study. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
+  },
+  {
+    "id": "skywalker-og",
+    "name": "Skywalker OG",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 5,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 1.91,
+        "beta-pinene": 1.08,
+        "myrcene": 5.2,
+        "limonene": 5.97,
+        "terpinolene": 1.19,
+        "linalool": 3.8,
+        "beta-caryophyllene": 10.53,
+        "nerolidol": 0.23,
+        "guaiol": 0.05,
+        "bisabolol": 0.32
+      },
+      "spread": {
+        "alpha-pinene": 0.15,
+        "beta-pinene": 0.57,
+        "myrcene": 0.38,
+        "terpinolene": 0.09,
+        "linalool": 0.29,
+        "nerolidol": 0.04,
+        "guaiol": 0,
+        "bisabolol": 0.06
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. An ocimene value exists in the study but was not visible to us. The table gives no humulene value for it. Fischedick 2017 instead places Skywalker OG with OG Kush, led by limonene and myrcene."
+  },
+  {
+    "id": "bruce-banner",
+    "name": "Bruce Banner",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 5,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 2.68,
+        "beta-pinene": 3.87,
+        "myrcene": 4.32,
+        "limonene": 3.92,
+        "terpinolene": 11.74,
+        "linalool": 1.2,
+        "beta-caryophyllene": 15.91,
+        "humulene": 6.61,
+        "nerolidol": 0.09,
+        "bisabolol": 0.11
+      },
+      "spread": {
+        "alpha-pinene": 0.18,
+        "beta-pinene": 0.25,
+        "myrcene": 0.47,
+        "terpinolene": 1.18,
+        "linalool": 0.06,
+        "humulene": 0.2,
+        "nerolidol": 0.04,
+        "bisabolol": 0.05
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. An ocimene value exists in the study but was not visible to us."
+  },
+  {
+    "id": "alien-dawg",
+    "name": "Alien Dawg",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 1.86,
+        "limonene": 0.86,
+        "myrcene": 1.17,
+        "bisabolol": 0.26,
+        "linalool": 0.11
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol, terpinolene. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent. The flower held 162 mg/g THCA, the acid that heat turns into THC."
+  },
+  {
+    "id": "tangerine-dream",
+    "name": "Tangerine Dream",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 0.85,
+        "limonene": 0.26,
+        "myrcene": 1.71,
+        "bisabolol": 0.5,
+        "linalool": 0.29,
+        "nerolidol": 1.09
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "aromas": [
+      "sweet",
+      "citrus",
+      "orange"
+    ],
+    "aromaSources": [
+      {
+        "title": "Tangerine Dream, Barney's Farm",
+        "url": "https://www.barneysfarm.com/us/tangerine-dream-weed-strain-24",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Not detected: terpinolene. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent. The breeder Barney's Farm describes it as limonene-forward, which this sample was not. The flower held 133 mg/g THCA, the acid that heat turns into THC."
+  },
+  {
+    "id": "sensi-star",
+    "name": "Sensi Star",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 0.78,
+        "limonene": 0.18,
+        "myrcene": 0.75,
+        "bisabolol": 0.4,
+        "terpinolene": 1.89
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: linalool, nerolidol. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent. The flower held 162 mg/g THCA, the acid that heat turns into THC."
+  },
+  {
+    "id": "quadra",
+    "name": "Quadra",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 1.02,
+        "limonene": 1.38,
+        "myrcene": 0.38,
+        "bisabolol": 0.46,
+        "linalool": 0.89
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol, terpinolene. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent."
+  },
+  {
+    "id": "gabriola",
+    "name": "Gabriola",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 2.37,
+        "limonene": 2.48,
+        "myrcene": 0.42,
+        "bisabolol": 0.45,
+        "linalool": 0.7
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: nerolidol, terpinolene. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent. The flower held 133 mg/g THCA, the acid that heat turns into THC."
+  },
+  {
+    "id": "island-honey",
+    "name": "Island Honey",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": null,
+      "method": "GC-MS",
+      "values": {
+        "beta-caryophyllene": 1.32,
+        "limonene": 0.12,
+        "myrcene": 0.44,
+        "bisabolol": 0.39,
+        "linalool": 0.19,
+        "nerolidol": 1.1
+      },
+      "sourceIds": [
+        "wishart-2024-commercial-cannabis"
+      ],
+      "sources": [
+        {
+          "title": "Chemical Composition of Commercial Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: terpinolene. The profile is incomplete: the pinenes and humulene were not visible in what we could read, so a missing terpene does not mean it is absent."
+  },
+  {
+    "id": "cherry-blossom",
+    "name": "Cherry Blossom",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": null,
+      "method": "HS-GC/MS, inflorescence",
+      "values": {
+        "alpha-pinene": 2270,
+        "beta-pinene": 930,
+        "myrcene": 17400,
+        "limonene": 260,
+        "beta-caryophyllene": 2000,
+        "humulene": 500
+      },
+      "spread": {
+        "alpha-pinene": 70,
+        "beta-pinene": 20,
+        "myrcene": 300,
+        "limonene": 20,
+        "beta-caryophyllene": 100,
+        "humulene": 30
+      },
+      "sourceIds": [
+        "lee-2023"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpene Compositions in the Leaves and Inflorescences of Hybrid Cannabis Species Using Headspace-Gas Chromatography/Mass Spectrometry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "Only six terpenes were measured, so a missing terpene means not measured, not absent. The number of samples and the dry-weight basis are not confirmed."
+  },
+  {
+    "id": "bubblegum",
+    "name": "Bubblegum",
+    "aliases": [
+      "Bubble Gum"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": null,
+      "method": "HS-GC/MS, inflorescence",
+      "values": {
+        "alpha-pinene": 93.17,
+        "beta-pinene": 142,
+        "myrcene": 1310,
+        "limonene": 300,
+        "beta-caryophyllene": 500,
+        "humulene": 130
+      },
+      "spread": {
+        "alpha-pinene": 0.03,
+        "beta-pinene": 1,
+        "myrcene": 30,
+        "limonene": 20,
+        "beta-caryophyllene": 100,
+        "humulene": 40
+      },
+      "sourceIds": [
+        "lee-2023"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpene Compositions in the Leaves and Inflorescences of Hybrid Cannabis Species Using Headspace-Gas Chromatography/Mass Spectrometry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "The study spells the name \"Bubble Gum\". Only six terpenes were measured, so a missing terpene means not measured, not absent. The number of samples and the dry-weight basis are not confirmed."
+  },
+  {
+    "id": "pure-guava",
+    "name": "Pure Guava",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/mg",
+      "n": null,
+      "method": "Rosin extract; supplementary Table S12",
+      "values": {
+        "beta-caryophyllene": 25.7297,
+        "myrcene": 12.1224,
+        "humulene": 10.9186,
+        "limonene": 10.5413,
+        "linalool": 5.5128
+      },
+      "sourceIds": [
+        "oswald-2023-exotic-aroma"
+      ],
+      "sources": [
+        {
+          "title": "Minor, Nonterpenoid Volatile Compounds Drive the Aroma Differences of Exotic Cannabis",
+          "url": "https://pubs.acs.org/doi/10.1021/acsomega.3c04496",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ],
+      "verification": "search-snippet"
+    },
+    "cannabinoids": null,
+    "notes": "These amounts are for a pressed extract, not for the flower, so they are far higher than flower values. Compare proportions only. Pinenes and minor terpenes were not visible in what we could read."
+  },
+  {
+    "id": "bedrocan",
+    "name": "Bedrocan",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "terpinolene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
+        "url": "https://hal.inrae.fr/hal-04725104v1",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 17.6,
+        "max": 26.4,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": null,
+        "max": 1.0,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Specification sheets, Dutch Office of Medicinal Cannabis",
+          "url": "https://english.cannabisbureau.nl/doctor-and-pharmacists/specification-sheets",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis flowers by Bedrocan",
+          "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from a five-variety study that reports a few amounts per variety. This is a pharmacy-grade medical variety from the Netherlands. Terpinolene was 765 and myrcene 390 µg per 100 mg of dry flower. Alpha-pinene and caryophyllene were also present, but their amounts were not visible to us."
+  },
+  {
+    "id": "bedrobinol",
+    "name": "Bedrobinol",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "alpha-pinene",
+      "myrcene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
+        "url": "https://hal.inrae.fr/hal-04725104v1",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 13.5,
+        "max": 13.5,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Cannabis flowers by Bedrocan",
+          "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from a five-variety study that reports a few amounts per variety. This is a pharmacy-grade medical variety from the Netherlands. Alpha-pinene was 276, myrcene 149 and caryophyllene 56 µg per 100 mg of dry flower. The THC figure is the maker's nominal value, not a range."
+  },
+  {
+    "id": "bediol",
+    "name": "Bediol",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
+        "url": "https://hal.inrae.fr/hal-04725104v1",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Quality Traits of Medical Cannabis sativa L. Inflorescences and Derived Products Based on Comprehensive Mass-Spectrometry Analytical Investigation",
+        "url": "https://www.intechopen.com/chapters/63068",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 5.0,
+        "max": 7.6,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 7.0,
+        "max": 10.6,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Specification sheets, Dutch Office of Medicinal Cannabis",
+          "url": "https://english.cannabisbureau.nl/doctor-and-pharmacists/specification-sheets",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis flowers by Bedrocan",
+          "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from a five-variety study that reports a few amounts per variety. This is a pharmacy-grade medical variety from the Netherlands. Myrcene was 126 µg per 100 mg of dry flower. Another study also names terpinolene and the pinenes as major, but we have no order for them."
+  },
+  {
+    "id": "bedica",
+    "name": "Bedica",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "bisabolol",
+      "beta-caryophyllene",
+      "guaiol"
+    ],
+    "dominantSources": [
+      {
+        "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
+        "url": "https://hal.inrae.fr/hal-04725104v1",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 11.5,
+        "max": 17.3,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": null,
+        "max": 1.0,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Specification sheets, Dutch Office of Medicinal Cannabis",
+          "url": "https://english.cannabisbureau.nl/doctor-and-pharmacists/specification-sheets",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis flowers by Bedrocan",
+          "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from a five-variety study that reports a few amounts per variety. This is a pharmacy-grade medical variety from the Netherlands. Bisabolol was 88, caryophyllene 76 and guaiol 56 µg per 100 mg of dry flower. Gamma irradiation, used to clean medical cannabis, was reported to lower its myrcene."
+  },
+  {
+    "id": "bedrolite",
+    "name": "Bedrolite",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "terpinolene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
+        "url": "https://hal.inrae.fr/hal-04725104v1",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": null,
+        "max": 1.0,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 6.5,
+        "max": 9.7,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Specification sheets, Dutch Office of Medicinal Cannabis",
+          "url": "https://english.cannabisbureau.nl/doctor-and-pharmacists/specification-sheets",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis flowers by Bedrocan",
+          "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from a five-variety study that reports a few amounts per variety. This is a pharmacy-grade medical variety from the Netherlands. Myrcene was 143, caryophyllene 89 and terpinolene 86 µg per 100 mg of dry flower."
+  },
+  {
+    "id": "nepalese",
+    "name": "Nepalese",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "humulene",
+      "bisabolol"
+    ],
+    "dominantSources": [
+      {
+        "title": "Chemotyping and Determination of Antimicrobial, Insecticidal, and Cytotoxic Properties of Wild-Grown Cannabis sativa from Nepal",
+        "url": "https://scholarworks.umass.edu/jmap/vol3/iss1/3/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from essential oil of wild cannabis growing near Biratnagar, Nepal. The plants were wild, not a named seed line. Caryophyllene was 20.4%, humulene 7.0% and bisabolol 5.8% of the oil; myrcene and terpinolene were not found. Distilled oil can differ from the fresh plant."
+  },
+  {
+    "id": "moroccan-beldiya",
+    "name": "Moroccan Beldiya",
+    "aliases": [
+      "Beldiya",
+      "Kif"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "humulene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Kabdy et al. 2024, J. Biol. Regul. Homeost. Agents 38(3):2105–2114",
+        "url": "https://iris.uniroma1.it/retrieve/46e25df1-4879-4797-bcf0-fa5a4691ff46/Kabdy_Chemical_2024.pdf",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "A comparative phytochemical profiling of essential oils isolated from three hemp (Cannabis sativa L.) cultivars grown in central-northern Morocco",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S1878818122000548",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from distilled essential oil. Caryophyllene was 41.6% and humulene 14.9% of the oil, with 0.99% alpha-pinene. A second Moroccan study also found Beldiya highest in caryophyllene. Distilled oil can differ from the fresh plant."
+  },
+  {
+    "id": "pink-kush",
+    "name": "Pink Kush",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "alpha-pinene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Comprehensive Profiling of Terpenes and Terpenoids in Different Cannabis Strains Using GC × GC-TOFMS",
+        "url": "https://www.mdpi.com/2297-8739/10/9/500",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from one GC×GC-TOFMS study that reports relative abundance. Caryophyllene was 15.8%, limonene 1.8% and alpha-pinene 0.3% of the signal. Myrcene and humulene values were not visible to us, so the true order may differ."
+  },
+  {
+    "id": "headband",
+    "name": "Headband",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "limonene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 19,
+        "max": 26,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Headband strain, Weedmaps",
+          "url": "https://weedmaps.com/strains/headband",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from the chemical groups in Fischedick 2017. The study places it with OG Kush types that hold about twice as much limonene as myrcene. No amounts for this name were seen."
+  },
+  {
+    "id": "animal-cookies",
+    "name": "Animal Cookies",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "humulene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from the chemical groups in Fischedick 2017. The study groups it with Girl Scout Cookies: caryophyllene leads, and limonene and humulene are about equal. No amounts for this name were seen."
+  },
+  {
+    "id": "dogwalker-og",
+    "name": "Dogwalker OG",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "The phytochemical diversity of commercial Cannabis in the United States",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from a cluster analysis of US lab results. All Dogwalker OG products fell in the cluster high in caryophyllene and limonene. The order inside the cluster can differ from product to product."
+  },
+  {
+    "id": "dutch-treat",
+    "name": "Dutch Treat",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "terpinolene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "The phytochemical diversity of commercial Cannabis in the United States",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from a cluster analysis of US lab results. 85.9% of Dutch Treat products fell in the cluster high in terpinolene, where myrcene comes second. The order can differ from product to product."
+  },
+  {
+    "id": "super-skunk",
+    "name": "Super Skunk",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "pinene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Super Skunk Automatic Grow Report, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/super-skunk-automatic-grow-report-indoor/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "cheese",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "11 Best Indica Strains, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/11-best-indica-strains/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from the breeder's lab-tested grow report. The breeder does not say which form of pinene. The report covers the Automatic version. Another article by the same breeder names caryophyllene, humulene and limonene instead."
+  },
+  {
+    "id": "big-bud",
+    "name": "Big Bud",
+    "aliases": [],
+    "type": "indica",
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "pinene",
+      "myrcene",
+      "ocimene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Big Bud Regular Grow Report, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/big-bud-regular-grow-report-indoor/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "sweet",
+      "skunky",
+      "earthy",
+      "woody"
+    ],
+    "aromaSources": [
+      {
+        "title": "Big Bud Regular Grow Report, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/big-bud-regular-grow-report-indoor/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 25.32,
+        "max": 25.32,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Big Bud Regular Grow Report, Sensi Seeds",
+          "url": "https://sensiseeds.com/en/blog/big-bud-regular-grow-report-indoor/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from the breeder's grow report. The breeder does not say which form of pinene. The THC figure comes from one lab report, not from a range of batches. Type is the breeder's label, not a chemical class."
+  },
+  {
+    "id": "shiva-skunk",
+    "name": "Shiva Skunk",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "pinene"
+    ],
+    "dominantSources": [
+      {
+        "title": "7 skunky strains high in myrcene and pinene, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/blog/7-skunky-strains-high-in-myrcene-and-pinene/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "musky",
+      "citrus",
+      "berry",
+      "sandalwood"
+    ],
+    "aromaSources": [
+      {
+        "title": "Shiva Skunk, Sensi Seeds",
+        "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/shiva-skunk",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from the breeder's description. The breeder does not say which form of pinene."
+  },
+  {
+    "id": "malawi-gold",
+    "name": "Malawi Gold",
+    "aliases": [],
+    "type": "sativa",
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "limonene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Malawi, ACE Seeds",
+        "url": "https://www.aceseeds.org/en/seeds/malawi-regular-seeds/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Malawi Gold weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/malawi-gold",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "woody",
+      "lemon"
+    ],
+    "aromaSources": [
+      {
+        "title": "Malawi, ACE Seeds",
+        "url": "https://www.aceseeds.org/en/seeds/malawi-regular-seeds/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 24,
+        "max": 27,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.08,
+        "max": 0.08,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Malawi, ACE Seeds",
+          "url": "https://www.aceseeds.org/en/seeds/malawi-regular-seeds/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from the breeder's analysis of its Malawi line, which puts myrcene far ahead, with moderate limonene. Caryophyllene leads the heavier terpenes. Leafly also puts myrcene first, but ranks caryophyllene above limonene. Type is the breeder's label, not a chemical class."
+  },
+  {
+    "id": "panama-red",
+    "name": "Panama Red",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "pinene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Panama Red weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/panama-red",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Panama, ACE Seeds",
+        "url": "https://www.aceseeds.org/en/seeds/panama-feminized-seeds/",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 21.47,
+        "max": 21.47,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Panama, ACE Seeds",
+          "url": "https://www.aceseeds.org/en/seeds/panama-feminized-seeds/",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds instead reports terpinolene at almost half of the lighter terpenes in its Panama line. Old landrace names cover many different plants. The THC figure is for the ACE Seeds Panama line."
+  },
+  {
+    "id": "acapulco-gold",
+    "name": "Acapulco Gold",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "myrcene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Acapulco Gold weed strain information, Leafly",
+        "url": "https://www.leafly.ca/strains/acapulco-gold",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "toffee",
+      "earthy",
+      "woody",
+      "spicy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Acapulco Gold strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/acapulco-gold",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). One New Mexico dispensary batch had myrcene first instead."
+  },
+  {
+    "id": "colombian-gold",
+    "name": "Colombian Gold",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "limonene",
+      "myrcene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Colombian Gold weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/colombian-gold",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "skunky",
+      "citrus",
+      "earthy",
+      "pine"
+    ],
+    "aromaSources": [
+      {
+        "title": "The strains that made 420, Weedmaps",
+        "url": "https://weedmaps.com/news/2022/04/the-strains-that-made-420",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Other sources name the same three terpenes in a different order."
+  },
+  {
+    "id": "thai",
+    "name": "Thai",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "myrcene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Thai weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/thai",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Some strain guides describe Thai plants as led by terpinolene. No study of a named Thai landrace with readable terpene amounts was found."
+  },
+  {
+    "id": "maui-wowie",
+    "name": "Maui Wowie",
+    "aliases": [
+      "Maui Waui"
+    ],
+    "type": "sativa",
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "pinene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Maui Wowie weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/maui-wowie",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Maui Wowie strain info and terpene profile, CannMenus",
+        "url": "https://cannmenus.com/strains/maui-wowie",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "pineapple",
+      "tropical",
+      "citrus",
+      "sweet",
+      "pine"
+    ],
+    "aromaSources": [
+      {
+        "title": "Maui Wowie strain, Weedmaps",
+        "url": "https://weedmaps.com/strains/maui-wowie",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. CannMenus, which averages published lab certificates, also puts myrcene first. Type is Leafly's label, not a chemical class."
+  },
+  {
+    "id": "lambs-bread",
+    "name": "Lamb's Bread",
+    "aliases": [
+      "Lamb's Breath"
+    ],
+    "type": "sativa",
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Lamb's Bread weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/lamb-s-bread",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A product listing on the same site puts caryophyllene first. Type is Leafly's label, not a chemical class."
+  },
+  {
+    "id": "cherry-pie",
+    "name": "Cherry Pie",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Cherry Pie, Terp Bros NYC",
+        "url": "https://terpbrosnyc.com/strains/cherry-pie",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cherry Pie strain, Strainpedia",
+        "url": "https://www.strainpedia.com/cherry-pie/",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "sweet",
+      "cherry",
+      "gassy"
+    ],
+    "aromaSources": [
+      {
+        "title": "8 weed strains that taste like dessert, Weedmaps",
+        "url": "https://weedmaps.com/news/2021/02/8-weed-strains-that-taste-like-dessert/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from a dispensary strain page. The order is disputed: Strainpedia puts myrcene first, and one seller puts limonene first. All of them name caryophyllene among the top three."
+  },
+  {
+    "id": "ice-cream-cake",
+    "name": "Ice Cream Cake",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "linalool"
+    ],
+    "dominantSources": [
+      {
+        "title": "Ice Cream Cake weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/ice-cream-cake",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Ice Cream Cake strain review with lab report, Hytiva",
+        "url": "https://www.hytiva.com/strains/hybrid/ice-cream-cake",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "creamy",
+      "cheese",
+      "earthy",
+      "nutty"
+    ],
+    "aromaSources": [
+      {
+        "title": "Ice Cream Cake, Barney's Farm",
+        "url": "https://www.barneysfarm.com/ice-cream-cake-632",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 20.7,
+        "max": 20.7,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Ice Cream Cake strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/ice-cream-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had limonene slightly ahead of caryophyllene. The THC figure comes from one lab report, not from a range of batches."
+  },
+  {
+    "id": "animal-mints",
+    "name": "Animal Mints",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "myrcene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Animal Mints weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/animal-mints",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Animal Mints strain review with lab report, Hytiva",
+        "url": "https://www.hytiva.com/strains/hybrid/animal-mints",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 24,
+        "max": 24,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "Animal Mints strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/animal-mints",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had myrcene first instead. The THC figure comes from one lab report, not from a range of batches."
+  },
+  {
+    "id": "mac",
+    "name": "MAC (Miracle Alien Cookies)",
+    "aliases": [
+      "MAC",
+      "Miracle Alien Cookies"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "limonene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "MAC strain info and terpene profile, CannMenus",
+        "url": "https://cannmenus.com/strains/mac",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 30.1,
+        "max": 30.1,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "sources": [
+        {
+          "title": "MAC strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/miracle-alien-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from CannMenus, which averages published lab certificates. Farnesene, which this site does not cover, came between the two. The number of certificates was not seen. The THC figure comes from one lab report, not from a range of batches."
+  },
+  {
+    "id": "jealousy",
+    "name": "Jealousy",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "linalool"
+    ],
+    "dominantSources": [
+      {
+        "title": "Jealousy strain review with lab report, Hytiva",
+        "url": "https://www.hytiva.com/strains/hybrid/jealousy",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 29.29,
+        "max": 29.29,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.07,
+        "max": 0.07,
+        "unit": "% by weight"
+      },
+      "sources": [
+        {
+          "title": "Jealousy strain review with lab report, Hytiva",
+          "url": "https://www.hytiva.com/strains/hybrid/jealousy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    "notes": "Ranking only, from one lab report on Hytiva. A single batch does not show what other batches contain. The THC figure comes from one lab report, not from a range of batches."
+  },
+  {
+    "id": "nyc-diesel",
+    "name": "NYC Diesel",
+    "aliases": [
+      "New York City Diesel"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "limonene",
+      "beta-caryophyllene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "New York City Diesel, THC Guru",
+        "url": "https://thcguru.com/strains/new-york-city-diesel",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from a strain guide without lab data. Other guides name the same three terpenes, but disagree on details."
+  },
+  {
+    "id": "g13",
+    "name": "G13",
+    "aliases": [
+      "G-13"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "limonene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "G13 weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/g-13",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Other strain databases report a different leading terpene."
+  },
+  {
+    "id": "g13-haze",
+    "name": "G13 Haze",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "G13 Haze weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/g13-haze",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
+  },
+  {
+    "id": "mk-ultra",
+    "name": "MK Ultra",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "limonene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "MK Ultra strain info and terpene profile, CannMenus",
+        "url": "https://cannmenus.com/strains/mk-ultra",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from CannMenus, which averages published lab certificates. Many strain guides put myrcene first and add caryophyllene, whose value we could not see here."
+  },
+  {
+    "id": "lsd",
+    "name": "LSD",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "LSD weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/lsd",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "earthy",
+      "sweet",
+      "musky",
+      "chestnut"
+    ],
+    "aromaSources": [
+      {
+        "title": "LSD, Barney's Farm",
+        "url": "https://www.barneysfarm.com/us/lsd-weed-strain-10",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Some seed shops list pinene or terpinolene among the top three instead."
+  },
+  {
+    "id": "triangle-kush",
+    "name": "Triangle Kush",
+    "aliases": [
+      "Triangle OG",
+      "OG Triangle"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "limonene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Triangle Kush weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/triangle-kush",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "aromas": [
+      "fuel",
+      "earthy",
+      "pine",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Triangle Kush strain, Strainpedia",
+        "url": "https://www.strainpedia.com/triangle-kush/",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Some sellers put caryophyllene first."
+  },
+  {
+    "id": "mimosa",
+    "name": "Mimosa",
+    "aliases": [
+      "Purple Mimosa"
+    ],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "pinene",
+      "beta-caryophyllene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Mimosa weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/mimosa",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. A product listing for Mimosa names limonene and caryophyllene instead."
+  },
+  {
+    "id": "gary-payton",
+    "name": "Gary Payton",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "beta-caryophyllene",
+      "limonene",
+      "linalool"
+    ],
+    "dominantSources": [
+      {
+        "title": "Gary Payton weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/gary-payton",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
+  },
+  {
+    "id": "golden-goat",
+    "name": "Golden Goat",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "terpinolene",
+      "beta-caryophyllene",
+      "myrcene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Golden Goat weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/golden-goat",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
+  },
+  {
+    "id": "critical-mass",
+    "name": "Critical Mass",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": null,
+    "dominantTerpenes": [
+      "myrcene",
+      "beta-caryophyllene",
+      "limonene"
+    ],
+    "dominantSources": [
+      {
+        "title": "Critical Mass weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/critical-mass",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
   }
 ]

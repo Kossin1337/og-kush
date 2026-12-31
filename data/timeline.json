@@ -1,0 +1,1287 @@
+[
+  {
+    "id": "domestication",
+    "era": "Origins and early use",
+    "year": -10000,
+    "yearLabel": "Early Neolithic, about 10,000 to 12,000 years ago",
+    "title": "First domesticated in East Asia",
+    "text": "A study of 110 cannabis genomes points to one domestication in East Asia in the early Neolithic. It challenges the older view that cannabis was first farmed in Central Asia.",
+    "place": null,
+    "strainIds": [
+      "chinese-landrace"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Ren et al. 2021, Science Advances: domestication history of Cannabis from 110 genomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284894",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Nature Asia research highlight (dates domestication to about 10,000 years ago)",
+        "url": "https://www.natureasia.com/en/nmiddleeast/article/10.1038/nmiddleeast.2021.66",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis was first domesticated 12,000 years ago in China, researchers find (SCMP)",
+        "url": "https://www.scmp.com/news/china/article/3141536/cannabis-was-first-domesticated-12000-years-ago-china-researchers-find",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "yanghai-tomb",
+    "era": "Origins and early use",
+    "year": -700,
+    "yearLabel": "About 2,700 years ago",
+    "title": "A tomb holds a store of cannabis",
+    "text": "A grave at Yanghai, near Turpan, held a large, well-preserved store of cannabis. Tests found the gene for the enzyme that makes THC acid; how the plant was used is unknown.",
+    "place": {
+      "name": "Yanghai Tombs, near Turpan, China (pin: Turpan)",
+      "lat": 42.94769,
+      "lon": 89.17886
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Phytochemical and genetic analyses of ancient cannabis from Central Asia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2639026",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "jirzankal-braziers",
+    "era": "Origins and early use",
+    "year": -500,
+    "yearLabel": "About 500 BCE",
+    "title": "Cannabis burned at a mountain cemetery",
+    "text": "Wooden braziers from Jirzankal, high in the Pamirs, carry chemical traces of burned cannabis richer in THC than typical wild plants. It is among the oldest evidence of people inhaling cannabis smoke.",
+    "place": {
+      "name": "Jirzankal Cemetery, Pamirs, China (pin: Tashkurgan)",
+      "lat": 37.77763,
+      "lon": 75.22478
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "The origins of cannabis smoking (Science Advances, 2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561734",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Earliest evidence of cannabis smoking found in China tombs (National Geographic)",
+        "url": "https://www.nationalgeographic.com/culture/article/earliest-evidence-cannabis-marijuana-smoking-china-tombs",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "ethiopia-pipes",
+    "era": "Landraces travel the world",
+    "year": 1320,
+    "yearLabel": "About 1320 (one source says about 1400)",
+    "title": "Cannabis pipes in Ethiopia",
+    "text": "Residue in two ceramic pipe bowls from Lalibela Cave tested positive for cannabis compounds. They are among the earliest physical evidence of cannabis smoking in Africa.",
+    "place": {
+      "name": "Lalibela Cave, former Begemder province, Ethiopia (pin: Gondar)",
+      "lat": 12.6,
+      "lon": 37.46667
+    },
+    "strainIds": [],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "van der Merwe: Cannabis smoking in 13th-14th century Ethiopia, chemical evidence (citation record)",
+        "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110812060.77/machineReadableCitation/EndNote",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis in Ethiopia (Sensi Seeds)",
+        "url": "https://sensiseeds.com/en/blog/cannabis-in-ethiopia",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "hemp-new-spain",
+    "era": "Landraces travel the world",
+    "year": 1530,
+    "yearLabel": "16th century, from about 1530",
+    "title": "Hemp is planted in New Spain",
+    "text": "Spanish settler Pedro Quadrado is credited with the first cannabis crops in what is now Mexico. The aim was fibre for sails and rope, not drug use.",
+    "place": {
+      "name": "Mexico City, Mexico (capital of New Spain; pin only)",
+      "lat": 19.42847,
+      "lon": -99.12766
+    },
+    "strainIds": [
+      "mexican-landrace"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Home Grown: Marijuana and the Origins of Mexico's War on Drugs (UNC Press)",
+        "url": "https://uncpress.org/book/9781469613727/home-grown",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Excerpt: Home Grown by Isaac Campos (UNC Press Blog)",
+        "url": "https://uncpressblog.com/2012/05/14/excerpt-home-grown-by-isaac-campos/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "linnaeus-lamarck",
+    "era": "Landraces travel the world",
+    "year": 1753,
+    "yearLabel": "1753 and 1785",
+    "title": "Cannabis sativa and indica are named",
+    "text": "Linnaeus described one species, Cannabis sativa, in 1753; in 1785 Lamarck named Cannabis indica from plants collected in India. Neither name matches how shops use \"sativa\" and \"indica\" today.",
+    "place": null,
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "A classification of endangered high-THC cannabis domesticates and their wild relatives (PhytoKeys)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148385",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "American law and the species problem in Cannabis (UNODC Bulletin on Narcotics, 1975)",
+        "url": "https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1975-01-01_3_page002.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "oshaughnessy",
+    "era": "Landraces travel the world",
+    "year": 1839,
+    "yearLabel": "1839",
+    "title": "Indian hemp enters Western medicine",
+    "text": "Physician William O'Shaughnessy published his Calcutta trials of ganja preparations. The work brought Indian cannabis to the attention of European doctors.",
+    "place": {
+      "name": "Kolkata (Calcutta), India",
+      "lat": 22.56263,
+      "lon": 88.36304
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "W. B. O'Shaughnessy and the Introduction of Cannabis to Modern Western Medicine",
+        "url": "https://publicdomainreview.org/essay/w-b-o-shaughnessy-and-the-introduction-of-cannabis-to-modern-western-medicine/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "PubMed record: biography of W. B. O'Shaughnessy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26385975/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "ganja-jamaica",
+    "era": "Landraces travel the world",
+    "year": 1845,
+    "yearLabel": "1845 (some accounts say 1850s to 1860s)",
+    "title": "Ganja reaches Jamaica",
+    "text": "Indentured workers from India are generally believed to have brought cannabis, and the word ganja, to Jamaica. Written proof of early use is thin.",
+    "place": {
+      "name": "Kingston, Jamaica (pin only)",
+      "lat": 17.99702,
+      "lon": -76.79358
+    },
+    "strainIds": [
+      "lambs-bread"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Cannabis or alcohol? (UNODC Bulletin on Narcotics, 1972)",
+        "url": "https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1972-01-01_1_page002.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Critique of a study on ganja in Jamaica (UNODC Bulletin on Narcotics, 1985)",
+        "url": "https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1985-01-01_4_page004.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis in Jamaica - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabis_in_Jamaica",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "tax-act-1937",
+    "era": "Landraces travel the world",
+    "year": 1937,
+    "yearLabel": "1937",
+    "title": "US Marihuana Tax Act",
+    "text": "The act took effect on 1 October 1937 and in practice made possessing or selling cannabis a federal crime. Harry Anslinger of the Federal Bureau of Narcotics led the push for it.",
+    "place": {
+      "name": "Washington, DC",
+      "lat": 38.89511,
+      "lon": -77.03637
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Did you know: marijuana (US Customs and Border Protection)",
+        "url": "https://cbp.gov/about/history/did-you-know/marijuana",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Harry Anslinger Saves the World: National Security Imperatives and the 1937 Marihuana Tax Act",
+        "url": "https://www.journals.uchicago.edu/doi/pdfplus/10.1086/702692",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "thc-isolated",
+    "era": "Hippie trail and first breeders",
+    "year": 1964,
+    "yearLabel": "1964",
+    "title": "THC is isolated",
+    "text": "Gaoni and Mechoulam reported the structure of THC, the main intoxicating compound in hashish. The authors later called it the first active cannabis compound to have its structure worked out.",
+    "place": null,
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Isolation, Structure, and Partial Synthesis of an Active Constituent of Hashish",
+        "url": "https://www.jci.org/references/scholar/26954/B7",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Review of early cannabinoid research (Rendiconti Lincei, 2020)",
+        "url": "https://link.springer.com/10.1007/s12210-020-00956-0",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "mississippi-farm",
+    "era": "Hippie trail and first breeders",
+    "year": 1968,
+    "yearLabel": "1968",
+    "title": "The US government grows its own",
+    "text": "The University of Mississippi won the federal contract to grow cannabis for research. The famous \"G13\" escape legend is set here, but no evidence supports it.",
+    "place": {
+      "name": "Oxford, Mississippi",
+      "lat": 34.3665,
+      "lon": -89.51925
+    },
+    "strainIds": [
+      "g13"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Federally Funded Marijuana Turns 50 (University of Mississippi)",
+        "url": "https://olemiss.edu/news/pre-2020/marijuana-project-turns-50/index.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "SeedFinder: G-13 (Unknown or Legendary)",
+        "url": "https://seedfinder.eu/en/strain-info/g-13/unknown-or-legendary",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "hippie-trail",
+    "era": "Hippie trail and first breeders",
+    "year": 1970,
+    "yearLabel": "Late 1960s to 1979",
+    "title": "Seeds travel the hippie trail",
+    "text": "Young travellers brought cannabis seeds home from Afghanistan, Nepal and India to Europe and North America. The Iranian revolution and the Soviet invasion of Afghanistan closed much of the route in 1979.",
+    "place": null,
+    "strainIds": [
+      "afghani",
+      "hindu-kush",
+      "mazar-i-sharif",
+      "nepalese"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "How the Emerald Triangle became a seed bank (Weedmaps News)",
+        "url": "https://weedmaps.com/news/2018/08/how-the-emerald-triangle-became-a-seed-bank/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Don't buy shirts in Herat: down the hippie trail (Big Think)",
+        "url": "https://bigthink.com/strange-maps/644-dont-buy-shirts-in-herat-down-the-hippie-trail",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Kathmandu Post: The garden of Eden",
+        "url": "https://kathmandupost.com/miscellaneous/2018/09/29/the-garden-of-eden",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "thai-sticks",
+    "era": "Hippie trail and first breeders",
+    "year": 1971,
+    "yearLabel": "Early 1970s",
+    "title": "Thai sticks reach America",
+    "text": "US servicemen, then surfers and smugglers, carried bamboo-tied buds from Thailand's Isan region to the United States. A kilo bought for about 3 dollars at the farm could sell for thousands.",
+    "place": {
+      "name": "Isan, Thailand (pin: Nakhon Phanom)",
+      "lat": 17.41081,
+      "lon": 104.77856
+    },
+    "strainIds": [
+      "thai"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Thailand's legendary marijuana (The Diplomat)",
+        "url": "https://thediplomat.com/2018/04/thailands-legendary-marijuana/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "The high life: author on pot smuggling surfers of the 1970s (Phnom Penh Post)",
+        "url": "https://www.phnompenhpost.com/lifestyle/high-life-author-pot-smuggling-surfers-%E2%80%9970s",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "nepal-licences",
+    "era": "Hippie trail and first breeders",
+    "year": 1973,
+    "yearLabel": "July 1973",
+    "title": "Nepal closes its hashish shops",
+    "text": "Under pressure from the United States and the United Nations, Nepal cancelled every licence to grow and sell cannabis. A 1976 act then made it a crime.",
+    "place": {
+      "name": "Kathmandu, Nepal",
+      "lat": 27.70169,
+      "lon": 85.3206
+    },
+    "strainIds": [
+      "nepalese"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Cannabis in Nepal - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabis_in_Nepal",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Current status of cannabis legalization and decriminalization efforts (Substance Abuse and Rehabilitation)",
+        "url": "https://www.tandfonline.com/doi/abs/10.2147/SAR.S466728",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "bonanza-marimbera",
+    "era": "Hippie trail and first breeders",
+    "year": 1974,
+    "yearLabel": "1970s",
+    "title": "Colombia's marijuana boom",
+    "text": "Farmers around the Sierra Nevada de Santa Marta switched from coffee, cotton and bananas to cannabis for US buyers. \"Santa Marta Gold\" became the hallmark of the trade, which collapsed in the early 1980s.",
+    "place": {
+      "name": "Santa Marta, Colombia",
+      "lat": 11.23855,
+      "lon": -74.19427
+    },
+    "strainIds": [
+      "colombian-gold",
+      "colombian-landrace",
+      "punto-rojo"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Marijuana Boom: The Rise and Fall of Colombia's First Drug Paradise (University of California Press)",
+        "url": "https://www.degruyterbrill.com/document/doi/10.1525/9780520974265/html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Marijuana fueled Colombian drug trade before cocaine was king (The Conversation)",
+        "url": "https://theconversation.com/marijuana-fueled-colombian-drug-trade-before-cocaine-was-king-142152",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "paraquat",
+    "era": "Hippie trail and first breeders",
+    "year": 1975,
+    "yearLabel": "Late 1975 to 1978",
+    "title": "Mexico sprays cannabis with paraquat",
+    "text": "A US-backed programme sprayed Mexican fields with the weedkiller, and a 1978 health warning caused panic among smokers. One press account ties the scare to the rise of seedless California sinsemilla.",
+    "place": null,
+    "strainIds": [
+      "mexican-landrace",
+      "acapulco-gold",
+      "oaxacan",
+      "michoacan"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Bulletin on Narcotics 1978: paraquat and the Mexican eradication campaign (UNODC)",
+        "url": "https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1978-01-01_4_page006.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Nation: Panic over Paraquat (TIME)",
+        "url": "https://content.time.com/time/subscriber/article/0,33009,919548,00.html",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabuzz (Portland Mercury)",
+        "url": "https://www.portlandmercury.com/cannabis/cannabuzz-the-week-in-marijuana-13753903/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "dutch-opium-act",
+    "era": "Hippie trail and first breeders",
+    "year": 1976,
+    "yearLabel": "1976",
+    "title": "The Dutch separate soft and hard drugs",
+    "text": "A revised Opium Act put hashish and marijuana in a milder class than hard drugs, which let tolerated coffeeshops grow. Mellow Yellow, usually called the first, had opened in Amsterdam in 1972.",
+    "place": {
+      "name": "Amsterdam, Netherlands",
+      "lat": 52.37403,
+      "lon": 4.88969
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Coffee Shops and Compromise (Erasmus University Rotterdam)",
+        "url": "https://repub.eur.nl/pub/50745/Coffee-Shops-and-Compromise-final.pdf",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "History of Dutch cannabis coffeeshops (Leafly News)",
+        "url": "https://www.leafly.com/news/lifestyle/history-of-dutch-cannabis-coffeeshops",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "skunk-and-haze",
+    "era": "Hippie trail and first breeders",
+    "year": 1977,
+    "yearLabel": "1970s",
+    "title": "California breeds Skunk #1 and Haze",
+    "text": "Around Santa Cruz, growers crossed Afghan plants with Colombian and Mexican ones to make Skunk #1, and tropical lines to make Haze. Who did what is still argued.",
+    "place": {
+      "name": "Santa Cruz County, California (pin: Watsonville)",
+      "lat": 36.91023,
+      "lon": -121.75689
+    },
+    "strainIds": [
+      "skunk-1",
+      "haze",
+      "afghani",
+      "colombian-gold",
+      "acapulco-gold"
+    ],
+    "confidence": "disputed",
+    "sources": [
+      {
+        "title": "Skunk Strain (Good Times, Santa Cruz)",
+        "url": "https://www.goodtimes.sc/skunk-strain/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Sam the Skunkman - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sam_the_Skunkman",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leafly News: Haze marijuana family strains appreciation",
+        "url": "https://www.leafly.com/news/strains-products/haze-marijuana-family-strains-appreciation",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis Now (Haze history)",
+        "url": "https://cannabisnow.com/?p=14345",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "blueberry-1979",
+    "era": "Hippie trail and first breeders",
+    "year": 1979,
+    "yearLabel": "Around 1979",
+    "title": "DJ Short finds Blueberry",
+    "text": "Oregon breeder DJ Short worked Thai and Afghan lines into a plant known for its fruit scent. His family dates the famous selection to about 1979.",
+    "place": {
+      "name": "Eugene, Oregon",
+      "lat": 44.05207,
+      "lon": -123.08675
+    },
+    "strainIds": [
+      "blueberry",
+      "thai",
+      "afghani"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
+        "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Merry Jane (Blueberry history)",
+        "url": "https://merryjane.com/?p=51439",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "seed-bank",
+    "era": "Dutch seed banks",
+    "year": 1984,
+    "yearLabel": "1984 (one source says 1983)",
+    "title": "Nevil Schoenmakers opens the Seed Bank",
+    "text": "His Seed Bank of Holland sold named varieties by post and advertised in High Times. By 1986 it had reportedly reached more than 15,000 US growers.",
+    "place": {
+      "name": "Netherlands (pin: Amsterdam)",
+      "lat": 52.37403,
+      "lon": 4.88969
+    },
+    "strainIds": [
+      "northern-lights",
+      "skunk-1",
+      "haze",
+      "big-bud"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Nevil Schoenmakers - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nevil_Schoenmakers",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Remembering Nevil Schoenmakers (Leafly News)",
+        "url": "https://www.leafly.com/news/industry/remembering-nevil-schoenmakers",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "first-cannabis-cup",
+    "era": "Dutch seed banks",
+    "year": 1988,
+    "yearLabel": "1988",
+    "title": "The first Cannabis Cup",
+    "text": "High Times editor Steven Hager launched the contest in Amsterdam, and Skunk #1 from Cultivator's Choice won. A few later articles give the year as 1987.",
+    "place": {
+      "name": "Amsterdam, Netherlands",
+      "lat": 52.37403,
+      "lon": 4.88969
+    },
+    "strainIds": [
+      "skunk-1"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Cannabis Cup - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabis_Cup",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "1988 Amsterdam High Times Cannabis Cup (winners archive)",
+        "url": "https://cannabiscupwinners.com/blog/1988/11/25/1988-cannabis-cup",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "cheese-uk",
+    "era": "Dutch seed banks",
+    "year": 1989,
+    "yearLabel": "1988 to 1989",
+    "title": "Cheese turns up in England",
+    "text": "One unusually pungent plant from a pack of Skunk #1 seeds was kept as a clone and later spread through the Exodus community in Luton. The story rests on growers' accounts.",
+    "place": {
+      "name": "Luton, England",
+      "lat": 51.87967,
+      "lon": -0.41748
+    },
+    "strainIds": [
+      "cheese",
+      "skunk-1"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "7 Best Cheese Strains: A Cheese Strain Guide",
+        "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",
+        "sourceType": "breeder",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Weedmaps strain page: Exodus Cheese",
+        "url": "https://weedmaps.com/strains/exodus-cheese",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "green-merchant",
+    "era": "Dutch seed banks",
+    "year": 1989,
+    "yearLabel": "October 1989",
+    "title": "Operation Green Merchant",
+    "text": "US agents raided garden and hydroponic shops in 46 states, using advertisers in High Times to build their list. The Dutch Seed Bank was a target, and Sensi Seeds took over its business in 1991.",
+    "place": {
+      "name": "Washington, DC",
+      "lat": 38.89511,
+      "lon": -77.03637
+    },
+    "strainIds": [
+      "northern-lights",
+      "skunk-1"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Operation Green Merchant - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Operation_Green_Merchant",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Drugs: Reefer Madness (Reason, 1990)",
+        "url": "https://reason.com/1990/02/01/reefer-madness1/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Remembering Nevil Schoenmakers (Leafly News)",
+        "url": "https://www.leafly.com/news/industry/remembering-nevil-schoenmakers",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "cb1-cb2",
+    "era": "Dutch seed banks",
+    "year": 1990,
+    "yearLabel": "1990 and 1993",
+    "title": "The body's cannabinoid receptors are found",
+    "text": "Two teams decoded the receptors THC acts on: CB1, found in the brain, in 1990, and CB2, found in immune tissue, in 1993. In between, in 1992, the brain's own cannabinoid, anandamide, was identified.",
+    "place": null,
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Structure of a cannabinoid receptor and functional expression of the cloned cDNA",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2165569/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Molecular characterization of a peripheral receptor for cannabinoids",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7689702/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Isolation and structure of a brain constituent that binds to the cannabinoid receptor",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1470919/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "chemdog-1991",
+    "era": "Chemdog, OG and Diesel years",
+    "year": 1991,
+    "yearLabel": "June 1991",
+    "title": "Chemdog grows from a bag of seeds",
+    "text": "Greg \"Chemdog\" Krzanowski bought a bag around a Grateful Dead show in Indiana, found 13 seeds and grew four in Massachusetts. Other tellings place the purchase in Colorado or Florida.",
+    "place": {
+      "name": "Deer Creek, Indiana (pin: Noblesville)",
+      "lat": 40.04559,
+      "lon": -86.0086
+    },
+    "strainIds": [
+      "chemdog",
+      "chems-sister"
+    ],
+    "confidence": "disputed",
+    "sources": [
+      {
+        "title": "High Times (Chemdog history)",
+        "url": "https://hightimes.com/?p=160919",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leaf Magazines: Cannthropology - Chemdog",
+        "url": "https://leafmagazines.com/culture/cannthropology-chemdog/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Amherst Bulletin (Chemdog / Greg Krzanowski)",
+        "url": "https://amherstbulletin.com/?p=35255",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "og-kush-la",
+    "era": "Chemdog, OG and Diesel years",
+    "year": 1996,
+    "yearLabel": "Mid-1990s",
+    "title": "OG Kush arrives in Los Angeles",
+    "text": "Matt Berger brought cuttings from Florida, and Josh D grew the one that survived. Josh D says he discovered the plant and did not breed it, and its parents remain unknown.",
+    "place": {
+      "name": "Los Angeles, California",
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "strainIds": [
+      "og-kush",
+      "bubba-kush",
+      "triangle-kush"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Leafly News: OG Kush marijuana family strains appreciation",
+        "url": "https://www.leafly.com/news/strains-products/og-kush-marijuana-family-strains-appreciation",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leafly News: Best OG Kush in the US, 25th anniversary",
+        "url": "https://www.leafly.com/news/strains-products/best-og-kush-us-25th-anniversary",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "prop-215",
+    "era": "Chemdog, OG and Diesel years",
+    "year": 1996,
+    "yearLabel": "November 1996",
+    "title": "California legalises medical cannabis",
+    "text": "Voters passed Proposition 215 with about 56 percent of the vote. California was the first US state to legalise medical use.",
+    "place": {
+      "name": "Sacramento, California",
+      "lat": 38.58157,
+      "lon": -121.4944
+    },
+    "strainIds": [
+      "granddaddy-purple",
+      "trainwreck",
+      "og-kush"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "1996 California Proposition 215 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/1996_California_Proposition_215",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Timeline of cannabis laws in the United States - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_cannabis_laws_in_the_United_States",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "sour-diesel-ny",
+    "era": "Chemdog, OG and Diesel years",
+    "year": 1997,
+    "yearLabel": "1990s",
+    "title": "Sour Diesel appears in New York",
+    "text": "The strain is said to be an accidental cross, and nearly every account includes Chemdog 91. The father is disputed, and no breeder's record settles it.",
+    "place": {
+      "name": "New York City",
+      "lat": 40.71427,
+      "lon": -74.00597
+    },
+    "strainIds": [
+      "sour-diesel",
+      "chemdog",
+      "super-skunk"
+    ],
+    "confidence": "disputed",
+    "sources": [
+      {
+        "title": "Newsweed: Origins of Diesel variants",
+        "url": "https://www.newsweed.fr/en/origins-diesel-variants/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leafly News (Sour Diesel)",
+        "url": "https://www.leafly.com/wp-home/?p=98230",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "High Times (Chemdog history)",
+        "url": "https://hightimes.com/?p=160919",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "gsc-cookies",
+    "era": "Cookies era",
+    "year": 2010,
+    "yearLabel": "Late 2000s to about 2012 (accounts vary)",
+    "title": "Girl Scout Cookies launches a brand",
+    "text": "San Francisco's Cookie Fam crossed OG Kush with a plant called F1 Durb. Rapper Berner turned the strain into Cookies, a clothing and cannabis brand founded around 2010.",
+    "place": {
+      "name": "San Francisco, California",
+      "lat": 37.77493,
+      "lon": -122.41942
+    },
+    "strainIds": [
+      "girl-scout-cookies",
+      "og-kush",
+      "durban-poison",
+      "f1-durb"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Leafly News: Strain highlight - Cookie Fam certified GSC",
+        "url": "https://www.leafly.com/news/strains-products/strain-highlight-cookie-fam-certified-gsc",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "High Times (Girl Scout Cookies)",
+        "url": "https://hightimes.com/?p=35629",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "The Breeders Behind Cookies (Culta)",
+        "url": "https://www.culta.com/?p=17200",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "draft-genome",
+    "era": "Cookies era",
+    "year": 2011,
+    "yearLabel": "2011",
+    "title": "The first cannabis genome",
+    "text": "Researchers published a draft genome of Purple Kush and compared it with hemp. The drug plant had a working THC-acid gene where hemp had the CBD-acid version.",
+    "place": null,
+    "strainIds": [
+      "purple-kush"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "The draft genome and transcriptome of Cannabis sativa",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3359589",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "rif-hybrids",
+    "era": "Cookies era",
+    "year": 2013,
+    "yearLabel": "2013",
+    "title": "Hybrids displace Morocco's old kif",
+    "text": "Field visits in the Rif found that imported hybrids, which need irrigation, had largely replaced the rain-fed local variety. Growers said the hybrids gave three to five times more hashish.",
+    "place": {
+      "name": "Rif mountains, Morocco (pin: Chefchaouen)",
+      "lat": 35.16878,
+      "lon": -5.2636
+    },
+    "strainIds": [
+      "moroccan-beldiya"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Hashish Revival in Morocco",
+        "url": "https://hal.archives-ouvertes.fr/hal-01048576",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis and Cannabinoid Research review on Moroccan cannabis (PMC9587784)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9587784",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "The new Moroccan hashish (Geopium, Pierre-Arnaud Chouvy)",
+        "url": "https://www.geopium.org/the-new-moroccan-hashish/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Geopium: hybrid yields in the Rif",
+        "url": "https://www.geopium.org/?p=2116",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "uruguay",
+    "era": "Cookies era",
+    "year": 2013,
+    "yearLabel": "December 2013",
+    "title": "Uruguay legalises cannabis nationwide",
+    "text": "President Jose Mujica signed the first national law to legalise and regulate recreational cannabis.",
+    "place": {
+      "name": "Montevideo, Uruguay",
+      "lat": -34.90328,
+      "lon": -56.18816
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Marijuana, made in Uruguay (Wilson Center)",
+        "url": "https://wilsoncenter.org/blog-post/marijuana-made-uruguay",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Study of Uruguay's cannabis regulation (PMC5505872)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5505872",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "colorado-sales",
+    "era": "Legal markets and genomes",
+    "year": 2014,
+    "yearLabel": "1 January 2014",
+    "title": "Colorado opens the first legal shops",
+    "text": "Licensed stores began selling cannabis to any adult, after voters passed Amendment 64 in 2012.",
+    "place": {
+      "name": "Denver, Colorado",
+      "lat": 39.73915,
+      "lon": -104.9847
+    },
+    "strainIds": [
+      "girl-scout-cookies",
+      "gorilla-glue-4"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Legal marijuana sales in Colorado begin Jan. 1 (PBS NewsHour)",
+        "url": "https://www.pbs.org/newshour/politics/legal-marijuana-sales-in-colorado-begin-jan-1",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "2012 Colorado Amendment 64 - Wikipedia",
+        "url": "https://wikipedia.com/wiki/Amendment_64",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "sherbet-gelato",
+    "era": "Legal markets and genomes",
+    "year": 2014,
+    "yearLabel": "Around 2014 onward",
+    "title": "Sherbet and Gelato start the dessert wave",
+    "text": "Bay Area breeder Sherbinski says Sunset Sherbet began as an accident, then crossed it with a GSC cut to make Gelato. Both strains trace back to GSC.",
+    "place": {
+      "name": "San Francisco, California",
+      "lat": 37.77493,
+      "lon": -122.41942
+    },
+    "strainIds": [
+      "sunset-sherbet",
+      "gelato",
+      "girl-scout-cookies",
+      "pink-panties"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "GreenState: Gelato strain",
+        "url": "https://greenstate.com/lifestyle/gelato-strain",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Bacio Gelato: Sunset Sherbet x Thin Mint GSC (Cannabis Business Times)",
+        "url": "https://www.cannabisbusinesstimes.com/nutrition-plant-health/fertigation/article/15694253/bacio-gelato-sunset-sherbet-x-thin-mint-gsc",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leafly strain page: Sunset Sherbert",
+        "url": "https://leafly.com/hybrid/sunset-sherbert",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "epidiolex",
+    "era": "Legal markets and genomes",
+    "year": 2018,
+    "yearLabel": "June 2018",
+    "title": "The US approves a cannabis-derived medicine",
+    "text": "The FDA approved Epidiolex, a purified CBD medicine, for seizures in two rare forms of epilepsy. It was the first approved US drug made from the plant itself.",
+    "place": {
+      "name": "Washington, DC",
+      "lat": 38.89511,
+      "lon": -77.03637
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "FDA Approves First Drug Derived from Marijuana (NIDA, Nora's Blog)",
+        "url": "https://drugabuse.gov/about-nida/noras-blog/2018/07/fda-approves-first-drug-derived-marijuana",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "canada",
+    "era": "Legal markets and genomes",
+    "year": 2018,
+    "yearLabel": "17 October 2018",
+    "title": "Canada legalises recreational cannabis",
+    "text": "The Cannabis Act made Canada the second country to legalise nationwide.",
+    "place": {
+      "name": "Ottawa, Canada",
+      "lat": 45.41117,
+      "lon": -75.69812
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Canada prepares to become the second country to legalise cannabis (Mail & Guardian)",
+        "url": "https://mg.co.za/?p=41748",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Canada legalized cannabis following Uruguay's lead (Portland Mercury)",
+        "url": "https://www.portlandmercury.com/cannabis/canada-legalized-cannabis-following-uruguays-lead-20927010/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "runtz-2020",
+    "era": "Legal markets and genomes",
+    "year": 2020,
+    "yearLabel": "2020",
+    "title": "Runtz is Strain of the Year",
+    "text": "Leafly gave its yearly title to Runtz, a cross of Zkittlez and Gelato. Which Gelato cut went into it has never been made clear.",
+    "place": {
+      "name": "Los Angeles, California",
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "strainIds": [
+      "runtz",
+      "zkittlez",
+      "gelato"
+    ],
+    "confidence": "widely-reported",
+    "sources": [
+      {
+        "title": "Weedmaps News: Where did Runtz strains come from",
+        "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Leafly News: Runtz is the 2020 Leafly Strain of the Year",
+        "url": "https://www.leafly.com/news/strains-products/runtz-2020-leafly-strain-of-the-year",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "thailand",
+    "era": "Legal markets and genomes",
+    "year": 2022,
+    "yearLabel": "June 2022 (tightened June 2025)",
+    "title": "Thailand opens, then tightens",
+    "text": "Thailand was the first Asian country to take cannabis off its narcotics list. In June 2025 it limited sales of flower to buyers with a prescription.",
+    "place": {
+      "name": "Bangkok, Thailand",
+      "lat": 13.75398,
+      "lon": 100.50144
+    },
+    "strainIds": [
+      "thai"
+    ],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Thailand removes cannabis from the narcotics list (Tilleke & Gibbins)",
+        "url": "https://www.tilleke.com/insights/thailand-removes-cannabis-from-the-narcotics-list-whats-next-for-the-industry/2/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Thailand's legal reversal on cannabis: restriction to medical use only (Legal 500)",
+        "url": "https://www.legal500.com/developments/thought-leadership/thailands-legal-reversal-on-cannabis-restriction-to-medical-use-only",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "pangenome",
+    "era": "Legal markets and genomes",
+    "year": 2025,
+    "yearLabel": "May 2025",
+    "title": "A map of 193 cannabis genomes",
+    "text": "A team led by the Salk Institute compared 193 genomes from 144 plants, 181 of them new. Only about 23 percent of genes appeared in every genome, and the authors expect wild relatives still to be found in Asia.",
+    "place": {
+      "name": "Salk Institute, La Jolla, California",
+      "lat": 32.84727,
+      "lon": -117.2742
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Domesticated cannabinoid synthases amid a wild mosaic cannabis pangenome (Nature)",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12286863/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis pangenome reveals potential for medicinal and industrial use (Salk Institute)",
+        "url": "https://www.salk.edu/news-release/cannabis-pangenome-reveals-potential-for-medicinal-and-industrial-use/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "us-rescheduling",
+    "era": "Legal markets and genomes",
+    "year": 2026,
+    "yearLabel": "April 2026",
+    "title": "The US moves medical cannabis to Schedule III",
+    "text": "A federal order moved FDA-approved and state-licensed medical cannabis products out of Schedule I. Recreational cannabis was not covered, and a wider change was still under review in September 2026.",
+    "place": {
+      "name": "Washington, DC",
+      "lat": 38.89511,
+      "lon": -77.03637
+    },
+    "strainIds": [],
+    "confidence": "documented",
+    "sources": [
+      {
+        "title": "Federal Register, 28 April 2026: Schedule III placement (2026-08176)",
+        "url": "https://govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Post-DEA hearing, broader marijuana rescheduling questions remain (Morgan Lewis, September 2026)",
+        "url": "https://www.morganlewis.com/de/pubs/2026/09/high-time-for-a-change-post-dea-hearing-broader-marijuana-rescheduling-questions-remain",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  }
+]

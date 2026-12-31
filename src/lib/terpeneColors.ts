@@ -14,6 +14,10 @@ export const TERPENE_COLORS: Record<string, string> = {
   bisabolol: '#e9a6b8',
   nerolidol: '#5a6fd6',
   guaiol: '#6d7f3a',
+  geraniol: '#b8357a',
+  eucalyptol: '#2fa89a',
+  borneol: '#8d99ae',
+  camphene: '#9c8f1f',
 }
 
 export const FALLBACK_TERPENE_COLOR = '#7b8a80'

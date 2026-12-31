@@ -61,6 +61,15 @@
         "paperIds": [
           "ntp-2010-myrcene-tr557"
         ]
+      },
+      {
+        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit.",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "mcdougall-2022-myrcene-arthritis",
+          "alayoubi-2025-myrcene-neuropathic",
+          "schwarz-2025-terpene-blends"
+        ]
       }
     ],
     "sources": [
@@ -114,6 +123,13 @@
         ]
       },
       {
+        "claim": "In 43 women with early breast cancer, limonene taken for two to six weeks built up in breast tissue. There was no placebo group, and no benefit to patients was shown.",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "miller-2013-limonene-breast"
+        ]
+      },
+      {
         "claim": "Did not reduce anxiety-like behaviour in mice; higher doses looked slightly anxiogenic.",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -140,6 +156,20 @@
         "evidenceLevel": "observational",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
+        ]
+      },
+      {
+        "claim": "Eased THC-related attention problems in rats only at the lower THC dose.",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "moore-2026-pinene-limonene-attention"
+        ]
+      },
+      {
+        "claim": "Safety signal: high oral doses caused kidney tumours in male rats, but not in female rats or male mice. The cause is thought to be specific to male rats.",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "ntp-1990-limonene-tr347"
         ]
       }
     ],
@@ -214,10 +244,24 @@
         ]
       },
       {
+        "claim": "In 66 people with Helicobacter pylori, it did not clear the infection, but nausea and stomach pain improved more than with placebo.",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "shim-2019-bcp-hpylori"
+        ]
+      },
+      {
         "claim": "Regular users reported more pain and negative effects, not fewer, with products classed as caryophyllene-dominant.",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
+        ]
+      },
+      {
+        "claim": "One lab reported synergy with THC at the CB2 receptor in frog egg cells. We found no independent confirmation.",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "raz-2026-cb1-cb2-synergy"
         ]
       }
     ],
@@ -275,6 +319,13 @@
         ]
       },
       {
+        "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate.",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "hoferl-2006-linalool-stress"
+        ]
+      },
+      {
         "claim": "Linalool odor reduced anxiety-like behaviour in mice, but not in mice unable to smell.",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -294,6 +345,13 @@
         "evidenceLevel": "observational",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
+        ]
+      },
+      {
+        "claim": "Safety signal, disputed: three boys developed breast tissue while using products with lavender or tea tree oil. It went away after they stopped.",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "henley-2007-gynecomastia"
         ]
       }
     ],
@@ -349,6 +407,20 @@
         ]
       },
       {
+        "claim": "When inhaled by volunteers, about 60% was taken up by the body, and irritation rose with the dose.",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "falk-1990-pinene-uptake"
+        ]
+      },
+      {
+        "claim": "In 13 students, its smell lowered heart rate compared with plain air. Anxiety was not measured.",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "ikei-2016-pinene-hrv"
+        ]
+      },
+      {
         "claim": "Improved maze performance in mice with drug-induced memory loss.",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -375,6 +447,13 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "ntp-2026-alpha-pinene-tr606"
+        ]
+      },
+      {
+        "claim": "Made THC-related attention problems in rats worse or better, depending on the dose.",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "moore-2026-pinene-limonene-attention"
         ]
       }
     ],
@@ -560,6 +639,13 @@
         "paperIds": [
           "ito-2013-terpinolene"
         ]
+      },
+      {
+        "claim": "The only compound consistently linked to how 91 cannabis samples smelled: citrus and chemical notes. This says nothing about effects.",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "isaacson-2025-aroma-lexicon"
+        ]
       }
     ],
     "sources": [
@@ -610,6 +696,13 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "sousa-2023-ocimene"
+        ]
+      },
+      {
+        "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "raz-2026-cb1-cb2-synergy"
         ]
       }
     ],
@@ -710,6 +803,13 @@
         "paperIds": [
           "goel-2016-nerolidol"
         ]
+      },
+      {
+        "claim": "Weakened natural cannabinoid signalling in cultured nerve cells, the opposite of a boost.",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "dvorakova-2022-neurons"
+        ]
       }
     ],
     "sources": [
@@ -793,11 +893,25 @@
     ],
     "evidence": [
       {
+        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a geraniol supplement and 17% to placebo.",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "ricci-2022-geraniol-ibs"
+        ]
+      },
+      {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
           "schwarz-2024-terpenes-pain"
+        ]
+      },
+      {
+        "claim": "Safety signal: up to 8% of dermatitis patients reacted to oxidized geraniol in skin patch tests.",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "hagvall-2018-oxidized-geraniol"
         ]
       }
     ],
@@ -818,6 +932,147 @@
         "title": "Geraniol (aroma) - FlavorDB2",
         "url": "https://cosylab.iiitd.edu.in/flavordb2/molecules_details?id=637566",
         "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "eucalyptol",
+    "name": "Eucalyptol",
+    "class": "monoterpenoid ether",
+    "formula": "C10H18O",
+    "smiles": "C[C@@]12CC[C@@H](CC1)C(C)(C)O2",
+    "aroma": [
+      "camphor",
+      "eucalyptus",
+      "cooling"
+    ],
+    "boilingPointC": 176,
+    "alsoFoundIn": [
+      "eucalyptus",
+      "bay",
+      "tea tree",
+      "rosemary",
+      "sage"
+    ],
+    "evidence": [
+      {
+        "claim": "In people with COPD or asthma, 600 mg a day taken on top of normal treatment reduced flare-ups or steroid use. These trials did not involve cannabis.",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "worth-2009-cineole-copd",
+          "juergens-2003-cineole-asthma"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "ChEBI: 1,8-cineole (SMILES, formula)",
+        "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:27961",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Eucalyptol - TCI (boiling point)",
+        "url": "https://www.tcichemicals.com/US/en/p/C0934",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "1,8-Cineole - Wikipedia (aroma)",
+        "url": "https://en.wikipedia.org/wiki/1,8-cineole",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Eucalyptol - WikiDoc (occurrence)",
+        "url": "https://www.wikidoc.org/index.php/Eucalyptol",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "borneol",
+    "name": "Borneol",
+    "class": "monoterpenoid alcohol",
+    "formula": "C10H18O",
+    "smiles": "O[C@H]1C[C@H]2CC[C@]1(C)C2(C)C",
+    "aroma": [
+      "camphor",
+      "pine",
+      "woody",
+      "earthy"
+    ],
+    "boilingPointC": null,
+    "alsoFoundIn": [
+      "camphor tree",
+      "Blumea balsamifera"
+    ],
+    "evidence": [
+      {
+        "claim": "On the skin, it relieved pain after surgery better than placebo in about 120 patients. This is not evidence for inhaled borneol.",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "wang-2017-borneol-analgesia"
+        ]
+      },
+      {
+        "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "raz-2026-cb1-cb2-synergy"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Borneol - Wikipedia mirror (SMILES, occurrence)",
+        "url": "https://wikiwand.com/en/Borneol",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "camphene",
+    "name": "Camphene",
+    "class": "monoterpene",
+    "formula": "C10H16",
+    "smiles": "CC1(C)C(C2CCC1C2)=C",
+    "aroma": [
+      "camphor",
+      "turpentine",
+      "woody"
+    ],
+    "boilingPointC": 159,
+    "alsoFoundIn": [
+      "cypress",
+      "ginger",
+      "valerian",
+      "citronella",
+      "neroli"
+    ],
+    "evidence": [
+      {
+        "claim": "Lowered cholesterol and triglycerides in rats with high blood fats. Our search found no human studies.",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "vallianou-2011-camphene-lipids"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Camphene - WikiDoc (SMILES)",
+        "url": "https://wikidoc.org/index.php/Camphene",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Camphene - Wikipedia (boiling point, occurrence)",
+        "url": "https://en.wikipedia.org/wiki/Camphene",
+        "sourceType": "press",
         "verification": "search-snippet"
       }
     ]

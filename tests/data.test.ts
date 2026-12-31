@@ -105,7 +105,12 @@ describe('research data follows docs/research/DATA-CONTRACT.md', () => {
   it('all sources are well formed', () => {
     const all = [
       ...terpenes.flatMap((t) => t.sources),
-      ...strains.flatMap((s) => s.dominantSources ?? []),
+      ...strains.flatMap((s) => [
+        ...(s.dominantSources ?? []),
+        ...(s.aromaSources ?? []),
+        ...(s.terpeneProfile?.sources ?? []),
+        ...(s.cannabinoids?.sources ?? []),
+      ]),
       ...lineage.nodes.flatMap((n) => n.sources),
       ...lineage.edges.flatMap((e) => e.sources),
     ]
