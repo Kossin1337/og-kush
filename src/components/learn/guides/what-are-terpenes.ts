@@ -50,7 +50,7 @@ export const whatAreTerpenes: Guide = {
               cites: ['fischedick-2017'],
             },
             {
-              text: 'The mix does not last. In a storage study, terpenes fell quickly under every condition tested, and whole flowers kept at 4 °C held up best.',
+              text: 'The mix does not last. In a storage study, terpenes fell over a year under every condition tested, and whole flowers kept at 4 °C held up best.',
               cites: ['milay-2020-storage'],
             },
           ],

@@ -48,7 +48,7 @@ export const readATerpeneProfile: Guide = {
           type: 'text',
           items: [
             {
-              text: 'A profile describes the flower on the day it was tested. In storage, terpenes fell quickly under every condition one study tried.',
+              text: 'A profile describes the flower on the day it was tested. In storage, terpenes fell over a year under every condition one study tried.',
               cites: ['milay-2020-storage'],
             },
             {
@@ -78,7 +78,7 @@ export const readATerpeneProfile: Guide = {
           items: [
             { note: 'We never turn a strain’s terpene profile into an expected effect. Strain pages show the chemistry and stop there.' },
             {
-              text: 'When volunteers rated blinded cannabis at home, a pleasant smell went with pleasant effects. Terpene content did not.',
+              text: 'When volunteers rated blinded cannabis, a pleasant smell went with pleasant effects. Terpene content did not. At least two of the authors worked with a company that sells terpenes.',
               cites: ['plumb-2022-nose-knows'],
             },
             {

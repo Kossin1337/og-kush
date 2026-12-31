@@ -54,41 +54,6 @@ export const SUBJECT_NOTE: Record<Subject, string> = {
   chemistry: 'Measures of what is in the plant or its vapour. Nobody was given anything.',
 }
 
-/**
- * "Review" describes a method, not who was studied, so each review is sorted by hand from its entry in
- * data/papers.json: true when it collected studies in people. A review missing from this list is treated as
- * not human evidence, and a test asks for it to be added.
- */
-export const REVIEW_COLLECTED_HUMAN_STUDIES: Readonly<Record<string, boolean>> = {
-  'aminilari-2022-sleep': true,
-  'asbridge-2012-collision': true,
-  'ates-2026-cochrane-neuropathic': true,
-  'cogan-2026-entourage-clinical': true,
-  'dold-2023-silexan-meta': true,
-  'donelli-2019-lavender-meta': true,
-  'filippini-2022-cochrane-ms': true,
-  'gobbi-2019-adolescent': true,
-  'han-2024-cbd-anxiety': true,
-  'hindley-2020-thc-symptoms': true,
-  'leung-2020-cud': true,
-  'lo-2025-pregnancy': true,
-  'mccartney-2021-impairment': true,
-  'nachnani-2024-interactions': true,
-  'petrilli-2022-potency': true,
-  'smith-2015-cochrane-cinv': true,
-  'solmi-2023-umbrella': true,
-  'sorensen-2017-chs': true,
-  'storck-2025-cardiovascular': true,
-  'wang-2021-chronic-pain': true,
-  'wilson-2026-mental-health': true,
-  'andre-2024-entourage-review': false,
-  'dalavaye-2024-humulene-review': false,
-  'donzelli-2026-entourage-sr': false,
-  'eddin-2022-bisabolol-review': false,
-  'russo-2011-taming-thc': false,
-  'surendran-2021-myrcene-review': false,
-}
-
 const SUBJECT_BY_LEVEL: Record<EvidenceLevel, Subject> = {
   rct: 'people',
   observational: 'people',
@@ -99,8 +64,9 @@ const SUBJECT_BY_LEVEL: Record<EvidenceLevel, Subject> = {
   chemistry: 'chemistry',
 }
 
-export const subjectOf = ({ id, evidenceLevel }: Pick<Paper, 'id' | 'evidenceLevel'>): Subject =>
-  REVIEW_COLLECTED_HUMAN_STUDIES[id] ? 'people' : SUBJECT_BY_LEVEL[evidenceLevel]
+/** "Review" describes a method, not who was studied, so a review counts as human evidence only when the data says so. */
+export const subjectOf = ({ evidenceLevel, reviewCovers }: Pick<Paper, 'evidenceLevel' | 'reviewCovers'>): Subject =>
+  SUBJECT_BY_LEVEL[evidenceLevel] === 'reviews' && reviewCovers === 'people' ? 'people' : SUBJECT_BY_LEVEL[evidenceLevel]
 
 /* ---------- Library entries ---------- */
 

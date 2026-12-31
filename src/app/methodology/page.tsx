@@ -139,9 +139,10 @@ export default function MethodologyPage() {
             <li>
               <h3>Check it again</h3>
               <p>
-                A second, independent check on {longDate(SECOND_CHECK.date)} covered the {SECOND_CHECK.papers} papers we
-                had then and corrected {SECOND_CHECK.corrected} entries.
-                {later > 0 && ` The ${later} papers added since have been checked once.`}
+                A separate pass on {longDate(SECOND_CHECK.date)} tried to disprove {SECOND_CHECK.papers} papers and
+                corrected {SECOND_CHECK.corrected} entries.
+                {later > 0 && ` The ${later} papers added since have been checked once.`} Strain measurements, the
+                timeline and family links went through the same kind of pass.
               </p>
             </li>
             <li>

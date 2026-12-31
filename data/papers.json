@@ -131,6 +131,7 @@
     "pmid": "36717399",
     "url": "https://pubmed.ncbi.nlm.nih.gov/36717399/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [
       "linalool"
     ],
@@ -151,6 +152,7 @@
     "pmid": "31655395",
     "url": "https://pubmed.ncbi.nlm.nih.gov/31655395/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [
       "linalool"
     ],
@@ -235,6 +237,7 @@
     "pmid": "34350208",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34350208/",
     "evidenceLevel": "review",
+    "reviewCovers": "mixed",
     "terpenes": [
       "myrcene"
     ],
@@ -521,6 +524,7 @@
     "pmid": "21749363",
     "url": "https://pubmed.ncbi.nlm.nih.gov/21749363/",
     "evidenceLevel": "review",
+    "reviewCovers": "mixed",
     "terpenes": [
       "limonene",
       "linalool",
@@ -543,6 +547,7 @@
     "pmid": "39598452",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870048/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": null,
     "terpenes": [
       "myrcene"
     ],
@@ -564,6 +569,7 @@
     "pmid": "43158917",
     "url": "https://pubmed.ncbi.nlm.nih.gov/43158917/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "animals-and-cells",
     "terpenes": [],
     "finding": "A PRISMA 2020 review of 24 preclinical studies (January 2015 to March 2026) found the evidence for a general entourage effect limited, preclinical and inconsistent. Only one study formally quantified interactions.",
     "limitations": "Human clinical studies were outside its scope, so it says nothing about human trials such as Spindle 2024. Covers cannabis compounds broadly, not only terpenes.",
@@ -582,6 +588,7 @@
     "pmid": "43118348",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836476/",
     "evidenceLevel": "review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "Reviewing randomized, blinded human trials indexed since 2019, the author found some with no clear entourage effect and others with worse outcomes. The evidence does not allow an entourage benefit to be assumed for any given product.",
     "limitations": "Single-author critical review covering CBD as well as terpenes. The author also says a benefit cannot be dismissed.",
@@ -826,6 +833,7 @@
     "pmid": "38626911",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11254484/",
     "evidenceLevel": "review",
+    "reviewCovers": "animals-and-cells",
     "terpenes": [
       "humulene"
     ],
@@ -887,6 +895,7 @@
     "pmid": "35405982",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002489/",
     "evidenceLevel": "review",
+    "reviewCovers": "mixed",
     "terpenes": [
       "bisabolol"
     ],
@@ -1017,7 +1026,7 @@
       "nerolidol"
     ],
     "finding": "NULL RESULT. In cultured nerve cells, four of five terpenoids had no notable effect on CB1 signalling. The fifth, nerolidol, weakened the body's own cannabinoid signalling, and not by blocking CB1.",
-    "limitations": "Cultured neurons only. The search excerpts did not state the species the cells came from.",
+    "limitations": "Cultured hippocampal and sensory neurons only. The search excerpts did not state the species the cells came from.",
     "verification": "search-snippet",
     "topics": [
       "entourage"
@@ -1026,7 +1035,7 @@
   {
     "id": "raz-2026-cb1-cb2-synergy",
     "title": "Synergistic and additive terpene-THC interactions in cannabinoid CB1 and CB2 receptors",
-    "authors": "Raz N, et al.",
+    "authors": "Raz N, Eyal AM, Fahoum-Khalefa N, Tauber M, Schurr N, Ben-Chaim Y",
     "year": 2026,
     "journal": "Biochemical Pharmacology",
     "doi": "10.1016/j.bcp.2026.118185",
@@ -1042,7 +1051,7 @@
       "linalool"
     ],
     "finding": "SUPPORTS ENTOURAGE. In frog egg cells, several terpenes including borneol, limonene, alpha-pinene and ocimene acted in synergy with THC at CB1. Beta-caryophyllene and linalool did so at CB2.",
-    "limitations": "Follow-up from the same lab as Raz 2023, in the same artificial cell system. We found no independent replication, and other labs saw no such effect.",
+    "limitations": "Follow-up from the same lab as Raz 2023, in the same artificial cell system. A cannabis company, Bazelet, says it initiated the work and that its researchers are co-authors. We found no independent replication, and other labs saw no such effect.",
     "verification": "search-snippet",
     "topics": [
       "entourage"
@@ -1061,8 +1070,8 @@
     "terpenes": [
       "limonene"
     ],
-    "finding": "SAFETY. Oral d-limonene (75 or 150 mg/kg) gave clear evidence of kidney tumours in male rats, but no evidence of cancer in female rats or male mice.",
-    "limitations": "The tumours are linked to a protein specific to male rats (alpha-2u-globulin), so relevance to people is doubtful, though one review notes inconsistencies in that explanation. The excerpts did not show the result for female mice.",
+    "finding": "SAFETY. Oral d-limonene (75 or 150 mg/kg) gave clear evidence of kidney tumours in male rats, but no evidence of cancer in female rats or in mice of either sex.",
+    "limitations": "The tumours are linked to a protein specific to male rats (alpha-2u-globulin), so relevance to people is doubtful, though one review notes inconsistencies in that explanation.",
     "verification": "search-snippet",
     "topics": [
       "safety"
@@ -1081,7 +1090,7 @@
     "terpenes": [
       "geraniol"
     ],
-    "finding": "SAFETY. Among 1,476 dermatitis patients, 1% reacted to pure geraniol, 3% to 6% oxidized geraniol and 8% to 11% oxidized geraniol.",
+    "finding": "SAFETY. Among 1,476 dermatitis patients, 1% reacted to pure geraniol. For oxidized geraniol it was 3% at the lower test strength and 8% at the higher one.",
     "limitations": "Dermatology patients, so rates in the general public are likely lower. Skin contact only.",
     "verification": "search-snippet",
     "topics": [
@@ -1100,7 +1109,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Mapped 28 major compounds in 35 coffee-shop samples (18 sold as Amnesia, 17 as White Widow) and three pharmacy samples. Chemistry could sort them into groups, which supports classing cannabis by \"chemovar\" rather than by strain name.",
-    "limitations": "Only two street names and 38 samples.",
+    "limitations": "Only two street names and 38 samples. The two names did separate chemically here, though coffee-shop samples varied a lot.",
     "verification": "search-snippet",
     "topics": [
       "labels",
@@ -1179,12 +1188,12 @@
     "year": 2019,
     "journal": "Journal of Cannabis Research",
     "doi": "10.1186/s42238-019-0001-1",
-    "pmid": null,
+    "pmid": "33526091",
     "url": "https://doi.org/10.1186/s42238-019-0001-1",
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "DNA tests on 122 dispensary samples of 30 strains found samples sold under the same name that were not genetically alike. No consistent genetic split matched the sativa and indica labels.",
-    "limitations": "Samples came from only three US states, with ten genetic markers. A secondary report says 27 of the 30 strains had at least one mismatch; we did not see that count in the paper itself.",
+    "limitations": "Samples came from only three US states, with ten genetic markers. Most strains had at least one mismatch, but secondary reports differ on the count (26 or 27 of 30). Many looked consistent once clear outliers were set aside.",
     "verification": "search-snippet",
     "topics": [
       "labels",
@@ -1254,12 +1263,12 @@
     "year": 2020,
     "journal": "Frontiers in Plant Science",
     "doi": "10.3389/fpls.2020.583605",
-    "pmid": null,
+    "pmid": "33178249",
     "url": "https://doi.org/10.3389/fpls.2020.583605",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Terpenes fell quickly under every storage condition tested. Keeping whole flowers, or an olive-oil extract, at 4 °C preserved the plant's chemistry best. Grinding was among the least favourable conditions.",
-    "limitations": "Laboratory storage study. The excerpts did not show how many varieties were tested.",
+    "finding": "Terpenes fell over a year under every storage condition tested. Keeping whole flowers, or an olive-oil extract, at 4 °C preserved the plant's chemistry best. Grinding and freezing below -20 °C were among the least favourable for terpenes.",
+    "limitations": "Laboratory storage in the dark. The excerpts did not show how many varieties were tested.",
     "verification": "search-snippet",
     "topics": [
       "chemistry"
@@ -1296,7 +1305,7 @@
     "url": "https://diverdi.colostate.edu/C442/references/analysis/GC/j_nat_prod_1996_v59_p49.pdf",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Air-dried buds lost about 31% of their volatile oil after one week, 45% after one month and 55% after three months. The same compounds remained, in changed amounts.",
+    "finding": "Air-dried buds lost about 31% of their volatile oil after one week, 45% after one month and 55% after three months. The lighter monoterpenes fell from about 92% to 62% of the oil.",
     "limitations": "Often misquoted as \"terpene loss\": the percentages describe total volatile oil, and one later review disputes the terpene reading.",
     "verification": "search-snippet",
     "topics": [
@@ -1333,7 +1342,7 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/21653452/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Cannabinoid patterns in 157 plant collections supported splitting cannabis into two species, sativa and indica.",
+    "finding": "Genetic markers in 157 plant collections, with cannabinoids measured in 96 of them, supported splitting cannabis into two species, sativa and indica.",
     "limitations": "About botanical collections, not shop labels. Later genetic studies of commercial strains found no consistent split (Sawler 2015, Schwabe 2019, Watts 2021), and the question is still debated.",
     "verification": "search-snippet",
     "topics": [
@@ -1428,8 +1437,8 @@
     "url": "https://doi.org/10.3390/psychoactives1020008",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "Volunteers rated blinded cannabis samples. A pleasant smell went with pleasant effects; terpene content, THC content and THC dose did not.",
-    "limitations": "A correlation: liking the smell may shape the experience. Excerpts disagree on the numbers (276 volunteers in one, 278 samples in another), so check the paper.",
+    "finding": "Volunteers (276 in one report) rated blinded cannabis samples from a growers' competition. A pleasant smell went with pleasant effects; terpene content, THC content and THC dose did not.",
+    "limitations": "A correlation from an online survey: liking the smell may shape the experience. At least two authors, including the first, had roles at True Terpenes, a company that sells terpenes and promoted the result.",
     "verification": "search-snippet",
     "topics": [
       "aroma",
@@ -1467,6 +1476,7 @@
     "pmid": "34497047",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34497047/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "In 32 trials with 5,174 adults, non-inhaled medical cannabis or cannabinoids gave a small to very small improvement in chronic pain, physical function and sleep. The certainty of the evidence was moderate to high.",
     "limitations": "Slightly more short-term cognitive problems, vomiting and drowsiness. Says little about smoked or vaporized flower.",
@@ -1487,6 +1497,7 @@
     "pmid": "41548880",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41548880/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "NULL RESULT. In 21 trials with 2,187 adults, there was no clear evidence that THC-rich, CBD-rich or balanced medicines halve long-term nerve pain. THC products caused more dizziness and drowsiness.",
     "limitations": "Mostly low or very low certainty, and trials lasted 2 to 26 weeks. Excerpts differ on smaller (30%) pain relief, where an improvement may exist but was judged too small to matter.",
@@ -1506,9 +1517,10 @@
     "pmid": "26561338",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26561338/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "People on chemotherapy were more likely to avoid nausea and vomiting with cannabinoid medicines than with placebo. There was no clear difference from prochlorperazine, an older anti-sickness drug.",
-    "limitations": "The trials date from 1975 to 1991 and none compared against modern drugs such as ondansetron. Low to moderate certainty.",
+    "limitations": "The trials date from 1975 to 1991 and none compared against modern drugs such as ondansetron. Low to moderate certainty. More people had side effects such as dizziness and low mood, and more quit because of them than with placebo (very low certainty).",
     "verification": "search-snippet",
     "topics": [
       "cannabis-medicine"
@@ -1525,8 +1537,8 @@
     "url": "https://doi.org/10.1200/JCO.23.01836",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "Among 147 patients still sick despite standard drugs, adding an oral THC and CBD capsule raised the share with full control of nausea and vomiting from 8% to 24%.",
-    "limitations": "Recruited 147 of 250 planned. More sedation (18% vs 7%) and dizziness (10% vs 0%). An add-on to standard drugs, not a replacement.",
+    "finding": "Among 147 patients still sick despite standard drugs, adding an oral THC and CBD capsule raised the share with no vomiting and no rescue medicine from 8% to 24%.",
+    "limitations": "Recruited 147 of 250 planned. More sedation (18% vs 7%), dizziness (10% vs 0%) and brief anxiety (4% vs 1%). More of the placebo group had chemotherapy that strongly causes vomiting (38% vs 24%), which may flatter the result. An add-on to standard drugs, not a replacement.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-medicine"
@@ -1542,6 +1554,7 @@
     "pmid": "35510826",
     "url": "https://pubmed.ncbi.nlm.nih.gov/35510826/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "Across 25 trials with 3,763 people with multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term. The effect on nerve pain is uncertain.",
     "limitations": "Short-term. May increase nervous-system and psychiatric side effects (low certainty). About a licensed medicine, not cannabis flower.",
@@ -1579,6 +1592,7 @@
     "pmid": null,
     "url": "https://doi.org/10.1093/sleep/zsab234",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "In 39 trials with 5,100 patients, medical cannabis and cannabinoids may improve sleep in people living with chronic pain, but the benefit is likely small.",
     "limitations": "Mostly oral products. Side effects include dizziness, sleepiness and dry mouth. Not evidence that a particular strain helps sleep.",
@@ -1598,9 +1612,10 @@
     "pmid": "41856154",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41856154/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. Across 54 trials with about 2,477 people, cannabinoids showed no benefit for anxiety, PTSD, psychosis or opioid use disorder. There was low-quality evidence for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
-    "limitations": "About half the trials had a high risk of bias, and side effects were more common than with placebo. An erratum exists that we have not read.",
+    "finding": "NULL RESULT. Across 54 trials with 2,477 people, cannabinoids showed no benefit for anxiety, PTSD, psychosis, OCD, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-quality evidence of benefit for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
+    "limitations": "44% of the trials had a high risk of bias. Side effects were more common than with placebo, though serious ones were not. An erratum exists that we have not read.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-medicine",
@@ -1618,6 +1633,7 @@
     "pmid": "37648266",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37648266/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "A review of 101 meta-analyses. CBD works for certain epilepsies, and cannabis-based medicines can reduce chronic pain but raise psychological distress. The evidence supports avoiding cannabis in adolescence, in pregnancy, before driving, and for people prone to mental illness.",
     "limitations": "Pools many kinds of products and study designs. Many of the harm findings are observational.",
@@ -1718,6 +1734,7 @@
     "pmid": "38924898",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38924898/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "Pooling eight trials with 316 people, CBD reduced anxiety with a large average effect (Hedges' g -0.92), but the range of uncertainty almost reached zero.",
     "limitations": "Few, small trials; the authors urge caution. Conflicts with a larger 2026 review that found no benefit for anxiety (Wilson 2026).",
@@ -1755,6 +1772,7 @@
     "pmid": "35901795",
     "url": "https://pubmed.ncbi.nlm.nih.gov/35901795/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. Across 20 studies, stronger cannabis was linked to more psychosis and more cannabis use disorder. Results for anxiety and depression were mixed.",
     "limitations": "Links between potency and mental health do not prove cause. Only 20 of 4,171 articles screened qualified.",
@@ -1774,6 +1792,7 @@
     "pmid": null,
     "url": "https://doi.org/10.1016/j.addbeh.2020.106479",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. About 22% of people who use cannabis meet criteria for a cannabis use disorder and 13% for dependence. Among young people who use it weekly or daily, the risk of dependence is about 33%.",
     "limitations": "The estimates are uncertain: 18-26% for the first figure and 22-44% for the last.",
@@ -1792,6 +1811,7 @@
     "pmid": "30758486",
     "url": "https://pubmed.ncbi.nlm.nih.gov/30758486/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 11 studies with 23,317 people, cannabis use in the teenage years went with higher odds of depression (1.37) and suicidal thoughts (1.50) in young adulthood. The link with anxiety was not significant.",
     "limitations": "Observational, so other causes cannot be ruled out. The estimate for suicide attempts (3.46) is very uncertain.",
@@ -1888,9 +1908,10 @@
     "pmid": "33497784",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33497784/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Pooling 80 publications, most driving-related skills recover about 5 to 7 hours after inhaling 20 mg of THC. Depending on dose and route, impairment lasts from 3 to 10 hours.",
-    "limitations": "An average, not a safe limit for any one person. Regular users were less impaired.",
+    "finding": "SAFETY. Pooling 80 publications, a model predicts that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7 hours. The authors put the window at 3 to 10 hours, depending on dose and route.",
+    "limitations": "A model average, not a safe limit for any one person. Effects may last longer when THC is swallowed. Regular users were less impaired.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-harms",
@@ -1908,9 +1929,10 @@
     "pmid": "22323502",
     "url": "https://pubmed.ncbi.nlm.nih.gov/22323502/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In nine observational studies, driving soon after using cannabis went with about twice the odds of a crash (1.92).",
-    "limitations": "Studies disagreed strongly. A later reanalysis by other authors put the figure lower, at 1.36.",
+    "limitations": "Studies disagreed strongly. Other authors later reported errors in this analysis; their updated pooling of 21 studies gave a lower figure, 1.36.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-harms",
@@ -1927,9 +1949,10 @@
     "pmid": "40323610",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40323610/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 51 studies, cannabis use in pregnancy went with higher odds of preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty.",
-    "limitations": "Observational. Some numbers were seen in a news summary only. The link with infant death (1.29) had low certainty.",
+    "limitations": "Observational. Some numbers were seen in a news summary only. The link with death around the time of birth (1.29) had low certainty.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-harms"
@@ -1945,8 +1968,9 @@
     "pmid": "40527600",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40527600/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In 24 studies, cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from heart disease (2.10 times).",
+    "finding": "SAFETY. In 24 studies, cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from cardiovascular disease (2.10 times).",
     "limitations": "Observational and mostly cross-sectional, so cause is not proven.",
     "verification": "search-snippet",
     "topics": [
@@ -1963,8 +1987,9 @@
     "pmid": "38868665",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38868665/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. THC, CBD and cannabis were reported to interact with drugs where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus.",
+    "finding": "SAFETY. In 31 reports covering 889 people, THC, CBD and cannabis were linked to interactions with drugs where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus.",
     "limitations": "Largely case reports. The absence of a drug from the list does not make the combination safe.",
     "verification": "search-snippet",
     "topics": [
@@ -1983,7 +2008,7 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40622698/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. Of 151 healthy adults taking CBD (5 mg/kg a day) for four weeks, 8 had liver enzymes above three times the normal limit. None of 50 on placebo did.",
+    "finding": "SAFETY. Of 151 healthy adults taking CBD (5 mg/kg a day) for four weeks, 8 had liver enzymes above three times the normal limit, and 7 met the trial's stopping rule for possible drug-induced liver injury. None of 50 on placebo had such a rise.",
     "limitations": "No one had symptoms, and levels returned to normal within two weeks of stopping. Longer use was not tested.",
     "verification": "search-snippet",
     "topics": [
@@ -2001,9 +2026,10 @@
     "pmid": "28000146",
     "url": "https://pubmed.ncbi.nlm.nih.gov/28000146/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. Reviews cannabinoid hyperemesis syndrome, repeated severe vomiting in people who use cannabis. Stopping cannabis appears to be the best treatment.",
-    "limitations": "We saw no numbers in the excerpts. Check the paper for how common it is and how strong the evidence is.",
+    "limitations": "Covers 183 articles published from 2000 to 2015, including case reports. We saw no figures for how common it is or how strong the evidence is.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-harms"
@@ -2019,6 +2045,7 @@
     "pmid": "32197092",
     "url": "https://pubmed.ncbi.nlm.nih.gov/32197092/",
     "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 15 studies with 331 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect. CBD caused none, and there was no consistent evidence that it softens THC's effects.",
     "limitations": "Short-lived symptoms after a single dose, not a diagnosis of psychosis.",
@@ -2075,15 +2102,15 @@
     "authors": "Falk-Filipsson A, Löf A, Hagberg M, Hjelm EW, Wang Z",
     "year": 1993,
     "journal": "Journal of Toxicology and Environmental Health",
-    "doi": null,
+    "doi": "10.1080/15287399309531702",
     "pmid": "8421324",
     "url": "https://pubmed.ncbi.nlm.nih.gov/8421324/",
     "evidenceLevel": "observational",
     "terpenes": [
       "limonene"
     ],
-    "finding": "Eight men breathed d-limonene for two hours at up to 450 mg/m³. About 70% was taken up through the lungs, and it seemed to linger in body fat. They felt no irritation, but lung capacity dropped slightly at the highest level.",
-    "limitations": "Eight healthy men, short exposure to room air, not smoke or vapour. The drop was about 2% and not judged clinically important.",
+    "finding": "Eight volunteers breathed d-limonene for two hours at up to 450 mg/m³. About 70% was taken up through the lungs, and it seemed to linger in body fat. They felt no irritation, but lung capacity dropped slightly at the highest level.",
+    "limitations": "Eight people, short exposure to room air, not smoke or vapour. One summary put the drop at about 2% and not clinically important; we could not confirm that.",
     "verification": "search-snippet",
     "topics": [
       "safety",
@@ -2093,7 +2120,7 @@
   {
     "id": "falk-1990-pinene-uptake",
     "title": "Uptake, distribution and elimination of alpha-pinene in man after exposure by inhalation",
-    "authors": "Falk, et al.",
+    "authors": "Falk AA, Hagberg MT, Löf AE, Wigaeus-Hjelm EM, Wang ZP",
     "year": 1990,
     "journal": "Scandinavian Journal of Work, Environment & Health",
     "doi": "10.5271/sjweh.1771",
@@ -2125,7 +2152,7 @@
       "alpha-pinene"
     ],
     "finding": "In 13 female students, smelling alpha-pinene lowered heart rate and raised a heart-rhythm sign of relaxation (+46.8%) compared with plain air.",
-    "limitations": "Tiny. Anxiety itself was not measured, and the excerpts did not say whether the order was randomized.",
+    "limitations": "Tiny. Anxiety itself was not measured. About half smelled pinene first and half plain air first, but the excerpts did not say the order was randomized.",
     "verification": "search-snippet",
     "topics": [
       "aroma",
@@ -2141,12 +2168,12 @@
     "doi": "10.1055/s-2006-947202",
     "pmid": "16983600",
     "url": "https://pubmed.ncbi.nlm.nih.gov/16983600/",
-    "evidenceLevel": "rct",
+    "evidenceLevel": "observational",
     "terpenes": [
       "linalool"
     ],
     "finding": "In 24 stressed volunteers, inhaling either mirror form of linalool lowered the stress hormone cortisol in saliva. Otherwise they pulled in opposite directions: one lowered heart rate, the other raised heart rate and blood pressure.",
-    "limitations": "Small. The excerpts did not describe a placebo group. Body signals only, not felt anxiety. Shows that \"linalool\" on a label does not say which form is present.",
+    "limitations": "Small. The excerpts did not say whether the study was randomized or had a placebo group, so we do not count it as a controlled trial. Body signals only, not felt anxiety. Shows that \"linalool\" on a label does not say which form is present.",
     "verification": "search-snippet",
     "topics": [
       "anxiety",
@@ -2156,7 +2183,7 @@
   {
     "id": "ricci-2022-geraniol-ibs",
     "title": "Geraniol Treatment for Irritable Bowel Syndrome: A Double-Blind Randomized Clinical Trial",
-    "authors": "Ricci, et al.",
+    "authors": "Ricci C, Rizzello F, Valerii MC, Spisni E, Gionchetti P, Turroni S, Candela M, D'Amico F, Spigarelli R, Bellocchio I, Marasco G, Barbara G",
     "year": 2022,
     "journal": "Nutrients",
     "doi": "10.3390/nu14194208",
@@ -2167,7 +2194,7 @@
       "geraniol"
     ],
     "finding": "In 56 people with irritable bowel syndrome, 52.0% responded to four weeks of a geraniol supplement, against 16.7% on placebo. Inflammatory markers in the blood did not differ.",
-    "limitations": "Small, single trial of a special product designed to be poorly absorbed. Most of the benefit was in one subtype. Not cannabis.",
+    "limitations": "Small, single trial of a special product designed to be poorly absorbed. By subtype, the gain was statistically significant only in mixed IBS. Not cannabis.",
     "verification": "search-snippet",
     "topics": [
       "inflammation",
@@ -2210,7 +2237,7 @@
       "linalool"
     ],
     "finding": "SAFETY. Three boys developed breast tissue while using skin products with lavender or tea tree oil. It went away after they stopped. In human cells, both oils had weak hormone-like activity.",
-    "limitations": "Three case reports. The oils in the products were not measured, and critics dispute the link. About whole oils, not linalool alone.",
+    "limitations": "Three case reports. The oils in the products were not measured. A 2020 systematic review found little to no evidence for a link with lavender, and a later survey of US children found no higher risk of hormone disorders. About whole oils, not linalool alone.",
     "verification": "search-snippet",
     "topics": [
       "safety"
@@ -2219,7 +2246,7 @@
   {
     "id": "juergens-2003-cineole-asthma",
     "title": "Anti-inflammatory activity of 1.8-cineol (eucalyptol) in bronchial asthma: a double-blind placebo-controlled trial",
-    "authors": "Juergens UR, et al.",
+    "authors": "Juergens UR, Dethlefsen U, Steinkamp G, Gillissen A, Repges R, Vetter H",
     "year": 2003,
     "journal": "Respiratory Medicine",
     "doi": "10.1053/rmed.2003.1432",
@@ -2249,8 +2276,8 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "In 242 people with COPD, adding 600 mg of eucalyptol a day over six winter months cut flare-ups from 0.9 to 0.4 per person.",
-    "limitations": "Industry funded. Taken on top of normal treatment. Not cannabis.",
+    "finding": "In a trial of 242 people with COPD, 28.2% of those taking 600 mg of eucalyptol a day over six winter months had flare-ups, against 45.5% on placebo.",
+    "limitations": "Industry funded. Taken on top of normal treatment. The shares come from a conference abstract of the trial. Not cannabis.",
     "verification": "search-snippet",
     "topics": [
       "inflammation"
@@ -2259,7 +2286,7 @@
   {
     "id": "wang-2017-borneol-analgesia",
     "title": "A clinical and mechanistic study of topical borneol-induced analgesia",
-    "authors": "Wang, et al.",
+    "authors": "Wang S, Zhang D, Hu J, et al.",
     "year": 2017,
     "journal": "EMBO Molecular Medicine",
     "doi": "10.15252/emmm.201607300",
@@ -2269,8 +2296,8 @@
     "terpenes": [
       "borneol"
     ],
-    "finding": "In about 120 patients after surgery, borneol on the skin relieved pain better than placebo. In mice, it worked through TRPM8, the body's cold sensor.",
-    "limitations": "On the skin only. Excerpts give both 122 and 126 patients. Not evidence for borneol in cannabis.",
+    "finding": "In 122 patients after surgery, borneol on the skin relieved pain better than placebo. In mice, it worked through TRPM8, the body's cold sensor.",
+    "limitations": "On the skin only, and synthetic borneol. The excerpts did not show how large the difference was. Not evidence for borneol in cannabis.",
     "verification": "search-snippet",
     "topics": [
       "pain"
@@ -2279,7 +2306,7 @@
   {
     "id": "vallianou-2011-camphene-lipids",
     "title": "Camphene, a Plant-Derived Monoterpene, Reduces Plasma Cholesterol and Triglycerides in Hyperlipidemic Rats Independently of HMG-CoA Reductase Activity",
-    "authors": "Vallianou I, et al.",
+    "authors": "Vallianou I, Peroulis N, Pantazis P, Hadzopoulou-Cladaras M",
     "year": 2011,
     "journal": "PLoS ONE",
     "doi": "10.1371/journal.pone.0020516",
@@ -2290,7 +2317,7 @@
       "camphene"
     ],
     "finding": "In rats with high blood fats, camphene lowered cholesterol by about 55% and triglycerides by about 35%.",
-    "limitations": "Rats only. We found no human study of camphene.",
+    "limitations": "Rats only. We found no human study of camphene alone. A mixed terpene medicine that contains it has been tested for urinary stones, with mixed results.",
     "verification": "search-snippet",
     "topics": []
   },
@@ -2345,7 +2372,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Profiled six commercial cultivars in detail and gathered more than 6,000 reported cannabis compounds in a public database. Trans-caryophyllene ranged from 0.78 to 2.37 mg per gram of dry flower.",
-    "limitations": "Six cultivars only. A correction was published in June 2024 that we have not read.",
+    "limitations": "Six cultivars only. One author is an officer of a cannabis company and holds shares in it. A correction was published in June 2024 that we have not read.",
     "verification": "search-snippet",
     "topics": [
       "chemistry"
@@ -2354,7 +2381,7 @@
   {
     "id": "pereira-francisco-2024-terpene-method",
     "title": "Development of GC–MS coupled to GC–FID method for the quantification of cannabis terpenes and terpenoids: Application to the analysis of five commercial varieties of medicinal cannabis",
-    "authors": "Pereira Francisco V, Cerny M, Valentin R, Alignan M",
+    "authors": "Pereira Francisco V, Cerny M, Valentin R, Milone-Delacourt F, Paillard A, Alignan M",
     "year": 2024,
     "journal": "Journal of Chromatography B",
     "doi": "10.1016/j.jchromb.2024.124316",

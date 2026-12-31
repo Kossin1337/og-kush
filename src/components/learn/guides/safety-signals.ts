@@ -31,7 +31,7 @@ export const safetySignals: Guide = {
               cites: ['marcotte-2022-driving'],
             },
             {
-              text: 'In a pooled analysis, most driving-related skills recovered about 5 to 7 hours after inhaling 20 mg of THC, and impairment lasted up to 10 hours depending on dose and route. This is an average, not a safe limit.',
+              text: 'A model built on 80 publications estimates that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. The authors put the window at 3 to 10 hours, depending on dose and route. This is an average, not a safe limit.',
               cites: ['mccartney-2021-impairment'],
             },
             {

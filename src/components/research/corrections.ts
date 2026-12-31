@@ -10,8 +10,43 @@ export interface Correction {
   link?: { href: string; label: string }
 }
 
-/** Changes of substance, taken from docs/research/06-validation.md. Newest first; nothing is removed. */
+/** Changes of substance, taken from docs/research/06- to 08-*.md. Newest first; nothing is removed. */
 export const CORRECTIONS: Correction[] = [
+  {
+    date: '2026-12-31',
+    what: 'Cannabinoids and mental health',
+    before: 'Left out a harm.',
+    after: 'Adds more craving in people with cocaine use disorder, and no benefit found for OCD or anorexia.',
+    paperIds: ['wilson-2026-mental-health'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'THC and CBD capsules for chemotherapy nausea',
+    before: 'Said “full control of nausea and vomiting”.',
+    after: 'The trial measured no vomiting and no rescue medicine, and its two groups had different chemotherapy.',
+    paperIds: ['grimison-2024-cinv'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Eucalyptol and COPD flare-ups',
+    before: 'Gave flare-up rates we could not find in any source.',
+    after: 'Now 28.2% versus 45.5% of patients had flare-ups.',
+    paperIds: ['worth-2009-cineole-copd'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'The parents of Bruce Banner',
+    before: 'Said that Jason Holck disagreed with the listed parents.',
+    after: 'Holck is the breeder and names a different parent, so the OG Kush link is now marked as disputed.',
+    link: { href: '/history?strain=bruce-banner#atlas', label: 'Family tree' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'Where the Chemdog seeds came from',
+    before: 'Said that 13 seeds were in the bag bought at the 1991 show.',
+    after: 'The most detailed accounts say they came in an ounce mailed later. Both versions are shown.',
+    link: { href: '/history?strain=chemdog#atlas', label: 'Family tree' },
+  },
   {
     date: '2026-12-31',
     what: 'Limonene and THC anxiety',
@@ -63,5 +98,5 @@ export const CORRECTIONS: Correction[] = [
   },
 ]
 
-/** The independent check behind the list above, as recorded in docs/research/06-validation.md. */
-export const SECOND_CHECK = { date: '2026-12-31', papers: 45, corrected: 20 }
+/** Both rounds of the independent check, as recorded in docs/research/06-validation.md. */
+export const SECOND_CHECK = { date: '2026-12-31', papers: 120, corrected: 52 }

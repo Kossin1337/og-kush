@@ -7,7 +7,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "Umbrella name for the broad-leaved hashish plants of Afghanistan, not one uniform variety, so it has no single map pin. Travellers on the 1970s hippie trail met an existing local crop. Botanists classify this group as var. afghanica and call it critically endangered through hybridisation.",
+      "story": "Umbrella name for the broad-leaved hashish plants of Afghanistan, not one uniform variety, so no single place stands for it. Travellers on the 1970s hippie trail met an existing local crop. Botanists classify this group as var. afghanica and call it critically endangered through hybridisation.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -42,7 +42,7 @@
       },
       "era": null,
       "breeder": null,
-      "story": "Landrace group from the foothills of the Hindu Kush across Afghanistan and Pakistan. The pin marks Chitral, where a germplasm record documents a history of dry-sieved charas; commercial growing there is said to have ended after a 1970s crackdown.",
+      "story": "Landrace group from the foothills of the Hindu Kush across Afghanistan and Pakistan. A gene-bank record from Chitral documents a history of dry-sieved charas; commercial growing there is said to have ended after a 1970s crackdown.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -200,7 +200,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "Placeholder for pedigrees that say only 'Mexican'. No region is given in those accounts, so none is shown here.",
+      "story": "Stands for Mexican plants whose region was never recorded. Many old pedigrees say only 'Mexican'.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -271,7 +271,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "Placeholder for pedigrees that say only 'Colombian'. Colombia had several named types, including Punto Rojo and Santa Marta Gold, and these accounts do not say which was used.",
+      "story": "Stands for Colombian plants whose type was never recorded. Colombia had several named types, including Punto Rojo and Santa Marta Gold, but many old pedigrees say only 'Colombian'.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -295,7 +295,7 @@
       "origin": null,
       "era": "1960s-1970s",
       "breeder": null,
-      "story": "A 1960s and 1970s favourite that faded as cocaine displaced cannabis in Panama. Accounts disagree on where it grew (the Pearl Islands, the mountains or the drier Pacific side), so it has no pin. Leafly links it to the same populations as Colombian Red.",
+      "story": "A 1960s and 1970s favourite that faded as cocaine displaced cannabis in Panama. Accounts disagree on where it grew (the Pearl Islands, the mountains or the drier Pacific side), so its home is unknown. Leafly links it to the same populations as Colombian Red.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -460,7 +460,7 @@
       },
       "era": "1970s-1990s",
       "breeder": null,
-      "story": "Also called Idukki Gold, from the highlands of the Western Ghats. Reports say the original is now scarce and that cannabis from other states is sold under the name. Used here for pedigrees that say 'South Indian'.",
+      "story": "Also called Idukki Gold, from the highlands of the Western Ghats. Reports say the original is now scarce and that cannabis from other states is sold under the name. It also stands for the unnamed 'South Indian' plants in some pedigrees.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -565,7 +565,7 @@
       },
       "era": null,
       "breeder": null,
-      "story": "The rain-fed local variety of the Rif, called kif or beldiya. Field research in 2013 found that high-yield foreign hybrids needing irrigation had largely replaced it.",
+      "story": "The rain-fed local variety of the Rif, called kif or beldiya. Field research in 2013 found that high-yield foreign hybrids needing irrigation were quickly replacing it.",
       "confidence": "documented",
       "sources": [
         {
@@ -589,7 +589,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "Export name for the cannabis of Eswatini, known locally as insangu. In 2019 small farmers there told reporters that they depend on South African buyers and feared a change in South African law would crush them. The sources name the country but no single growing district, so it has no pin.",
+      "story": "Export name for the cannabis of Eswatini, known locally as insangu. In 2019 small farmers there told reporters that they depend on South African buyers and feared a change in South African law would crush them. Reports name the country but no single growing district.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -724,7 +724,7 @@
       },
       "era": null,
       "breeder": null,
-      "story": "Linked to Shashamane, the town where Rastafari settlers made their home. A 1998 US report described Ethiopian cannabis as grown mostly for local use. The seed-trade story is disputed, since one vendor traces its 'Sheshemani' line to southern Tanzania instead.",
+      "story": "Linked to Shashamane, the town where Rastafari settlers made their home. A 1998 US report described Ethiopian cannabis as grown mostly for local use. Seed-trade stories conflict: a grower's 'Sheshemani' is named after the town, while a shop says its 'Ethiopian Highland' came from southern Tanzania.",
       "confidence": "disputed",
       "sources": [
         {
@@ -737,6 +737,12 @@
           "title": "Emerald Magazine: Pot Talk, Sheshemani",
           "url": "https://theemeraldmagazine.com/pot-talk-sheshemani/",
           "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Kind Green Buds: Ethiopian Highland",
+          "url": "https://www.kindgreenbuds.com/?p=758",
+          "sourceType": "community",
           "verification": "search-snippet"
         }
       ]
@@ -1016,7 +1022,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "Sold as 'Vietnam Black'. Guides place it in the north, the centre or the south of the country, and none offers a record, so it has no pin.",
+      "story": "Sold as 'Vietnam Black'. Guides place it in the north, the centre or the south of the country, and none offers a record.",
       "confidence": "disputed",
       "sources": [
         {
@@ -1210,7 +1216,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "One of Brazil's best-known landraces, from the northeast. The name means 'pink mango'. The accounts give a broad region but no town, so it has no pin.",
+      "story": "One of Brazil's best-known landraces, from the northeast. The name means 'pink mango'. Accounts give a broad region but no town.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -1268,7 +1274,7 @@
       },
       "era": "first printed mention 1842",
       "breeder": null,
-      "story": "The Hawaiian word pakalolo was already in print in 1842, in the newspaper Ka Nonanona. Growers say many island lines were lost to the eradication campaign Operation Green Harvest. Used here for pedigrees that say only 'Hawaiian'.",
+      "story": "The Hawaiian word pakalolo was already in print in 1842, in the newspaper Ka Nonanona. Growers say many island lines were lost to the eradication campaign Operation Green Harvest. It also stands for the unnamed 'Hawaiian' plants in some pedigrees.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -1368,7 +1374,7 @@
       "origin": null,
       "era": null,
       "breeder": null,
-      "story": "One of the few landrace groups studied by geneticists. A 2017 study found two clusters among Iranian plants. Population genomics later separated five groups that are distinct from other cannabis and closer to marijuana than to hemp. No single place stands for the whole group, so there is no pin.",
+      "story": "One of the few landrace groups studied by geneticists. A 2017 study found two clusters among Iranian plants. Population genomics later separated five groups that are distinct from other cannabis and closer to marijuana than to hemp.",
       "confidence": "documented",
       "sources": [
         {
@@ -1398,7 +1404,7 @@
       "origin": null,
       "era": "lineage dates to the early Neolithic",
       "breeder": null,
-      "story": "The closest living relatives of the first cannabis farmers' plants, according to a 2021 genome study: hemp and drug types both split from a gene pool now represented by feral plants and landraces in China. No single place stands for the whole group, so there is no pin.",
+      "story": "The closest living relatives of the first cannabis farmers' plants, according to a 2021 genome study: hemp and drug types both split from a gene pool now represented by feral plants and landraces in China.",
       "confidence": "documented",
       "sources": [
         {
@@ -1763,7 +1769,7 @@
       },
       "era": "1991",
       "breeder": "Greg 'Chemdog' Krzanowski, from bagseed",
-      "story": "Grown from seeds in a bag bought around a June 1991 Grateful Dead show at Deer Creek, Indiana. Retellings differ on the sellers and the show. Its ancestry is unknown; Nepalese and Thai roots are only a theory.",
+      "story": "Grown from 13 seeds that go back to a June 1991 Grateful Dead show at Deer Creek, Indiana. The most detailed accounts say the seeds came in an ounce mailed to Massachusetts afterwards; others say they were in the bag bought at the show. Its ancestry is unknown; Nepalese and Thai roots are only a theory.",
       "confidence": "disputed",
       "sources": [
         {
@@ -1788,6 +1794,12 @@
           "title": "Weedmaps strain page: Chemdog",
           "url": "https://weedmaps.com/strains/chemdog",
           "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Bud Backstories: The Origin of Chemdawg (Fat Nugs Magazine)",
+          "url": "https://www.fatnugsmag.com/bud-backstories-the-origin-of-chemdawg/",
+          "sourceType": "press",
           "verification": "search-snippet"
         }
       ]
@@ -1899,7 +1911,7 @@
       "origin": null,
       "era": "1996-1998",
       "breeder": "Matt 'Bubba' Berger",
-      "story": "An OG Kush plant pollinated an unknown indica that Matt Berger got in New Orleans, possibly Northern Lights. Sources split between Florida and California as its birthplace, so it has no pin.",
+      "story": "An OG Kush plant pollinated an unknown indica that Matt Berger got in New Orleans, possibly Northern Lights. Sources split between Florida and California as its birthplace.",
       "confidence": "disputed",
       "sources": [
         {
@@ -2492,7 +2504,7 @@
       },
       "era": "2011",
       "breeder": "Stanley Brothers",
-      "story": "Low-THC, high-CBD plant bred in Colorado by crossing marijuana with hemp and later named after Charlotte Figi, a child with epilepsy. The exact parents were never published. This entry records history only, not medical evidence.",
+      "story": "Low-THC, high-CBD plant bred in Colorado by crossing marijuana with hemp and later named after Charlotte Figi, a child with epilepsy. The exact parents were never published. This is its history, not medical evidence.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -3666,7 +3678,7 @@
         "lon": 4.8897
       },
       "era": "1990s",
-      "breeder": "Nirvana Seeds; White Label also credited",
+      "breeder": "White Label (Sensi Seeds); Nirvana Seeds also credited",
       "story": "Dutch coffeeshop indica of the 1990s, usually given as Hindu Kush x Skunk. It was first called High Rise, after the tower blocks of southeast Amsterdam. More than one seed company claims it.",
       "confidence": "disputed",
       "sources": [
@@ -3686,6 +3698,12 @@
           "title": "JointCommerce guide: Master Kush by White Label",
           "url": "https://www.jointcommerce.com/blog/master-kush-by-white-label-a-comprehensive-strain-guide",
           "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Zamnesia: Master Kush strain review and information",
+          "url": "https://www.zamnesia.com/us/blog-master-kush-cannabis-strain-review-information-n995",
+          "sourceType": "press",
           "verification": "search-snippet"
         }
       ]
@@ -3721,6 +3739,12 @@
           "title": "High Times: Strawberry Cough",
           "url": "https://hightimes.com/?p=247872",
           "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Royal Queen Seeds: Strawberry Cough",
+          "url": "https://www.royalqueenseeds.com/us/blog-strawberry-cough-a-sweet-and-uplifting-sativa-n1571",
+          "sourceType": "breeder",
           "verification": "search-snippet"
         }
       ]
@@ -4024,7 +4048,7 @@
       "origin": null,
       "era": "2001",
       "breeder": "Greg 'Chemdog' Krzanowski",
-      "story": "Sprouted in 2001 from seed kept back from the 1991 Chemdog bag, ten years after Chemdog itself. It is the Chem parent of GMO Cookies.",
+      "story": "Sprouted in 2001 from seed kept back from the original 1991 batch, ten years after Chemdog itself. It is the Chem parent of GMO Cookies.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -4137,8 +4161,8 @@
       "kind": "cultivar",
       "origin": null,
       "era": "mid-2000s",
-      "breeder": "Dark Horse Genetics",
-      "story": "Listed almost everywhere as OG Kush x Strawberry Diesel from Dark Horse Genetics. Jason Holck disagrees and says the kush was Cold Creek Kush.",
+      "breeder": "Dark Horse Genetics (Jason Holck)",
+      "story": "Listed almost everywhere as OG Kush x Strawberry Diesel. Its own breeder, Jason Holck of Dark Horse Genetics, names a more specific kush parent: Coal Creek Kush, also spelled Cold Creek Kush and described as a selection of an OG from Los Angeles.",
       "confidence": "disputed",
       "sources": [
         {
@@ -4157,6 +4181,12 @@
           "title": "Leafly strain page: Bruce Banner",
           "url": "https://www.leafly.com/strains/bruce-banner",
           "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Westword: Dark Horse Genetics",
+          "url": "https://www.westword.com/?p=40759095",
+          "sourceType": "press",
           "verification": "search-snippet"
         }
       ]
@@ -4286,7 +4316,7 @@
       "origin": null,
       "era": "late 1990s",
       "breeder": "Brothers Grimm Seeds (MrSoul)",
-      "story": "MrSoul's own history tells how a plant called Princess was crossed with a Shiva Skunk male and then back to itself three times. That Princess came from a Jack Herer seed is reputed, not proven.",
+      "story": "MrSoul's own history tells how a plant called Princess was crossed with a Shiva Skunk male, and the offspring were then crossed back to Princess over three generations. That Princess came from a Jack Herer seed is reputed, not proven.",
       "confidence": "documented",
       "sources": [
         {
@@ -4392,9 +4422,9 @@
       "name": "Lowryder",
       "kind": "cultivar",
       "origin": null,
-      "era": "2002",
+      "era": "2002-2003 (accounts vary)",
       "breeder": "Joint Doctor",
-      "story": "The first widely sold autoflowering strain, released in 2002. Joint Doctor worked a ruderalis type he called Mexican Rudy into Northern Lights #2 and William's Wonder.",
+      "story": "The first widely sold autoflowering strain, released in 2002 or 2003. Joint Doctor worked a ruderalis type he called Mexican Rudy into Northern Lights #2 and William's Wonder.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -4412,6 +4442,12 @@
         {
           "title": "Weedmaps strain page: Lowryder",
           "url": "https://weedmaps.com/strains/lowryder",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Autoflowering cannabis - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Autoflowering_cannabis",
           "sourceType": "community",
           "verification": "search-snippet"
         }
@@ -4701,7 +4737,7 @@
       "name": "Cap Junky",
       "kind": "cultivar",
       "origin": null,
-      "era": "2021",
+      "era": "2021-2022",
       "breeder": "Capulator and Seed Junky Genetics",
       "story": "A joint project of two breeders: Capulator's Alien Cookies x Seed Junky's Kush Mints #11. Also known as Miracle Mints.",
       "confidence": "widely-reported",
@@ -5073,7 +5109,7 @@
       "origin": null,
       "era": "Strain of the Year 2025",
       "breeder": "The Respects (Mr. and Mrs. Respect); Skunk Master Flex also named",
-      "story": "Han Solo Hash Plant x Double Burger, whose own parents we have not traced. Leafly named it Strain of the Year for 2025 and, after looking into rival claims, found that the Respects were very likely its main breeders.",
+      "story": "Han Solo Hash Plant x Double Burger. Further back, listings name Triangle Kush on the Hash Plant side and GMO Cookies on the Burger side. Leafly named it Strain of the Year for 2025 and, after looking into rival claims, found that the Respects were very likely its main breeders.",
       "confidence": "disputed",
       "sources": [
         {
@@ -5091,6 +5127,12 @@
         {
           "title": "Leafly News: Hash Burger, Strain of the Year 2025",
           "url": "https://www.leafly.com/wp-home/?p=283061",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Strainly listing: Hash Burger S1",
+          "url": "https://strainly.io/en/listings/509177-hash-burger-s1",
           "sourceType": "community",
           "verification": "search-snippet"
         }
@@ -5186,7 +5228,7 @@
       "origin": null,
       "era": null,
       "breeder": "Unknown",
-      "story": "Almost nothing is recorded under this exact name. The closest entry, Miami White, is listed as Humboldt OG Kush x White Widow, while growers on a forum suspect it is simply The White.",
+      "story": "Almost nothing is recorded under this exact name. The closest match, Miami White, is listed as Humboldt OG Kush x White Widow, while growers on a forum suspect it is simply The White.",
       "confidence": "disputed",
       "sources": [
         {
@@ -5596,7 +5638,7 @@
       "kind": "cultivar",
       "origin": null,
       "era": null,
-      "breeder": "Sold by Broken Coast Cannabis; bred by Karma Genetics",
+      "breeder": "Sold by Broken Coast Cannabis; breeder not confirmed",
       "story": "Product name of the Canadian grower Broken Coast, after Quadra Island. One reviewer traces it to Cherry Pie x GSC with two Karma Genetics crosses on top; others call it a Headband or say the parents are unknown.",
       "confidence": "disputed",
       "sources": [
@@ -5611,6 +5653,12 @@
           "url": "https://cannabissensei.com/quadra-strain-review/",
           "sourceType": "press",
           "verification": "search-snippet"
+        },
+        {
+          "title": "Ontario Cannabis Store: Broken Coast",
+          "url": "https://ocs.ca/pages/broken-coast",
+          "sourceType": "press",
+          "verification": "search-snippet"
         }
       ]
     },
@@ -5621,7 +5669,7 @@
       "origin": null,
       "era": null,
       "breeder": "Sold by Broken Coast Cannabis",
-      "story": "Product name of the Canadian grower Broken Coast, also sold as Frost Monster. The parents have not been published, so it has no links here.",
+      "story": "Product name of the Canadian grower Broken Coast, also sold as Frost Monster. The parents have not been published.",
       "confidence": "disputed",
       "sources": [
         {
@@ -5645,7 +5693,7 @@
       "origin": null,
       "era": null,
       "breeder": "Pure Sunfarms",
-      "story": "A selection of Jack Herer x Early Pearl sold in Canada by Pure Sunfarms of British Columbia. We found no breeder document behind the pedigree.",
+      "story": "A selection of Jack Herer x Early Pearl sold in Canada by Pure Sunfarms of British Columbia. No breeder document behind that pedigree has been found.",
       "confidence": "widely-reported",
       "sources": [
         {
@@ -5693,7 +5741,7 @@
       "origin": null,
       "era": null,
       "breeder": "Bloom Seed Co",
-      "story": "Clone-only plant that Bloom Seed Co uses as a parent in many of its crosses. A single source gives its own parents as Chunky Diesel and Great White Shark, too little to draw a link.",
+      "story": "Clone-only plant that Bloom Seed Co uses as a parent in many of its crosses. A single source gives its own parents as Chunky Diesel and Great White Shark, which nothing else confirms.",
       "confidence": "disputed",
       "sources": [
         {
@@ -5805,7 +5853,7 @@
       "name": "Bedrolite",
       "kind": "cultivar",
       "origin": null,
-      "era": null,
+      "era": "2014",
       "breeder": "Bedrocan (Netherlands)",
       "story": "Pharmacy cultivar 'Rensina', rich in CBD with under 1% THC. The parents are not published.",
       "confidence": "documented",
@@ -5814,6 +5862,12 @@
           "title": "Bedrocan: Cannabis flowers (producer page)",
           "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
           "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabisapo24: Bedrocan range",
+          "url": "https://cannabisapo24.de/collections/bedrocan",
+          "sourceType": "press",
           "verification": "search-snippet"
         }
       ]
@@ -8386,7 +8440,7 @@
     {
       "parent": "og-kush",
       "child": "bruce-banner",
-      "confidence": "widely-reported",
+      "confidence": "disputed",
       "sources": [
         {
           "title": "Weedmaps strain page: Bruce Banner",
@@ -8398,6 +8452,18 @@
           "title": "Leafly strain page: Bruce Banner",
           "url": "https://www.leafly.com/strains/bruce-banner",
           "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Bruce Banner",
+          "url": "https://cannigma.com/strains/bruce-banner/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Westword: Dark Horse Genetics",
+          "url": "https://www.westword.com/?p=40759095",
+          "sourceType": "press",
           "verification": "search-snippet"
         }
       ]

@@ -2,7 +2,7 @@ import ResultMark from '@/components/research/ResultMark'
 import type { Outcome } from './findings'
 import styles from './OutcomeTag.module.scss'
 
-const LABEL: Record<Exclude<Outcome, 'effect'>, string> = {
+const LABEL: Record<Exclude<Outcome, 'effect' | 'untested'>, string> = {
   safety: 'Safety finding',
   null: 'No effect found',
   mixed: 'Mixed result',
@@ -10,7 +10,7 @@ const LABEL: Record<Exclude<Outcome, 'effect'>, string> = {
 
 /** Marks findings that a reader could miss: harm, no effect, or disagreement. Ordinary effects get no label. */
 export default function OutcomeTag({ outcome }: { outcome: Outcome }) {
-  if (outcome === 'effect') return null
+  if (outcome === 'effect' || outcome === 'untested') return null
   return (
     <span className={`${styles.tag} ${styles[outcome]}`}>
       {outcome === 'mixed' ? (

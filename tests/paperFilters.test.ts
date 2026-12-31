@@ -10,7 +10,6 @@ import {
   NO_FILTERS,
   parseFilters,
   parseFinding,
-  REVIEW_COLLECTED_HUMAN_STUDIES,
   sortEntries,
   subjectOf,
   toLibraryEntry,
@@ -54,19 +53,13 @@ describe('parseFinding', () => {
 })
 
 describe('subjectOf', () => {
-  it('does not count a review as human evidence unless it was sorted that way', () => {
-    expect(subjectOf({ id: 'new-review', evidenceLevel: 'systematic-review' })).toBe('reviews')
-    expect(subjectOf({ id: 'donzelli-2026-entourage-sr', evidenceLevel: 'systematic-review' })).toBe('reviews')
-    expect(subjectOf({ id: 'dold-2023-silexan-meta', evidenceLevel: 'systematic-review' })).toBe('people')
+  it('counts a review as human evidence only when the data says it covers people', () => {
+    const review = (reviewCovers?: Paper['reviewCovers']) => subjectOf({ evidenceLevel: 'systematic-review', reviewCovers })
+    expect(review('people')).toBe('people')
+    expect([review('mixed'), review('animals-and-cells'), review(null), review()]).toEqual(Array(4).fill('reviews'))
   })
-  it('has every review in the library sorted (add new ones to REVIEW_COLLECTED_HUMAN_STUDIES)', () => {
-    const reviews = papers.filter(({ evidenceLevel }) => /review/.test(evidenceLevel)).map(({ id }) => id)
-    expect(reviews.filter((id) => !(id in REVIEW_COLLECTED_HUMAN_STUDIES))).toEqual([])
-  })
-  it('only sorts papers that are reviews', () => {
-    const levels = new Map(papers.map(({ id, evidenceLevel }) => [id, evidenceLevel]))
-    const wrong = Object.keys(REVIEW_COLLECTED_HUMAN_STUDIES).filter((id) => !/review/.test(levels.get(id) ?? ''))
-    expect(wrong).toEqual([])
+  it('does not let the field turn an animal study into human evidence', () => {
+    expect(subjectOf({ evidenceLevel: 'animal', reviewCovers: 'people' })).toBe('animals')
   })
 })
 

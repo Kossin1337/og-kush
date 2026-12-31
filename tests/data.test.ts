@@ -54,6 +54,15 @@ describe('research data follows docs/research/DATA-CONTRACT.md', () => {
     expect(bad).toEqual([])
   })
 
+  it('every review says who it covers, and every claim records its outcome', () => {
+    const covers = ['people', 'mixed', 'animals-and-cells', null]
+    const reviews = papers.filter((p) => /review/.test(p.evidenceLevel) && !covers.includes(p.reviewCovers as never))
+    expect(ids(reviews)).toEqual([])
+    const outcomes = ['effect', 'null', 'mixed', 'safety', null]
+    const claims = terpenes.flatMap((t) => t.evidence.filter((e) => !outcomes.includes(e.outcome)).map((e) => e.claim))
+    expect(claims).toEqual([])
+  })
+
   it('a claim is never labelled stronger than its best paper', () => {
     const rank = (level: (typeof EVIDENCE_ORDER)[number]) => EVIDENCE_ORDER.indexOf(level)
     const levels = new Map(papers.map((p) => [p.id, p.evidenceLevel]))

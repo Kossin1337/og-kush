@@ -88,9 +88,9 @@
     "id": "ethiopia-pipes",
     "era": "Landraces travel the world",
     "year": 1320,
-    "yearLabel": "About 1320 (one source says about 1400)",
+    "yearLabel": "About 1320 to 1400 (dated indirectly)",
     "title": "Cannabis pipes in Ethiopia",
-    "text": "Residue in two ceramic pipe bowls from Lalibela Cave tested positive for cannabis compounds. They are among the earliest physical evidence of cannabis smoking in Africa.",
+    "text": "Residue in two ceramic pipe bowls from Lalibela Cave tested positive for cannabis compounds. The date comes from charcoal found in the same layer, not from the pipes, and a later reviewer called that connection conjectural.",
     "place": {
       "name": "Lalibela Cave, former Begemder province, Ethiopia (pin: Gondar)",
       "lat": 12.6,
@@ -110,6 +110,18 @@
         "url": "https://sensiseeds.com/en/blog/cannabis-in-ethiopia",
         "sourceType": "breeder",
         "verification": "search-snippet"
+      },
+      {
+        "title": "Cannabis Smoking in 13th-14th Century Ethiopia: Chemical Evidence (Semantic Scholar record)",
+        "url": "https://www.semanticscholar.org/paper/Cannabis-Smoking-in-13th-14th-Century-Ethiopia:-Merwe/6056a9b08eb7a7a0b65f062018b49b984b1447b5",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Antiquity of the smoking habit in Africa (Landrace.Wiki research page)",
+        "url": "https://landrace.wiki/wiki/Research:2005-05-01/Journal_article/antiquity-of-the-smoking-habit-in-africa",
+        "sourceType": "community",
+        "verification": "search-snippet"
       }
     ]
   },
@@ -117,9 +129,9 @@
     "id": "hemp-new-spain",
     "era": "Landraces travel the world",
     "year": 1530,
-    "yearLabel": "16th century, from about 1530",
+    "yearLabel": "16th century, after about 1530",
     "title": "Hemp is planted in New Spain",
-    "text": "Spanish settler Pedro Quadrado is credited with the first cannabis crops in what is now Mexico. The aim was fibre for sails and rope, not drug use.",
+    "text": "Spanish settler Pedro Quadrado claimed to have grown the first cannabis in what is now Mexico, and historian Isaac Campos thinks that is probably right. The aim was fibre for sails and rope, not drug use. The Spanish Crown ordered hemp planting in its colonies in 1545.",
     "place": {
       "name": "Mexico City, Mexico (capital of New Spain; pin only)",
       "lat": 19.42847,
@@ -173,7 +185,7 @@
     "id": "oshaughnessy",
     "era": "Landraces travel the world",
     "year": 1839,
-    "yearLabel": "1839",
+    "yearLabel": "1838 to 1839 (records differ)",
     "title": "Indian hemp enters Western medicine",
     "text": "Physician William O'Shaughnessy published his Calcutta trials of ganja preparations. The work brought Indian cannabis to the attention of European doctors.",
     "place": {
@@ -193,6 +205,12 @@
       {
         "title": "PubMed record: biography of W. B. O'Shaughnessy",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26385975/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "On the Preparations of the Indian Hemp, or Gunjah (Project Gutenberg)",
+        "url": "https://gutenberg.org/cache/epub/67959/pg67959-images.html",
         "sourceType": "academic",
         "verification": "search-snippet"
       }
@@ -241,7 +259,7 @@
     "year": 1937,
     "yearLabel": "1937",
     "title": "US Marihuana Tax Act",
-    "text": "The act took effect on 1 October 1937 and in practice made possessing or selling cannabis a federal crime. Harry Anslinger of the Federal Bureau of Narcotics led the push for it.",
+    "text": "The act took effect on 1 October 1937. It did not ban cannabis by name but used taxes and registration rules that in practice outlawed it. Harry Anslinger of the Federal Bureau of Narcotics led the push for it.",
     "place": {
       "name": "Washington, DC",
       "lat": 38.89511,
@@ -260,6 +278,12 @@
         "title": "Harry Anslinger Saves the World: National Security Imperatives and the 1937 Marihuana Tax Act",
         "url": "https://www.journals.uchicago.edu/doi/pdfplus/10.1086/702692",
         "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Marihuana Tax Act of 1937, US Statutes at Large, volume 50",
+        "url": "https://www.govinfo.gov/content/pkg/STATUTE-50/pdf/STATUTE-50-Pg551-2.pdf",
+        "sourceType": "press",
         "verification": "search-snippet"
       }
     ]
@@ -493,7 +517,7 @@
     "year": 1976,
     "yearLabel": "1976",
     "title": "The Dutch separate soft and hard drugs",
-    "text": "A revised Opium Act put hashish and marijuana in a milder class than hard drugs, which let tolerated coffeeshops grow. Mellow Yellow, usually called the first, had opened in Amsterdam in 1972.",
+    "text": "A revised Opium Act put hashish and marijuana in a milder class than hard drugs, which let tolerated coffeeshops grow. Mellow Yellow, usually called the first, had already opened in Amsterdam in 1972 (some say 1973).",
     "place": {
       "name": "Amsterdam, Netherlands",
       "lat": 52.37403,
@@ -511,6 +535,18 @@
       {
         "title": "History of Dutch cannabis coffeeshops (Leafly News)",
         "url": "https://www.leafly.com/news/lifestyle/history-of-dutch-cannabis-coffeeshops",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Amsterdam's oldest cannabis cafe closes because of school rule (DutchNews.nl)",
+        "url": "https://www.dutchnews.nl/2016/12/amsterdams-oldest-cannabis-cafe-closes-because-of-school-rule",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Hash Marihuana & Hemp Museum: Mellow Yellow",
+        "url": "https://hashmuseum.com/?p=19905",
         "sourceType": "press",
         "verification": "search-snippet"
       }
@@ -767,8 +803,8 @@
     "era": "Chemdog, OG and Diesel years",
     "year": 1991,
     "yearLabel": "June 1991",
-    "title": "Chemdog grows from a bag of seeds",
-    "text": "Greg \"Chemdog\" Krzanowski bought a bag around a Grateful Dead show in Indiana, found 13 seeds and grew four in Massachusetts. Other tellings place the purchase in Colorado or Florida.",
+    "title": "Chemdog grows from 13 found seeds",
+    "text": "Greg \"Chemdog\" Krzanowski bought cannabis at a Grateful Dead show in Indiana. In the most detailed accounts, the 13 seeds came in a later ounce mailed to Massachusetts, where Krzanowski grew four. Others say they were in the bag from the show, or place the purchase in Colorado or Florida.",
     "place": {
       "name": "Deer Creek, Indiana (pin: Noblesville)",
       "lat": 40.04559,
@@ -795,6 +831,12 @@
       {
         "title": "Amherst Bulletin (Chemdog / Greg Krzanowski)",
         "url": "https://amherstbulletin.com/?p=35255",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Bud Backstories: The Origin of Chemdawg (Fat Nugs Magazine)",
+        "url": "https://www.fatnugsmag.com/bud-backstories-the-origin-of-chemdawg/",
         "sourceType": "press",
         "verification": "search-snippet"
       }
@@ -972,7 +1014,7 @@
     "year": 2013,
     "yearLabel": "2013",
     "title": "Hybrids displace Morocco's old kif",
-    "text": "Field visits in the Rif found that imported hybrids, which need irrigation, had largely replaced the rain-fed local variety. Growers said the hybrids gave three to five times more hashish.",
+    "text": "Field visits in the Rif found that imported hybrids, which need irrigation, were quickly replacing the rain-fed local variety. Growers said the hybrids gave three to five times more hashish.",
     "place": {
       "name": "Rif mountains, Morocco (pin: Chefchaouen)",
       "lat": 35.16878,
@@ -1043,8 +1085,8 @@
     "era": "Legal markets and genomes",
     "year": 2014,
     "yearLabel": "1 January 2014",
-    "title": "Colorado opens the first legal shops",
-    "text": "Licensed stores began selling cannabis to any adult, after voters passed Amendment 64 in 2012.",
+    "title": "Colorado opens the first legal recreational shops",
+    "text": "Licensed stores began selling cannabis to adults without a medical card, after voters passed Amendment 64 in 2012.",
     "place": {
       "name": "Denver, Colorado",
       "lat": 39.73915,
@@ -1116,11 +1158,11 @@
     "year": 2018,
     "yearLabel": "June 2018",
     "title": "The US approves a cannabis-derived medicine",
-    "text": "The FDA approved Epidiolex, a purified CBD medicine, for seizures in two rare forms of epilepsy. It was the first approved US drug made from the plant itself.",
+    "text": "The FDA approved Epidiolex, a purified CBD medicine, for seizures in two rare forms of epilepsy. It was the first FDA-approved drug containing a purified substance taken from the cannabis plant.",
     "place": {
-      "name": "Washington, DC",
-      "lat": 38.89511,
-      "lon": -77.03637
+      "name": "Silver Spring, Maryland (FDA headquarters)",
+      "lat": 38.99067,
+      "lon": -77.02609
     },
     "strainIds": [],
     "confidence": "documented",
@@ -1129,6 +1171,12 @@
         "title": "FDA Approves First Drug Derived from Marijuana (NIDA, Nora's Blog)",
         "url": "https://drugabuse.gov/about-nida/noras-blog/2018/07/fda-approves-first-drug-derived-marijuana",
         "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "FDA Approves Epidiolex for Lennox-Gastaut Syndrome and Dravet Syndrome (Drugs.com)",
+        "url": "https://www.drugs.com/newdrugs/fda-approves-epidiolex-cannabidiol-lennox-gastaut-syndrome-dravet-syndrome-4769.html",
+        "sourceType": "press",
         "verification": "search-snippet"
       }
     ]
@@ -1261,7 +1309,7 @@
     "year": 2026,
     "yearLabel": "April 2026",
     "title": "The US moves medical cannabis to Schedule III",
-    "text": "A federal order moved FDA-approved and state-licensed medical cannabis products out of Schedule I. Recreational cannabis was not covered, and a wider change was still under review in September 2026.",
+    "text": "A federal order moved FDA-approved and state-licensed medical cannabis products out of Schedule I. Other cannabis was not covered: on 18 December 2026 a DEA judge recommended keeping it in Schedule I. That advice is not binding, and the final decision was still open at the end of 2026.",
     "place": {
       "name": "Washington, DC",
       "lat": 38.89511,
@@ -1279,6 +1327,18 @@
       {
         "title": "Post-DEA hearing, broader marijuana rescheduling questions remain (Morgan Lewis, September 2026)",
         "url": "https://www.morganlewis.com/de/pubs/2026/09/high-time-for-a-change-post-dea-hearing-broader-marijuana-rescheduling-questions-remain",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "DEA judge: non-medical marijuana should stay in Schedule I (Marijuana Moment, December 2026)",
+        "url": "https://www.marijuanamoment.net/dea-judge-rejects-trump-administration-proposal-to-reschedule-non-medical-marijuana-saying-it-should-stay-in-schedule-i/",
+        "sourceType": "press",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "US DEA Judge Recommends Keeping Recreational Marijuana In Schedule I (Legal 500)",
+        "url": "https://www.legal500.com/intelligence/united-states/cannabis-hemp/us-dea-judge-recommends-keeping-recreational-marijuana-in-schedule-i",
         "sourceType": "press",
         "verification": "search-snippet"
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AROMA_FAMILIES, familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, leadFinding, outcomeOf, studiedInPeople } from '@/components/terpenes/findings'
+import { findingsFor, leadFinding, studiedInPeople } from '@/components/terpenes/findings'
 import { filtersToQuery, matches, parseFilters } from '@/components/terpenes/indexFilters'
 import { contrast, inkOn } from '@/components/terpenes/ink'
 import { leadsIn, occurrence } from '@/components/terpenes/occurrence'
@@ -147,19 +147,11 @@ function ringOf(m: Molecule, a: number, b: number): number[] {
 const inRing = (m: Molecule, a: number, b: number) => ringOf(m, a, b).length > 0
 
 describe('findings', () => {
-  it('never labels a claim "no effect" when it reports a change', () => {
-    const cases: [string, string][] = [
-      ['Did not protect memory from THC in a randomized study of healthy adults.', 'null'],
-      ['Two labs found no effect on THC signalling at CB1 or CB2 receptors in cell tests.', 'null'],
-      ['Reduced flare-ups or steroid use in people with asthma. These trials did not involve cannabis.', 'effect'],
-      ['In 66 people, it did not clear the infection, but nausea improved more than with placebo.', 'mixed'],
-      ['In 13 students, its smell lowered heart rate. Anxiety was not measured.', 'effect'],
-      ['Sedation in people is unproven.', 'effect'],
-      ['Had a sedative effect in mice when inhaled. Our search found no human studies.', 'effect'],
-      ['Cell tests disagree on whether it acts at the CB1 receptor.', 'mixed'],
-      ['Safety signal: caused tumours in rats.', 'safety'],
-    ]
-    expect(cases.map(([claim]) => outcomeOf(claim, []))).toEqual(cases.map(([, outcome]) => outcome))
+  it('takes the outcome from the data, and says nothing when nothing was tested', () => {
+    const base = terpenes[0]!
+    const claim = (outcome: 'null' | 'safety' | null) => ({ claim: 'x', evidenceLevel: 'review' as const, paperIds: [], outcome })
+    const outcomes = findingsFor({ ...base, evidence: [claim('null'), claim('safety'), claim(null)] }, []).map((f) => f.outcome)
+    expect(outcomes.sort()).toEqual(['null', 'safety', 'untested'])
   })
 
   it.each(terpenes.map((t) => [t.id, t] as const))('%s: nothing is lost and people come first', (_, terpene) => {

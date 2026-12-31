@@ -1,6 +1,6 @@
 # History and lineage of cannabis strains
 
-Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 269 parent-child links) and `data/timeline.json` (40 events in 7 eras). Researched on 31 December 2026 from web search results only; no page was opened, so every source is marked `search-snippet`.
+Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 269 parent-child links) and `data/timeline.json` (40 events in 7 eras). Researched on 31 December 2026 from web search results only; no page was opened, so every source is marked `search-snippet`. An independent check is in `08-validation-history.md`.
 
 **In short:** the plant's deep history rests on academic work, but strain pedigrees do not. Almost all come from breeders, seed shops and retold stories. Only 9 of the 269 links rest on the breeder's own published account or a study by the producer, and no parentage here was confirmed by a genetic study.
 
@@ -11,7 +11,7 @@ Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 269 paren
 - **Still open.** The 2025 pangenome study (193 genomes) says the gene pool is only partly described and that undiscovered wild relatives in Asia are likely [5].
 
 ## The landrace era
-Landraces are local farm populations, not uniform varieties. McPartland and Small separate South Asian (var. *indica*) from Central Asian (var. *afghanica*) drug plants. They report that 50 years of crossbreeding have erased the difference in what is sold now as "Sativa" and "Indica", and that the original populations are critically endangered [6]. Morocco shows how fast this happens: by 2013, imported hybrids had largely replaced the Rif's traditional kif variety [7].
+Landraces are local farm populations, not uniform varieties. McPartland and Small separate South Asian (var. *indica*) from Central Asian (var. *afghanica*) drug plants. They report that 50 years of crossbreeding have erased the difference in what is sold now as "Sativa" and "Indica", and that the original populations are critically endangered [6]. Morocco shows how fast this happens: by 2013, imported hybrids were quickly replacing the Rif's traditional kif variety [7].
 
 The tree now also covers regions that strain sites tend to skip:
 - **Bangladesh.** Growers in Naogaon formed a cooperative in 1917 and grew "Rajshahi ganja" legally until 1987.
@@ -30,14 +30,14 @@ Nevil Schoenmakers founded the Seed Bank of Holland in 1984 and advertised in *H
 
 ## Chemdog, OG Kush and Sour Diesel, 1990s
 No breeder's record settles the parentage of any of the three.
-- **Chemdog** came from seeds in a bag bought around a 1991 Grateful Dead show in Indiana.
+- **Chemdog** came from 13 seeds that go back to a 1991 Grateful Dead show in Indiana. The most detailed accounts say they arrived in an ounce mailed later; others say they were in the bag from the show.
 - **OG Kush** travelled from Florida to Los Angeles in the mid-1990s.
 - **Sour Diesel** was an accidental New York cross with Chemdog.
 
 ## The Cookies era, late 2000s onward
 **GSC**, from San Francisco's Cookie Fam, joined OG Kush with a plant called "F1 Durb", whose link to Durban Poison is disputed, and became a brand as much as a plant. Sunset Sherbet, Gelato, Wedding Cake, Runtz and Jealousy followed. In our tree these all lead back to GSC or OG Kush, though some of those links are disputed.
 
-The newest hits are crosses within a few families. Permanent Marker (Leafly's Strain of the Year 2023) has Gelato or Sherbet in every branch, and Cereal Milk has GSC on both sides. Super Boof (2024) joins the citrus line of Tangie to the purple line of Granddaddy Purple. For Hash Burger (2025) we have not traced the parents.
+The newest hits are crosses within a few families. Permanent Marker (Leafly's Strain of the Year 2023) has Gelato or Sherbet in every branch, and Cereal Milk has GSC on both sides. Super Boof (2024) joins the citrus line of Tangie to the purple line of Granddaddy Purple. Hash Burger (2025) is Han Solo Hash Plant x Double Burger; listings trace these back to Triangle Kush and GMO Cookies, but its own parents are not in our data.
 
 ## CBD and medical lines
 - **Sour Tsunami, Harle-Tsu and Canna-Tsu** came from Lawrence Ringo's collective in Southern Humboldt, which bred for CBD on purpose. Charlotte's Web, ACDC and Harlequin have separate origins.
@@ -59,9 +59,9 @@ The newest hits are crosses within a few families. Permanent Marker (Leafly's St
 | Amnesia Haze | Two different Dutch plants sold under one name. |
 | G13 | The government-lab escape story has no evidence behind it. |
 | Tahoe OG, Larry OG | A cut of OG Kush, or OG Kush x SFV OG. |
-| Master Kush | Claimed by more than one Dutch seed company. |
+| Master Kush | Claimed by White Label (Sensi Seeds) and by Nirvana. |
 | Strawberry Cough | Kyle Kushman says he was given the clone; Strawberry Fields x Haze is unconfirmed. |
-| Bruce Banner | OG Kush or Cold Creek Kush as the first parent. |
+| Bruce Banner | Listings say OG Kush. The breeder, Jason Holck, says Coal Creek Kush (also spelled Cold Creek), described as a selection of a Los Angeles OG. |
 | Cinderella 99 | The Shiva Skunk father is the breeder's own account; the Jack Herer seed behind its mother is only reputed. |
 | Purple Cream, Cherry Blossom, Terple | Several unrelated plants share each name. |
 | Red Congolese | African, or a Mexican and Afghan blend. |
@@ -80,7 +80,7 @@ The newest hits are crosses within a few families. Permanent Marker (Leafly's St
 - **Pins.** Coordinates come from the GeoNames city list. Where the origin is a region, the place name says which town the pin marks. 100 of the 187 entries have no pin because no place could be defended (15 of them landraces); the interface needs a "location unknown" state.
 - **Dates.** "By 2016" is the earliest date seen in a source, not a release date.
 - **Placeholders.** `mexican-landrace`, `colombian-landrace` and `hawaiian` also stand for pedigrees that name only the place.
-- **No parents.** 11 cultivars have no links because their parents are unknown, unpublished or too thinly sourced.
+- **No parents.** 11 cultivars have no parent links because their parents are unknown, unpublished or too thinly sourced.
 - **Wild types.** `ruderalis` and part of `chinese-landrace` and `chu-valley` are wild or feral, but are stored as `landrace` because the format has two kinds only.
 - **Shared names.** An entry describes the best-known plant of that name. A sample in the strain data may be a different one.
 - **Timeline.** Events are in date order. `year` is a sorting value; show `yearLabel`, which carries the uncertainty.

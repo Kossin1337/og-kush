@@ -58,3 +58,69 @@ Sample counts and units (mg/g; µg/g for White Widow) matched in every strain ro
 3. Fischedick Table 2 and Lee 2023's table, cell by cell.
 
 `systematic-review` describes a paper's method, not human proof: André and Donzelli mostly review animal and cell work. The site should say so beside that badge.
+
+# Second round: papers
+
+**In short:** all 75 papers added since the first round exist, and none was found to be invented or to report the opposite of its source. We corrected 32. The most serious problem was missing or unclear information that made a result look better, or a harm smaller, than the source does. Everything was again checked through search excerpts only (31 December 2026), so no `verification` status was raised.
+
+## What was checked
+
+| Item | Checked | Confirmed as written | Corrected | Still has an unconfirmed detail |
+|---|---|---|---|---|
+| New trials, systematic reviews and observational papers | 44 | 23 | 21 | 9 |
+| New animal, cell and chemistry papers | 31 | 20 | 11 | 7 |
+| New terpene claims | 20 | 13 | 7 | 1 |
+| New statements in doc 01 | all | - | 15 passages | see below |
+
+Of the 32 papers, 29 changed in wording, limits or evidence level, and 3 only in missing authors.
+
+## Corrections that change the meaning
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| Wilson 2026 (mental health) | No benefit for four conditions | Adds OCD and anorexia, and a harm we had left out: more craving in cocaine use disorder | [review summary](https://www.nationalelfservice.net/mental-health/addiction/medical-cannabinoids-treatment/), [results](https://mechoulam.de/en/studienlage/studie/10.1016/s2215-0366(26)00015-5) |
+| Grimison 2024 (chemotherapy) | "Full control of nausea and vomiting" | No vomiting and no rescue medicine. Adds that the placebo group had more chemotherapy that strongly causes vomiting (38% vs 24%) | [Griffith](https://research-repository.griffith.edu.au/items/24ad1441-7717-4191-932c-8933d0ea34f3), [comment](https://aahpm.org/?p=10355) |
+| Höferl 2006 (linalool), linalool claim | `rct` | `observational`: no excerpt shows randomization or a placebo | [Thieme](https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-2006-947202) |
+| Worth 2009 (eucalyptol, COPD) | Flare-ups "from 0.9 to 0.4 per person" | 28.2% vs 45.5% had flare-ups. The old figures were not found in any source, and a Cochrane review says no event rates were supplied | [conference abstract](https://academic.oup.com/ajrccm/article-pdf/181/Supplement_1/A4418/68002196/ajrccm_181_s1_a4418.pdf), [Cochrane](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001287.pub5/references) |
+| NTP TR 347 (limonene), claim, doc 01 | Result for female mice "not shown" | No evidence of cancer in female mice either | [NTP](https://ntp.niehs.nih.gov/publications/reports/tr/tr347) |
+| Hagvall 2018 (geraniol) | "3% to 6% oxidized geraniol and 8% to 11%", which reads as ranges | 1% pure; 3% and 8% at the two oxidized strengths (6% and 11%) | [PubMed](https://pubmed.ncbi.nlm.nih.gov/29926925/) |
+| Ricci 2022 (geraniol), claim | Most of the benefit in one subtype | By subtype, significant only in mixed IBS | [2025 paper, same group](https://www.mdpi.com/2072-6643/17/2/328) |
+| McCartney 2021 (driving), doc 01 | Recovery "about 5 to 7 hours" | Most skills in about 5 hours, almost all in 7; a model average | [abstract](https://www.drugsandalcohol.ie/34039/) |
+| Asbridge 2012 (crashes) | A reanalysis gave 1.36 | 1.36 is an updated pooling of 21 studies; the same authors also reported errors in the original | [Rogeberg and Elvik](https://zenodo.org/records/897625) |
+| Smith 2015 (nausea) | No harms listed | More side effects, and more people quit than on placebo | [Cochrane](https://www.cochrane.org/evidence/CD009464) |
+| Florian 2025 (CBD, liver) | 8 of 151 had raised enzymes | Adds: 7 met the stopping rule for possible drug-induced liver injury | [ACP](https://gastroenterology.acponline.org/archives/2025/07/25/3.htm) |
+| Lo 2025, Storck 2025 | "Infant death"; "death from heart disease" | Death around birth; death from cardiovascular disease | [Lo](https://www.eurekalert.org/news-releases/1082509), [Storck](https://www.drugsandalcohol.ie/43435/) |
+| Henley 2007 (lavender) | "Critics dispute the link" | A systematic review and a survey found little or no support for it | [review](https://pubmed.ncbi.nlm.nih.gov/32147050/), [survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) |
+| Vallianou 2011 (camphene), claim | No human study | No human study of camphene alone; a mixed product containing it has been tried for urinary stones, with mixed results | [pooled trials](https://pubmed.ncbi.nlm.nih.gov/20535638/) |
+| Myrcene pain claim | Benefit only | Adds that female mice avoided the drug | [abstract](https://www.iasp-pain.org/publications/pain-research-forum/papers-of-the-week/paper/elucidating-interplay-between-myrcene-and-cannabinoid-receptor-1-receptors-to-produce-antinociception-in-mouse-models-of-neuropathic-pain/) |
+| Plumb 2022 (smell) | No conflict listed | First author and another author had roles at a terpene company | [High Times](https://hightimes.com/study/the-nose-knows-study-shows-aroma-drives-cannabis-consumer-appeal/), [press release](https://www.prweb.com/releases/new-study-shows-that-aroma-not-thc-drives-the-cannabis-consumer-experience-851192584.html) |
+| Raz 2026 (receptors) | No conflict listed | A cannabis company says it initiated and co-authored the work | [company page](https://bazelet-tech.com/terpenes.html) |
+| Hazekamp 2012 | Supports chemistry over names | Adds that the two names did separate chemically | [paper](https://www.bohrium.com/paper-details/cannabis-from-cultivar-to-chemovar/813330963625934850-9840) |
+| Hillig 2004 | Cannabinoids in 157 collections | Genetic markers in 157; cannabinoids measured in 96 | [PubMed](https://pubmed.ncbi.nlm.nih.gov/21653452/) |
+| Milay 2020 (storage) | Freezing not mentioned; "quickly" | Below -20 °C was among the worst for terpenes; the fall was tracked over a year | [Frontiers](https://www.frontiersin.org/articles/10.3389/fpls.2020.583605/full) |
+
+Smaller fixes: the borneol trial had 122 patients ([EMBO](https://link.springer.com/article/10.15252/emmm.201607300)); more detail for [Ikei](https://link.springer.com/article/10.1007/s10086-016-1576-1), [Nachnani](https://pubmed.ncbi.nlm.nih.gov/38868665/), [Sorensen](https://pmc.ncbi.nlm.nih.gov/articles/PMC5330965), [Dvorakova](https://pmc.ncbi.nlm.nih.gov/articles/PMC9457791), [Ross](https://diverdi.colostate.edu/C442/references/analysis/GC/j_nat_prod_1996_v59_p49.pdf) and [Wishart](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212041); a DOI for [Falk-Filipsson](https://informahealthcare.com/doi/abs/10.1080/15287399309531702), who tested "volunteers", not confirmed men; PMIDs for Milay and [Schwabe 2019](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7815053/); author lists for [Falk](https://www.sjweh.fi/article/1771), [Juergens](https://pubmed.ncbi.nlm.nih.gov/12645832/), [Pereira Francisco](https://hal.inrae.fr/hal-04725104), Raz, Ricci, Vallianou and Wang 2017.
+
+## New fields
+
+- `reviewCovers` is set on all 27 reviews: 21 `people`, 3 `mixed`, 2 `animals-and-cells`. It is `null` for André 2024, because no excerpt listed which studies it included. The site's own list, `REVIEW_COLLECTED_HUMAN_STUDIES` in `src/lib/paperFilters.ts`, agrees with it for every `people` review.
+- `outcome` is set on the terpene claims. It has no value for two of them (sedation from myrcene in people, and the humulene review), because they report missing studies, not a test that failed.
+
+## Could not be confirmed
+
+- **Harm figures seen in the first search but not again:** suicidal thoughts 1.50 and attempts 3.46 (Gobbi 2019); small babies 1.57 (Lo 2025).
+- **Only from secondary pages:** the effect size in Han 2024; minutes of sleep lost in Suraev 2026; dose details in Moore 2026; the number of volunteers in Plumb 2022.
+- **Conflicting excerpts:** cultivars in Booth 2020 and Zager 2019; mismatched strains in Schwabe 2019 (26 or 27 of 30); results for smaller pain relief in Ateş 2026.
+- **Not found:** the 2% drop in lung capacity (Falk-Filipsson 1993); who paid for the samples in Schwabe 2023; that Oswald 2023 tested rosin; the 1975 to 1991 trial dates in Smith 2015; the 23 reference compounds in Pereira Francisco 2024; whether Höferl 2006 had a placebo.
+- **Notices not read:** the erratum to Wilson 2026 and the correction to Wishart 2024.
+- **PMIDs still missing:** Grimison, Suraev, AminiLari, Leung, Shim, Plumb, Ikei, Janta. No search result showed a reliable one.
+
+## Worth adding
+
+- The [2020 review](https://pubmed.ncbi.nlm.nih.gov/32147050/) that found little to no evidence for lavender causing breast growth in boys. It belongs beside Henley 2007.
+- The [pooled trials](https://pubmed.ncbi.nlm.nih.gov/20535638/) of the terpene mixture Rowatinex for urinary stones. They are the only human data we saw for camphene.
+- Rogeberg and Elvik 2016 on crash risk, which doc 01 already quotes.
+
+## Read in full before launch
+
+Worth 2009, Höferl 2006, Ricci 2022, Grimison 2024 and the Wilson 2026 erratum, in that order.

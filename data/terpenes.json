@@ -21,6 +21,7 @@
     "evidence": [
       {
         "claim": "Sedation in people is unproven: a 2021 review found only two human studies, both of inhaled plant oils with less than 25% myrcene.",
+        "outcome": null,
         "evidenceLevel": "review",
         "paperIds": [
           "surendran-2021-myrcene-review"
@@ -28,6 +29,7 @@
       },
       {
         "claim": "Lengthened barbiturate-induced sleep in mice at a high dose (200 mg/kg).",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "do-vale-2002-myrcene"
@@ -35,6 +37,7 @@
       },
       {
         "claim": "Did not change exploratory or anxiety-related behaviour in rats and mice at 1 g/kg by mouth.",
+        "outcome": "null",
         "evidenceLevel": "animal",
         "paperIds": [
           "myrcene-1991-neurobehavioral"
@@ -42,6 +45,7 @@
       },
       {
         "claim": "In a pilot with 10 people, a 15 mg capsule impaired speed control and divided attention in a driving simulator.",
+        "outcome": "safety",
         "evidenceLevel": "rct",
         "paperIds": [
           "johnson-2023-myrcene-driving"
@@ -49,6 +53,7 @@
       },
       {
         "claim": "Two labs found no effect on THC signalling at CB1 or CB2 receptors in cell tests.",
+        "outcome": "null",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "santiago-2019-absence-entourage",
@@ -57,13 +62,15 @@
       },
       {
         "claim": "Safety signal: long-term high oral doses caused kidney tumours in male rats and liver tumours in male mice.",
+        "outcome": "safety",
         "evidenceLevel": "animal",
         "paperIds": [
           "ntp-2010-myrcene-tr557"
         ]
       },
       {
-        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit.",
+        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. Female mice avoided the place where they were given it, a sign of an unpleasant effect.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "mcdougall-2022-myrcene-arthritis",
@@ -117,6 +124,7 @@
     "evidence": [
       {
         "claim": "In healthy adults, 15 mg vaporized d-limonene lowered 'anxious' and 'paranoid' ratings after 30 mg THC. Only 12 people got this dose, and a standard anxiety scale showed no significant change.",
+        "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
           "spindle-2024-limonene-thc"
@@ -124,6 +132,7 @@
       },
       {
         "claim": "In 43 women with early breast cancer, limonene taken for two to six weeks built up in breast tissue. There was no placebo group, and no benefit to patients was shown.",
+        "outcome": "mixed",
         "evidenceLevel": "observational",
         "paperIds": [
           "miller-2013-limonene-breast"
@@ -131,6 +140,7 @@
       },
       {
         "claim": "Did not reduce anxiety-like behaviour in mice; higher doses looked slightly anxiogenic.",
+        "outcome": "null",
         "evidenceLevel": "animal",
         "paperIds": [
           "do-vale-2002-myrcene"
@@ -138,6 +148,7 @@
       },
       {
         "claim": "Two labs found no effect on THC signalling at CB1 or CB2 receptors in cell tests.",
+        "outcome": "null",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "santiago-2019-absence-entourage",
@@ -146,6 +157,7 @@
       },
       {
         "claim": "Was not THC-like and did not make THC more potent in rats trained to recognize it.",
+        "outcome": "null",
         "evidenceLevel": "animal",
         "paperIds": [
           "carey-2024-terpenes-thc-rats"
@@ -153,6 +165,7 @@
       },
       {
         "claim": "Safety signal: 5.0% of dermatology patients reacted to oxidized limonene in skin patch tests.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
@@ -160,13 +173,15 @@
       },
       {
         "claim": "Eased THC-related attention problems in rats only at the lower THC dose.",
+        "outcome": "mixed",
         "evidenceLevel": "animal",
         "paperIds": [
           "moore-2026-pinene-limonene-attention"
         ]
       },
       {
-        "claim": "Safety signal: high oral doses caused kidney tumours in male rats, but not in female rats or male mice. The cause is thought to be specific to male rats.",
+        "claim": "Safety signal: high oral doses caused kidney tumours in male rats, but not in female rats or in mice. The cause is thought to be specific to male rats.",
+        "outcome": "safety",
         "evidenceLevel": "animal",
         "paperIds": [
           "ntp-1990-limonene-tr347"
@@ -221,6 +236,7 @@
     "evidence": [
       {
         "claim": "Bound and activated the CB2 receptor in one lab's tests; later labs found weak or negligible binding.",
+        "outcome": "mixed",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "gertsch-2008-bcp-cb2",
@@ -230,6 +246,7 @@
       },
       {
         "claim": "Reduced inflammatory and nerve pain in mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "klauke-2014-bcp-pain",
@@ -238,6 +255,7 @@
       },
       {
         "claim": "In a small 8-week trial in 52 women with obesity, 100 mg/day gave a borderline improvement in a food-addiction score, but not in body composition, appetite or mental health.",
+        "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
           "alizadeh-2022-bcp-food-addiction"
@@ -245,6 +263,7 @@
       },
       {
         "claim": "In 66 people with Helicobacter pylori, it did not clear the infection, but nausea and stomach pain improved more than with placebo.",
+        "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
           "shim-2019-bcp-hpylori"
@@ -252,6 +271,7 @@
       },
       {
         "claim": "Regular users reported more pain and negative effects, not fewer, with products classed as caryophyllene-dominant.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
@@ -259,6 +279,7 @@
       },
       {
         "claim": "One lab reported synergy with THC at the CB2 receptor in frog egg cells. We found no independent confirmation.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
@@ -306,6 +327,7 @@
     "evidence": [
       {
         "claim": "Oral lavender oil (Silexan, about 37% linalool) reduced anxiety versus placebo in pooled trials. This is not evidence for linalool alone or for cannabis.",
+        "outcome": "effect",
         "evidenceLevel": "systematic-review",
         "paperIds": [
           "dold-2023-silexan-meta"
@@ -313,20 +335,23 @@
       },
       {
         "claim": "Inhaled lavender was linked to lower anxiety scores, but most trials had a high risk of bias.",
+        "outcome": "effect",
         "evidenceLevel": "systematic-review",
         "paperIds": [
           "donelli-2019-lavender-meta"
         ]
       },
       {
-        "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate.",
-        "evidenceLevel": "rct",
+        "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate. We could not confirm a placebo group.",
+        "outcome": "mixed",
+        "evidenceLevel": "observational",
         "paperIds": [
           "hoferl-2006-linalool-stress"
         ]
       },
       {
         "claim": "Linalool odor reduced anxiety-like behaviour in mice, but not in mice unable to smell.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "harada-2018-linalool-odor"
@@ -334,6 +359,7 @@
       },
       {
         "claim": "Cell tests disagree on whether linalool acts at the CB1 receptor.",
+        "outcome": "mixed",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "santiago-2019-absence-entourage",
@@ -342,6 +368,7 @@
       },
       {
         "claim": "Safety signal: 5.9% of dermatology patients reacted to oxidized linalool in skin patch tests.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
@@ -349,6 +376,7 @@
       },
       {
         "claim": "Safety signal, disputed: three boys developed breast tissue while using products with lavender or tea tree oil. It went away after they stopped.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "henley-2007-gynecomastia"
@@ -401,6 +429,7 @@
     "evidence": [
       {
         "claim": "Did not protect memory from THC in a randomized study of healthy adults.",
+        "outcome": "null",
         "evidenceLevel": "rct",
         "paperIds": [
           "pinene-thc-2025-memory"
@@ -408,6 +437,7 @@
       },
       {
         "claim": "When inhaled by volunteers, about 60% was taken up by the body, and irritation rose with the dose.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "falk-1990-pinene-uptake"
@@ -415,6 +445,7 @@
       },
       {
         "claim": "In 13 students, its smell lowered heart rate compared with plain air. Anxiety was not measured.",
+        "outcome": "effect",
         "evidenceLevel": "observational",
         "paperIds": [
           "ikei-2016-pinene-hrv"
@@ -422,6 +453,7 @@
       },
       {
         "claim": "Improved maze performance in mice with drug-induced memory loss.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "lee-2017-pinene-memory-mice"
@@ -429,6 +461,7 @@
       },
       {
         "claim": "Increased non-REM sleep in mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "yang-2016-pinene-sleep"
@@ -436,6 +469,7 @@
       },
       {
         "claim": "Two labs found no effect on THC signalling at CB1 or CB2 receptors in cell tests.",
+        "outcome": "null",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "santiago-2019-absence-entourage",
@@ -444,6 +478,7 @@
       },
       {
         "claim": "Safety signal: 2-year inhalation studies found evidence that alpha-pinene causes cancer in rats and mice.",
+        "outcome": "safety",
         "evidenceLevel": "animal",
         "paperIds": [
           "ntp-2026-alpha-pinene-tr606"
@@ -451,6 +486,7 @@
       },
       {
         "claim": "Made THC-related attention problems in rats worse or better, depending on the dose.",
+        "outcome": "mixed",
         "evidenceLevel": "animal",
         "paperIds": [
           "moore-2026-pinene-limonene-attention"
@@ -504,6 +540,7 @@
     "evidence": [
       {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -512,6 +549,7 @@
       },
       {
         "claim": "Cell tests disagree on whether beta-pinene acts at the CB1 receptor: two labs found no effect, one found activation.",
+        "outcome": "mixed",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "santiago-2019-absence-entourage",
@@ -562,6 +600,7 @@
     "evidence": [
       {
         "claim": "A review of 340 articles found no clinical studies in people.",
+        "outcome": null,
         "evidenceLevel": "review",
         "paperIds": [
           "dalavaye-2024-humulene-review"
@@ -569,6 +608,7 @@
       },
       {
         "claim": "Reduced swelling and inflammatory signals in rats and mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "fernandes-2007-humulene"
@@ -576,6 +616,7 @@
       },
       {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -584,6 +625,7 @@
       },
       {
         "claim": "Made THC less potent, not more, in rats trained to recognize it.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "carey-2024-terpenes-thc-rats"
@@ -635,6 +677,7 @@
     "evidence": [
       {
         "claim": "Had a sedative effect in mice when inhaled. Our search found no human studies.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "ito-2013-terpinolene"
@@ -642,6 +685,7 @@
       },
       {
         "claim": "The only compound consistently linked to how 91 cannabis samples smelled: citrus and chemical notes. This says nothing about effects.",
+        "outcome": "effect",
         "evidenceLevel": "chemistry",
         "paperIds": [
           "isaacson-2025-aroma-lexicon"
@@ -693,6 +737,7 @@
     "evidence": [
       {
         "claim": "Inhibited Leishmania parasites in laboratory culture. Our search found no human studies.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "sousa-2023-ocimene"
@@ -700,6 +745,7 @@
       },
       {
         "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
@@ -756,6 +802,7 @@
     "evidence": [
       {
         "claim": "Anti-inflammatory effects are reported in cell and animal studies; reviewers want more pharmacology and safety data before clinical use.",
+        "outcome": "effect",
         "evidenceLevel": "review",
         "paperIds": [
           "eddin-2022-bisabolol-review"
@@ -799,6 +846,7 @@
     "evidence": [
       {
         "claim": "Reduced anxiety-like behaviour in mice without affecting coordination. Our search found no human studies.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "goel-2016-nerolidol"
@@ -806,6 +854,7 @@
       },
       {
         "claim": "Weakened natural cannabinoid signalling in cultured nerve cells, the opposite of a boost.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "dvorakova-2022-neurons"
@@ -845,6 +894,7 @@
     "evidence": [
       {
         "claim": "Killed lung cancer cells in culture, but only at high concentrations. This is not evidence of an effect in people.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "yang-2016-guaiol-lung-cells"
@@ -893,7 +943,8 @@
     ],
     "evidence": [
       {
-        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a geraniol supplement and 17% to placebo.",
+        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a geraniol supplement and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS.",
+        "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
           "ricci-2022-geraniol-ibs"
@@ -901,6 +952,7 @@
       },
       {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -909,6 +961,7 @@
       },
       {
         "claim": "Safety signal: up to 8% of dermatitis patients reacted to oxidized geraniol in skin patch tests.",
+        "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "hagvall-2018-oxidized-geraniol"
@@ -957,7 +1010,8 @@
     ],
     "evidence": [
       {
-        "claim": "In people with COPD or asthma, 600 mg a day taken on top of normal treatment reduced flare-ups or steroid use. These trials did not involve cannabis.",
+        "claim": "Taken on top of normal treatment, 600 mg a day meant fewer flare-ups in people with COPD, and lower steroid doses in 32 people with severe asthma. These trials did not involve cannabis.",
+        "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
           "worth-2009-cineole-copd",
@@ -1011,7 +1065,8 @@
     ],
     "evidence": [
       {
-        "claim": "On the skin, it relieved pain after surgery better than placebo in about 120 patients. This is not evidence for inhaled borneol.",
+        "claim": "On the skin, it relieved pain after surgery better than placebo in 122 patients. This is not evidence for inhaled borneol.",
+        "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
           "wang-2017-borneol-analgesia"
@@ -1019,6 +1074,7 @@
       },
       {
         "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
@@ -1055,7 +1111,8 @@
     ],
     "evidence": [
       {
-        "claim": "Lowered cholesterol and triglycerides in rats with high blood fats. Our search found no human studies.",
+        "claim": "Lowered cholesterol and triglycerides in rats with high blood fats. Our search found no human study of camphene alone.",
+        "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
           "vallianou-2011-camphene-lipids"

@@ -68,7 +68,7 @@ export const SIGNALS: Signal[] = [
     terpenes: ['limonene'],
     who: 'Rats and mice',
     how: 'By mouth, 75 or 150 mg/kg in male rats',
-    seen: 'Kidney tumours in male rats, but not in female rats or male mice',
+    seen: 'Kidney tumours in male rats, but not in female rats or in mice',
     notShown: 'A clear risk for people. The tumours are linked to a protein specific to male rats',
     cites: ['ntp-1990-limonene-tr347'],
   },
