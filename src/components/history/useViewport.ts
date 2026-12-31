@@ -1,7 +1,8 @@
-import { animate, useReducedMotion } from 'framer-motion'
+import { animate } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
 import { flight, flightTime, zoomAt, type Size, type View } from './camera'
 import { useSize } from './useSize'
+import { useStill } from './useStill'
 
 interface Options {
   /** Size of the drawing at zoom 1. */
@@ -29,7 +30,7 @@ export function useViewport({ content, maxK, assumed, home }: Options) {
   const running = useRef<{ stop: () => void } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const dragged = useRef(false)
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useStill()
 
   useEffect(() => {
     live.current = view

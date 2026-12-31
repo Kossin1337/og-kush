@@ -14,7 +14,7 @@ $pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
 .graph {
   width: 100%;
   min-height: 28rem;
-  max-height: 86svh;
+  max-height: 88svh;
   margin-top: 1rem;
   overflow: hidden;
   /* The tree fades where it goes on past the frame. */
@@ -72,6 +72,16 @@ $pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
   fill: $limegreen;
   font-size: 15px;
   font-weight: 700;
+}
+
+.disc {
+  fill: $trichome;
+  stroke: $limegreen;
+  stroke-width: 2.5;
+
+  [data-state='descendant'] > & {
+    stroke: $pistil-on-dark;
+  }
 }
 
 .node {

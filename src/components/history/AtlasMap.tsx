@@ -5,11 +5,13 @@ import { shortName } from '@/lib/genealogy'
 import { ancestorsOf } from '@/lib/lineage'
 import { clusterPoints, placeLabels, type Cluster, type MapPoint } from '@/lib/spread'
 import type { SlimLineage } from './slim'
+import { bloomSrc } from './Bloom'
 import { boxAround, fit, type Size } from './camera'
 import styles from './AtlasMap.module.scss'
 import map from './Map.module.scss'
 import MapTag, { tagSize } from './MapTag'
 import Route from './Route'
+import { terpeneColor } from '@/lib/terpeneColors'
 import { strainHref } from './useStrain'
 import { useViewport } from './useViewport'
 import ZoomButtons from './ZoomButtons'
@@ -28,6 +30,8 @@ const ASSUMED: Size = { width: 1000, height: 600 }
 const MAX_ZOOM = 26
 /** From this zoom on there is room to name every pin, with its country. */
 const CLOSE_UP = 4
+const CARD_FROM = 1088
+const CARD = 440
 
 const plain = (event: { metaKey: boolean; ctrlKey: boolean; shiftKey: boolean }) => !event.metaKey && !event.ctrlKey && !event.shiftKey
 
@@ -39,9 +43,11 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   const list = useRef<HTMLDivElement>(null)
 
   const frameFamily = (size: Size) => {
-    const inset = size.width < 700 ? 40 : 90
+    const inset = size.width < 700 ? 50 : 110
+    // On wide screens the strain's card lies over the right side of the map.
+    const covered = size.width >= CARD_FROM ? CARD : 0
     const box = boxAround([...family].flatMap((id) => pointOf.get(id) ?? [])) ?? { x: 95, y: 0, width: 815, height: 445 }
-    return fit(box, { x: inset, y: inset, width: size.width - inset * 2, height: size.height - inset * 2 - 30 }, 6)
+    return fit(box, { x: inset, y: inset, width: size.width - covered - inset * 2, height: size.height - inset * 2 - 30 }, 6)
   }
   const { box, size, view, flyTo, zoomBy, showAll, touchAction, handlers } = useViewport({
     content: WORLD,
@@ -73,7 +79,20 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   })
   const homeOf = new Map(allClusters.flatMap((cluster) => cluster.ids.map((id) => [id, cluster] as const)))
 
-  const radius = (cluster: Cluster) => (cluster.ids.length === 1 ? (family.has(cluster.ids[0]!) ? 9 : 6.5) : 11 + Math.sqrt(cluster.ids.length) * 2)
+  /** The strain whose bloom stands for this pin: the selected one, or an ancestor. */
+  const faceOf = ({ ids }: Cluster) => {
+    const id = ids.includes(selectedId) ? selectedId : ids.find((member) => family.has(member) && nodeOf.get(member)?.lead)
+    const lead = id && nodeOf.get(id)?.lead
+    return lead ? { id, lead } : null
+  }
+  const small = size.width < 700
+  const radius = (cluster: Cluster) => {
+    if (faceOf(cluster)) return cluster.ids.includes(selectedId) ? (small ? 30 : 46) : small ? 20 : 27
+    return cluster.ids.length === 1 ? (family.has(cluster.ids[0]!) ? 9 : 6.5) : 11 + Math.sqrt(cluster.ids.length) * 2
+  }
+  const stateOf = ({ ids }: Cluster) => (ids.includes(selectedId) ? 'selected' : ids.some((id) => family.has(id)) ? 'ancestor' : 'other')
+  const RANK = { other: 0, ancestor: 1, selected: 2 }
+  clusters.sort((a, b) => RANK[stateOf(a)] - RANK[stateOf(b)])
 
   const routes = lineage.edges.flatMap((edge) => {
     if (!family.has(edge.parent) || !family.has(edge.child)) return []
@@ -138,20 +157,22 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       >
         <svg viewBox={`0 0 ${size.width} ${size.height}`} style={{ '--inv': 1 / view.k } as CSSProperties}>
           <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-            <use href="/history/land.svg#land" className={map.land} />
-            <use href="/history/land.svg#grid" className={map.grid} />
+            <use href="/history/land.svg#land" className={styles.land} />
+            <use href="/history/land.svg#grid" className={styles.grid} />
             {routes.map(({ edge, from, to }) => (
               <Route key={`${selectedId}:${edge.parent}>${edge.child}`} from={from} to={to} confidence={edge.confidence} delay={null} />
             ))}
             {clusters.map((cluster) => {
               const only = cluster.ids.length === 1 ? cluster.ids[0]! : null
-              const state = cluster.ids.includes(selectedId) ? 'selected' : cluster.ids.some((id) => family.has(id)) ? 'ancestor' : 'other'
+              const state = stateOf(cluster)
               const r = radius(cluster)
+              const face = faceOf(cluster)
               const style = { '--x': `${cluster.x}px`, '--y': `${cluster.y}px` } as CSSProperties
               const inner = (
                 <>
                   <circle className={styles.hit} r={Math.max(22, r + 4)} />
-                  <circle className={styles.pin} r={r} />
+                  <circle className={styles.pin} r={r} style={face ? { fill: `color-mix(in oklab, ${terpeneColor(face.lead)} 28%, #fff)` } : undefined} />
+                  {face && <image href={bloomSrc(face.id, 256)} x={-r * 0.9} y={-r * 0.9} width={r * 1.8} height={r * 1.8} />}
                 </>
               )
               if (only)
@@ -192,9 +213,12 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
                   }}
                 >
                   {inner}
-                  <text className={styles.count} dy="0.35em">
-                    {cluster.ids.length}
-                  </text>
+                  <g transform={face ? `translate(${r * 0.74} ${-r * 0.74})` : undefined}>
+                    {face && <circle className={styles.badge} r={13} />}
+                    <text className={styles.count} dy="0.35em">
+                      {cluster.ids.length}
+                    </text>
+                  </g>
                 </g>
               )
             })}

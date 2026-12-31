@@ -2,7 +2,7 @@ import { textWidth, type Box } from '@/lib/spread'
 import styles from './Map.module.scss'
 
 const LINE = 19
-const PAD = 8
+const PAD = 12
 
 /** Room a tag needs. */
 export const tagSize = (lines: string[]) => ({
@@ -14,7 +14,7 @@ export const tagSize = (lines: string[]) => ({
 export default function MapTag({ lines, box, titled }: { lines: string[]; box: Box; titled?: boolean }) {
   return (
     <g>
-      <rect className={styles.tag} x={box.x} y={box.y} width={box.width} height={box.height} rx={4} />
+      <rect className={styles.tag} x={box.x} y={box.y} width={box.width} height={box.height} rx={13} />
       {lines.map((line, i) => (
         <text
           key={line}

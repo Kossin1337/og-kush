@@ -1,4 +1,5 @@
 import type { Tree, TreeEdge, TreeNode } from '@/lib/lineage'
+import type { Basis } from '@/lib/strainTerpenes'
 import type { Source } from '@/lib/types'
 
 /** Shown when the address names no strain. */
@@ -9,11 +10,21 @@ export interface SlimNode extends TreeNode {
   era: string | null
   place: string | null
   country: string | null
-  /** Ids of the timeline eras it belongs to. Empty when undated. */
+  /** Ids of the timeline eras it belongs to, oldest first. Empty when undated. */
   eras: string[]
+  /** Its leading terpene. Set for strains with terpene data, which are the ones with a page and a bloom. */
+  lead: string | null
 }
 
 export type SlimLineage = Tree<SlimNode, TreeEdge>
+
+/** Measured terpenes of one strain, for comparing a cross with its parents. */
+export interface SlimProfile {
+  /** Whole percentages of all measured terpenes, largest first. */
+  shares: { id: string; share: number }[]
+  basis: Basis
+  n: number | null
+}
 
 /** The rest of one strain, served by /history/strain/<id>. */
 export interface StrainDetail {

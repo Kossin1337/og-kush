@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { ancestorDistances, descendantDistances, type GraphLayout, type GraphNode } from '@/lib/genealogy'
 import type { SlimLineage } from './slim'
+import { bloomSrc } from './Bloom'
 import { boxAround, fit, type Size, type View } from './camera'
 import styles from './FamilyGraph.module.scss'
 import { strainHref } from './useStrain'
@@ -145,6 +146,9 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
               )}
               {layout.nodes.map((node) => {
                 const detail = detailOf.get(node.id)
+                const state = stateOf(node.id)
+                // Blooms only for the highlighted family, so the drawing loads a handful of pictures and not a hundred.
+                const bloom = state !== 'other' && detail?.lead
                 return (
                   <a
                     key={node.id}
@@ -154,7 +158,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                     }}
                     className={styles.node}
                     href={strainHref(node.id, 'family')}
-                    data-state={stateOf(node.id)}
+                    data-state={state}
                     data-kind={detail?.kind}
                     data-confidence={detail?.confidence}
                     style={{ '--step': distanceOf(node.id) } as CSSProperties}
@@ -168,13 +172,18 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                       onSelect(node.id)
                     }}
                   >
-                    <rect x={node.x} y={node.y - 12} width={node.width} height={24} rx={5} />
-                    {detail?.kind === 'landrace' ? (
+                    <rect x={node.x} y={node.y - 12} width={node.width} height={24} rx={12} />
+                    {bloom ? (
+                      <>
+                        <circle className={styles.disc} cx={node.x + 4} cy={node.y} r={13} />
+                        <image href={bloomSrc(node.id, 64)} x={node.x - 8} y={node.y - 12} width={24} height={24} />
+                      </>
+                    ) : detail?.kind === 'landrace' ? (
                       <path className={styles.mark} d={`M${node.x + 9} ${node.y - 5}l5 5l-5 5l-5 -5z`} />
                     ) : (
                       <circle className={styles.mark} cx={node.x + 9} cy={node.y} r={3.5} />
                     )}
-                    <text x={node.x + 18} y={node.y} dy="0.35em">
+                    <text x={node.x + (bloom ? 22 : 18)} y={node.y} dy="0.35em">
                       {node.label}
                     </text>
                   </a>

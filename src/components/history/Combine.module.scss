@@ -1,0 +1,216 @@
+@use '../../styles/tokens' as *;
+
+.combine {
+  padding: 7rem var(--gutter) 6rem;
+
+  > header {
+    display: grid;
+    gap: 1rem 3rem;
+    align-items: end;
+
+    @include from($bp-md) {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 7vw, 6.75rem);
+    letter-spacing: -0.035em;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+}
+
+.options {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2.25rem calc(-1 * var(--gutter)) 1.5rem;
+  padding: 4px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include from($bp-md) {
+    flex-wrap: wrap;
+  }
+
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.25rem 1.25rem 0.25rem 0.3rem;
+    border: 0;
+    border-radius: 99rem;
+    background: $mist;
+    font-weight: 600;
+    cursor: pointer;
+
+    > span {
+      width: 2.5rem;
+    }
+
+    &:hover {
+      background: $limegreen;
+    }
+
+    &[aria-pressed='true'] {
+      background: $leaf;
+      color: $trichome;
+    }
+  }
+}
+
+.sum {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(calc(var(--count) - 1), minmax(0, 1fr)) minmax(0, 1.25fr);
+    gap: 1rem;
+  }
+
+  /* Every strain shares the same rows, so names, notes and terpenes line up across the sum. */
+  article {
+    position: relative;
+    display: grid;
+    grid-row: span var(--parts);
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 1.25rem clamp(0.9rem, 2vw, 2rem) 1rem;
+    border-radius: 1.75rem;
+    background: radial-gradient(90% 60% at 50% 22%, #fff 0%, color-mix(in oklab, var(--lead) 24%, #fff) 80%, color-mix(in oklab, var(--lead) 38%, #fff) 130%);
+    text-align: center;
+
+    /* The + and = sit on the seam between two panels. */
+    &[data-sign]::before {
+      content: attr(data-sign) / '';
+      position: absolute;
+      top: clamp(4.5rem, 11vw, 11rem);
+      left: -0.5rem;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: clamp(2.75rem, 5vw, 4.5rem);
+      aspect-ratio: 1;
+      padding-bottom: 0.12em;
+      border-radius: 50%;
+      background: $leaf;
+      color: $limegreen;
+      font-family: var(--font-display), serif;
+      font-size: clamp(1.8rem, 3.4vw, 3rem);
+      font-weight: 900;
+      line-height: 1;
+      transform: translateX(-50%);
+    }
+  }
+
+  article[data-child] {
+    @include stage(50%, 24%, 130% 105%);
+
+    @media (max-width: calc($bp-lg - 0.02rem)) {
+      grid-column: 1 / -1;
+
+      &::before {
+        top: -0.3rem;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.2rem;
+    font-size: clamp(1.4rem, 2.6vw, 2.5rem);
+    letter-spacing: -0.03em;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1.5rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 0.6rem;
+    align-items: center;
+    line-height: 1.25;
+  }
+
+  li span {
+    grid-column: 1 / -1;
+    font-size: clamp(0.82rem, 3.4vw, 1.05rem);
+  }
+
+  li b {
+    min-width: 2.4rem;
+    font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  li i {
+    display: block;
+    height: 0.95rem;
+    border-radius: 99rem;
+  }
+
+  i > i {
+    min-width: 0.3rem;
+    transition: width 0.6s $ease;
+  }
+}
+
+.art {
+  align-self: center;
+  width: min(100%, 17rem);
+  margin: 0 auto;
+
+  > span {
+    background: none;
+  }
+
+  [data-child] > & {
+    width: min(100%, 21rem);
+    margin-block: -1rem;
+  }
+}
+
+.notes {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+
+  p {
+    margin: 0;
+  }
+
+  @include from($bp-md) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}

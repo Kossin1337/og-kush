@@ -1,13 +1,17 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { LayoutGroup, motion } from 'framer-motion'
+import Link from 'next/link'
+import { useRef, type CSSProperties } from 'react'
 import SourceList from '@/components/SourceList'
-import { shortName } from '@/lib/genealogy'
+import { ancestorDistances, descendantDistances, shortName } from '@/lib/genealogy'
 import { childrenOf, parentsOf, type Relative, type TreeEdge } from '@/lib/lineage'
-import { CONFIDENCE_LABEL } from './confidence'
+import Bloom from './Bloom'
+import { CONFIDENCE_LABEL, LINK_MEANING } from './confidence'
 import styles from './FamilyView.module.scss'
 import type { SlimLineage, SlimNode, StrainDetail } from './slim'
-import { strainHref } from './useStrain'
+import { showSection, strainHref } from './useStrain'
+import { useStill } from './useStill'
 
 interface Props {
   lineage: SlimLineage
@@ -18,75 +22,126 @@ interface Props {
 
 type SlimRelative = Relative<SlimNode, TreeEdge>
 
-/** One strain with its parents and offspring. On phones this takes the place of the full drawing. */
+const MOVE = { type: 'spring', bounce: 0.16, duration: 0.85 } as const
+
+/** One strain, large, between its parents and its offspring. Picking a relative flies its bloom to the middle. */
 export default function FamilyView({ lineage, selected, detail, onSelect }: Props) {
-  const reduceMotion = useReducedMotion()
+  const still = useStill()
+  const view = useRef<HTMLDivElement>(null)
   const parents = parentsOf(lineage, selected.id)
   const children = childrenOf(lineage, selected.id)
+  const ancestors = ancestorDistances(lineage, selected.id).size
+  const descendants = descendantDistances(lineage, selected.id).size
+  const name = shortName(selected.name)
 
-  const list = (items: SlimRelative[], beyond: (id: string) => SlimRelative[], word: string) => (
-    <ul>
-      {items.map(({ node, edge }) => {
-        const further = beyond(node.id)
-        const sources = typeof detail === 'string' ? null : (detail.links[node.id] ?? [])
-        return (
-          <li key={node.id} data-confidence={edge.confidence}>
-            <a
-              href={strainHref(node.id, 'family')}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return
-                event.preventDefault()
-                onSelect(node.id)
-              }}
-            >
-              {node.name}
-            </a>
-            {further.length > 0 && (
-              <p>
-                {word} {further.slice(0, 4).map((relative) => shortName(relative.node.name)).join(', ')}
-                {further.length > 4 && ` and ${further.length - 4} more`}
-              </p>
-            )}
-            <details>
-              <summary>
-                {CONFIDENCE_LABEL[edge.confidence]} link{sources && `, ${sources.length} ${sources.length === 1 ? 'source' : 'sources'}`}
-              </summary>
-              {sources ? <SourceList sources={sources} /> : <p>{detail === 'failed' ? 'The sources could not be loaded.' : 'Loading sources'}</p>}
-            </details>
-          </li>
-        )
-      })}
+  const pick = (id: string) => {
+    onSelect(id)
+    // Picked from far down the offspring: bring the middle back into view.
+    if (view.current && view.current.getBoundingClientRect().top < -80) showSection('family-view')
+  }
+
+  const list = (items: SlimRelative[], className?: string) => (
+    <ul className={className} style={{ '--count': items.length } as CSSProperties}>
+      {items.map(({ node, edge }) => (
+        <li key={node.id}>
+          <a
+            href={strainHref(node.id, 'family')}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return
+              event.preventDefault()
+              pick(node.id)
+            }}
+          >
+            <motion.span className={styles.bloom} layoutId={still ? undefined : `family-${node.id}`} transition={MOVE}>
+              <Bloom strain={node} />
+            </motion.span>
+            <strong>{shortName(node.name)}</strong>
+            <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
+          </a>
+        </li>
+      ))}
     </ul>
   )
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={selected.id}
-        className={styles.view}
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={reduceMotion ? undefined : { opacity: 0 }}
-        transition={{ duration: 0.16 }}
-      >
-        <div className={styles.parents}>
-          <h3>Parents</h3>
+    <LayoutGroup id="family">
+      <div className={styles.view} id="family-view" ref={view}>
+        <div className={styles.parents} data-many={parents.length > 3 || undefined}>
           {parents.length > 0 ? (
-            list(parents, (id) => parentsOf(lineage, id), 'From')
+            <>
+              <h3>{parents.length === 1 ? 'One recorded parent' : `${parents.length} recorded parents`}</h3>
+              {list(parents, styles.row)}
+              <svg key={selected.id} className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ '--count': parents.length } as CSSProperties} aria-hidden="true">
+                {parents.map(({ node, edge }, i) => {
+                  const x = ((i + 0.5) / parents.length) * 100
+                  return <path key={node.id} d={`M${x} 0C${x} 60 50 40 50 100`} data-confidence={edge.confidence} />
+                })}
+              </svg>
+            </>
           ) : (
             <p className={styles.none}>{selected.kind === 'landrace' ? 'A landrace, so there is no recorded cross.' : 'No source names its parents.'}</p>
           )}
         </div>
-        <p className={styles.self}>{selected.name}</p>
+
+        <div className={styles.self}>
+          <dl>
+            <dt>Place</dt>
+            <dd>{[selected.place?.replace(/\s*\([^)]*\)/g, ''), selected.country].filter(Boolean).join(', ') || 'Unknown'}</dd>
+            <dt>Date</dt>
+            <dd>{selected.era ?? 'Unknown'}</dd>
+            <dt>Origin story</dt>
+            <dd>{CONFIDENCE_LABEL[selected.confidence]}</dd>
+          </dl>
+          <motion.div key={selected.id} className={styles.big} layoutId={still ? undefined : `family-${selected.id}`} transition={MOVE}>
+            <Bloom strain={selected} width="full" />
+          </motion.div>
+          <div className={styles.reach}>
+            <p>
+              <b data-tone="up">{ancestors}</b> {ancestors === 1 ? 'ancestor' : 'ancestors'}
+            </p>
+            <p>
+              <b data-tone="down">{descendants}</b> {descendants === 1 ? 'descendant' : 'descendants'}
+            </p>
+            {selected.lead && <Link href={`/strains/${selected.id}`}>Its terpenes</Link>}
+          </div>
+          <p className={styles.name} aria-live="polite" style={{ '--letters': Math.max(8, name.length) } as CSSProperties}>
+            {name}
+          </p>
+        </div>
+
         <div className={styles.children}>
-          <h3>Offspring</h3>
           {children.length > 0 ? (
-            list(children, (id) => childrenOf(lineage, id), 'Led to')
+            <>
+              <h3>{children.length === 1 ? 'One recorded offspring' : `${children.length} recorded offspring`}</h3>
+              {list(children, styles.grid)}
+            </>
           ) : (
-            <p className={styles.none}>No sourced offspring.</p>
+            <p className={styles.none}>No source names any offspring.</p>
           )}
         </div>
-      </motion.div>
-    </AnimatePresence>
+
+        {parents.length + children.length > 0 && <p className={styles.meaning}>{LINK_MEANING}</p>}
+        {parents.length + children.length > 0 && (
+          <details className={styles.sources}>
+            <summary>Sources for each link</summary>
+            {typeof detail === 'string' ? (
+              <p>{detail === 'failed' ? 'The sources could not be loaded.' : 'Loading sources'}</p>
+            ) : (
+              <ul>
+                {[...parents, ...children].map(({ node, edge }) => (
+                  <li key={node.id}>
+                    <h4>
+                      {shortName(edge.parent === node.id ? node.name : selected.name)} to {shortName(edge.parent === node.id ? selected.name : node.name)}
+                    </h4>
+                    <p>{CONFIDENCE_LABEL[edge.confidence]}</p>
+                    <SourceList sources={detail.links[node.id] ?? []} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        )}
+      </div>
+    </LayoutGroup>
   )
 }

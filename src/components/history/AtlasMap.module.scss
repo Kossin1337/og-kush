@@ -8,7 +8,6 @@
 .map {
   height: 100%;
   overflow: hidden;
-  background: $limegreen;
   cursor: grab;
   user-select: none;
 
@@ -25,6 +24,16 @@
     width: 100%;
     height: 100%;
   }
+}
+
+.land {
+  fill: $leaf;
+}
+
+.grid {
+  fill: none;
+  stroke: rgba($leaf, 0.13);
+  stroke-width: calc(1px * var(--inv));
 }
 
 .marker {
@@ -53,15 +62,21 @@
 
   [data-state='ancestor'] > & {
     fill: $limegreen;
-    stroke: $trichome;
-    stroke-width: 3px;
+    stroke: $glow;
+    stroke-width: 4px;
   }
 
   [data-state='selected'] > & {
     fill: $pistil;
     stroke: $trichome;
-    stroke-width: 3px;
+    stroke-width: 6px;
   }
+}
+
+.badge {
+  fill: $trichome;
+  stroke: $leaf;
+  stroke-width: 2px;
 }
 
 .count {
@@ -79,15 +94,15 @@
 .list {
   position: absolute;
   top: 1rem;
-  right: 1rem;
-  z-index: 2;
+  left: 1rem;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   width: min(20rem, calc(100% - 2rem));
   max-height: calc(100% - 6rem);
-  border: 2px solid $leaf;
-  border-radius: 0.5rem;
+  border-radius: 1.5rem;
   background: $trichome;
+  box-shadow: 0 1.5rem 3rem rgba($leaf, 0.35);
 
   ul {
     margin: 0;
@@ -100,7 +115,7 @@
     min-height: 2.75rem;
     padding: 0.45rem 0.6rem;
     border: 0;
-    border-radius: 0.35rem;
+    border-radius: 0.9rem;
     background: transparent;
     font-weight: 600;
     text-align: left;

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { arc, arcPath, fit, flight } from '@/components/history/camera'
 import { lineage } from '@/lib/data'
 import type { TimelineEvent } from '@/lib/eras'
-import { clusterPoints, placeLabels } from '@/lib/spread'
+import { clusterPoints, growSprouts, placeLabels, type Sprout } from '@/lib/spread'
 import { detailedLandPath, thinPath } from '@/lib/worldMap'
 
 const timeline = timelineJson as unknown as TimelineEvent[]
@@ -54,6 +54,36 @@ describe('placeLabels', () => {
   })
   it('leaves a label out when nothing is free', () => {
     expect(placeLabels([at('a', 20, 10)], { x: 0, y: 0, width: 40, height: 20 }).size).toBe(0)
+  })
+})
+
+describe('growSprouts', () => {
+  const frame = { x: 0, y: 0, width: 760, height: 560 }
+  const sprout = (id: string, x: number, y: number, width = 104, height = 124): Sprout => ({ id, x, y, width, height })
+  const overlap = (sprouts: Sprout[]) => {
+    const at = growSprouts(sprouts, frame)
+    return sprouts.flatMap((a, i) =>
+      sprouts.slice(i + 1).flatMap((b) => {
+        const [p, q] = [at.get(a.id)!, at.get(b.id)!]
+        const apart = Math.abs(p.x - q.x) > (a.width + b.width) / 2 - 1 || Math.abs(p.y - q.y) > (a.height + b.height) / 2 - 1
+        return apart ? [] : [`${a.id}/${b.id}`]
+      }),
+    )
+  }
+  it('starts above the place, and a sign below it', () => {
+    const at = growSprouts([sprout('a', 300, 300), { ...sprout('sign', 300, 300, 80, 27), below: true }], frame)
+    expect(at.get('a')!.y).toBeLessThan(300)
+    expect(at.get('sign')!.y).toBeGreaterThan(300)
+  })
+  it('keeps pictures apart when places are close together or at the edge', () => {
+    expect(overlap([sprout('a', 20, 200), sprout('b', 20, 200), sprout('c', 90, 230), sprout('d', 120, 215, 72, 92), sprout('e', 700, 180, 72, 92)])).toEqual([])
+  })
+  it('keeps everything inside the frame', () => {
+    const at = growSprouts([sprout('a', -50, 10), sprout('b', 900, 700)], frame)
+    for (const { x, y } of at.values()) {
+      expect(x >= 52 && x <= 708).toBe(true)
+      expect(y >= 62 && y <= 498).toBe(true)
+    }
   })
 })
 

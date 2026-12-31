@@ -3,9 +3,10 @@
 import { useMemo, useState } from 'react'
 import { kinship, shortName, type Kinship } from '@/lib/genealogy'
 import type { TreeEdge } from '@/lib/lineage'
+import Bloom from './Bloom'
 import { CONFIDENCE_LABEL } from './confidence'
 import styles from './PathFinder.module.scss'
-import type { SlimLineage } from './slim'
+import type { SlimLineage, SlimNode } from './slim'
 import StrainPicker from './StrainPicker'
 
 interface Props {
@@ -27,25 +28,30 @@ function describe({ meet, fromA, fromB }: Kinship, name: (id: string) => string,
 }
 
 /** Lines run down from the older strain at the top. */
-function Line({ kin, name, onSelect }: { kin: Kinship; name: (id: string) => string; onSelect: (id: string) => void }) {
+function Line({ kin, nodeOf, onSelect }: { kin: Kinship; nodeOf: Map<string, SlimNode>; onSelect: (id: string) => void }) {
+  const strain = (id: string, className?: string) => {
+    const node = nodeOf.get(id)!
+    return (
+      <button type="button" className={className} onClick={() => onSelect(id)}>
+        <Bloom strain={node} width={128} />
+        {shortName(node.name)}
+      </button>
+    )
+  }
   const branch = (links: TreeEdge[]) =>
     links.length > 0 && (
       <ol>
         {[...links].reverse().map((edge) => (
           <li key={edge.child} data-confidence={edge.confidence}>
             <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
-            <button type="button" onClick={() => onSelect(edge.child)}>
-              {name(edge.child)}
-            </button>
+            {strain(edge.child)}
           </li>
         ))}
       </ol>
     )
   return (
     <div className={styles.line} data-single={kin.fromA.length === 0 || kin.fromB.length === 0 || undefined}>
-      <button type="button" className={styles.meet} onClick={() => onSelect(kin.meet)}>
-        {name(kin.meet)}
-      </button>
+      {strain(kin.meet, styles.meet)}
       {branch(kin.fromA)}
       {branch(kin.fromB)}
     </div>
@@ -59,8 +65,8 @@ export default function PathFinder({ lineage, selectedId, onSelect, onShow }: Pr
   const a = first ?? selectedId
   const b = second ?? (a === 'sour-diesel' ? 'og-kush' : 'sour-diesel')
 
-  const names = useMemo(() => new Map(lineage.nodes.map((node) => [node.id, shortName(node.name)])), [lineage])
-  const name = (id: string) => names.get(id) ?? id
+  const nodeOf = useMemo(() => new Map(lineage.nodes.map((node) => [node.id, node])), [lineage])
+  const name = (id: string) => shortName(nodeOf.get(id)?.name ?? id)
   const kin = useMemo(() => (a === b ? null : kinship(lineage, a, b)), [lineage, a, b])
   const firm = useMemo(() => (kin?.disputed ? kinship(lineage, a, b, { skipDisputed: true }) : null), [lineage, a, b, kin])
   const pair = `${a}|${b}`
@@ -106,11 +112,11 @@ export default function PathFinder({ lineage, selectedId, onSelect, onShow }: Pr
       </div>
       {kin && (
         <div className={styles.lines}>
-          <Line kin={kin} name={name} onSelect={onSelect} />
+          <Line kin={kin} nodeOf={nodeOf} onSelect={onSelect} />
           {firm && (
             <div>
               <h3>Without disputed links</h3>
-              <Line kin={firm} name={name} onSelect={onSelect} />
+              <Line kin={firm} nodeOf={nodeOf} onSelect={onSelect} />
             </div>
           )}
         </div>

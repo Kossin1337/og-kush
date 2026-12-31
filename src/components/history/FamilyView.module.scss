@@ -1,199 +1,389 @@
 @use '../../styles/tokens' as *;
 
-$line: 2px;
+$down: #ff8a4f; // $pistil lifted so it reads on $leaf
 
 .view {
-  display: grid;
-  justify-items: stretch;
+  padding: 4rem var(--gutter) 0;
+  scroll-margin-top: 1rem;
 
-  @include from($bp-md) {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
+  h3 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    text-align: center;
   }
-}
 
-.self {
-  position: relative;
-  margin: 0;
-  padding: 1.1rem 1.25rem;
-  border-radius: 0.5rem;
-  background: $limegreen;
-  color: $leaf;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 850;
-  line-height: 1.1;
-
-  @include from($bp-md) {
-    max-width: 18rem;
-  }
-}
-
-.none {
-  margin: 0;
-  padding: 0.75rem 0 1.25rem;
-}
-
-.parents,
-.children {
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  h3 {
-    color: $limegreen;
-  }
+  li > a {
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    text-align: center;
+    text-decoration: none;
 
-  li {
-    position: relative;
-    padding: 0.35rem 0 0.35rem 1.6rem;
-
-    /* The link itself: solid, heavy or dashed, like in the drawing. */
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0.35rem;
-      border-left: $line solid $limegreen;
+    &:focus-visible {
+      border-radius: 1rem;
     }
 
-    &::after {
-      content: '';
-      position: absolute;
-      top: 1.65rem;
-      left: 0.35rem;
-      width: 0.95rem;
-      border-top: $line solid $limegreen;
-    }
+    &:hover {
+      img {
+        transform: scale(1.14) rotate(-7deg);
+      }
 
-    &[data-confidence='documented']::after {
-      border-top-width: 5px;
-    }
-
-    &[data-confidence='disputed']::after {
-      border-top-style: dashed;
+      strong {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
+  strong {
+    font-family: var(--font-display), serif;
     font-size: 1.15rem;
-    font-weight: 650;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
   }
 
-  li > p {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  summary {
-    min-height: 2.75rem;
-    padding: 0.55rem 0;
-    font-size: 0.95rem;
-    cursor: pointer;
+  small {
+    font-size: 0.92rem;
+    line-height: 1.25;
   }
 }
 
-.parents {
-  li:first-child::before {
-    top: 1.65rem;
+.bloom {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+
+  .parents & {
+    box-shadow: 0 0 0 5px $limegreen;
   }
 
-  h3 {
-    margin-bottom: 0.6rem;
+  .children & {
+    box-shadow: 0 0 0 4px $down;
+  }
+}
+
+.none {
+  margin: 0 auto 2rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+/* Each parent keeps an equal share of the width, so the lines below know where to start. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  max-width: calc(var(--count) * 15rem);
+  margin: 0 auto !important;
+
+  > li {
+    padding: 0 clamp(0.3rem, 1.6vw, 2.2rem);
+  }
+
+  strong {
+    font-size: clamp(0.95rem, 3.6vw, 1.5rem);
+  }
+
+  small {
+    font-size: clamp(0.8rem, 3vw, 1rem);
+  }
+}
+
+/* Four or five parents do not fit side by side on a phone: two rows and one trunk instead. */
+@media (max-width: calc($bp-md - 0.02rem)) {
+  [data-many] {
+    .row {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1.25rem 0;
+
+      > li {
+        grid-column: span 2;
+      }
+
+      > li:nth-last-child(2):nth-child(3n + 1) {
+        grid-column: 2 / span 2;
+      }
+
+      > li:last-child:nth-child(3n + 1) {
+        grid-column: 3 / span 2;
+      }
+    }
+
+    .lines path:not(:first-child) {
+      display: none;
+    }
+
+    .lines path {
+      d: path('M50 10 L50 100');
+      stroke-dasharray: none;
+      stroke-width: 3px;
+    }
+  }
+}
+
+.lines {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--count) * 15rem);
+  height: 6rem;
+  margin: 0.6rem auto -1.5rem;
+
+  path {
+    fill: none;
+    stroke: $limegreen;
+    stroke-width: 3px;
+    vector-effect: non-scaling-stroke;
+    animation: pour 0.9s 0.15s $ease backwards;
+  }
+
+  [data-confidence='documented'] {
+    stroke-width: 6px;
+  }
+
+  [data-confidence='disputed'] {
+    stroke-dasharray: 8 7;
+  }
+}
+
+@keyframes pour {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+.self {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+
+  dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 1rem;
+    margin: 0;
+    order: 3;
+  }
+
+  dt {
+    color: $trichome;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem) minmax(0, 1fr);
+    gap: 1.5rem 3.5rem;
+  }
+
+  @include from($bp-md) {
+    dl {
+      order: 0;
+      display: block;
+      justify-self: end;
+      max-width: 17rem;
+      font-size: 1.1rem;
+      text-align: right;
+    }
+
+    dd {
+      margin-bottom: 0.9rem;
+    }
+  }
+}
+
+.big {
+  position: relative;
+  z-index: 1;
+  width: min(27rem, 82vw);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.6rem $limegreen, 0 0 7rem 1rem rgba($limegreen, 0.55);
+
+  @include from($bp-md) {
+    width: 100%;
+  }
+}
+
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  order: 2;
+
+  p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  b {
+    font-family: var(--font-display), serif;
+    font-size: 2rem;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    line-height: 1;
+  }
+
+  [data-tone='up'] {
+    color: $limegreen;
+  }
+
+  [data-tone='down'] {
+    color: $down;
+  }
+
+  a {
+    @include pill($limegreen, $leaf);
+    white-space: nowrap;
+  }
+
+  @include from($bp-md) {
+    order: 0;
+    display: grid;
+    justify-self: start;
+    justify-content: start;
+    justify-items: start;
+
+    b {
+      display: block;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    a {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+.name {
+  order: 1;
+  max-width: none;
+  margin: 0;
+  color: $trichome;
+  font-family: var(--font-display), serif;
+  font-size: min(8.5rem, calc((100vw - 2 * var(--gutter)) / var(--letters) / 0.62));
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-align: center;
+
+  @include from($bp-md) {
+    order: 0;
+    grid-column: 1 / -1;
   }
 }
 
 .children {
-  h3 {
-    margin: 1.25rem 0 0.4rem;
+  position: relative;
+  padding-top: 5.5rem;
+
+  /* The trunk down to the next generation. */
+  &:has(ul)::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: calc(50% - 1.5px);
+    height: 3.25rem;
+    border-left: 3px solid $down;
   }
 
-  li:last-child::before {
-    bottom: calc(100% - 1.7rem);
+  .none {
+    margin-bottom: 0;
   }
 }
 
-@include from($bp-md) {
-  .parents {
-    text-align: right;
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem 1rem;
 
-    /* The tree runs left to right, so parents hang from a line on their right. */
-    li {
-      padding: 0.35rem 2.6rem 0.35rem 0;
-
-      &::before {
-        right: 1.3rem;
-        left: auto;
-      }
-
-      &::after {
-        right: 1.3rem;
-        left: auto;
-      }
-    }
-
-    li:last-child::before {
-      bottom: calc(100% - 1.7rem);
-    }
-
-    h3,
-    .none {
-      padding-right: 2.6rem;
-    }
-
-    ul ul {
-      padding: 0;
-    }
+  > li {
+    width: calc((100% - 2rem) / 3);
+    max-width: 9.5rem;
   }
 
-  .children {
-    h3 {
-      margin-top: 0;
-      padding-left: 2.6rem;
-    }
+  strong {
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  }
 
-    .none {
-      padding-left: 2.6rem;
-    }
+  @include from($bp-md) {
+    gap: 2.25rem 1.75rem;
 
-    li {
-      padding-left: 2.6rem;
-
-      &::before,
-      &::after {
-        left: 1.3rem;
-      }
-
-      &:first-child::before {
-        top: 1.65rem;
-      }
+    > li {
+      width: 8.75rem;
     }
   }
 }
 
-/* Source lists inside a link are plain lists, not branches. */
-.view details li {
-  padding: 0;
-
-  &::before,
-  &::after {
-    content: none;
-  }
-
-  a {
-    display: inline;
-    font-size: inherit;
-    font-weight: inherit;
-  }
+.meaning {
+  max-width: 62ch;
+  margin: 3.5rem auto 0;
+  text-align: center;
+  text-wrap: pretty;
 }
 
-.view details ul {
-  display: grid;
-  gap: 0.3rem;
+.sources {
+  max-width: 75rem;
+  margin: 1rem auto 0;
+
+  summary {
+    width: fit-content;
+    min-height: 2.75rem;
+    margin: 0 auto;
+    padding: 0.6rem 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  > ul {
+    display: grid;
+    gap: 1.75rem 3rem;
+    padding-top: 1.5rem;
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  h4 {
+    margin: 0;
+    color: $trichome;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0 0 0.4rem;
+  }
+
+  li li {
+    margin-bottom: 0.3rem;
+
+    a {
+      display: inline;
+      text-align: left;
+      text-decoration: underline;
+    }
+  }
 }

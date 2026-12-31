@@ -89,11 +89,16 @@ export function arc(a: { x: number; y: number }, b: { x: number; y: number }) {
   return { a, b, c: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - lift } }
 }
 
+type Point = { x: number; y: number }
+const mix = (p: Point, q: Point, t: number): Point => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t })
+
+/** The point a part `t` of the way along an arc. */
+export const arcPoint = ({ a, b, c }: ReturnType<typeof arc>, t: number): Point => mix(mix(a, c, t), mix(c, b, t), t)
+
 /** The first part of an arc, up to t. Growing t draws the line without touching its dash pattern. */
-export function arcPath({ a, b, c }: ReturnType<typeof arc>, t = 1): string {
-  const mix = (p: { x: number; y: number }, q: { x: number; y: number }) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t })
-  const c1 = mix(a, c)
-  const end = mix(c1, mix(c, b))
+export function arcPath(curve: ReturnType<typeof arc>, t = 1): string {
+  const c1 = mix(curve.a, curve.c, t)
+  const end = arcPoint(curve, t)
   const f = (n: number) => n.toFixed(2)
-  return `M${f(a.x)} ${f(a.y)}Q${f(c1.x)} ${f(c1.y)} ${f(end.x)} ${f(end.y)}`
+  return `M${f(curve.a.x)} ${f(curve.a.y)}Q${f(c1.x)} ${f(c1.y)} ${f(end.x)} ${f(end.y)}`
 }

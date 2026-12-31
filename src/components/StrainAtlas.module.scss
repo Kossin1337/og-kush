@@ -2,12 +2,22 @@
 
 .head {
   display: grid;
-  gap: 1rem 3rem;
+  gap: 1.5rem 3rem;
   align-items: end;
   padding: 0 var(--gutter);
 
-  p {
+  h2 {
+    max-width: 13ch;
     margin: 0;
+    font-size: clamp(2.75rem, 7vw, 6.75rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  p {
+    max-width: 46ch;
+    margin: 1.25rem 0 0;
+    font-size: 1.15rem;
   }
 
   @include from($bp-md) {
@@ -15,13 +25,24 @@
   }
 }
 
+/* ---------- Map ---------- */
+
 .atlas {
-  padding-top: 4.5rem;
+  @include stage(38%, 55%, 95% 90%);
+  padding-top: 5rem;
+
+  h2 {
+    max-width: none;
+
+    @include from($bp-md) {
+      font-size: clamp(2.75rem, 5.3vw, 6rem);
+    }
+  }
 }
 
 .filters {
   min-width: 0;
-  margin: 1.5rem 0 1.25rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   border: 0;
 
@@ -33,9 +54,10 @@
   /* One swipeable row on phones, wrapped rows elsewhere. */
   div {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.4rem;
     padding: 4px var(--gutter);
     overflow-x: auto;
+    scrollbar-width: none;
 
     @include from($bp-md) {
       flex-wrap: wrap;
@@ -59,19 +81,19 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0 0.9rem;
-    border-radius: 0.5rem;
-    background: $mist;
-    font-size: 0.95rem;
+    padding: 0 1.1rem;
+    border-radius: 99rem;
+    background: $glow;
     font-weight: 600;
   }
 
   b {
     font-weight: 400;
+    font-variant-numeric: tabular-nums;
   }
 
   label:hover span {
-    background: $limegreen;
+    background: $trichome;
   }
 
   input:checked + span {
@@ -86,27 +108,59 @@
 }
 
 .split {
-  display: grid;
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) 27rem;
-  }
+  position: relative;
 }
 
 .map {
-  height: clamp(18rem, 46svh, 28rem);
+  height: clamp(20rem, 52svh, 30rem);
 
   @include from($bp-lg) {
-    height: clamp(32rem, 78svh, 50rem);
+    height: clamp(38rem, 92svh, 58rem);
   }
 }
 
 .detail {
-  padding: 2rem var(--gutter);
-  background: $mist;
+  margin: 0 0.75rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background: $trichome;
+
+  @include from($bp-lg) {
+    position: absolute;
+    top: 1.5rem;
+    right: var(--gutter);
+    bottom: 1.5rem;
+    width: 25rem;
+    margin: 0;
+    overflow-y: auto;
+    box-shadow: 0 2rem 4rem rgba($leaf, 0.3);
+  }
+}
+
+.art {
+  background: radial-gradient(circle at 50% 40%, #fff 0%, color-mix(in oklab, var(--lead) 26%, #fff) 72%, color-mix(in oklab, var(--lead) 46%, #fff) 125%);
+
+  > span {
+    width: min(17rem, 70%);
+    margin: 0 auto;
+    background: none;
+    animation: arrive 0.7s $ease;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(18deg);
+  }
+}
+
+.facts {
+  padding: 1.5rem 1.5rem 1rem;
 
   h3 {
-    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-size: 2.4rem;
+    letter-spacing: -0.03em;
   }
 
   dl {
@@ -124,28 +178,42 @@
     margin: 0;
   }
 
-  @include from($bp-lg) {
-    height: clamp(32rem, 78svh, 50rem);
-    padding-left: 2rem;
-    overflow-y: auto;
+  summary {
+    min-height: 2.75rem;
+    padding: 0.6rem 0;
+    font-weight: 600;
+    cursor: pointer;
   }
 }
 
 .links {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 
   a {
-    padding: 0.55rem 0;
-    font-weight: 650;
+    @include pill;
+  }
+
+  a + a {
+    background: $mist;
+    color: $leaf;
   }
 }
 
 .below {
-  padding: 1.25rem var(--gutter) 4.5rem;
+  padding: 2rem var(--gutter) 1rem;
+  background: $leaf;
+  color: $mist;
+
+  :focus-visible {
+    outline-color: $limegreen;
+  }
 
   p {
+    max-width: 78ch;
     margin: 0 0 0.5rem;
+    font-weight: 500;
   }
 
   summary {
@@ -158,7 +226,7 @@
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
     margin: 0.5rem 0 0;
     padding: 0;
     list-style: none;
@@ -166,31 +234,35 @@
 
   button {
     min-height: 2.75rem;
-    padding: 0.4rem 0.9rem;
+    padding: 0.4rem 1.1rem;
     border: 0;
-    border-radius: 0.5rem;
-    background: $mist;
+    border-radius: 99rem;
+    background: $glow;
+    color: $leaf;
     font-weight: 600;
     cursor: pointer;
 
     &:hover {
-      background: $limegreen;
+      background: $trichome;
     }
 
     &[aria-pressed='true'] {
-      background: $leaf;
-      color: $trichome;
+      background: $limegreen;
     }
   }
 }
 
-.family {
-  padding: 5rem 0 4rem;
-  background: $leaf;
-  color: $mist;
+/* ---------- Family ---------- */
 
-  h2 {
-    color: $limegreen;
+.family {
+  padding: 7rem 0 5rem;
+  background: radial-gradient(70rem 60rem at 50% 58rem, #0f5a2c, transparent) $leaf;
+  color: $mist;
+  overflow: hidden;
+
+  h2,
+  h3 {
+    color: $trichome;
   }
 
   :focus-visible {
@@ -198,13 +270,28 @@
   }
 }
 
+.tree {
+  display: none;
+  padding-top: 6rem;
+
+  h3 {
+    margin: 0;
+    padding: 0 var(--gutter);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  @include from($bp-md) {
+    display: block;
+  }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
-  margin: 1.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0 var(--gutter);
-  font-size: 0.95rem;
   list-style: none;
 
   li {
@@ -216,7 +303,7 @@
   [data-line]::before {
     content: '';
     width: 2.25rem;
-    border-top: 2px solid $limegreen;
+    border-top: 2px solid $mist;
   }
 
   [data-line='documented']::before {
@@ -229,32 +316,29 @@
 
   [data-mark]::before {
     content: '';
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.8rem;
+    height: 0.8rem;
     border: 2px solid $mist;
     border-radius: 50%;
     background: $mist;
   }
 
+  [data-mark='ancestor']::before {
+    border-color: $limegreen;
+    background: $limegreen;
+  }
+
+  [data-mark='descendant']::before {
+    border-color: #ff8a4f;
+    background: #ff8a4f;
+  }
+
   [data-mark='landrace']::before {
     border-radius: 0;
-    transform: rotate(45deg);
+    transform: scale(0.8) rotate(45deg);
   }
 
   [data-mark='hollow']::before {
     background: transparent;
   }
-
-  /* The marks belong to the drawing, which phones do not show. */
-  [data-mark] {
-    display: none;
-
-    @include from($bp-md) {
-      display: flex;
-    }
-  }
-}
-
-.close {
-  padding: 2rem var(--gutter) 0;
 }
