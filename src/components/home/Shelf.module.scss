@@ -1,0 +1,85 @@
+@use '../../styles/tokens' as *;
+
+.shelf {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem 2rem;
+    padding: 0 var(--gutter);
+
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      max-width: 44ch;
+      margin: 0 0 0.2rem;
+    }
+  }
+
+  ul {
+    display: grid;
+    grid-auto-columns: min(68vw, 17.5rem);
+    grid-auto-flow: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.75rem var(--gutter) 1rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-padding: 0 var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  li {
+    display: grid;
+    scroll-snap-align: start;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-right: 0.75rem;
+    font-weight: 600;
+  }
+
+  button {
+    display: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $limegreen;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @include from($bp-md) {
+      display: grid;
+      place-items: center;
+    }
+  }
+
+  svg {
+    width: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+  }
+}

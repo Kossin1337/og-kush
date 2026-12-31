@@ -24,6 +24,8 @@ interface Patch {
   uniforms: Uniforms
   vertexHead: string
   vertexBody: string
+  /** Runs after the view position is known; may change mvPosition. */
+  vertexView?: string
   fragmentHead: string
   /** Runs after the base colour is known; may change diffuseColor. */
   color: string
@@ -37,6 +39,7 @@ function patch(material: MeshStandardMaterial, key: string, p: Patch): MeshStand
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${p.vertexHead}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${p.vertexBody}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\n${p.vertexView ?? ''}`)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${NOISE}\n${p.fragmentHead}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${p.color}`)
@@ -110,7 +113,7 @@ export function createCalyxMaterial(cfg: NuggetConfig): MeshStandardMaterial {
     `,
     finish: /* glsl */ `
       outgoingLight += skin * uTranslucency * shade * (.35 + along) * (.4 + .6 * edge);
-      outgoingLight *= mix(.1, 1., shade);
+      outgoingLight *= mix(.16, 1., shade);
     `,
   })
 }
@@ -145,7 +148,7 @@ export function createLeafMaterial(cfg: NuggetConfig): MeshStandardMaterial {
 
 export function createTrichomeMaterial(cfg: NuggetConfig): MeshStandardMaterial {
   const c = cfg.colors
-  return patch(new MeshStandardMaterial({ roughness: 0.14, metalness: 0 }), 'nugget-trichome', {
+  return patch(new MeshStandardMaterial({ roughness: 0.1, metalness: 0, alphaToCoverage: true }), 'nugget-trichome', {
     uniforms: {
       uClear: { value: new Color(c.trichome) },
       uAmber: { value: new Color(c.trichomeAmber) },
@@ -154,29 +157,45 @@ export function createTrichomeMaterial(cfg: NuggetConfig): MeshStandardMaterial 
     },
     vertexHead: /* glsl */ `
       attribute float aShade; attribute float aTint;
-      varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT;
+      varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT; varying vec2 vCorner;
     `,
-    // Head vertices are in head-radius units: divide by the stalk scale so the head stays round, then lift it to the stalk's end.
     vertexBody: /* glsl */ `
       vShadeT = aShade; vTintT = aTint; vHead = uv.y; vUpT = uv.x;
+      vCorner = uv.y > .5 ? position.xz * 1.15 : vec2(0.);
       if (uv.y > .5) {
         float ratio = length(instanceMatrix[0].xyz) / length(instanceMatrix[1].xyz);
-        transformed.y = position.y * ratio + 1. + ratio * .6;
+        transformed = vec3(0., 1. + ratio * .6, 0.);
+      }
+    `,
+    vertexView: /* glsl */ `
+      if (uv.y > .5) {
+        float headRadius = length((modelViewMatrix * vec4(instanceMatrix[0].xyz, 0.)).xyz);
+        mvPosition.xy += vCorner * headRadius;
+        gl_Position = projectionMatrix * mvPosition;
       }
     `,
     fragmentHead: /* glsl */ `
-      varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT;
+      varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT; varying vec2 vCorner;
       uniform vec3 uClear, uAmber, uBody; uniform float uAmberShare;
     `,
     color: /* glsl */ `
+      if (vHead > .5) {
+        float reach = length(vCorner);
+        float soft = max(fwidth(reach), .001);
+        diffuseColor.a = 1. - smoothstep(1. - soft, 1. + soft, reach);
+        if (diffuseColor.a < .02) discard;
+        normal = vec3(vCorner, sqrt(max(0., 1. - reach * reach)));
+      }
       float facing = saturate(dot(normal, normalize(vViewPosition)));
       vec3 glass = mix(uClear, uAmber, step(vTintT, uAmberShare));
       // Fake refraction: the middle of the drop shows some of the green behind it, the edge is bright.
-      vec3 inside = mix(glass, uBody, .38 * facing);
+      vec3 inside = mix(glass, uBody * 1.15, .62 * smoothstep(.35, 1., facing));
       diffuseColor.rgb = mix(mix(uBody, uClear, .35 + .5 * vUpT), inside, vHead);
     `,
     finish: /* glsl */ `
-      outgoingLight += glass * vHead * pow(1. - facing, 2.) * .45;
+      // The key light collects at the far side of a clear drop and leaves a small hard glint on the near side.
+      outgoingLight += glass * vHead * (pow(1. - facing, 2.) * .4 + smoothstep(.55, 1., dot(normal, normalize(vec3(.5, -.65, .45)))) * .35);
+      outgoingLight += vHead * smoothstep(.93, .97, dot(normal, normalize(vec3(-.42, .5, .75))));
       outgoingLight *= mix(.15, 1., vShadeT);
     `,
   })

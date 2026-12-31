@@ -29,13 +29,13 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
           type="search"
           name="q"
           autoComplete="off"
-          placeholder="Sour Diesel"
+          placeholder="Search 112 strains"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         <button type="submit">Search</button>
       </div>
-      <div aria-live="polite">
+      <div aria-live="polite" className={styles.results}>
         {query.trim() && matches.length === 0 && (
           <p className={styles.empty}>
             No strain called &ldquo;{query}&rdquo; yet. <Link href="/strains">See all strains</Link>
@@ -45,7 +45,11 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
           <ul className={styles.matches}>
             {matches.map(({ id, name }) => (
               <li key={id}>
-                <Link href={`/strains/${id}`}>{name}</Link>
+                <Link href={`/strains/${id}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small, already compressed */}
+                  <img src={`/blooms/${id}.webp`} alt="" width={44} height={44} />
+                  {name}
+                </Link>
               </li>
             ))}
           </ul>

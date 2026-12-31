@@ -3,9 +3,9 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import land110 from 'world-atlas/land-110m.json'
 import land50 from 'world-atlas/land-50m.json'
+import { MAP_HEIGHT, MAP_WIDTH } from './mapSize'
 
-export const MAP_WIDTH = 1000
-export const MAP_HEIGHT = 480
+export { MAP_HEIGHT, MAP_WIDTH }
 
 const projection = geoNaturalEarth1().scale(185).translate([MAP_WIDTH / 2 - 20, 280])
 

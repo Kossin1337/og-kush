@@ -1,33 +1,49 @@
 @use '../styles/tokens' as *;
 
 .form {
-  max-width: 30rem;
-  min-height: 9rem;
+  position: relative;
+  width: min(100%, 34rem);
+  text-align: left;
 
   label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-weight: 600;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
 .row {
   display: flex;
+  padding: 0.4rem;
+  border-radius: 99rem;
+  background: $trichome;
+  box-shadow: 0 1.2rem 3rem rgba($leaf, 0.28);
+
+  &:focus-within {
+    outline: 3px solid $leaf;
+    outline-offset: 3px;
+  }
 
   input {
     flex: 1;
     min-width: 0;
-    padding: 0.85rem 1rem;
-    border: 2px solid $leaf;
-    border-right: 0;
-    border-radius: 0.6rem 0 0 0.6rem;
-    background: $trichome;
+    padding: 0.8rem 0.5rem 0.8rem 1.35rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.15rem;
+    outline: none;
+
+    &::placeholder {
+      color: rgba($leaf, 0.7);
+    }
   }
 
   button {
-    padding: 0.85rem 1.4rem;
-    border: 2px solid $leaf;
-    border-radius: 0 0.6rem 0.6rem 0;
+    padding: 0 1.6rem;
+    border: 0;
+    border-radius: 99rem;
     background: $leaf;
     color: $trichome;
     font-weight: 600;
@@ -35,17 +51,42 @@
   }
 }
 
-.matches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
+.results {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.6rem);
+  z-index: 3;
+}
+
+.matches,
+.empty {
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 1.5rem;
+  background: $trichome;
+  box-shadow: 0 1.2rem 3rem rgba($leaf, 0.28);
   list-style: none;
-  font-weight: 600;
 }
 
 .empty {
-  margin: 0.75rem 0 0;
-  font-size: 1rem;
+  padding: 1rem 1.35rem;
+}
+
+.matches a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: $mist;
+  }
+
+  img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }

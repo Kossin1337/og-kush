@@ -1,0 +1,258 @@
+@use '../../styles/tokens' as *;
+
+.hero {
+  height: 420svh;
+
+  &.still {
+    height: auto;
+  }
+}
+
+.stage {
+  @include stage(50%, 44%, 58% 66%);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+
+  .still & {
+    position: relative;
+    height: auto;
+    padding-top: 100svh;
+    padding-bottom: 5rem;
+  }
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  position: absolute;
+  inset: 9.5svh var(--gutter) auto;
+  margin: 0;
+  font-size: min(31vw, 17svh);
+  line-height: 0.85;
+
+  span {
+    display: block;
+    width: fit-content;
+  }
+
+  // On phones the words stack, and the tip of the bud rises into the second.
+  span + span {
+    margin: 0 0 0 auto;
+  }
+
+  @include from($bp-md) {
+    top: 25svh;
+    display: flex;
+    justify-content: space-between;
+    font-size: min(14.4vw, 36svh);
+
+    span + span {
+      margin: 0;
+    }
+  }
+}
+
+.bud {
+  position: absolute;
+  inset: 0;
+
+  .still & {
+    bottom: auto;
+    height: 100svh;
+  }
+}
+
+.finder {
+  position: absolute;
+  inset: auto var(--gutter) 1.5rem;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  justify-items: center;
+  text-align: center;
+
+  .still & {
+    top: calc(100svh - 14rem);
+    bottom: auto;
+  }
+
+  > p {
+    max-width: 34ch;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li:nth-child(n + 5) {
+    display: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 99rem;
+    background: $glow;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+
+    &:hover {
+      background: $trichome;
+    }
+
+  }
+
+  @include from($bp-md) {
+    inset: auto 0 2.25rem;
+
+    > p {
+      position: absolute;
+      bottom: 0.2rem;
+      left: var(--gutter);
+      max-width: 25ch;
+      text-align: left;
+    }
+
+    li:nth-child(n + 5) {
+      display: block;
+    }
+  }
+}
+
+.frost {
+  position: absolute;
+  inset: auto var(--gutter) 8svh;
+  z-index: 2;
+  max-width: 30rem;
+  padding: 1.75rem 2rem 2rem;
+  border-radius: 1.75rem;
+  background: $trichome;
+
+  p {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .still & {
+    position: relative;
+    inset: auto;
+    margin: 3rem var(--gutter);
+  }
+
+  @include from($bp-md) {
+    right: auto;
+    bottom: 12svh;
+  }
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  .still & {
+    position: relative;
+  }
+}
+
+.bloom {
+  position: absolute;
+  inset: 8svh 0 44svh;
+
+  .still & {
+    position: relative;
+    inset: auto;
+    height: 60svh;
+  }
+
+  @include from($bp-md) {
+    inset: 7svh 30vw 3svh 0;
+  }
+}
+
+.read {
+  position: absolute;
+  inset: auto var(--gutter) 4svh;
+
+  .still & {
+    position: relative;
+    inset: auto;
+    padding: 0 var(--gutter);
+  }
+
+  > p {
+    max-width: 34ch;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.4rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  b {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  i {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid $trichome;
+    border-radius: 50%;
+  }
+
+  @include from($bp-md) {
+    inset: 50% var(--gutter) auto auto;
+    width: 27vw;
+    max-width: 25rem;
+    transform: translateY(-50%);
+
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.more {
+  @include pill;
+}

@@ -3,13 +3,22 @@
 The goal is the most trustworthy and best-looking cannabis research site there is: Leafly's ease of use, with real sources.
 
 ## Look
-- Limegreen (`$limegreen`) is a field colour, not an accent on black. Page tops sit on it. Reading surfaces are `$trichome`.
-- `$leaf` is text and dark sections. `$mist` is the quiet tint. `$pistil` and `$calyx` are rare accents.
-- Display face: Anybody, wide and heavy (`h1`-`h3` get it from globals). Body: Instrument Sans.
-- Avoid: glow on black, identical rounded cards in grids, gradient washes, all-caps labels, small labels above headings,
-  middle-dot separators, arrows in link text, numbered markers unless the content is a real sequence, fade-up on every section.
-- Motion (framer-motion) answers an action or explains a change. One orchestrated moment per page at most.
-  `useReducedMotion` is respected everywhere.
+The home page (`src/app/page.tsx`, `src/components/home`) is the reference. Every page must feel like it belongs to it.
+- **Limegreen is light.** Page tops use `@include stage($x, $y, $size)`: a lamp in the middle, shade at the edges. Never a flat
+  `$limegreen` slab. Content sits on `$trichome`; `$leaf` is for text and for the odd full dark section; `$glow` is the
+  small-control colour on a stage. `$pistil` and `$calyx` stay rare.
+- **Show, then tell.** Lead with a picture made from data: a bloom, a molecule, a map, a big coloured field. A page must not open
+  as a table or a list of text. Every strain has a still in `/blooms/<id>.webp` (440px, transparent): use it wherever a strain is named
+  in a list. `StrainCard` + `toCard()` is the way to show a strain.
+- **Colour comes from terpenes** (`terpeneColor(id)`, `inkOn()`): big fields and tints, not only small dots.
+- **Type.** Fraunces, black weight, `'SOFT' 100` for display (h1-h3 get it from globals; elsewhere set all four properties
+  as in `StrainCard.name`). Go big: section headings `clamp(2.75rem, 6vw, 5.5rem)`. Instrument Sans for everything else.
+- **Shape.** Large radius (1.75rem) for art and panels, full pills for controls (`@include pill`), no borders on controls.
+  Full-bleed sections alternate with calm ones; vary the layout from section to section.
+- **Avoid:** thin hairline tables as the main content, small text blocks floating in empty space, all-caps labels, small labels above
+  headings, middle-dot separators, arrows in link text, grids of identical text-only cards, fade-up on every section.
+- **Motion** (framer-motion, three.js): one strong moment per page that means something (scroll-linked, drawing in, morphing), plus clear
+  answers to pointing and pressing. `useReducedMotion` is respected everywhere, with a complete still version.
 
 ## Words
 Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice", "in cells", "in 12 adults".

@@ -1,168 +1,231 @@
 @use '../styles/tokens' as *;
 
-.hero {
+.browse {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: 100svh;
-  padding: 6.5rem var(--gutter) 2.5rem;
-  background: $limegreen;
-
-  @include from($bp-md) {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 2rem;
-  }
+  gap: 4.5rem;
+  padding: 5rem 0 5.5rem;
+  overflow: hidden;
 }
 
-.nugget {
-  width: 100%;
-  height: 52svh;
-
-  @include from($bp-md) {
-    height: min(86svh, 60rem);
-  }
-}
-
-.lead {
-  p {
-    max-width: 48ch;
-    margin: 0 0 1rem;
-    font-size: 1.1rem;
-  }
-}
-
-.specimens {
-  padding: 6rem var(--gutter);
-}
-
-.evidence {
-  display: grid;
-  gap: 2rem 5rem;
-  padding: 6rem var(--gutter);
+/* A wall of smells: the word is the picture. */
+.smells {
   background: $leaf;
-  color: $trichome;
 
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  h2 {
+    margin: 0;
+    padding: 5rem var(--gutter) 2.5rem;
+    color: $limegreen;
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
   }
 
   ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  li {
-    padding: 1.5rem 0;
-    border-top: 1px solid rgba($trichome, 0.3);
+  a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: clamp(8rem, 14vw, 13rem);
+    padding: 1rem 1.25rem 1.1rem;
+    text-decoration: none;
 
-    &:first-child {
-      padding-top: 0;
-      border-top: 0;
+    &:hover strong {
+      transform: translateY(0.12em) scale(1.06);
     }
 
-    p {
-      margin: 0 0 0.4rem;
-    }
-  }
-
-  h3 {
-    font-size: 1.5rem;
-
-    a {
-      text-decoration-color: $limegreen;
-      text-decoration-thickness: 3px;
+    &:focus-visible {
+      outline-color: $trichome;
+      outline-offset: -6px;
     }
   }
 
-  a:focus-visible {
-    outline-color: $limegreen;
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.7rem, 3.3vw, 3.2rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    transform-origin: left top;
+    transition: transform 0.4s $ease;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  span {
+    font-weight: 600;
+  }
+
+  @include from($bp-md) {
+    ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 }
 
 .history {
-  display: grid;
-  align-items: center;
-  gap: 2rem 4rem;
-  padding: 6rem var(--gutter);
-  background: $mist;
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  }
-
-  svg {
-    width: 100%;
-    height: auto;
-  }
-
-  path {
-    fill: $trichome;
-  }
-
-  circle {
-    fill: rgba($leaf, 0.55);
-  }
-
-  .landrace {
-    fill: $limegreen;
-    stroke: $leaf;
-    stroke-width: 2;
-  }
-}
-
-.button {
-  display: inline-block;
-  padding: 0.85rem 1.4rem;
-  border-radius: 0.6rem;
+  position: relative;
+  padding: 5rem var(--gutter);
+  overflow: hidden;
   background: $leaf;
-  color: $trichome;
-  font-weight: 600;
-  text-decoration: none;
+  color: $mist;
 
-  &:hover {
-    text-decoration: underline;
+  h2 {
+    max-width: 9ch;
+    color: $trichome;
+    font-size: clamp(2.75rem, 6.5vw, 6rem);
+  }
+
+  p {
+    max-width: 36ch;
+    font-size: 1.15rem;
+  }
+
+  a {
+    @include pill($limegreen, $leaf);
+  }
+
+  > svg {
+    margin-bottom: 1.5rem;
+  }
+
+  @include from($bp-md) {
+    min-height: 46rem;
+    display: flex;
+    align-items: end;
+
+    > svg {
+      position: absolute;
+      inset: 4% -4% auto auto;
+      width: 92%;
+      margin: 0;
+    }
+
+    > div {
+      position: relative;
+    }
   }
 }
 
-.aromas {
+.trials {
+  @include stage(85%, 10%, 80% 90%);
   padding: 6rem var(--gutter);
+
+  header {
+    display: grid;
+    gap: 1rem 4rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+
+    @include from($bp-lg) {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  header p {
+    margin: 0;
+    font-size: 1.15rem;
+  }
 
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 0 3rem;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include from($bp-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem;
+    border-radius: 1.75rem;
+    background: $trichome;
+
+    p {
+      margin: 0.9rem 0 1.25rem;
+    }
+
+    > a {
+      margin-top: auto;
+      font-weight: 600;
+    }
+  }
+
+  h3 {
+    font-size: 1.9rem;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+.guides {
+  padding: 6rem var(--gutter);
+
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  ul {
     margin: 2rem 0 0;
     padding: 0;
     list-style: none;
   }
 
+  li {
+    border-top: 2px solid $leaf;
+  }
+
   a {
     display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    align-items: center;
-    column-gap: 0.9rem;
-    padding: 0.9rem 0;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 1.35rem 0;
     text-decoration: none;
+    transition:
+      padding 0.4s $ease,
+      background 0.3s;
 
-    span {
-      grid-row: span 2;
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 50%;
+    &:hover {
+      padding-inline: 1.5rem;
+      background: $limegreen;
     }
 
-    strong {
-      font-size: 1.2rem;
-
-      &::first-letter {
-        text-transform: uppercase;
-      }
+    @include from($bp-md) {
+      grid-template-columns: 1fr auto;
     }
+  }
 
-    &:hover strong {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-    }
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 }

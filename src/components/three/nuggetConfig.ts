@@ -100,7 +100,15 @@ export interface NuggetConfig {
     /** Resting tilt of the whole bud. */
     lean: number
   }
-  camera: { fov: number; padding: number }
+  camera: {
+    fov: number
+    /** Magnification at full zoom. */
+    closest: number
+    /** The camera never comes nearer than this to the centre of the bud. */
+    minDistance: number
+    /** Where full zoom looks, in world units. */
+    target: readonly [number, number]
+  }
   quality: { full: NuggetQuality; reduced: NuggetQuality }
   /** Canvas widths below this many CSS pixels use the reduced quality. */
   reducedBelowWidth: number
@@ -154,7 +162,7 @@ export const nuggetConfig: NuggetConfig = {
     environment: 0.55,
   },
   motion: { autoSpin: 0.22, dragSpeed: 0.008, inertia: 0.9, maxTilt: 0.6, lean: -0.1 },
-  camera: { fov: 26, padding: 1.06 },
+  camera: { fov: 26, closest: 4.6, minDistance: 3.4, target: [0.18, 0.3] },
   quality: {
     full: { calyxDensity: 1, leaves: 260, pistils: 640, trichomes: 29000, detailScale: 1, maxDpr: 2, shadowMapSize: 1536 },
     reduced: { calyxDensity: 0.95, leaves: 200, pistils: 440, trichomes: 15000, detailScale: 1.35, maxDpr: 1.5, shadowMapSize: 0 },

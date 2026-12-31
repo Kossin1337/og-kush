@@ -95,7 +95,7 @@ export function createPistilGeometry(variant: number, radius: number, meanLength
 
 /**
  * Stalk and bulbous head in one mesh so all trichomes are one draw call.
- * uv.y is 1 on the head. Head vertices are in head-radius units, see the trichome shader.
+ * uv.y is 1 on the head, whose x and z are the corners of a square, see the trichome shader.
  */
 export function createTrichomeGeometry(): BufferGeometry {
   const pos: number[] = []
@@ -115,24 +115,14 @@ export function createTrichomeGeometry(): BufferGeometry {
     const n = (i + 1) % sides
     index.push(i, i + sides, n, n, i + sides, n + sides)
   }
-  // Head: an icosahedron without its bottom cap, which faces the stalk and is never seen.
+  // Head: a square that the shader turns to the camera and shades as a ball, so it is round at any distance.
   const first = pos.length / 3
-  const vertex = (x: number, y: number, z: number) => {
-    pos.push(x, y, z)
-    nor.push(x, y, z)
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+    pos.push(x, 0, z)
+    nor.push(0, 1, 0)
     uv.push(0, 1)
   }
-  vertex(0, 1, 0)
-  for (let i = 0; i < 10; i++) {
-    const lower = i >= 5
-    const a = ((i % 5) + (lower ? 0.5 : 0)) * ((Math.PI * 2) / 5)
-    vertex(Math.cos(a) * 0.894, lower ? -0.447 : 0.447, Math.sin(a) * 0.894)
-  }
-  for (let i = 0; i < 5; i++) {
-    const n = (i + 1) % 5
-    const [top, topNext, low, lowNext] = [first + 1 + i, first + 1 + n, first + 6 + i, first + 6 + n]
-    index.push(first, topNext, top, top, topNext, low, topNext, lowNext, low)
-  }
+  index.push(first, first + 1, first + 2, first, first + 2, first + 3)
   return assemble(pos, nor, uv, index)
 }
 

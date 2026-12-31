@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Anybody, Instrument_Sans } from 'next/font/google'
+import { Fraunces, Instrument_Sans } from 'next/font/google'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import AgeGate from '@/components/AgeGate'
@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site'
 import './globals.scss'
 import styles from './layout.module.scss'
 
-const display = Anybody({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-display' })
+const display = Fraunces({ subsets: ['latin', 'latin-ext'], axes: ['SOFT', 'opsz'], variable: '--font-display' })
 const body = Instrument_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-body' })
 
 export const metadata: Metadata = {

@@ -1,136 +1,148 @@
 import Link from 'next/link'
-import HeroCopy from '@/components/home/HeroCopy'
-import Specimens from '@/components/home/Specimens'
-import NuggetStage from '@/components/NuggetStage'
-import { EVIDENCE_LABEL, lineage, papers, strains, terpenes } from '@/lib/data'
-import { spreadPoints } from '@/lib/spread'
+import Hero from '@/components/home/Hero'
+import Shelf from '@/components/home/Shelf'
+import SpreadMap from '@/components/home/SpreadMap'
+import { guides } from '@/components/learn/guides'
+import { inkOn } from '@/components/terpenes/ink'
+import OutcomeTag from '@/components/terpenes/OutcomeTag'
+import { lineage, papers, strains, terpenes } from '@/lib/data'
+import { type StrainCardData, toCard } from '@/lib/strainCards'
 import { terpeneWeights } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
-import { landPath, MAP_HEIGHT, MAP_WIDTH, project, thinPath } from '@/lib/worldMap'
+import { landPath, MAP_HEIGHT, project, thinPath } from '@/lib/worldMap'
 import styles from './page.module.scss'
 
-/** Four well-known names whose measured profiles lead with different terpenes. */
-const SPECIMENS = ['jack-herer', 'og-kush', 'girl-scout-cookies', 'sour-diesel']
+const EXAMPLE = 'og-kush'
+/** Well-known names, picked by hand. Not a ranking. */
+const FAMOUS = [
+  'og-kush', 'sour-diesel', 'jack-herer', 'girl-scout-cookies', 'gelato', 'blue-dream', 'northern-lights',
+  'white-widow', 'granddaddy-purple', 'super-lemon-haze', 'gorilla-glue-4', 'chemdog', 'wedding-cake', 'ak-47',
+]
+const SMELLS = ['citrus', 'pine', 'earthy', 'sweet', 'diesel', 'skunky']
 
 const land = thinPath(landPath, 2.5, MAP_HEIGHT)
-
-const plainFinding = (finding: string) => finding.replace(/^(NULL RESULT|SAFETY|SUPPORTS ENTOURAGE)\s*[:.-]\s*/i, '')
+const cards = strains.flatMap((strain) => toCard(strain, terpenes) ?? [])
+const pick = (test: (card: StrainCardData) => boolean) => cards.filter(test).slice(0, 14)
+/** The first smell of each terpene that no terpene before it has used, so the wall does not repeat itself. */
+const used = new Set<string>()
+const smellWall = terpenes.map(({ id, name, aroma }) => {
+  const smell = aroma.find((word) => !used.has(word)) ?? aroma[0]
+  if (smell) used.add(smell)
+  return { id, name, smell }
+})
+const plainClaim = (claim: string) => claim.replace(/^safety signal[^:]*:\s*/i, '')
 
 export default function Home() {
-  const specimens = SPECIMENS.flatMap((id) => {
-    const strain = strains.find((s) => s.id === id)
-    const data = strain && terpeneWeights(strain)
-    if (!strain?.terpeneProfile || !data || data.ranked) return []
-    const { unit, n } = strain.terpeneProfile
-    return [
-      {
-        id,
-        name: strain.name,
-        unit,
-        n,
-        weights: data.weights,
-        names: Object.fromEntries(data.weights.map((w) => [w.id, terpenes.find((t) => t.id === w.id)?.name ?? w.id])),
-      },
-    ]
-  })
+  const example = strains.find(({ id }) => id === EXAMPLE)!
+  const data = terpeneWeights(example)!
+  const total = data.weights.reduce((sum, { weight }) => sum + weight, 0)
+  const legend = data.weights.slice(0, 6).map(({ id, weight }) => ({
+    id,
+    name: terpenes.find((terpene) => terpene.id === id)?.name ?? id,
+    share: Math.round((weight / total) * 100),
+  }))
 
-  const humanFindings = terpenes.flatMap((terpene) =>
-    terpene.evidence
-      .filter(({ evidenceLevel }) => evidenceLevel === 'rct')
-      .slice(0, 1)
-      .map(({ claim, paperIds }) => ({ terpene, claim, paperId: paperIds[0] })),
-  )
-  const animalOrCell = papers.filter(({ evidenceLevel }) => evidenceLevel === 'animal' || evidenceLevel === 'in-vitro')
+  const trials = terpenes
+    .flatMap((terpene) => {
+      const claim = terpene.evidence.find(({ evidenceLevel, mixture }) => evidenceLevel === 'rct' && !mixture)
+      return claim ? [{ terpene, ...claim }] : []
+    })
+    .slice(0, 6)
 
-  const pins = spreadPoints(
-    lineage.nodes.flatMap((node) => {
-      const { lat, lon } = node.origin ?? {}
-      const position = lat != null && lon != null ? project(lon, lat) : null
-      return position ? [{ id: node.id, x: position[0], y: position[1] }] : []
+  // One arc per cross between two places on the map.
+  const places = new Map(
+    lineage.nodes.flatMap(({ id, origin }) => {
+      const at = origin?.lat != null && origin.lon != null ? project(origin.lon, origin.lat) : null
+      return at ? [[id, at] as const] : []
     }),
   )
-  const landraces = new Set(lineage.nodes.filter(({ kind }) => kind === 'landrace').map(({ id }) => id))
-  const disputed = lineage.edges.filter(({ confidence }) => confidence === 'disputed').length
+  const arcs = lineage.edges.flatMap(({ parent, child }) => {
+    const [a, b] = [places.get(parent), places.get(child)]
+    return a && b && Math.hypot(a[0] - b[0], a[1] - b[1]) > 40 ? [[...a, ...b].map(Math.round) as [number, number, number, number]] : []
+  })
+  const landraces = lineage.nodes.filter(({ kind }) => kind === 'landrace')
 
   return (
     <>
-      <section className={styles.hero}>
-        <HeroCopy strains={strains.map(({ id, name, aliases }) => ({ id, name, aliases }))} />
-        <NuggetStage className={styles.nugget} />
-      </section>
+      <Hero
+        strains={strains.map(({ id, name, aliases }) => ({ id, name, aliases }))}
+        smells={SMELLS}
+        example={{ id: example.id, name: example.name, data, legend }}
+      />
 
-      <section className={styles.specimens} aria-labelledby="specimens-title">
-        <div className={styles.lead}>
-          <h2 id="specimens-title">Every strain has a shape</h2>
-          <p>
-            Each form is built from terpene measurements and nothing else. More of a terpene means more of its colour, so
-            two strains only look alike when their chemistry is alike.
-          </p>
-        </div>
-        <Specimens items={specimens} />
-      </section>
+      <div className={styles.browse}>
+        <Shelf
+          title="Names you know"
+          note="Every bloom is drawn from that strain’s own terpene data."
+          more={{ href: '/strains', label: `All ${strains.length} strains` }}
+          strains={FAMOUS.flatMap((id) => cards.find((card) => card.id === id) ?? [])}
+        />
+        <Shelf
+          title="Smells like citrus"
+          more={{ href: '/strains?aroma=citrus', label: 'All citrus strains' }}
+          strains={pick(({ aromas }) => aromas.some((aroma) => /citrus|lemon|orange/.test(aroma)))}
+        />
+      </div>
 
-      <section className={styles.evidence} aria-labelledby="evidence-title">
-        <div className={styles.lead}>
-          <h2 id="evidence-title">What trials in people have found</h2>
-          <p>
-            One trial per terpene, including those that found no benefit. Most have not been tested in people at all:{' '}
-            {animalOrCell.length} papers in our library used animals or cells, and those results may not carry over.
-          </p>
-          <p>
-            <Link href="/research">Browse all {papers.length} papers</Link>
-          </p>
-        </div>
+      <section className={styles.smells} aria-labelledby="smells-title">
+        <h2 id="smells-title">Follow your nose</h2>
         <ul>
-          {humanFindings.map(({ terpene, claim, paperId }) => (
-            <li key={claim}>
-              <h3>
-                <Link href={`/terpenes/${terpene.id}`}>{terpene.name}</Link>
-              </h3>
-              <p>{plainFinding(claim)}</p>
-              {paperId && (
-                <p>
-                  <Link href={`/research/${paperId}`}>{EVIDENCE_LABEL.rct}: read the summary</Link>
-                </p>
-              )}
+          {smellWall.map(({ id, name, smell }) => (
+            <li key={id}>
+              <Link href={`/terpenes/${id}`} style={{ background: terpeneColor(id), color: inkOn(terpeneColor(id)) }}>
+                <strong>{smell}</strong>
+                <span>{name}</span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
       <section className={styles.history} aria-labelledby="history-title">
-        <div className={styles.lead}>
-          <h2 id="history-title">From mountain valleys to modern crosses</h2>
+        <SpreadMap land={land} arcs={arcs} origins={landraces.flatMap(({ id }) => (places.has(id) ? [places.get(id)!] : []))} />
+        <div>
+          <h2 id="history-title">How weed crossed the world</h2>
           <p>
-            {landraces.size} landraces, {lineage.nodes.length - landraces.size} cultivars and {lineage.edges.length}{' '}
-            recorded crosses. {disputed} of those links are disputed, and we show which.
+            {landraces.length} old local varieties, {lineage.nodes.length - landraces.length} bred strains and{' '}
+            {lineage.edges.length} crosses between them, from mountain valleys to modern labs.
           </p>
-          <Link href="/history" className={styles.button}>
-            Explore the history
-          </Link>
+          <Link href="/history">Trace the family tree</Link>
         </div>
-        <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="World map of strain origins">
-          <path d={land} />
-          {pins.map(({ id, x, y }) => (
-            <circle key={id} className={landraces.has(id) ? styles.landrace : undefined} cx={x} cy={y} r={landraces.has(id) ? 7 : 4} />
-          ))}
-        </svg>
       </section>
 
-      <section className={styles.aromas} aria-labelledby="aromas-title">
-        <h2 id="aromas-title">Start with a smell you know</h2>
+      <section className={styles.trials} aria-labelledby="trials-title">
+        <header>
+          <h2 id="trials-title">What happened when people took part</h2>
+          <p>
+            One human trial per terpene, including the ones that found nothing.{' '}
+            <Link href="/research">Browse all {papers.length} papers</Link>
+          </p>
+        </header>
         <ul>
-          {terpenes
-            .filter(({ aroma }) => aroma.length > 0)
-            .map(({ id, name, aroma }) => (
-              <li key={id}>
-                <Link href={`/terpenes/${id}`}>
-                  <span style={{ background: terpeneColor(id) }} />
-                  <strong>{aroma.slice(0, 2).join(', ')}</strong>
-                  {name}
-                </Link>
-              </li>
-            ))}
+          {trials.map(({ terpene, claim, outcome, paperIds }) => (
+            <li key={terpene.id}>
+              <h3>
+                <Link href={`/terpenes/${terpene.id}`}>{terpene.name}</Link>
+              </h3>
+              <OutcomeTag outcome={outcome ?? 'untested'} />
+              <p>{plainClaim(claim)}</p>
+              {paperIds[0] && <Link href={`/research/${paperIds[0]}`}>Read the summary</Link>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.guides} aria-labelledby="guides-title">
+        <h2 id="guides-title">Good questions</h2>
+        <ul>
+          {guides.map(({ slug, title, question }) => (
+            <li key={slug}>
+              <Link href={`/learn/${slug}`}>
+                <strong>{question}</strong>
+                <span>{title}</span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </>

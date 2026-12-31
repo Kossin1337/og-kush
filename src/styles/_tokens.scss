@@ -1,15 +1,39 @@
 $limegreen: #32cd32;
-$leaf: #0b3b1e; // text and dark surfaces
-$trichome: #f8fcf5; // light page surface
-$mist: #dcf4d4; // quiet tinted surface
+$glow: #c4ff78; // limegreen under a lamp: the lit middle of a stage
+$canopy: #12932a; // limegreen in shade: the edges of a stage
+$leaf: #06301a; // text and dark surfaces
+$trichome: #f7fcf2; // light page surface
+$mist: #def5d3; // quiet tinted surface
 $pistil: #d9541e; // rare accent, taken from the orange hairs
 $calyx: #4b2e7f; // rare accent, taken from purple phenotypes
 
 $bp-md: 48rem;
 $bp-lg: 68rem;
 
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
 @mixin from($bp) {
   @media (min-width: $bp) {
     @content;
   }
+}
+
+/// Limegreen as light, not as a flat fill: a lamp above, shade at the edges.
+@mixin stage($x: 50%, $y: 40%, $size: 62% 78%) {
+  background: radial-gradient($size at $x $y, $glow 0%, #82ec4c 30%, $limegreen 62%, $canopy 118%) $limegreen;
+}
+
+/// The one button shape on the site.
+@mixin pill($background: $leaf, $color: $trichome) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 99rem;
+  background: $background;
+  color: $color;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }

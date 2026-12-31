@@ -1,7 +1,8 @@
 'use client'
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import type { MotionValue } from 'framer-motion'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import {
   BackSide,
   BoxGeometry,
@@ -21,6 +22,7 @@ import {
   Scene,
   SphereGeometry,
 } from 'three'
+import { budBox, BUD_FRAME } from './budFrame'
 import { nuggetConfig as cfg, type NuggetQuality } from './nuggetConfig'
 import {
   createCalyxGeometry,
@@ -38,6 +40,8 @@ export interface HeroNuggetProps {
   className?: string
   /** Stops the auto-spin. Dragging still works. */
   paused?: boolean
+  /** 0 shows the whole bud, 1 the frost up close. */
+  zoom?: MotionValue<number>
   /** Called once the first frame is on screen, so a still image underneath can be removed. */
   onReady?: () => void
 }
@@ -164,23 +168,34 @@ function AdaptiveResolution({ maxDpr }: { maxDpr: number }) {
   return null
 }
 
-/** Moves the camera back until the whole bud fits, whatever the canvas shape. */
-function FitCamera() {
+/**
+ * Frames the bud: `BUD_FRAME` world units fill the same box the still image has in CSS (see budFrame.ts), so the
+ * swap from still to 3D does not jump. `zoom` goes from 0 (whole bud) to 1 (close enough to see the frost).
+ */
+function FitCamera({ zoom }: { zoom?: MotionValue<number> }) {
   const get = useThree((s) => s.get)
   const size = useThree((s) => s.size)
-  useLayoutEffect(() => {
+  const place = useCallback(() => {
     const { invalidate } = get()
     const camera = get().camera as PerspectiveCamera
-    const halfHeight = (cfg.shape.height / 2 + 0.4) * cfg.camera.padding
-    const halfWidth = 1.28 * cfg.camera.padding
-    const tan = Math.tan((cfg.camera.fov * Math.PI) / 360)
-    const distance = Math.max(halfHeight / tan, halfWidth / (tan * (size.width / size.height))) + 0.9
-    camera.position.set(0, 0, distance)
-    camera.near = distance - 3
-    camera.far = distance + 3
+    const amount = zoom?.get() ?? 0
+    const scale = 1 + amount * (cfg.camera.closest - 1)
+    const box = budBox(size.width, size.height)
+    const pixelsPerUnit = box.height / BUD_FRAME
+    const distance = size.height / pixelsPerUnit / (2 * Math.tan((cfg.camera.fov * Math.PI) / 360))
+    // Zooming moves the camera in and changes the lens a little, so the frost fills the screen without clipping.
+    const near = distance / scale
+    camera.zoom = near < cfg.camera.minDistance ? cfg.camera.minDistance / near : 1
+    camera.position.set(cfg.camera.target[0] * amount, cfg.camera.target[1] * amount, Math.max(near, cfg.camera.minDistance))
+    camera.near = Math.max(0.1, camera.position.z - 3)
+    camera.far = camera.position.z + 3
+    const shift = (0.5 - box.center) * (1 - amount)
+    camera.setViewOffset(size.width, size.height, 0, shift * size.height, size.width, size.height)
     camera.updateProjectionMatrix()
     invalidate()
-  }, [get, size])
+  }, [get, size, zoom])
+  useLayoutEffect(place, [place])
+  useEffect(() => zoom?.on('change', place), [place, zoom])
   return null
 }
 
@@ -251,7 +266,7 @@ function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
       />
       <directionalLight color={rimLeft.color} intensity={rimLeft.intensity} position={[...rimLeft.position]} />
       <directionalLight color={rimRight.color} intensity={rimRight.intensity} position={[...rimRight.position]} />
-      <group rotation={[0, 0, cfg.motion.lean]} position={[0, 0.12, 0]}>
+      <group rotation={[0, 0, cfg.motion.lean]} position={[0, 0.1, 0]}>
         <group ref={group} visible={compiled}>
           {meshes.map((mesh) => (
             <primitive key={mesh.uuid} object={mesh} />
@@ -262,7 +277,7 @@ function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
   )
 }
 
-export default function HeroNugget({ className, paused = false, onReady }: HeroNuggetProps) {
+export default function HeroNugget({ className, paused = false, zoom, onReady }: HeroNuggetProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const spin = useRef<SpinState>(createSpin(0.4))
   const redraw = useRef<() => void>(() => {})
@@ -338,7 +353,7 @@ export default function HeroNugget({ className, paused = false, onReady }: HeroN
           }}
         >
           <StudioLight />
-          <FitCamera />
+          <FitCamera zoom={zoom} />
           <AdaptiveResolution maxDpr={quality.maxDpr} />
           <Bud quality={quality} spin={spin} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} onReady={onReady} />
         </Canvas>

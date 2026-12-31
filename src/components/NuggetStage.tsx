@@ -1,13 +1,19 @@
 'use client'
 
+import type { MotionValue } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import styles from './NuggetStage.module.scss'
 
 const HeroNugget = dynamic(() => import('./three/HeroNugget'), { ssr: false })
 
+interface NuggetStageProps {
+  className?: string
+  zoom?: MotionValue<number>
+}
+
 /** Shows a still of the bud at once, then swaps in the 3D one. The still stays when WebGL is unavailable. */
-export default function NuggetStage({ className = '' }: { className?: string }) {
+export default function NuggetStage({ className = '', zoom }: NuggetStageProps) {
   const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
   return (
@@ -17,10 +23,18 @@ export default function NuggetStage({ className = '' }: { className?: string }) 
         <img src="/bud.webp" alt="A cannabis bud covered in frosty trichomes" className={styles.poster} fetchPriority="high" />
       )}
       <div className={styles.canvas}>
-        <HeroNugget paused={paused} className={styles.fill} onReady={() => setReady(true)} />
+        <HeroNugget paused={paused} zoom={zoom} className={styles.fill} onReady={() => setReady(true)} />
       </div>
-      <button hidden={!ready} type="button" className={styles.toggle} onClick={() => setPaused((value) => !value)}>
-        {paused ? 'Spin' : 'Pause'}
+      <button
+        hidden={!ready}
+        type="button"
+        className={styles.toggle}
+        aria-label={paused ? 'Spin the bud' : 'Stop the bud'}
+        onClick={() => setPaused((value) => !value)}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d={paused ? 'M4 2.500v11l9.500-5.500z' : 'M3.500 2.500h3v11h-3zM9.500 2.500h3v11h-3z'} />
+        </svg>
       </button>
     </div>
   )
