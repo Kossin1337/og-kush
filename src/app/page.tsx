@@ -107,7 +107,7 @@ export default function Home() {
           <h2 id="history-title">How weed crossed the world</h2>
           <p>
             {landraces.length} old local varieties, {lineage.nodes.length - landraces.length} bred strains and{' '}
-            {lineage.edges.length} crosses between them, from mountain valleys to modern labs.
+            {lineage.edges.length} links from parent to offspring.
           </p>
           <Link href="/history">Trace the family tree</Link>
         </div>
