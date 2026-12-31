@@ -1,0 +1,196 @@
+@use '../../styles/tokens' as *;
+
+@mixin pill {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  border: 2px solid $leaf;
+  border-radius: 0.5rem;
+  background: transparent;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba($leaf, 0.12);
+  }
+
+  &[aria-pressed='true'] {
+    background: $leaf;
+    color: $trichome;
+  }
+}
+
+.filters {
+  display: grid;
+  gap: 1.25rem 3rem;
+  padding: 0 var(--gutter) 2.25rem;
+  background: $limegreen;
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-weight: 650;
+  }
+
+  button {
+    @include pill;
+  }
+
+  span {
+    margin-left: 0.2rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.status {
+  margin: 0;
+  padding: 1.5rem var(--gutter) 0;
+}
+
+.group {
+  padding: 1.5rem var(--gutter) 3rem;
+
+  > p {
+    margin: 0 0 1.75rem;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Tiles grow to fill their row, so a filtered or uneven list never leaves a hole.
+.tile,
+.wide {
+  position: relative;
+  flex: 1 1 15.5rem;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+
+    // The whole tile is the link.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid $leaf;
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  &:hover a {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.wide {
+  flex-basis: min(100%, 27rem);
+
+  h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  }
+}
+
+.field {
+  --unit: 1.15rem;
+
+  display: grid;
+  place-items: center;
+  height: 13rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+
+  // One scale for every drawing, so a larger molecule looks larger.
+  svg {
+    width: calc(var(--sketch-width) * var(--unit));
+    max-width: 92%;
+    height: auto;
+  }
+
+  .wide & {
+    --unit: 1.4rem;
+
+    height: 13rem;
+
+    @include from($bp-md) {
+      --unit: 1.75rem;
+
+      height: 17rem;
+    }
+  }
+}
+
+// On a phone the smaller tiles lie on their side, which keeps the list short.
+@media (max-width: 35.99rem) {
+  .tile {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    flex-basis: 100%;
+    align-items: center;
+    gap: 1rem;
+
+    .field {
+      --unit: 0.52rem;
+
+      height: 7.5rem;
+      margin: 0;
+    }
+  }
+
+  .list {
+    row-gap: 1.75rem;
+  }
+}
+
+.lead {
+  max-width: 58ch;
+}
+
+.reach {
+  color: rgba($leaf, 0.78);
+}
+
+.empty {
+  padding: 3rem var(--gutter) 5rem;
+
+  button {
+    @include pill;
+  }
+}

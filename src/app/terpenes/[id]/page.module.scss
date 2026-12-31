@@ -1,0 +1,189 @@
+@use '../../../styles/tokens' as *;
+
+.intro {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 6.5rem var(--gutter) 2.5rem;
+  background: $limegreen;
+
+  @include from($bp-lg) {
+    grid-template:
+      'title model' auto
+      'facts model' 1fr / minmax(0, 1fr) minmax(0, 1.25fr);
+    padding-top: 7rem;
+  }
+
+  h1 {
+    margin: 0;
+    // Wide display letters are about 0.86em each, so the longest part of a name always fits.
+    font-size: min(clamp(2.5rem, 6.5vw, 5.5rem), calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.86)));
+
+    @include from($bp-lg) {
+      font-size: min(5.5rem, calc(42vw / (var(--longest) * 0.86)));
+    }
+  }
+}
+
+.title {
+  @include from($bp-lg) {
+    grid-area: title;
+  }
+}
+
+.back {
+  margin: 0 0 0.75rem;
+
+  a {
+    display: inline-block;
+    padding: 0.6rem 0;
+    font-weight: 600;
+  }
+}
+
+.facts {
+  margin: 0;
+  order: 1;
+
+  @include from($bp-lg) {
+    grid-area: facts;
+    order: 0;
+    max-width: 34rem;
+  }
+
+  > div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid rgba($leaf, 0.35);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.model {
+  min-width: 0;
+
+  @include from($bp-lg) {
+    grid-area: model;
+  }
+}
+
+.safety {
+  padding: 2.75rem var(--gutter) 3rem;
+  background: $leaf;
+  color: $trichome;
+
+  h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  > ul {
+    display: grid;
+    gap: 2rem 3.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include from($bp-lg) {
+      grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    }
+  }
+
+  :focus-visible {
+    outline-color: $trichome;
+  }
+}
+
+.section {
+  padding: 3.5rem var(--gutter) 1.5rem;
+}
+
+.summary {
+  max-width: 66ch;
+  margin: 0 0 2rem;
+}
+
+.strains {
+  padding-bottom: 3.5rem;
+  background: $mist;
+
+  .summary {
+    margin-bottom: 0;
+  }
+}
+
+.closing {
+  display: grid;
+  gap: 2.5rem 4rem;
+  padding-bottom: 4rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  > div {
+    min-width: 0;
+  }
+
+  p {
+    margin: 0 0 0.8rem;
+  }
+}
+
+.fine {
+  font-size: 0.95rem;
+  color: rgba($leaf, 0.78);
+
+  code {
+    font-size: 0.95em;
+    overflow-wrap: anywhere;
+  }
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  a {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    min-width: 0;
+    height: 15rem;
+    padding: 1.5rem 1rem 1rem;
+    text-decoration: none;
+
+    &:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &:focus-visible {
+      outline-offset: -6px;
+      outline-width: 4px;
+    }
+  }
+
+  svg {
+    width: calc(var(--sketch-width) * 1.05rem);
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+}
+
+// Names sit on a light plate: not every terpene colour is dark or light enough for text.
+.plate {
+  padding: 0.5rem 0.9rem;
+  background: $trichome;
+  color: $leaf;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,116 @@
+@use '../../styles/tokens' as *;
+
+.columns {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 1.75rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+}
+
+.columns .small {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+
+.measured {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.15rem 0.75rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgba($leaf, 0.2);
+  }
+
+  a {
+    padding: 0.45rem 0;
+    font-weight: 600;
+  }
+
+  @include from($bp-md) {
+    li {
+      grid-template-columns: minmax(0, 11rem) minmax(2rem, 1fr) 7rem;
+    }
+  }
+}
+
+// On a phone the bar takes a line of its own, so small differences stay visible.
+.track {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 0.7rem;
+
+  @include from($bp-md) {
+    grid-area: auto;
+  }
+
+  span {
+    display: block;
+    height: 100%;
+    min-width: 3px;
+  }
+}
+
+.share {
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: rgba($leaf, 0.78);
+}
+
+.more summary {
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba($leaf, 0.2);
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ranked {
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding: 0.2rem 0;
+    border-top: 1px solid rgba($leaf, 0.2);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  dt,
+  a {
+    display: inline-block;
+    padding: 0.55rem 0;
+  }
+}

@@ -1,0 +1,26 @@
+@use '../../styles/tokens' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.null {
+  background: $leaf;
+  color: $trichome;
+}
+
+.safety {
+  background: #fbe3d8;
+  color: #8a2f0b;
+}
+
+.mixed {
+  background: $mist;
+}

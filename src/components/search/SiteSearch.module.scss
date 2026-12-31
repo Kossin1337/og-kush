@@ -2,7 +2,7 @@
 
 .trigger {
   min-height: 2.75rem;
-  padding: 0.35rem 1rem;
+  padding: 0.35rem clamp(0.6rem, 3vw, 1rem);
   border: 2px solid $leaf;
   border-radius: 0.5rem;
   background: transparent;

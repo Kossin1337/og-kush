@@ -1,0 +1,88 @@
+@use '../../styles/tokens' as *;
+
+.group {
+  display: grid;
+  gap: 1rem 4rem;
+  padding: 2rem 0 2.25rem;
+  border-top: 2px solid $leaf;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  }
+}
+
+.heading {
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    max-width: 46ch;
+    margin: 0;
+    color: rgba($leaf, 0.78);
+  }
+
+  // The note stays in view while a long group scrolls past.
+  @include from($bp-lg) {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finding {
+  p {
+    margin: 0;
+  }
+}
+
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.finding .claim {
+  max-width: 62ch;
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.papers {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+
+  li {
+    max-width: 78ch;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    opacity: 0.8;
+  }
+}
+
+.none {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}

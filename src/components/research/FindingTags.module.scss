@@ -1,0 +1,34 @@
+@use '../../styles/tokens' as *;
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+}
+
+.null {
+  background: $leaf;
+  color: $trichome;
+}
+
+.safety {
+  background: #fbe3d8;
+  color: #8a2f0b;
+}
+
+.entourage {
+  background: $mist;
+}
