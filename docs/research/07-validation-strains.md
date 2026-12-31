@@ -1,8 +1,31 @@
 # Independent fact-check of the new strain data
 
-**In short:** almost every number that was entered matches the excerpts we could read. The serious errors were omissions: whole rows of the source tables were left out, which hid the real leading terpene in five strains. These are now fixed. Everything was checked through search excerpts only (31 December 2026), so no `verification` status was raised.
+**In short:** two checks were made on 31 December 2026. The first used search excerpts only. The second compared 40 profiles with the tables in the open articles, and found no wrong value. It did find a wrong sample count in five profiles, and better or missing data for five strains.
 
-## What was checked
+## Second check: the original tables
+
+| Study | Profiles | Result |
+|---|---|---|
+| Fischedick 2017 | 22, plus 2 new | Every value, spread, sample count and blank matches. One blank added: terpinolene was not detected in Purple Cream |
+| Janta 2024 | 5, now 4, plus 3 new | Every value matches. Three missing spreads added per strain. `n` was 5 and is now 1: "19 samples × 5 replications" means one flower, tested five times |
+| Lee 2023 | 3 | Every value matches. `n` was unknown and is now 1 |
+| JAFC 2024 (Wishart) | 6 | Every value matches, including the limonene and bisabolol cells we had seen only in part |
+| Booth 2020, Zager 2019 | 14 | **Not checked.** NCBI does not offer the text for download |
+| Oswald 2023 | 1 | **Not checked.** The article confirms 31 rosin samples and the method, but the values are in a supplement |
+
+The 40 checked profiles are now marked `full-text`.
+
+| Changed strain | Was | Now |
+|---|---|---|
+| Skywalker OG | One flower, share of signal (Janta); selina-3,7(11)-diene led | Six samples in mg/g (Fischedick); myrcene leads, then limonene |
+| Animal Cookies | Ranking only | 14 samples in mg/g (Fischedick); same order |
+| Granddaddy Purple, Amnesia Haze, Super Silver Haze | Ranking only, myrcene first (Leafly) | One flower each, share of signal (Janta); caryophyllene leads. The notes say that other sources put myrcene first |
+
+**Rankings:** we opened 47 Leafly strain pages, 44 of them for the 61 strains that then had only a ranking. In 45 of the 47, the stored order matches. Malawi Gold and MK Ultra use another main source, and their notes already give Leafly's order correctly. The Fischedick classes of four strains and the cluster shares in Smith 2022 (Purple Punch, Blue Dream, Dutch Treat, Dogwalker OG) also match the articles. In all, 48 of the 61 rankings are now checked at the source. The other 13 rest on search excerpts.
+
+The two tables below describe the first check.
+
+## First check: search excerpts
 
 | Item | Checked | Confirmed as written | Corrected | Unconfirmed |
 |---|---|---|---|---|
@@ -14,7 +37,7 @@
 
 The 15 older profiles kept their original values. Notes were also reworded where they used lab jargon.
 
-## Corrections
+## Corrections from the first check
 
 | Item | Was | Now | Source |
 |---|---|---|---|
@@ -36,7 +59,7 @@ The 15 older profiles kept their original values. Notes were also reworded where
 
 ## The correction to the JAFC 2024 paper
 
-[The correction](https://pubmed.ncbi.nlm.nih.gov/38412380) adds a missing competing interest: author J. R. B. Dyck is a board member, Chief Science Officer and shareholder of the cannabis company Audacious. Neither excerpt mentions changed data, so the six terpene profiles appear unaffected. We have not read its full text.
+We read [the correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212041/) in full. It only adds a competing interest: author J. R. B. Dyck is a board member, Chief Science Officer and shareholder of the cannabis company Audacious. No data changed.
 
 ## The two added terpenes
 
@@ -46,13 +69,12 @@ The 15 older profiles kept their original values. Notes were also reworded where
 
 ## Still unconfirmed
 
-- **Zager 2019:** sample count, lab method, and whether "±" is a standard deviation or a standard error. Excerpts disagree.
-- **Janta 2024:** whether n = 5 means five samples or five tests of one. The spread for ocimene was not seen.
-- **JAFC 2024:** some limonene and bisabolol cells were seen only as a range or rank.
-- **Lee 2023:** sample count and dry-weight basis.
+- **Zager 2019:** all eight profiles, the sample count, the lab method, and whether "±" is a standard deviation or a standard error. The abstract confirms only nine strains and that flower buds were tested.
+- **Booth 2020:** all six profiles. The abstract confirms that the survey of 32 seed sources measured leaves, and that flowers were tested in cloned plants.
+- **Oswald 2023:** the Pure Guava values and sample count.
+- **Lee 2023:** what "±" means, and whether amounts are per dry weight. The paper does not say.
+- **Janta 2024:** the table does not explain its dashes. We read them as "not detected". Compounds were identified tentatively.
 - **Rankings:** Bedrocan myrcene (390 µg/100 mg), Beldiya alpha-pinene (0.99%), Pink Kush humulene, and the Terp Bros and THC Guru pages.
-- **Purple Cream:** whether terpinolene was detected.
-- **Blue Dream smell:** the sniff panel put its samples in two groups. "Herbal" and "earthy" fit both.
-- **Sunset Sherbet:** the study lists "Sherbert" and "Sunset Sherbert" separately, so the match is likely, not certain.
-
-About 20 rankings and 12 smell entries were not checked.
+- **Blue Dream smell:** the sniff panel put its samples in two groups. All were rated herbal and earthy.
+- **Sunset Sherbet:** the study lists "Sherbert" and "Sunset Sherbert" separately, in the same class. The match is likely, not certain.
+- **Smells:** 12 entries were not checked.

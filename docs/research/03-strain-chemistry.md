@@ -1,39 +1,43 @@
 # Strain chemistry: what has been measured
 
-**Status:** everything here comes from search-result extracts (`search-snippet`). Pages could not be opened, so check the numbers against the original tables before launch.
+**Status (31 December 2026):** 40 of 55 profiles were checked cell by cell against the table in the open article (`full-text`). The other 15 still come from search excerpts (`search-snippet`): NCBI does not offer the text of Zager 2019 and Booth 2020 for download, and the Oswald 2023 values are in a supplement we could not open.
 
-`data/strains.json` has 112 strains: 51 with numeric profiles and 61 with only a ranking of the main terpenes.
+`data/strains.json` has 112 strains: 55 with numeric profiles and 57 with only a ranking of the main terpenes.
 
 ## Studies that measured terpenes by strain name
 
 | Study | Material | Method, unit | Used for |
 |---|---|---|---|
-| [Fischedick 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/) | 233 samples, 30 cultivars, one California dispensary, one year | GC-FID, mg/g, mean ± SD, LOQ 0.4 mg/g | 22 profiles; group only for Headband and Animal Cookies |
+| [Fischedick 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/) | 233 samples, 30 cultivars, one California dispensary, one year | GC-FID, mg/g, mean ± SD of separate samples, LOQ 0.4 mg/g; weighed as bought, with 6–14% moisture | 24 profiles; group only for Headband |
 | [Zager 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/) | Flower buds of nine strains | % of dry weight, mean ± spread; not seen: method, n, and whether the spread is SD | 8 profiles |
-| [Booth 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/) | Six strains, three clones each | GC-MS, µg/g dry weight, SD of nine samples; mirror-image forms listed separately, added up here | 6 profiles |
+| [Booth 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/) | Flowers of six strains, three clones each (the survey of 32 seed sources measured leaves) | GC-MS, µg/g dry weight, SD of nine samples; mirror-image forms listed separately, added up here | 6 profiles |
 | [JAFC 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/) | Six commercial cultivars | GC-MS, mg/g; one sample per cultivar, tested three times; the table lists only the most abundant terpenes | 6 incomplete profiles |
-| [Janta 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/) | 19 dried flowers | HS-SPME-GC-MS, % of peak area, n = 5 (perhaps repeat tests of one sample) | 5 profiles |
-| [Lee 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/) | Flowers of hybrid cannabis | HS-GC/MS, µg/g, six terpenes only | 3 profiles |
+| [Janta 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/) | 19 dried flowers obtained in Thailand, one per name | HS-SPME-GC-MS, % of peak area; each flower tested five times, so ± is the SD of repeat tests | 7 profiles |
+| [Lee 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/) | Seven dried flower samples, one per strain | HS-GC/MS, µg/g; 26 terpenes detected, six given as amounts. The paper does not explain its ± or say whether weights are dry | 3 profiles |
 | [Oswald 2023](https://pubs.acs.org/doi/10.1021/acsomega.3c04496) | Rosin extracts of "exotic" cultivars | Supplement Table S12, µg/mg of extract | Pure Guava |
 | [Pereira Francisco 2024](https://hal.inrae.fr/hal-04725104v1) | Five Bedrocan medical varieties | GC-MS + GC-FID, µg/100 mg; one to three values each | 5 rankings |
 | [Kaur 2023](https://www.mdpi.com/2297-8739/10/9/500) | Six strains | GC×GC-TOFMS, relative % | Pink Kush ranking |
 | [Satyal 2014](https://scholarworks.umass.edu/jmap/vol3/iss1/3/), [Kabdy 2024](https://iris.uniroma1.it/retrieve/46e25df1-4879-4797-bcf0-fa5a4691ff46/Kabdy_Chemical_2024.pdf) | Wild Nepalese plants; Moroccan Beldiya | % of distilled essential oil | Rankings for Nepalese and Moroccan Beldiya |
 | [Lewis, Russo & Smith 2018](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0043-122240) | Selected chemovars | HS-GC-MS, % | Note on Harlequin (one value) |
 
+**What `n` means:** the number of flower samples, never the number of repeat tests. It is 1 for Janta, Lee and JAFC, and unknown for Zager and Oswald.
+
+**Limonene in Trainwreck and Jack Herer** may include some beta-phellandrene: Fischedick says the two peaks overlap in such cultivars.
+
 mg/g, % of dry weight, % of peak area and amounts in an extract answer different questions. Nothing is averaged or converted across studies. Compare proportions between studies, never amounts.
 
-**Two less familiar terpenes lead five profiles**, and usual lab panels may not list them:
+**Two less familiar terpenes lead four profiles**, and usual lab panels may not list them:
 
-- `selina-3-7-11-diene` is the largest signal in Skywalker OG (24.38%), Purple Punch (18.29%) and Northern Lights (10.08%), and second in Wedding Cake (10.10%). JAFC 2024 and Booth 2020 call it eudesma-3,7(11)-diene; [ChemSpider](https://www.chemspider.com/Chemical-Structure.4937879.html) lists both names for one compound.
+- `selina-3-7-11-diene` is the largest signal in Purple Punch (18.29%) and Northern Lights (10.08%), and second in Amnesia Haze (17.81%), Super Silver Haze (11.70%) and Wedding Cake (10.10%). It also led the one Skywalker OG flower in Janta (24.38%), but our Skywalker OG profile now uses Fischedick's six samples. JAFC 2024 and Booth 2020 call it eudesma-3,7(11)-diene; [ChemSpider](https://www.chemspider.com/Chemical-Structure.4937879.html) lists both names for one compound.
 - `farnesene` is the largest amount in Gabriola (3.1 mg/g) and Tangerine Dream (2.21 mg/g), and second in Alien Dawg. It always means (E)-beta-farnesene, the form both studies name.
-- Janta reports a different compound, (Z,E)-alpha-farnesene (Purple Punch 0.26%, Wedding Cake 1.43%, Bruce Banner 2.17%, Northern Lights 2.69%). We left it out of the profiles. The table has no value for it in Skywalker OG.
+- Janta reports a different compound, (Z,E)-alpha-farnesene, at 0.26% to 2.69% in the flowers we use. We left it out of the profiles.
 - In the MAC ranking, CannMenus does not say which farnesene it means.
 
 **When a study counts as a profile:** we need at least four terpene values. With fewer, shares would look far more complete than they are, so the strain is stored as a ranking and the values go in its notes.
 
 ## Optional fields
 
-- `terpeneProfile.spread`: standard deviations as `{ terpeneId: sd }`, in the unit of the profile. Seven profiles have none, and ten have gaps: mirror-image forms we added up, or a spread we could not see.
+- `terpeneProfile.spread`: standard deviations as `{ terpeneId: sd }`, in the unit of the profile. Seven profiles have none, and five have gaps: mirror-image forms we added up, or a spread we could not see.
 - `terpeneProfile.sources`: the study as a source entry. `sourceIds` stays empty until the paper is in `papers.json`.
 - `aromas` and `aromaSources`: short smell words (42 strains). Only three come from a sniff panel ([OG Kush, Durban Poison, Blue Dream](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.942694/full)); the rest are breeder, press or community descriptions.
 - `cannabinoids`: `{ thc, cbd, sources }`, each `{ min, max, unit }` or `null` (19 strains). `min: null` means the source gives only an upper limit. Equal `min` and `max` mean one reported figure, not a range. Only the Bedrocan ranges come from a public authority.
@@ -41,7 +45,7 @@ mg/g, % of dry weight, % of peak area and amounts in an extract answer different
 
 ## Rankings
 
-42 of the 61 rankings start from Leafly strain pages, which cite products tested in Leafly-certified labs. They are `community` sources with no amounts or sample counts in what we saw. The others rest on papers, breeders (Sensi Seeds, ACE Seeds), CannMenus averages, Hytiva single reports or strain guides. If a source says only "pinene", we store the neutral id `pinene`, never guessing the form.
+39 of the 57 rankings start from Leafly strain pages. We opened all of these pages, and every stored order matches. The pages give no amounts or sample counts. They are `community` sources. The others rest on papers, breeders (Sensi Seeds, ACE Seeds), CannMenus averages, Hytiva single reports or strain guides. If a source says only "pinene", we store the neutral id `pinene`, never guessing the form.
 
 ## How much one name varies
 
@@ -57,7 +61,9 @@ mg/g, % of dry weight, % of peak area and amounts in an extract answer different
 | White Widow | Caryophyllene (Lee) | Terpinolene close behind (Janta); myrcene (Leafly) |
 | Gelato | Limonene (Fischedick) | Caryophyllene (Leafly) |
 | Sour Diesel | Limonene (Fischedick) | Myrcene (Zager) |
-| Skywalker OG | Selina-3,7(11)-diene, then caryophyllene (Janta) | Limonene and myrcene (Fischedick group) |
+| Skywalker OG | Myrcene (Fischedick, six samples) | Selina-3,7(11)-diene, then caryophyllene (Janta, one flower) |
+| Granddaddy Purple | Caryophyllene (Janta, one flower) | Myrcene (Leafly; Fischedick's "Purple" class) |
+| Amnesia Haze, Super Silver Haze | Caryophyllene (Janta, one flower each) | Myrcene (Leafly) |
 | Tangerine Dream | Farnesene, then myrcene (JAFC 2024) | Limonene (breeder) |
 | Panama Red | Myrcene (Leafly) | Terpinolene (ACE Seeds, Panama line) |
 | Super Skunk | Myrcene (Sensi Seeds report) | Caryophyllene (Sensi Seeds article) |
@@ -74,8 +80,8 @@ mg/g, % of dry weight, % of peak area and amounts in an extract answer different
 
 ## What would close the gaps
 
-1. The original tables of Fischedick, Zager, Booth and Janta, to verify the numbers and fill missing SDs, methods and sample counts.
+1. The original tables of Zager 2019 and Booth 2020, and the Oswald 2023 supplement. NCBI lets people read the first two in a browser but does not offer them for download, so someone should check them by hand.
 2. The [Bedrocan terpene sheets](https://bedrocan.com/wp-content/uploads/bedrocan-terpene-profile.pdf) and the full Pereira Francisco table, to turn five medical varieties into full profiles.
 3. The Mendeley or Cannlytics data, with the owner's approval, to compute medians, spread and *n* per name in one unit. This is the likeliest route to numbers for the ranking-only strains.
 4. Any readable data for landraces. Nothing usable was found for Kerala, Lebanese, Mazar-i-Sharif, Oaxacan and most others in `lineage.json`, so they have no strain entry.
-5. Type labels for most new strains. They are `null` because no source was seen.
+5. Type labels for most new strains. They are `null` because no source had been seen. The Leafly pages we have now opened give a label for most of them.

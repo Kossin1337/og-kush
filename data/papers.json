@@ -2333,7 +2333,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Measured 75 volatile compounds in 19 dried cannabis flower samples and sorted the samples into five groups by scent chemistry.",
-    "limitations": "Compounds were identified tentatively. Values are shares of the total signal, not amounts, so they cannot be compared directly with mg/g or percent of weight.",
+    "limitations": "Compounds were identified tentatively. Values are shares of the total signal, not amounts, so they cannot be compared directly with mg/g or percent of weight. One flower per strain name, tested five times, so it says nothing about how much a strain varies.",
     "verification": "abstract",
     "topics": [
       "chemistry",
