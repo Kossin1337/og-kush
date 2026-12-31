@@ -62,5 +62,5 @@ test('every link in the sitemap works', async ({ request, page }) => {
 test('an unknown strain gives a helpful 404', async ({ page }) => {
   const response = await page.goto('/strains/not-a-strain')
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('link', { name: 'all strains' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Browse all strains' })).toBeVisible()
 })

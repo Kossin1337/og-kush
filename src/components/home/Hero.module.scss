@@ -89,11 +89,22 @@
     font-weight: 600;
     line-height: 1.35;
     text-wrap: balance;
+
+    // No room for it next to the bud on small phones; screen readers still get it.
+    @media (max-width: 47.99rem) and (max-height: 46rem) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   @include from($bp-md) {
     inset: auto 0 2.25rem;
+  }
 
+  @include from($bp-lg) {
     > p {
       position: absolute;
       bottom: 0.2rem;
@@ -137,6 +148,16 @@
       display: block;
     }
   }
+
+  @media (max-width: 24rem) {
+    a {
+      padding: 0 0.85rem;
+    }
+
+    li:nth-child(n + 4) {
+      display: none;
+    }
+  }
 }
 
 .frost {
@@ -169,35 +190,44 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  // On phones the bloom takes whatever height the words leave.
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0 1.5rem;
 
   .still & {
     position: relative;
+  }
+
+  @include from($bp-md) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 25rem);
+    align-items: center;
+    gap: 2rem;
+    padding: 3svh var(--gutter) 3svh 0;
   }
 }
 
 .bloom {
-  position: absolute;
-  inset: 8svh 0 44svh;
+  flex: 1;
+  min-height: 0;
 
   .still & {
-    position: relative;
-    inset: auto;
+    flex: none;
     height: 60svh;
   }
 
   @include from($bp-md) {
-    inset: 7svh 30vw 3svh 0;
+    height: 88svh;
+    max-height: 72vw;
   }
 }
 
 .read {
-  position: absolute;
-  inset: auto var(--gutter) 4svh;
+  padding: 0 var(--gutter);
 
-  .still & {
-    position: relative;
-    inset: auto;
-    padding: 0 var(--gutter);
+  @include from($bp-md) {
+    padding: 0;
   }
 
   > p {
@@ -208,8 +238,9 @@
 
   ul {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    line-height: 1.2;
     margin: 0 0 1rem;
     padding: 0;
     list-style: none;
@@ -220,6 +251,12 @@
     align-items: center;
     gap: 0.6rem;
     min-height: 2.4rem;
+
+    @media (max-width: 24rem) {
+      gap: 0.4rem;
+      font-size: 0.875rem;
+    }
+
     font-weight: 600;
     text-decoration: none;
 
@@ -242,11 +279,6 @@
   }
 
   @include from($bp-md) {
-    inset: 50% var(--gutter) auto auto;
-    width: 27vw;
-    max-width: 25rem;
-    transform: translateY(-50%);
-
     ul {
       grid-template-columns: 1fr;
     }
