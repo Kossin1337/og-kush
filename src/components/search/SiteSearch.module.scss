@@ -21,12 +21,14 @@
   margin: 12vh auto auto;
   padding: 0;
   border: 0;
-  border-radius: 0.9rem;
+  border-radius: 1.75rem;
   background: $trichome;
+  box-shadow: 0 2rem 5rem rgba($leaf, 0.35);
   color: $leaf;
 
   &::backdrop {
-    background: rgba($leaf, 0.75);
+    background: rgba($limegreen, 0.82);
+    backdrop-filter: blur(14px);
   }
 
   ul {
@@ -39,19 +41,22 @@
 
   li {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0.7rem 1.25rem;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.5rem;
+    padding: 0.4rem 1.5rem;
+    font-weight: 600;
     cursor: pointer;
 
     &[aria-selected='true'] {
-      background: $limegreen;
+      background: $glow;
     }
   }
 
   small {
     flex: none;
+    margin-left: auto;
+    font-weight: 400;
   }
 }
 
@@ -59,15 +64,16 @@
   display: flex;
   gap: 0.5rem;
   padding: 0.75rem;
-  border-bottom: 2px solid $leaf;
+  background: $mist;
 
   input {
     flex: 1;
     min-width: 0;
-    padding: 0.6rem 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 99rem;
     border: 0;
     background: transparent;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
   }
 
   button {

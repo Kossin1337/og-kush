@@ -34,7 +34,7 @@ export const entourageEffect: Guide = {
           type: 'list',
           items: [
             {
-              text: 'In people: 15 mg of vaporized limonene lowered “anxious” and “paranoid” ratings after 30 mg of THC. Only 12 people got that dose, and a standard anxiety scale showed no significant change (p = 0.08).',
+              text: 'In people: 15 mg of vaporized limonene lowered “anxious” and “paranoid” ratings after 30 mg of THC. Only 12 people got that dose, always in their last session, and a standard anxiety scale showed no significant change (p = 0.08).',
               cites: ['spindle-2024-limonene-thc'],
             },
             {
@@ -42,7 +42,7 @@ export const entourageEffect: Guide = {
               cites: ['lavigne-2021-cannabimimetic'],
             },
             {
-              text: 'In frog egg cells: 16 terpenes activated the CB1 receptor, and some mixtures with THC did more than the sum of their parts. Four of the authors reportedly work for a medical cannabis company.',
+              text: 'In frog egg cells: 16 terpenes activated the CB1 receptor, and some mixtures with THC did more than the sum of their parts. Four of the authors work for a medical cannabis company.',
               cites: ['raz-2023-cb1-synergy'],
             },
             {
@@ -90,11 +90,11 @@ export const entourageEffect: Guide = {
           type: 'list',
           items: [
             {
-              text: 'In rats, alpha-pinene made the effect of THC on attention worse or better depending on the dose. Limonene eased it only at the lower THC dose.',
+              text: 'In rats, a high dose of alpha-pinene made the effect of THC on attention worse, while lower doses eased some of it. Limonene eased it only at the lower THC dose.',
               cites: ['moore-2026-pinene-limonene-attention'],
             },
             {
-              text: 'In mice with nerve pain, terpene blends modelled on cannabis eased pain, but myrcene alone did as well as the blends. The effect did not run through cannabinoid receptors.',
+              text: 'In mice with nerve pain, terpene blends extracted from cannabis eased pain, but myrcene alone also did. Blocking an adenosine receptor stopped the effect of the blends.',
               cites: ['schwarz-2025-terpene-blends'],
             },
           ],
@@ -127,7 +127,7 @@ export const entourageEffect: Guide = {
               cites: ['donzelli-2026-entourage-sr'],
             },
             {
-              text: 'A critical review of human trials says a benefit cannot be assumed for any given product, and also that it cannot be dismissed.',
+              text: 'A critical review of human trials found that some showed no clear entourage effect and others showed worse THC effects. It suggests that expectation may explain what users report.',
               cites: ['cogan-2026-entourage-clinical'],
             },
           ],
@@ -141,8 +141,8 @@ export const entourageEffect: Guide = {
           type: 'text',
           items: [
             {
-              text: 'The limonene dose used in that trial is unlikely to be met by ordinary cannabis flower, according to a later review.',
-              cites: ['cogan-2026-entourage-clinical', 'spindle-2024-limonene-thc'],
+              text: 'The limonene dose used in that trial is unlikely to be met by ordinary cannabis flower, according to its own authors.',
+              cites: ['spindle-2024-limonene-thc'],
             },
             { note: 'A product that promises an entourage effect is promising more than the studies here can support.' },
           ],

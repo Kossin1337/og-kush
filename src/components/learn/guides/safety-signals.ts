@@ -31,7 +31,7 @@ export const safetySignals: Guide = {
               cites: ['marcotte-2022-driving'],
             },
             {
-              text: 'A model built on 80 publications estimates that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. The authors put the window at 3 to 10 hours, depending on dose and route. This is an average, not a safe limit.',
+              text: 'A model built on 80 publications estimates that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. This is an average, not a safe limit.',
               cites: ['mccartney-2021-impairment'],
             },
             {
@@ -91,7 +91,7 @@ export const safetySignals: Guide = {
               cites: ['nachnani-2024-interactions'],
             },
             {
-              text: 'In a four-week trial, 8 of 151 healthy adults taking CBD had liver enzymes above three times the normal limit, against none of 50 on placebo. Levels returned to normal after they stopped.',
+              text: 'In a four-week trial, 8 of 151 healthy adults taking CBD had liver enzymes above three times the normal limit, against none of 50 on placebo. Seven people met the trial’s stopping rule for possible liver injury.',
               cites: ['florian-2025-cbd-liver'],
             },
             { note: 'If you take any medicine, ask a doctor or pharmacist before using cannabis or CBD.' },

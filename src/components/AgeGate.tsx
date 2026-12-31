@@ -21,6 +21,8 @@ export default function AgeGate() {
 
   return (
     <dialog ref={dialog} className={styles.gate} aria-labelledby="age-title" onCancel={(event) => event.preventDefault()}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- the same still the home page preloads */}
+      <img src="/bud.webp" alt="" />
       <h2 id="age-title">{refused ? 'This site is for adults' : 'Are you an adult?'}</h2>
       <p>
         {refused

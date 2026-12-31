@@ -1,33 +1,66 @@
 @use '../styles/tokens' as *;
 
+/* The first thing a new visitor sees: the stage and the bud, with one question on it. */
 .gate {
-  max-width: 30rem;
-  padding: 2.5rem;
+  @include stage(50%, 30%, 62% 56%);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gutter);
   border: 0;
-  border-radius: 1rem;
-  background: $trichome;
   color: $leaf;
+  text-align: center;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 
   &::backdrop {
-    background: $leaf;
+    background: $limegreen;
+  }
+
+  img {
+    flex: 0 1 auto;
+    min-height: 0;
+    height: 50svh;
+    margin-bottom: -3svh;
+  }
+
+  h2 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    max-width: 38ch;
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 600;
   }
 }
 
 .actions {
   display: flex;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 
   button {
-    padding: 0.7rem 1.4rem;
-    border: 2px solid $leaf;
-    border-radius: 0.6rem;
-    background: transparent;
-    font-weight: 600;
-    cursor: pointer;
+    @include pill($glow, $leaf);
+    min-width: 7rem;
+    min-height: 3.4rem;
+    justify-content: center;
+    font-size: 1.1rem;
 
     &:first-child {
-      background: $limegreen;
+      background: $leaf;
+      color: $trichome;
     }
   }
 }

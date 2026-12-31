@@ -1,6 +1,6 @@
 # Independent fact-check of the research data
 
-**In short:** every paper we list exists, and no strain measurement we could see was wrong. Several findings were overstated or misdescribed and are now fixed. Everything was checked through search excerpts only (31 December 2026), so no `verification` status was raised.
+**In short:** every paper we list exists, and no strain measurement we could see was wrong. Several findings were overstated or misdescribed and are now fixed. Everything in rounds one and two was checked through search excerpts only (31 December 2026). A [third round](#third-round-pubmed-abstracts) then checked the papers against PubMed and corrects some lines below.
 
 ## What was checked
 
@@ -42,7 +42,7 @@ Sample counts and units (mg/g; µg/g for White Widow) matched in every strain ro
 
 - Fischedick's 0.4 mg/g quantification limit. Gelato ocimene (0.1) and Bubba Kush beta-pinene (0.3) are below it, so check how the paper averaged low values.
 - White Widow's sample count and its table number.
-- Dold 2023: the author's Schwabe affiliation. Raz 2023: the authors' company ties. Watts 2021: that samples came from the Netherlands. NTP TR 557: the "equivocal" rating for female mice. Cogan 2026: the exact wording of its conclusion.
+- Settled in round three: Dold, Raz 2023, Watts, NTP TR 557 and Cogan.
 
 ## Evidence we are missing
 
@@ -78,10 +78,10 @@ Of the 32 papers, 29 changed in wording, limits or evidence level, and 3 only in
 
 | Item | Was | Now | Source |
 |---|---|---|---|
-| Wilson 2026 (mental health) | No benefit for four conditions | Adds OCD and anorexia, and a harm we had left out: more craving in cocaine use disorder | [review summary](https://www.nationalelfservice.net/mental-health/addiction/medical-cannabinoids-treatment/), [results](https://mechoulam.de/en/studienlage/studie/10.1016/s2215-0366(26)00015-5) |
-| Grimison 2024 (chemotherapy) | "Full control of nausea and vomiting" | No vomiting and no rescue medicine. Adds that the placebo group had more chemotherapy that strongly causes vomiting (38% vs 24%) | [Griffith](https://research-repository.griffith.edu.au/items/24ad1441-7717-4191-932c-8933d0ea34f3), [comment](https://aahpm.org/?p=10355) |
+| Wilson 2026 (mental health) | No benefit for four conditions | Adds anorexia (and OCD, which round three removed again), and a harm we had left out: more craving in cocaine use disorder | [review summary](https://www.nationalelfservice.net/mental-health/addiction/medical-cannabinoids-treatment/), [results](https://mechoulam.de/en/studienlage/studie/10.1016/s2215-0366(26)00015-5) |
+| Grimison 2024 (chemotherapy) | "Full control of nausea and vomiting" | No vomiting and no rescue medicine. Adds that the placebo group had more chemotherapy that strongly causes vomiting (given as 38% vs 24%; round three corrects this to 57% vs 49%) | [Griffith](https://research-repository.griffith.edu.au/items/24ad1441-7717-4191-932c-8933d0ea34f3), [comment](https://aahpm.org/?p=10355) |
 | Höferl 2006 (linalool), linalool claim | `rct` | `observational`: no excerpt shows randomization or a placebo | [Thieme](https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-2006-947202) |
-| Worth 2009 (eucalyptol, COPD) | Flare-ups "from 0.9 to 0.4 per person" | 28.2% vs 45.5% had flare-ups. The old figures were not found in any source, and a Cochrane review says no event rates were supplied | [conference abstract](https://academic.oup.com/ajrccm/article-pdf/181/Supplement_1/A4418/68002196/ajrccm_181_s1_a4418.pdf), [Cochrane](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001287.pub5/references) |
+| Worth 2009 (eucalyptol, COPD) | Flare-ups "from 0.9 to 0.4 per person" | 28.2% vs 45.5% had flare-ups. Round three found both sets of figures in the open article, so the old ones were right too. The abstract gives neither | [conference abstract](https://academic.oup.com/ajrccm/article-pdf/181/Supplement_1/A4418/68002196/ajrccm_181_s1_a4418.pdf), [Cochrane](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001287.pub5/references) |
 | NTP TR 347 (limonene), claim, doc 01 | Result for female mice "not shown" | No evidence of cancer in female mice either | [NTP](https://ntp.niehs.nih.gov/publications/reports/tr/tr347) |
 | Hagvall 2018 (geraniol) | "3% to 6% oxidized geraniol and 8% to 11%", which reads as ranges | 1% pure; 3% and 8% at the two oxidized strengths (6% and 11%) | [PubMed](https://pubmed.ncbi.nlm.nih.gov/29926925/) |
 | Ricci 2022 (geraniol), claim | Most of the benefit in one subtype | By subtype, significant only in mixed IBS | [2025 paper, same group](https://www.mdpi.com/2072-6643/17/2/328) |
@@ -108,12 +108,7 @@ Smaller fixes: the borneol trial had 122 patients ([EMBO](https://link.springer.
 
 ## Could not be confirmed
 
-- **Harm figures seen in the first search but not again:** suicidal thoughts 1.50 and attempts 3.46 (Gobbi 2019); small babies 1.57 (Lo 2025).
-- **Only from secondary pages:** the effect size in Han 2024; minutes of sleep lost in Suraev 2026; dose details in Moore 2026; the number of volunteers in Plumb 2022.
-- **Conflicting excerpts:** cultivars in Booth 2020 and Zager 2019; mismatched strains in Schwabe 2019 (26 or 27 of 30); results for smaller pain relief in Ateş 2026.
-- **Not found:** the 2% drop in lung capacity (Falk-Filipsson 1993); who paid for the samples in Schwabe 2023; that Oswald 2023 tested rosin; the 1975 to 1991 trial dates in Smith 2015; the 23 reference compounds in Pereira Francisco 2024; whether Höferl 2006 had a placebo.
-- **Notices not read:** the erratum to Wilson 2026 and the correction to Wishart 2024.
-- **PMIDs still missing:** Grimison, Suraev, AminiLari, Leung, Shim, Plumb, Ikei, Janta. No search result showed a reliable one.
+Most open points of this round were settled in round three. What is left is listed at the end of this file.
 
 ## Added after this round
 
@@ -128,6 +123,68 @@ Adding them exposed two mistakes of ours:
 - **Wrong PubMed number.** We had given 20535638 for the pooled stone trials. It belongs to a [single 90-person trial](https://pubmed.ncbi.nlm.nih.gov/20535638/) that found no significant effect.
 - **A survey described too strongly.** We wrote that a [survey of US children](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) found "no higher risk" of hormone disorders. Its risk ratio was 2.80 with a range of 0.35 to 22.2, so it was too small to say. The same group wrote the 2020 review.
 
+# Third round: PubMed abstracts
+
+**In short:** PubMed became reachable, so we checked every paper against its record and abstract (31 December 2026). 119 of 126 papers now have the status `abstract`. No paper turned out to be invented, and no title, year or DOI was wrong. One PubMed number was wrong. The most serious errors were in our wording: a few entries said more than the abstract does, and some left out a harm or a company tie.
+
+## Status
+
+| Status | Papers | Meaning |
+|---|---|---|
+| `abstract` | 119 | Finding compared with the full abstract |
+| `search-snippet` | 7 | No PubMed record, or an abstract without our numbers |
+| `full-text` | 0 | We looked up single details in open articles, but did not read any paper from start to end |
+
+The seven:
+
+- **Not in PubMed:** `plumb-2022-nose-knows`, `ikei-2016-pinene-hrv`, `kaur-2023-terpene-profiling`, `satyal-2014-nepal-chemotype`.
+- **The abstract lacks our numbers:** `bonn-miller-2017-cbd-labels`, `ross-1996-drying-loss`, `ntp-2026-alpha-pinene-tr606`.
+
+## Corrections that change the meaning
+
+"Open article" means a detail looked up in the free PubMed Central copy.
+
+| Item | Was | Now |
+|---|---|---|
+| Spindle 2024 (limonene) | 12 people got the 15 mg dose | Adds that this session was added partway through and always came last, so its order was not randomized (open article) |
+| Shim 2019 (beta-caryophyllene) | Nausea and stomach pain improved more than with placebo | They improved in the treated group. The abstract does not say clearly that they beat placebo |
+| Suraev 2026 (THC and CBD) | No impairment the next day | People felt slightly sleepier. Tests of alertness, thinking and driving did not change |
+| Wilson 2026 (mental health) | No benefit for OCD | Too little data to pool for OCD, ADHD, bipolar disorder or tobacco use |
+| Grimison 2024 (chemotherapy) | Chemotherapy that strongly causes vomiting: 38% vs 24% | 57% on placebo vs 49% (open article) |
+| Wang 2021 (pain) | Dizziness not mentioned | 9 points more dizziness than placebo, 28 points in longer trials |
+| Gobbi 2019 (teenage use) | Suicide attempts only in the limits | In the finding: odds 3.46 (1.53 to 7.84) |
+| Cogan 2026 (entourage) | "Cannot be assumed for any given product", "cannot be dismissed" | Neither is in the abstract. Some trials found nothing, others worse THC effects, and expectation may explain it |
+| Schwarz 2025 (pain in mice) | Blends "modelled on" cannabis; not through cannabinoid receptors | Blends extracted from cannabis; blocking an adenosine receptor stopped the effect |
+| Meier 2012 (IQ) | About 8 IQ points | A decline in test scores. The 8 points is not in the abstract |
+| McCartney 2021 (driving) | Window of 3 to 10 hours | Wait at least 5 hours after inhaling. The wider window is not in the abstract |
+| Moore 2026 (attention in rats) | Doses from secondary pages | Doses confirmed: 100 mg/kg alpha-pinene made it worse, 10 to 30 mg/kg eased some effects |
+| Ricci 2022 (geraniol) | A geraniol supplement | It also contained ginger, and its maker paid for the trial. The claim is now marked as a mixture |
+| Worth 2009 (eucalyptol) | 28.2% vs 45.5% had flare-ups | Same, plus 0.4 vs 0.9 per person (open article). Round two was wrong to call the second pair unfounded |
+| Gilbert 2018 (smell) | 55 people | 61 people (open article) |
+| Oswald 2021 (skunk smell) | Dropped after about 10 days | Dropped after one week of storage |
+| Milay 2020 (storage) | Terpenes fell | They fell rapidly |
+| NTP TR 606 (alpha-pinene) | Mammary and bladder tumours in rats | Adds tumours of the uterus in female rats |
+| Yang 2016 (guaiol) | Cells only | Also slowed tumours in mice |
+| Pinene and THC trial | Registry NCT04130633 | NCT03609853 |
+| Alayoubi 2025 | PMID 40096521 | PMID 40839768 |
+
+Also added: 11 missing PubMed numbers, full or longer author lists, and company ties for Dold, Raz 2023 and 2026, Watts, André, Surendran, Reimann-Philipp, Smith 2022, Sawler, Giordano, Gilbert, Oswald, Suraev, Nachnani, Bonn-Miller, Vallianou and Meehan-Atrash 2019.
+
+## Settled open points
+
+- **Confirmed:** Gobbi (1.50 and 3.46), Lo 2025 (1.57), Han 2024 (g -0.92), Suraev's minutes, Moore's doses, the 1975 to 1991 dates in Smith 2015, the 23 compounds in Pereira Francisco, the "equivocal" rating in TR 557 for female rats and female mice, Schwabe's paid samples and Oswald's rosins (both open article).
+- **Wishart 2024 correction:** read. It adds one author's roles and shares in a cannabis company, and changes no data.
+- **Ateş 2026:** balanced THC and CBD medicines may slightly raise 30% pain relief, by an amount the authors call not clinically relevant.
+- **Booth 2020:** 32 seed sources for leaves, five cloned cultivars for flowers, plus the Purple Kush genome.
+
+## Still unconfirmed
+
+- **Höferl 2006:** PubMed tags it as a randomized trial, but the abstract mentions neither randomization nor a placebo. We kept `observational`.
+- **Notices without text on PubMed:** the Wilson 2026 erratum and the 2018 correction to Rogeberg 2016 (1.32).
+- **NTP TR 606:** the ratings and the mouse tumours. The NTP site could not be opened.
+- **Numbers seen only in excerpts:** Meier's 8 points, the recovery of liver enzymes in Florian, the number of volunteers in Falk-Filipsson, the sample counts in Hazekamp, the six cultivars behind our Booth 2020 amounts, and all numbers in Bonn-Miller 2017, Ross 1996, Plumb, Ikei, Kaur and Satyal.
+- **Strain measurements** were not part of this round.
+
 ## Read in full before launch
 
-Worth 2009, Höferl 2006, Ricci 2022, Grimison 2024 and the Wilson 2026 erratum, in that order.
+Spindle 2024, Höferl 2006, NTP TR 606 and the Wilson 2026 erratum, in that order.

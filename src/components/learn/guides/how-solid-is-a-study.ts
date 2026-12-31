@@ -49,7 +49,7 @@ export const howSolidIsAStudy: Guide = {
           type: 'text',
           items: [
             {
-              text: 'A long-running study found that people who began using cannabis heavily as teenagers scored about 8 IQ points lower at 38 than in childhood.',
+              text: 'A study that followed people from birth to age 38 found that persistent cannabis use went with a decline in mental test scores, mostly in those who began as teenagers.',
               cites: ['meier-2012-iq'],
             },
             {
@@ -92,7 +92,7 @@ export const howSolidIsAStudy: Guide = {
           items: [
             { text: 'The sleep trial was funded by a company in which several authors hold equity.', cites: ['wang-2025-cbd-terpenes-sleep'] },
             {
-              text: 'One author of the lavender oil analysis is affiliated with the company Dr. Willmar Schwabe.',
+              text: 'One author of the lavender oil analysis is employed by the oil’s maker, Dr. Willmar Schwabe, and most of the others have received fees from it.',
               cites: ['dold-2023-silexan-meta'],
             },
           ],
@@ -114,7 +114,7 @@ export const howSolidIsAStudy: Guide = {
               cites: ['finlay-2020-no-entourage', 'wiley-2024-minor-cannabinoids-terpenes'],
             },
             {
-              text: 'Reviews can clash too. One pooled eight trials and found that CBD reduced anxiety. A larger one, covering 54 trials of cannabinoids, found no benefit for anxiety.',
+              text: 'Reviews can clash too. One pooled eight trials and found that CBD reduced anxiety. A larger one, covering 54 trials of cannabinoids, found no significant benefit for anxiety.',
               cites: ['han-2024-cbd-anxiety', 'wilson-2026-mental-health'],
             },
           ],

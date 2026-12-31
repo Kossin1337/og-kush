@@ -51,22 +51,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <footer className={styles.footer}>
-          <p className={styles.notice}>
-            This site summarises published research. It is not medical advice, and it does not sell cannabis. Talk to a
-            doctor before using cannabis for a health condition, and check the law where you live.
-          </p>
-          {FOOTER.map(({ title, links }) => (
-            <nav key={title} aria-label={title}>
-              <h2>{title}</h2>
-              <ul>
-                {links.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link href={href}>{label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <div className={styles.columns}>
+            <p className={styles.notice}>
+              This site summarises published research. It is not medical advice, and it does not sell cannabis. Talk to a
+              doctor before using cannabis for a health condition, and check the law where you live.
+            </p>
+            {FOOTER.map(({ title, links }) => (
+              <nav key={title} aria-label={title}>
+                <h2>{title}</h2>
+                <ul>
+                  {links.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link href={href}>{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+          <span className={styles.wordmark} aria-hidden="true">
+            OG Kush
+          </span>
         </footer>
         <AgeGate />
       </body>

@@ -114,6 +114,10 @@ export default function SiteSearch() {
                 onPointerMove={() => setActive(index)}
                 onClick={() => go(entry)}
               >
+                {entry.kind === 'Strain' && (
+                  // eslint-disable-next-line @next/next/no-img-element -- small, already compressed
+                  <img src={entry.href.replace('/strains/', '/blooms/') + '.webp'} alt="" width={40} height={40} />
+                )}
                 <span>{entry.title}</span>
                 <small>{entry.kind}</small>
               </li>

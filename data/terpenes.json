@@ -69,7 +69,7 @@
         ]
       },
       {
-        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. Female mice avoided the place where they were given it, a sign of an unpleasant effect.",
+        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. In one study, female mice avoided the place where they were given it, a sign of an unpleasant effect.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -123,7 +123,7 @@
     ],
     "evidence": [
       {
-        "claim": "In healthy adults, 15 mg vaporized d-limonene lowered 'anxious' and 'paranoid' ratings after 30 mg THC. Only 12 people got this dose, and a standard anxiety scale showed no significant change.",
+        "claim": "In healthy adults, 15 mg vaporized d-limonene lowered 'anxious' and 'paranoid' ratings after 30 mg THC. Only 12 people got this dose, always in their last session, and a standard anxiety scale showed no significant change.",
         "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -262,7 +262,7 @@
         ]
       },
       {
-        "claim": "In 66 people with Helicobacter pylori, it did not clear the infection, but nausea and stomach pain improved more than with placebo.",
+        "claim": "In 66 people with Helicobacter pylori, it did not clear the infection. Nausea and stomach pain improved in the group taking it, but the abstract does not say clearly whether they improved more than with placebo.",
         "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -278,7 +278,7 @@
         ]
       },
       {
-        "claim": "One lab reported synergy with THC at the CB2 receptor in frog egg cells. We found no independent confirmation.",
+        "claim": "One lab, with authors employed by a cannabis company, reported synergy with THC at the CB2 receptor in frog egg cells. We found no independent confirmation.",
         "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
@@ -344,7 +344,7 @@
         "mixture": true
       },
       {
-        "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate. We could not confirm a placebo group.",
+        "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate. The abstract does not mention a placebo group.",
         "outcome": "mixed",
         "evidenceLevel": "observational",
         "paperIds": [
@@ -488,7 +488,7 @@
         ]
       },
       {
-        "claim": "Made THC-related attention problems in rats worse or better, depending on the dose.",
+        "claim": "Made THC-related attention problems in rats worse at a high dose, and eased some of them at lower doses.",
         "outcome": "mixed",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -747,7 +747,7 @@
         ]
       },
       {
-        "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "claim": "One lab, with authors employed by a cannabis company, reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
         "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
@@ -896,7 +896,7 @@
     ],
     "evidence": [
       {
-        "claim": "Killed lung cancer cells in culture, but only at high concentrations. This is not evidence of an effect in people.",
+        "claim": "Triggered death of lung cancer cells in culture and slowed implanted tumours in mice. High concentrations were needed in the cells. This is not evidence of an effect in people.",
         "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
@@ -946,12 +946,13 @@
     ],
     "evidence": [
       {
-        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a geraniol supplement and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS.",
+        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a supplement of geraniol and ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. This is not evidence for geraniol alone.",
         "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
           "ricci-2022-geraniol-ibs"
-        ]
+        ],
+        "mixture": true
       },
       {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
@@ -1076,7 +1077,7 @@
         ]
       },
       {
-        "claim": "One lab reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
+        "claim": "One lab, with authors employed by a cannabis company, reported synergy with THC at the CB1 receptor in frog egg cells. We found no independent confirmation.",
         "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [

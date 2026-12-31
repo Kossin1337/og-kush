@@ -1,10 +1,16 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 
-export const alt = 'OG Kush: know what is in the bud'
+export const alt = 'OG Kush: know weed. A frosty cannabis bud on limegreen.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-export default function OpenGraphImage() {
+const asset = (name: string) => readFile(join(process.cwd(), 'src/assets', name))
+
+export default async function OpenGraphImage() {
+  const [font, bud] = await Promise.all([asset('fraunces-share.ttf'), asset('bud-share.png')])
+  const word = { fontFamily: 'Fraunces', fontSize: 172, letterSpacing: -6, lineHeight: 1 }
   return new ImageResponse(
     (
       <div
@@ -12,20 +18,24 @@ export default function OpenGraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
+          alignItems: 'center',
           justifyContent: 'space-between',
-          padding: 72,
-          background: '#32cd32',
-          color: '#0b3b1e',
+          padding: '0 44px',
+          background: 'radial-gradient(circle at 50% 45%, #c4ff78 0%, #82ec4c 28%, #32cd32 62%, #12932a 118%)',
+          color: '#06301a',
         }}
       >
-        <div style={{ fontSize: 40, fontWeight: 700 }}>OG Kush</div>
-        <div style={{ fontSize: 118, fontWeight: 800, lineHeight: 1, letterSpacing: -3, maxWidth: 950 }}>
-          Know what is in the bud
-        </div>
-        <div style={{ fontSize: 34 }}>Strains, terpenes and the studies behind them</div>
+        <div style={word}>Know</div>
+        <div style={word}>weed</div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- next/image does not work here */}
+        <img
+          alt=""
+          src={`data:image/png;base64,${bud.toString('base64')}`}
+          height={540}
+          style={{ position: 'absolute', top: 44, left: 412 }}
+        />
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: 'Fraunces', data: font, weight: 900 }] },
   )
 }
