@@ -1,0 +1,170 @@
+@use '../../styles/tokens' as *;
+
+$pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
+
+.frame {
+  position: relative;
+  display: none;
+
+  @include from($bp-md) {
+    display: block;
+  }
+}
+
+.graph {
+  width: 100%;
+  min-height: 28rem;
+  max-height: 86svh;
+  margin-top: 1rem;
+  overflow: hidden;
+  /* The tree fades where it goes on past the frame. */
+  mask: linear-gradient(transparent, #000 2.5rem calc(100% - 2.5rem), transparent);
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* The highlight spreads outwards, one generation at a time. */
+.edge {
+  fill: none;
+  stroke: rgba($mist, 0.17);
+  stroke-width: 1.25;
+  transition: stroke 0.3s;
+
+  &:not([data-state='other']) {
+    transition-delay: calc(var(--step) * 70ms);
+  }
+
+  &[data-confidence='documented'] {
+    stroke-width: 3;
+  }
+
+  &[data-confidence='disputed'] {
+    stroke-dasharray: 5 5;
+  }
+
+  &[data-state='ancestor'],
+  &[data-state='path'] {
+    stroke: $limegreen;
+    stroke-width: 2;
+  }
+
+  &[data-state='descendant'] {
+    stroke: $pistil-on-dark;
+    stroke-width: 2;
+  }
+
+  &[data-confidence='documented']:not([data-state='other']) {
+    stroke-width: 4;
+  }
+}
+
+.note {
+  fill: $limegreen;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.node {
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  transition: opacity 0.3s;
+
+  rect {
+    fill: transparent;
+    transition: fill 0.2s;
+  }
+
+  text {
+    fill: $mist;
+    font-size: 13.5px;
+    font-weight: 550;
+  }
+
+  .mark {
+    fill: $mist;
+    stroke: $mist;
+    stroke-width: 1.5;
+  }
+
+  /* A hollow mark: the strain's own origin story is disputed. */
+  &[data-confidence='disputed'] .mark {
+    fill: $leaf;
+  }
+
+  &[data-state='other'] {
+    opacity: 0.55;
+  }
+
+  &:hover {
+    opacity: 1;
+
+    rect {
+      fill: rgba($mist, 0.18);
+    }
+  }
+
+  &:focus-visible rect {
+    stroke: $trichome;
+    stroke-width: 2.5;
+  }
+
+  &[data-state='ancestor'],
+  &[data-state='path'] {
+    text {
+      fill: $limegreen;
+    }
+
+    .mark {
+      stroke: $limegreen;
+    }
+
+    &:not([data-confidence='disputed']) .mark {
+      fill: $limegreen;
+    }
+  }
+
+  &[data-state='descendant'] {
+    text {
+      fill: $trichome;
+    }
+
+    .mark {
+      stroke: $pistil-on-dark;
+    }
+
+    &:not([data-confidence='disputed']) .mark {
+      fill: $pistil-on-dark;
+    }
+  }
+
+  &[data-state='selected'] {
+    rect {
+      fill: $limegreen;
+    }
+
+    text {
+      fill: $leaf;
+      font-weight: 700;
+    }
+
+    .mark {
+      fill: $leaf;
+      stroke: $leaf;
+    }
+
+    &[data-confidence='disputed'] .mark {
+      fill: $limegreen;
+    }
+  }
+}

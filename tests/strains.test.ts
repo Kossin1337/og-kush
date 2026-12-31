@@ -1,0 +1,255 @@
+import { describe, expect, it } from 'vitest'
+import { strains, terpenes } from '@/lib/data'
+import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
+import {
+  filterOptions,
+  filterRows,
+  filtersToQuery,
+  leadCounts,
+  NO_FILTERS,
+  parseFilters,
+  shareOf,
+  toRow,
+  type StrainFilters,
+} from '@/lib/strainFilters'
+import {
+  aromaOf,
+  basisOf,
+  cannabinoidText,
+  caveats,
+  measurement,
+  percentText,
+  terpeneStatus,
+} from '@/lib/strainTerpenes'
+import type { Strain, TerpeneProfile } from '@/lib/types'
+
+const strain = (id: string, extra: Partial<Strain> = {}): Strain => ({
+  id,
+  name: id,
+  aliases: [],
+  type: null,
+  terpeneProfile: null,
+  cannabinoids: null,
+  notes: null,
+  ...extra,
+})
+
+const lab = (
+  id: string,
+  values: Record<string, number>,
+  notes: string | null = null,
+  profile: Partial<TerpeneProfile> = {},
+) =>
+  strain(id, {
+    notes,
+    terpeneProfile: {
+      unit: 'mg/g',
+      n: 3,
+      method: 'GC-FID',
+      values,
+      sourceIds: ['p'],
+      verification: 'abstract',
+      ...profile,
+    },
+  })
+
+const ranked = (id: string, order: string[], extra: Partial<Strain> = {}) =>
+  strain(id, { dominantTerpenes: order, ...extra })
+
+const BASE = { myrcene: 4, limonene: 3, linalool: 1, humulene: 1, 'beta-caryophyllene': 1 }
+
+describe('measurement', () => {
+  const notes =
+    'All samples came from one shop. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene. ' +
+    "Another study (Smith et al. 2022) disagrees. Type is Leafly's label, not a chemical class."
+  const sample = lab('a', { myrcene: 3, limonene: 1, guaiol: 0 }, notes, { unit: 'ug/g', spread: { myrcene: 0.5 } })
+
+  it('gives shares, spread and a readable unit', () => {
+    const result = measurement(sample)
+    expect(result?.unit).toBe('µg/g')
+    expect(result?.readings).toEqual([
+      { id: 'myrcene', value: 3, share: 0.75, sd: 0.5 },
+      { id: 'limonene', value: 1, share: 0.25, sd: null },
+    ])
+  })
+  it('separates "too little", "not found" and "no data"', () => {
+    expect(terpeneStatus(sample, 'linalool')).toEqual({ kind: 'trace' })
+    expect(terpeneStatus(sample, 'ocimene')).toEqual({ kind: 'absent' })
+    expect(terpeneStatus(sample, 'guaiol')).toEqual({ kind: 'absent' })
+    expect(terpeneStatus(sample, 'nerolidol')).toEqual({ kind: 'unknown' })
+  })
+  it('never turns a ranking into a measurement', () => {
+    const order = ranked('r', ['myrcene', 'pinene'])
+    expect(measurement(order)).toBeNull()
+    expect(terpeneStatus(order, 'pinene')).toEqual({ kind: 'ranked', place: 2 })
+    expect(terpeneStatus(order, 'limonene')).toEqual({ kind: 'unknown' })
+  })
+  it('keeps the notes that the page does not show elsewhere', () => {
+    expect(caveats(notes)).toEqual(['All samples came from one shop.', 'Another study (Smith et al. 2022) disagrees.'])
+  })
+  it('reads every non-detection sentence in the data as terpene ids', () => {
+    const known = new Set(terpenes.map(({ id }) => id))
+    for (const entry of strains) {
+      const result = measurement(entry)
+      if (!result) continue
+      const listed = [...result.trace, ...result.absent]
+      expect(
+        listed.filter((id) => !known.has(id)),
+        entry.id,
+      ).toEqual([])
+      expect(/Not detected:|Below limit of quantification/.test(entry.notes ?? ''), entry.id).toBe(listed.length > 0)
+      expect(
+        listed.filter((id) => result.readings.some((r) => r.id === id)),
+        entry.id,
+      ).toEqual([])
+    }
+  })
+})
+
+describe('text helpers', () => {
+  it('prints cannabinoid limits, ranges and single figures differently', () => {
+    const unit = '% by weight'
+    expect(cannabinoidText({ min: 17, max: 25, unit })).toBe('17 to 25% by weight')
+    expect(cannabinoidText({ min: null, max: 1, unit })).toBe('up to 1% by weight')
+    expect(cannabinoidText({ min: 16, max: 16, unit })).toBe('16% by weight')
+  })
+  it('does not print a trace as zero', () => {
+    expect([0, 0.001, 0.006, 0.5].map(percentText)).toEqual(['0%', 'under 1%', '1%', '50%'])
+  })
+  it('gives unspecified pinene only the words both forms share', () => {
+    const list = [
+      { id: 'alpha-pinene', aroma: ['pine', 'turpentine'] },
+      { id: 'beta-pinene', aroma: ['woody', 'pine'] },
+    ]
+    expect(aromaOf(list, 'pinene')).toEqual(['pine'])
+  })
+})
+
+describe('similarity', () => {
+  it('ignores the unit and the total amount', () => {
+    const inMicrograms = lab('b', Object.fromEntries(Object.entries(BASE).map(([id, v]) => [id, v * 730])), null, {
+      unit: 'ug/g',
+    })
+    expect(similarity(lab('a', BASE), inMicrograms).score).toBeCloseTo(1)
+  })
+  it('is the shared part of both profiles, in either direction', () => {
+    const a = lab('a', BASE)
+    const b = lab('b', { ...BASE, myrcene: 1, limonene: 6 })
+    expect(similarity(a, b).score).toBeCloseTo(0.7)
+    expect(similarity(b, a).score).toBeCloseTo(0.7)
+  })
+  it('counts a listed non-detection as zero', () => {
+    const a = lab('a', { ...BASE, terpinolene: 10 })
+    const b = lab('b', BASE, 'Not detected: terpinolene.')
+    expect(similarity(a, b).score).toBeCloseTo(0.5)
+  })
+  it('gives no score when an untested terpene is a large part of the other profile', () => {
+    const result = similarity(lab('a', { ...BASE, terpinolene: 10 }), lab('b', BASE))
+    expect(result).toEqual({ score: null, reason: 'too-little-in-common' })
+  })
+  it('leaves out a small untested terpene and renormalises', () => {
+    const result = similarity(lab('a', { ...BASE, bisabolol: 1 }), lab('b', BASE))
+    expect(result.score).toBeCloseTo(1)
+    expect(result).toMatchObject({ leftOut: ['bisabolol'] })
+  })
+  it('never scores rankings', () => {
+    const order = ranked('r', ['myrcene', 'limonene', 'linalool'])
+    expect(similarity(order, order)).toEqual({ score: null, reason: 'not-measured' })
+    expect(similarity(lab('a', BASE), order).score).toBeNull()
+    expect(mostSimilar(order, [lab('a', BASE)])).toEqual([])
+  })
+  it('does not mix flower amounts, detector signal and extracts', () => {
+    const signal = lab('s', BASE, null, { unit: '% peak area' })
+    const rosin = lab('x', BASE, null, { method: 'Rosin extract' })
+    expect([lab('a', BASE), signal, rosin].map((s) => basisOf(s.terpeneProfile!))).toEqual([
+      'flower',
+      'signal',
+      'extract',
+    ])
+    expect(similarity(lab('a', BASE), signal)).toEqual({ score: null, reason: 'different-basis' })
+    expect(similarity(signal, rosin).score).toBeNull()
+    expect(similarity(signal, lab('t', BASE, null, { unit: '% peak area' })).score).toBeCloseTo(1)
+  })
+  it('holds for every pair in the data', () => {
+    for (const a of strains) {
+      for (const b of strains) {
+        const { score } = similarity(a, b)
+        if (score === null) continue
+        expect(a.terpeneProfile && b.terpeneProfile).toBeTruthy()
+        expect(score).toBeGreaterThanOrEqual(0)
+        expect(score).toBeLessThanOrEqual(1)
+        if (a === b) expect(score).toBeCloseTo(1)
+      }
+    }
+  })
+  it('lists rankings with the same order without a number', () => {
+    const list = [ranked('a', ['x', 'y']), ranked('b', ['x', 'y']), ranked('c', ['y', 'x']), lab('d', { x: 2, y: 1 })]
+    expect(sameOrder(list[0]!, list).map(({ id }) => id)).toEqual(['b'])
+  })
+})
+
+describe('strain list', () => {
+  const rows = [
+    lab('blue', { myrcene: 6, limonene: 4 }),
+    lab('amber', { limonene: 9, myrcene: 1 }, null, { n: 12 }),
+    ranked('cloud', ['myrcene', 'pinene'], { type: 'indica', aromas: ['fuel'] }),
+    ranked('dune', ['pinene', 'limonene'], { type: 'sativa' }),
+  ].map((entry) => toRow(entry, terpenes))
+  const ids = (change: Partial<StrainFilters>) => filterRows(rows, { ...NO_FILTERS, ...change }).map(({ id }) => id)
+
+  it('sorts by name by default', () => expect(ids({})).toEqual(['amber', 'blue', 'cloud', 'dune']))
+  it('filters by leading and by any terpene', () => {
+    expect(ids({ lead: 'myrcene' })).toEqual(['blue', 'cloud'])
+    expect(ids({ has: 'limonene' })).toEqual(['amber', 'blue', 'dune'])
+    expect(ids({ has: 'any-pinene' })).toEqual(['cloud', 'dune'])
+    expect(ids({ has: 'alpha-pinene' })).toEqual([])
+  })
+  it('keeps the smell of a strain apart from the smell of its terpenes', () => {
+    expect(ids({ aroma: 'described-fuel' })).toEqual(['cloud'])
+    expect(ids({ aroma: 'citrus' })).toEqual(['amber', 'blue', 'dune'])
+  })
+  it('filters by data kind and label, including unlabelled strains', () => {
+    expect(ids({ kind: 'ranking' })).toEqual(['cloud', 'dune'])
+    expect(ids({ type: 'none' })).toEqual(['amber', 'blue'])
+    expect(ids({ type: 'indica', has: 'limonene' })).toEqual([])
+  })
+  it('sorts by share with rankings after measurements', () => {
+    expect(ids({ sort: 'share', has: 'limonene' })).toEqual(['amber', 'blue', 'dune'])
+    expect(ids({ sort: 'share' })).toEqual(['amber', 'blue', 'cloud', 'dune'])
+    expect(ids({ sort: 'samples' })[0]).toBe('amber')
+    expect(shareOf(rows[2]!, 'myrcene')).toBeNull()
+  })
+  it('groups by leading terpene, most common first', () => {
+    expect(leadCounts(rows).map(({ id, count }) => [id, count])).toEqual([
+      ['myrcene', 2],
+      ['limonene', 1],
+      ['pinene', 1],
+    ])
+    expect(ids({ sort: 'lead' })).toEqual(['blue', 'cloud', 'amber', 'dune'])
+  })
+  it('survives a round trip through the address', () => {
+    const filters: StrainFilters = {
+      ...NO_FILTERS,
+      q: 'og kush',
+      has: 'any-pinene',
+      aroma: 'described-fuel',
+      sort: 'share',
+    }
+    expect(parseFilters(new URLSearchParams(filtersToQuery(filters)))).toEqual(filters)
+    expect(filtersToQuery(NO_FILTERS)).toBe('')
+    expect(parseFilters(new URLSearchParams('sort=nonsense')).sort).toBe('name')
+  })
+  it('offers only choices that match something', () => {
+    const all = strains.map((entry) => toRow(entry, terpenes))
+    const options = filterOptions(all)
+    for (const [key, list] of [
+      ['has', options.has],
+      ['aroma', options.aroma],
+      ['type', options.type],
+    ] as const) {
+      for (const { value } of list) {
+        expect(filterRows(all, { ...NO_FILTERS, [key]: value }).length, `${key}=${value}`).toBeGreaterThan(0)
+      }
+    }
+  })
+})

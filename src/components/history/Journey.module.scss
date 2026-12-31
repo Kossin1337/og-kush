@@ -1,0 +1,454 @@
+@use '../../styles/tokens' as *;
+
+/* $limegreen minus $leaf. Drawn in this colour and blended by difference over $limegreen, a shape comes out
+   exactly $leaf, and where two shapes cross they cancel to $limegreen. That is how the date stays readable
+   while land passes under it. */
+$ink: rgb(39, 146, 20);
+
+.journey {
+  position: relative;
+  background: $limegreen;
+
+  @include from($bp-md) {
+    display: grid;
+    grid-template: auto auto auto / minmax(0, 1fr);
+  }
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 42svh;
+  overflow: hidden;
+  background: $limegreen;
+  isolation: isolate;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @include from($bp-md) {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    z-index: 0;
+    height: 100svh;
+  }
+}
+
+.ink {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: #000;
+  fill: $ink;
+  mix-blend-mode: difference;
+}
+
+.grid {
+  fill: none;
+  stroke: rgba($ink, 0.2);
+  stroke-width: calc(1px * var(--inv));
+  mix-blend-mode: difference;
+}
+
+.when {
+  position: absolute;
+  top: 1rem;
+  left: var(--gutter);
+  width: calc(100vw - 2 * var(--gutter));
+  max-width: none;
+  margin: 0;
+  color: $ink;
+  font-family: var(--font-display);
+  font-size: min(2.6rem, calc((100vw - 2 * var(--gutter)) / var(--letters) / 0.88));
+  font-weight: 900;
+  font-stretch: 130%;
+  line-height: 0.95;
+  text-wrap: balance;
+  mix-blend-mode: difference;
+
+  @include from($bp-md) {
+    --room: calc(100vw - min(46vw, 41rem) - 5.5rem);
+
+    top: 2.25rem;
+    left: calc(min(46vw, 41rem) + 2.5rem);
+    width: var(--room);
+    font-size: min(7.5rem, calc(var(--room) / var(--letters) / 0.88));
+  }
+}
+
+.key {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.25rem;
+  background: $trichome;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  @include from($bp-md) {
+    right: 1.5rem;
+    bottom: 6rem;
+    font-size: 0.95rem;
+  }
+}
+
+.pin {
+  fill: $trichome;
+  stroke: $leaf;
+  stroke-width: 1.5px;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    fill 0.3s;
+
+  &[data-state='later'] {
+    transform: scale(0);
+  }
+
+  &[data-state='here'] {
+    fill: $pistil;
+    stroke: $trichome;
+    stroke-width: 1.25px;
+    transform: scale(1.6);
+    transition-delay: 0.5s;
+  }
+}
+
+.ring {
+  fill: none;
+  stroke: $pistil;
+  stroke-width: 3px;
+  animation: land 0.6s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.spot {
+  fill: $pistil;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+
+.opening {
+  position: relative;
+  padding: 7.5rem var(--gutter) 1.5rem;
+
+  p {
+    max-width: 21rem;
+    margin: 1.25rem 0;
+    font-size: 1.2rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.6rem 0;
+    font-weight: 650;
+  }
+
+  @include from($bp-md) {
+    z-index: 1;
+    grid-area: 1 / 1;
+    min-height: 118svh;
+    padding-top: 8rem;
+
+    p {
+      max-width: min(21rem, 24vw);
+    }
+  }
+}
+
+.eras {
+  position: relative;
+
+  @include from($bp-md) {
+    z-index: 1;
+    grid-area: 2 / 1;
+    width: min(46vw, 41rem);
+    padding-bottom: 30svh;
+  }
+}
+
+.era {
+  scroll-margin-top: 42svh;
+
+  @include from($bp-md) {
+    scroll-margin-top: 0;
+
+    & + & {
+      margin-top: 55svh;
+    }
+  }
+}
+
+.title {
+  margin: 0;
+  padding: 2.25rem var(--gutter) 2rem;
+  background: $leaf;
+  color: $limegreen;
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+
+  @include from($bp-md) {
+    padding: 4rem 2.5rem 3rem var(--gutter);
+  }
+}
+
+.events {
+  margin: 0;
+  padding: 1rem var(--gutter) 2rem;
+  background: $trichome;
+  list-style: none;
+
+  @include from($bp-md) {
+    padding-right: 2.5rem;
+  }
+
+  > li {
+    position: relative;
+    padding: 1.75rem 0 1.75rem 1.75rem;
+
+    /* The line of time, and this event's place on it. */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 5px;
+      width: 2px;
+      background: rgba($leaf, 0.25);
+    }
+
+    &:first-child::before {
+      top: 2.4rem;
+    }
+
+    &:last-child::before {
+      bottom: calc(100% - 2.4rem);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2.1rem;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border: 2px solid $leaf;
+      border-radius: 50%;
+      background: $trichome;
+      transition:
+        background 0.25s,
+        transform 0.25s;
+    }
+
+    &[data-passed]::after {
+      background: $leaf;
+    }
+
+    &[data-active]::after {
+      background: $pistil;
+      transform: scale(1.5);
+    }
+  }
+
+  h3 {
+    margin: 0.15rem 0 0.5rem;
+    font-size: 1.35rem;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+}
+
+.date {
+  font-weight: 650;
+}
+
+.place {
+  font-size: 0.95rem;
+}
+
+.strains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.5rem;
+    background: $mist;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      background: $limegreen;
+    }
+  }
+}
+
+.sources {
+  font-size: 0.95rem;
+
+  summary {
+    min-height: 2.75rem;
+    padding: 0.6rem 0;
+    cursor: pointer;
+  }
+
+  ul {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.rail {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: $leaf;
+  color: $mist;
+
+  ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-color: $limegreen;
+      outline-offset: -4px;
+    }
+  }
+
+  /* How far the reader is through each era. */
+  li::before,
+  i {
+    content: '';
+    position: absolute;
+    inset: 0 1px auto;
+    height: 5px;
+    background: rgba($mist, 0.25);
+  }
+
+  i {
+    background: $limegreen;
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  [data-active] a {
+    color: $limegreen;
+  }
+
+  @include from($bp-lg) {
+    grid-row: 3;
+
+    li + li {
+      border-left: 1px solid rgba($mist, 0.3);
+    }
+
+    a {
+      height: 4.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+
+      &:hover {
+        color: $limegreen;
+      }
+    }
+  }
+}
+
+/* Too narrow for seven names: name only the era in view, across the whole strip. */
+@media (max-width: calc($bp-lg - 0.02rem)) {
+  .rail {
+    li {
+      position: static;
+    }
+
+    ol {
+      position: relative;
+      gap: 2px;
+    }
+
+    a {
+      flex: 1;
+      position: relative;
+    }
+
+    li::before,
+    i {
+      position: static;
+      display: block;
+    }
+
+    i {
+      margin-top: -5px;
+    }
+
+    li span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    [data-active] a {
+      position: static;
+    }
+
+    [data-active] span {
+      inset: 5px var(--gutter) 0;
+      display: flex;
+      align-items: center;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      pointer-events: none;
+    }
+  }
+}

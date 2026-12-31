@@ -1,24 +1,37 @@
-import type { Lineage, LineageEdge, LineageNode } from './types'
+import type { Confidence, LineageEdge, LineageNode } from './types'
 
-export interface Relative {
-  node: LineageNode
-  edge: LineageEdge
+/** The least a family tree needs. The full Lineage fits it, and so does the slim copy sent to the browser. */
+export interface TreeNode {
+  id: string
+  name: string
+  kind: LineageNode['kind']
+  confidence: Confidence
+}
+export type TreeEdge = Pick<LineageEdge, 'parent' | 'child' | 'confidence'>
+export interface Tree<N extends TreeNode = TreeNode, E extends TreeEdge = TreeEdge> {
+  nodes: N[]
+  edges: E[]
 }
 
-function relatives(lineage: Lineage, id: string, from: 'parent' | 'child'): Relative[] {
+export interface Relative<N extends TreeNode = LineageNode, E extends TreeEdge = LineageEdge> {
+  node: N
+  edge: E
+}
+
+function relatives<N extends TreeNode, E extends TreeEdge>(tree: Tree<N, E>, id: string, from: 'parent' | 'child'): Relative<N, E>[] {
   const to = from === 'parent' ? 'child' : 'parent'
-  return lineage.edges.flatMap((edge) => {
+  return tree.edges.flatMap((edge) => {
     if (edge[from] !== id) return []
-    const node = lineage.nodes.find((n) => n.id === edge[to])
+    const node = tree.nodes.find((n) => n.id === edge[to])
     return node ? [{ node, edge }] : []
   })
 }
 
-export const parentsOf = (lineage: Lineage, id: string) => relatives(lineage, id, 'child')
-export const childrenOf = (lineage: Lineage, id: string) => relatives(lineage, id, 'parent')
+export const parentsOf = <N extends TreeNode, E extends TreeEdge>(lineage: Tree<N, E>, id: string) => relatives(lineage, id, 'child')
+export const childrenOf = <N extends TreeNode, E extends TreeEdge>(lineage: Tree<N, E>, id: string) => relatives(lineage, id, 'parent')
 
 /** Every ancestor id, nearest first. Safe on cyclic data. */
-export function ancestorsOf(lineage: Lineage, id: string): string[] {
+export function ancestorsOf(lineage: Tree, id: string): string[] {
   const seen = new Set<string>([id])
   const queue = [id]
   const found: string[] = []

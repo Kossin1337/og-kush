@@ -1,0 +1,30 @@
+@use '../../styles/tokens' as *;
+
+.cites a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0.35rem 0 0;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.35rem;
+  background: $mist;
+  color: $leaf;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: $leaf;
+    color: $trichome;
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

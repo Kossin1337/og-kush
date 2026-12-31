@@ -1,0 +1,209 @@
+@use '../../styles/tokens' as *;
+
+.intro {
+  padding: 8rem var(--gutter) 3rem;
+  background: $limegreen;
+
+  p {
+    max-width: 54ch;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+}
+
+.body {
+  padding: 0 var(--gutter) 3rem;
+
+  > section {
+    padding: 2.75rem 0;
+    scroll-margin-top: 4rem;
+
+    & + section {
+      border-top: 2px solid $leaf;
+    }
+
+    @include from($bp-lg) {
+      display: grid;
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: 0 3.5rem;
+    }
+
+    > h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+      line-height: 1.12;
+
+      @include from($bp-lg) {
+        position: sticky;
+        top: 6rem;
+        align-self: start;
+      }
+    }
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+  }
+}
+
+.lead {
+  max-width: 36ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.tableWrap {
+  margin: 1.75rem 0 0.75rem;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    padding-bottom: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-top: 2px solid $leaf;
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  thead th {
+    border-top: 0;
+    font-size: clamp(0.8rem, 2.6vw, 0.95rem);
+    line-height: 1.25;
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  td {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 3.4vw, 1.4rem);
+    font-weight: 850;
+
+    &[data-zero] {
+      color: rgba($leaf, 0.72);
+      font-weight: 400;
+    }
+  }
+}
+
+.small {
+  font-size: 0.95rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  @include from($bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+
+    &::before {
+      margin-right: 0.5rem;
+      content: counter(step);
+      counter-increment: step;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    font-weight: 650;
+  }
+}
+
+.rules {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.8rem 0;
+    border-top: 1px solid rgba($leaf, 0.25);
+    font-size: 1.12rem;
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+.corrections {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba($leaf, 0.3);
+  }
+
+  h3 {
+    margin-bottom: 0.6rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.6rem 2.5rem;
+    margin: 0 0 0.6rem;
+
+    @include from($bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+  }
+}

@@ -1,0 +1,30 @@
+@use '../../styles/tokens' as *;
+
+.picker {
+  width: 100%;
+  max-width: 20rem;
+
+  label {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid $leaf;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: $leaf;
+    font-weight: 400;
+  }
+
+  button {
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+    color: $leaf;
+  }
+}

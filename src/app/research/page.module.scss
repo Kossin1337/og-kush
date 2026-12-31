@@ -1,32 +1,12 @@
 @use '../../styles/tokens' as *;
 
-.group {
-  margin-bottom: 3.5rem;
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    padding: 1.25rem 0;
-    border-top: 1px solid rgba($leaf, 0.2);
-    scroll-margin-top: 1rem;
-
-    &:target {
-      background: $mist;
-      box-shadow: 0 0 0 1rem $mist;
-    }
-  }
-
-  h3 {
-    max-width: 60ch;
-    font-stretch: 100%;
-    line-height: 1.25;
-  }
+.intro {
+  padding: 8rem var(--gutter) 2rem;
+  background: $limegreen;
 
   p {
-    margin: 0 0 0.4rem;
+    max-width: 62ch;
+    margin: 0;
+    font-size: 1.2rem;
   }
 }

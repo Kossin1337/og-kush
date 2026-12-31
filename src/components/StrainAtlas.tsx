@@ -1,150 +1,189 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { useState } from 'react'
-import { ancestorsOf, childrenOf, parentsOf, type Relative } from '@/lib/lineage'
-import type { Confidence, Lineage } from '@/lib/types'
+import { useMemo, useState, type ReactNode } from 'react'
+import type { TimelineEra } from '@/lib/eras'
+import { shortName, type GraphLayout } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
+import AtlasMap from './history/AtlasMap'
+import { CONFIDENCE_LABEL } from './history/confidence'
+import FamilyGraph from './history/FamilyGraph'
+import FamilyView from './history/FamilyView'
+import Journey from './history/Journey'
+import PathFinder from './history/PathFinder'
+import type { SlimLineage, StrainDetail } from './history/slim'
+import StrainPicker from './history/StrainPicker'
+import TextTree from './history/TextTree'
+import { useDetail } from './history/useDetail'
+import { showSection, strainHref, useStrain } from './history/useStrain'
 import SourceList from './SourceList'
 import styles from './StrainAtlas.module.scss'
 
 interface Props {
-  lineage: Lineage
-  land: string
+  lineage: SlimLineage
+  /** Story and sources of the strain in the address. */
+  firstDetail: StrainDetail
+  eras: TimelineEra[]
+  layout: GraphLayout
   points: MapPoint[]
+  places: MapPoint[]
   /** Ids that have their own strain page. */
   profiled: string[]
+  children: ReactNode
 }
 
-const CONFIDENCE_LABEL: Record<Confidence, string> = {
-  documented: 'documented',
-  'widely-reported': 'widely reported',
-  disputed: 'disputed',
-}
+const UNDATED = 'undated'
 
-/** A gentle arc between two map points. */
-const arc = (a: { x: number; y: number }, b: { x: number; y: number }) => {
-  const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.25
-  return `M${a.x},${a.y} Q${(a.x + b.x) / 2},${(a.y + b.y) / 2 - lift} ${b.x},${b.y}`
-}
+export default function StrainAtlas({ lineage, firstDetail, eras, layout, points, places, profiled, children }: Props) {
+  const ids = useMemo(() => lineage.nodes.map(({ id }) => id), [lineage])
+  const [selectedId, select] = useStrain(ids)
+  const [filter, setFilter] = useState<string | null>(null)
+  const [path, setPath] = useState<Set<string> | null>(null)
+  const located = useMemo(() => new Set(points.map(({ id }) => id)), [points])
 
-export default function StrainAtlas({ lineage, land, points, profiled }: Props) {
-  const requested = useSearchParams().get('strain')
-  const initial = lineage.nodes.find(({ id }) => id === requested) ?? lineage.nodes.find(({ id }) => id === 'og-kush')
-  const [selectedId, setSelectedId] = useState(initial?.id ?? lineage.nodes[0]?.id ?? '')
-  const reduceMotion = useReducedMotion()
+  const detail = useDetail(selectedId, firstDetail)
+
+  const inFilter = (by: string | null) =>
+    lineage.nodes.filter(({ eras: own }) => by === null || (by === UNDATED ? own.length === 0 : own.includes(by)))
+  const allowed = new Set(inFilter(filter).map(({ id }) => id))
+  const offMap = lineage.nodes.filter(({ id }) => allowed.has(id) && !located.has(id))
+
+  const choose = (id: string) => {
+    setPath(null)
+    if (id !== selectedId) select(id)
+  }
 
   const selected = lineage.nodes.find(({ id }) => id === selectedId)
   if (!selected) return <p>No lineage data yet.</p>
 
-  const ancestors = ancestorsOf(lineage, selectedId)
-  const inTree = new Set([selectedId, ...ancestors])
-  const pointOf = new Map(points.map((point) => [point.id, point]))
-  const routes = lineage.edges.flatMap((edge) => {
-    const from = pointOf.get(edge.parent)
-    const to = pointOf.get(edge.child)
-    const visible = from && to && inTree.has(edge.parent) && inTree.has(edge.child)
-    return visible && (from.x !== to.x || from.y !== to.y) ? [{ edge, d: arc(from, to) }] : []
-  })
-  const parents = parentsOf(lineage, selectedId)
-  const children = childrenOf(lineage, selectedId)
-
-  const relativeButtons = (title: string, items: Relative[], empty: string) => (
-    <div className={styles.branch}>
-      <h3>{title}</h3>
-      {items.length === 0 && <p>{empty}</p>}
-      <ul>
-        {items.map(({ node, edge }) => (
-          <li key={node.id}>
-            <button type="button" className={styles[edge.confidence]} onClick={() => setSelectedId(node.id)}>
-              {node.name}
-              <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+  const filters = [
+    { id: null, name: 'All eras' },
+    ...eras.map(({ id, name }) => ({ id, name })),
+    { id: UNDATED, name: 'No known date' },
+  ].map((item) => ({ ...item, count: inFilter(item.id).length }))
 
   return (
     <>
-      <label className={styles.picker}>
-        Strain
-        <select value={selectedId} onChange={(event) => setSelectedId(event.target.value)}>
-          {(['landrace', 'cultivar'] as const).map((kind) => (
-            <optgroup key={kind} label={kind === 'landrace' ? 'Landraces' : 'Cultivars'}>
-              {lineage.nodes
-                .filter((node) => node.kind === kind)
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-      <svg className={styles.map} viewBox="0 0 1000 480" role="img" aria-label={`World map showing the origins of ${selected.name} and its ancestors`}>
-        <path className={styles.land} d={land} />
-        {routes.map(({ edge, d }) => (
-          <motion.path
-            key={`${selectedId}-${edge.parent}-${edge.child}`}
-            className={edge.confidence === 'disputed' ? styles.routeDisputed : styles.route}
-            d={d}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          />
-        ))}
-        {points.map(({ id, x, y }) => (
-          <circle
-            key={id}
-            className={id === selectedId ? styles.current : inTree.has(id) ? styles.ancestor : styles.point}
-            cx={x}
-            cy={y}
-            r={id === selectedId ? 9 : inTree.has(id) ? 6 : 4}
-            onClick={() => setSelectedId(id)}
-          >
-            <title>{lineage.nodes.find((node) => node.id === id)?.name}</title>
-          </circle>
-        ))}
-      </svg>
-      <p className={styles.key}>
-        {points.some(({ id }) => id === selectedId) && `The orange pin is ${selected.name}. `}Green pins are its ancestors. Dashed lines are disputed links. Strains without a
-        known place appear only in the family tree below.
-      </p>
-      <div className={styles.tree}>
-        {relativeButtons('Parents', parents, selected.kind === 'landrace' ? 'A landrace: no recorded cross.' : 'No sourced parents.')}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.article
-            key={selectedId}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          >
-            <h2>{selected.name}</h2>
-            <p>
-              {selected.origin
-                ? [selected.origin.place, selected.origin.country].filter(Boolean).join(', ')
-                : 'Exact place unknown, so it has no pin on the map'}
-              {selected.era && <><br />{selected.era}</>}
-              {selected.breeder && <><br />{selected.breeder}</>}
-            </p>
-            {selected.story && <p>{selected.story}</p>}
-            {profiled.includes(selectedId) && (
+      <Journey eras={eras} lineage={lineage} points={points} places={places} onSelect={choose}>
+        {children}
+      </Journey>
+
+      <section id="atlas" className={styles.atlas} aria-labelledby="atlas-title">
+        <div className={styles.head}>
+          <h2 id="atlas-title">Every strain on the map</h2>
+          <StrainPicker label="Strain" nodes={lineage.nodes} value={selectedId} onChange={choose} />
+        </div>
+        <fieldset className={styles.filters}>
+          <legend>Show strains named in an era, or dated to it</legend>
+          <div>
+            {filters
+              .filter(({ count }) => count > 0)
+              .map(({ id, name, count }) => (
+                <label key={name}>
+                  <input type="radio" name="era" checked={filter === id} onChange={() => setFilter(id)} />
+                  <span>
+                    {name} <b>{count}</b>
+                  </span>
+                </label>
+              ))}
+          </div>
+        </fieldset>
+        <div className={styles.split}>
+          <div className={styles.map}>
+            <AtlasMap lineage={lineage} points={points} selectedId={selectedId} onSelect={choose} allowed={allowed} />
+          </div>
+          <article className={styles.detail} aria-live="polite">
+            <h3>{selected.name}</h3>
+            <dl>
+              <dt>Place</dt>
+              <dd>{[selected.place, selected.country].filter(Boolean).join(', ') || 'Unknown, so it has no pin'}</dd>
+              <dt>Date</dt>
+              <dd>{selected.era ?? 'Unknown'}</dd>
+              {typeof detail !== 'string' && detail.breeder && (
+                <>
+                  <dt>Credited to</dt>
+                  <dd>{detail.breeder}</dd>
+                </>
+              )}
+              <dt>Origin story</dt>
+              <dd>{CONFIDENCE_LABEL[selected.confidence]}</dd>
+            </dl>
+            {typeof detail !== 'string' && detail.story && <p>{detail.story}</p>}
+            {detail === 'loading' && <p>Loading its story and sources</p>}
+            {detail === 'failed' && (
               <p>
-                <Link href={`/strains/${selectedId}`}>See the terpenes in {selected.name}</Link>
+                Its story and sources could not be loaded. <a href={strainHref(selectedId)}>Reload the page to try again</a>
               </p>
             )}
-            <SourceList sources={selected.sources} />
-          </motion.article>
-        </AnimatePresence>
-        {relativeButtons('Offspring', children, 'No sourced offspring.')}
-      </div>
+            <p className={styles.links}>
+              <a
+                href="#family"
+                onClick={(event) => {
+                  event.preventDefault()
+                  showSection('family')
+                }}
+              >
+                See its family tree
+              </a>
+              {profiled.includes(selectedId) && <Link href={`/strains/${selectedId}`}>See the terpenes in {shortName(selected.name)}</Link>}
+            </p>
+            {typeof detail !== 'string' && <SourceList sources={detail.sources} />}
+          </article>
+        </div>
+        <div className={styles.below}>
+          <p>
+            The orange pin is {shortName(selected.name)}, and bright green pins are its ancestors. Lines run from parent to
+            offspring; dashed lines are disputed. A number is a group of strains: open it to see them. Hold Ctrl or Cmd while
+            scrolling to zoom.
+          </p>
+          {offMap.length > 0 && (
+            <details>
+              <summary>
+                {offMap.length} {offMap.length === 1 ? 'strain has' : 'strains have'} no place that a source supports
+              </summary>
+              <ul>
+                {offMap.map(({ id, name }) => (
+                  <li key={id}>
+                    <button type="button" aria-pressed={id === selectedId} onClick={() => choose(id)}>
+                      {shortName(name)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      </section>
+
+      <section id="family" className={styles.family} aria-labelledby="family-title">
+        <div className={styles.head}>
+          <div>
+            <h2 id="family-title">Every cross in one tree</h2>
+            <p>
+              Choose a strain to trace where it came from and what it led to. Much of this history was passed on by word of
+              mouth, so each link says how well it is supported.
+            </p>
+          </div>
+          <StrainPicker label="Strain" nodes={lineage.nodes} value={selectedId} onChange={choose} />
+        </div>
+        <ul className={styles.legend}>
+          <li data-line="documented">Documented by the breeder</li>
+          <li data-line="widely-reported">Widely reported</li>
+          <li data-line="disputed">Disputed</li>
+          <li data-mark="landrace">Landrace</li>
+          <li data-mark="cultivar">Cultivar</li>
+          <li data-mark="hollow">Hollow mark: origin story disputed</li>
+        </ul>
+        <div id="family-tree">
+          <FamilyGraph lineage={lineage} layout={layout} selectedId={selectedId} onSelect={choose} path={path} />
+        </div>
+        <div className={styles.close}>
+          <FamilyView lineage={lineage} selected={selected} detail={detail} onSelect={choose} />
+        </div>
+      </section>
+
+      <PathFinder lineage={lineage} selectedId={selectedId} onSelect={choose} onShow={setPath} />
+      <TextTree lineage={lineage} />
     </>
   )
 }

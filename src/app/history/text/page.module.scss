@@ -1,0 +1,25 @@
+@use '../../../styles/tokens' as *;
+
+.list {
+  display: grid;
+  gap: 2.25rem 3rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+  }
+
+  > li {
+    min-width: 0;
+    scroll-margin-top: 1rem;
+    /* A long list: entries are drawn as they are scrolled to. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 20rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+}

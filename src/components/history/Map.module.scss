@@ -1,0 +1,68 @@
+@use '../../styles/tokens' as *;
+
+/* Shared by the journey map and the strain map. Everything inside is sized with --inv (1 / zoom),
+   so pins, lines and labels keep their size on screen while the land grows. */
+
+.land {
+  fill: $leaf;
+}
+
+.grid {
+  fill: none;
+  stroke: rgba($trichome, 0.16);
+  stroke-width: calc(1px * var(--inv));
+}
+
+.anchor {
+  transform: translate(var(--x), var(--y)) scale(var(--inv));
+}
+
+.route,
+.routeFaint {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.casing {
+  stroke: $leaf;
+  stroke-width: calc(6px * var(--inv));
+}
+
+.line {
+  stroke: $trichome;
+  stroke-width: calc(2.75px * var(--inv));
+}
+
+[data-disputed] {
+  .line {
+    stroke-dasharray: calc(7px * var(--inv)) calc(7px * var(--inv));
+    stroke-linecap: butt;
+  }
+}
+
+.routeFaint {
+  .casing {
+    stroke-width: calc(3.5px * var(--inv));
+  }
+
+  .line {
+    stroke: $limegreen;
+    stroke-width: calc(1.5px * var(--inv));
+  }
+}
+
+.tag {
+  fill: $trichome;
+  stroke: $leaf;
+  stroke-width: 1.5px;
+}
+
+.tagText {
+  fill: $leaf;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tagTitle {
+  font-weight: 700;
+}

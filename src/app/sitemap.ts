@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { papers, strains, terpenes } from '@/lib/data'
 import { SITE_URL } from '@/lib/site'
 
-const SECTIONS = ['', '/strains', '/compare', '/terpenes', '/history', '/research', '/learn', '/methodology']
+const SECTIONS = ['', '/strains', '/compare', '/terpenes', '/history', '/history/text', '/research', '/learn', '/methodology']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

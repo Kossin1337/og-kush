@@ -1,53 +1,45 @@
 import type { Metadata } from 'next'
-import { VERIFICATION_LABEL } from '@/components/SourceList'
-import { EVIDENCE_LABEL, EVIDENCE_ORDER, papers } from '@/lib/data'
-import page from '@/styles/page.module.scss'
+import Link from 'next/link'
+import PaperLibrary from '@/components/research/PaperLibrary'
+import { EVIDENCE_LABEL, EVIDENCE_ORDER, papers, terpenes } from '@/lib/data'
+import { toLibraryEntry } from '@/lib/paperFilters'
 import styles from './page.module.scss'
 
 export const metadata: Metadata = {
-  title: 'Research',
-  description: 'The papers behind this site, grouped by strength of evidence, with their limitations.',
+  title: 'Research library',
+  description:
+    'Search the cannabis terpene studies behind this site by study type, terpene and year, including null results and safety findings.',
 }
 
-export default function ResearchPage() {
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+export default async function ResearchPage({ searchParams }: Props) {
+  // Reading the query here renders the filtered list on the server, so shared links work without JavaScript.
+  await searchParams
+  const entries = papers.map(toLibraryEntry)
+  const unread = papers.filter(({ verification }) => verification !== 'full-text').length
+
   return (
     <>
-      <header className={page.intro}>
-        <h1>Research</h1>
-        <p>{papers.length} papers, grouped by study type. Each entry says what was found and what the study cannot tell you.</p>
+      <header className={styles.intro}>
+        <h1>Research library</h1>
+        <p>
+          What each study found and what it cannot tell you. Findings of no effect and safety warnings get the same
+          space as good news.{' '}
+          {unread > 0 && (
+            <>
+              {unread === papers.length ? 'None' : `${papers.length - unread}`} of these {papers.length} papers{' '}
+              {papers.length - unread === 1 ? 'has' : 'have'} been read in full yet.{' '}
+              <Link href="/methodology">See how we check them</Link>.
+            </>
+          )}
+        </p>
       </header>
-      <div className={page.body}>
-        {EVIDENCE_ORDER.map((level) => {
-          const group = papers
-            .filter((paper) => paper.evidenceLevel === level)
-            .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-          if (group.length === 0) return null
-          return (
-            <section key={level} className={styles.group}>
-              <h2>{EVIDENCE_LABEL[level]}</h2>
-              <ul>
-                {group.map((paper) => (
-                  <li key={paper.id} id={paper.id}>
-                    <h3>{paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}</h3>
-                    <p className={page.muted}>
-                      {[
-                        Array.isArray(paper.authors) ? paper.authors.join(', ') : paper.authors,
-                        paper.journal,
-                        paper.year,
-                      ]
-                        .filter(Boolean)
-                        .join('. ')}
-                    </p>
-                    <p>{paper.finding}</p>
-                    {paper.limitations && <p>Limits: {paper.limitations}</p>}
-                    <p className={page.muted}>Source status: {VERIFICATION_LABEL[paper.verification]}.</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        })}
-      </div>
+      <PaperLibrary
+        entries={entries}
+        types={EVIDENCE_ORDER.map((id) => ({ id, label: EVIDENCE_LABEL[id] }))}
+        terpenes={terpenes.map(({ id, name }) => ({ id, label: name })).sort((a, b) => a.label.localeCompare(b.label))}
+      />
     </>
   )
 }

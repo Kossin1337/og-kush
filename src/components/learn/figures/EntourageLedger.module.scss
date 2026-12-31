@@ -1,0 +1,86 @@
+@use '../../../styles/tokens' as *;
+@use './figure' as *;
+
+.ledger {
+  @include panel;
+}
+
+.intro {
+  margin: 0 0 1.25rem;
+}
+
+.views {
+  @include segmented;
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2.5rem;
+  max-width: none;
+  margin: 1.75rem 0 1.25rem;
+
+  span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  strong {
+    min-width: 0.7em;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+}
+
+.row {
+  overflow: hidden;
+  border-top: 2px solid $leaf;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 0.75rem;
+  }
+
+  h4 {
+    margin: 0 0 0.25rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 0.6rem;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($leaf, 0.75);
+  }
+}
+
+.cells {
+  display: grid;
+  gap: 1.1rem 2rem;
+  padding-bottom: 1.4rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.note {
+  @include note;
+}

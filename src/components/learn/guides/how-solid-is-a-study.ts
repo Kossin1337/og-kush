@@ -1,0 +1,144 @@
+import type { Guide } from '../types'
+
+export const howSolidIsAStudy: Guide = {
+  slug: 'how-solid-is-a-study',
+  title: 'How solid is this study?',
+  question: 'What should you ask before believing a headline?',
+  answer: [
+    { note: 'Ask who was studied, how many, compared with what, whether something else could explain it, who paid, and whether anyone else found the same.' },
+  ],
+  sections: [
+    {
+      heading: 'Who was studied?',
+      blocks: [
+        { type: 'figure', id: 'evidence-ladder' },
+        {
+          type: 'text',
+          items: [
+            {
+              text: 'Alpha-pinene shows why this matters. In mice with drug-induced memory loss, it improved performance in a maze.',
+              cites: ['lee-2017-pinene-memory-mice'],
+            },
+            {
+              text: 'In 19 healthy adults given THC, it did not protect memory.',
+              cites: ['pinene-thc-2025-memory'],
+            },
+          ],
+        },
+      ],
+    },
+    { heading: 'How many people?', blocks: [{ type: 'figure', id: 'chance-simulator' }] },
+    {
+      heading: 'Compared with what?',
+      blocks: [
+        {
+          type: 'text',
+          items: [
+            {
+              text: 'A sleep trial gave 125 people CBD plus terpenes, or placebo. Nobody got CBD alone, so the small gain cannot be credited to the terpenes.',
+              cites: ['wang-2025-cbd-terpenes-sleep'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Could something else explain it?',
+      blocks: [
+        {
+          type: 'text',
+          items: [
+            {
+              text: 'A long-running study found that people who began using cannabis heavily as teenagers scored about 8 IQ points lower at 38 than in childhood.',
+              cites: ['meier-2012-iq'],
+            },
+            {
+              text: 'Twin studies complicate that. Teenage users lost ground on verbal scores, but no more than their twin who did not use cannabis, which points to family background. That does not show heavy teenage use is safe.',
+              cites: ['jackson-2016-twins-iq'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Did the main measure move?',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            {
+              text: 'Limonene lowered “anxious” and “paranoid” ratings after THC, but the difference on a standard anxiety scale was not significant (p = 0.08).',
+              cites: ['spindle-2024-limonene-thc'],
+            },
+            {
+              text: 'Beta-caryophyllene moved a food-addiction score by 1.5 points against 0.7 for placebo, a borderline result. Appetite, body composition and mental health did not differ.',
+              cites: ['alizadeh-2022-bcp-food-addiction'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Who paid?',
+      blocks: [
+        {
+          type: 'text',
+          items: [
+            { note: 'Funding does not make a result wrong. It is a reason to wait for a second team.' },
+          ],
+        },
+        {
+          type: 'list',
+          items: [
+            { text: 'The sleep trial was funded by a company in which several authors hold equity.', cites: ['wang-2025-cbd-terpenes-sleep'] },
+            {
+              text: 'One author of the lavender oil analysis is affiliated with the company Dr. Willmar Schwabe.',
+              cites: ['dold-2023-silexan-meta'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Did anyone else find the same?',
+      blocks: [
+        {
+          type: 'text',
+          items: [
+            {
+              text: 'One lab reported strong, selective binding of beta-caryophyllene to the CB2 receptor.',
+              cites: ['gertsch-2008-bcp-cb2'],
+            },
+            {
+              text: 'Two later papers found it weak or negligible.',
+              cites: ['finlay-2020-no-entourage', 'wiley-2024-minor-cannabinoids-terpenes'],
+            },
+            {
+              text: 'Reviews can clash too. One pooled eight trials and found that CBD reduced anxiety. A larger one, covering 54 trials of cannabinoids, found no benefit for anxiety.',
+              cites: ['han-2024-cbd-anxiety', 'wilson-2026-mental-health'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'What did the review collect?',
+      blocks: [
+        {
+          type: 'text',
+          items: [
+            {
+              text: 'A review inherits the quality of its studies. Pooled trials linked inhaled lavender to lower anxiety, but most of those trials had a high risk of bias.',
+              cites: ['donelli-2019-lavender-meta'],
+            },
+            {
+              text: 'And a careful review can still say nothing about people: one on the entourage effect covered 24 preclinical studies and no human trials.',
+              cites: ['donzelli-2026-entourage-sr'],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  next: ['entourage-effect', 'safety-signals'],
+}
