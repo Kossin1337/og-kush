@@ -1,0 +1,23 @@
+.stage {
+  position: relative;
+  container-type: size;
+}
+
+.form {
+  position: absolute;
+  inset: 0;
+}
+
+.still {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78cqmin;
+  height: 78cqmin;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s;
+
+  &[data-drawn] {
+    opacity: 0;
+  }
+}

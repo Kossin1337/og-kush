@@ -1,54 +1,20 @@
 @use '../../styles/tokens' as *;
 
-.intro {
-  padding: 6.5rem var(--gutter) 1.25rem;
-  background: $limegreen;
-
-  h1 {
-    margin: 0;
-  }
-
-  @include from($bp-md) {
-    padding-top: 7.5rem;
-  }
-}
-
-.key {
-  display: grid;
-  margin: 0;
-  padding: 0.25rem 1rem;
-  border-radius: 0.6rem;
-  background: $trichome;
-  font-size: 0.95rem;
-  line-height: 1.35;
-
-  > div {
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 0;
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  @include from($bp-md) {
-    > div {
-      grid-template-columns: 9rem minmax(0, 1fr);
-    }
-  }
-}
-
 .after {
   display: grid;
-  gap: 1rem 4rem;
-  padding: 3.5rem var(--gutter) 4.5rem;
+  gap: 1.5rem 4rem;
+  padding: 5rem var(--gutter) 6rem;
   background: $mist;
 
   h2 {
+    max-width: 10ch;
     margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  > p {
+    margin: 0;
+    font-size: 1.15rem;
   }
 
   p {
@@ -66,6 +32,6 @@
   }
 
   @include from($bp-lg) {
-    grid-template-columns: 1fr 1.2fr 1.6fr;
+    grid-template-columns: 1.3fr 1fr 1.6fr;
   }
 }

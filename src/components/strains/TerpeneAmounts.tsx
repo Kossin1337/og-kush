@@ -4,13 +4,30 @@ import { amountFormat, percentText, terpeneLabel, type Measurement } from '@/lib
 import { terpeneColor } from '@/lib/terpeneColors'
 import styles from './TerpeneAmounts.module.scss'
 
+/** For big numerals, where "under 1%" would not fit. */
+export const shortPercent = (share: number) => (share > 0 && share < 0.005 ? '<1%' : percentText(share))
+
 /** Unspecified pinene has no page of its own. */
 function TerpeneName({ id }: { id: string }) {
   const name = terpeneLabel(terpenes, id)
   return terpenes.some((t) => t.id === id) ? <Link href={`/terpenes/${id}`}>{name}</Link> : name
 }
 
-const list = (ids: string[]) => ids.map((id) => terpeneLabel(terpenes, id).toLowerCase()).join(', ')
+function Missing({ title, ids }: { title: string; ids: string[] }) {
+  if (ids.length === 0) return null
+  return (
+    <p className={styles.missing}>
+      <strong>{title}</strong>
+      {ids.map((id) =>
+        terpenes.some((t) => t.id === id) ? (
+          <TerpeneName key={id} id={id} />
+        ) : (
+          <span key={id}>{terpeneLabel(terpenes, id)}</span>
+        ),
+      )}
+    </p>
+  )
+}
 
 /** A table whose middle column is a bar chart on one shared scale. The thin line is the spread the source reports. */
 export function MeasuredAmounts({ data, name }: { data: Measurement; name: string }) {
@@ -53,20 +70,16 @@ export function MeasuredAmounts({ data, name }: { data: Measurement; name: strin
                 {format(value)}
                 {sd !== null && <small> ± {format(sd)}</small>}
               </td>
-              <td>{percentText(share)}</td>
+              <td>{shortPercent(share)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {(trace.length > 0 || absent.length > 0) && (
-        <p>
-          {trace.length > 0 && <>Tested for, but too little to count: {list(trace)}. </>}
-          {absent.length > 0 && <>Tested for and not found: {list(absent)}.</>}
-        </p>
-      )}
+      <Missing title="Tested for and not found:" ids={absent} />
+      <Missing title="Found, but too little to count:" ids={trace} />
       {hasSpread && (
-        <p>
-          The thin line on each bar is the spread the source reports, either side of the average. Where it is long, the
+        <p className={styles.key}>
+          The light line on each bar is the spread the source reports, either side of the average. Where it is long, the
           results differed a lot from each other.
         </p>
       )}
@@ -80,7 +93,7 @@ export function RankedOrder({ order }: { order: string[] }) {
     <ol className={styles.order}>
       {order.map((id) => (
         <li key={id}>
-          <span style={{ borderColor: terpeneColor(id) }} />
+          <span style={{ borderColor: terpeneColor(id) }} aria-hidden="true" />
           <strong>
             <TerpeneName id={id} />
           </strong>

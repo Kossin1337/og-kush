@@ -50,7 +50,7 @@ export interface CompareModel {
 
 export const FACT_ROWS = [
   'Data',
-  'Lab results',
+  'Samples',
   'Method',
   'Source status',
   'Shop label',
@@ -70,7 +70,7 @@ function facts(strain: Strain, measured: Measurement | null): Record<(typeof FAC
   )
   return {
     Data: measured ? `${BASIS_LABEL[measured.basis]}, ${measured.unit}` : ranked ? 'Order only' : 'None yet',
-    'Lab results': measured?.n?.toString() ?? (measured || ranked ? 'Not stated' : ''),
+    Samples: measured?.n?.toString() ?? '',
     Method: measured?.method ?? (measured || ranked ? 'Not stated' : ''),
     'Source status': checked ? VERIFICATION_LABEL[checked] : '',
     'Shop label': strain.type ?? 'None',

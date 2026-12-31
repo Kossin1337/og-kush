@@ -2,6 +2,7 @@ import { isSesquiterpene } from '@/components/three/terpeneMapping'
 import { describe, expect, it } from 'vitest'
 import { strains, terpenes } from '@/lib/data'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
+import { toCard } from '@/lib/strainCards'
 import {
   filterOptions,
   filterRows,
@@ -9,7 +10,9 @@ import {
   leadCounts,
   NO_FILTERS,
   parseFilters,
+  rowToCard,
   shareOf,
+  smellCounts,
   toRow,
   type StrainFilters,
 } from '@/lib/strainFilters'
@@ -199,7 +202,27 @@ describe('strain list', () => {
   ].map((entry) => toRow(entry, terpenes))
   const ids = (change: Partial<StrainFilters>) => filterRows(rows, { ...NO_FILTERS, ...change }).map(({ id }) => id)
 
-  it('sorts by name by default', () => expect(ids({})).toEqual(['amber', 'blue', 'cloud', 'dune']))
+  it('opens with the best measured strains', () => {
+    expect(ids({})).toEqual(['amber', 'blue', 'cloud', 'dune'])
+    const all = filterRows(
+      strains.map((entry) => toRow(entry, terpenes)),
+      NO_FILTERS,
+    )
+    const firstRanking = all.findIndex(({ kind }) => kind !== 'measured')
+    expect(all.slice(firstRanking).every(({ kind }) => kind !== 'measured')).toBe(true)
+  })
+  it('puts names that start with the query first', () => {
+    const named = [lab('sour cloud', BASE, null, { n: 30 }), ranked('cloud', ['myrcene'])].map((s) =>
+      toRow(s, terpenes),
+    )
+    expect(filterRows(named, { ...NO_FILTERS, q: 'cloud' }).map(({ id }) => id)).toEqual(['cloud', 'sour cloud'])
+  })
+  it('makes the same card as the rest of the site, and always shows the terpene asked for', () => {
+    for (const entry of strains) expect(rowToCard(toRow(entry, terpenes))).toEqual(toCard(entry, terpenes))
+    const row = toRow(lab('a', { myrcene: 5, limonene: 4, humulene: 3, linalool: 1 }), terpenes)
+    expect(rowToCard(row, 'linalool').top.map(({ id }) => id)).toEqual(['myrcene', 'limonene', 'linalool'])
+    expect(rowToCard(row, 'guaiol')).toEqual(rowToCard(row))
+  })
   it('filters by leading and by any terpene', () => {
     expect(ids({ lead: 'myrcene' })).toEqual(['blue', 'cloud'])
     expect(ids({ has: 'limonene' })).toEqual(['amber', 'blue', 'dune'])
@@ -207,8 +230,10 @@ describe('strain list', () => {
     expect(ids({ has: 'alpha-pinene' })).toEqual([])
   })
   it('keeps the smell of a strain apart from the smell of its terpenes', () => {
-    expect(ids({ aroma: 'described-fuel' })).toEqual(['cloud'])
-    expect(ids({ aroma: 'citrus' })).toEqual(['amber', 'blue', 'dune'])
+    expect(ids({ aroma: 'fuel' })).toEqual(['cloud'])
+    expect(ids({ aroma: 'citrus' })).toEqual([])
+    expect(ids({ aroma: 'terpene-citrus' })).toEqual(['amber', 'blue', 'dune'])
+    expect(smellCounts(rows)).toEqual([{ word: 'fuel', count: 1 }])
   })
   it('filters by data kind and label, including unlabelled strains', () => {
     expect(ids({ kind: 'ranking' })).toEqual(['cloud', 'dune'])
@@ -234,12 +259,13 @@ describe('strain list', () => {
       ...NO_FILTERS,
       q: 'og kush',
       has: 'any-pinene',
-      aroma: 'described-fuel',
+      aroma: 'terpene-citrus',
       sort: 'share',
+      view: 'list',
     }
     expect(parseFilters(new URLSearchParams(filtersToQuery(filters)))).toEqual(filters)
     expect(filtersToQuery(NO_FILTERS)).toBe('')
-    expect(parseFilters(new URLSearchParams('sort=nonsense')).sort).toBe('name')
+    expect(parseFilters(new URLSearchParams('sort=nonsense&view=x'))).toEqual(NO_FILTERS)
   })
   it('offers only choices that match something', () => {
     const all = strains.map((entry) => toRow(entry, terpenes))

@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
+import { terpeneColor } from '@/lib/terpeneColors'
 import type { Confidence, Lineage, LineageNode } from '@/lib/types'
 import styles from './FamilyTree.module.scss'
 
@@ -24,34 +26,52 @@ interface Props {
   node: LineageNode
   /** The strain's name on this site; lineage sources may use a longer one. */
   name: string
-  /** Ids that have a strain page; the others open on the history map. */
-  profiled: Set<string>
+  /** Leading terpene of every strain that has a page. The others open on the history map. */
+  leading: ReadonlyMap<string, string>
 }
 
 /** Parents with their own parents on the left, offspring on the right. The line style repeats the written confidence. */
-export default function FamilyTree({ lineage, node, name, profiled }: Props) {
+export default function FamilyTree({ lineage, node, name, leading }: Props) {
   const parents = sorted(parentsOf(lineage, node.id))
-  const children = sorted(childrenOf(lineage, node.id))
+  // Offspring with a page of their own come first, so what is left out has less to show.
+  const children = sorted(childrenOf(lineage, node.id)).sort(
+    (a, b) => Number(leading.has(b.node.id)) - Number(leading.has(a.node.id)),
+  )
   const hidden = children.length - MAX_CHILDREN
+
+  const picture = ({ id, name: title }: Pick<LineageNode, 'id' | 'name'>) => {
+    const lead = leading.get(id)
+    return lead === undefined ? (
+      <span className={styles.picture} data-plain="" aria-hidden="true">
+        {title.charAt(0)}
+      </span>
+    ) : (
+      <span className={styles.picture} style={{ '--lead': terpeneColor(lead) } as CSSProperties}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+        <img src={`/blooms/${id}.webp`} alt="" width={440} height={440} loading="lazy" />
+      </span>
+    )
+  }
 
   const branch = ({ node: relative, edge }: Relative, withParents: boolean) => {
     const grandparents = withParents ? sorted(parentsOf(lineage, relative.id)) : []
     return (
       <li key={relative.id} data-confidence={edge.confidence}>
-        <Link href={profiled.has(relative.id) ? `/strains/${relative.id}` : `/history?strain=${relative.id}#atlas`}>
-          {relative.name}
-        </Link>
-        <small>{CONFIDENCE[edge.confidence]}</small>
-        {grandparents.length > 0 && (
-          <small className={styles.from}>
-            from{' '}
-            {listed.format(
-              grandparents.map(({ node: g, edge: e }) =>
-                e.confidence === 'disputed' ? `${g.name} (disputed)` : g.name,
-              ),
-            )}
-          </small>
-        )}
+        {picture(relative)}
+        <div>
+          <Link href={leading.has(relative.id) ? `/strains/${relative.id}` : `/history?strain=${relative.id}#atlas`}>
+            {relative.name}
+          </Link>
+          <p>
+            {CONFIDENCE[edge.confidence]}
+            {grandparents.length > 0 &&
+              `, from ${listed.format(
+                grandparents.map(({ node: g, edge: e }) =>
+                  e.confidence === 'disputed' ? `${g.name} (disputed)` : g.name,
+                ),
+              )}`}
+          </p>
+        </div>
       </li>
     )
   }
@@ -66,7 +86,10 @@ export default function FamilyTree({ lineage, node, name, profiled }: Props) {
           <p>{node.kind === 'landrace' ? 'A landrace: no recorded cross.' : 'No sourced parents.'}</p>
         )}
       </div>
-      <p className={styles.self}>{name}</p>
+      <div className={styles.self}>
+        {picture(node)}
+        <strong>{name}</strong>
+      </div>
       <div className={styles.children}>
         <h3>Offspring</h3>
         {children.length > 0 ? (
@@ -75,7 +98,7 @@ export default function FamilyTree({ lineage, node, name, profiled }: Props) {
           <p>None in our data.</p>
         )}
         {hidden > 0 && (
-          <p>
+          <p className={styles.rest}>
             <Link href={`/history?strain=${node.id}#atlas`}>{hidden} more on the history page</Link>
           </p>
         )}

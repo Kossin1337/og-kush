@@ -1,23 +1,76 @@
 @use '../../styles/tokens' as *;
 
 .ideas {
-  ul {
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
   }
 
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 1rem;
-    padding: 0.6rem 0;
+  ul {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
   }
 
   a {
-    padding: 0.3rem 0;
-    font-size: 1.25rem;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 1.6rem 1.5rem;
+    border-radius: 1.75rem;
+    background: $mist;
+    text-decoration: none;
+    transition: background 0.25s;
+
+    &:hover {
+      background: $glow;
+
+      img:first-child {
+        transform: translateX(-9%) rotate(-10deg);
+      }
+
+      img:last-child {
+        transform: translateX(9%) rotate(10deg);
+      }
+    }
+  }
+
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  strong + span {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Two blooms that lean into each other. */
+.blooms {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 0.25rem;
+
+  img {
+    width: 58%;
+    height: auto;
+    margin: 0 -4%;
+    filter: drop-shadow(0 1rem 1rem rgba($leaf, 0.24));
+    transition: transform 0.6s $ease;
+
+    &:last-child {
+      margin-top: 8%;
+    }
   }
 }

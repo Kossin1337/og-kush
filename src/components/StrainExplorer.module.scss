@@ -1,100 +1,312 @@
 @use '../styles/tokens' as *;
 
-.search {
-  padding: 0 var(--gutter) 1.75rem;
-  background: $limegreen;
+@mixin hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
+@mixin word {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.015em;
+}
+
+.stage {
+  @include stage(62%, 36%, 78% 100%);
   display: grid;
-  gap: 1.25rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding: 5.25rem var(--gutter) 1.5rem;
+  overflow: hidden;
 
-  > div {
+  fieldset {
     min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) 27rem;
-    align-items: end;
-  }
-
-  label,
   legend {
     padding: 0;
     font-weight: 600;
   }
 
-  input {
-    display: block;
-    width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.7rem 1rem;
-    border: 2px solid $leaf;
-    border-radius: 0.6rem;
-    background: $trichome;
-    font-size: 1.35rem;
-
-    @include from($bp-md) {
-      max-width: 34rem;
-    }
-  }
-}
-
-.leads {
-  min-width: 0;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  border: 0;
-
-  // One swipeable line on phones, wrapped lines when there is room.
-  > div {
+  // One line to swipe on phones, wrapped lines when there is room.
+  fieldset > div {
     display: flex;
     gap: 0.4rem;
-    margin: 0.35rem calc(-1 * var(--gutter)) 0;
-    padding: 0.25rem var(--gutter);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.45rem var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
 
     @include from($bp-md) {
       flex-wrap: wrap;
+      margin: 0;
+      padding: 0.45rem 0;
       overflow: visible;
     }
   }
 
   button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 2.75rem;
-    padding: 0 0.95rem;
-    border: 2px solid transparent;
-    border-radius: 1.4rem;
-    background: $trichome;
-    font-weight: 600;
+    border: 0;
     cursor: pointer;
+  }
 
-    &:hover {
-      border-color: $leaf;
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 37rem);
+    align-items: end;
+    padding-top: 6rem;
+  }
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+
+  h1 {
+    margin: 0 0 0 -0.04em;
+    font-size: clamp(4.5rem, 24vw, 7rem);
+    line-height: 0.9;
+
+    @include from($bp-md) {
+      font-size: clamp(7rem, 13.5vw, 12.5rem);
     }
+  }
+}
 
-    &[aria-pressed='true'] {
-      background: $leaf;
-      color: $trichome;
+.search {
+  position: relative;
+  max-width: 40rem;
+
+  label {
+    @include hidden-text;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    width: 1.35rem;
+    fill: none;
+    stroke: $leaf;
+    stroke-linecap: round;
+    stroke-width: 2.6;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    height: 4rem;
+    padding: 0 1.5rem 0 3.75rem;
+    border: 0;
+    border-radius: 99rem;
+    background: $trichome;
+    box-shadow: 0 1.2rem 3rem rgba($leaf, 0.28);
+    font-size: 1.25rem;
+
+    &::placeholder {
+      color: rgba($leaf, 0.7);
+      opacity: 1;
     }
+  }
+}
 
-    &[data-empty]:not([aria-pressed='true']) {
-      background: rgba($trichome, 0.55);
+.smells button {
+  @include word;
+
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.1rem 0.1rem;
+  border-radius: 99rem;
+  background: $trichome;
+  font-size: 1.15rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+
+  &:hover {
+    background: $glow;
+  }
+
+  &[aria-pressed='true'] {
+    background: $leaf;
+    color: $trichome;
+  }
+}
+
+/* The key to the pictures, and a filter: one real bloom of each kind. */
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  text-align: center;
+
+  button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 0.25rem;
+    border-radius: 1.75rem;
+    background: none;
+    line-height: 1.35;
+
+    > span:last-child {
+      display: none;
+      max-width: 27ch;
+      margin-top: 0.4rem;
     }
   }
 
-  i {
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
+  strong {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 99rem;
+    background: $trichome;
+    font-size: 1rem;
+    font-weight: 600;
+    transition:
+      background 0.2s,
+      color 0.2s;
   }
 
   small {
-    font-size: 0.95rem;
+    font-size: 1em;
+    font-variant-numeric: tabular-nums;
     font-weight: 400;
+  }
+
+  button:hover strong {
+    background: $glow;
+  }
+
+  [aria-pressed='true'] strong {
+    background: $leaf !important;
+    color: $trichome;
+  }
+
+  [data-dim] .picture {
+    opacity: 0.35;
+  }
+
+  @include from($bp-md) {
+    gap: 0;
+
+    button > span:last-child {
+      display: block;
+    }
+  }
+}
+
+.picture {
+  position: relative;
+  display: block;
+  width: min(100%, 19rem);
+  margin: -0.75rem 0 -1.25rem;
+  aspect-ratio: 1;
+  transition:
+    opacity 0.3s,
+    transform 0.6s $ease;
+
+  > span {
+    position: absolute;
+    inset: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1.6rem 1.4rem rgba($leaf, 0.38));
+  }
+
+  button:hover & {
+    transform: scale(1.06) rotate(-5deg);
+  }
+
+  @media (max-width: ($bp-md - 0.01rem)) {
+    width: 60%;
+    margin: 0 0 -0.6rem;
+  }
+}
+
+/* Wider means that it leads more strains. */
+.stage .leads {
+  @include from($bp-lg) {
+    grid-column: 1 / -1;
+
+    > div {
+      gap: 0.3rem;
+    }
+  }
+
+  button {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-height: 3.25rem;
+    padding: 0 0.65rem;
+    border-radius: 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      opacity 0.25s,
+      box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: inset 0 0 0 3px $trichome;
+    }
+
+    &[aria-pressed='true'] {
+      box-shadow:
+        inset 0 0 0 3px $leaf,
+        inset 0 0 0 6px $trichome;
+    }
+
+    // Just enough to keep all of them on one line on a common laptop.
+    @include from($bp-lg) {
+      gap: 0.35rem;
+      padding: 0 0.55rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: ($bp-md - 0.01rem)) {
+      flex-grow: 0 !important;
+      gap: 0.6rem;
+      padding: 0 1rem;
+    }
+  }
+
+  // Not the button itself: its words must stay readable.
+  [data-dim]:not(:hover),
+  [data-empty] {
+    background: $glow !important;
+    color: $leaf !important;
+  }
+
+  small {
+    font-size: 1em;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -103,31 +315,40 @@
   position: sticky;
   top: 0;
   z-index: 4;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0 2rem;
+  gap: 0.5rem;
+  min-height: 4.25rem;
   padding: 0.6rem var(--gutter);
-  background: $mist;
+  background: $trichome;
 
   > p {
-    margin: 0;
+    margin: 0 auto 0 0;
+    font-weight: 600;
+    line-height: 1;
     white-space: nowrap;
   }
 
-  @include from($bp-lg) {
-    grid-template-columns: auto 1fr;
+  strong {
+    @include word;
+
+    font-size: 1.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  select {
+    border: 0;
+    background: none;
+    cursor: pointer;
   }
 }
 
 .more {
+  @include pill($mist, $leaf);
+
   min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border: 2px solid $leaf;
-  border-radius: 0.6rem;
-  background: $trichome;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 0 1.2rem;
 
   &[aria-expanded='true'] {
     background: $leaf;
@@ -141,11 +362,10 @@
 
 .choices {
   display: none;
-  grid-column: 1 / -1;
+  flex-basis: 100%;
+  order: 3;
   grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 0.6rem 0.75rem;
-  padding: 0.75rem 0 0.4rem;
+  gap: 0.5rem;
 
   &[data-open] {
     display: grid;
@@ -153,10 +373,8 @@
 
   @include from($bp-lg) {
     display: flex;
-    flex-wrap: wrap;
-    grid-column: auto;
-    justify-content: flex-end;
-    padding: 0;
+    flex-basis: auto;
+    order: 0;
 
     &[data-open] {
       display: flex;
@@ -165,80 +383,272 @@
 }
 
 .choice {
+  position: relative;
   display: grid;
   min-width: 0;
-  font-size: 0.95rem;
-  line-height: 1.3;
+  border-radius: 1.4rem;
+  background: $mist;
+  transition: background 0.2s;
+
+  // The label sits inside the control, above the chosen value.
+  span {
+    position: absolute;
+    top: 0.45rem;
+    left: 1.1rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid;
+    border-width: 0 2.5px 2.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
 
   select {
     width: 100%;
-    min-height: 2.75rem;
-    margin-top: 0.15rem;
-    padding: 0 0.6rem;
-    border: 2px solid transparent;
-    border-radius: 0.6rem;
-    background: $trichome;
+    min-height: 3.1rem;
+    padding: 1.1rem 2.1rem 0 1.1rem;
+    border-radius: inherit;
     font-size: 1rem;
     font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    appearance: none;
 
-    &:hover {
-      border-color: $leaf;
+    option,
+    optgroup {
+      background: $trichome;
+      color: $leaf;
     }
   }
 
-  &[data-active] select {
-    border-color: $leaf;
-    background: #fff;
+  &:hover {
+    background: $glow;
+  }
+
+  &[data-active] {
+    background: $leaf;
+    color: $trichome;
   }
 
   @include from($bp-lg) {
     select {
-      width: auto;
-      max-width: clamp(8rem, 12vw, 12rem);
+      width: 9.5rem;
+    }
+
+    &:last-child select {
+      width: 13rem;
     }
   }
 }
 
-.clear {
+.clear,
+.empty button {
+  @include pill($limegreen, $leaf);
+
   min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 0;
-  background: none;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
+  padding: 0 1.2rem;
+}
+
+.clear {
+  @media (max-width: ($bp-md - 0.01rem)) {
+    order: 4;
+
+    // Small screens keep it with the filters; the chips above switch themselves off.
+    .choices:not([data-open]) ~ & {
+      display: none;
+    }
+  }
+}
+
+.views {
+  display: flex;
+  padding: 0.2rem;
+  border-radius: 99rem;
+  background: $mist;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: $leaf;
+      color: $trichome;
+    }
+  }
+
+  svg {
+    width: 1.1rem;
+    fill: currentColor;
+  }
+}
+
+.results {
+  scroll-margin-top: 4rem;
 }
 
 .note {
   max-width: none;
   margin: 0;
-  padding: 0.9rem var(--gutter) 0;
+  padding: 0.5rem var(--gutter) 1rem;
 }
 
 .empty {
-  padding: 3rem var(--gutter) 6rem;
-  font-size: 1.2rem;
+  padding: 5rem var(--gutter) 8rem;
 
-  button {
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
+  h2 {
+    max-width: 12ch;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  p {
+    font-size: 1.15rem;
   }
 }
 
-@mixin hidden-text {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 0.9rem;
+  margin: 0;
+  padding: 0.75rem var(--gutter) 5rem;
+  list-style: none;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 3rem 1.25rem;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+  }
+}
+
+/* A plus on the picture. It says what it does when pointed at or focused, and turns into a tick. */
+.add {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  z-index: 2;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: flex;
+  align-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99rem;
+  background: rgba(#fff, 0.82);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &::after {
+    content: '';
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: currentColor;
+    clip-path: polygon(
+      45% 33%,
+      55% 33%,
+      55% 45%,
+      67% 45%,
+      67% 55%,
+      55% 55%,
+      55% 67%,
+      45% 67%,
+      45% 55%,
+      33% 55%,
+      33% 45%,
+      45% 45%
+    );
+    transition: clip-path 0.25s $ease;
+  }
+
+  &[data-on]::after {
+    clip-path: polygon(
+      36% 46%,
+      43.5% 54%,
+      63% 34%,
+      69% 40%,
+      43.5% 66%,
+      30% 52.5%,
+      36% 46%,
+      36% 46%,
+      36% 46%,
+      36% 46%,
+      36% 46%,
+      36% 46%
+    );
+  }
+
+  span {
+    max-width: 0;
+    overflow: hidden;
+    transition:
+      max-width 0.35s $ease,
+      padding 0.35s $ease;
+  }
+
+  b {
+    @include hidden-text;
+  }
+
+  &:has(:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &[data-on] {
+    background: $leaf;
+    color: $trichome;
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid $leaf;
+    outline-offset: 3px;
+  }
+
+  @include from($bp-md) {
+    &:hover span,
+    &:has(:focus-visible) span {
+      max-width: 6rem;
+      padding-left: 1rem;
+    }
+
+    &:hover::after,
+    &:has(:focus-visible)::after {
+      margin-left: -0.6rem;
+    }
+  }
 }
 
 .columns {
@@ -362,7 +772,8 @@
   grid-area: group;
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 850;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
 
   &:empty {
     display: none;
@@ -465,45 +876,100 @@
 
 .tray {
   position: sticky;
-  bottom: 0;
+  bottom: 1rem;
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.75rem var(--gutter);
+  gap: 0.5rem 1rem;
+  width: min(100% - 2 * var(--gutter), 46rem);
+  margin: 0 auto 1rem;
+  padding: 0.75rem 0.9rem 0.75rem 1rem;
+  border-radius: 1.75rem;
   background: $leaf;
+  box-shadow: 0 1.2rem 3rem rgba($leaf, 0.4);
   color: $trichome;
 
-  p {
-    flex: 1 1 8rem;
-    max-width: none;
+  ul {
+    display: flex;
+    flex: 1;
+    gap: 0.6rem;
     min-width: 0;
     margin: 0;
-    font-weight: 600;
-    line-height: 1.25;
+    padding: 0;
+    list-style: none;
   }
 
-  button,
-  a {
-    display: inline-flex;
+  li {
+    display: flex;
     align-items: center;
-    min-height: 2.75rem;
-    flex: none;
-    padding: 0 0.9rem;
-    border: 0;
-    border-radius: 0.6rem;
-    background: none;
-    font-weight: 600;
-    cursor: pointer;
+    gap: 0.5rem;
+    min-width: 0;
+
+    > span {
+      display: none;
+      font-weight: 600;
+      line-height: 1.15;
+
+      @include from($bp-md) {
+        display: block;
+      }
+    }
+
+    button {
+      flex: none;
+      width: 3.5rem;
+      height: 3.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, $glow, $limegreen);
+      cursor: pointer;
+
+      &:hover img {
+        opacity: 0.45;
+      }
+    }
   }
 
-  a {
-    background: $limegreen;
-    color: $leaf;
-    text-decoration: none;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(0.92);
+    transition: opacity 0.2s;
+  }
+
+  > a {
+    @include pill($limegreen, $leaf);
+
+    flex: none;
   }
 
   :focus-visible {
     outline-color: $trichome;
+  }
+}
+
+.free {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px dashed rgba($trichome, 0.45);
+  border-radius: 50%;
+}
+
+.reset {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  @media (max-width: ($bp-md - 0.01rem)) {
+    display: none;
   }
 }

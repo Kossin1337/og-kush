@@ -4,10 +4,12 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition, type CSSProperties, type ReactNode } from 'react'
-import type { CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
+import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
+import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
-import TerpeneStage from '../TerpeneStage'
+import TerpeneBar from '../TerpeneBar'
+import BloomStage from './BloomStage'
 import styles from './CompareView.module.scss'
 
 interface Option {
@@ -39,30 +41,51 @@ const NO_SCORE = {
     'The two labs tested for different terpenes, and what they share covers too little of a profile.',
 }
 
-/** One line per scored pair, and one line per reason for the pairs that cannot be scored. */
-function PairSummary({ pairs }: { pairs: ComparePair[] }) {
-  const unscored = new Map<keyof typeof NO_SCORE, string[]>()
-  for (const { names, result } of pairs) {
-    if (result.score !== null) continue
-    unscored.set(result.reason, [...(unscored.get(result.reason) ?? []), names.join(' and ')])
-  }
+/** What a profile looks like as one bar. Every bar lists the terpenes in the same order, so they can be read together. */
+const segmentsOf = (rows: CompareModel['rows'], column: number): Segment[] => {
+  const listed = rows.flatMap(({ id, name, cells }): (Segment & { place: number })[] => {
+    const cell = cells[column]
+    if (cell?.kind === 'amount') return [{ id, name, share: cell.reading.share, place: 0 }]
+    return cell?.kind === 'ranked' ? [{ id, name, share: null, place: cell.place }] : []
+  })
+  return listed.sort((a, b) => a.place - b.place)
+}
+
+/** The overlap of each pair as a number, the two profiles above each other, and why some pairs have no number. */
+function Pairs({
+  pairs,
+  columns,
+  rows,
+}: {
+  pairs: ComparePair[]
+  columns: CompareColumn[]
+  rows: CompareModel['rows']
+}) {
   return (
-    <ul className={styles.pairs} aria-live="polite">
-      {pairs.map(
-        ({ names, result, widest }) =>
-          result.score !== null && (
-            <li key={names.join()}>
-              <strong>
-                {names.join(' and ')}: {percentText(result.score)} of the profile overlaps.
-              </strong>{' '}
-              {widest &&
-                `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
-            </li>
-          ),
-      )}
-      {[...unscored].map(([reason, names]) => (
-        <li key={reason}>
-          <strong>{names.join('; ')}: no score.</strong> {NO_SCORE[reason]}
+    <ul className={styles.pairs} aria-live="polite" data-count={pairs.length}>
+      {pairs.map(({ names, result, widest }) => (
+        <li key={names.join()}>
+          <p className={styles.score} data-none={result.score === null ? '' : undefined}>
+            <strong>{result.score === null ? 'No score' : percentText(result.score)}</strong>{' '}
+            {result.score === null ? `for ${names.join(' and ')}` : `of the profile of ${names.join(' and ')} overlaps`}
+          </p>
+          <div>
+            {names.map((name) => {
+              const column = columns.findIndex((entry) => entry.name === name)
+              return (
+                <div key={name} className={styles.profile}>
+                  <span>{name}</span>
+                  <TerpeneBar segments={segmentsOf(rows, column)} />
+                </div>
+              )
+            })}
+            <p>
+              {result.score === null
+                ? NO_SCORE[result.reason]
+                : widest &&
+                  `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
+            </p>
+          </div>
         </li>
       ))}
     </ul>
@@ -179,129 +202,160 @@ export default function CompareView({
       data-pending={pending ? '' : undefined}
     >
       <header className={styles.intro}>
-        <h1>Compare strains</h1>
+        <div className={styles.head}>
+          <h1>Compare strains</h1>
+          <p>Solid petals are measured shares. Open rings are an order without amounts.</p>
+        </div>
         <div className={styles.stage} data-count={slots}>
-          <div className={styles.aside}>
-            {columns.length < MAX && columns.length > 1 ? (
-              picker(2, 'Add a strain')
-            ) : (
-              <p>Solid petals are measured shares. Open rings are an order without amounts.</p>
-            )}
-          </div>
           {Array.from({ length: slots }, (_, slot) => {
             const column = columns[slot]
+            // Only neighbours have a place between them; the first and the third are scored below.
+            const score = pairs.find(({ names }) => names[0] === column?.name && names[1] === columns[slot + 1]?.name)
+              ?.result.score
             return (
               <div key={slot} className={styles.slot}>
-                {picker(slot, 'Choose a strain')}
                 {column?.weights ? (
-                  <TerpeneStage key={column.id} className={styles.form} seed={column.id} {...column.weights} />
+                  <BloomStage key={column.id} id={column.id} data={column.weights} className={styles.form} />
                 ) : (
-                  <p className={styles.blank}>{column ? 'No sourced terpene data yet' : 'Its form appears here'}</p>
+                  <div className={styles.blank}>
+                    <p>{column ? 'No sourced terpene data yet' : 'Its bloom appears here'}</p>
+                  </div>
+                )}
+                {picker(slot, 'Choose one')}
+                {score != null && (
+                  <p key={ids.join()} className={styles.between} aria-hidden="true">
+                    <strong>{percentText(score)}</strong> overlap
+                  </p>
                 )}
               </div>
             )
           })}
         </div>
+        {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
       </header>
 
       {children && <div className={styles.children}>{children}</div>}
 
       {columns.length > 0 && (
-        <section className={styles.body}>
-          {pairs.length > 0 && <PairSummary pairs={pairs} />}
+        <>
+          <section className={styles.body}>
+            {pairs.length > 0 && <Pairs pairs={pairs} columns={columns} rows={rows} />}
 
-          {measured > 0 && (
-            <fieldset className={styles.scale}>
-              <legend>Bars show</legend>
-              {(['share', 'amount'] as const).map((value) => (
-                <label key={value}>
-                  <input
-                    type="radio"
-                    name="scale"
-                    checked={scale === value}
-                    disabled={value === 'amount' && !canUseAmounts}
-                    onChange={() => setWanted(value)}
-                  />
-                  <span>
-                    {value === 'share' ? 'share of all terpenes' : `amount${canUseAmounts ? ` in ${units[0]}` : ''}`}
-                  </span>
-                </label>
-              ))}
-              {!canUseAmounts && (
-                <p>The labs used different units ({units.join(', ')}), so only shares can be compared.</p>
-              )}
-            </fieldset>
-          )}
+            <h2>Terpene by terpene</h2>
 
-          <table className={styles.table} role="table">
-            <caption>
-              Terpenes, largest first.
-              {showsReference && ` The upright mark repeats the value of ${columns[0]?.name}.`}
-              {scale === 'amount' && ' The thin line is the spread each source reports.'}
-            </caption>
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">
-                  Terpene
-                </th>
-                {columns.map(({ id, name, kind }) => (
-                  <th key={id} scope="col" role="columnheader">
-                    <Link href={`/strains/${id}`}>{name}</Link>
-                    <small>{kind === 'measured' ? 'measured' : kind === 'ranking' ? 'order only' : 'no data'}</small>
-                  </th>
+            {measured > 0 && (
+              <fieldset className={styles.scale}>
+                <legend>Bars show</legend>
+                {(['share', 'amount'] as const).map((value) => (
+                  <label key={value}>
+                    <input
+                      type="radio"
+                      name="scale"
+                      checked={scale === value}
+                      disabled={value === 'amount' && !canUseAmounts}
+                      onChange={() => setWanted(value)}
+                    />
+                    <span>
+                      {value === 'share' ? 'share of all terpenes' : `amount${canUseAmounts ? ` in ${units[0]}` : ''}`}
+                    </span>
+                  </label>
                 ))}
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {rows.map(({ id, name, hasPage, cells }) => {
-                const reference = showsReference
-                  ? (lengthOf(cells[0]) ?? (cells[0]?.kind === 'absent' ? 0 : null))
-                  : null
-                return (
-                  <motion.tr
-                    key={id}
-                    role="row"
-                    layout={reduceMotion ? false : 'position'}
-                    transition={{ duration: 0.5, ease: EASE }}
-                  >
-                    <th scope="row" role="rowheader">
-                      {hasPage ? <Link href={`/terpenes/${id}`}>{name}</Link> : name}
-                    </th>
-                    {cells.map((cell, column) => (
-                      <td key={ids[column]} role="cell">
-                        {renderCell(cell, column, id, reference)}
-                      </td>
-                    ))}
-                  </motion.tr>
-                )
-              })}
-            </tbody>
-            <tbody role="rowgroup" className={styles.facts}>
-              <tr role="row" className={styles.divider}>
-                <th role="rowheader" scope="rowgroup" colSpan={columns.length + 1}>
-                  Data quality and background
-                </th>
-              </tr>
-              {factRows.map((fact) => (
-                <tr key={fact} role="row">
-                  <th scope="row" role="rowheader">
-                    {fact}
+                {!canUseAmounts && (
+                  <p>The labs used different units ({units.join(', ')}), so only shares can be compared.</p>
+                )}
+              </fieldset>
+            )}
+
+            <table className={styles.table} role="table">
+              <caption>
+                Terpenes, largest first.
+                {showsReference && ` The upright mark repeats the value of ${columns[0]?.name}.`}
+                {scale === 'amount' && ' The light line is the spread each source reports.'}
+              </caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">
+                    Terpene
                   </th>
-                  {columns.map(({ id, facts }) => (
-                    <td key={id} role="cell">
-                      {facts[fact]}
-                    </td>
+                  {columns.map(({ id, name, kind }) => (
+                    <th key={id} scope="col" role="columnheader">
+                      <Link href={`/strains/${id}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                        <img src={`/blooms/${id}.webp`} alt="" width={48} height={48} />
+                        {name}
+                      </Link>
+                      <small>{kind === 'measured' ? 'measured' : kind === 'ranking' ? 'order only' : 'no data'}</small>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody role="rowgroup">
+                {rows.map(({ id, name, hasPage, cells }) => {
+                  const reference = showsReference
+                    ? (lengthOf(cells[0]) ?? (cells[0]?.kind === 'absent' ? 0 : null))
+                    : null
+                  return (
+                    <motion.tr
+                      key={id}
+                      role="row"
+                      layout={reduceMotion ? false : 'position'}
+                      transition={{ duration: 0.5, ease: EASE }}
+                    >
+                      <th scope="row" role="rowheader">
+                        {hasPage ? <Link href={`/terpenes/${id}`}>{name}</Link> : name}
+                      </th>
+                      {cells.map((cell, column) => (
+                        <td key={ids[column]} role="cell">
+                          {renderCell(cell, column, id, reference)}
+                        </td>
+                      ))}
+                    </motion.tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </section>
 
-          <p className={styles.note}>
-            This compares chemistry, not effects, and it describes samples sold under each name. Another grower&rsquo;s
-            product can differ. Shop labels <Link href="/strains#shop-labels">do not predict chemistry</Link>.
-          </p>
-        </section>
+          <section className={styles.background}>
+            <h2>Data quality and background</h2>
+            <table className={styles.table} role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">
+                    Fact
+                  </th>
+                  {columns.map(({ id, name }) => (
+                    <th key={id} scope="col" role="columnheader">
+                      {name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {factRows
+                  .filter((fact) => columns.some(({ facts }) => facts[fact]))
+                  .map((fact) => (
+                    <tr key={fact} role="row">
+                      <th scope="row" role="rowheader">
+                        {fact}
+                      </th>
+                      {columns.map(({ id, facts }) => (
+                        <td key={id} role="cell">
+                          {facts[fact] || <span className={styles.missing}>None listed</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+
+            <p className={styles.note}>
+              This compares chemistry, not effects, and it describes samples sold under each name. Another
+              grower&rsquo;s product can differ. Shop labels{' '}
+              <Link href="/strains#shop-labels">do not predict chemistry</Link>.
+            </p>
+          </section>
+        </>
       )}
     </div>
   )

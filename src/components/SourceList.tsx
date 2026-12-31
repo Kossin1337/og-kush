@@ -2,9 +2,9 @@ import type { Source, Verification } from '@/lib/types'
 import page from '@/styles/page.module.scss'
 
 export const VERIFICATION_LABEL: Record<Verification, string> = {
-  'full-text': 'read in full',
+  'full-text': 'opened and checked',
   abstract: 'abstract read',
-  'search-snippet': 'seen in search excerpt, not yet read in full',
+  'search-snippet': 'seen in a search excerpt only',
   dataset: 'computed from dataset',
 }
 

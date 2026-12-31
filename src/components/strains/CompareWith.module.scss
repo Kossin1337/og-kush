@@ -1,39 +1,44 @@
 @use '../../styles/tokens' as *;
 
 .form {
-  max-width: 24rem;
+  width: min(100%, 28rem);
 
   label {
     display: block;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.4rem;
     font-weight: 600;
   }
 
   div {
     display: flex;
-  }
+    padding: 0.35rem;
+    border-radius: 99rem;
+    background: $trichome;
 
-  select,
-  button {
-    min-height: 2.9rem;
-    border: 2px solid $leaf;
-    font-weight: 600;
+    &:focus-within {
+      outline: 3px solid $leaf;
+      outline-offset: 3px;
+    }
   }
 
   select {
     flex: 1;
     min-width: 0;
-    padding: 0 0.7rem;
-    border-right: 0;
-    border-radius: 0.6rem 0 0 0.6rem;
-    background: $trichome;
+    min-height: 2.75rem;
+    padding: 0 0.5rem 0 1.1rem;
+    border: 0;
+    border-radius: 99rem;
+    background: none;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    outline: none;
+    cursor: pointer;
   }
 
   button {
-    padding: 0 1.1rem;
-    border-radius: 0 0.6rem 0.6rem 0;
-    background: $leaf;
-    color: $trichome;
-    cursor: pointer;
+    @include pill;
+
+    min-height: 2.75rem;
+    padding: 0 1.3rem;
   }
 }

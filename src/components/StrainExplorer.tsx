@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ANY_PINENE,
   filterOptions,
@@ -13,23 +13,45 @@ import {
   matchesTerpene,
   NO_FILTERS,
   parseFilters,
+  rowToCard,
   shareOf,
+  smellCounts,
   TOP,
+  type DataKind,
   type Option,
   type Sort,
   type StrainFilters,
   type StrainRow,
+  type View,
 } from '@/lib/strainFilters'
 import { percentText } from '@/lib/strainTerpenes'
-import { terpeneColor } from '@/lib/terpeneColors'
+import { terpeneField } from './strains/field'
+import StrainCard from './strains/StrainCard'
 import TerpeneBar from './TerpeneBar'
 import styles from './StrainExplorer.module.scss'
 
+/** Typing re-renders the list on every key, and most cards stay as they are. */
+const Card = memo(StrainCard)
+
 const MAX_COMPARE = 3
-const KINDS: Option[] = [
-  { value: 'measured', label: 'Measured in a lab' },
-  { value: 'ranking', label: 'Order only' },
+const SMELLS_SHOWN = 12
+/** Terpenes that lead this few strains keep their own width, so they never fill a line by themselves. */
+const ALONE = 2
+const EASE = [0.2, 0.8, 0.2, 1] as const
+/** Cards on the first screen, whose pictures should not wait. */
+const EAGER = 10
+
+/** The two kinds of data. Each is shown by a bloom from the list, so the picture explains itself and filters too. */
+const KINDS: { kind: DataKind; title: string; text: string }[] = [
+  { kind: 'measured', title: 'Lab results', text: 'Longer petals, and more of them, mean more of that terpene.' },
+  { kind: 'ranking', title: 'Order only', text: 'Open rings: we know which terpenes lead, not how much there is.' },
 ]
+
+const ICON: Record<View, string> = {
+  grid: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
+  list: 'M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z',
+}
+const VIEW_LABEL: Record<View, string> = { grid: 'Pictures', list: 'Table' }
 
 function Choice({
   label,
@@ -87,12 +109,18 @@ function Lead({ row, focus }: { row: StrainRow; focus: string }) {
   return <>{share === null ? `${name}: place ${found + 1}, amount unknown` : `${name}: ${percentText(share)}`}</>
 }
 
-export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; legend: ReactNode }) {
+function Bloom({ id, className, size = 440 }: { id: string; className?: string; size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
+  return <img className={className} src={`/blooms/${id}.webp`} alt="" width={size} height={size} />
+}
+
+export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   const params = useSearchParams()
   const reduceMotion = useReducedMotion()
   const [filters, setFilters] = useState<StrainFilters>(() => parseFilters(params))
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
+  const results = useRef<HTMLDivElement>(null)
 
   // The address follows the filters. Links and the back button work the other way round.
   const written = useRef(params.toString())
@@ -112,31 +140,41 @@ export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; le
     return () => clearTimeout(timer)
   }, [filters])
 
-  const set = (change: Partial<StrainFilters>) => setFilters((current) => ({ ...current, ...change }))
+  const set = (change: Partial<StrainFilters>) => {
+    setFilters((current) => ({ ...current, ...change }))
+    // Deep in the list, a new answer starts at its top.
+    if ((results.current?.getBoundingClientRect().top ?? 0) < 0) results.current?.scrollIntoView()
+  }
 
   const options = useMemo(() => filterOptions(rows), [rows])
   const visible = useMemo(() => filterRows(rows, filters), [rows, filters])
+  const cards = useMemo(() => new Map(rows.map((row) => [row.id, rowToCard(row, filters.has)])), [rows, filters.has])
   const leads = useMemo(() => leadCounts(rows), [rows])
-  // Counts on the chips answer "how many would I see", given every other filter.
+  const smells = useMemo(() => smellCounts(rows).slice(0, SMELLS_SHOWN), [rows])
+  // Counts on the controls answer "how many would I see", given every other filter.
   const reachable = useMemo(
     () => new Map(leadCounts(filterRows(rows, { ...filters, lead: '' })).map(({ id, count }) => [id, count])),
     [rows, filters],
   )
-  const reachableTotal = [...reachable.values()].reduce((a, b) => a + b, 0)
+  const ofKind = useMemo(() => {
+    const found = filterRows(rows, { ...filters, kind: '' })
+    return (kind: DataKind) => found.filter((row) => row.kind === kind)
+  }, [rows, filters])
 
   const hasName = options.has.find(({ value }) => value === filters.has)?.label
   const sorts: (Option & { value: Sort })[] = [
+    { value: 'samples', label: 'Most samples' },
     { value: 'name', label: 'Name' },
     { value: 'lead', label: 'Leading terpene' },
     { value: 'share', label: hasName ? `Most ${hasName.toLowerCase()}` : 'Most one-sided profile' },
-    { value: 'samples', label: 'Most lab results' },
   ]
-  const active = (['has', 'aroma', 'kind', 'type'] as const).filter((key) => filters[key]).length
-  const anyFilter = active > 0 || Boolean(filters.q.trim() || filters.lead)
+  const active = (['lead', 'has', 'aroma', 'kind', 'type'] as const).filter((key) => filters[key]).length
+  const anyFilter = active > 0 || Boolean(filters.q.trim())
+  const clear = () => setFilters((current) => ({ ...NO_FILTERS, sort: current.sort, view: current.view }))
 
   const groupOf = (row: StrainRow): string => {
     if (filters.sort === 'lead') return row.terpenes[0]?.name ?? 'No data'
-    return filters.sort === 'name' && !filters.q.trim() ? row.name.charAt(0).toUpperCase() : ''
+    return filters.sort === 'name' ? row.name.charAt(0).toUpperCase() : ''
   }
 
   const toggle = (id: string) =>
@@ -144,45 +182,177 @@ export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; le
   const pickedRows = picked.flatMap((id) => rows.find((row) => row.id === id) ?? [])
   const compareHref = `/compare?${pickedRows.map(({ id }, index) => `${'abc'[index]}=${id}`).join('&')}`
 
+  const pick = ({ id, name }: StrainRow, className: string | undefined) => (
+    <label className={className} data-on={picked.includes(id) ? '' : undefined}>
+      <input
+        type="checkbox"
+        checked={picked.includes(id)}
+        disabled={!picked.includes(id) && picked.length >= MAX_COMPARE}
+        onChange={() => toggle(id)}
+      />
+      <span>
+        Compare <b>{name}</b>
+      </span>
+    </label>
+  )
+
+  // Cards are only measured again when their order changes, not on every key press or tick.
+  const order = visible.map(({ id }) => id).join()
+
+  const grid = (
+    <ul className={styles.grid}>
+      <AnimatePresence initial={false}>
+        {visible.map((row, index) => (
+          <motion.li
+            key={row.id}
+            layout={reduceMotion ? false : 'position'}
+            layoutDependency={order}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.86 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            <Card strain={cards.get(row.id)!} mark={filters.has} lazy={index >= EAGER} />
+            {pick(row, styles.add)}
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  )
+
+  const table = (
+    <>
+      <div className={styles.columns} aria-hidden="true">
+        <span>Strain</span>
+        <span>All reported terpenes</span>
+        <span>{hasName && filters.has ? hasName : 'Main terpenes'}</span>
+        <span>Label</span>
+        <span>Compare</span>
+      </div>
+      <ul className={styles.list} data-sort={filters.sort}>
+        {visible.map((row, index) => {
+          const group = groupOf(row)
+          const previous = visible[index - 1]
+          const first = group !== '' && (!previous || groupOf(previous) !== group)
+          return (
+            <motion.li
+              key={row.id}
+              layout={reduceMotion ? false : 'position'}
+              layoutDependency={order}
+              transition={{ duration: 0.4, ease: EASE }}
+              data-first={first ? '' : undefined}
+            >
+              <span className={styles.group}>{first && group}</span>
+              <Link href={`/strains/${row.id}`}>{row.name}</Link>
+              <TerpeneBar segments={row.terpenes} focus={filters.has} />
+              <span className={styles.lead}>
+                <Lead row={row} focus={filters.has} />
+              </span>
+              <span className={styles.type}>{row.type ?? 'unlabelled'}</span>
+              {pick(row, styles.pick)}
+            </motion.li>
+          )
+        })}
+      </ul>
+    </>
+  )
+
   return (
     <>
-      <div className={styles.search}>
-        <div>
-          <label htmlFor="strain-q">Name or nickname</label>
-          <input
-            id="strain-q"
-            type="search"
-            autoComplete="off"
-            value={filters.q}
-            onChange={(event) => set({ q: event.target.value })}
-          />
-          <fieldset className={styles.leads}>
-            <legend>Leading terpene</legend>
+      <section className={styles.stage}>
+        <div className={styles.ask}>
+          <h1>Strains</h1>
+          <form className={styles.search} action="/strains" role="search" onSubmit={(event) => event.preventDefault()}>
+            <label htmlFor="strain-q">Name or nickname</label>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6" />
+              <path d="m13 13 5 5" />
+            </svg>
+            <input
+              id="strain-q"
+              type="search"
+              name="q"
+              autoComplete="off"
+              placeholder="Name or nickname"
+              value={filters.q}
+              onChange={(event) => set({ q: event.target.value })}
+            />
+          </form>
+          <fieldset className={styles.smells}>
+            <legend>Smells like</legend>
             <div>
-              <button type="button" aria-pressed={!filters.lead} onClick={() => set({ lead: '' })}>
-                All <small>{reachableTotal}</small>
-              </button>
-              {leads.map(({ id, name }) => (
+              {smells.map(({ word }) => (
                 <button
-                  key={id}
+                  key={word}
                   type="button"
-                  aria-pressed={filters.lead === id}
-                  data-empty={reachable.has(id) ? undefined : ''}
-                  onClick={() => set({ lead: filters.lead === id ? '' : id })}
+                  aria-pressed={filters.aroma === word}
+                  onClick={() => set({ aroma: filters.aroma === word ? '' : word })}
                 >
-                  <i style={{ background: terpeneColor(id) }} />
-                  {name} <small>{reachable.get(id) ?? 0}</small>
+                  {word}
                 </button>
               ))}
             </div>
           </fieldset>
         </div>
-        {legend}
-      </div>
+
+        <div className={styles.kinds} role="group" aria-label="Kind of data">
+          {KINDS.map(({ kind, title, text }) => {
+            const found = ofKind(kind)
+            const shown = found[0] ?? rows.find((row) => row.kind === kind)
+            return (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={filters.kind === kind}
+                data-dim={(filters.kind && filters.kind !== kind) || found.length === 0 ? '' : undefined}
+                onClick={() => set({ kind: filters.kind === kind ? '' : kind })}
+              >
+                <span className={styles.picture}>
+                  <AnimatePresence initial={false}>
+                    {shown && (
+                      <motion.span
+                        key={shown.id}
+                        initial={reduceMotion ? false : { scale: 0.4, opacity: 0, rotate: -40 }}
+                        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                        exit={reduceMotion ? undefined : { scale: 0.7, opacity: 0, transition: { duration: 0.18 } }}
+                        transition={{ duration: 0.6, ease: EASE }}
+                      >
+                        <Bloom id={shown.id} />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
+                <strong>
+                  {title} <small>{found.length}</small>
+                </strong>
+                <span>{text}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <fieldset className={styles.leads}>
+          <legend>Main terpene</legend>
+          <div>
+            {leads.map(({ id, name, count }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filters.lead === id}
+                data-empty={reachable.has(id) ? undefined : ''}
+                data-dim={filters.lead && filters.lead !== id ? '' : undefined}
+                style={{ ...terpeneField(id), flexGrow: count > ALONE ? count : 0 }}
+                onClick={() => set({ lead: filters.lead === id ? '' : id })}
+              >
+                {name} <small>{reachable.get(id) ?? 0}</small>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </section>
 
       <div className={styles.toolbar}>
         <p aria-live="polite">
-          <strong>{visible.length}</strong> of {rows.length} strains
+          <strong>{visible.length}</strong> {visible.length === 1 ? 'strain' : 'strains'}
         </p>
         <button
           type="button"
@@ -196,7 +366,6 @@ export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; le
         <div id="strain-filters" className={styles.choices} data-open={open ? '' : undefined}>
           <Choice label="Contains" value={filters.has} options={options.has} onChange={(has) => set({ has })} />
           <Choice label="Smell" value={filters.aroma} options={options.aroma} onChange={(aroma) => set({ aroma })} />
-          <Choice label="Data" value={filters.kind} options={KINDS} onChange={(kind) => set({ kind })} />
           <Choice label="Shop label" value={filters.type} options={options.type} onChange={(type) => set({ type })} />
           <Choice
             label="Sort by"
@@ -205,83 +374,51 @@ export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; le
             any={null}
             onChange={(sort) => set({ sort: sort as Sort })}
           />
-          {anyFilter && (
+        </div>
+        {anyFilter && (
+          <button type="button" className={styles.clear} onClick={clear}>
+            Clear filters
+          </button>
+        )}
+        <div className={styles.views} role="group" aria-label="Show strains as">
+          {(['grid', 'list'] as const).map((view) => (
             <button
+              key={view}
               type="button"
-              className={styles.clear}
-              onClick={() => setFilters({ ...NO_FILTERS, sort: filters.sort })}
+              aria-pressed={filters.view === view}
+              aria-label={VIEW_LABEL[view]}
+              title={VIEW_LABEL[view]}
+              onClick={() => set({ view })}
             >
-              Clear filters
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d={ICON[view]} />
+              </svg>
             </button>
-          )}
+          ))}
         </div>
       </div>
 
-      {filters.type && (
-        <p className={styles.note}>
-          Indica, sativa and hybrid are shop labels. They do not predict which terpenes are inside.{' '}
-          <a href="#shop-labels">What studies found</a>
-        </p>
-      )}
-
-      {visible.length === 0 ? (
-        <p className={styles.empty}>
-          No strain in our data matches all of this.{' '}
-          <button type="button" onClick={() => setFilters(NO_FILTERS)}>
-            Show all {rows.length} strains
-          </button>
-        </p>
-      ) : (
-        <>
-          <div className={styles.columns} aria-hidden="true">
-            <span>Strain</span>
-            <span>All reported terpenes</span>
-            <span>{hasName && filters.has ? hasName : 'Main terpenes'}</span>
-            <span>Label</span>
-            <span>Compare</span>
+      <div ref={results} className={styles.results}>
+        {filters.type && (
+          <p className={styles.note}>
+            Indica, sativa and hybrid are shop labels. They do not predict which terpenes are inside.{' '}
+            <a href="#shop-labels">What studies found</a>
+          </p>
+        )}
+        {visible.length === 0 ? (
+          <div className={styles.empty}>
+            <h2>Nothing here matches all of that</h2>
+            <p>We only list strains with a source, so the gap may be in our data.</p>
+            <button type="button" onClick={clear}>
+              Show all {rows.length} strains
+            </button>
           </div>
-          <ul className={styles.list} data-sort={filters.sort}>
-            <AnimatePresence initial={false} mode="popLayout">
-              {visible.map((row, index) => {
-                const group = groupOf(row)
-                const previous = visible[index - 1]
-                const first = group !== '' && (!previous || groupOf(previous) !== group)
-                const checked = picked.includes(row.id)
-                return (
-                  <motion.li
-                    key={row.id}
-                    layout={reduceMotion ? false : 'position'}
-                    initial={reduceMotion ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-                    transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-                    data-first={first ? '' : undefined}
-                  >
-                    <span className={styles.group}>{first && group}</span>
-                    <Link href={`/strains/${row.id}`}>{row.name}</Link>
-                    <TerpeneBar segments={row.terpenes} focus={filters.has} />
-                    <span className={styles.lead}>
-                      <Lead row={row} focus={filters.has} />
-                    </span>
-                    <span className={styles.type}>{row.type ?? 'unlabelled'}</span>
-                    <label className={styles.pick}>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        disabled={!checked && picked.length >= MAX_COMPARE}
-                        onChange={() => toggle(row.id)}
-                      />
-                      <span>
-                        Compare <b>{row.name}</b>
-                      </span>
-                    </label>
-                  </motion.li>
-                )
-              })}
-            </AnimatePresence>
-          </ul>
-        </>
-      )}
+        ) : filters.view === 'grid' ? (
+          grid
+        ) : (
+          table
+        )}
+      </div>
 
       <AnimatePresence>
         {pickedRows.length > 0 && (
@@ -289,18 +426,42 @@ export default function StrainExplorer({ rows, legend }: { rows: StrainRow[]; le
             className={styles.tray}
             role="region"
             aria-label="Strains to compare"
-            initial={reduceMotion ? false : { y: '100%' }}
+            initial={reduceMotion ? false : { y: '140%' }}
             animate={{ y: 0 }}
-            exit={reduceMotion ? undefined : { y: '100%' }}
-            transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+            exit={reduceMotion ? undefined : { y: '140%' }}
+            transition={{ duration: 0.4, ease: EASE }}
           >
-            <p>{pickedRows.map(({ name }) => name).join(', ')}</p>
-            <button type="button" onClick={() => setPicked([])}>
+            <ul>
+              <AnimatePresence initial={false} mode="popLayout">
+                {pickedRows.map(({ id, name }) => (
+                  <motion.li
+                    key={id}
+                    layout={reduceMotion ? false : 'position'}
+                    initial={reduceMotion ? false : { scale: 0, rotate: -90 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    exit={reduceMotion ? undefined : { scale: 0 }}
+                    transition={{ duration: 0.35, ease: EASE }}
+                  >
+                    <button
+                      type="button"
+                      aria-label={`Remove ${name}`}
+                      title={`Remove ${name}`}
+                      onClick={() => toggle(id)}
+                    >
+                      <Bloom id={id} size={64} />
+                    </button>
+                    <span>{name}</span>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+              {Array.from({ length: MAX_COMPARE - pickedRows.length }, (_, index) => (
+                <li key={`free-${index}`} className={styles.free} aria-hidden="true" />
+              ))}
+            </ul>
+            <button type="button" className={styles.reset} onClick={() => setPicked([])}>
               Clear
             </button>
-            <Link href={compareHref}>
-              {pickedRows.length === 1 ? 'Compare with another' : `Compare ${pickedRows.length} strains`}
-            </Link>
+            <Link href={compareHref}>{pickedRows.length === 1 ? 'Pick one more' : `Compare ${pickedRows.length}`}</Link>
           </motion.div>
         )}
       </AnimatePresence>

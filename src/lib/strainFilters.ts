@@ -1,4 +1,5 @@
 import { searchStrains } from './search'
+import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
 import type { Strain, Terpene } from './types'
 
@@ -46,8 +47,11 @@ export function toRow(strain: Strain, terpenes: Terpene[]): StrainRow {
   }
 }
 
-export const SORTS = ['name', 'lead', 'share', 'samples'] as const
+/** The first one is the default: the best measured strains open the page. */
+export const SORTS = ['samples', 'name', 'lead', 'share'] as const
 export type Sort = (typeof SORTS)[number]
+export const VIEWS = ['grid', 'list'] as const
+export type View = (typeof VIEWS)[number]
 
 export interface StrainFilters {
   q: string
@@ -55,14 +59,24 @@ export interface StrainFilters {
   lead: string
   /** Any terpene in the profile. "any-pinene" covers both forms and the unspecified one. */
   has: string
-  /** A word for one of the main terpenes, or "described-" and a word used for the strain itself. */
+  /** A word used for the strain itself, or "terpene-" and a word for one of its main terpenes. */
   aroma: string
   kind: string
   type: string
   sort: Sort
+  view: View
 }
 
-export const NO_FILTERS: StrainFilters = { q: '', lead: '', has: '', aroma: '', kind: '', type: '', sort: 'name' }
+export const NO_FILTERS: StrainFilters = {
+  q: '',
+  lead: '',
+  has: '',
+  aroma: '',
+  kind: '',
+  type: '',
+  sort: SORTS[0],
+  view: VIEWS[0],
+}
 const KEYS = Object.keys(NO_FILTERS) as (keyof StrainFilters)[]
 
 export function parseFilters(params: { get(key: string): string | null }): StrainFilters {
@@ -70,7 +84,8 @@ export function parseFilters(params: { get(key: string): string | null }): Strai
   for (const key of KEYS) {
     const value = params.get(key)
     if (value === null) continue
-    if (key === 'sort') filters.sort = SORTS.find((sort) => sort === value) ?? 'name'
+    if (key === 'sort') filters.sort = SORTS.find((sort) => sort === value) ?? NO_FILTERS.sort
+    else if (key === 'view') filters.view = VIEWS.find((view) => view === value) ?? NO_FILTERS.view
     else filters[key] = value
   }
   return filters
@@ -99,10 +114,10 @@ export function shareOf(row: StrainRow, wanted: string): number | null {
   return row.terpenes.filter(({ id }) => matchesTerpene(id, wanted)).reduce((sum, { share }) => sum + (share ?? 0), 0)
 }
 
-const DESCRIBED = 'described-'
+const OF_TERPENE = 'terpene-'
 
 const matchesAroma = (row: StrainRow, wanted: string): boolean =>
-  wanted.startsWith(DESCRIBED) ? row.described.includes(wanted.slice(DESCRIBED.length)) : row.aromas.includes(wanted)
+  wanted.startsWith(OF_TERPENE) ? row.aromas.includes(wanted.slice(OF_TERPENE.length)) : row.described.includes(wanted)
 
 const byName = (a: StrainRow, b: StrainRow) => a.name.localeCompare(b.name, 'en')
 
@@ -117,7 +132,7 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
       (!type || (row.type ?? 'none') === type),
   )
   // A search by name keeps its own order: names that start with the query first.
-  if (sort === 'name') return q.trim() ? found : [...found].sort(byName)
+  if (sort === NO_FILTERS.sort && q.trim()) return found
 
   const leads = leadCounts(rows).map(({ id }) => id)
   const place = (row: StrainRow) => {
@@ -125,7 +140,10 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
     return index < 0 ? Infinity : index
   }
   const leadIndex = (row: StrainRow) => (row.terpenes[0] ? leads.indexOf(row.terpenes[0].id) : leads.length)
-  const compare: Record<Exclude<Sort, 'name'>, (a: StrainRow, b: StrainRow) => number> = {
+  // Some papers do not state how many samples they tested. Those still come before an order without amounts.
+  const results = (row: StrainRow) => row.samples ?? (row.kind === 'measured' ? 0 : -1)
+  const compare: Record<Sort, (a: StrainRow, b: StrainRow) => number> = {
+    name: byName,
     lead: (a, b) => leadIndex(a) - leadIndex(b),
     // Measured strains by share; rankings have no share, so they follow, ordered by place.
     share: (a, b) => {
@@ -134,9 +152,34 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
       if (x !== null || y !== null) return x === null ? 1 : -1
       return place(a) === place(b) ? 0 : place(a) - place(b)
     },
-    samples: (a, b) => (b.samples ?? -1) - (a.samples ?? -1),
+    samples: (a, b) => results(b) - results(a),
   }
   return [...found].sort((a, b) => compare[sort](a, b) || byName(a, b))
+}
+
+const CARD_TERPENES = 3
+
+/** The row as a card. A terpene the list is filtered by is always on it, in place of the third one if need be. */
+export function rowToCard(row: StrainRow, wanted = ''): StrainCardData {
+  const listed = row.terpenes.slice(0, CARD_TERPENES)
+  const found = wanted ? row.terpenes.find(({ id }) => matchesTerpene(id, wanted)) : undefined
+  if (found && !listed.includes(found)) listed.splice(-1, 1, found)
+  return {
+    id: row.id,
+    name: row.name,
+    type: row.type,
+    aromas: row.described.slice(0, 3),
+    top: listed.map(({ id, name, share }) => ({ id, name, share: share === null ? null : Math.round(share * 100) })),
+  }
+}
+
+/** Words used for the strains themselves, most used first. */
+export function smellCounts(rows: StrainRow[]): { word: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const word of rows.flatMap(({ described }) => described)) counts.set(word, (counts.get(word) ?? 0) + 1)
+  return [...counts]
+    .map(([word, count]) => ({ word, count }))
+    .sort((a, b) => b.count - a.count || (a.word < b.word ? -1 : 1))
 }
 
 /** Leading terpenes with the number of strains each leads, most common first. */
@@ -170,12 +213,15 @@ export function filterOptions(rows: StrainRow[]): { has: Option[]; aroma: Option
   const type = words(rows.flatMap((row) => row.type ?? []))
   if (rows.some((row) => !row.type)) type.push({ value: 'none', label: 'Unlabelled' })
   const aroma: Option[] = [
-    ...words(rows.flatMap((row) => row.described)).map(({ value, label }) => ({
-      value: DESCRIBED + value,
-      label,
-      group: 'Strain described as',
+    ...words(rows.flatMap((row) => row.described)).map((option) => ({
+      ...option,
+      group: 'The strain is described as',
     })),
-    ...words(rows.flatMap((row) => row.aromas)).map((option) => ({ ...option, group: 'A main terpene smells' })),
+    ...words(rows.flatMap((row) => row.aromas)).map(({ value, label }) => ({
+      value: OF_TERPENE + value,
+      label,
+      group: 'A main terpene smells',
+    })),
   ]
   return { has, aroma, type }
 }

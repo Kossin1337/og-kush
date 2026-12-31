@@ -12,6 +12,12 @@ type Props = { searchParams: Promise<Query> }
 
 const requested = (query: Query): string[] => ['a', 'b', 'c'].flatMap((key) => query[key] || []).flat()
 
+/** Well-known names, picked by hand. Not a ranking. */
+const KNOWN = [
+  ['og-kush', 'sour-diesel'],
+  ['blue-dream', 'jack-herer'],
+]
+
 const listed = new Intl.ListFormat('en-GB')
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -46,12 +52,16 @@ function suggestions(first: Strain | undefined): { text: string; pair: [Strain, 
     }))
   }
   const extremes = extremePairs(strains)
-  return extremes
-    ? [
-        { text: 'Closest measured pair', pair: extremes.closest },
-        { text: 'Furthest apart', pair: extremes.furthest },
-      ]
-    : []
+  const known = KNOWN.map((ids) => ids.flatMap((id) => strains.find((strain) => strain.id === id) ?? []))
+  return [
+    ...known.flatMap(([a, b]) => (a && b ? [{ text: 'Two names you know', pair: [a, b] as [Strain, Strain] }] : [])),
+    ...(extremes
+      ? [
+          { text: 'The closest measured pair', pair: extremes.closest },
+          { text: 'The furthest apart', pair: extremes.furthest },
+        ]
+      : []),
+  ]
 }
 
 export default async function ComparePage({ searchParams }: Props) {
@@ -68,18 +78,22 @@ export default async function ComparePage({ searchParams }: Props) {
           {unknown.length > 0 && <p>We have no strain called {listed.format(unknown.map((id) => `“${id}”`))}.</p>}
           {ideas.length > 0 && (
             <div className={styles.ideas}>
-              <h2>
-                {model.columns.length === 1
-                  ? 'Pick a second strain, or try one of these'
-                  : 'Pick two strains, or start with a pair'}
-              </h2>
+              <h2>{model.columns.length === 1 ? 'Pick a second one, or try these' : 'Or start with a pair'}</h2>
               <ul>
                 {ideas.map(({ text, pair: [a, b] }) => (
-                  <li key={b.id}>
+                  <li key={`${a.id}-${b.id}`}>
                     <Link href={`/compare?a=${a.id}&b=${b.id}`}>
-                      {a.name} and {b.name}
+                      <span className={styles.blooms}>
+                        {[a, b].map(({ id }) => (
+                          // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
+                          <img key={id} src={`/blooms/${id}.webp`} alt="" width={440} height={440} />
+                        ))}
+                      </span>
+                      <strong>
+                        {a.name} and {b.name}
+                      </strong>
+                      <span>{text}</span>
                     </Link>
-                    <span>{text}</span>
                   </li>
                 ))}
               </ul>
