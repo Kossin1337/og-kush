@@ -101,7 +101,7 @@ The newest hits are crosses within a few families. Permanent Marker (Leafly's St
 12. Sawler et al. 2015, *PLoS ONE*: https://pmc.ncbi.nlm.nih.gov/articles/PMC4550350
 13. Watts et al. 2021, *Nature Plants*: https://pmc.ncbi.nlm.nih.gov/articles/PMC8516649
 14. Iranian landraces: https://link.springer.com/10.1038/s41598-017-15816-5 ; https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11748290/
-15. Hazekamp and Fischedick 2012: https://bedrocan.com/wp-content/uploads/2012-cannabis-from-cultivar-to-chemovar_hazekamp.pdf
+15. Hazekamp 2012: https://bedrocan.com/wp-content/uploads/2012-cannabis-from-cultivar-to-chemovar_hazekamp.pdf
 
 Sources for individual strains and events are attached to each entry in the two data files.
 
