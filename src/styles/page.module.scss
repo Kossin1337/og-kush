@@ -1,0 +1,30 @@
+@use './tokens' as *;
+
+.intro {
+  padding: 8rem var(--gutter) 3rem;
+  background: $limegreen;
+
+  p {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+}
+
+.body {
+  padding: 3rem var(--gutter) 5rem;
+}
+
+.sources {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+
+  li {
+    margin-bottom: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.muted {
+  color: rgba($leaf, 0.78);
+}

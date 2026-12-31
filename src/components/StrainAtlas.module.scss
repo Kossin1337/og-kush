@@ -1,0 +1,106 @@
+@use '../styles/tokens' as *;
+
+.picker {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 20rem;
+  font-weight: 600;
+
+  select {
+    padding: 0.65rem 0.8rem;
+    border: 2px solid $leaf;
+    border-radius: 0.5rem;
+    background: #fff;
+    font-weight: 400;
+  }
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0 0.75rem;
+
+  circle {
+    cursor: pointer;
+  }
+}
+
+.key {
+  margin: 0 0 2.5rem;
+  font-size: 0.95rem;
+}
+
+.land {
+  fill: $mist;
+}
+
+.point {
+  fill: rgba($leaf, 0.45);
+}
+
+.ancestor {
+  fill: $limegreen;
+  stroke: $leaf;
+  stroke-width: 2;
+}
+
+.current {
+  fill: $pistil;
+  stroke: $leaf;
+  stroke-width: 2;
+}
+
+.route,
+.routeDisputed {
+  fill: none;
+  stroke: $leaf;
+  stroke-width: 1.75;
+}
+
+.routeDisputed {
+  stroke-dasharray: 5 5;
+}
+
+.tree {
+  display: grid;
+  gap: 2rem 3rem;
+
+  @include from($bp-md) {
+    grid-template-columns: 13rem minmax(0, 1fr) 13rem;
+  }
+}
+
+.branch {
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid $leaf;
+    border-radius: 0.5rem;
+    background: transparent;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: $mist;
+    }
+  }
+
+  small {
+    display: block;
+    font-weight: 400;
+  }
+
+  .disputed {
+    border-style: dashed;
+  }
+}

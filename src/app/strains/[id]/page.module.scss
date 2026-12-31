@@ -1,0 +1,62 @@
+@use '../../../styles/tokens' as *;
+
+.intro {
+  display: grid;
+  align-items: end;
+  gap: 1rem 2rem;
+  padding: 7rem var(--gutter) 2rem;
+  background: $limegreen;
+
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.form {
+  height: 22rem;
+}
+
+.columns {
+  display: grid;
+  gap: 3rem 4rem;
+
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+.terpenes {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba($leaf, 0.2);
+  }
+}
+
+.swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+}
+
+.amount {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.relatives {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2rem 0;
+  }
+}

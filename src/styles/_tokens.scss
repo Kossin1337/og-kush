@@ -1,0 +1,15 @@
+$limegreen: #32cd32;
+$leaf: #0b3b1e; // text and dark surfaces
+$trichome: #f8fcf5; // light page surface
+$mist: #dcf4d4; // quiet tinted surface
+$pistil: #d9541e; // rare accent, taken from the orange hairs
+$calyx: #4b2e7f; // rare accent, taken from purple phenotypes
+
+$bp-md: 48rem;
+$bp-lg: 68rem;
+
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
