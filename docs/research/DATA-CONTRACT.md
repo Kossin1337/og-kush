@@ -1,0 +1,31 @@
+# Research data contract
+
+Every research file in `data/` follows these rules.
+
+## Rules
+1. No fact without a source. If it cannot be sourced, leave the field `null`; never estimate.
+2. Never write a DOI, PMID, title, author or number from memory. It must appear in a page, search result or dataset opened during the research.
+3. Record how a source was checked in `verification`:
+   - `full-text` - the paper or page itself was read
+   - `abstract` - only the abstract was read
+   - `search-snippet` - only seen in a search result
+   - `dataset` - computed from a downloaded dataset
+4. Medical statements carry an `evidenceLevel`:
+   `systematic-review` | `rct` | `observational` | `animal` | `in-vitro` | `review` | `chemistry`
+   Animal and in-vitro results are never phrased as effects in people.
+5. Vendor and community claims (Leafly, SeedFinder, breeders) are allowed for lineage and history,
+   and labelled `sourceType: "community" | "breeder" | "press" | "academic"`. They are never medical evidence.
+
+## Files
+- `data/papers.json` - `[{ id, title, authors, year, journal, doi, pmid, url, evidenceLevel, terpenes[], finding, limitations, verification }]`
+- `data/terpenes.json` - `[{ id, name, class, formula, smiles, aroma[], boilingPointC, alsoFoundIn[], evidence: [{ claim, evidenceLevel, paperIds[] }], sources[] }]`
+- `data/strains.json` - `[{ id, name, aliases[], type, terpeneProfile: { unit, n, method, values: { terpeneId: number }, sourceIds[], verification } | null, cannabinoids | null, notes }]`
+- `data/lineage.json` - `{ nodes: [{ id, name, kind: "landrace"|"cultivar", origin: { place, country, lat, lon } | null, era, breeder, story, confidence: "documented"|"widely-reported"|"disputed", sources[] }], edges: [{ parent, child, confidence, sources[] }] }`
+- `sources[]` entries - `{ title, url, sourceType, verification }`
+
+IDs are kebab-case and shared across files (`og-kush`, `beta-caryophyllene`).
+
+## Ranking-only strains
+When a source gives an order but no amounts, `terpeneProfile` is `null` and the strain carries
+`dominantTerpenes[]` (highest first) plus `dominantSources[]`. If a source says only "pinene", use the id `pinene`;
+never guess the isomer.

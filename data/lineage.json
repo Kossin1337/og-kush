@@ -1,0 +1,4644 @@
+{
+  "nodes": [
+    {
+      "id": "afghani",
+      "name": "Afghani",
+      "kind": "landrace",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Umbrella name for the broad-leaved hashish plants of Afghanistan, not one uniform variety, so it has no single map pin. Travellers on the 1970s hippie trail met an existing local crop. Botanists classify this group as var. afghanica and call it critically endangered through hybridisation.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannabis in Afghanistan - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_Afghanistan",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Landrace Strains: The Founding Mothers of Modern Cannabis",
+          "url": "https://sensiseeds.com/en/blog/landrace-strains",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "A classification of endangered high-THC cannabis (Cannabis sativa subsp. indica) domesticates and their wild relatives",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32296283/",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "hindu-kush",
+      "name": "Hindu Kush",
+      "kind": "landrace",
+      "origin": {
+        "place": "Hindu Kush region (pin: Chitral)",
+        "country": "Pakistan",
+        "lat": 35.8518,
+        "lon": 71.78636
+      },
+      "era": null,
+      "breeder": null,
+      "story": "Landrace group from the foothills of the Hindu Kush across Afghanistan and Pakistan. The pin marks Chitral, where a germplasm record documents a history of dry-sieved charas; commercial growing there is said to have ended after a 1970s crackdown.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Landrace Strains: The Founding Mothers of Modern Cannabis",
+          "url": "https://sensiseeds.com/en/blog/landrace-strains",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "USDA GRIN accession record: charas landrace, Chitral District",
+          "url": "https://npgstest.ars-grin.gov/gringlobal/accessiondetail?id=2158389",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Landrace.Wiki: RSC PAK KHY 0120210001 (Chitral)",
+          "url": "https://landrace.wiki/wiki/RSC-PAK-KHY-0120210001",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "mazar-i-sharif",
+      "name": "Mazar-i-Sharif",
+      "kind": "landrace",
+      "origin": {
+        "place": "Mazar-i-Sharif, Balkh",
+        "country": "Afghanistan",
+        "lat": 36.70904,
+        "lon": 67.11087
+      },
+      "era": null,
+      "breeder": null,
+      "story": "North Afghan hashish plant tied to the lowland towns of Balkh and Mazar-i-Sharif, and to the sieved hashish sold as 'Milk of Mazar'.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Mazar-i-Sharif (The Real Seed Company)",
+          "url": "https://seedfinder.eu/en/strain-info/mazar-i-sharif/the-real-seed-company",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "thai",
+      "name": "Thai",
+      "kind": "landrace",
+      "origin": {
+        "place": "Isan, northeast Thailand (pin: Nakhon Phanom)",
+        "country": "Thailand",
+        "lat": 17.41081,
+        "lon": 104.77856
+      },
+      "era": "1960s-1970s export era",
+      "breeder": null,
+      "story": "Source of the 'Thai sticks' exported during and after the Vietnam War. Most accounts place production across Isan, with Nakhon Phanom named as a hub; a seed-company account points to northern hill growers instead.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Bangkok Post special report (Thai sticks)",
+          "url": "https://www.bangkokpost.com/thailand/special-reports/845656",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News (Thailand / Nakhon Phanom)",
+          "url": "https://www.leafly.com/wp-home/?p=115127",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Verilife: Thai landrace strains",
+          "url": "https://www.verilife.com/blog/thai-landrace-strains",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "acapulco-gold",
+      "name": "Acapulco Gold",
+      "kind": "landrace",
+      "origin": {
+        "place": "Mountains around Acapulco, Guerrero (pin: Acapulco)",
+        "country": "Mexico",
+        "lat": 16.84942,
+        "lon": -99.90891
+      },
+      "era": "1960s",
+      "breeder": null,
+      "story": "Golden Mexican cannabis that became a 1960s counterculture name. Usually placed in the Guerrero mountains near Acapulco, though a competing account puts its origin in Oaxaca, and some sources call it a hybrid instead of a landrace.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Acapulco Gold - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Acapulco_Gold",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Acapulco Gold)",
+          "url": "https://hightimes.com/?p=299402",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Hanf Magazin: Acapulco Gold",
+          "url": "https://www.hanf-magazin.com/en/acapulco-gold/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "oaxacan",
+      "name": "Oaxacan",
+      "kind": "landrace",
+      "origin": {
+        "place": "Oaxaca (pin: Oaxaca city)",
+        "country": "Mexico",
+        "lat": 17.06025,
+        "lon": -96.72544
+      },
+      "era": "1970s",
+      "breeder": null,
+      "story": "Tall narrow-leaved cannabis attributed to Oaxaca, sought after in the 1970s. The history comes from seed companies and dispensaries, not archives.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "AllBud: Oaxaca Marijuana Strain",
+          "url": "https://www.allbud.com/marijuana-strains/sativa/oaxaca",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Strain Hunters: Mexico - Oaxaca Sativa",
+          "url": "https://forums.strainhunters.com/index.html/articles/landraces/mexico-oaxaca-sativa-r22/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Verilife: Mexican landrace strains",
+          "url": "https://www.verilife.com/learn/mexican-landrace-strains",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "mexican-landrace",
+      "name": "Mexican (unspecified)",
+      "kind": "landrace",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Placeholder for pedigrees that say only 'Mexican'. No region is given in those accounts, so none is shown here.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Verilife: Mexican landrace strains",
+          "url": "https://www.verilife.com/learn/mexican-landrace-strains",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis Now (Haze history)",
+          "url": "https://cannabisnow.com/?p=14345",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "colombian-gold",
+      "name": "Colombian Gold",
+      "kind": "landrace",
+      "origin": {
+        "place": "Sierra Nevada de Santa Marta (pin: Santa Marta)",
+        "country": "Colombia",
+        "lat": 11.23855,
+        "lon": -74.19427
+      },
+      "era": "1970s",
+      "breeder": null,
+      "story": "Also sold as Santa Marta Gold, from the Sierra Nevada de Santa Marta. It became famous during the 'bonanza marimbera', the 1970s export boom that reshaped Santa Marta and Barranquilla.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Colombian Gold",
+          "url": "https://weedmaps.com/strains/colombian-gold",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Colombian Gold Highland (The Landrace Team)",
+          "url": "https://seedfinder.eu/strain-info/Colombian_Gold_Highland/The_Landrace_Team/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "La bonanza marimbera (II) - El Heraldo",
+          "url": "https://www.elheraldo.co/columnas-de-opinion/la-bonanza-marimbera-ii-536522",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Banco de la Republica study on coffee in the Sierra Nevada de Santa Marta",
+          "url": "https://repositorio.banrep.gov.co/bitstreams/45571b9b-50fb-4bf3-ae82-962a06685f2a/download",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "colombian-landrace",
+      "name": "Colombian (unspecified)",
+      "kind": "landrace",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Placeholder for pedigrees that say only 'Colombian'. Colombia had several named types, including Punto Rojo and Santa Marta Gold, and these accounts do not say which was used.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Haze marijuana family strains appreciation",
+          "url": "https://www.leafly.com/news/strains-products/haze-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Punto Rojo",
+          "url": "https://weedmaps.com/strains/punto-rojo",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "panama-red",
+      "name": "Panama Red",
+      "kind": "landrace",
+      "origin": null,
+      "era": "1960s-1970s",
+      "breeder": null,
+      "story": "A 1960s and 1970s favourite that faded as cocaine displaced cannabis in Panama. Accounts disagree on where it grew (the Pearl Islands, the mountains or the drier Pacific side), so it has no pin. Leafly links it to the same populations as Colombian Red.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Panama red - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Panama_red",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Panama Red)",
+          "url": "https://hightimes.com/?p=299534",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Panama Red",
+          "url": "https://www.leafly.com/strains/panama-red",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "brazilian-landrace",
+      "name": "Brazilian",
+      "kind": "landrace",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Catch-all for old Brazilian lines such as Manga Rosa, usually traced to the northeast. It matters here as the reported mother of White Widow, a link that even its supporters call unproven.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Brazilian",
+          "url": "https://weedmaps.com/strains/brazilian",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Manga Rosa by Unknown or Legendary: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/manga-rosa-by-unknown-or-legendary-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Anuario do Instituto de Geociencias article on cannabis cultivation in Pernambuco",
+          "url": "https://revistas.ufrj.br/index.php/aigeo/article/download/40949/pdf/129327",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "durban-poison",
+      "name": "Durban Poison",
+      "kind": "landrace",
+      "origin": {
+        "place": "Durban",
+        "country": "South Africa",
+        "lat": -29.8579,
+        "lon": 31.0292
+      },
+      "era": "late 1970s (export to the US)",
+      "breeder": "Selected in the US by Mel Frank",
+      "story": "South African cannabis that Ed Rosenthal is said to have brought back in the late 1970s and shared with Mel Frank, who selected it for resin and faster flowering. A line reportedly went on to Sam the Skunkman in Amsterdam, so today's plant is a selected line, not an untouched landrace.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "The Fascinating History Of Durban Poison And The Origins Of Cannabis",
+          "url": "https://www.benzinga.com/markets/cannabis/21/07/21778530/the-fascinating-history-of-durban-poison-and-the-origins-of-cannabis",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Durban Poison",
+          "url": "https://weedmaps.com/strains/durban-poison",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "malawi-gold",
+      "name": "Malawi Gold",
+      "kind": "landrace",
+      "origin": {
+        "place": "Nkhotakota District (pin: Nkhotakota)",
+        "country": "Malawi",
+        "lat": -12.92744,
+        "lon": 34.29614
+      },
+      "era": null,
+      "breeder": null,
+      "story": "Known locally as chamba. Nkhotakota District has the strongest reputation for quality, though one seed listing gives Salima instead.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannabis in Malawi - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_Malawi",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sensi Seeds: Cannabis in Malawi",
+          "url": "https://sensiseeds.com/en/blog/cannabis-in-malawi-en",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Bud Backstories: Malawi Gold",
+          "url": "https://www.fatnugsmag.com/?p=14739",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "lambs-bread",
+      "name": "Lamb's Bread",
+      "kind": "landrace",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Jamaican sativa of unknown pedigree. The Bob Marley connection is anecdotal. Ganja is generally believed to have reached Jamaica with indentured Indian workers in the 19th century, but the date is disputed and early use is poorly documented.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Lamb's Bread",
+          "url": "https://www.leafly.com/sativa/lamb-s-bread",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Lamb's Bread",
+          "url": "https://weedmaps.com/strains/lamb-s-bread",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis in Jamaica - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_Jamaica",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis or alcohol? (UNODC Bulletin on Narcotics, 1972)",
+          "url": "https://www.unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1972-01-01_1_page002.html",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "kerala",
+      "name": "Kerala Gold / South Indian",
+      "kind": "landrace",
+      "origin": {
+        "place": "Idukki, Western Ghats, Kerala",
+        "country": "India",
+        "lat": 9.85,
+        "lon": 76.96667
+      },
+      "era": "1970s-1990s",
+      "breeder": null,
+      "story": "Also called Idukki Gold, from the highlands of the Western Ghats. Reports say the original is now scarce and that cannabis from other states is sold under the name. Used here for pedigrees that say 'South Indian'.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Idukki Gold - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Idukki_Gold",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Onmanorama: Ganja trail - Idukki Gold, Andhra, Orissa",
+          "url": "https://www.onmanorama.com/news/kerala/ganja-trail-idukki-gold-andhra-orissa.html",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Idukki Gold (Indian Landrace Exchange)",
+          "url": "https://seedfinder.eu/en/strain-info/idukki-gold/indian-landrace-exchange",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "nepalese",
+      "name": "Nepalese",
+      "kind": "landrace",
+      "origin": {
+        "place": "Kathmandu (hashish trade centre; pin only, plants came from wider Nepal)",
+        "country": "Nepal",
+        "lat": 27.70169,
+        "lon": 85.3206
+      },
+      "era": "1960s-1970s",
+      "breeder": null,
+      "story": "Himalayan plants behind the hand-rolled 'temple balls' sold in Kathmandu's licensed shops on Freak Street, until the trade was outlawed in the 1970s.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Kathmandu Post: The garden of Eden",
+          "url": "https://kathmandupost.com/miscellaneous/2018/09/29/the-garden-of-eden",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis in Nepal - Laws, Use, and History",
+          "url": "https://sensiseeds.com/en/blog/countries/cannabis-in-nepal-laws-use-history",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Nepalese Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/nepalese-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "lebanese",
+      "name": "Lebanese",
+      "kind": "landrace",
+      "origin": {
+        "place": "Bekaa Valley (pin: Baalbek)",
+        "country": "Lebanon",
+        "lat": 34.00583,
+        "lon": 36.21806
+      },
+      "era": null,
+      "breeder": null,
+      "story": "Grown in the Bekaa Valley mainly for sieved hashish. Hashish production was banned in 1926 under the French Mandate, then boomed in the 1975-1990 civil war. 'Red' and 'blonde' describe the hashish, not separate varieties.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannabis in Lebanon - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_Lebanon",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Al-Monitor: Lebanon hash and marijuana production rise",
+          "url": "https://al-monitor.com/originals/2017/05/lebanon-hash-marijuana-production-rise.html",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sensi Seeds: Cannabis in Lebanon",
+          "url": "https://sensiseeds.com/en/blog/cannabis-lebanon",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "moroccan-beldiya",
+      "name": "Moroccan Beldiya (Kif)",
+      "kind": "landrace",
+      "origin": {
+        "place": "Rif mountains (pin: Chefchaouen)",
+        "country": "Morocco",
+        "lat": 35.16878,
+        "lon": -5.2636
+      },
+      "era": null,
+      "breeder": null,
+      "story": "The rain-fed local variety of the Rif, called kif or beldiya. Field research in 2013 found that high-yield foreign hybrids needing irrigation had largely replaced it.",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Hashish Revival in Morocco",
+          "url": "https://hal.archives-ouvertes.fr/hal-01048576",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis and Cannabinoid Research review on Moroccan cannabis (PMC9587784)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9587784",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "haze",
+      "name": "Haze",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Santa Cruz, California",
+        "country": "United States",
+        "lat": 36.97412,
+        "lon": -122.0308
+      },
+      "era": "late 1960s-1970s",
+      "breeder": "Haze Brothers; Sam the Skunkman also credited",
+      "story": "Long-flowering sativa linked to two Santa Cruz growers remembered as the Haze Brothers. Its make-up is contested: one version uses three Colombian landraces only, another adds Mexican, Thai and South Indian plants.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News: Haze marijuana family strains appreciation",
+          "url": "https://www.leafly.com/news/strains-products/haze-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis Now (Haze history)",
+          "url": "https://cannabisnow.com/?p=14345",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "The Genetic Backbone Of The World's Best-Known Sativas: The History Of Haze Cannabis Strains",
+          "url": "https://benzinga.com/z/18200553",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Haze",
+          "url": "https://www.leafly.com/strains/haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "skunk-1",
+      "name": "Skunk #1",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Watsonville, Santa Cruz County, California",
+        "country": "United States",
+        "lat": 36.91023,
+        "lon": -121.75689
+      },
+      "era": "1970s",
+      "breeder": "Sacred Seeds; Sam the Skunkman (David Paul Watson)",
+      "story": "An early stabilised hybrid and a parent of much that followed. Watson described it as Afghan x Colombian x Acapulco Gold and took the seeds to the Netherlands in the 1980s (accounts say 1982, 1983 or 1985). Other Santa Cruz growers tell different origin stories.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Skunk Strain (Good Times, Santa Cruz)",
+          "url": "https://www.goodtimes.sc/skunk-strain/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sam the Skunkman - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sam_the_Skunkman",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sam the Skunkman: The Evolution of Hybrids",
+          "url": "https://sensiseeds.com/en/blog/sam-the-skunkman-the-evolution-of-hybrids",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Original Skunk No. 1 (Authentic Genetics)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/original-skunk-no-1/authentic-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "name": "Northern Lights",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Island near Seattle, Washington, by legend (pin: Seattle)",
+        "country": "United States",
+        "lat": 47.60621,
+        "lon": -122.33207
+      },
+      "era": "1970s-1985",
+      "breeder": "Unknown US grower ('The Indian'); developed by Nevil Schoenmakers",
+      "story": "Legend says it began as 11 plants on an island near Seattle before Nevil Schoenmakers developed it in the Netherlands. The story cannot be verified. Leafly calls the first version a pure Afghani cross, while most listings add Thai. Numbered lines such as Northern Lights #5 are grouped here.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News: Northern Lights strain highlight",
+          "url": "https://www.leafly.com/wp-home/?p=3489",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Northern Lights",
+          "url": "https://weedmaps.com/strains/northern-lights",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Strain Spotlight: Northern Lights and the Rise of Modern Indoor Cannabis",
+          "url": "https://beardbrospharms.com/articles/strain-spotlight-northern-lights-and-the-rise-of-modern-indoor-cannabis",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Northern Lights",
+          "url": "https://www.leafly.com/strains/northern-lights",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "blueberry",
+      "name": "Blueberry",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Eugene, Oregon",
+        "country": "United States",
+        "lat": 44.05207,
+        "lon": -123.08675
+      },
+      "era": "late 1970s",
+      "breeder": "DJ Short",
+      "story": "Bred by DJ Short, whose family dates the famous fruity plant to around 1979. Listings give Afghani with Thai lines; his son also names Oaxacan among the founding genetics.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
+          "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: DJ Short Blueberry",
+          "url": "https://weedmaps.com/strains/dj-short-blueberry",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "GrowDiaries: DJ Short Blueberry",
+          "url": "https://growdiaries.com/strains/dj-short-blueberry/diaries",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Merry Jane (Blueberry history)",
+          "url": "https://merryjane.com/?p=51439",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "white-widow",
+      "name": "White Widow",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "early 1990s",
+      "breeder": "Green House Seeds; Shantibaba and Ingemar both credited",
+      "story": "A 1990s Dutch coffeeshop classic with a disputed author. Shantibaba is most often credited, but Green House's Arjan Roskam names Ingemar, and another account has Ingemar finding the seeds in a batch of hash.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: White Widow lineage & genetics",
+          "url": "https://seedfinder.eu/en/strain-info/white-widow/lineage-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "White Widow (Cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/White_widow_(Cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: White Widow",
+          "url": "https://weedmaps.com/strains/white-widow",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "ak-47",
+      "name": "AK-47",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "1992",
+      "breeder": "Serious Seeds (Simon)",
+      "story": "Released by the Dutch company Serious Seeds in 1992. The breeder is reported to say only that it mixes Colombian, Mexican, Thai and Afghan genetics; another account says it began as just Thai and Afghan.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "AK-47 (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/AK-47_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Serious Seeds: AK-47",
+          "url": "https://www.seriousseeds.com/seeds/ak-47",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "jack-herer",
+      "name": "Jack Herer",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "1994",
+      "breeder": "Sensi Seeds",
+      "story": "Sensi Seeds has not published the recipe, so the usual Haze, Northern Lights #5 and Shiva Skunk pedigree is an informed guess.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannabis Strain Focus: Jack Herer from Sensi Seeds",
+          "url": "https://sensiseeds.com/en/blog/20-years-jack-herer",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Jack Herer (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/jack-herer/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Jack Herer",
+          "url": "https://weedmaps.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sensi Seeds - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sensi_Seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "chemdog",
+      "name": "Chemdog",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Northampton, Massachusetts (where the seeds were grown)",
+        "country": "United States",
+        "lat": 42.32509,
+        "lon": -72.6412
+      },
+      "era": "1991",
+      "breeder": "Greg 'Chemdog' Krzanowski, from bagseed",
+      "story": "Grown from seeds in a bag bought around a June 1991 Grateful Dead show at Deer Creek, Indiana. Retellings differ on the sellers and the show. Its ancestry is unknown; Nepalese and Thai roots are only a theory.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "High Times (Chemdog history)",
+          "url": "https://hightimes.com/?p=160919",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leaf Magazines: Cannthropology - Chemdog",
+          "url": "https://leafmagazines.com/culture/cannthropology-chemdog/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Amherst Bulletin (Chemdog / Greg Krzanowski)",
+          "url": "https://amherstbulletin.com/?p=35255",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Chemdog",
+          "url": "https://weedmaps.com/strains/chemdog",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "og-kush",
+      "name": "OG Kush",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Los Angeles, California",
+        "country": "United States",
+        "lat": 34.05223,
+        "lon": -118.24368
+      },
+      "era": "1992-1996",
+      "breeder": "Matt Berger and Josh D (popularised)",
+      "story": "Carried from Florida to Los Angeles in the mid-1990s by Matt Berger and made famous by Josh D, who says he discovered it and did not create it. Parentage is unsettled: Chemdog, Lemon Thai and Hindu Kush is the best-known theory, and Chemdog's own grower denies direct descent.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: OG Kush (ogk)",
+          "url": "https://weedmaps.com/strains/ogk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: OG Kush marijuana family strains appreciation",
+          "url": "https://www.leafly.com/news/strains-products/og-kush-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Best OG Kush in the US, 25th anniversary",
+          "url": "https://www.leafly.com/news/strains-products/best-og-kush-us-25th-anniversary",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis Business Times: The Curse of Kush",
+          "url": "https://www.cannabisbusinesstimes.com/article/the-curse-of-kush",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Chemdog history)",
+          "url": "https://hightimes.com/?p=160919",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "sour-diesel",
+      "name": "Sour Diesel",
+      "kind": "cultivar",
+      "origin": {
+        "place": "New York City",
+        "country": "United States",
+        "lat": 40.71427,
+        "lon": -74.00597
+      },
+      "era": "1990s",
+      "breeder": "Unknown; linked to AJ and the New York scene",
+      "story": "An accidental 1990s New York cross. Chemdog 91 appears in nearly every account, though SeedFinder places an Original Diesel in between. The pollen is credited either to a Super Skunk or to 'DNL', a plant said to combine Northern Lights with skunk and Hawaiian lines.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Sour Diesel",
+          "url": "https://weedmaps.com/strains/sour-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Phylos: Sour Diesel",
+          "url": "https://phylos.bio/variety/PGT-102325/sour-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Newsweed: Origins of Diesel variants",
+          "url": "https://www.newsweed.fr/en/origins-diesel-variants/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News (Sour Diesel)",
+          "url": "https://www.leafly.com/wp-home/?p=98230",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Chemdog history)",
+          "url": "https://hightimes.com/?p=160919",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Sour Dreams genealogy (shows Sour Diesel as Original Diesel x DNL)",
+          "url": "https://seedfinder.eu/en/strain-info/sour-dreams/sunshine-dream-genetics/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "bubba-kush",
+      "name": "Bubba Kush",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "1996-1998",
+      "breeder": "Matt 'Bubba' Berger",
+      "story": "An OG Kush plant pollinated an unknown indica that Matt Berger got in New Orleans, possibly Northern Lights. Sources split between Florida and California as its birthplace, so it has no pin.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News: Bubba Kush strain anniversary",
+          "url": "https://www.leafly.com/news/strains-products/bubba-kush-strain-anniversary-shopping",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Bubba Kush",
+          "url": "https://www.leafly.com/strains/bubba-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Bubba Kush",
+          "url": "https://weedmaps.com/strains/bubba-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "granddaddy-purple",
+      "name": "Granddaddy Purple",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Mendocino County, California (pin: Ukiah)",
+        "country": "United States",
+        "lat": 39.15017,
+        "lon": -123.20778
+      },
+      "era": "2003",
+      "breeder": "Ken Estes (popularised)",
+      "story": "Popularised by Ken Estes in 2003. LA Weekly reports he obtained it in Mendocino County and took it to the Bay Area. Most sources say Purple Urkle x Big Bud; Leafly says Mendo Purps, Skunk and Afghani.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Granddaddy Purple",
+          "url": "https://weedmaps.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Ken Estes Granddaddy Purple interview",
+          "url": "https://www.leafly.com/news/strains-products/ken-estes-granddaddy-purple-interview",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "LA Weekly (Ken Estes / Grand Daddy Purple)",
+          "url": "https://www.laweekly.com/532087-2/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "blue-dream",
+      "name": "Blue Dream",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Santa Cruz, California",
+        "country": "United States",
+        "lat": 36.97412,
+        "lon": -122.0308
+      },
+      "era": "2000s",
+      "breeder": "Unknown",
+      "story": "One of the best-known California hybrids, with no agreed breeder. Blueberry x Haze is widely accepted, but it is unclear which Blueberry was used, or whether the Haze was Santa Cruz Haze or Super Silver Haze.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "High Times (Blue Dream history)",
+          "url": "https://hightimes.com/?p=299117",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Blue Dream strain",
+          "url": "https://cannigma.com/?p=17131",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Blue Dream",
+          "url": "https://weedmaps.com/strains/blue-dream",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "girl-scout-cookies",
+      "name": "GSC (Girl Scout Cookies)",
+      "kind": "cultivar",
+      "origin": {
+        "place": "San Francisco, California",
+        "country": "United States",
+        "lat": 37.77493,
+        "lon": -122.41942
+      },
+      "era": "late 2000s",
+      "breeder": "Cookie Fam (Jai \"Jigga\" Chang)",
+      "story": "The strain that launched the Cookies era. Leafly credits San Francisco grower Jigga; the rapper Berner made it famous. OG Kush is the agreed side. The other side, 'F1 Durb', is not: Jigga told High Times that Durb was Durban Poison, while Sherbinski told Leafly it was not. The name was shortened to GSC under legal pressure.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News: Strain highlight - Cookie Fam certified GSC",
+          "url": "https://www.leafly.com/news/strains-products/strain-highlight-cookie-fam-certified-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Girl Scout Cookies)",
+          "url": "https://hightimes.com/?p=35629",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps News: The strains that made Cookies",
+          "url": "https://weedmaps.com/news/2021/09/the-strains-that-made-cookies",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Just desserts: The Cookies and Cakes family genealogy (Leafly News)",
+          "url": "https://www.leafly.com/news/strains-products/cookies-cakes-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "gelato",
+      "name": "Gelato",
+      "kind": "cultivar",
+      "origin": {
+        "place": "San Francisco Bay Area, California (pin: San Francisco)",
+        "country": "United States",
+        "lat": 37.77493,
+        "lon": -122.41942
+      },
+      "era": "after about 2014",
+      "breeder": "Sherbinski (Mario Guzman) with Cookie Fam",
+      "story": "Sunset Sherbet crossed with Thin Mint GSC by Bay Area breeder Sherbinski. Weedmaps places the pollination in a Sacramento garden he shared with Jigga. Numbered cuts such as #33 and #41 became parents themselves.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "GreenState: Gelato strain",
+          "url": "https://greenstate.com/lifestyle/gelato-strain",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Bacio Gelato: Sunset Sherbet x Thin Mint GSC (Cannabis Business Times)",
+          "url": "https://www.cannabisbusinesstimes.com/nutrition-plant-health/fertigation/article/15694253/bacio-gelato-sunset-sherbet-x-thin-mint-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Gelato",
+          "url": "https://weedmaps.com/strains/gelato",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps News: The strains that made Cookies",
+          "url": "https://weedmaps.com/news/2021/09/the-strains-that-made-cookies",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "wedding-cake",
+      "name": "Wedding Cake",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Los Angeles, California",
+        "country": "United States",
+        "lat": 34.05223,
+        "lon": -118.24368
+      },
+      "era": null,
+      "breeder": "Seed Junky Genetics",
+      "story": "A cut of Triangle Mints (#23) from Los Angeles breeder Seed Junky. Many shops describe a different cross, GSC x Cherry Pie, so two plants sold under this name may not be related in the same way.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Triangle Mints",
+          "url": "https://weedmaps.com/strains/triangle-mints",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Wedding Cake",
+          "url": "https://weedmaps.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Wedding Cake strain",
+          "url": "https://cannigma.com/strains/wedding-cake/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Wedding Cake",
+          "url": "https://www.leafly.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "gorilla-glue-4",
+      "name": "GG4 (Gorilla Glue #4)",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Las Vegas, Nevada (base of GG Strains)",
+        "country": "United States",
+        "lat": 36.17497,
+        "lon": -115.13722
+      },
+      "era": "by 2015",
+      "breeder": "GG Strains (Joesy Whales)",
+      "story": "An accident: a Chem's Sister plant turned hermaphrodite and pollinated Sour Dubb, and a seedling was later crossed with Chocolate Diesel. Renamed GG4 or Original Glue after a 2017 trademark suit by the glue company.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Gorilla Glue #4",
+          "url": "https://seedfinder.eu/en/strain-info/gorilla-glue-nr4/original-sensible-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Gorilla Glue Co. Is Suing the Makers of GG#4 Strain",
+          "url": "https://hightimes.com/?p=171901",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "The Cannabist (GG Strains settlement)",
+          "url": "https://www.thecannabist.co/?p=85204",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "zkittlez",
+      "name": "Zkittlez",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Mendocino County, California (pin: Ukiah)",
+        "country": "United States",
+        "lat": 39.15017,
+        "lon": -123.20778
+      },
+      "era": "by 2016",
+      "breeder": "3rd Gen Family and Terp Hogz",
+      "story": "Selected in Northern California by growers now known as Terp Hogz. Usually given as Grape Ape x Grapefruit with an undisclosed third parent. Now marketed as The Original Z after a 2023 trademark settlement.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Honeysuckle: Zkittlez, cannabis legacy, Fieldz & Terphogz, The Original Z",
+          "url": "https://honeysucklemag.com/zkittlez-cannabis-legacy-fieldz-terphogz-the-original-z",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "July 2022 - California Leaf",
+          "url": "https://issuu.com/nwleaf/docs/californialeaf_july2022/20",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Zkittlez: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/zkittlez-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Zkittlez",
+          "url": "https://weedmaps.com/strains/zkittlez",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "runtz",
+      "name": "Runtz",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Los Angeles, California",
+        "country": "United States",
+        "lat": 34.05223,
+        "lon": -118.24368
+      },
+      "era": "by 2020",
+      "breeder": "Ray Bama and Nick, Runtz crew",
+      "story": "Zkittlez x Gelato, named Leafly Strain of the Year in 2020. Which Gelato cut was used is not clear.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps News: Where did Runtz strains come from",
+          "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Runtz is the 2020 Leafly Strain of the Year",
+          "url": "https://www.leafly.com/news/strains-products/runtz-2020-leafly-strain-of-the-year",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Runtz",
+          "url": "https://www.leafly.com/strains/runtz",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "green-crack",
+      "name": "Green Crack (Cush)",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Athens, Georgia",
+        "country": "United States",
+        "lat": 33.96095,
+        "lon": -83.37794
+      },
+      "era": "1970s-1990s (accounts vary)",
+      "breeder": "Cecil C.",
+      "story": "Originally called Cush; Snoop Dogg is widely credited with the current name. Skunk #1 is the agreed parent, the other being an unidentified indica that some call Afghani. Accounts put it in Athens, Georgia, with one naming Ohio first.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Green / Cush",
+          "url": "https://weedmaps.com/strains/green",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Green Crack",
+          "url": "https://www.leafly.com/strains/green-crack",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Green Crack: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/green-crack-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "trainwreck",
+      "name": "Trainwreck",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Arcata, Humboldt County, California",
+        "country": "United States",
+        "lat": 40.86652,
+        "lon": -124.08284
+      },
+      "era": "late 1970s-1980s",
+      "breeder": "Unknown",
+      "story": "Clone from Humboldt County, usually described as Mexican, Thai and Afghani. The train-crash story behind the name has several versions and no proof.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Trainwreck (Humboldt Seed Organisation)",
+          "url": "https://seedfinder.eu/en/strain-info/trainwreck/humboldt-seed-organisation",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Trainwreck",
+          "url": "https://weedmaps.com/strains/trainwreck",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "super-silver-haze",
+      "name": "Super Silver Haze",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "1990s",
+      "breeder": "Green House Seeds; Nevil Schoenmakers and Shantibaba also credited",
+      "story": "Skunk, Northern Lights and Haze combined in Amsterdam. Often said to have won the Cannabis Cup in 1997, 1998 and 1999, though Wikipedia's list of winners shows only 1998 and 1999.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Super Silver Haze",
+          "url": "https://www.leafly.com/sativa/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Super Silver Haze",
+          "url": "https://weedmaps.com/strains/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Super Silver Haze (Green House Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/super-silver-haze/green-house-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis Cup - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_Cup",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "super-lemon-haze",
+      "name": "Super Lemon Haze",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "late 1990s",
+      "breeder": "Green House Seeds (Franco Loja)",
+      "story": "Lemon Skunk x Super Silver Haze, credited to Franco Loja of Green House Seeds.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Super Lemon Haze - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Super_Lemon_Haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Green House Seed Co. Super Lemon Haze (brand listing on Weedmaps)",
+          "url": "https://weedmaps.com/brands/green-house-seed-co/products/green-house-seed-co-super-lemon-haze",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Super Lemon Haze",
+          "url": "https://weedmaps.com/strains/super-lemon-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "harlequin",
+      "name": "Harlequin",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Reported as 'Mr. Green'",
+      "story": "One of the earlier CBD-rich cultivars. It was reportedly meant for hash and turned out to be high in CBD. Its pedigree lists Colombian Gold, Thai, Nepali and a Swiss sativa.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Harlequin (CBD): A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Harlequin",
+          "url": "https://weedmaps.com/strains/harlequin",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "acdc",
+      "name": "ACDC",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "2011",
+      "breeder": "Selected by Dr. William Courtney",
+      "story": "CBD-dominant selection of Cannatonic, described by High Times as about 20 parts CBD to 1 part THC. Named by California physician William Courtney, reportedly from seeds acquired in Barcelona.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times: Higher Profile - Dr. William Courtney",
+          "url": "https://hightimes.com/culture/people/higher-profile-dr-william-courtney/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: ACDC",
+          "url": "https://www.leafly.com/hybrid/acdc",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: AC/DC",
+          "url": "https://weedmaps.com/strains/ac-dc",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "cannatonic",
+      "name": "Cannatonic",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "2008",
+      "breeder": "Resin Seeds (Spain)",
+      "story": "Among the first cultivars known for CBD. SeedFinder's Resin Seeds entry gives MK Ultra x G13 Haze; other databases say Reina Madre x NYC Diesel.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Cannatonic (Resin Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Cannatonic strain",
+          "url": "https://cannigma.com/strains/cannatonic/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Cannatonic",
+          "url": "https://weedmaps.com/strains/cannatonic",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "charlottes-web",
+      "name": "Charlotte's Web",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Teller County, Colorado (pin: Woodland Park)",
+        "country": "United States",
+        "lat": 38.99388,
+        "lon": -105.05693
+      },
+      "era": "2011",
+      "breeder": "Stanley Brothers",
+      "story": "Low-THC, high-CBD plant bred in Colorado by crossing marijuana with hemp and later named after Charlotte Figi, a child with epilepsy. The exact parents were never published. This entry records history only, not medical evidence.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Charlotte's Web (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Charlotte%27s_web_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Pot with a purpose: Teller County brothers' marijuana grown for medical benefits",
+          "url": "https://gazette.com/?p=1249471",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News (Charlotte's Web)",
+          "url": "https://www.leafly.com/wp-home/?p=114686",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "sunset-sherbet",
+      "name": "Sunset Sherbet",
+      "kind": "cultivar",
+      "origin": {
+        "place": "San Francisco Bay Area, California (pin: San Francisco)",
+        "country": "United States",
+        "lat": 37.77493,
+        "lon": -122.41942
+      },
+      "era": "around 2014",
+      "breeder": "Sherbinski (Mario Guzman)",
+      "story": "By Sherbinski's account an accident: a Pink Panties male pollinated a GSC plant at his grandmother's house.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Sunset Sherbert",
+          "url": "https://leafly.com/hybrid/sunset-sherbert",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "GreenState: Gelato strain",
+          "url": "https://greenstate.com/lifestyle/gelato-strain",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Sunset Sherbert (Concrete Jungle Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sunset-sherbert/concrete-jungle-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "pink-panties",
+      "name": "Pink Panties",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Best known as the father of Sunset Sherbet. One account gives Burmese Kush and a Florida Kush plant, another Thin Mint GSC and a South Florida OG Kush.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Pink Panties",
+          "url": "https://weedmaps.com/strains/pink-panties",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Pink Panties Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/pink-panties-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Sunset Sherbert (Concrete Jungle Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sunset-sherbert/concrete-jungle-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "shiva-skunk",
+      "name": "Shiva Skunk",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": null,
+      "breeder": "Sensi Seeds",
+      "story": "Sensi Seeds' cross of Northern Lights #5 and Skunk #1, as stated in the breeder's own listing.",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Shiva Skunk Feminised",
+          "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Shiva Skunk (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/shiva-skunk/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "super-skunk",
+      "name": "Super Skunk",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "1990",
+      "breeder": "Sensi Seeds",
+      "story": "Released in 1990 and described by Sensi Seeds as its first project to bring in an Afghani line, crossed with Skunk #1.",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Super Skunk",
+          "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Super Skunk (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/super-skunk/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Super Skunk",
+          "url": "https://weedmaps.com/strains/super-skunk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "big-bud",
+      "name": "Big Bud",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "1980s",
+      "breeder": "US origin; developed by the Dutch Seed Bank and Sensi Seeds",
+      "story": "Heavy-yielding plant that Sensi Seeds says was born in the USA and brought to the Netherlands in the 1980s. Afghani and Skunk #1 are the usual parents, with Northern Lights as a possible third.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Sensi Seeds Big Bud (brand listing on Weedmaps)",
+          "url": "https://weedmaps.com/brands/sensi-seeds/products/sensi-seeds-big-bud",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Big Bud",
+          "url": "https://weedmaps.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Big Bud",
+          "url": "https://www.leafly.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "purple-urkle",
+      "name": "Purple Urkle",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Unknown",
+      "story": "Purple California clone thought to be a selection of Mendocino Purps. Some sources reverse the story and call it a selection of Granddaddy Purple.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Purple Urkle",
+          "url": "https://www.leafly.com/strains/purple-urkle",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News (history of the Purples)",
+          "url": "https://www.leafly.ca/wp-home/?p=166872",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "mendocino-purps",
+      "name": "Mendocino Purps",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Mendocino County, California (pin: Ukiah)",
+        "country": "United States",
+        "lat": 39.15017,
+        "lon": -123.20778
+      },
+      "era": null,
+      "breeder": "Unknown",
+      "story": "Purple clone from Mendocino County. SeedFinder describes an inbred landrace descendant; a Leafly history instead traces it to Purple Kush.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Mendocino Purps",
+          "url": "https://www.leafly.com/strains/mendocino-purps",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Mendo Purps (Unknown or Legendary)",
+          "url": "https://seedfinder.eu/en/strain-info/mendo-purps/unknown-or-legendary",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Mendocino Purps",
+          "url": "https://weedmaps.com/strains/mendocino-purps",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News (history of the Purples)",
+          "url": "https://www.leafly.ca/wp-home/?p=166872",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "purple-kush",
+      "name": "Purple Kush",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Oakland, California",
+        "country": "United States",
+        "lat": 37.80437,
+        "lon": -122.2708
+      },
+      "era": null,
+      "breeder": "Unknown",
+      "story": "From the Oakland area, usually given as Hindu Kush x Purple Afghani. The draft cannabis genome published in 2011 was sequenced from this strain; that study did not test its pedigree.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Purple Kush",
+          "url": "https://www.leafly.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Purple Kush",
+          "url": "https://weedmaps.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "The draft genome and transcriptome of Cannabis sativa",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3359589",
+          "sourceType": "academic",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "lemon-skunk",
+      "name": "Lemon Skunk",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "DNA Genetics; separate Green House version",
+      "story": "DNA Genetics describes two Skunk #1 selections crossed together. Green House sells a different plant under the same name, listed as Skunk x Citral.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Lemon Skunk",
+          "url": "https://weedmaps.com/strains/lemon-skunk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Green House Seed Co. Lemon Skunk (brand listing on Weedmaps)",
+          "url": "https://weedmaps.com/brands/green-house-seed-co/products/green-house-seed-co-lemon-skunk",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Lemon Skunk (Jordan of the Islands)",
+          "url": "https://seedfinder.eu/en/strain-info/lemon-skunk/jordan-of-the-islands/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "triangle-kush",
+      "name": "Triangle Kush",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Unknown Florida grower",
+      "story": "Florida clone from the OG Kush circle. It is called an OG Kush selection, a sibling grown from the same seeds, or an Emerald Triangle x Hindu Kush cross.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Triangle Kush",
+          "url": "https://weedmaps.com/strains/triangle-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Triangle Kush (clone only)",
+          "url": "https://seedfinder.eu/en/strain-info/triangle-kush/clone-only-strains",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Westword: Triangle Kush is a favorite with Colorado tokers",
+          "url": "https://www.westword.com/marijuana/triangle-kush-is-a-favorite-with-colorado-tokers-9008891",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "animal-mints",
+      "name": "Animal Mints",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Los Angeles, California",
+        "country": "United States",
+        "lat": 34.05223,
+        "lon": -118.24368
+      },
+      "era": null,
+      "breeder": "Seed Junky Genetics",
+      "story": "Animal Cookies crossed with SinMint Cookies in the leading theory, or with Blue Power in another. The breeder has released little information.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Animal Mints (Seed Junky Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/animal-mints/seed-junky-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Animal Mints strain is an iconic powerhouse of pot",
+          "url": "https://www.greenstate.com/reviews/strains/animal-mints-strain/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "animal-cookies",
+      "name": "Animal Cookies",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "B.C. Bud Depot; also credited to Seed Junky Genetics",
+      "story": "GSC crossed with a backcrossed Fire OG, according to B.C. Bud Depot's description on SeedFinder.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Animal Cookies (B.C. Bud Depot)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/animal-cookies/bc-bud-depot",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Animal Mints strain is an iconic powerhouse of pot",
+          "url": "https://www.greenstate.com/reviews/strains/animal-mints-strain/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "chems-sister",
+      "name": "Chem's Sister",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Northampton, Massachusetts (where the seeds were grown)",
+        "country": "United States",
+        "lat": 42.32509,
+        "lon": -72.6412
+      },
+      "era": "1991",
+      "breeder": "Greg 'Chemdog' Krzanowski",
+      "story": "A sister plant from the original Chemdog seeds, and a parent of GG4.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Chem's Sister",
+          "url": "https://weedmaps.com/strains/chem-s-sister",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leaf Magazines: Cannthropology - Chemdog",
+          "url": "https://leafmagazines.com/culture/cannthropology-chemdog/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "sour-dubb",
+      "name": "Sour Dubb",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Clone-only parent of GG4. SeedFinder lists NYC Diesel x Sour Bubble; other guides say Sour Diesel x Sour Bubble.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sour Dubb x Sis Lights (Zoolander Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sour-dubb-x-sis-lights/zoolander-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Sour Dub Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/sour-dub-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "chocolate-diesel",
+      "name": "Chocolate Diesel",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": null,
+      "story": "Sour Diesel offspring and third parent of GG4. The other side is given as Chocolate Trip or as Chocolate Thai.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sister Glue (GG Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/sister-glue/gg-genetics/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "grape-ape",
+      "name": "Grape Ape",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "after 2004",
+      "breeder": "Apothecary Genetics (Bret Bogue)",
+      "story": "Grape-scented indica from Mendocino Purps, Skunk #1 and Afghani. Some reports leave out the Mendocino Purps.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Cannabis strain highlight - the great Grape Ape",
+          "url": "https://www.leafly.com/news/strains-products/cannabis-strain-highlight-the-great-grape-ape",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Westword: Why Colorado tokers love Grape Ape",
+          "url": "https://www.westword.com/news/why-colorado-tokers-love-grape-ape-8111396/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Grape Ape",
+          "url": "https://www.leafly.com/strains/grape-ape",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "cherry-pie",
+      "name": "Cherry Pie",
+      "kind": "cultivar",
+      "origin": {
+        "place": "San Francisco, California",
+        "country": "United States",
+        "lat": 37.77493,
+        "lon": -122.41942
+      },
+      "era": null,
+      "breeder": "Pieguy and Jigga; Ken Estes also credited",
+      "story": "Granddaddy Purple x Durban Poison from San Francisco, brought to wider notice through the Cookies circle.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Cherry Pie",
+          "url": "https://weedmaps.com/strains/cherry-pie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Get to know your favorite strain: Cherry Pie (Abstrax)",
+          "url": "https://abstraxtech.com/blogs/learn/get-to-know-your-favorite-strain-cherry-pie",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "pineapple-express",
+      "name": "Pineapple Express",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "mid-2000s (claimed)",
+      "breeder": "G13 Labs (claimed)",
+      "story": "G13 Labs claims a mid-2000s cross of Trainwreck and Hawaiian. Seth Rogen has said no such plant existed until the 2008 film, and many versions now share the name.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Pineapple Express",
+          "url": "https://weedmaps.com/strains/pineapple-express",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "gmo-cookies",
+      "name": "GMO Cookies (Garlic Cookies)",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Mamiko Seeds; skunkmasterflex also credited",
+      "story": "Chemdog D x GSC, named for its garlic, mushroom and onion smell. Often confused with Divine Genetics' Chem Cookies.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: GMO Cookies",
+          "url": "https://weedmaps.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: GMO Cookies",
+          "url": "https://www.leafly.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Garlic Cookies",
+          "url": "https://weedmaps.com/strains/garlic-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "do-si-dos",
+      "name": "Do-Si-Dos",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Portland, Oregon (base of Archive Seed Bank)",
+        "country": "United States",
+        "lat": 45.52345,
+        "lon": -122.67621
+      },
+      "era": "by 2017",
+      "breeder": "Archive Seed Bank",
+      "story": "OG Kush Breath, a GSC selection, crossed with Archive's Face Off OG male.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Do-Si-Dos (Archive Seed Bank)",
+          "url": "https://seedfinder.eu/en/strain-info/do-si-dos/archive-seed-bank",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Strain Review: Do-Si-Dos by Cultivated Industries",
+          "url": "https://www.wweek.com/cannabis/2017/03/19/strain-review-do-si-dos-by-cultivated-industries/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Do-Si-Dos",
+          "url": "https://weedmaps.com/strains/do-si-dos",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Made in Oregon - cannabis seeds available at Oregon dispensaries",
+          "url": "https://www.leafly.com/news/strains-products/made-in-oregon-cannabis-seeds-available-at-oregon-dispensaries",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "mac",
+      "name": "MAC (Miracle Alien Cookies)",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Capulator",
+      "story": "Alien Cookies (from GSC) crossed with the one surviving male of a Colombian x Starfighter cross, which is the 'miracle' in the name.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
+          "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: MAC 1 (Capulator)",
+          "url": "https://seedfinder.eu/en/strain-info/mac-1/capulator",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese (Exodus Cheese)",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Luton, England",
+        "country": "United Kingdom",
+        "lat": 51.87967,
+        "lon": -0.41748
+      },
+      "era": "late 1980s",
+      "breeder": "Anonymous grower; spread by the Exodus community",
+      "story": "A single unusual plant from a pack of Skunk #1 seeds, reportedly grown in the Chiltern Hills in 1988-89 and later spread by the Exodus community in Luton.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "7 Best Cheese Strains: A Cheese Strain Guide",
+          "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Exodus Cheese",
+          "url": "https://weedmaps.com/strains/exodus-cheese",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "amnesia-haze",
+      "name": "Amnesia Haze",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": null,
+      "breeder": "Soma Seeds; Hy-Pro / Super Strains",
+      "story": "Dutch coffeeshop staple with at least two sources: Soma's Amnesia Haze and the Hy-Pro cut called simply Amnesia. The two are routinely sold under the same name.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Amnesia Haze (Soma Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/amnesia-haze/soma-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Amnesia Haze by Soma Seeds: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/amnesia-haze-by-soma-seeds-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Amnesia (Hy-Pro Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/amnesia/hy-pro-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Amnesia Haze",
+          "url": "https://weedmaps.com/strains/amnesia-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "name": "G13",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "1970s-1980s",
+      "breeder": "Unknown",
+      "story": "Said to have been smuggled out of the US government cannabis programme in Mississippi. The programme is real, but there is no evidence that this plant came from it.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: G-13 (Unknown or Legendary)",
+          "url": "https://seedfinder.eu/en/strain-info/g-13/unknown-or-legendary",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: G-13",
+          "url": "https://weedmaps.com/strains/g-13",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "G13 Strain Origin: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/g13-strain-origin-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "g13-haze",
+      "name": "G13 Haze",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": null,
+      "breeder": "Barney's Farm",
+      "story": "The G13 clone combined with Haze by Barney's Farm.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: G13 Haze",
+          "url": "https://www.leafly.com/strains/g13-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Who is the cannabis breeder Barney's Farm",
+          "url": "https://www.leafly.com/news/growing/who-is-the-cannabis-breeder-barneys-farm",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "mk-ultra",
+      "name": "MK Ultra",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "by 2003",
+      "breeder": "T.H.Seeds",
+      "story": "OG Kush x G13 from T.H.Seeds. Leafly reports a first-place indica award at the 2003 Cannabis Cup.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: MK Ultra",
+          "url": "https://www.leafly.com/strains/mk-ultra",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "nyc-diesel",
+      "name": "NYC Diesel",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": "1997",
+      "breeder": "Soma Seeds (Soma)",
+      "story": "Bred by Soma in Amsterdam and renamed after the attacks of 11 September 2001. Listed as Mexican x Afghani or as Sour Diesel x Afghani/Hawaiian.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: NYC Diesel (Soma Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/nyc-diesel/soma-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: NYC Diesel",
+          "url": "https://weedmaps.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "It's a NYC (Diesel) Thing",
+          "url": "https://excelsior-nyc.squarespace.com/content/nyc-diesel",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "maui-wowie",
+      "name": "Maui Wowie",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Maui, Hawaii (pin: Wailuku)",
+        "country": "United States",
+        "lat": 20.89133,
+        "lon": -156.50604
+      },
+      "era": "1960s-1970s",
+      "breeder": "Unknown",
+      "story": "Hawaii's most famous cannabis name. Some call it a landrace, others a local cross of a Hawaiian plant with an unknown strain. No early record settles the point.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Maui Wowie",
+          "url": "https://weedmaps.com/strains/maui-wowie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Maui Wowie",
+          "url": "https://www.leafly.com/strains/maui-wowie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Maui Wowie 101: the history and high of Hawaii's finest",
+          "url": "https://www.mountainviewtoday.ca/cannabis-weekly/maui-wowie-101-the-history-and-high-of-hawaiis-finest-4788163",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "tangie",
+      "name": "Tangie",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "by 2011",
+      "breeder": "Crockett Family Farms with DNA Genetics",
+      "story": "California Orange and Skunk genetics worked by the Crockett family and released with DNA Genetics of Amsterdam. One account routes the orange side through the family's Tangerine Dream.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Tangie marijuana family strains appreciation",
+          "url": "https://www.leafly.com/news/strains-products/tangie-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Tangie strain",
+          "url": "https://cannigma.com/strains/tangie/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Tangie",
+          "url": "https://weedmaps.com/strains/tangie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "california-orange",
+      "name": "California Orange",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "by 1980",
+      "breeder": "Unknown",
+      "story": "Citrus-scented line dating to at least 1980. Leafly calls its origin a mystery; a folk account says Thai or Cambodian crossed with Afghan.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: California Orange",
+          "url": "https://www.leafly.com/strains/california-orange",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly (Canada) strain page: California Orange",
+          "url": "https://www.leafly.ca/hybrid/california-orange",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "ice-cream-cake",
+      "name": "Ice Cream Cake",
+      "kind": "cultivar",
+      "origin": null,
+      "era": "by 2019",
+      "breeder": null,
+      "story": "Wedding Cake x Gelato #33. Leafly reports a first place at the 2019 Emerald Cup. Several breeders sell their own versions.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Ice Cream Cake",
+          "url": "https://www.leafly.com/strains/ice-cream-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Ice Cream Cake strain, July 2022 highlight",
+          "url": "https://www.leafly.com/news/strains-products/ice-cream-cake-strain-july-2022-highlight",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "jealousy",
+      "name": "Jealousy",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Los Angeles, California",
+        "country": "United States",
+        "lat": 34.05223,
+        "lon": -118.24368
+      },
+      "era": "by 2022",
+      "breeder": "Seed Junky Genetics",
+      "story": "Sherbert Bx1 x Gelato #41 and Leafly's Strain of the Year for 2022. Both parents carry Sherbet ancestry, so this is a cross within one family.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Jealousy strain, February 2024 highlight",
+          "url": "https://www.leafly.com/news/strains-products/jealousy-strain-february-2024-highlight",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Jealousy (Seed Junky Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/jealousy/seed-junky-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Jealousy",
+          "url": "https://www.leafly.com/strains/jealousy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "lsd",
+      "name": "LSD",
+      "kind": "cultivar",
+      "origin": {
+        "place": "Amsterdam",
+        "country": "Netherlands",
+        "lat": 52.37403,
+        "lon": 4.88969
+      },
+      "era": null,
+      "breeder": "Barney's Farm",
+      "story": "Skunk #1 x Mazar-i-Sharif from Barney's Farm.",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: LSD (Barney's Farm)",
+          "url": "https://seedfinder.eu/en/strain-info/lsd/barneys-farm",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: LSD",
+          "url": "https://www.leafly.com/hybrid/lsd",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Who is the cannabis breeder Barney's Farm",
+          "url": "https://www.leafly.com/news/growing/who-is-the-cannabis-breeder-barneys-farm",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "id": "lemon-thai",
+      "name": "Lemon Thai",
+      "kind": "cultivar",
+      "origin": null,
+      "era": null,
+      "breeder": "Dutch Flowers (one of several claimed)",
+      "story": "Thai crossed with a Hawaiian strain. It matters mainly as one of the proposed ancestors of OG Kush.",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Lemon Thai",
+          "url": "https://weedmaps.com/strains/lemon-thai",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Lemon Thai Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/lemon-thai-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Lemon Thai",
+          "url": "https://www.leafly.com/strains/lemon-thai",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "parent": "colombian-landrace",
+      "child": "haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Haze marijuana family strains appreciation",
+          "url": "https://www.leafly.com/news/strains-products/haze-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannabis Now (Haze history)",
+          "url": "https://cannabisnow.com/?p=14345",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mexican-landrace",
+      "child": "haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Cannabis Now (Haze history)",
+          "url": "https://cannabisnow.com/?p=14345",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Haze",
+          "url": "https://www.leafly.com/strains/haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Haze",
+          "url": "https://www.leafly.com/strains/haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "kerala",
+      "child": "haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Haze",
+          "url": "https://www.leafly.com/strains/haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "skunk-1",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
+          "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Original Skunk No. 1 (Authentic Genetics)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/original-skunk-no-1/authentic-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "acapulco-gold",
+      "child": "skunk-1",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
+          "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Original Skunk No. 1 (Authentic Genetics)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/original-skunk-no-1/authentic-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "colombian-gold",
+      "child": "skunk-1",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
+          "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Original Skunk No. 1 (Authentic Genetics)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/original-skunk-no-1/authentic-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "northern-lights",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Northern Lights strain highlight",
+          "url": "https://www.leafly.com/wp-home/?p=3489",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Northern Lights",
+          "url": "https://www.leafly.com/strains/northern-lights",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "northern-lights",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Northern Lights",
+          "url": "https://www.leafly.com/strains/northern-lights",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "blueberry",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: DJ Short Blueberry",
+          "url": "https://weedmaps.com/strains/dj-short-blueberry",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
+          "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "blueberry",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: DJ Short Blueberry",
+          "url": "https://weedmaps.com/strains/dj-short-blueberry",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
+          "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "oaxacan",
+      "child": "blueberry",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
+          "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "brazilian-landrace",
+      "child": "white-widow",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: White Widow lineage & genetics",
+          "url": "https://seedfinder.eu/en/strain-info/white-widow/lineage-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "White Widow (Cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/White_widow_(Cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "kerala",
+      "child": "white-widow",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: White Widow lineage & genetics",
+          "url": "https://seedfinder.eu/en/strain-info/white-widow/lineage-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "White Widow (Cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/White_widow_(Cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "ak-47",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "AK-47 (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/AK-47_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "ak-47",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "AK-47 (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/AK-47_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "colombian-landrace",
+      "child": "ak-47",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "AK-47 (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/AK-47_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mexican-landrace",
+      "child": "ak-47",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: AK-47",
+          "url": "https://weedmaps.com/strains/ak-47",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "AK-47 (cannabis) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/AK-47_(cannabis)",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "haze",
+      "child": "jack-herer",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Jack Herer",
+          "url": "https://weedmaps.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "jack-herer",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Jack Herer",
+          "url": "https://weedmaps.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "shiva-skunk",
+      "child": "jack-herer",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Jack Herer",
+          "url": "https://weedmaps.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "jack-herer",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Jack Herer (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/jack-herer/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Grow With Jane: Jack Herer (Sensi Seeds)",
+          "url": "https://growithjane.com/strain/jack-herer-sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "chemdog",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Chemdog",
+          "url": "https://weedmaps.com/strains/chemdog",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Chem's Sister",
+          "url": "https://weedmaps.com/strains/chem-s-sister",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "nepalese",
+      "child": "chemdog",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Chemdog",
+          "url": "https://weedmaps.com/strains/chemdog",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Chem's Sister",
+          "url": "https://weedmaps.com/strains/chem-s-sister",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chemdog",
+      "child": "og-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: OG Kush (ogk)",
+          "url": "https://weedmaps.com/strains/ogk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "lemon-thai",
+      "child": "og-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: OG Kush (ogk)",
+          "url": "https://weedmaps.com/strains/ogk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "hindu-kush",
+      "child": "og-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: OG Kush (ogk)",
+          "url": "https://weedmaps.com/strains/ogk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chemdog",
+      "child": "sour-diesel",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Phylos: Sour Diesel",
+          "url": "https://phylos.bio/variety/PGT-102325/sour-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Sour Diesel strain",
+          "url": "https://cannigma.com/?p=17355",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "super-skunk",
+      "child": "sour-diesel",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Phylos: Sour Diesel",
+          "url": "https://phylos.bio/variety/PGT-102325/sour-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Sour Diesel strain",
+          "url": "https://cannigma.com/?p=17355",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "sour-diesel",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Newsweed: Origins of Diesel variants",
+          "url": "https://www.newsweed.fr/en/origins-diesel-variants/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "og-kush",
+      "child": "bubba-kush",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Bubba Kush strain anniversary",
+          "url": "https://www.leafly.com/news/strains-products/bubba-kush-strain-anniversary-shopping",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "bubba-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Bubba Kush",
+          "url": "https://www.leafly.com/strains/bubba-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Bubba Kush",
+          "url": "https://weedmaps.com/strains/bubba-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "purple-urkle",
+      "child": "granddaddy-purple",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Granddaddy Purple",
+          "url": "https://weedmaps.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "big-bud",
+      "child": "granddaddy-purple",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Granddaddy Purple",
+          "url": "https://weedmaps.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mendocino-purps",
+      "child": "granddaddy-purple",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "granddaddy-purple",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "granddaddy-purple",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "blueberry",
+      "child": "blue-dream",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times (Blue Dream history)",
+          "url": "https://hightimes.com/?p=299117",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Blue Dream",
+          "url": "https://weedmaps.com/strains/blue-dream",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "haze",
+      "child": "blue-dream",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "High Times (Blue Dream history)",
+          "url": "https://hightimes.com/?p=299117",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Blue Dream",
+          "url": "https://weedmaps.com/strains/blue-dream",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "super-silver-haze",
+      "child": "blue-dream",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Cannigma: Blue Dream strain",
+          "url": "https://cannigma.com/?p=17131",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Blue Dream history)",
+          "url": "https://hightimes.com/?p=299117",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "durban-poison",
+      "child": "girl-scout-cookies",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News: Strain highlight - Cookie Fam certified GSC",
+          "url": "https://www.leafly.com/news/strains-products/strain-highlight-cookie-fam-certified-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Girl Scout Cookies)",
+          "url": "https://hightimes.com/?p=35629",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Just desserts: The Cookies and Cakes family genealogy (Leafly News)",
+          "url": "https://www.leafly.com/news/strains-products/cookies-cakes-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "og-kush",
+      "child": "girl-scout-cookies",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Strain highlight - Cookie Fam certified GSC",
+          "url": "https://www.leafly.com/news/strains-products/strain-highlight-cookie-fam-certified-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "High Times (Girl Scout Cookies)",
+          "url": "https://hightimes.com/?p=35629",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sunset-sherbet",
+      "child": "gelato",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Bacio Gelato: Sunset Sherbet x Thin Mint GSC (Cannabis Business Times)",
+          "url": "https://www.cannabisbusinesstimes.com/nutrition-plant-health/fertigation/article/15694253/bacio-gelato-sunset-sherbet-x-thin-mint-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "GreenState: Gelato strain",
+          "url": "https://greenstate.com/lifestyle/gelato-strain",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "gelato",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Bacio Gelato: Sunset Sherbet x Thin Mint GSC (Cannabis Business Times)",
+          "url": "https://www.cannabisbusinesstimes.com/nutrition-plant-health/fertigation/article/15694253/bacio-gelato-sunset-sherbet-x-thin-mint-gsc",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "GreenState: Gelato strain",
+          "url": "https://greenstate.com/lifestyle/gelato-strain",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "triangle-kush",
+      "child": "wedding-cake",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Triangle Mints",
+          "url": "https://weedmaps.com/strains/triangle-mints",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Wedding Cake strain",
+          "url": "https://cannigma.com/strains/wedding-cake/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "animal-mints",
+      "child": "wedding-cake",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Triangle Mints",
+          "url": "https://weedmaps.com/strains/triangle-mints",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Cannigma: Wedding Cake strain",
+          "url": "https://cannigma.com/strains/wedding-cake/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "wedding-cake",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Cannigma: Wedding Cake strain",
+          "url": "https://cannigma.com/strains/wedding-cake/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Wedding Cake",
+          "url": "https://weedmaps.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "cherry-pie",
+      "child": "wedding-cake",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Cannigma: Wedding Cake strain",
+          "url": "https://cannigma.com/strains/wedding-cake/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Wedding Cake",
+          "url": "https://weedmaps.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chems-sister",
+      "child": "gorilla-glue-4",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Gorilla Glue #4",
+          "url": "https://seedfinder.eu/en/strain-info/gorilla-glue-nr4/original-sensible-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sour-dubb",
+      "child": "gorilla-glue-4",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Gorilla Glue #4",
+          "url": "https://seedfinder.eu/en/strain-info/gorilla-glue-nr4/original-sensible-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chocolate-diesel",
+      "child": "gorilla-glue-4",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder genealogy: Gorilla Glue #4",
+          "url": "https://seedfinder.eu/en/strain-info/gorilla-glue-nr4/original-sensible-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "grape-ape",
+      "child": "zkittlez",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Zkittlez: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/zkittlez-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Zkittlez",
+          "url": "https://weedmaps.com/strains/zkittlez",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "zkittlez",
+      "child": "runtz",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps News: Where did Runtz strains come from",
+          "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "gelato",
+      "child": "runtz",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps News: Where did Runtz strains come from",
+          "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "green-crack",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Green / Cush",
+          "url": "https://weedmaps.com/strains/green",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Green Crack: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/green-crack-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "green-crack",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Green Crack: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/green-crack-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mexican-landrace",
+      "child": "trainwreck",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "trainwreck",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "trainwreck",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "super-silver-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Super Silver Haze",
+          "url": "https://www.leafly.com/sativa/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "super-silver-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Super Silver Haze",
+          "url": "https://www.leafly.com/sativa/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "haze",
+      "child": "super-silver-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Super Silver Haze",
+          "url": "https://www.leafly.com/sativa/super-silver-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "lemon-skunk",
+      "child": "super-lemon-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Super Lemon Haze - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Super_Lemon_Haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "super-silver-haze",
+      "child": "super-lemon-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Super Lemon Haze - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Super_Lemon_Haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "colombian-gold",
+      "child": "harlequin",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Harlequin (CBD): A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "harlequin",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Harlequin (CBD): A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "nepalese",
+      "child": "harlequin",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Harlequin (CBD): A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "cannatonic",
+      "child": "acdc",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: ACDC",
+          "url": "https://www.leafly.com/hybrid/acdc",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mk-ultra",
+      "child": "cannatonic",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Cannatonic (Resin Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "g13-haze",
+      "child": "cannatonic",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: Cannatonic (Resin Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "nyc-diesel",
+      "child": "cannatonic",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Cannigma: Cannatonic strain",
+          "url": "https://cannigma.com/strains/cannatonic/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Cannatonic",
+          "url": "https://weedmaps.com/strains/cannatonic",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "sunset-sherbet",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Sunset Sherbert",
+          "url": "https://leafly.com/hybrid/sunset-sherbert",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "pink-panties",
+      "child": "sunset-sherbet",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Sunset Sherbert",
+          "url": "https://leafly.com/hybrid/sunset-sherbert",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "og-kush",
+      "child": "pink-panties",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sunset Sherbert (Concrete Jungle Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sunset-sherbert/concrete-jungle-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "pink-panties",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sunset Sherbert (Concrete Jungle Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sunset-sherbert/concrete-jungle-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "shiva-skunk",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Shiva Skunk Feminised",
+          "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "shiva-skunk",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Shiva Skunk Feminised",
+          "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "super-skunk",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Super Skunk",
+          "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Super Skunk (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/super-skunk/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "super-skunk",
+      "confidence": "documented",
+      "sources": [
+        {
+          "title": "Sensi Seeds: Super Skunk",
+          "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Super Skunk (Sensi Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/super-skunk/sensi-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "big-bud",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Big Bud",
+          "url": "https://weedmaps.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "big-bud",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Big Bud",
+          "url": "https://weedmaps.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "northern-lights",
+      "child": "big-bud",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Big Bud",
+          "url": "https://weedmaps.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly strain page: Big Bud",
+          "url": "https://www.leafly.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mendocino-purps",
+      "child": "purple-urkle",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Purple Urkle",
+          "url": "https://www.leafly.com/strains/purple-urkle",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "purple-kush",
+      "child": "mendocino-purps",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly News (history of the Purples)",
+          "url": "https://www.leafly.ca/wp-home/?p=166872",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "hindu-kush",
+      "child": "purple-kush",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Purple Kush",
+          "url": "https://www.leafly.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Purple Kush",
+          "url": "https://weedmaps.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "purple-kush",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Purple Kush",
+          "url": "https://www.leafly.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Purple Kush",
+          "url": "https://weedmaps.com/strains/purple-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "lemon-skunk",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Lemon Skunk",
+          "url": "https://weedmaps.com/strains/lemon-skunk",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "og-kush",
+      "child": "triangle-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Westword: Triangle Kush is a favorite with Colorado tokers",
+          "url": "https://www.westword.com/marijuana/triangle-kush-is-a-favorite-with-colorado-tokers-9008891",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "hindu-kush",
+      "child": "triangle-kush",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Triangle Kush",
+          "url": "https://weedmaps.com/strains/triangle-kush",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "animal-cookies",
+      "child": "animal-mints",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Animal Mints (Seed Junky Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/animal-mints/seed-junky-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Animal Mints strain is an iconic powerhouse of pot",
+          "url": "https://www.greenstate.com/reviews/strains/animal-mints-strain/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "animal-cookies",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Animal Cookies (B.C. Bud Depot)",
+          "url": "https://seedfinder.eu/index.php/en/strain-info/animal-cookies/bc-bud-depot",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chemdog",
+      "child": "chems-sister",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Chem's Sister",
+          "url": "https://weedmaps.com/strains/chem-s-sister",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "nyc-diesel",
+      "child": "sour-dubb",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sour Dubb x Sis Lights (Zoolander Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/sour-dubb-x-sis-lights/zoolander-seeds/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sour-diesel",
+      "child": "sour-dubb",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Sour Dub Strain: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/sour-dub-strain-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sour-diesel",
+      "child": "chocolate-diesel",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder genealogy: Sister Glue (GG Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/sister-glue/gg-genetics/genealogy",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Gorilla Glue #4",
+          "url": "https://weedmaps.com/strains/gorilla-glue-4",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "grape-ape",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Westword: Why Colorado tokers love Grape Ape",
+          "url": "https://www.westword.com/news/why-colorado-tokers-love-grape-ape-8111396/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Cannabis strain highlight - the great Grape Ape",
+          "url": "https://www.leafly.com/news/strains-products/cannabis-strain-highlight-the-great-grape-ape",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "grape-ape",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Westword: Why Colorado tokers love Grape Ape",
+          "url": "https://www.westword.com/news/why-colorado-tokers-love-grape-ape-8111396/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Cannabis strain highlight - the great Grape Ape",
+          "url": "https://www.leafly.com/news/strains-products/cannabis-strain-highlight-the-great-grape-ape",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mendocino-purps",
+      "child": "grape-ape",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Westword: Why Colorado tokers love Grape Ape",
+          "url": "https://www.westword.com/news/why-colorado-tokers-love-grape-ape-8111396/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Leafly News: Cannabis strain highlight - the great Grape Ape",
+          "url": "https://www.leafly.com/news/strains-products/cannabis-strain-highlight-the-great-grape-ape",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "granddaddy-purple",
+      "child": "cherry-pie",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Cherry Pie",
+          "url": "https://weedmaps.com/strains/cherry-pie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "durban-poison",
+      "child": "cherry-pie",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Cherry Pie",
+          "url": "https://weedmaps.com/strains/cherry-pie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "trainwreck",
+      "child": "pineapple-express",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Pineapple Express",
+          "url": "https://weedmaps.com/strains/pineapple-express",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "chemdog",
+      "child": "gmo-cookies",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: GMO Cookies",
+          "url": "https://www.leafly.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: GMO Cookies",
+          "url": "https://weedmaps.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "gmo-cookies",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: GMO Cookies",
+          "url": "https://www.leafly.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: GMO Cookies",
+          "url": "https://weedmaps.com/strains/gmo-cookies",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "do-si-dos",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Do-Si-Dos (Archive Seed Bank)",
+          "url": "https://seedfinder.eu/en/strain-info/do-si-dos/archive-seed-bank",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Strain Review: Do-Si-Dos by Cultivated Industries",
+          "url": "https://www.wweek.com/cannabis/2017/03/19/strain-review-do-si-dos-by-cultivated-industries/",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "girl-scout-cookies",
+      "child": "mac",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
+          "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "colombian-landrace",
+      "child": "mac",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
+          "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "cheese",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "7 Best Cheese Strains: A Cheese Strain Guide",
+          "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",
+          "sourceType": "breeder",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Exodus Cheese",
+          "url": "https://weedmaps.com/strains/exodus-cheese",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "amnesia-haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Amnesia Haze by Soma Seeds: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/amnesia-haze-by-soma-seeds-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "amnesia-haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Amnesia Haze by Soma Seeds: A Comprehensive Strain Guide",
+          "url": "https://www.jointcommerce.com/blog/amnesia-haze-by-soma-seeds-a-comprehensive-strain-guide",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "haze",
+      "child": "amnesia-haze",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "The Genetic Backbone Of The World's Best-Known Sativas: The History Of Haze Cannabis Strains",
+          "url": "https://benzinga.com/z/18200553",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "g13",
+      "child": "g13-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: G13 Haze",
+          "url": "https://www.leafly.com/strains/g13-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "haze",
+      "child": "g13-haze",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: G13 Haze",
+          "url": "https://www.leafly.com/strains/g13-haze",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "og-kush",
+      "child": "mk-ultra",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: MK Ultra",
+          "url": "https://www.leafly.com/strains/mk-ultra",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "g13",
+      "child": "mk-ultra",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: MK Ultra",
+          "url": "https://www.leafly.com/strains/mk-ultra",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "nyc-diesel",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: NYC Diesel",
+          "url": "https://weedmaps.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: NYC Diesel (Soma Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/nyc-diesel/soma-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mexican-landrace",
+      "child": "nyc-diesel",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: NYC Diesel",
+          "url": "https://weedmaps.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sour-diesel",
+      "child": "nyc-diesel",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "SeedFinder: NYC Diesel (Soma Seeds)",
+          "url": "https://seedfinder.eu/en/strain-info/nyc-diesel/soma-seeds",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "california-orange",
+      "child": "tangie",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannigma: Tangie strain",
+          "url": "https://cannigma.com/strains/tangie/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Tangie",
+          "url": "https://weedmaps.com/strains/tangie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "tangie",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Cannigma: Tangie strain",
+          "url": "https://cannigma.com/strains/tangie/",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "Weedmaps strain page: Tangie",
+          "url": "https://weedmaps.com/strains/tangie",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "california-orange",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly (Canada) strain page: California Orange",
+          "url": "https://www.leafly.ca/hybrid/california-orange",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "afghani",
+      "child": "california-orange",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "title": "Leafly (Canada) strain page: California Orange",
+          "url": "https://www.leafly.ca/hybrid/california-orange",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "wedding-cake",
+      "child": "ice-cream-cake",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Ice Cream Cake",
+          "url": "https://www.leafly.com/strains/ice-cream-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "gelato",
+      "child": "ice-cream-cake",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: Ice Cream Cake",
+          "url": "https://www.leafly.com/strains/ice-cream-cake",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "sunset-sherbet",
+      "child": "jealousy",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Jealousy strain, February 2024 highlight",
+          "url": "https://www.leafly.com/news/strains-products/jealousy-strain-february-2024-highlight",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Jealousy (Seed Junky Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/jealousy/seed-junky-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "gelato",
+      "child": "jealousy",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly News: Jealousy strain, February 2024 highlight",
+          "url": "https://www.leafly.com/news/strains-products/jealousy-strain-february-2024-highlight",
+          "sourceType": "press",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: Jealousy (Seed Junky Genetics)",
+          "url": "https://seedfinder.eu/en/strain-info/jealousy/seed-junky-genetics",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "skunk-1",
+      "child": "lsd",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: LSD",
+          "url": "https://www.leafly.com/hybrid/lsd",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: LSD (Barney's Farm)",
+          "url": "https://seedfinder.eu/en/strain-info/lsd/barneys-farm",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "mazar-i-sharif",
+      "child": "lsd",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Leafly strain page: LSD",
+          "url": "https://www.leafly.com/hybrid/lsd",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        },
+        {
+          "title": "SeedFinder: LSD (Barney's Farm)",
+          "url": "https://seedfinder.eu/en/strain-info/lsd/barneys-farm",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    },
+    {
+      "parent": "thai",
+      "child": "lemon-thai",
+      "confidence": "widely-reported",
+      "sources": [
+        {
+          "title": "Weedmaps strain page: Lemon Thai",
+          "url": "https://weedmaps.com/strains/lemon-thai",
+          "sourceType": "community",
+          "verification": "search-snippet"
+        }
+      ]
+    }
+  ]
+}

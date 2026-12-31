@@ -1,0 +1,788 @@
+[
+  {
+    "id": "gertsch-2008-bcp-cb2",
+    "title": "Beta-caryophyllene is a dietary cannabinoid",
+    "authors": "Gertsch J, Leonti M, Raduner S, Racz I, Chen JZ, Xie XQ, Altmann KH, Karsak M, Zimmer A",
+    "year": 2008,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "doi": "10.1073/pnas.0803601105",
+    "pmid": "18574142",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18574142/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "(E)-beta-caryophyllene bound selectively to the CB2 receptor (Ki 155 ± 4 nM) and acted as a functional CB2 agonist. Oral dosing reduced inflammation in wild-type mice but not in mice lacking CB2.",
+    "limitations": "Receptor assays and mice, not people. Later studies found only a weak CB2 interaction (Finlay 2020) or negligible CB1/CB2 affinity (Wiley 2024).",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "klauke-2014-bcp-pain",
+    "title": "The cannabinoid CB2 receptor-selective phytocannabinoid beta-caryophyllene exerts analgesic effects in mouse models of inflammatory and neuropathic pain",
+    "authors": "Klauke AL, Racz I, Pradier B, Markert A, Zimmer AM, Gertsch J, Zimmer A",
+    "year": 2014,
+    "journal": "European Neuropsychopharmacology",
+    "doi": "10.1016/j.euroneuro.2013.10.008",
+    "pmid": "24210682",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24210682/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "In mice, oral beta-caryophyllene reduced late-phase formalin pain in a CB2-dependent way and eased heat and touch hypersensitivity in a neuropathic pain model, with no sign of tolerance.",
+    "limitations": "Mouse models only. It had no effect on early-phase (acute) formalin responses.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "alizadeh-2022-bcp-food-addiction",
+    "title": "The effect of β-caryophyllene on food addiction and its related behaviors: A randomized, double-blind, placebo-controlled trial",
+    "authors": "Alizadeh, et al.",
+    "year": 2022,
+    "journal": "Appetite",
+    "doi": "10.1016/j.appet.2022.106160",
+    "pmid": "35809704",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35809704/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "52 women with obesity and food addiction took 100 mg/day beta-caryophyllene or placebo for 8 weeks. The food-addiction score fell slightly more than with placebo (1.5 vs 0.7 points), a borderline result (corrected P = 0.05). Body composition, appetite, eating behaviour, mental health, oxytocin and NPY did not differ.",
+    "limitations": "Small single trial of an oral capsule, not cannabis. The main result is borderline. The trial registry planned 84 participants in three groups, but the paper reports 52 in two. Read the full text before quoting it.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "spindle-2024-limonene-thc",
+    "title": "Vaporized D-Limonene Selectively Mitigates the Acute Anxiogenic Effects of Δ9-Tetrahydrocannabinol in Healthy Adults Who Intermittently Use Cannabis",
+    "authors": "Spindle TR, et al.",
+    "year": 2024,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2024.111267",
+    "pmid": "38498958",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/38498958",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "In a double-blind study of 20 healthy adults, 30 mg vaporized THC plus 15 mg d-limonene gave lower 'anxious/nervous' and 'paranoid' ratings than 30 mg THC alone. Other THC effects and THC blood levels were unchanged.",
+    "limitations": "Only 12 participants received the 15 mg limonene dose. On the STAI-S anxiety scale the difference was not significant (p = 0.08). A later review (Cogan 2026) says this dose is unlikely to be met in ordinary cannabis flower. Healthy volunteers, not patients; the team has filed a patent application.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "pinene-thc-2025-memory",
+    "title": "The Individual and Interactive Effects of Alpha-Pinene and Delta-9-Tetrahydrocannabinol in Healthy Adults",
+    "authors": "Kumar L, Spindle TR, Zamarripa CA, Elder HJ, Russo EB, Bigelow G, Vandrey R",
+    "year": 2025,
+    "journal": "Medical Cannabis and Cannabinoids",
+    "doi": "10.1159/000547014",
+    "pmid": "40734690",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306963/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "NULL RESULT. In a double-blind, placebo-controlled study of 19 healthy adults, inhaled alpha-pinene (0.5, 5 or 15 mg) did not reduce the memory impairment caused by 30 mg THC. Alpha-pinene alone (15 mg) did not differ from placebo.",
+    "limitations": "Small sample: 19 participants, while the registry (NCT04130633) lists 33 enrolled. Healthy volunteers and single doses.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "johnson-2023-myrcene-driving",
+    "title": "The Effects of β-myrcene on Simulated Driving and Divided Attention: A Double-Blind, Placebo-Controlled, Crossover Pilot Study",
+    "authors": "Johnson MB, McKnight S, Taylor EP, Mechtler L, Ralyea CC",
+    "year": 2023,
+    "journal": "Cannabis",
+    "doi": "10.26828/cannabis/2023.01.002",
+    "pmid": "37287732",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212270/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "In 10 people, a 15 mg oral capsule of pure beta-myrcene worsened speed control and increased errors on a divided-attention task in a driving simulator, compared with placebo.",
+    "limitations": "Pilot with n = 10 and no power calculation; other driving measures were not significant. It measured driving skills, not sleep or sedation.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "dold-2023-silexan-meta",
+    "title": "Efficacy of Silexan in patients with anxiety disorders: a meta-analysis of randomized, placebo-controlled trials",
+    "authors": "Dold M, Bartova L, Volz HP, Seifritz E, Möller HJ, Schläfke S, Kasper S",
+    "year": 2023,
+    "journal": "European Archives of Psychiatry and Clinical Neuroscience",
+    "doi": "10.1007/s00406-022-01547-w",
+    "pmid": "36717399",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36717399/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Pooling 5 placebo-controlled trials of oral lavender oil (Silexan 80 mg/day, 10 weeks), treated patients were more likely to respond (at least a 50% drop in Hamilton Anxiety score; rate ratio 1.34), with adverse events similar to placebo.",
+    "limitations": "Silexan is a standardized oral lavender oil (about 37% linalool, 34% linalyl acetate), so this is not evidence for linalool alone or for cannabis. One author is affiliated with Dr. Willmar Schwabe GmbH & Co. KG.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "donelli-2019-lavender-meta",
+    "title": "Effects of lavender on anxiety: A systematic review and meta-analysis",
+    "authors": "Donelli, Antonelli, Bellinazzi, Gensini, Firenzuoli",
+    "year": 2019,
+    "journal": "Phytomedicine",
+    "doi": "10.1016/j.phymed.2019.153099",
+    "pmid": "31655395",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31655395/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Lavender inhalation was associated with lower anxiety scores (Hedges' g = -0.73, 95% CI -1.00 to -0.46, 1,682 participants) but had no significant effect on systolic blood pressure.",
+    "limitations": "Most included trials had a high overall risk of bias and the studies were heterogeneous; the authors call the inhalation result only an indication of an effect. Lavender oil, not linalool alone.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "harada-2018-linalool-odor",
+    "title": "Linalool Odor-Induced Anxiolytic Effects in Mice",
+    "authors": "Harada, Kashiwadani, Kanmura, Kuwaki",
+    "year": 2018,
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "doi": "10.3389/fnbeh.2018.00241",
+    "pmid": "30405369",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6206409/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Linalool odor reduced anxiety-like behaviour in mice without motor impairment. The effect was absent in mice that could not smell and was blocked by flumazenil, pointing to smell-triggered GABA-A signalling.",
+    "limitations": "Mice only. Effect sizes were not visible.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "do-vale-2002-myrcene",
+    "title": "Central effects of citral, myrcene and limonene, constituents of essential oil chemotypes from Lippia alba (Mill.) N.E. Brown",
+    "authors": "Gurgel do Vale, Couto Furtado, Santos, Viana",
+    "year": 2002,
+    "journal": "Phytomedicine",
+    "doi": null,
+    "pmid": "12587690",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12587690/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "myrcene",
+      "limonene"
+    ],
+    "finding": "In mice, 200 mg/kg myrcene or limonene lengthened barbiturate sleeping time about 2.6-fold and relaxed muscles. Neither reduced anxiety-like behaviour; higher doses looked slightly anxiogenic.",
+    "limitations": "Mice given high doses, with sleep induced by a barbiturate. It does not show sedation in people.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "myrcene-1991-neurobehavioral",
+    "title": "Neurobehavioral study of the effect of beta-myrcene on rodents",
+    "authors": null,
+    "year": 1991,
+    "journal": "Brazilian Journal of Medical and Biological Research",
+    "doi": null,
+    "pmid": "1797273",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1797273/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "NULL RESULT. Oral beta-myrcene (1 g/kg) had no measurable effect on exploratory or anxiety-related behaviour in rats and mice, and did not protect mice against induced seizures.",
+    "limitations": "Rodents only. Authors were not visible in the search results.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "surendran-2021-myrcene-review",
+    "title": "Myrcene—What Are the Potential Health Benefits of This Flavouring and Aroma Agent?",
+    "authors": "Surendran S, et al.",
+    "year": 2021,
+    "journal": "Frontiers in Nutrition",
+    "doi": "10.3389/fnut.2021.699666",
+    "pmid": "34350208",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34350208/",
+    "evidenceLevel": "review",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "Animal and cell studies suggest anti-inflammatory, analgesic and sedative activity, but human evidence is lacking: the review found only two human studies, both of inhaled plant oils with less than 25% myrcene. It calls for randomized trials of pure myrcene.",
+    "limitations": "Narrative review of mostly preclinical work. Its introduction repeats the 'couch-lock' idea (more than 0.5% myrcene is 'likely' to sedate) without human trial evidence.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "ntp-2010-myrcene-tr557",
+    "title": "Toxicology and Carcinogenesis Studies of beta-Myrcene in F344/N Rats and B6C3F1 Mice (Gavage Studies), NTP TR 557",
+    "authors": "National Toxicology Program",
+    "year": 2010,
+    "journal": "NTP Technical Report Series",
+    "doi": null,
+    "pmid": "21415873",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21415873/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "SAFETY. In 2-year gavage studies, beta-myrcene showed clear evidence of carcinogenic activity in male rats (kidney tumours) and male mice (liver tumours), and equivocal evidence in females.",
+    "limitations": "Rodents given high doses (0.25-1 g/kg) by feeding tube. NTP's genetic toxicity tests were negative. Relevance to cannabis use is not established.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "ntp-2026-alpha-pinene-tr606",
+    "title": "NTP Technical Report on the Toxicology and Carcinogenesis Studies of α-Pinene (CASRN 80-56-8) Administered by Inhalation to Sprague Dawley (Hsd:Sprague Dawley SD) Rats, B6C3F1/N Mice, and CD-1 Mice: Technical Report 606",
+    "authors": "National Toxicology Program",
+    "year": 2026,
+    "journal": "NTP Technical Report Series",
+    "doi": "10.22427/NTP-TR-606",
+    "pmid": "42531438",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42531438/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "SAFETY. In 2-year inhalation studies, NTP rated carcinogenic activity as 'some evidence' in male rats (urinary bladder tumours) and 'clear evidence' in female rats (mammary gland tumours) and in male and female mice (Harderian gland, liver and lung tumours).",
+    "limitations": "Rodents breathing alpha-pinene for 2 years (rats up to 200 ppm, mice up to 400 ppm); relevance to cannabis use is not established.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "yang-2016-pinene-sleep",
+    "title": "α-Pinene, a Major Constituent of Pine Tree Oils, Enhances Non-Rapid Eye Movement Sleep in Mice through GABAA-benzodiazepine Receptors",
+    "authors": "Yang H, Woo J, Pae AN, Um MY, Cho NC, Park KD, Yoon M, Kim J, Lee CJ, Cho S",
+    "year": 2016,
+    "journal": "Molecular Pharmacology",
+    "doi": "10.1124/mol.116.105080",
+    "pmid": "27573669",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27573669/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "In mice, oral (-)-alpha-pinene increased non-REM sleep and shortened the time to fall asleep. Zolpidem mimicked and flumazenil blocked the effect, pointing to the GABA-A benzodiazepine site.",
+    "limitations": "Mice only.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "lee-2017-pinene-memory-mice",
+    "title": "Amelioration of Scopolamine-Induced Learning and Memory Impairment by α-Pinene in C57BL/6 Mice",
+    "authors": "Lee GY, Lee C, Park GH, Jang JH",
+    "year": 2017,
+    "journal": "Evidence-Based Complementary and Alternative Medicine",
+    "doi": "10.1155/2017/4926815",
+    "pmid": "29234406",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5687139/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "In mice with drug-induced (scopolamine) memory loss, alpha-pinene improved performance in a water maze.",
+    "limitations": "Mice with an artificial memory deficit. A human study of alpha-pinene against THC-induced memory impairment found no benefit.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "santiago-2019-absence-entourage",
+    "title": "Absence of Entourage: Terpenoids Commonly Found in Cannabis sativa Do Not Modulate the Functional Activity of Δ9-THC at Human CB1 and CB2 Receptors",
+    "authors": "Santiago, Sachdev, Arnold, McGregor, Connor",
+    "year": 2019,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2019.0016",
+    "pmid": "31559333",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6757242/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene",
+      "beta-caryophyllene",
+      "linalool",
+      "limonene",
+      "myrcene"
+    ],
+    "finding": "NULL RESULT. None of six common cannabis terpenes activated human CB1 or CB2 receptors or changed the signalling of THC at them.",
+    "limitations": "Cell assay with one type of readout; it cannot rule out effects at other targets.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "finlay-2020-no-entourage",
+    "title": "Terpenoids From Cannabis Do Not Mediate an Entourage Effect by Acting at Cannabinoid Receptors",
+    "authors": "Finlay DB, Sircombe KJ, Nimick M, Jones C, Glass M",
+    "year": 2020,
+    "journal": "Frontiers in Pharmacology",
+    "doi": "10.3389/fphar.2020.00359",
+    "pmid": "32269529",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7109307/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "myrcene",
+      "alpha-pinene",
+      "beta-pinene",
+      "beta-caryophyllene",
+      "limonene"
+    ],
+    "finding": "NULL RESULT. Five terpenes, alone or mixed, did not change cannabinoid binding or the effects of THC and CBD at CB1 or CB2, apart from a possible weak interaction of beta-caryophyllene with CB2.",
+    "limitations": "Cell assays only.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "heblinski-2020-trp",
+    "title": "Terpenoids Commonly Found in Cannabis sativa Do Not Modulate the Actions of Phytocannabinoids or Endocannabinoids on TRPA1 and TRPV1 Channels",
+    "authors": "Heblinski, et al.",
+    "year": 2020,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2019.0099",
+    "pmid": "33376801",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7759271/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene",
+      "beta-caryophyllene",
+      "linalool",
+      "limonene",
+      "myrcene",
+      "humulene"
+    ],
+    "finding": "NULL RESULT. Seven common cannabis terpenoids did not activate the TRPA1 or TRPV1 channels or change how THC and endocannabinoids act on them.",
+    "limitations": "Cell assay only. A 2019 study reported the opposite for myrcene at TRPV1.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "lavigne-2021-cannabimimetic",
+    "title": "Cannabis sativa terpenes are cannabimimetic and selectively enhance cannabinoid activity",
+    "authors": "LaVigne, et al.",
+    "year": 2021,
+    "journal": "Scientific Reports",
+    "doi": "10.1038/s41598-021-87740-8",
+    "pmid": "33859287",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050080/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene",
+      "geraniol",
+      "linalool",
+      "beta-pinene"
+    ],
+    "finding": "SUPPORTS ENTOURAGE. In mice, alpha-humulene, geraniol, linalool and beta-pinene each produced at least 3 of 4 classic cannabinoid behaviours, and their effects added to those of a synthetic cannabinoid (WIN55,212). In cells, all activated CB1.",
+    "limitations": "Mice and cells. It used a synthetic cannabinoid and found additive effects. The CB1 result conflicts with Santiago 2019 and Finlay 2020.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "raz-2023-cb1-synergy",
+    "title": "Selected cannabis terpenes synergize with THC to produce increased CB1 receptor activation",
+    "authors": "Raz N, Eyal AM, Berneman Zeitouni D, Hen-Shoval D, Davidson EM, Danieli A, Tauber M, Ben-Chaim Y",
+    "year": 2023,
+    "journal": "Biochemical Pharmacology",
+    "doi": "10.1016/j.bcp.2023.115548",
+    "pmid": "37084981",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37084981/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [],
+    "finding": "SUPPORTS ENTOURAGE. In frog egg cells carrying CB1, 16 terpenes each activated the receptor at about 10-50% of THC's level, and some terpene-THC mixtures activated it more than the sum of the parts.",
+    "limitations": "One artificial cell system, in conflict with other labs. Project CBD reports that four authors work for a medical cannabis manufacturer. The terpenes were not listed in the search results, so none are tagged.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "schwarz-2024-terpenes-pain",
+    "title": "Terpenes from Cannabis sativa induce antinociception in a mouse model of chronic neuropathic pain via activation of adenosine A2A receptors",
+    "authors": "Schwarz AM, Keresztes A, Bui T, Hecksel R, Peña A, Lent B, Gao ZG, Gamez-Rivera M, Seekins CA, Chou K, Appel TL, Jacobson KA, Al-Obeidi FA, Streicher JM",
+    "year": 2024,
+    "journal": "Pain",
+    "doi": "10.1097/j.pain.0000000000003265",
+    "pmid": "38709489",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38709489/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene",
+      "beta-caryophyllene",
+      "beta-pinene",
+      "geraniol",
+      "linalool"
+    ],
+    "finding": "In mice with nerve pain, five terpenes (200 mg/kg) gave relief roughly equal to 10 mg/kg morphine and showed no reward in a conditioning test. The effect ran through adenosine A2A receptors in the spinal cord.",
+    "limitations": "Mice only, at high injected doses. The mechanism is not a cannabinoid receptor.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "carey-2024-terpenes-thc-rats",
+    "title": "Discriminative stimulus properties of Cannabis sativa terpenes in rats",
+    "authors": "Carey, Ghodrati, France",
+    "year": 2024,
+    "journal": "Behavioural Pharmacology",
+    "doi": null,
+    "pmid": "38660819",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38660819/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "linalool",
+      "limonene",
+      "humulene"
+    ],
+    "finding": "NULL RESULT. In rats trained to recognize THC, linalool, limonene, gamma-terpinene and alpha-humulene were not THC-like and did not make THC more potent; alpha-humulene made it less potent.",
+    "limitations": "Rats only. The test measures how recognizable THC's effect is, not medical benefit.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "wiley-2024-minor-cannabinoids-terpenes",
+    "title": "Evaluation of cannabimimetic effects of selected minor cannabinoids and Terpenoids in mice",
+    "authors": "Wiley JL, Marusich JA, Blough BE, Namjoshi O, Brackeen M, Akinfiresoye LR, Walker TD, Prioleau C, Barrus DG, Gamage TF",
+    "year": 2024,
+    "journal": "Progress in Neuro-Psychopharmacology and Biological Psychiatry",
+    "doi": "10.1016/j.pnpbp.2024.110984",
+    "pmid": "38417478",
+    "url": "https://rti.org/publication/evaluation-cannabimimetic-effects-selected-minor-cannabinoids-terpenoids-mice",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "NULL RESULT. Beta-caryophyllene and its oxide had negligible affinity for CB1 and CB2, while minor cannabinoids did bind. The oxide did not produce THC-like effects in mice.",
+    "limitations": "Mice and receptor assays. No behavioural result for beta-caryophyllene itself was visible. Conflicts with the CB2 affinity reported by Gertsch 2008.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "russo-2011-taming-thc",
+    "title": "Taming THC: potential cannabis synergy and phytocannabinoid-terpenoid entourage effects",
+    "authors": "Russo EB",
+    "year": 2011,
+    "journal": "British Journal of Pharmacology",
+    "doi": "10.1111/j.1476-5381.2011.01238.x",
+    "pmid": "21749363",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21749363/",
+    "evidenceLevel": "review",
+    "terpenes": [
+      "limonene",
+      "linalool",
+      "beta-caryophyllene"
+    ],
+    "finding": "This review argues that terpenes may contribute to an 'entourage effect', with possible synergy for pain, inflammation, anxiety and other conditions, and proposes ways to test it.",
+    "limitations": "Hypothesis-building narrative review that speaks of synergy 'if proven'. It is not clinical proof.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "andre-2024-entourage-review",
+    "title": "The Entourage Effect in Cannabis Medicinal Products: A Comprehensive Review",
+    "authors": "André R, Gomes AP, Pereira-Leite C, Marques-da-Costa A, Monteiro Rodrigues L, Sassano M, Rijo P, do Céu Costa M",
+    "year": 2024,
+    "journal": "Pharmaceuticals",
+    "doi": "10.3390/ph17111543",
+    "pmid": "39598452",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870048/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "A PRISMA-based review concluded that terpenes enhancing cannabinoids, by addition or synergy, 'remains unproven' and needs clinical trials. In rats with arthritis, topical myrcene plus CBD worked no better than myrcene alone.",
+    "limitations": "Titled a comprehensive review although it reports PRISMA methods.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "donzelli-2026-entourage-sr",
+    "title": "Is the “entourage effect” supported by evidence? A systematic review of pharmacological interactions in cannabis studies",
+    "authors": "Donzelli NIZ, et al.",
+    "year": 2026,
+    "journal": "European Archives of Psychiatry and Clinical Neuroscience",
+    "doi": "10.1007/s00406-026-02445-1",
+    "pmid": "43158917",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43158917/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "A PRISMA 2020 review of 24 preclinical studies (January 2015 to March 2026) found the evidence for a general entourage effect limited, preclinical and inconsistent. Only one study formally quantified interactions.",
+    "limitations": "Human clinical studies were outside its scope, so it says nothing about human trials such as Spindle 2024. Covers cannabis compounds broadly, not only terpenes.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "cogan-2026-entourage-clinical",
+    "title": "Pharmacology, folklore, and the cannabis entourage effect: do cannabidiol or select terpenes reliably alter the clinical effects of THC?",
+    "authors": "Cogan PS",
+    "year": 2026,
+    "journal": "Pharmaceutical Biology",
+    "doi": "10.1080/13880209.2026.2766625",
+    "pmid": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836476/",
+    "evidenceLevel": "review",
+    "terpenes": [],
+    "finding": "Reviewing randomized, blinded human trials indexed since 2019, the author found some with no clear entourage effect and others with worse outcomes. The evidence does not allow an entourage benefit to be assumed for any given product.",
+    "limitations": "Single-author critical review covering CBD as well as terpenes. The author also says a benefit cannot be dismissed.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "wang-2025-cbd-terpenes-sleep",
+    "title": "Effects of a cannabidiol/terpene formulation on sleep in individuals with insomnia: a double-blind, placebo-controlled, randomized, crossover study",
+    "authors": "Wang M, Faust M, Abbott S, et al.",
+    "year": 2025,
+    "journal": "Journal of Clinical Sleep Medicine",
+    "doi": "10.5664/jcsm.11324",
+    "pmid": "39167421",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39167421/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 125 people with insomnia, 300 mg CBD plus 8 mg terpenes raised the share of sleep spent in slow-wave plus REM sleep by 1.3 percentage points versus placebo (95% CI 0.1-2.5, P = .03).",
+    "limitations": "Very small effect, measured by a wrist device, with no change in total sleep time. The two arms were the CBD-terpene mix and placebo, so nothing can be credited to the terpenes. Funded by Defined Research, Inc.; several authors hold equity in it.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "smith-2022-phytochemical-diversity",
+    "title": "The phytochemical diversity of commercial Cannabis in the United States",
+    "authors": "Smith CJ, Vergara D, Keegan B, Jikomes N",
+    "year": 2022,
+    "journal": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0267498",
+    "pmid": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119530/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Across commercial samples from six US states, distinct chemical types exist, but commercial labels do not consistently match them. Some labels do lean toward particular chemical types.",
+    "limitations": "Uses commercial testing data, including Leafly data. It describes chemistry, not effects.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "watts-2021-labels-genetics",
+    "title": "Cannabis labelling is associated with genetic variation in terpene synthase genes",
+    "authors": "Watts, et al.",
+    "year": 2021,
+    "journal": "Nature Plants",
+    "doi": "10.1038/s41477-021-01003-y",
+    "pmid": "34650264",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516649/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "In over 100 samples, 'Sativa' and 'Indica' labels did not mark genetically distinct groups. Labels tracked a small set of terpenes; myrcene, the strongest correlate of 'Indica', explained 21.2% of the variation in labelling.",
+    "limitations": "Drug-type samples from the Netherlands. Shows how labels relate to chemistry, not to effects.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "reimann-philipp-2020-nomenclature",
+    "title": "Cannabis Chemovar Nomenclature Misrepresents Chemical and Genetic Diversity; Survey of Variations in Chemical Profiles and Genetic Markers in Nevada Medical Cannabis Samples",
+    "authors": "Reimann-Philipp U, Speck M, Orser C, Johnson S, Hilyard A, Turner H, Stokes AJ, Small-Howard AL",
+    "year": 2020,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2018.0063",
+    "pmid": "32923659",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7480732/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "2,662 Nevada flower samples sold under 396 names fell into just three chemical types. The authors say the names imply 'a false sense of diversity'.",
+    "limitations": "One state's testing-lab data, January 2016 to June 2017.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "fischedick-2017",
+    "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+    "authors": "Fischedick",
+    "year": 2017,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2016.0040",
+    "pmid": "28861503",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "High-THC cultivars from one California dispensary, sampled over a year, sorted into five major terpene groups and 13 classes. Some cultivars had distinct terpene types, while others fell along a continuum.",
+    "limitations": "One dispensary, so profiles may not represent the same strain name elsewhere. Chemistry only, not effects.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "lee-2023",
+    "title": "Identification of Terpene Compositions in the Leaves and Inflorescences of Hybrid Cannabis Species Using Headspace-Gas Chromatography/Mass Spectrometry",
+    "authors": "Lee S, Kim EJ, Kwon E, Oh SJ, Cho M, Kim CM, Lee W, Hong J",
+    "year": 2023,
+    "journal": "Molecules",
+    "doi": "10.3390/molecules28248082",
+    "pmid": "38138572",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene",
+      "myrcene",
+      "limonene",
+      "beta-caryophyllene",
+      "humulene"
+    ],
+    "finding": "26 terpenes were detected in the leaves (n = 9) and flowers (n = 7) of hybrid cannabis. The same six terpenes were found in every sample, but in different proportions.",
+    "limitations": "Very few samples, and only six terpenes were quantified. Chemistry only, not effects.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "okey-2023-indica-sativa-effects",
+    "title": "An Ecological Examination of Indica Versus Sativa and Primary Terpenes on the Subjective Effects of Smoked Cannabis: A Preliminary Investigation",
+    "authors": "Okey SA, Waddell JT, Shah RV, et al.",
+    "year": 2023,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2022.0213",
+    "pmid": "36648357",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36648357/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "beta-caryophyllene",
+      "alpha-pinene"
+    ],
+    "finding": "101 regular users logged their use for two weeks. 'Indica-dominant' products were linked to more sluggish feelings, caryophyllene-dominant ones to more pain and negative effects, and pinene-dominant ones to fewer negative effects.",
+    "limitations": "Preliminary and self-reported. Classification relied on Leafly rather than lab tests. 78.3% already preferred indica or sativa for reasons matching industry claims, so expectation may play a part.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "meehan-atrash-2017-dabbing",
+    "title": "Toxicant Formation in Dabbing: The Terpene Story",
+    "authors": "Meehan-Atrash J, Luo W, Strongin RM",
+    "year": 2017,
+    "journal": "ACS Omega",
+    "doi": "10.1021/acsomega.7b01130",
+    "pmid": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623941/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "myrcene",
+      "limonene",
+      "linalool"
+    ],
+    "finding": "SAFETY. Heating myrcene, limonene, linalool or a terpene mix under simulated dabbing conditions produced methacrolein. Benzene also formed, but none was detected from linalool.",
+    "limitations": "Laboratory simulation that did not measure health outcomes.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "meehan-atrash-2019-aerosol",
+    "title": "Aerosol Gas-Phase Components from Cannabis E-Cigarettes and Dabbing: Mechanistic Insight and Quantitative Risk Analysis",
+    "authors": "Meehan-Atrash J, Luo W, McWhirter KJ, Strongin RM",
+    "year": 2019,
+    "journal": "ACS Omega",
+    "doi": "10.1021/acsomega.9b02301",
+    "pmid": "31592479",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6777088/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "SAFETY. Adding terpenes to THC raised the level of gas-phase breakdown products; users may be exposed to methacrolein, benzene and methyl vinyl ketone. Modelled risk was still lower for vaping and dabbing than for smoking cannabis.",
+    "limitations": "Laboratory measurement plus risk modelling, not health outcomes. The authors warn that real-world use varies.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "audrain-2014-oxidized-terpenes-allergy",
+    "title": "Allergy to oxidized limonene and linalool is frequent in the U.K.",
+    "authors": "Audrain H, Kenward C, Lovell CR, Green C, Ormerod AD, Sansom J, Chowdhury MMU",
+    "year": 2014,
+    "journal": "British Journal of Dermatology",
+    "doi": "10.1111/bjd.13037",
+    "pmid": "24702129",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24702129/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "limonene",
+      "linalool"
+    ],
+    "finding": "SAFETY. Of 4,731 patients patch-tested in 13 UK dermatology departments, 5.0% reacted to oxidized limonene and 5.9% to oxidized linalool.",
+    "limitations": "Dermatology patients, not the general public. Concerns skin contact with oxidized terpenes, not inhalation. 7.3% had irritant reactions.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "fernandes-2007-humulene",
+    "title": "Anti-inflammatory effects of compounds alpha-humulene and (-)-trans-caryophyllene isolated from the essential oil of Cordia verbenacea",
+    "authors": "Fernandes ES, Passos GF, Medeiros R, da Cunha FM, Ferreira J, Campos MM, Pianowski LF, Calixto JB",
+    "year": 2007,
+    "journal": "European Journal of Pharmacology",
+    "doi": "10.1016/j.ejphar.2007.04.059",
+    "pmid": "17559833",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17559833/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene",
+      "beta-caryophyllene"
+    ],
+    "finding": "In mice and rats, oral alpha-humulene and trans-caryophyllene reduced swelling and inflammatory signals, to a degree comparable to dexamethasone.",
+    "limitations": "Rodents only.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "dalavaye-2024-humulene-review",
+    "title": "The Clinical Translation of α-humulene – A Scoping Review",
+    "authors": "Dalavaye, Nicholas, Pillai, et al.",
+    "year": 2024,
+    "journal": "Planta Medica",
+    "doi": "10.1055/a-2307-8183",
+    "pmid": "38626911",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11254484/",
+    "evidenceLevel": "review",
+    "terpenes": [
+      "humulene"
+    ],
+    "finding": "A review of 340 articles up to July 2023 found no clinical studies of alpha-humulene. In animals it showed cannabinoid-like effects through CB1 and adenosine A2a receptors.",
+    "limitations": "Scoping review. It flags poor bioavailability and variable extraction yields as barriers.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "ito-2013-terpinolene",
+    "title": "The sedative effect of inhaled terpinolene in mice and its structure–activity relationships",
+    "authors": "Ito K, Ito M",
+    "year": 2013,
+    "journal": "Journal of Natural Medicines",
+    "doi": "10.1007/s11418-012-0732-1",
+    "pmid": "23339024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23339024/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "terpinolene"
+    ],
+    "finding": "Inhaled terpinolene had a sedative effect in mice. Tests in mice with an impaired sense of smell suggest it works after being absorbed through the nose.",
+    "limitations": "Mice only.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "goel-2016-nerolidol",
+    "title": "Assessment of anxiolytic effect of nerolidol in mice",
+    "authors": "Goel, Kaur, Pahwa",
+    "year": 2016,
+    "journal": "Indian Journal of Pharmacology",
+    "doi": "10.4103/0253-7613.186188",
+    "pmid": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4980937/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "nerolidol"
+    ],
+    "finding": "Nerolidol reduced anxiety-like behaviour in mice without impairing motor coordination.",
+    "limitations": "Mice only; the GABA mechanism is suggested, not shown.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "eddin-2022-bisabolol-review",
+    "title": "Health Benefits, Pharmacological Effects, Molecular Mechanisms, and Therapeutic Potential of α-Bisabolol",
+    "authors": "Eddin LB, Jha NK, Goyal SN, Agrawal YO, Subramanya SB, Bastaki SMA, Ojha S",
+    "year": 2022,
+    "journal": "Nutrients",
+    "doi": "10.3390/nu14071370",
+    "pmid": "35405982",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002489/",
+    "evidenceLevel": "review",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "Cell and animal studies report anti-inflammatory, pain-relieving and organ-protective effects. One topical product containing bisabolol reduced eczema severity in children.",
+    "limitations": "Narrative review. The eczema product was a formulation, so its effect cannot be credited to bisabolol alone. The authors call for more pharmacology and toxicology work before clinical use.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "yang-2016-guaiol-lung-cells",
+    "title": "(-)-Guaiol regulates RAD51 stability via autophagy to induce cell apoptosis in non-small cell lung cancer",
+    "authors": "Yang Q, Wu J, Luo Y, Huang N, Zhen N, Zhou Y, Sun F, Li Z, Pan Q, Li Y",
+    "year": 2016,
+    "journal": "Oncotarget",
+    "doi": "10.18632/oncotarget.11540",
+    "pmid": "27566579",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308748/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "guaiol"
+    ],
+    "finding": "Guaiol damaged DNA and triggered cell death in lung cancer cells in laboratory culture.",
+    "limitations": "High concentrations were needed (IC50 about 122-212 µM in cancer cells, 297 µM in normal lung cells). The paper also tested mice with implanted tumours; our search found no human studies. This is not evidence that guaiol or cannabis treats cancer.",
+    "verification": "search-snippet"
+  },
+  {
+    "id": "sousa-2023-ocimene",
+    "title": "Cytotoxic and Antileishmanial Effects of the Monoterpene β-Ocimene",
+    "authors": "Saraiva de Sousa JM, et al.",
+    "year": 2023,
+    "journal": "Pharmaceuticals",
+    "doi": "10.3390/ph16020183",
+    "pmid": "37259336",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37259336/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "ocimene"
+    ],
+    "finding": "Beta-ocimene inhibited Leishmania amazonensis parasites in the laboratory at about 1-3 µM, well below the level toxic to mouse macrophages (114.5 µM).",
+    "limitations": "Laboratory culture only; not tested in people.",
+    "verification": "search-snippet"
+  }
+]
