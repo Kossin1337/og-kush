@@ -1,3 +1,4 @@
+import { isSesquiterpene } from '@/components/three/terpeneMapping'
 import { describe, expect, it } from 'vitest'
 import { strains, terpenes } from '@/lib/data'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
@@ -60,7 +61,7 @@ const BASE = { myrcene: 4, limonene: 3, linalool: 1, humulene: 1, 'beta-caryophy
 
 describe('measurement', () => {
   const notes =
-    'All samples came from one shop. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene. ' +
+    'All samples came from one shop. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene, selina-3-7-11-diene. ' +
     "Another study (Smith et al. 2022) disagrees. Type is Leafly's label, not a chemical class."
   const sample = lab('a', { myrcene: 3, limonene: 1, guaiol: 0 }, notes, { unit: 'ug/g', spread: { myrcene: 0.5 } })
 
@@ -75,6 +76,7 @@ describe('measurement', () => {
   it('separates "too little", "not found" and "no data"', () => {
     expect(terpeneStatus(sample, 'linalool')).toEqual({ kind: 'trace' })
     expect(terpeneStatus(sample, 'ocimene')).toEqual({ kind: 'absent' })
+    expect(terpeneStatus(sample, 'selina-3-7-11-diene')).toEqual({ kind: 'absent' })
     expect(terpeneStatus(sample, 'guaiol')).toEqual({ kind: 'absent' })
     expect(terpeneStatus(sample, 'nerolidol')).toEqual({ kind: 'unknown' })
   })
@@ -251,5 +253,12 @@ describe('strain list', () => {
         expect(filterRows(all, { ...NO_FILTERS, [key]: value }).length, `${key}=${value}`).toBeGreaterThan(0)
       }
     }
+  })
+})
+
+describe('3D form', () => {
+  it('draws every C15 terpene in the data as a sesquiterpene, and no other', () => {
+    const wrong = terpenes.filter((t) => isSesquiterpene(t.id) !== /^sesqui/.test(t.class ?? '')).map((t) => t.id)
+    expect(wrong).toEqual([])
   })
 })

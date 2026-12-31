@@ -54,6 +54,8 @@ export interface Terpene {
     paperIds: string[]
     /** JSON null when nothing was tested, as in a review that found no studies. */
     outcome: ClaimOutcome | null
+    /** The people or animals got a mix, such as an essential oil, so the result is not about this terpene alone. */
+    mixture?: true
   }[]
   sources: Source[]
 }

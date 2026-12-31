@@ -15,6 +15,10 @@ const ROUTES = [
   '/research',
   '/research/spindle-2024-limonene-thc',
   '/learn',
+  '/learn/entourage-effect',
+  '/strains/granddaddy-purple',
+  '/terpenes/myrcene',
+  '/history/text',
   '/methodology',
 ]
 

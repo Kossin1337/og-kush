@@ -22,10 +22,12 @@
 
 mg/g, % of dry weight, % of peak area and amounts in an extract answer different questions. Nothing is averaged or converted across studies. Compare proportions between studies, never amounts.
 
-**Terpenes we do not track can lead.** `terpenes.json` has no farnesene, selina-3,7(11)-diene or eudesma-3,7(11)-diene, so the notes of the affected strains name them:
+**Two less familiar terpenes lead five profiles**, and usual lab panels may not list them:
 
-- Selina-3,7(11)-diene is the largest signal in Skywalker OG (24.38%), Purple Punch (18.29%) and Northern Lights (10.08%), and second in Wedding Cake (10.10%).
-- Farnesene is the largest amount in Gabriola (3.1 mg/g) and Tangerine Dream (2.21 mg/g), and second in Alien Dawg and Quadra.
+- `selina-3-7-11-diene` is the largest signal in Skywalker OG (24.38%), Purple Punch (18.29%) and Northern Lights (10.08%), and second in Wedding Cake (10.10%). JAFC 2024 and Booth 2020 call it eudesma-3,7(11)-diene; [ChemSpider](https://www.chemspider.com/Chemical-Structure.4937879.html) lists both names for one compound.
+- `farnesene` is the largest amount in Gabriola (3.1 mg/g) and Tangerine Dream (2.21 mg/g), and second in Alien Dawg. It always means (E)-beta-farnesene, the form both studies name.
+- Janta reports a different compound, (Z,E)-alpha-farnesene (Purple Punch 0.26%, Wedding Cake 1.43%, Bruce Banner 2.17%, Northern Lights 2.69%). We left it out of the profiles. The table has no value for it in Skywalker OG.
+- In the MAC ranking, CannMenus does not say which farnesene it means.
 
 **When a study counts as a profile:** we need at least four terpene values. With fewer, shares would look far more complete than they are, so the strain is stored as a ranking and the values go in its notes.
 

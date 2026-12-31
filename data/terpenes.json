@@ -331,7 +331,8 @@
         "evidenceLevel": "systematic-review",
         "paperIds": [
           "dold-2023-silexan-meta"
-        ]
+        ],
+        "mixture": true
       },
       {
         "claim": "Inhaled lavender was linked to lower anxiety scores, but most trials had a high risk of bias.",
@@ -339,7 +340,8 @@
         "evidenceLevel": "systematic-review",
         "paperIds": [
           "donelli-2019-lavender-meta"
-        ]
+        ],
+        "mixture": true
       },
       {
         "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate. We could not confirm a placebo group.",
@@ -375,11 +377,12 @@
         ]
       },
       {
-        "claim": "Safety signal, disputed: three boys developed breast tissue while using products with lavender or tea tree oil. It went away after they stopped.",
+        "claim": "Safety signal, disputed: three boys developed breast tissue while using products with lavender or tea tree oil. It went away after they stopped. A 2020 review of 11 reported cases found little to no evidence that lavender was the cause.",
         "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
-          "henley-2007-gynecomastia"
+          "henley-2007-gynecomastia",
+          "hawkins-2020-lavender-endocrine"
         ]
       }
     ],
@@ -1111,6 +1114,15 @@
     ],
     "evidence": [
       {
+        "claim": "A medicine that mixes camphene with five other terpenes helped more ureter stones pass than placebo or control, but was not clearly different from the usual drugs. This is not evidence for camphene alone or for cannabis.",
+        "outcome": "mixed",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "chua-2013-terpene-stones"
+        ],
+        "mixture": true
+      },
+      {
         "claim": "Lowered cholesterol and triglycerides in rats with high blood fats. Our search found no human study of camphene alone.",
         "outcome": "effect",
         "evidenceLevel": "animal",
@@ -1130,6 +1142,123 @@
         "title": "Camphene - Wikipedia (boiling point, occurrence)",
         "url": "https://en.wikipedia.org/wiki/Camphene",
         "sourceType": "press",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "farnesene",
+    "name": "Farnesene",
+    "class": "sesquiterpene (beta form)",
+    "formula": "C15H24",
+    "smiles": "CC(=CCC/C(=C/CCC(=C)C=C)/C)C",
+    "aroma": [
+      "woody",
+      "citrus",
+      "herbal",
+      "sweet"
+    ],
+    "boilingPointC": null,
+    "alsoFoundIn": [
+      "hops",
+      "chamomile"
+    ],
+    "evidence": [
+      {
+        "claim": "In the lab, farnesene made human immune cells react and move less when they were stimulated. The study used a mix of farnesene forms. This is not evidence of an effect in people.",
+        "outcome": "effect",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "schepetkin-2022-farnesene-neutrophils"
+        ]
+      },
+      {
+        "claim": "Protected cultured rat nerve cells from damage by hydrogen peroxide, and the beta form worked better than the alpha form. Our search found no human study of farnesene.",
+        "outcome": "effect",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "turkez-2014-farnesene-neurons"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "beta-Farnesene, CAS 18794-84-8, scent.vn (SMILES)",
+        "url": "https://scent.vn/en/pages/compound/beta-farnesene-293",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "(E)-beta-farnesene, The Good Scents Company (aroma)",
+        "url": "https://www.thegoodscentscompany.com/data/rw1053891.html",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Chemical Composition of Commercial Cannabis (names the (E)-beta form, aroma)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Comparison of Major Compounds in Essential Oils of South African Hop Varieties (hops)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11857115/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Fast quality assessment of German chamomile, PubMed (chamomile)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22428258/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      }
+    ]
+  },
+  {
+    "id": "selina-3-7-11-diene",
+    "name": "Selina-3,7(11)-diene",
+    "class": "sesquiterpene",
+    "formula": "C15H24",
+    "smiles": "CC1=CCC[C@]2([C@H]1CC(=C(C)C)CC2)C",
+    "aroma": [
+      "herbal",
+      "woody"
+    ],
+    "boilingPointC": null,
+    "alsoFoundIn": [
+      "hops",
+      "Croton sylvaticus bark"
+    ],
+    "evidence": [],
+    "sources": [
+      {
+        "title": "Selina-3,7(11)-diene, CAS 6813-21-4, scent.vn (SMILES)",
+        "url": "https://scent.vn/en/pages/compound/selina-3711-diene-244",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "selina-3,7(11)-diene, ChemSpider (same structure; also called eudesma-3,7(11)-diene)",
+        "url": "https://www.chemspider.com/Chemical-Structure.4937879.html",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Selina-3,7(11)-diene, Botanica Testing (aroma)",
+        "url": "https://botanicatesting.com/selina-3711-diene/",
+        "sourceType": "community",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Chemical Composition of Commercial Cannabis (hops)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/",
+        "sourceType": "academic",
+        "verification": "search-snippet"
+      },
+      {
+        "title": "Croton sylvaticus essential oil (occurrence)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11765546/",
+        "sourceType": "academic",
         "verification": "search-snippet"
       }
     ]

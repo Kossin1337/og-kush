@@ -1,0 +1,194 @@
+@use '../../styles/tokens' as *;
+
+$row: 4.25rem;
+
+@mixin line($style, $width) {
+  border-top: $width $style $leaf;
+}
+
+.tree {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem 0;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: rgba($leaf, 0.78);
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    min-height: $row;
+    padding: 0.5rem 0 0.5rem 3rem;
+
+    // The link line: solid when documented, thin when widely reported, dashed when disputed.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 2.4rem;
+
+      @include line(solid, 4px);
+    }
+
+    &[data-confidence='widely-reported']::before {
+      @include line(solid, 2px);
+    }
+
+    &[data-confidence='disputed']::before {
+      @include line(dashed, 2px);
+    }
+
+    // The spine that ties the lines together, from the first row's middle to the last one's.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-left: 2px solid $leaf;
+    }
+
+    &:first-child::after {
+      top: 50%;
+    }
+
+    &:last-child::after {
+      bottom: 50%;
+    }
+
+    &:only-child::after {
+      display: none;
+    }
+  }
+
+  a {
+    padding: 0.3rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  small {
+    font-size: 0.95rem;
+  }
+
+  .from {
+    flex-basis: 100%;
+    line-height: 1.3;
+    color: rgba($leaf, 0.78);
+  }
+}
+
+.self {
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.6rem;
+  background: $limegreen;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 1.1;
+  text-align: center;
+}
+
+@include from($bp-lg) {
+  .tree {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, auto) minmax(0, 1fr);
+  }
+
+  .parents,
+  .children {
+    position: relative;
+
+    // Headings float above, so rows stay centred on the strain.
+    h3 {
+      position: absolute;
+      bottom: 100%;
+      margin: 0;
+    }
+  }
+
+  .parents {
+    h3 {
+      right: 0;
+    }
+
+    > p {
+      text-align: right;
+    }
+
+    li {
+      justify-content: flex-end;
+      padding: 0.5rem 3rem 0.5rem 0;
+      text-align: right;
+
+      &::before {
+        right: 0;
+        left: auto;
+      }
+
+      &::after {
+        right: 0;
+        left: auto;
+      }
+    }
+
+    a {
+      order: 1;
+    }
+
+    .from {
+      order: 2;
+    }
+  }
+
+  .children {
+    ul + p {
+      padding: 0.5rem 0 0 3rem;
+    }
+  }
+
+  // Short stubs join the strain to both spines.
+  .self {
+    position: relative;
+    max-width: 18rem;
+    margin-inline: 1.75rem !important;
+  }
+
+  .parents:has(li) + .self::before,
+  .self:has(+ .children li)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1.75rem;
+    border-top: 2px solid $leaf;
+  }
+
+  .parents:has(li) + .self::before {
+    right: 100%;
+  }
+
+  .self:has(+ .children li)::after {
+    left: 100%;
+  }
+}

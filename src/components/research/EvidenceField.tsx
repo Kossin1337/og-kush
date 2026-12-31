@@ -42,13 +42,15 @@ export default function EvidenceField({ entries, matching, active, hrefFor, onPi
                 href={hrefFor(subject)}
                 onClick={pick(subject)}
                 aria-current={active === subject || undefined}
-                aria-label={`${SUBJECT_LABEL[subject]}: ${row.length} papers, ${nulls} found no effect, ${safety} about safety. ${active === subject ? 'Show all papers' : 'Show only these'}`}
               >
                 <span className={styles.name}>
                   <SubjectMark subject={subject} size={24} />
                   {SUBJECT_LABEL[subject]}
                 </span>
                 <span className={styles.count}>{row.length}</span>
+                <span className={styles.spoken}>
+                  {` papers, ${nulls} found no effect, ${safety} about safety. ${active === subject ? 'Show all papers' : 'Show only these'}`}
+                </span>
                 <span className={styles.marks}>
                   {row.map(({ id, tags }) => (
                     <span key={id} data-off={!matching.has(id) || undefined}>

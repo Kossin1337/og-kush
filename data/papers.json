@@ -1154,7 +1154,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Plants grown from 32 seed sources varied widely in terpenes, even between plants sold under the same cultivar name. The enzymes that make terpenes form three cannabis-specific groups.",
-    "limitations": "Terpenes were measured in leaves. Excerpts differ on how many cultivars and new enzymes were studied.",
+    "limitations": "The survey of 32 seed sources measured leaves. The amounts we show come from mature flowers of six cultivars, nine samples each, and Purple Kush was grown separately from the rest. Excerpts differ on how many cultivars and new enzymes were studied.",
     "verification": "search-snippet",
     "topics": [
       "genetics",
@@ -1932,7 +1932,7 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In nine observational studies, driving soon after using cannabis went with about twice the odds of a crash (1.92).",
-    "limitations": "Studies disagreed strongly. Other authors later reported errors in this analysis; their updated pooling of 21 studies gave a lower figure, 1.36.",
+    "limitations": "Studies disagreed strongly. Other authors later reported errors in this analysis; their updated pooling of 21 studies gave a lower figure, 1.36, corrected to 1.32 in 2018.",
     "verification": "search-snippet",
     "topics": [
       "cannabis-harms",
@@ -2237,7 +2237,7 @@
       "linalool"
     ],
     "finding": "SAFETY. Three boys developed breast tissue while using skin products with lavender or tea tree oil. It went away after they stopped. In human cells, both oils had weak hormone-like activity.",
-    "limitations": "Three case reports. The oils in the products were not measured. A 2020 systematic review found little to no evidence for a link with lavender, and a later survey of US children found no higher risk of hormone disorders. About whole oils, not linalool alone.",
+    "limitations": "Three case reports. The oils in the products were not measured. A 2020 systematic review found little to no evidence that lavender was the cause. A survey of 556 US children by the same group found no significant difference in hormone disorders, but was too small to rule one out. About whole oils, not linalool alone.",
     "verification": "search-snippet",
     "topics": [
       "safety"
@@ -2317,7 +2317,7 @@
       "camphene"
     ],
     "finding": "In rats with high blood fats, camphene lowered cholesterol by about 55% and triglycerides by about 35%.",
-    "limitations": "Rats only. We found no human study of camphene alone. A mixed terpene medicine that contains it has been tested for urinary stones, with mixed results.",
+    "limitations": "Rats only. We found no human study of camphene alone. A medicine that mixes it with five other terpenes has been tested for ureter stones, with mixed results.",
     "verification": "search-snippet",
     "topics": []
   },
@@ -2353,7 +2353,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Found that genes for making cannabinoids and terpenes are switched on together, and identified the enzymes behind the main terpenes that testing labs measure.",
-    "limitations": "A small set of varieties; excerpts differ on whether it was seven or nine. Says how the plant makes terpenes, not what they do in people.",
+    "limitations": "Nine varieties only. Says how the plant makes terpenes, not what they do in people.",
     "verification": "search-snippet",
     "topics": [
       "genetics",
@@ -2372,7 +2372,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Profiled six commercial cultivars in detail and gathered more than 6,000 reported cannabis compounds in a public database. Trans-caryophyllene ranged from 0.78 to 2.37 mg per gram of dry flower.",
-    "limitations": "Six cultivars only. One author is an officer of a cannabis company and holds shares in it. A correction was published in June 2024 that we have not read.",
+    "limitations": "Six cultivars only, one sample of each. One author is a board member, Chief Science Officer and shareholder of a cannabis company. The paper first declared no competing interest; a 2024 correction added it. The excerpts we saw of that correction mention no change to the data.",
     "verification": "search-snippet",
     "topics": [
       "chemistry"
@@ -2435,5 +2435,103 @@
     "topics": [
       "chemistry"
     ]
+  },
+  {
+    "id": "hawkins-2020-lavender-endocrine",
+    "title": "The relationship between lavender and tea tree essential oils and pediatric endocrine disorders: A systematic review of the literature",
+    "authors": "Hawkins J, Hires C, Dunne E, Baker C",
+    "year": 2020,
+    "journal": "Complementary Therapies in Medicine",
+    "doi": "10.1016/j.ctim.2019.102288",
+    "pmid": "32147050",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32147050/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "SAFETY. Four reports described 11 children who used lavender or tea tree oil and had hormone-related effects. The review found little to no evidence that lavender oil was the cause, and none for tea tree oil.",
+    "limitations": "Only 11 cases, and the reports gave too little detail to judge cause, so this does not prove the oils are safe. The authors call for population studies. About whole oils, not linalool alone.",
+    "verification": "search-snippet",
+    "topics": [
+      "safety"
+    ]
+  },
+  {
+    "id": "chua-2013-terpene-stones",
+    "title": "Terpene compound drug as medical expulsive therapy for ureterolithiasis: a meta-analysis",
+    "authors": "Chua ME, Park JH, Castillo JC, Morales ML",
+    "year": 2013,
+    "journal": "Urolithiasis",
+    "doi": "10.1007/s00240-012-0538-3",
+    "pmid": null,
+    "url": "https://link.springer.com/article/10.1007/s00240-012-0538-3",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [
+      "camphene"
+    ],
+    "finding": "In five trials with 344 people, a medicine made of six terpenes helped more ureter stones pass than placebo or control (risk ratio 1.34). It did not differ clearly from alpha-blockers, the usual drugs (0.79, range 0.59 to 1.06).",
+    "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Few, small trials, and those against alpha-blockers disagreed strongly. A 90-person trial (2011) found no significant effect. Not cannabis.",
+    "verification": "search-snippet",
+    "topics": []
+  },
+  {
+    "id": "rogeberg-2016-crash-risk",
+    "title": "The effects of cannabis intoxication on motor vehicle collision revisited and revised",
+    "authors": "Rogeberg O, Elvik R",
+    "year": 2016,
+    "journal": "Addiction",
+    "doi": "10.1111/add.13347",
+    "pmid": "26878835",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26878835/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. Pooling 21 observational studies, driving after using cannabis went with a small to moderate rise in the odds of a crash: 1.36, corrected to 1.32 in 2018 (range 1.09 to 1.59).",
+    "limitations": "Observational, so other differences between drivers may explain part of the link. Results varied by study type. The 2018 correction (10.1111/add.14140) fixed data errors and describes their influence as minor.",
+    "verification": "search-snippet",
+    "topics": [
+      "cannabis-harms",
+      "driving"
+    ]
+  },
+  {
+    "id": "schepetkin-2022-farnesene-neutrophils",
+    "title": "Neutrophil Immunomodulatory Activity of Farnesene, a Component of Artemisia dracunculus Essential Oils",
+    "authors": "Schepetkin IA, Özek G, Özek T, Kirpotina LN, Khlebnikov AI, Klein RA, Quinn MT",
+    "year": 2022,
+    "journal": "Pharmaceuticals",
+    "doi": "10.3390/ph15050642",
+    "pmid": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9143003/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "farnesene"
+    ],
+    "finding": "In the lab, farnesene made human immune cells (neutrophils) react and move less when they were stimulated.",
+    "limitations": "Cells only. The farnesene was a commercial mix of forms, so the study does not show which form acted. This is not evidence of an effect in people.",
+    "verification": "search-snippet",
+    "topics": [
+      "inflammation"
+    ]
+  },
+  {
+    "id": "turkez-2014-farnesene-neurons",
+    "title": "Neuroprotective Effects of Farnesene Against Hydrogen Peroxide-Induced Neurotoxicity In vitro",
+    "authors": "Turkez H, Sozio P, Geyikoglu F, Tatar A, Hacimuftuoglu A, Di Stefano A",
+    "year": 2014,
+    "journal": "Cellular and Molecular Neurobiology",
+    "doi": "10.1007/s10571-013-9991-y",
+    "pmid": "24105026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24105026/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "farnesene"
+    ],
+    "finding": "Farnesene protected cultured nerve cells from newborn rats against damage by hydrogen peroxide. The beta form worked better than the alpha form.",
+    "limitations": "Rat cells in a dish only. This is not evidence of an effect in people.",
+    "verification": "search-snippet",
+    "topics": []
   }
 ]

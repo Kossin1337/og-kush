@@ -50,6 +50,8 @@ interface Form {
   visible: boolean
   spinning: boolean
   dirty: boolean
+  /** Its shaders are compiled, so drawing will not freeze the page. */
+  compiled: boolean
 }
 
 interface Shared {
@@ -69,6 +71,8 @@ let lastTime = 0
 
 function createShared(): Shared {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true })
+  // Reading shader logs waits for the compiler.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'
   renderer.setClearColor(0x000000, 0)
   renderer.toneMapping = NeutralToneMapping
   const scene = new Scene()
@@ -183,7 +187,7 @@ function tick(time: number): void {
   lastTime = time
   let moving = false
   for (const form of forms) {
-    if (!form.visible) continue
+    if (!form.visible || !form.compiled) continue
     if (form.spinning) {
       form.yaw += SPIN * delta
       moving = true
@@ -216,8 +220,14 @@ export function mountForm(canvas: HTMLCanvasElement, cells: readonly TerpeneCell
     visible: false,
     spinning: false,
     dirty: true,
+    compiled: false,
   }
   forms.add(form)
+  const show = () => {
+    form.compiled = true
+    if (forms.has(form)) schedule()
+  }
+  shared.renderer.compileAsync(form.group, form.camera, shared.scene).then(show, show)
   const resize = new ResizeObserver(() => {
     form.dirty = true
     schedule()

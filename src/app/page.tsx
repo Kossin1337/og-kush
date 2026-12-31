@@ -6,11 +6,13 @@ import { EVIDENCE_LABEL, lineage, papers, strains, terpenes } from '@/lib/data'
 import { spreadPoints } from '@/lib/spread'
 import { terpeneWeights } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
-import { landPath, MAP_HEIGHT, MAP_WIDTH, project } from '@/lib/worldMap'
+import { landPath, MAP_HEIGHT, MAP_WIDTH, project, thinPath } from '@/lib/worldMap'
 import styles from './page.module.scss'
 
 /** Four well-known names whose measured profiles lead with different terpenes. */
 const SPECIMENS = ['jack-herer', 'og-kush', 'girl-scout-cookies', 'sour-diesel']
+
+const land = thinPath(landPath, 2.5, MAP_HEIGHT)
 
 const plainFinding = (finding: string) => finding.replace(/^(NULL RESULT|SAFETY|SUPPORTS ENTOURAGE)\s*[:.-]\s*/i, '')
 
@@ -108,7 +110,7 @@ export default function Home() {
           </Link>
         </div>
         <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="World map of strain origins">
-          <path d={landPath} />
+          <path d={land} />
           {pins.map(({ id, x, y }) => (
             <circle key={id} className={landraces.has(id) ? styles.landrace : undefined} cx={x} cy={y} r={landraces.has(id) ? 7 : 4} />
           ))}

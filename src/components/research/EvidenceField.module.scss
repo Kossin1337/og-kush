@@ -89,3 +89,13 @@
     gap: 0.4rem;
   }
 }
+
+/* For screen readers: what the row of marks shows by eye. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

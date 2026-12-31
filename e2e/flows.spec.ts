@@ -15,9 +15,13 @@ plain('the age check blocks the page until confirmed, then stays away', async ({
 
 test('site search finds a strain by alias or loose spelling, by keyboard alone', async ({ page }) => {
   await page.goto('/methodology')
-  await page.keyboard.press('/')
   const box = page.getByRole('combobox')
-  await expect(box).toBeFocused()
+  // The shortcut works once the page has finished loading its script.
+  await expect(async () => {
+    await page.keyboard.press('/')
+    await expect(box).toBeFocused({ timeout: 500 })
+  }).toPass()
+  await box.fill('')
   await box.fill('ogkush')
   await expect(page.getByRole('option').first()).toContainText('OG Kush')
   await page.keyboard.press('Enter')
@@ -33,9 +37,25 @@ test('site search says so when nothing matches', async ({ page }) => {
 
 test('the hero search opens the matching strain', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Find a strain').fill('sour d')
-  await page.getByLabel('Find a strain').press('Enter')
+  const field = page.getByLabel('Find a strain')
+  await expect(async () => {
+    await field.fill('')
+    await field.fill('sour d')
+    await expect(page.getByRole('link', { name: 'Sour Diesel', exact: true })).toBeVisible({ timeout: 1000 })
+  }).toPass()
+  await field.press('Enter')
   await expect(page).toHaveURL(/\/strains\/sour-diesel$/)
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  test('the hero search still lists matching strains', async ({ page }) => {
+    await page.goto('/')
+    await page.getByLabel('Find a strain').fill('sour diesel')
+    await page.getByRole('button', { name: 'Search' }).last().click()
+    await expect(page).toHaveURL(/\/strains\?q=sour\+diesel$/)
+    await expect(page.getByRole('link', { name: 'Sour Diesel', exact: true }).first()).toBeVisible()
+  })
 })
 
 test('the phone menu opens, closes with Escape and closes after navigating', async ({ page }) => {

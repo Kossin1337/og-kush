@@ -1,3 +1,4 @@
+import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 import type { SearchEntry } from '@/lib/siteSearch'
 
@@ -16,6 +17,7 @@ export function GET() {
     ...strains.map((s) => ({ kind: 'Strain' as const, title: s.name, href: `/strains/${s.id}`, keywords: s.aliases.join(' ') })),
     ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: t.aroma.join(' ') })),
     ...PAGES,
+    ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
     ...lineage.nodes
       .filter(({ id }) => !strainIds.has(id))
       .map((n) => ({

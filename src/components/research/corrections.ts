@@ -14,6 +14,14 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-31',
+    what: 'The leading terpene in five strains',
+    before: 'Showed limonene, myrcene or beta-caryophyllene on top, because two terpenes were missing from our list.',
+    after:
+      'Selina-3,7(11)-diene leads Skywalker OG, Purple Punch and Northern Lights. Farnesene leads Gabriola and Tangerine Dream.',
+    link: { href: '/strains?lead=selina-3-7-11-diene', label: 'Strains led by selina-3,7(11)-diene' },
+  },
+  {
+    date: '2026-12-31',
     what: 'Cannabinoids and mental health',
     before: 'Left out a harm.',
     after: 'Adds more craving in people with cocaine use disorder, and no benefit found for OCD or anorexia.',

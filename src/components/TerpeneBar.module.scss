@@ -1,31 +1,72 @@
 @use '../styles/tokens' as *;
 
-.bar {
-  display: flex;
-  gap: 2px;
-  height: 0.9rem;
-  overflow: hidden;
-  border-radius: 0.45rem;
-
-  span {
-    flex-basis: 0;
-    min-width: 3px;
+@mixin tip {
+  &:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 2;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.35rem;
+    background: $leaf;
+    color: $trichome;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
   }
 }
 
-.ranked {
-  display: flex;
-  gap: 0.35rem;
+.bar {
+  position: relative;
+  height: var(--bar-height, 1.25rem);
 
   span {
-    width: 0.9rem;
-    height: 0.9rem;
+    position: absolute;
+    inset-block: 0;
+    min-width: 2px;
+    border-radius: 2px;
+    transition:
+      left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.25s;
+
+    @include tip;
+
+    &[data-end]:hover::after {
+      right: 0;
+      left: auto;
+    }
+  }
+}
+
+.rings {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.25rem;
+
+  span {
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.3rem solid;
     border-radius: 50%;
+    transition: opacity 0.25s;
+
+    @include tip;
+  }
+}
+
+.bar,
+.rings {
+  [data-muted] {
+    opacity: 0.28;
   }
 }
 
 .none {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: rgba($leaf, 0.78);
 }

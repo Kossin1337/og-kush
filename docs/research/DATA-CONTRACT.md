@@ -39,5 +39,5 @@ A profile needs at least four measured terpenes; fewer count as a ranking.
 
 ## Review and outcome fields
 - `papers.json`, reviews only: `reviewCovers` - `people` | `mixed` | `animals-and-cells`, by what the review included; `null` if we cannot tell.
-- `terpenes.json`, each `evidence` entry: `outcome` - `effect` (the studied effect was seen) | `null` as text (tested and not found) |
+- `terpenes.json`, each `evidence` entry: `mixture: true` (when people or animals got a mix, not the terpene alone), `outcome` - `effect` (the studied effect was seen) | `null` as text (tested and not found) |
   `mixed` (studies or measures disagree, or borderline) | `safety` (a harm or risk). JSON `null` (no value) means nothing was tested, only that evidence is missing.

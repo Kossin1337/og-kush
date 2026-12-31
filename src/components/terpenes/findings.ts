@@ -10,6 +10,7 @@ export interface Finding {
   level: EvidenceLevel
   subject: Subject
   outcome: Outcome
+  mixture: boolean
   papers: LibraryPaper[]
 }
 
@@ -32,13 +33,14 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
  * by a claim yet, so nothing in the library stays hidden. Closest to people first.
  */
 export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[] {
-  const claims = terpene.evidence.map(({ claim, evidenceLevel, paperIds, outcome }): Finding => {
+  const claims = terpene.evidence.map(({ claim, evidenceLevel, paperIds, outcome, mixture }): Finding => {
     const cited = paperIds.flatMap((id) => papers.find((paper) => paper.id === id) ?? [])
     return {
       text: capital(withoutMarker(claim)),
       level: evidenceLevel,
       subject: claimSubject(evidenceLevel, cited),
       outcome: outcome ?? 'untested',
+      mixture: mixture ?? false,
       papers: cited,
     }
   })
@@ -53,6 +55,7 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
         subject: subjectOf(paper),
         // Papers carry their own markers, set by whoever recorded them.
         outcome: tags.includes('safety') ? 'safety' : tags.includes('null') ? 'null' : 'effect',
+        mixture: false,
         papers: [paper],
       }
     })
@@ -60,7 +63,9 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
   return [...claims, ...rest].sort((a, b) => rank(a) - rank(b))
 }
 
-export const studiedInPeople = (findings: Finding[]): boolean => findings.some(({ subject }) => subject === 'people')
+/** On its own, not only as part of a mix. */
+export const studiedInPeople = (findings: Finding[]): boolean =>
+  findings.some(({ subject, mixture }) => subject === 'people' && !mixture)
 
 /** The one to show in a list: what people experienced, not only a safety note, when there is a choice. */
 export const leadFinding = (findings: Finding[]): Finding | undefined =>

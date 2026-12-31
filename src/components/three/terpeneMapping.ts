@@ -57,7 +57,7 @@ const FULL_SHARE = 0.5
 const RANKED_GAP = 0.2
 
 /** C15 terpenes and terpenoids in terpeneColors.ts. Everything else there is C10. */
-const SESQUITERPENES = new Set(['beta-caryophyllene', 'humulene', 'bisabolol', 'nerolidol', 'guaiol'])
+const SESQUITERPENES = new Set(['beta-caryophyllene', 'humulene', 'bisabolol', 'nerolidol', 'guaiol', 'farnesene', 'selina-3-7-11-diene'])
 
 export const isSesquiterpene = (id: string): boolean => SESQUITERPENES.has(id)
 

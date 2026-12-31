@@ -65,7 +65,9 @@ export default async function TerpenePage({ params }: Props) {
   const safety = findings.filter(({ outcome }) => outcome === 'safety')
   const others = findings.filter(({ outcome }) => outcome !== 'safety')
   const nulls = others.filter(({ outcome }) => outcome === 'null').length
-  const human = findings.filter(({ subject }) => subject === 'people').length
+  const inPeople = findings.filter(({ subject }) => subject === 'people')
+  const human = inPeople.filter(({ mixture }) => !mixture).length
+  const unread = findings.some((finding) => finding.papers.some((paper) => paper.verification === 'search-snippet'))
   const where = occurrence(terpene.id, strains)
   const leads = leadsIn(where)
   const listed = where.measured.length + where.ranked.length
@@ -110,7 +112,7 @@ export default async function TerpenePage({ params }: Props) {
           )}
           <div>
             <dt>Studied in people</dt>
-            <dd>{human > 0 ? plural(human, 'finding') : 'Not in our library'}</dd>
+            <dd>{human > 0 ? plural(human, 'finding') : inPeople.length > 0 ? 'Only as part of a mixture' : 'Not in our library'}</dd>
           </div>
         </dl>
         {molecule ? (
@@ -142,6 +144,7 @@ export default async function TerpenePage({ params }: Props) {
             {nulls > 0 && `${nulls} of them looked for an effect and found none. `}
             {safety.length === 0 && 'Our library holds no safety finding on this terpene, which does not show that it is safe. '}
             These findings are about the terpene, not about any strain that contains it.
+            {unread && ' Unless marked otherwise, we checked the papers on this page from search excerpts and have not read them in full yet.'}
           </p>
         )}
         {findings.length > 0 && <FindingList findings={others} />}

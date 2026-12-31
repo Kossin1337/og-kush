@@ -18,5 +18,5 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: { command: `yarn start -p ${port}`, port, reuseExistingServer: false },
+  webServer: { command: `yarn start -p ${port}`, port, reuseExistingServer: !process.env.CI },
 })

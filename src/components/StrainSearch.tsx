@@ -12,19 +12,22 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   const [query, setQuery] = useState('')
   const matches = query.trim() ? searchStrains(strains, query).slice(0, 5) : []
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const first = matches[0]
-    router.push(first ? `/strains/${first.id}` : '/strains')
+    // Read the field itself: on a slow phone it can be filled in before React is listening.
+    const typed = String(new FormData(event.currentTarget).get('q') ?? '').trim()
+    const first = typed ? searchStrains(strains, typed)[0] : undefined
+    router.push(first ? `/strains/${first.id}` : `/strains?q=${encodeURIComponent(typed)}`)
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} role="search">
+    <form className={styles.form} action="/strains" onSubmit={onSubmit} role="search">
       <label htmlFor={inputId}>Find a strain</label>
       <div className={styles.row}>
         <input
           id={inputId}
           type="search"
+          name="q"
           autoComplete="off"
           placeholder="Sour Diesel"
           value={query}

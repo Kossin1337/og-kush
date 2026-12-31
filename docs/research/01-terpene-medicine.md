@@ -2,7 +2,7 @@
 
 **In short:** we found no trial showing that a terpene, taken as part of cannabis, treats a medical condition. The best human evidence is for oral lavender oil, which is a different product. Most other terpene claims rest on mice or cells. Cannabis medicines themselves have solid evidence for a few uses only. Several harms are well documented too, though many of those studies are observational.
 
-Papers are cited by their id in `data/papers.json` (120 papers). **All of them were checked through search excerpts only**, because this session could not open the papers. Read the full text before quoting a number in public copy.
+Papers are cited by their id in `data/papers.json`. **All of them were checked through search excerpts only**, because this session could not open the papers. Read the full text before quoting a number in public copy.
 
 ## Best supported
 
@@ -25,7 +25,7 @@ Papers are cited by their id in `data/papers.json` (120 papers). **All of them w
 - **Smelling single terpenes:** small body-signal changes in 24 people for linalool (`hoferl-2006-linalool-stress`) and 13 for alpha-pinene (`ikei-2016-pinene-hrv`). Neither measured felt anxiety or is confirmed as a randomized trial.
 - **Limonene and breast cancer:** it reached breast tissue in 43 women, without a placebo group or any sign of benefit to patients (`miller-2013-limonene-breast`). Do not present this as a treatment.
 - **Eucalyptol, borneol:** small to mid-sized trials outside cannabis, in asthma, COPD and pain after surgery (`juergens-2003-cineole-asthma`, `worth-2009-cineole-copd`, `wang-2017-borneol-analgesia`).
-- **Humulene, terpinolene, ocimene, nerolidol, guaiol, camphene:** no human trial of any of them alone in our search. A mixed terpene medicine with camphene, borneol, pinene and eucalyptol (Rowatinex) has been tested for urinary stones, with mixed results. It is not in our data. A review of 340 humulene papers found no clinical study (`dalavaye-2024-humulene-review`).
+- **Humulene, terpinolene, ocimene, nerolidol, guaiol, camphene:** no human trial of any of them alone in our search. A mixed terpene medicine with camphene, borneol, pinene and eucalyptol (Rowatinex) has been tested for urinary stones. Pooled trials favoured it over placebo, but not over the usual drugs (`chua-2013-terpene-stones`), and a [90-person trial](https://pubmed.ncbi.nlm.nih.gov/20535638/) found no significant effect. This says nothing about camphene alone. A review of 340 humulene papers found no clinical study (`dalavaye-2024-humulene-review`).
 
 ## The entourage effect: unproven
 
@@ -69,7 +69,7 @@ These trials mostly used measured medicines, not dispensary flower. No result ca
 | Dependence | About 22% of users have a cannabis use disorder (`leung-2020-cud`); 17.1% vs 8.6% after 12 weeks with a medical card (`gilman-2022-card-trial`) | Card trial was not blinded |
 | Psychosis | Daily use: about 3 times the odds; daily strong cannabis: nearly 5 times (`di-forti-2019-psychosis`, `petrilli-2022-potency`). One THC dose caused brief symptoms in healthy people (`hindley-2020-thc-symptoms`) | The long-term link is observational |
 | Teenage use | Higher odds of later depression and suicidal thoughts (`gobbi-2019-adolescent`) | Observational |
-| Driving | Most skills recover about 5 hours after inhaling 20 mg of THC, almost all by 7; the full range is 3 to 10 hours, depending on dose and route (`mccartney-2021-impairment`), and people misjudge it (`marcotte-2022-driving`) | Crash-risk estimates vary (`asbridge-2012-collision`) |
+| Driving | Most skills recover about 5 hours after inhaling 20 mg of THC, almost all by 7; the full range is 3 to 10 hours, depending on dose and route (`mccartney-2021-impairment`), and people misjudge it (`marcotte-2022-driving`) | Crash-risk estimates vary (`asbridge-2012-collision`, `rogeberg-2016-crash-risk`) |
 | Pregnancy | Higher odds of preterm birth, low birth weight and small babies (`lo-2025-pregnancy`) | Observational |
 | Heart and stroke | Higher risk of heart attack-type events, stroke and cardiovascular death (`storck-2025-cardiovascular`) | Mostly cross-sectional |
 | Medicines | Interactions reported with warfarin, valproate, tacrolimus and sirolimus (`nachnani-2024-interactions`) | Mostly case reports |
@@ -79,10 +79,10 @@ These trials mostly used measured medicines, not dispensary flower. No result ca
 
 - **Two species or not:** `hillig-2004-chemotaxonomy` supports separate sativa and indica species. Genetic work on commercial strains finds no clean split.
 - **Teenage use and IQ:** `meier-2012-iq` found a drop of about 8 points. `jackson-2016-twins-iq` found that users declined no more than their non-using twins.
-- **Crash risk:** 1.92 in `asbridge-2012-collision`. Rogeberg and Elvik (not in our data) reported errors in it and found 1.36 in an updated pooling of 21 studies.
+- **Crash risk:** 1.92 in `asbridge-2012-collision`. `rogeberg-2016-crash-risk` reported errors in it and found 1.36 in an updated pooling of 21 studies, corrected to 1.32 in 2018. Show the lower figure beside the older one.
 - **CBD and anxiety:** `han-2024-cbd-anxiety` is positive, `wilson-2026-mental-health` is not. Show both.
 - **Drying losses:** the 31%, 45% and 55% figures in `ross-1996-drying-loss` are for volatile oil. They are widely repeated as terpene loss.
-- **Lavender and breast growth in boys:** `henley-2007-gynecomastia` rests on three cases. A [2020 systematic review](https://pubmed.ncbi.nlm.nih.gov/32147050/) found little to no evidence for the link, and a [later survey of US children](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) found no higher risk of hormone disorders.
+- **Lavender and breast growth in boys:** `henley-2007-gynecomastia` rests on three cases. `hawkins-2020-lavender-endocrine` reviewed 11 reported cases and found little to no evidence that lavender was the cause. A [later survey of 556 US children](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) by the same group found no significant difference in hormone disorders, but it was too small to rule one out (risk ratio 2.80, range 0.35 to 22.2).
 
 ## Myths to avoid
 
@@ -114,14 +114,14 @@ Every paper has a `topics` array, used for filtering. Only these values are allo
 - `cannabis-medicine` is for trials and reviews of cannabis or cannabinoids as treatment. `cannabis-harms` is for harms from using them. `safety` is for toxicity, allergy, contaminants and drug interactions of a compound or product.
 - `cancer-lab` means laboratory or tissue findings. It never means a treatment.
 - A topic says what a paper studied, not that it found a benefit.
-- Three papers fit no topic and have an empty array: `alizadeh-2022-bcp-food-addiction`, `sousa-2023-ocimene` and `vallianou-2011-camphene-lipids`.
+- Five papers fit no topic and have an empty array: `alizadeh-2022-bcp-food-addiction`, `sousa-2023-ocimene`, `vallianou-2011-camphene-lipids`, `chua-2013-terpene-stones` and `turkez-2014-farnesene-neurons`.
 
 `systematic-review` describes the method, not the subject. Some pool animal or cell studies only, such as `donzelli-2026-entourage-sr`. The `reviewCovers` field on every review says which: `people`, `mixed`, `animals-and-cells`, or `null` where we could not tell.
 
 ## Terpenes we added and left out
 
-Eucalyptol, borneol and camphene were added because each has a relevant study. The eucalyptol and borneol trials did not involve cannabis. Fenchol and valencene were left out: we found only one preclinical paper for each.
+Eucalyptol, borneol and camphene were added because each has a relevant study. The eucalyptol and borneol trials did not involve cannabis. Farnesene and selina-3,7(11)-diene were added because they lead several strain profiles, not because of medical evidence. Farnesene has two cell studies (`schepetkin-2022-farnesene-neutrophils`, `turkez-2014-farnesene-neurons`) and no human study we could find. For selina-3,7(11)-diene we found no study of the pure compound beyond computer predictions. Fenchol and valencene were left out: we found only one preclinical paper for each.
 
 ## Chemistry notes
 
-`boilingPointC` is filled only where a source gave a single normal-pressure value. It is `null` where sources gave a range, disagreed, or used reduced pressure: beta-caryophyllene (about 245-264 °C), beta-pinene (163-167 °C), humulene, bisabolol, nerolidol, guaiol and borneol (210-213 °C, one source 201 °C). These values are not vaporizer settings. All SMILES were seen in a chemical database or supplier listing and match the stated formula.
+`boilingPointC` is filled only where a source gave a single normal-pressure value. It is `null` where sources gave a range, disagreed, or used reduced pressure: beta-caryophyllene (about 245-264 °C), beta-pinene (163-167 °C), humulene, bisabolol, nerolidol, guaiol, farnesene, selina-3,7(11)-diene and borneol (210-213 °C, one source 201 °C). These values are not vaporizer settings. All SMILES were seen in a chemical database or supplier listing and match the stated formula.

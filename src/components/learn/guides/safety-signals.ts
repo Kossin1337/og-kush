@@ -35,8 +35,8 @@ export const safetySignals: Guide = {
               cites: ['mccartney-2021-impairment'],
             },
             {
-              text: 'Driving soon after use went with about twice the odds of a crash in one review. A later reanalysis put the figure lower.',
-              cites: ['asbridge-2012-collision'],
+              text: 'Driving soon after use went with about twice the odds of a crash in one review. A later reanalysis put it about a third higher than for sober drivers.',
+              cites: ['asbridge-2012-collision', 'rogeberg-2016-crash-risk'],
             },
           ],
         },

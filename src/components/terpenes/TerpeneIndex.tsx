@@ -159,7 +159,7 @@ export default function TerpeneIndex({ rows }: { rows: TerpeneRow[] }) {
       />
       <Group
         title="Not studied in people"
-        note="Our library holds no human study of these. Results in animals or cells do not show that the same happens in people."
+        note="Our library holds no human study of these on their own. Results in animals or cells do not show that the same happens in people."
         rows={shown.filter((row) => !row.people)}
       />
       {shown.length === 0 && (

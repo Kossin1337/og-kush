@@ -1,34 +1,46 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# OG Kush
 
-## Getting Started
+A cannabis research site: strains, terpenes, their history, and the studies behind every claim. It does not sell cannabis and gives no medical advice.
 
-First, run the development server:
+Built with Next.js (App Router), React, TypeScript, SCSS modules, framer-motion and three.js.
+
+## Run it
 
 ```bash
-npm run dev
-# or
+yarn
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For a production build, set the public address first. Page links, the sitemap and share images depend on it.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SITE_URL=https://example.com yarn build
+yarn start
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Check it
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+yarn test        # data rules and logic
+yarn typecheck
+yarn lint
+yarn build && yarn e2e   # browser and accessibility tests, desktop and phone
+```
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it holds |
+|---|---|
+| `data/*.json` | Everything the pages show: strains, terpenes, papers, lineage, timeline, molecule structures |
+| `docs/research/DATA-CONTRACT.md` | The rules each data file must follow |
+| `docs/research/` | Research notes, and the fact-checks with source links |
+| `docs/BUILD-GUIDE.md` | Design, wording and medical rules |
+| `scripts/molecules/` | Builds `data/molecules.json` from the terpenes' chemical structures |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Changing the data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+1. Every fact needs a source, and `null` is better than a guess.
+2. Set `verification` honestly: `search-snippet` until someone has opened the source.
+3. Never turn a terpene profile into an expected effect.
+4. If you add a terpene, rerun `scripts/molecules/build.py`.
+5. Run `yarn test`. It rejects entries that break the contract.

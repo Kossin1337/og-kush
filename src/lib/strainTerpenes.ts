@@ -34,14 +34,14 @@ const listedIds = (sentence: string | undefined): string[] =>
     ?.slice(sentence.indexOf(':') + 1)
     .split(/,|\band\b/)
     .map((part) => part.trim().replace(/\.$/, ''))
-    .filter((part) => /^[a-z]+(-[a-z]+)*$/.test(part)) ?? []
+    .filter((part) => /^[a-z]+(-[a-z0-9]+)*$/.test(part)) ?? []
 
 export interface Reading {
   id: string
   value: number
   /** Part of all reported terpenes, 0 to 1. */
   share: number
-  /** Standard deviation in the same unit, when the source gives one. */
+  /** Spread either side of the value, in the same unit. Not every source says if it is a standard deviation. */
   sd: number | null
 }
 

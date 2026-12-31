@@ -184,12 +184,40 @@ function FitCamera() {
   return null
 }
 
-function Bud({ quality, spin, autoSpin }: { quality: NuggetQuality; spin: RefObject<SpinState>; autoSpin: number }) {
+interface BudProps {
+  quality: NuggetQuality
+  spin: RefObject<SpinState>
+  autoSpin: number
+  onReady?: () => void
+}
+
+function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
   const group = useRef<Group>(null)
+  const get = useThree((s) => s.get)
+  const [compiled, setCompiled] = useState(false)
   const invalidate = useThree((s) => s.invalidate)
   const meshes = useMemo(() => buildMeshes(quality), [quality])
   useEffect(() => () => disposeMeshes(meshes), [meshes])
-  useEffect(() => invalidate(), [autoSpin, invalidate])
+  useEffect(() => invalidate(), [autoSpin, compiled, invalidate])
+
+  // Shaders compile in the background first. Drawing right away would freeze the page while they do.
+  useEffect(() => {
+    const { gl, scene, camera } = get()
+    let current = true
+    const show = () => current && setCompiled(true)
+    gl.compileAsync(scene, camera).then(show, show)
+    return () => {
+      current = false
+    }
+  }, [get, meshes])
+
+  useEffect(() => {
+    if (!compiled) return
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => onReady?.())
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [compiled, onReady])
 
   useFrame((_, delta) => {
     const moving = stepSpin(spin.current, Math.min(delta, 0.05), {
@@ -224,7 +252,7 @@ function Bud({ quality, spin, autoSpin }: { quality: NuggetQuality; spin: RefObj
       <directionalLight color={rimLeft.color} intensity={rimLeft.intensity} position={[...rimLeft.position]} />
       <directionalLight color={rimRight.color} intensity={rimRight.intensity} position={[...rimRight.position]} />
       <group rotation={[0, 0, cfg.motion.lean]} position={[0, 0.12, 0]}>
-        <group ref={group}>
+        <group ref={group} visible={compiled}>
           {meshes.map((mesh) => (
             <primitive key={mesh.uuid} object={mesh} />
           ))}
@@ -301,17 +329,18 @@ export default function HeroNugget({ className, paused = false, onReady }: HeroN
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
           style={{ pointerEvents: 'none' }}
           onCreated={(state) => {
+            // Reading shader logs waits for the compiler.
+            state.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'
             state.gl.setClearColor(0x000000, 0)
             state.gl.toneMapping = NeutralToneMapping
             state.gl.toneMappingExposure = cfg.light.exposure
             redraw.current = () => state.invalidate()
-            requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
           }}
         >
           <StudioLight />
           <FitCamera />
           <AdaptiveResolution maxDpr={quality.maxDpr} />
-          <Bud quality={quality} spin={spin} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} />
+          <Bud quality={quality} spin={spin} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} onReady={onReady} />
         </Canvas>
       )}
     </div>

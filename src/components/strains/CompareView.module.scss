@@ -1,0 +1,431 @@
+@use '../../styles/tokens' as *;
+
+$label: 13rem;
+
+.body {
+  transition: opacity 0.2s;
+}
+
+.page[data-pending] .body {
+  opacity: 0.65;
+}
+
+.intro {
+  padding: 6.5rem var(--gutter) 0;
+  background: $limegreen;
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.1rem, 5vw, 4rem);
+  }
+
+  @include from($bp-md) {
+    padding-top: 7rem;
+  }
+}
+
+// The same columns as the table below, so each form stands on its own numbers.
+.stage {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0 0.75rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: $label repeat(var(--columns), minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+}
+
+.aside {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  padding: 0 0 1.25rem;
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  @include from($bp-lg) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.slot {
+  min-width: 0;
+}
+
+// Three narrow menus would cut the names off, so on phones they stack above the forms.
+@media (max-width: ($bp-md - 0.01rem)) {
+  .stage[data-count='3'] {
+    .slot {
+      display: contents;
+    }
+
+    .picker {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .form,
+    .blank {
+      order: 1;
+      height: 34vw;
+    }
+
+    .aside {
+      grid-row: auto;
+      order: 2;
+    }
+  }
+}
+
+.picker {
+  display: block;
+
+  span {
+    font-size: 1rem;
+  }
+
+  select {
+    display: block;
+    width: 100%;
+    min-height: 2.9rem;
+    margin-top: 0.2rem;
+    padding: 0 0.6rem;
+    border: 2px solid $leaf;
+    border-radius: 0.6rem;
+    background: $trichome;
+    font-weight: 700;
+    text-overflow: ellipsis;
+
+    @include from($bp-lg) {
+      font-size: 1.15rem;
+    }
+  }
+}
+
+.form,
+.blank {
+  height: min(16rem, 48vw);
+
+  @include from($bp-md) {
+    height: 22rem;
+  }
+}
+
+.blank {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.children {
+  padding: 2.5rem var(--gutter) 1rem;
+
+  > p {
+    margin-top: 0;
+    font-weight: 600;
+  }
+}
+
+.body {
+  padding: 2.5rem var(--gutter) 5rem;
+}
+
+.pairs {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    max-width: 78ch;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+
+  legend {
+    float: left;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+
+    &:has(:disabled) {
+      cursor: not-allowed;
+
+      span {
+        color: rgba($leaf, 0.72);
+      }
+    }
+  }
+
+  input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: $leaf;
+  }
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0 0.5rem 2rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th:first-child {
+    width: $label;
+    padding-left: 0;
+    font-weight: 600;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 2px solid $leaf;
+    background: $trichome;
+    line-height: 1.25;
+
+    a {
+      display: inline-block;
+      padding: 0.25rem 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    small {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+  }
+
+  tbody tr {
+    height: 2.75rem;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid rgba($leaf, 0.16);
+  }
+}
+
+.amount {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-size: 0.95rem;
+    color: rgba($leaf, 0.78);
+  }
+
+  > span:last-child {
+    min-width: 2.6rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.track {
+  position: relative;
+  height: 1.1rem;
+  border-left: 1px solid rgba($leaf, 0.35);
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.spread {
+  position: absolute;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: $leaf;
+}
+
+.reference {
+  position: absolute;
+  top: -0.3rem;
+  bottom: -0.3rem;
+  width: 2px;
+  background: $leaf;
+  box-shadow: 0 0 0 1px $trichome;
+  transition: left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ranked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  i {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.3rem solid;
+    border-radius: 50%;
+  }
+}
+
+.missing {
+  color: rgba($leaf, 0.78);
+}
+
+.facts {
+  td {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .divider th {
+    padding: 2.75rem 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 850;
+    font-stretch: 125%;
+  }
+}
+
+.note {
+  margin-top: 2rem;
+}
+
+// Phones: the row name gets its own line and the strains share the full width below it.
+@media (max-width: ($bp-md - 0.01rem)) {
+  .table {
+    display: block;
+
+    caption,
+    thead,
+    tbody {
+      display: block;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: $trichome;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      gap: 0 0.75rem;
+      padding: 0.6rem 0 0.75rem;
+    }
+
+    tbody tr {
+      height: auto;
+    }
+
+    th,
+    td,
+    .divider th {
+      padding: 0;
+    }
+
+    th:first-child {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+
+    tbody a {
+      display: inline-block;
+      padding: 0.3rem 0;
+    }
+
+    thead tr {
+      padding: 0.35rem 0;
+      border-bottom: 2px solid $leaf;
+    }
+
+    thead th {
+      position: static;
+      border: 0;
+
+      &:first-child {
+        display: none;
+      }
+    }
+  }
+
+  .facts td,
+  .ranked,
+  .missing {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .divider {
+    margin-top: 2rem;
+  }
+
+  .amount {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+
+    > span:last-child {
+      text-align: left;
+    }
+  }
+}
+
+@media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+  .amount {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+
+    > span:last-child {
+      text-align: left;
+    }
+  }
+}

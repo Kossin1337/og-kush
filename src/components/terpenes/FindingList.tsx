@@ -15,7 +15,10 @@ const HEADING: Record<Subject, string> = {
   chemistry: 'In the plant and its vapour',
 }
 
-/** `tagged` is off where the heading above already says what the tag would. */
+/**
+ * The page says once that papers were checked from excerpts, so only papers checked further carry a note.
+ * `tagged` is off where the heading above already says what the tag would.
+ */
 export function FindingItem({ finding, tagged = true }: { finding: Finding; tagged?: boolean }) {
   return (
     <li className={styles.finding}>
@@ -29,7 +32,7 @@ export function FindingItem({ finding, tagged = true }: { finding: Finding; tagg
           <li key={paper.id}>
             <Link href={`/research/${paper.id}`}>{paper.title}</Link>{' '}
             <span>
-              ({[paper.year, VERIFICATION_LABEL[paper.verification]].filter(Boolean).join(', ')})
+              ({[paper.year, paper.verification !== 'search-snippet' && VERIFICATION_LABEL[paper.verification]].filter(Boolean).join(', ')})
             </span>
           </li>
         ))}

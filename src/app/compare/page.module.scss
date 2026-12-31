@@ -1,0 +1,23 @@
+@use '../../styles/tokens' as *;
+
+.ideas {
+  ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 0.6rem 0;
+  }
+
+  a {
+    padding: 0.3rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+}

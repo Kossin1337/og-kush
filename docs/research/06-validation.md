@@ -90,8 +90,8 @@ Of the 32 papers, 29 changed in wording, limits or evidence level, and 3 only in
 | Smith 2015 (nausea) | No harms listed | More side effects, and more people quit than on placebo | [Cochrane](https://www.cochrane.org/evidence/CD009464) |
 | Florian 2025 (CBD, liver) | 8 of 151 had raised enzymes | Adds: 7 met the stopping rule for possible drug-induced liver injury | [ACP](https://gastroenterology.acponline.org/archives/2025/07/25/3.htm) |
 | Lo 2025, Storck 2025 | "Infant death"; "death from heart disease" | Death around birth; death from cardiovascular disease | [Lo](https://www.eurekalert.org/news-releases/1082509), [Storck](https://www.drugsandalcohol.ie/43435/) |
-| Henley 2007 (lavender) | "Critics dispute the link" | A systematic review and a survey found little or no support for it | [review](https://pubmed.ncbi.nlm.nih.gov/32147050/), [survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) |
-| Vallianou 2011 (camphene), claim | No human study | No human study of camphene alone; a mixed product containing it has been tried for urinary stones, with mixed results | [pooled trials](https://pubmed.ncbi.nlm.nih.gov/20535638/) |
+| Henley 2007 (lavender) | "Critics dispute the link" | A systematic review found little to no evidence for it; a small survey was inconclusive | [review](https://pubmed.ncbi.nlm.nih.gov/32147050/), [survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) |
+| Vallianou 2011 (camphene), claim | No human study | No human study of camphene alone; a mixed product containing it has been tried for urinary stones, with mixed results | [pooled trials](https://link.springer.com/article/10.1007/s00240-012-0538-3), [90-person trial](https://pubmed.ncbi.nlm.nih.gov/20535638/) |
 | Myrcene pain claim | Benefit only | Adds that female mice avoided the drug | [abstract](https://www.iasp-pain.org/publications/pain-research-forum/papers-of-the-week/paper/elucidating-interplay-between-myrcene-and-cannabinoid-receptor-1-receptors-to-produce-antinociception-in-mouse-models-of-neuropathic-pain/) |
 | Plumb 2022 (smell) | No conflict listed | First author and another author had roles at a terpene company | [High Times](https://hightimes.com/study/the-nose-knows-study-shows-aroma-drives-cannabis-consumer-appeal/), [press release](https://www.prweb.com/releases/new-study-shows-that-aroma-not-thc-drives-the-cannabis-consumer-experience-851192584.html) |
 | Raz 2026 (receptors) | No conflict listed | A cannabis company says it initiated and co-authored the work | [company page](https://bazelet-tech.com/terpenes.html) |
@@ -103,7 +103,7 @@ Smaller fixes: the borneol trial had 122 patients ([EMBO](https://link.springer.
 
 ## New fields
 
-- `reviewCovers` is set on all 27 reviews: 21 `people`, 3 `mixed`, 2 `animals-and-cells`. It is `null` for André 2024, because no excerpt listed which studies it included. The site's own list, `REVIEW_COLLECTED_HUMAN_STUDIES` in `src/lib/paperFilters.ts`, agrees with it for every `people` review.
+- `reviewCovers` was set on all 27 reviews in this round: 21 `people`, 3 `mixed`, 2 `animals-and-cells`. It is `null` for André 2024, because no excerpt listed which studies it included. The site reads this field directly.
 - `outcome` is set on the terpene claims. It has no value for two of them (sedation from myrcene in people, and the humulene review), because they report missing studies, not a test that failed.
 
 ## Could not be confirmed
@@ -115,11 +115,18 @@ Smaller fixes: the borneol trial had 122 patients ([EMBO](https://link.springer.
 - **Notices not read:** the erratum to Wilson 2026 and the correction to Wishart 2024.
 - **PMIDs still missing:** Grimison, Suraev, AminiLari, Leung, Shim, Plumb, Ikei, Janta. No search result showed a reliable one.
 
-## Worth adding
+## Added after this round
 
-- The [2020 review](https://pubmed.ncbi.nlm.nih.gov/32147050/) that found little to no evidence for lavender causing breast growth in boys. It belongs beside Henley 2007.
-- The [pooled trials](https://pubmed.ncbi.nlm.nih.gov/20535638/) of the terpene mixture Rowatinex for urinary stones. They are the only human data we saw for camphene.
-- Rogeberg and Elvik 2016 on crash risk, which doc 01 already quotes.
+Three papers that balance claims already on the site, all checked through search excerpts only:
+
+- `hawkins-2020-lavender-endocrine` ([PubMed](https://pubmed.ncbi.nlm.nih.gov/32147050/)): 11 reported cases, little to no evidence that lavender was the cause. Now cited beside Henley 2007.
+- `chua-2013-terpene-stones` ([Springer](https://link.springer.com/article/10.1007/s00240-012-0538-3)): five trials of a six-terpene medicine for ureter stones. The only pooled human data we saw for a product with camphene. No PMID was found. It is linked only to camphene. Borneol and eucalyptol are in the mixture too, but they have trials of their own, and this one would push those down their pages. The source says "pinene" without naming the form. No topic in our list fits it.
+- `rogeberg-2016-crash-risk` ([PubMed](https://pubmed.ncbi.nlm.nih.gov/26878835/)): 1.36, lowered to 1.32 (1.09 to 1.59) by a [2018 correction](https://onlinelibrary.wiley.com/doi/10.1111/add.14140).
+
+Adding them exposed two mistakes of ours:
+
+- **Wrong PubMed number.** We had given 20535638 for the pooled stone trials. It belongs to a [single 90-person trial](https://pubmed.ncbi.nlm.nih.gov/20535638/) that found no significant effect.
+- **A survey described too strongly.** We wrote that a [survey of US children](https://pmc.ncbi.nlm.nih.gov/articles/PMC9152575) found "no higher risk" of hormone disorders. Its risk ratio was 2.80 with a range of 0.35 to 22.2, so it was too small to say. The same group wrote the 2020 review.
 
 ## Read in full before launch
 
