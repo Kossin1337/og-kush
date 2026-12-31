@@ -40,6 +40,7 @@ export const whatAreTerpenes: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [2, 0],
           items: [
             {
               text: 'One lab detected 26 terpenes in the leaves and flowers of hybrid cannabis. The same six turned up in every sample, but in different proportions.',
@@ -81,6 +82,7 @@ export const whatAreTerpenes: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [2],
           items: [
             {
               text: 'In 2008, one team reported that beta-caryophyllene binds to the CB2 receptor and switches it on.',

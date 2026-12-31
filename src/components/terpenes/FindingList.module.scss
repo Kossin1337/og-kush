@@ -1,48 +1,96 @@
 @use '../../styles/tokens' as *;
 
 .group {
-  display: grid;
-  gap: 1rem 4rem;
-  padding: 2rem 0 2.25rem;
-  border-top: 2px solid $leaf;
+  margin-top: 4.5rem;
 
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  > header {
+    display: grid;
+    gap: 0.5rem 3rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+
+    @include from($bp-lg) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    p {
+      max-width: 56ch;
+      margin: 0 0 0.2rem;
+    }
   }
-}
 
-.heading {
   h3 {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    margin: 0 0 0.6rem;
-    font-size: 1.5rem;
-  }
-
-  p {
-    max-width: 46ch;
+    gap: 0.9rem;
     margin: 0;
-    color: rgba($leaf, 0.78);
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+
+    svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
   }
 
-  // The note stays in view while a long group scrolls past.
-  @include from($bp-lg) {
-    position: sticky;
-    top: 1.5rem;
-    align-self: start;
+  &[data-subject='people'] h3 {
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
   }
 }
 
 .list {
-  display: grid;
-  gap: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.finding {
+/* Cards grow to fill their row, so an odd number leaves no hole. */
+.card {
+  display: flex;
+  flex: 1 1 min(100%, 21rem);
+  flex-direction: column;
+  padding: 1.5rem 1.6rem 1.6rem;
+  border-radius: 1.75rem;
+  background: color-mix(in oklab, var(--field) 17%, #fff);
+
+  &[data-outcome='null'] {
+    background: $leaf;
+    color: $trichome;
+
+    // The label sits on its own colour here, so it turns over.
+    .kind > span {
+      background: $trichome;
+      color: $leaf;
+    }
+
+    :focus-visible {
+      outline-color: $trichome;
+    }
+  }
+
+  &[data-outcome='safety'] {
+    background: #fbdccd;
+    color: #4d1804;
+
+    .kind > span {
+      background: #7a2708;
+      color: #fff;
+    }
+  }
+
+  &[data-outcome='mixed'] {
+    .kind > span {
+      background: $trichome;
+    }
+  }
+
+  [data-subject='people'] & {
+    flex-basis: min(100%, 27rem);
+    padding-block: 1.9rem 2rem;
+  }
+
   p {
     margin: 0;
   }
@@ -52,37 +100,127 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.4rem 0.75rem;
+  min-height: 2.1rem;
 }
 
-.finding .claim {
-  max-width: 62ch;
-  margin: 0.35rem 0 0.6rem;
-  font-size: 1.2rem;
-  line-height: 1.45;
+/* The further from people, the smaller the type. */
+.card .claim {
+  max-width: none;
+  margin: 0.9rem 0 1.4rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+
+  [data-subject='people'] & {
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    font-weight: 750;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.012em;
+    line-height: 1.24;
+    text-wrap: pretty;
+  }
+
+  [data-subject='animals'] & {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
 }
 
 .papers {
   display: grid;
-  gap: 0.4rem;
-  margin: 0;
+  gap: 0.6rem;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
   font-size: 0.95rem;
+  line-height: 1.35;
 
   li {
-    max-width: 78ch;
     overflow-wrap: anywhere;
-  }
-
-  span {
-    opacity: 0.8;
   }
 }
 
 .none {
-  max-width: 62ch;
+  max-width: 24ch;
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.45;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border-radius: 1.75rem;
+  background: $leaf;
+  color: $trichome;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p.none {
+  max-width: none;
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include from($bp-md) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* A column per kind of study, as wide as the work that was done. */
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.4rem 0.7rem;
+    align-content: start;
+    padding: 1.1rem 1.4rem 1.2rem;
+    border-radius: 1.75rem;
+    background: color-mix(in oklab, var(--field) 17%, #fff);
+    font-weight: 600;
+
+    > span {
+      grid-column: 1 / -1;
+    }
+
+    @include from($bp-md) {
+      flex: 1 1 auto;
+      grid-template-columns: auto auto 1fr;
+
+      > span {
+        grid-column: auto;
+      }
+    }
+
+    &:first-child {
+      grid-column: 1 / -1;
+      background: var(--field);
+      color: var(--ink);
+    }
+  }
+
+  b {
+    font-family: var(--font-display), serif;
+    font-size: 2.75rem;
+    font-weight: 900;
+    font-variant-numeric: lining-nums;
+    font-variation-settings: 'SOFT' 100;
+    line-height: 1;
+  }
+
+  i {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0.4rem;
+    min-height: 1.6rem;
+  }
 }

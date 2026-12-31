@@ -17,7 +17,9 @@ export default function Signals() {
             </div>
             <div>
               <dt>What was seen</dt>
-              <dd>{seen}.</dd>
+              <dd>
+                <strong>{seen}.</strong>
+              </dd>
             </div>
             <div>
               <dt>What it does not show</dt>

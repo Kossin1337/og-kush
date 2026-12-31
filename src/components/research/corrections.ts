@@ -10,21 +10,129 @@ export interface Correction {
   link?: { href: string; label: string }
 }
 
-/** Changes of substance, taken from docs/research/06- to 08-*.md. Newest first; nothing is removed. */
+/** Changes of substance, taken from docs/research/03- and 06- to 08-*.md. Newest first; nothing is removed. */
 export const CORRECTIONS: Correction[] = [
+  {
+    date: '2026-12-31',
+    what: 'The order of sessions in the limonene trial',
+    before: 'Did not say when the 15 mg limonene session took place.',
+    after: 'That session was added partway through and always came last, so its order was not randomized.',
+    paperIds: ['spindle-2024-limonene-thc'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Beta-caryophyllene and stomach complaints',
+    before: 'Said that nausea and stomach pain improved more than with placebo.',
+    after: 'They improved in the group taking it. The abstract does not say clearly whether that was more than with placebo.',
+    paperIds: ['shim-2019-bcp-hpylori'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'The day after THC and CBD',
+    before: 'Said that there was no impairment the next day.',
+    after: 'People felt slightly sleepier. Tests of alertness, thinking and simulated driving did not change.',
+    paperIds: ['suraev-2026-thc-cbd-sleep'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Long-term cannabis use and test scores',
+    before: 'Said that persistent use went with a loss of about 8 IQ points.',
+    after: 'Now says that mental test scores declined. The 8 points is not in the abstract; we saw it only in search excerpts.',
+    paperIds: ['meier-2012-iq'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Unequal groups in the chemotherapy nausea trial',
+    before: 'Said that 38% on placebo and 24% on the capsule had chemotherapy that strongly causes vomiting.',
+    after: 'The open article gives 57% and 49%.',
+    paperIds: ['grimison-2024-cinv'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Skywalker OG',
+    before: 'Showed one flower, led by selina-3,7(11)-diene.',
+    after: 'Shows the averages of six samples, led by myrcene and then limonene. The single flower is still mentioned.',
+    paperIds: ['fischedick-2017', 'janta-2024-volatilomics'],
+    link: { href: '/strains/skywalker-og', label: 'Skywalker OG' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'How many flowers one study tested',
+    before: 'Said that Janta 2024 had five results per strain.',
+    after:
+      'It tested one flower per strain five times. The spread shows how repeatable the test is, not how plants differ.',
+    paperIds: ['janta-2024-volatilomics'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Granddaddy Purple, Amnesia Haze and Super Silver Haze',
+    before: 'Showed only the order given by Leafly, with myrcene first.',
+    after:
+      'Each shows one lab-tested flower, led by beta-caryophyllene. Other sources still put myrcene first, so that flower may not be typical.',
+    paperIds: ['janta-2024-volatilomics'],
+  },
+  {
+    date: '2026-12-31',
+    what: 'Animal Cookies',
+    before: 'Showed only the order of its terpenes.',
+    after: 'Shows amounts, averaged over 14 samples.',
+    paperIds: ['fischedick-2017'],
+    link: { href: '/strains/animal-cookies', label: 'Animal Cookies' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'How the 1937 US Marihuana Tax Act came about',
+    before: 'Said that Harry Anslinger led the push for it.',
+    after:
+      'Anslinger is often credited, but a 2026 study finds that Anslinger first opposed a federal law and gave way to pressure.',
+    link: { href: '/history', label: 'Timeline' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'When Sunset Sherbet and Gelato appeared',
+    before: 'Dated them to around 2014 and after about 2014.',
+    after:
+      'Sunset Sherbet is dated 2012, though some accounts say 2014. Gelato is dated June 2014. Both dates come from an interview with the breeder.',
+    link: { href: '/history?strain=gelato#atlas', label: 'Family tree' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'Who made Tangie',
+    before: 'Said that it was made with DNA Genetics by 2011.',
+    after:
+      'The Crockett family says it bred Tangie on its farm by 2006 to 2008. DNA Genetics sold the seeds later.',
+    link: { href: '/history?strain=tangie#atlas', label: 'Family tree' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'Where Granddaddy Purple came from',
+    before: 'Said only that Ken Estes got it in Mendocino.',
+    after:
+      'Shows two versions. Estes says it came from Pomo growers in Humboldt County, and LA Weekly says Mendocino.',
+    link: { href: '/history?strain=granddaddy-purple#atlas', label: 'Family tree' },
+  },
+  {
+    date: '2026-12-31',
+    what: 'When Runtz appeared',
+    before: 'Dated it “by 2020” and gave its parents as certain.',
+    after:
+      'It was first seen in December 2017. Its parents are widely held to be Zkittlez and Gelato, but that is hard to confirm.',
+    link: { href: '/history?strain=runtz#atlas', label: 'Family tree' },
+  },
   {
     date: '2026-12-31',
     what: 'The leading terpene in five strains',
     before: 'Showed limonene, myrcene or beta-caryophyllene on top, because two terpenes were missing from our list.',
     after:
-      'Selina-3,7(11)-diene leads Skywalker OG, Purple Punch and Northern Lights. Farnesene leads Gabriola and Tangerine Dream.',
+      'Selina-3,7(11)-diene leads Purple Punch and Northern Lights. Farnesene leads Gabriola and Tangerine Dream. The fifth, Skywalker OG, has been corrected again since.',
     link: { href: '/strains?lead=selina-3-7-11-diene', label: 'Strains led by selina-3,7(11)-diene' },
   },
   {
     date: '2026-12-31',
     what: 'Cannabinoids and mental health',
-    before: 'Left out a harm.',
-    after: 'Adds more craving in people with cocaine use disorder, and no benefit found for OCD or anorexia.',
+    before: 'Left out a harm. A first correction then said that no benefit was found for OCD.',
+    after:
+      'Adds more craving in people with cocaine use disorder, and no significant benefit for anorexia. For OCD there was too little data to pool.',
     paperIds: ['wilson-2026-mental-health'],
   },
   {
@@ -37,8 +145,9 @@ export const CORRECTIONS: Correction[] = [
   {
     date: '2026-12-31',
     what: 'Eucalyptol and COPD flare-ups',
-    before: 'Gave flare-up rates we could not find in any source.',
-    after: 'Now 28.2% versus 45.5% of patients had flare-ups.',
+    before: 'We had taken out the rates of 0.4 and 0.9 flare-ups per person, because we could not find their source.',
+    after:
+      'Those rates were right. They are in the open article, next to the 28.2% and 45.5% of patients who had flare-ups. The entry now gives both.',
     paperIds: ['worth-2009-cineole-copd'],
   },
   {
@@ -106,5 +215,9 @@ export const CORRECTIONS: Correction[] = [
   },
 ]
 
-/** Both rounds of the independent check, as recorded in docs/research/06-validation.md. */
-export const SECOND_CHECK = { date: '2026-12-31', papers: 120, corrected: 52 }
+/**
+ * The checks after an entry was first written, from docs/research/06-validation.md. Rounds one and two used
+ * search excerpts and are counted together; round three compared every paper with PubMed.
+ */
+export const EXCERPT_CHECK = { date: '2026-12-31', papers: 120, corrected: 52 }
+export const PUBMED_CHECK = { date: '2026-12-31', papers: 126, corrected: 21 }

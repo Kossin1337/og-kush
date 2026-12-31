@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PaperLibrary from '@/components/research/PaperLibrary'
 import { EVIDENCE_LABEL, EVIDENCE_ORDER, papers, terpenes } from '@/lib/data'
-import { toLibraryEntry } from '@/lib/paperFilters'
+import { subjectOf, toLibraryEntry } from '@/lib/paperFilters'
 import styles from './page.module.scss'
 
 export const metadata: Metadata = {
@@ -17,29 +17,30 @@ export default async function ResearchPage({ searchParams }: Props) {
   // Reading the query here renders the filtered list on the server, so shared links work without JavaScript.
   await searchParams
   const entries = papers.map(toLibraryEntry)
-  const unread = papers.filter(({ verification }) => verification !== 'full-text').length
+  const opened = papers.filter(({ verification }) => verification === 'full-text').length
+  const people = papers.filter((paper) => subjectOf(paper) === 'people').length
 
   return (
-    <>
+    <PaperLibrary
+      entries={entries}
+      types={EVIDENCE_ORDER.map((id) => ({ id, label: EVIDENCE_LABEL[id] }))}
+      terpenes={terpenes.map(({ id, name }) => ({ id, label: name })).sort((a, b) => a.label.localeCompare(b.label))}
+    >
       <header className={styles.intro}>
-        <h1>Research library</h1>
+        <h1>
+          {papers.length} papers, <span>{people} in people</span>
+        </h1>
         <p>
-          What each study found and what it cannot tell you. Findings of no effect and safety warnings get the same
-          space as good news.{' '}
-          {unread > 0 && (
+          What each study found and what it cannot tell you.{' '}
+          {opened < papers.length && (
             <>
-              {unread === papers.length ? 'None' : `${papers.length - unread}`} of these {papers.length} papers{' '}
-              {papers.length - unread === 1 ? 'has' : 'have'} been read in full yet.{' '}
-              <Link href="/methodology">See how we check them</Link>.
+              We checked them against their abstracts{' '}
+              {opened === 0 ? 'and have read none in full yet' : `and have opened ${opened} to check what we cite`}.{' '}
+              <Link href="/methodology">See how we check</Link>.
             </>
           )}
         </p>
       </header>
-      <PaperLibrary
-        entries={entries}
-        types={EVIDENCE_ORDER.map((id) => ({ id, label: EVIDENCE_LABEL[id] }))}
-        terpenes={terpenes.map(({ id, name }) => ({ id, label: name })).sort((a, b) => a.label.localeCompare(b.label))}
-      />
-    </>
+    </PaperLibrary>
   )
 }

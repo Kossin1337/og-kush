@@ -9,15 +9,14 @@ import ChanceSimulator from './figures/ChanceSimulator'
 import EntourageLedger from './figures/EntourageLedger'
 import ExplainedShare from './figures/ExplainedShare'
 import LabelQuiz, { type QuizProfile } from './figures/LabelQuiz'
-import ProfileReader, { type ReadableProfile } from './figures/ProfileReader'
+import ProfileReader from './figures/ProfileReader'
 import Signals from './figures/Signals'
 import TerpeneSizes from './figures/TerpeneSizes'
 import TestedMatrix from './figures/TestedMatrix'
-import { profileBlanks, profileDistance, profileSpread } from './profileSpread'
+import { profileDistance } from './profileSpread'
+import { PROFILE_STUDY, readableProfiles } from './readable'
 import styles from './Guide.module.scss'
 import type { FigureId } from './types'
-
-const PROFILE_STUDY = 'fischedick-2017'
 
 function Quiz() {
   const picked = QUIZ_STRAINS.map((id) => {
@@ -57,26 +56,7 @@ function Quiz() {
 }
 
 function Reader() {
-  const profiles = strains.flatMap((strain): ReadableProfile[] => {
-    const { terpeneProfile } = strain
-    if (!terpeneProfile?.n || !terpeneProfile.sourceIds.includes(PROFILE_STUDY)) return []
-    const spread = profileSpread(strain)
-    if (!spread) return []
-    const { tooLow, notDetected } = profileBlanks(strain)
-    return [
-      {
-        id: strain.id,
-        name: strain.name,
-        n: terpeneProfile.n,
-        rows: spread.map((row) => ({ ...row, name: terpeneName(row.id), color: terpeneColor(row.id) })),
-        tooLow: tooLow.map(terpeneName),
-        notDetected: notDetected.map(terpeneName),
-      },
-    ]
-  })
-  // Opens on the strain whose samples differed most, because that is what the figure explains.
-  const relative = ({ rows }: ReadableProfile) => Math.max(...rows.filter(({ mean }) => mean >= 1).map(({ mean, sd }) => sd / mean))
-  profiles.sort((a, b) => relative(b) - relative(a))
+  const profiles = readableProfiles()
   return (
     <>
       <ProfileReader profiles={profiles} untested={['nerolidol', 'guaiol'].map(terpeneName)} />

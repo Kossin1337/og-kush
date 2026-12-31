@@ -1,4 +1,4 @@
-import { measurement, terpeneStatus } from '@/lib/strainTerpenes'
+import { type Basis, measurement, terpeneStatus } from '@/lib/strainTerpenes'
 import type { Strain } from '@/lib/types'
 
 export interface MeasuredIn {
@@ -8,6 +8,8 @@ export interface MeasuredIn {
   value: number
   unit: string
   samples: number | null
+  /** What the share is a share of. Only amounts in flower can be laid next to each other. */
+  basis: Basis
   leads: boolean
 }
 
@@ -52,7 +54,7 @@ export function occurrence(terpeneId: string, strains: Strain[]): Occurrence {
         const reading = data?.readings.find((r) => r.id === terpeneId)
         if (!data || !reading) return []
         const { share, value } = reading
-        return [{ strain, share, value, unit: data.unit, samples: data.n, leads: data.readings[0] === reading }]
+        return [{ strain, share, value, unit: data.unit, samples: data.n, basis: data.basis, leads: data.readings[0] === reading }]
       })
       .sort((a, b) => b.share - a.share || byName(a, b)),
     ranked: ranking(terpeneId),

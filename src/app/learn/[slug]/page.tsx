@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPaper } from '@/components/learn/Cite'
+import Cite, { getPaper } from '@/components/learn/Cite'
 import Figure from '@/components/learn/Figure'
 import styles from '@/components/learn/Guide.module.scss'
 import { citedIds, guides, isSourced } from '@/components/learn/guides'
+import GuidePanel from '@/components/learn/GuidePanel'
+import GuidePicture, { toneOf } from '@/components/learn/GuidePicture'
 import Statements, { StatementText } from '@/components/learn/Statements'
-import type { Block } from '@/components/learn/types'
+import { type Block, type FigureId, sentencesOf, type Statement } from '@/components/learn/types'
 import { shortCite } from '@/components/research/paperInfo'
 import SubjectMark from '@/components/research/SubjectMark'
 import { EVIDENCE_LABEL } from '@/lib/data'
@@ -27,16 +29,59 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-function GuideBlock({ block }: { block: Block }) {
+const textOf = (item: Statement) => (isSourced(item) ? item.text : item.note)
+
+/** The answer opens with its first sentence, set large. */
+function lead(item: Statement): [string, Statement | null] {
+  const [first = '', ...others] = sentencesOf(textOf(item))
+  const rest = others.join(' ')
+  if (!rest) return [first, null]
+  return [first, isSourced(item) ? { ...item, text: rest } : { note: rest }]
+}
+
+/** A statement in reading order, with one of its sentences (or all of it) set large. */
+function Pull({ item, sentence }: { item: Statement; sentence?: number }) {
+  const all = sentencesOf(textOf(item))
+  const at = sentence ?? 0
+  const parts = [
+    all.slice(0, at).join(' '),
+    sentence === undefined ? all.join(' ') : (all[at] ?? ''),
+    sentence === undefined ? '' : all.slice(at + 1).join(' '),
+  ]
+  const last = parts[2] ? 2 : 1
+  return parts.map(
+    (part, index) =>
+      part && (
+        <p key={index} className={index === 1 ? styles.pull : undefined}>
+          {part} {index === last && isSourced(item) && <Cite ids={item.cites} />}
+        </p>
+      ),
+  )
+}
+
+function GuideBlock({ block }: { block: Exclude<Block, { type: 'figure' }> }) {
   switch (block.type) {
     case 'text':
-      return <Statements items={block.items} />
+      return block.items.map((item, index) =>
+        block.pull?.[0] === index ? (
+          <Pull key={index} item={item} sentence={block.pull[1]} />
+        ) : (
+          <Statements key={index} items={[item]} />
+        ),
+      )
     case 'list':
       return (
         <ul className={styles.list}>
           {block.items.map((item, index) => (
             <li key={index}>
-              <StatementText item={item} />
+              {isSourced(item) && (
+                <span className={styles.mark}>
+                  <SubjectMark subject={subjectOf(getPaper(item.cites[0]))} size={48} />
+                </span>
+              )}
+              <p>
+                <StatementText item={item} />
+              </p>
             </li>
           ))}
         </ul>
@@ -50,9 +95,21 @@ function GuideBlock({ block }: { block: Block }) {
           </div>
         </div>
       )
-    case 'figure':
-      return <Figure id={block.id} />
   }
+}
+
+type Run = { figure: FigureId } | { blocks: Exclude<Block, { type: 'figure' }>[] }
+
+/** Figures break out of the reading column, so text between them is grouped. */
+function runsOf(blocks: Block[]): Run[] {
+  const runs: Run[] = []
+  for (const block of blocks) {
+    const last = runs.at(-1)
+    if (block.type === 'figure') runs.push({ figure: block.id })
+    else if (last && 'blocks' in last) last.blocks.push(block)
+    else runs.push({ blocks: [block] })
+  }
+  return runs
 }
 
 export default async function GuidePage({ params }: Props) {
@@ -61,50 +118,81 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound()
 
   const cited = citedIds(guide).map(getPaper)
-  const read = cited.filter(({ verification }) => verification === 'full-text').length
+  const opened = cited.filter(({ verification }) => verification === 'full-text').length
+  const excerpts = cited.filter(({ verification }) => verification === 'search-snippet').length
   const sorted = sortEntries(cited.map(toLibraryEntry), 'evidence').map(({ id }) => getPaper(id))
   const next = guide.next.flatMap((id) => guides.find((item) => item.slug === id) ?? [])
 
+  const [answer, ...more] = guide.answer
+  const [verdict, rest] = answer ? lead(answer) : ['', null]
+
   return (
     <article>
-      <header className={styles.intro}>
-        <Link href="/learn">All guides</Link>
-        <h1>{guide.title}</h1>
-        <p className={styles.question}>{guide.question}</p>
-        <div className={styles.answer}>
-          <Statements items={guide.answer} />
+      <header className={styles.stage} data-tone={toneOf(guide.slug)}>
+        <div>
+          <Link href="/learn">All guides</Link>
+          <h1>{guide.title}</h1>
+          <p>{guide.question}</p>
+        </div>
+        <div className={styles.picture}>
+          <GuidePicture slug={guide.slug} />
         </div>
       </header>
 
-      <div className={styles.body}>
-        {guide.sections.map(({ heading, blocks }) => (
-          <section key={heading} className={styles.section}>
-            <h2>{heading}</h2>
-            <div className={styles.content}>
-              {blocks.map((block, index) => (
-                <GuideBlock key={index} block={block} />
-              ))}
-            </div>
-          </section>
-        ))}
+      <div className={styles.answer}>
+        <p className={styles.verdict} data-short={verdict.length < 30 || undefined}>
+          {verdict}
+        </p>
+        <div>
+          <Statements items={rest ? [rest, ...more] : more} />
+        </div>
       </div>
 
+      {guide.sections.map(({ heading, blocks }) => {
+        const runs = runsOf(blocks)
+        return (
+          <section key={heading} className={styles.section}>
+            {runs.map((run, index) => {
+              const title = index === 0 && <h2>{heading}</h2>
+              return 'figure' in run ? (
+                <div key={index} className={styles.band} data-figure={run.figure}>
+                  {title}
+                  <Figure id={run.figure} />
+                </div>
+              ) : (
+                <div key={index} className={styles.column}>
+                  {title}
+                  {run.blocks.map((block, at) => (
+                    <GuideBlock key={at} block={block} />
+                  ))}
+                </div>
+              )
+            })}
+          </section>
+        )
+      })}
+
       <section className={styles.papers}>
-        <h2>Papers behind this guide</h2>
+        <h2>{cited.length} papers behind this guide</h2>
         <p>
-          {read === cited.length
-            ? 'We have read all of them in full.'
-            : `We have read ${read === 0 ? 'none' : read} of these ${cited.length} papers in full so far. ${read === 0 ? 'All' : 'The rest'} were checked from abstracts or search excerpts, so follow the links before you rely on a number.`}
+          {opened === cited.length
+            ? 'We opened all of them and checked the tables or passages we cite, not every page.'
+            : `We checked these against their published abstracts and ${opened === 0 ? 'have read none in full' : `opened ${opened} to check the passages we cite`}.`}
+          {excerpts > 0 && ` ${excerpts === 1 ? 'One' : excerpts} of them we have seen only in a search excerpt.`}
+          {opened < cited.length && ' Follow the links before you rely on a number.'}
         </p>
         <ul>
           {sorted.map((paper) => (
             <li key={paper.id}>
               <span>
-                <SubjectMark subject={subjectOf(paper)} size={18} />
-                {EVIDENCE_LABEL[paper.evidenceLevel]}
+                <SubjectMark subject={subjectOf(paper)} size={36} />
               </span>
-              <Link href={`/research/${paper.id}`}>{paper.title}</Link>
-              <span>{shortCite(paper)}</span>
+              <p>
+                <Link href={`/research/${paper.id}`}>{paper.title}</Link>
+                <span>
+                  {EVIDENCE_LABEL[paper.evidenceLevel]}, {shortCite(paper)}
+                </span>
+              </p>
             </li>
           ))}
         </ul>
@@ -113,11 +201,8 @@ export default async function GuidePage({ params }: Props) {
       <section className={styles.next}>
         <h2>Keep reading</h2>
         <ul>
-          {next.map(({ slug: id, title, question }) => (
-            <li key={id}>
-              <Link href={`/learn/${id}`}>{title}</Link>
-              <p>{question}</p>
-            </li>
+          {next.map((item) => (
+            <GuidePanel key={item.slug} guide={item} />
           ))}
         </ul>
       </section>

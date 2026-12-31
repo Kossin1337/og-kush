@@ -1,35 +1,46 @@
 @use '../../styles/tokens' as *;
+@use './lamp' as *;
 
+/* Five steps towards a person. The step this study stands on is lit and stands taller. */
 .scale {
   display: flex;
-  max-width: 44rem;
-  margin: 1.5rem 0;
+  align-items: end;
+  gap: clamp(0.25rem, 0.8vw, 0.75rem);
+  margin: 2.5rem 0;
   padding: 0;
-  overflow: hidden;
-  border: 2px solid $leaf;
-  border-radius: 0.6rem;
   list-style: none;
 
   li {
-    display: grid;
+    display: flex;
     flex: 1 1 0;
-    justify-items: center;
-    align-content: start;
-    gap: 0.35rem;
-    line-height: 1.2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-width: 0;
+    height: clamp(6.5rem, 15vw, 12rem);
+    border-radius: clamp(1rem, 2vw, 1.75rem);
+    background: $mist;
+    font-size: clamp(0.78rem, 1.5vw, 1.12rem);
+    font-weight: 600;
+    line-height: 1.15;
     text-align: center;
-    padding: 0.8rem 0.25rem;
-    font-size: clamp(0.75rem, 2.6vw, 0.95rem);
-    color: rgba($leaf, 0.72);
 
-    & + li {
-      border-left: 2px solid $leaf;
+    svg {
+      width: clamp(1.6rem, 4.5vw, 4rem);
+      height: auto;
     }
 
     &[aria-current] {
-      background: $limegreen;
-      color: $leaf;
+      @include lamp(50%, 35%, 80% 80%);
+      flex-grow: 1.5;
+      height: clamp(8.5rem, 21vw, 17rem);
+      font-size: clamp(0.85rem, 2.2vw, 1.75rem);
       font-weight: 700;
+
+      svg {
+        width: clamp(2.4rem, 8vw, 7rem);
+      }
     }
   }
 }

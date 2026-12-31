@@ -1,20 +1,29 @@
 @use '../../styles/tokens' as *;
+@use './lamp' as *;
 
-.overview {
-  padding: 0 var(--gutter) 2.5rem;
-  background: $limegreen;
+.stage {
+  @include lamp(30%, 44%, 62% 62%);
+  padding: 6.5rem var(--gutter) 2.5rem;
+  overflow: hidden;
 }
 
-.body {
-  padding: 2.5rem var(--gutter) 5rem;
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
+
+/* ---------- Filters ---------- */
 
 .controls {
   display: grid;
-  gap: 1.25rem;
+  gap: 0.75rem;
+  margin-top: 2rem;
 
-  label {
-    font-weight: 600;
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   input[type='search'],
@@ -22,47 +31,55 @@
     display: block;
     width: 100%;
     min-height: 3rem;
-    margin-top: 0.35rem;
-    padding: 0.6rem 0.8rem;
-    border: 2px solid $leaf;
-    border-radius: 0.5rem;
-    background: #fff;
-    font-weight: 400;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 99rem;
+    background: $trichome;
+    font-weight: 500;
+  }
+
+  input[type='search'] {
+    min-height: 3.5rem;
+    font-size: 1.12rem;
+  }
+
+  select {
+    margin-top: 0.3rem;
+    padding-right: 2.75rem;
+    appearance: none;
+    background: $trichome
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2306301a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")
+      no-repeat right 1.1rem center / 1rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
   }
 
   ::placeholder {
-    color: rgba($leaf, 0.7);
-  }
-}
-
-.top {
-  display: grid;
-  gap: 1rem;
-
-  @include from($bp-md) {
-    grid-template-columns: minmax(0, 1fr) 16rem;
+    color: rgba($leaf, 0.78);
+    opacity: 1;
   }
 }
 
 .toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.4rem;
 
-  label {
-    display: inline-flex;
-    align-items: center;
+  label,
+  .more {
+    @include pill($glow, $leaf);
     gap: 0.6rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 0.9rem;
-    border: 2px solid $leaf;
-    border-radius: 0.5rem;
-    cursor: pointer;
+    min-height: 3rem;
+    padding: 0 1.2rem;
+    transition: background 0.2s;
 
     &:hover {
-      background: $mist;
+      background: $trichome;
     }
+  }
 
+  label {
     &:has(:checked) {
       background: $leaf;
       color: $trichome;
@@ -81,30 +98,21 @@
     accent-color: $limegreen;
     outline: none;
   }
-}
 
-.more {
-  min-height: 2.75rem;
-  padding: 0.4rem 0.6rem;
-  border: 0;
-  background: none;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  cursor: pointer;
+  .more {
+    @include from($bp-md) {
+      display: none;
+    }
 
-  @include from($bp-md) {
-    display: none;
-  }
-
-  @media (scripting: none) {
-    display: none;
+    @media (scripting: none) {
+      display: none;
+    }
   }
 }
 
 .panel {
   display: none;
-  gap: 1rem;
+  gap: 0.75rem;
 
   &[data-open] {
     display: grid;
@@ -118,6 +126,20 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
+
+  @include from($bp-lg) {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-weight: 600;
+  }
+}
+
+/* ---------- List ---------- */
+
+.body {
+  padding: 2rem var(--gutter) 5rem;
 }
 
 .status {
@@ -126,37 +148,30 @@
   align-items: center;
   gap: 0.6rem 1.25rem;
   min-height: 2.75rem;
-  margin: 1.75rem 0 2.25rem;
 
   p {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 800;
+    font-size: 1.12rem;
+    font-weight: 650;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   button {
-    display: inline-flex;
-    align-items: center;
+    @include pill($mist, $leaf);
     gap: 0.6rem;
     min-height: 2.75rem;
-    padding: 0.3rem 0.85rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background: $mist;
-    cursor: pointer;
+    padding: 0 1.1rem;
 
     &:hover {
-      background: #c4e8b8;
+      background: $limegreen;
     }
   }
 
@@ -168,113 +183,116 @@
 }
 
 .empty {
-  max-width: 44rem;
-  padding: 2rem 0 4rem;
+  max-width: 52rem;
+  padding: 4rem 0;
+
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
 }
 
 .group {
-  margin-bottom: 4rem;
-
-  @include from($bp-lg) {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 0 3.5rem;
-  }
+  padding-top: 3.5rem;
 
   > header {
-    margin-bottom: 1.5rem;
+    display: grid;
+    gap: 0.75rem 4rem;
+    align-items: end;
+    margin-bottom: 1.75rem;
 
     @include from($bp-lg) {
-      position: sticky;
-      top: 5.5rem;
-      align-self: start;
-      margin: 0;
+      grid-template-columns: auto minmax(0, 1fr);
     }
 
     p {
-      margin: 0.6rem 0 0;
-      font-size: 0.98rem;
+      max-width: 52ch;
+      margin: 0 0 0.35rem;
     }
   }
 
   h2 {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.25em;
     margin: 0;
-    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+
+    svg {
+      width: 0.8em;
+      height: 0.8em;
+    }
   }
 
-  ul {
+  > ul {
+    display: grid;
+    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  > ul > li {
-    display: grid;
-    gap: 1rem 3rem;
-    padding: 1.6rem 0 1.75rem;
-    border-top: 1px solid rgba($leaf, 0.25);
-    scroll-margin-top: 5rem;
 
     @include from($bp-md) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  // The colour of a card is its result, as on the terpene pages.
+  > ul > li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.6rem 1.6rem;
+    border-radius: 1.75rem;
+    background: $mist;
+    scroll-margin-top: 1rem;
 
     &[hidden] {
       display: none;
 
       @media (scripting: none) {
-        display: grid;
+        display: flex;
       }
     }
 
-    &:target {
-      background: $mist;
-      box-shadow: 0 0 0 1rem $mist;
+    &[data-result='null'] {
+      background: $leaf;
+      color: $trichome;
+
+      .meta li {
+        background: $trichome;
+        color: $leaf;
+      }
+
+      :focus-visible {
+        outline-color: $trichome;
+      }
+    }
+
+    &[data-result='safety'] {
+      background: #fbdccd;
+      color: #4d1804;
     }
   }
 
   h3 {
-    margin: 0;
-    font-size: 1.12rem;
-    font-weight: 750;
-    line-height: 1.3;
+    margin: auto 0 0;
+    padding-top: 1.1rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
     text-wrap: pretty;
 
     a {
-      text-decoration-color: rgba($leaf, 0.4);
-      text-decoration-thickness: 2px;
-
-      &:hover {
-        text-decoration-color: currentColor;
-      }
+      overflow-wrap: anywhere;
     }
-  }
-}
 
-.expand {
-  justify-self: start;
-  min-height: 3rem;
-  padding: 0.6rem 1.25rem;
-  border: 2px solid $leaf;
-  border-radius: 0.5rem;
-  background: none;
-  font-weight: 650;
-  cursor: pointer;
-
-  &:hover {
-    background: $leaf;
-    color: $trichome;
-  }
-
-  @include from($bp-lg) {
-    grid-column: 2;
-  }
-
-  @media (scripting: none) {
-    display: none;
+    span {
+      font-weight: 400;
+    }
   }
 }
 
@@ -282,33 +300,45 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 1rem;
-  margin: 0.5rem 0 0.7rem;
-  font-size: 0.95rem;
-}
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  min-height: 2.1rem;
 
-.type {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 650;
+  strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
 }
 
 .finding {
-  margin: 0;
+  max-width: none;
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.38;
+  text-wrap: pretty;
 }
 
 .limits {
-  align-self: start;
-  font-size: 0.98rem;
+  max-width: none;
+  margin: 0.8rem 0 0;
+  line-height: 1.45;
+}
 
-  h4 {
-    margin: 0 0 0.2rem;
-    font-size: inherit;
-    font-weight: 650;
+.expand {
+  @include pill;
+  min-height: 3.5rem;
+  margin-top: 1.5rem;
+  padding: 0 2rem;
+
+  &:hover {
+    background: $limegreen;
+    color: $leaf;
   }
 
-  p {
-    margin: 0;
+  @media (scripting: none) {
+    display: none;
   }
 }

@@ -1,17 +1,56 @@
 @use '../../styles/tokens' as *;
+@use '../research/lamp' as *;
+@use './lit' as *;
 
-@mixin pill {
+.stage {
+  @include lamp(74%, 34%, 58% 82%);
+  overflow: hidden;
+}
+
+.filters {
+  position: relative;
+  display: grid;
+  gap: 1rem 3rem;
+  padding: 0.5rem var(--gutter) 2.25rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.4rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.4rem;
+    padding: 0;
+    font-weight: 650;
+  }
+
+  span {
+    margin-left: 0.4rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.filters button,
+.empty button {
+  @include pill($glow, $leaf);
   min-height: 2.75rem;
-  padding: 0.4rem 0.95rem;
-  border: 2px solid $leaf;
-  border-radius: 0.5rem;
-  background: transparent;
-  font-size: 0.98rem;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 0 1.1rem;
+  transition: background 0.2s;
 
   &:hover {
-    background: rgba($leaf, 0.12);
+    background: $trichome;
   }
 
   &[aria-pressed='true'] {
@@ -20,77 +59,61 @@
   }
 }
 
-.filters {
-  display: grid;
-  gap: 1.25rem 3rem;
-  padding: 0 var(--gutter) 2.25rem;
-  background: $limegreen;
-
-  fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  legend {
-    margin-bottom: 0.5rem;
-    padding: 0;
-    font-weight: 650;
-  }
-
-  button {
-    @include pill;
-  }
-
-  span {
-    margin-left: 0.2rem;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
-  }
-}
-
 .status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  padding: 1.5rem var(--gutter) 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.group {
-  padding: 1.5rem var(--gutter) 3rem;
+.group > header {
+  display: grid;
+  gap: 0.75rem 4rem;
+  align-items: end;
+  padding: 5rem var(--gutter) 2rem;
 
-  > p {
-    margin: 0 0 1.75rem;
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  p {
+    margin: 0 0 0.4rem;
   }
 }
 
-.list {
+/* A wall without gaps. Tiles grow to fill their row, so a filtered list never leaves a hole. */
+.wall {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 2.75rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-// Tiles grow to fill their row, so a filtered or uneven list never leaves a hole.
 .tile,
 .wide {
+  @include lit(75%, 45%, 70% 80%);
   position: relative;
-  flex: 1 1 15.5rem;
+  display: grid;
+  flex: 1 1 100%;
   min-width: 0;
-  scroll-margin-top: 1rem;
+  overflow: hidden;
 
-  h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.35rem;
-    overflow-wrap: anywhere;
+  // Off the edge of the light, so small text always sits on the full colour.
+  &[data-tone='light'] {
+    background: var(--field);
   }
 
   p {
-    margin: 0 0 0.5rem;
+    margin: 0;
   }
 
   a {
@@ -98,99 +121,160 @@
 
     // The whole tile is the link.
     &::after {
-      content: '';
       position: absolute;
       inset: 0;
+      content: '';
     }
 
     &:focus-visible {
       outline: none;
 
       &::after {
-        outline: 3px solid $leaf;
-        outline-offset: 4px;
+        outline: 4px solid var(--ink);
+        outline-offset: -10px;
+        border-radius: 1.25rem;
       }
     }
   }
 
-  &:hover a {
+  &:hover .drawing svg,
+  &:focus-within .drawing svg {
+    transform: rotate(-9deg) scale(1.12);
+  }
+
+  &:hover h3 {
     text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.15em;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.12em;
   }
 }
 
-.wide {
-  flex-basis: min(100%, 27rem);
+.inside {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
 
+.name {
   h3 {
-    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.7rem, 2.3vw, 2.4rem);
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    font-weight: 600;
   }
 }
 
-.field {
-  --unit: 1.15rem;
+.drawing {
+  --unit: 1rem;
 
   display: grid;
   place-items: center;
-  height: 13rem;
-  margin-bottom: 1rem;
-  overflow: hidden;
+  min-height: 9rem;
 
-  // One scale for every drawing, so a larger molecule looks larger.
+  // One scale for every drawing in a group, so a larger molecule looks larger.
   svg {
     width: calc(var(--sketch-width) * var(--unit));
-    max-width: 92%;
+    max-width: 100%;
     height: auto;
+    transition: transform 0.6s $ease;
   }
+}
 
-  .wide & {
-    --unit: 1.4rem;
+.found {
+  display: grid;
+  gap: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
 
-    height: 13rem;
+@media (max-width: 47.99rem) {
+  // The drawing stands beside the words, which keeps a phone screen from filling with one tile.
+  .tile .inside {
+    grid-template: 'name drawing' 1fr 'found drawing' auto / minmax(0, 1fr) 8.5rem;
 
-    @include from($bp-md) {
-      --unit: 1.75rem;
+    .name {
+      grid-area: name;
+    }
 
-      height: 17rem;
+    .drawing {
+      --unit: 0.62rem;
+
+      grid-area: drawing;
+      min-height: 7rem;
+    }
+
+    .found {
+      grid-area: found;
     }
   }
 }
 
-// On a phone the smaller tiles lie on their side, which keeps the list short.
-@media (max-width: 35.99rem) {
+@include from($bp-md) {
   .tile {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    flex-basis: 100%;
-    align-items: center;
-    gap: 1rem;
+    flex-basis: 25%;
+    min-height: 24rem;
 
-    .field {
-      --unit: 0.52rem;
-
-      height: 7.5rem;
-      margin: 0;
+    .drawing {
+      --unit: 1.3rem;
     }
   }
 
-  .list {
-    row-gap: 1.75rem;
+  .wide {
+    flex-basis: 50%;
+
+    .inside {
+      grid-template: 'name name' auto 'found drawing' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1rem 2.5rem;
+      padding: 2rem var(--gutter) 2.25rem;
+    }
+
+    .name {
+      grid-area: name;
+
+      h3 {
+        font-size: clamp(2rem, 4.6vw, 4.75rem);
+      }
+
+      p {
+        font-size: 1.15rem;
+      }
+    }
+
+    .drawing {
+      --unit: 2.15rem;
+
+      grid-area: drawing;
+      min-height: 17rem;
+      place-items: center end;
+    }
+
+    .found {
+      grid-area: found;
+      align-self: end;
+    }
   }
 }
 
-.lead {
-  max-width: 58ch;
-}
-
-.reach {
-  color: rgba($leaf, 0.78);
+@include from($bp-lg) {
+  .tile {
+    flex-basis: 20%;
+  }
 }
 
 .empty {
-  padding: 3rem var(--gutter) 5rem;
+  padding: 5rem var(--gutter) 3rem;
 
-  button {
-    @include pill;
+  p {
+    font-family: var(--font-display), serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    line-height: 1.05;
   }
 }

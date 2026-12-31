@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import { useId, useMemo, useState } from 'react'
-import { pretendTrials } from '../chance'
+import { pretendTrials, stackTrials } from '../chance'
 import styles from './ChanceSimulator.module.scss'
 
 export interface RealStudy {
@@ -10,27 +10,11 @@ export interface RealStudy {
   label: string
 }
 
-const LIMIT = 1.5
-const BIG = 0.5
-const BIN = 0.1
-
-/** Stacks trials that land close together, so all 40 stay visible. */
-function stack(gaps: number[]) {
-  const height = new Map<number, number>()
-  return gaps.map((gap) => {
-    const shown = Math.max(-LIMIT, Math.min(LIMIT, gap))
-    const bin = Math.round(shown / BIN)
-    const level = height.get(bin) ?? 0
-    height.set(bin, level + 1)
-    return { left: ((bin * BIN + LIMIT) / (2 * LIMIT)) * 100, level, big: Math.abs(gap) >= BIG }
-  })
-}
-
 export default function ChanceSimulator({ studies }: { studies: RealStudy[] }) {
   const [people, setPeople] = useState(studies[0]?.people ?? 12)
   const reduceMotion = useReducedMotion()
   const slider = useId()
-  const dots = useMemo(() => stack(pretendTrials(people)), [people])
+  const dots = useMemo(() => stackTrials(pretendTrials(people)), [people])
   const misled = dots.filter(({ big }) => big).length
 
   return (

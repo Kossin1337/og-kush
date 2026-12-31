@@ -1,0 +1,34 @@
+@use '../../styles/tokens' as *;
+
+/// A terpene's own colour as light. Reads --field and --ink, set with `litStyle()`, and `data-tone` on the same element.
+@mixin lit($x: 50%, $y: 40%, $size: 60% 75%) {
+  background: radial-gradient(
+      $size at $x $y,
+      color-mix(in oklab, var(--field) 30%, #fff) 0%,
+      color-mix(in oklab, var(--field) 72%, #fff) 42%,
+      var(--field) 80%
+    )
+    var(--field);
+  color: var(--ink);
+  // Behind small controls. Moves away from the ink, so contrast only goes up.
+  --plate: #{rgba(#fff, 0.45)};
+
+  // Light ink needs the colour at full depth or deeper, so the lamp is smaller and the edges go dark.
+  &[data-tone='light'] {
+    --plate: #{rgba(#000, 0.28)};
+
+    background: radial-gradient(
+        $size at $x $y,
+        color-mix(in oklab, var(--field) 42%, #fff) 0%,
+        color-mix(in oklab, var(--field) 82%, #fff) 36%,
+        var(--field) 62%,
+        color-mix(in oklab, var(--field) 66%, #000) 130%
+      )
+      var(--field);
+  }
+
+  :focus-visible,
+  &:focus-visible {
+    outline-color: var(--ink);
+  }
+}

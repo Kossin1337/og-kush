@@ -2,8 +2,6 @@
 @use './figure' as *;
 
 .reader {
-  @include panel;
-
   table {
     width: 100%;
     border-collapse: collapse;
@@ -11,6 +9,7 @@
 
   caption {
     padding-bottom: 0.75rem;
+    font-size: 1.12rem;
     font-weight: 650;
     text-align: left;
   }
@@ -25,21 +24,24 @@
 
   th,
   td {
-    padding: 0.35rem 0;
+    padding: 0.3rem 0;
   }
 
   tbody th {
     width: 1%;
-    padding-right: 1rem;
-    font-weight: 500;
+    padding-right: 1.5rem;
+    font-size: 1.12rem;
+    font-weight: 600;
     text-align: left;
     white-space: nowrap;
   }
 
   td:last-child {
-    width: 6.2rem;
+    width: 8rem;
     padding-left: 1rem;
+    font-size: 1.12rem;
     font-variant-numeric: tabular-nums;
+    font-weight: 600;
     text-align: right;
     white-space: nowrap;
   }
@@ -55,7 +57,7 @@
 
     tbody tr {
       grid-template-columns: 1fr auto;
-      padding: 0.3rem 0;
+      padding: 0.35rem 0;
     }
 
     tbody th,
@@ -71,7 +73,7 @@
   }
 
   .reader .track {
-    height: 1.1rem;
+    height: 1.6rem;
   }
 }
 
@@ -79,8 +81,8 @@
   display: grid;
   gap: 1rem 2rem;
 
-  @include from($bp-md) {
-    grid-template-columns: 16rem minmax(0, 1fr);
+  @include from($bp-lg) {
+    grid-template-columns: 20rem minmax(0, 1fr);
     align-items: end;
   }
 
@@ -91,59 +93,52 @@
   select {
     display: block;
     width: 100%;
-    min-height: 2.75rem;
+    min-height: 3rem;
     margin-top: 0.35rem;
-    padding: 0.4rem 0.7rem;
-    border: 2px solid $leaf;
-    border-radius: 0.5rem;
-    background: $trichome;
-    font-weight: 400;
+    padding: 0 2.75rem 0 1.3rem;
+    border: 0;
+    border-radius: 99rem;
+    appearance: none;
+    background: $trichome
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2306301a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")
+      no-repeat right 1.1rem center / 1rem;
+    font-weight: 500;
+    cursor: pointer;
   }
 
   ol {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
-
-    @include from($bp-lg) {
-      grid-template-columns: repeat(4, 1fr);
-    }
   }
 
   button {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.4rem 0.8rem;
-    border: 2px solid $leaf;
-    border-radius: 0.5rem;
-    background: $trichome;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
+    @include control;
 
     span {
-      margin-right: 0.3rem;
       font-weight: 800;
     }
 
-    &:hover,
     &[aria-current] {
-      background: $leaf;
-      color: $trichome;
+      @include chosen;
     }
   }
 }
 
 .explain {
-  min-height: 3.2em;
-  margin: 1.25rem 0;
-  font-size: 1.12rem;
+  @include display;
+  max-width: 44ch;
+  min-height: 5.2em;
+  margin: 2rem 0 1rem;
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.018em;
+  line-height: 1.16;
 
   @media (max-width: 47.99rem) {
-    min-height: 7.8em;
+    min-height: 9.5em;
   }
 }
 
@@ -151,49 +146,51 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 1.35rem;
+  height: clamp(2rem, 3.4vw, 3rem);
 }
 
 .bar {
   height: 100%;
-  border-radius: 0 0.3rem 0.3rem 0;
+  border-radius: 0 0.7rem 0.7rem 0;
 }
 
 .range {
   position: absolute;
-  height: 0.85rem;
+  height: 1.4rem;
   border: solid $leaf;
-  border-width: 0 2px;
+  border-width: 0 4px;
 
   &::before {
     position: absolute;
-    inset: calc(50% - 1px) 0 auto;
-    height: 2px;
+    inset: calc(50% - 2px) 0 auto;
+    height: 4px;
     background: $leaf;
     // Keeps the line readable on dark bars.
-    box-shadow: 0 0 0 1px rgba($trichome, 0.7);
+    box-shadow: 0 0 0 2px rgba($trichome, 0.75);
     content: '';
   }
 }
 
 .blanks {
   display: grid;
-  gap: 1rem 2rem;
-  margin: 1.5rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 2px solid $leaf;
-  opacity: 0.8;
-  transition: opacity 0.3s;
-
-  &[data-on] {
-    opacity: 1;
-  }
+  gap: 0.75rem;
+  margin: 2rem 0 0;
 
   @include from($bp-md) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  > div {
+    @include card;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  &[data-on] > div {
+    @include chosen;
+  }
+
   dt {
+    margin-bottom: 0.25rem;
     font-weight: 700;
   }
 

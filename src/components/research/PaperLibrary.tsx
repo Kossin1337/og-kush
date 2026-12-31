@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import {
   type FindingTag,
   filtersToQuery,
@@ -37,10 +37,12 @@ interface Props {
   /** Study types in evidence order. */
   types: Choice[]
   terpenes: Choice[]
+  /** The page's opening, so chart and filters share its light. */
+  children: ReactNode
 }
 
 /** Long groups start short. Every entry stays in the HTML, so search engines and no-script readers get all of it. */
-const FIRST = 6
+const FIRST = 8
 
 const papersText = (count: number) => (count === 1 ? '1 paper' : `${count} papers`)
 
@@ -74,7 +76,7 @@ function Select({
   )
 }
 
-export default function PaperLibrary({ entries, types, terpenes }: Props) {
+export default function PaperLibrary({ entries, types, terpenes, children }: Props) {
   const router = useRouter()
   const [query, setQuery] = useUrlQuery()
   const [open, setOpen] = useState(false)
@@ -137,7 +139,8 @@ export default function PaperLibrary({ entries, types, terpenes }: Props) {
 
   return (
     <>
-      <div className={styles.overview}>
+      <div className={styles.stage}>
+        {children}
         <EvidenceField
           entries={entries}
           matching={new Set(visible.map(({ id }) => id))}
@@ -145,28 +148,18 @@ export default function PaperLibrary({ entries, types, terpenes }: Props) {
           hrefFor={(subject) => `/research?${filtersToQuery(withSubject(subject))}`}
           onPick={(subject) => update({ who: withSubject(subject).who })}
         />
-      </div>
-
-      <div className={styles.body}>
         <form className={styles.controls} action="/research" role="search" onSubmit={(event) => event.preventDefault()}>
           <div className={styles.top}>
             <label className={styles.search}>
-              Search papers
+              <span className={styles.spoken}>Search papers</span>
               <input
                 type="search"
                 name="q"
                 value={filters.q}
-                placeholder="Try “sleep”, “rats” or an author"
+                placeholder="Search papers: “sleep”, “rats” or an author"
                 onChange={(event) => update({ q: event.target.value })}
               />
             </label>
-            <Select
-              label="Sort by"
-              name="sort"
-              value={filters.sort}
-              options={Object.entries(SORT_LABEL).map(([id, label]) => ({ id, label }))}
-              onChange={(sort) => update({ sort: sort as Sort })}
-            />
           </div>
           <div className={styles.toggles}>
             <label>
@@ -245,12 +238,21 @@ export default function PaperLibrary({ entries, types, terpenes }: Props) {
               options={options.years}
               onChange={(since) => update({ since: since ? Number(since) : null })}
             />
+            <Select
+              label="Sort by"
+              name="sort"
+              value={filters.sort}
+              options={Object.entries(SORT_LABEL).map(([id, label]) => ({ id, label }))}
+              onChange={(sort) => update({ sort: sort as Sort })}
+            />
           </div>
           <noscript>
             <button type="submit">Apply filters</button>
           </noscript>
         </form>
+      </div>
 
+      <div className={styles.body}>
         <div className={styles.status}>
           <p aria-live="polite">
             {visible.length === entries.length
@@ -297,46 +299,48 @@ export default function PaperLibrary({ entries, types, terpenes }: Props) {
           // A leftover of one or two papers is not worth a button.
           const folded = groups.length > 1 && group.entries.length > FIRST + 2 && !expanded.includes(group.key)
           return (
-          <section key={group.key} className={styles.group}>
-            <header>
-              <h2>
-                {group.subject && <SubjectMark subject={group.subject} size={30} />}
-                {group.heading}
-              </h2>
-              {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
-            </header>
-            <ul>
-              {group.entries.map((entry, index) => (
-                <li key={entry.id} id={entry.id} hidden={folded && index >= FIRST}>
-                  <div className={styles.main}>
-                    <h3>
-                      <Link href={`/research/${entry.id}`}>{entry.title}</Link>
-                    </h3>
+            <section key={group.key} className={styles.group}>
+              <header>
+                <h2>
+                  {group.subject && <SubjectMark subject={group.subject} size={56} />}
+                  {group.heading}
+                </h2>
+                {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
+              </header>
+              <ul>
+                {group.entries.map((entry, index) => (
+                  <li
+                    key={entry.id}
+                    id={entry.id}
+                    hidden={folded && index >= FIRST}
+                    data-result={entry.tags.find((tag) => tag !== 'entourage')}
+                  >
                     <div className={styles.meta}>
-                      <span className={styles.type}>
-                        {!group.subject && <SubjectMark subject={entry.subject} size={16} />}
+                      <strong>
+                        {!group.subject && <SubjectMark subject={entry.subject} size={18} />}
                         {typeLabel(entry.level)}
-                      </span>
-                      <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
+                      </strong>
                       <FindingTags tags={entry.tags} />
                     </div>
                     <p className={styles.finding}>{entry.finding}</p>
-                  </div>
-                  {entry.limitations && (
-                    <div className={styles.limits}>
-                      <h4>What to keep in mind</h4>
-                      <p>{entry.limitations}</p>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {folded && (
-              <button type="button" className={styles.expand} onClick={() => setExpanded([...expanded, group.key])}>
-                Show all {group.entries.length} papers
-              </button>
-            )}
-          </section>
+                    {entry.limitations && (
+                      <p className={styles.limits}>
+                        <strong>Keep in mind:</strong> {entry.limitations}
+                      </p>
+                    )}
+                    <h3>
+                      <Link href={`/research/${entry.id}`}>{entry.title}</Link>{' '}
+                      <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
+                    </h3>
+                  </li>
+                ))}
+              </ul>
+              {folded && (
+                <button type="button" className={styles.expand} onClick={() => setExpanded([...expanded, group.key])}>
+                  Show all {group.entries.length} papers
+                </button>
+              )}
+            </section>
           )
         })}
       </div>

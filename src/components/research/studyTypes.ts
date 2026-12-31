@@ -41,7 +41,10 @@ export const STUDY_TYPES: Record<EvidenceLevel, { what: string; can: string; can
 
 /** Longer wording than VERIFICATION_LABEL, for places with room to explain. */
 export const VERIFICATION_NOTE: Record<Verification, { title: string; text: string }> = {
-  'full-text': { title: 'Read in full', text: 'We read the paper itself, including its methods and results.' },
+  'full-text': {
+    title: 'Opened and checked',
+    text: 'We opened the source itself and checked the tables or passages we cite, not every page.',
+  },
   abstract: {
     title: 'Abstract read',
     text: 'We read the summary the authors published, not the methods or the full results.',

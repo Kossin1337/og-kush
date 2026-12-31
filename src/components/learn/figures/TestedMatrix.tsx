@@ -24,10 +24,10 @@ export default function TestedMatrix() {
 
   return (
     <div className={styles.matrix}>
-      <p>
-        For {untested} of these {rows.length} terpenes, our library has no study in people. Each dot is one paper. Pick a
-        cell to read them.
+      <p className={styles.lead}>
+        For {untested} of these {rows.length} terpenes, our library has no study in people.
       </p>
+      <p>Each dot is one paper. Pick a cell to read them.</p>
       <table>
         <thead>
           <tr>

@@ -77,7 +77,7 @@ export default function ProfileReader({ profiles, untested }: { profiles: Readab
 
       {/* The roles keep this a table for screen readers when rows turn into grids on small screens. */}
       <table role="table">
-        <caption>
+        <caption role="caption">
           <Link href={`/strains/${profile.id}`}>{profile.name}</Link>, average of {profile.n} samples
           {step > 0 && ', in mg/g'}
         </caption>
@@ -99,7 +99,7 @@ export default function ProfileReader({ profiles, untested }: { profiles: Readab
                   <motion.span
                     className={styles.bar}
                     initial={false}
-                    animate={{ width: step === 0 ? '1.5rem' : percent(row.mean) }}
+                    animate={{ width: step === 0 ? '2.5rem' : percent(row.mean) }}
                     transition={transition}
                     style={{ background: row.color }}
                   />

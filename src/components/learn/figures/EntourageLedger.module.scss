@@ -1,83 +1,136 @@
 @use '../../../styles/tokens' as *;
 @use './figure' as *;
 
-.ledger {
-  @include panel;
-}
-
 .intro {
-  margin: 0 0 1.25rem;
+  max-width: 56ch;
+  margin: 0 0 1.75rem;
+  font-size: 1.2rem;
 }
 
 .views {
-  @include segmented;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.4rem;
+    padding: 0;
+    font-weight: 650;
+  }
+
+  label {
+    @include control;
+
+    &:has(:checked) {
+      @include chosen;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid $leaf;
+      outline-offset: 3px;
+    }
+  }
+
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: $limegreen;
+    outline: none;
+  }
 }
 
 .tally {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   max-width: none;
-  margin: 1.75rem 0 1.25rem;
+  margin: 2.5rem 0 2rem;
 
   span {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.6rem;
+    font-weight: 600;
+    line-height: 1.25;
   }
 
   strong {
-    min-width: 0.7em;
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 900;
+    @include display;
+    display: block;
+    font-size: clamp(4.5rem, 13vw, 12rem);
     font-variant-numeric: tabular-nums;
-    line-height: 1;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
   }
 }
 
 .row {
   overflow: hidden;
-  border-top: 2px solid $leaf;
 
   h3 {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin: 1rem 0 0.75rem;
+    margin: 1.75rem 0 0.9rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
   }
 
   h4 {
-    margin: 0 0 0.25rem;
-    font-size: 0.98rem;
+    margin: 0 0 0.6rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
     font-weight: 700;
+    letter-spacing: 0;
   }
 
   ul {
+    display: grid;
+    gap: 0.8rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  li + li {
-    margin-top: 0.6rem;
-  }
-
+  li,
   p {
     margin: 0;
-    color: rgba($leaf, 0.75);
+    line-height: 1.42;
   }
 }
 
 .cells {
   display: grid;
-  gap: 1.1rem 2rem;
-  padding-bottom: 1.4rem;
-  font-size: 0.98rem;
-  line-height: 1.45;
+  gap: 0.75rem;
 
   @include from($bp-md) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  > div {
+    @include card;
+
+    &[data-verdict='found'] {
+      background: $limegreen;
+    }
+
+    &[data-verdict='none'] {
+      background: $leaf;
+      color: $trichome;
+
+      :focus-visible {
+        outline-color: $limegreen;
+      }
+    }
+
+    // An empty place stays visible as a gap.
+    &:has(> p) {
+      background: rgba($trichome, 0.45);
+      color: $leaf;
+    }
   }
 }
 

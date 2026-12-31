@@ -1,146 +1,330 @@
 @use '../../../styles/tokens' as *;
+@use '../../../components/research/lamp' as *;
+@use '../../../components/terpenes/lit' as *;
 
-.intro {
-  padding: 7rem var(--gutter) 2.5rem;
-  background: $limegreen;
+@mixin display {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+}
+
+/* The finding is the page. Behind it, huge, stands who or what was studied. */
+.stage {
+  @include lamp(78%, 46%, 58% 78%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 6rem var(--gutter) 2.25rem;
+  overflow: hidden;
+
+  @include from($bp-md) {
+    min-height: min(100svh, 62rem);
+  }
+}
+
+.who {
+  color: $trichome;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 6.5rem;
+    height: auto;
+  }
+
+  @include from($bp-md) {
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    transform: translateY(-50%);
+
+    svg {
+      width: min(27vw, 30rem);
+    }
+  }
+}
+
+.top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 
   > a {
-    display: inline-block;
-    padding: 0.6rem 0;
+    @include pill($glow, $leaf);
+    min-height: 2.75rem;
+    padding: 0 1.2rem;
+
+    &:hover {
+      background: $trichome;
+    }
+  }
+
+  > span,
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.2rem;
+    border-radius: 99rem;
+    font-size: 1rem;
     font-weight: 600;
   }
 
-  h1 {
-    max-width: 30ch;
-    margin: 0.6rem 0 1.25rem;
-    font-size: clamp(1.6rem, 3.3vw, 2.9rem);
-    line-height: 1.12;
-    overflow-wrap: break-word;
-    text-wrap: pretty;
-
-    &[data-long] {
-      max-width: 38ch;
-      font-size: clamp(1.3rem, 2.4vw, 2.1rem);
-    }
-  }
-
-  p {
-    max-width: 80ch;
-    margin: 0;
-
-    & + p {
-      font-weight: 650;
-    }
-  }
-}
-
-.body {
-  display: grid;
-  gap: 3rem 5rem;
-  padding: 3rem var(--gutter) 4rem;
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-  }
-}
-
-.main {
-  display: grid;
-  align-content: start;
-  gap: 3rem;
-
-  h2 {
-    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  }
-
-  p {
-    margin: 0.5rem 0 0;
+  > span {
+    background: $trichome;
   }
 }
 
 .finding {
-  max-width: 48ch;
-  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
-  line-height: 1.42;
+  @include display;
+  position: relative;
+  max-width: 100%;
+  margin: auto 0;
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: pretty;
+
+  &[data-size='medium'] {
+    font-size: clamp(1.9rem, 4vw, 4.25rem);
+    line-height: 1.05;
+  }
+
+  &[data-size='long'] {
+    font-size: clamp(1.6rem, 3vw, 3.25rem);
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+  }
+
+  a {
+    text-decoration-thickness: 0.07em;
+  }
+
+  // Leaves room for the picture of who was studied.
+  @include from($bp-md) {
+    max-width: 63%;
+  }
 }
 
-.canCannot {
+.paper {
+  position: relative;
   display: grid;
-  max-width: 44rem;
-  gap: 1rem 2.5rem;
-  margin: 1.5rem 0;
+  gap: 1.25rem 3rem;
+  align-items: end;
 
   @include from($bp-md) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  dt {
+  h1 {
+    max-width: 62ch;
+    margin: 0 0 0.4rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: clamp(1.12rem, 1.5vw, 1.35rem);
     font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
-  dd {
-    margin: 0.2rem 0 0;
+  p {
+    max-width: 84ch;
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  > a {
+    @include pill;
+    justify-self: start;
+    min-height: 3.5rem;
+    padding: 0 2rem;
+    font-size: 1.12rem;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: $trichome;
+      color: $leaf;
+    }
   }
 }
 
-.words {
-  max-width: 44rem;
-  margin: 0.75rem 0 0;
+.limits {
+  display: grid;
+  gap: 1.5rem 4rem;
+  padding: 5.5rem var(--gutter);
+  background: $leaf;
+  color: $trichome;
 
-  div {
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  h2 {
+    margin: 0;
+    color: $limegreen;
+    font-size: clamp(2.75rem, 5.4vw, 5rem);
+  }
+
+  p {
+    max-width: 40ch;
+    margin: 0.4rem 0 0;
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline-color: $limegreen;
+  }
+}
+
+.studied {
+  padding: 5.5rem var(--gutter) 3rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+}
+
+.type {
+  display: grid;
+  gap: 1rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem 4rem;
+  }
+
+  > p {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  dl {
     display: grid;
-    gap: 0.1rem 1.5rem;
-    padding: 0.7rem 0;
-    border-top: 1px solid rgba($leaf, 0.2);
+    gap: 1rem;
+    margin: 0;
 
     @include from($bp-md) {
-      grid-template-columns: 11rem minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    > div {
+      padding: 1.6rem 1.75rem 1.8rem;
+      border-radius: 1.75rem;
+      background: $mist;
+
+      & + div {
+        background: $leaf;
+        color: $trichome;
+      }
     }
   }
 
   dt {
+    margin-bottom: 0.5rem;
     font-weight: 650;
   }
 
   dd {
+    @include display;
     margin: 0;
+    font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+    letter-spacing: -0.012em;
+    line-height: 1.22;
   }
 }
 
-.small {
-  font-size: 0.95rem;
+.more {
+  @include pill;
+  margin-top: 1.75rem;
 }
 
-.side {
-  display: grid;
-  align-content: start;
-  gap: 2rem;
-  align-self: start;
-  padding: 1.75rem;
-  border-radius: 0.75rem;
-  background: $mist;
+.details {
+  padding: 2rem var(--gutter) 5rem;
+}
 
-  h2 {
-    margin-bottom: 0.5rem;
-    font-size: 1.15rem;
-  }
+.terpenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-  p {
-    margin: 0 0 0.4rem;
+  li {
+    flex: 1 1 auto;
   }
 
   a {
-    display: inline-block;
-    padding: 0.2rem 0;
+    @include lit(80%, 20%, 90% 160%);
+    @include display;
+    display: flex;
+    align-items: end;
+    min-height: 7rem;
+    padding: 1rem 1.4rem 1.1rem;
+    border-radius: 1.75rem;
+    font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-decoration: none;
+
+    &[data-tone='light'] {
+      background: var(--field);
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.14em;
+    }
+  }
+}
+
+.columns {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > section {
+    min-width: 0;
+    padding: 1.6rem 1.75rem 1.8rem;
+    border-radius: 1.75rem;
+    background: $mist;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+
+  a {
     overflow-wrap: anywhere;
   }
 
   dl {
     margin: 0;
+  }
 
-    div + div {
-      margin-top: 0.6rem;
-    }
+  dl > div + div {
+    margin-top: 0.7rem;
   }
 
   dt {
@@ -150,37 +334,52 @@
   dd {
     margin: 0;
   }
+}
 
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.columns > .words {
+  @include from($bp-md) {
+    grid-column: span 2;
+  }
+
+  dl {
+    @include from($bp-lg) {
+      columns: 2;
+      column-gap: 2.5rem;
+    }
+  }
+
+  dl > div {
+    margin: 0 0 0.9rem;
+    break-inside: avoid;
   }
 }
 
-.terpenes {
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.25rem;
-  }
-
-  span {
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-  }
+.columns .small {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
 }
 
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1rem;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    @include pill($trichome, $leaf);
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+
+    &:hover {
+      background: $limegreen;
+    }
+  }
 }
 
 .used {
-  padding: 3rem var(--gutter);
+  padding: 5.5rem var(--gutter);
   background: $leaf;
   color: $trichome;
 
@@ -188,28 +387,45 @@
     outline-color: $limegreen;
   }
 
+  h2 {
+    margin: 0;
+    color: $limegreen;
+    font-size: clamp(2.75rem, 5.4vw, 5rem);
+  }
+
   > ul {
-    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 2rem;
+    margin: 2.5rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   > ul > li {
     display: grid;
-    gap: 0.25rem 2rem;
-    padding: 0.9rem 0;
-    border-top: 1px solid rgba($trichome, 0.3);
+    gap: 0.4rem 3rem;
+    align-items: baseline;
 
     @include from($bp-md) {
-      grid-template-columns: 14rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     }
 
     > :first-child {
-      font-weight: 650;
+      @include display;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    > a:first-child {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
 
     > :last-child {
-      max-width: 68ch;
+      max-width: 62ch;
+      font-size: 1.12rem;
     }
   }
 }
@@ -219,49 +435,89 @@
 }
 
 .related {
-  padding: 3.5rem var(--gutter) 5rem;
+  padding: 5.5rem var(--gutter);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
 
   > ul {
-    margin: 1.25rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   > ul > li {
-    display: grid;
-    gap: 0.4rem 2rem;
-    padding: 1.1rem 0;
-    border-top: 1px solid rgba($leaf, 0.25);
+    position: relative;
+    display: flex;
+    flex: 1 1 min(100%, 20rem);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.5rem 1.6rem 1.6rem;
+    border-radius: 1.75rem;
+    background: $mist;
 
-    @include from($bp-md) {
-      grid-template-columns: 14rem minmax(0, 1fr);
+    &[data-result='null'] {
+      background: $leaf;
+      color: $trichome;
+
+      li {
+        background: $trichome;
+        color: $leaf;
+      }
+    }
+
+    &[data-result='safety'] {
+      background: #fbdccd;
+      color: #4d1804;
+    }
+
+    p {
+      margin: 0;
     }
   }
 
   h3 {
-    max-width: 60ch;
-    margin: 0;
-    font-size: 1.08rem;
-    font-weight: 750;
-    line-height: 1.3;
+    margin: 0.4rem 0 auto;
+    font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
-  }
-}
 
-.reason {
-  margin: 0;
+    a {
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: 1.75rem;
+        content: '';
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::after {
+          outline: 3px solid $leaf;
+          outline-offset: 3px;
+        }
+      }
+    }
+  }
 }
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 1rem;
-  margin-top: 0.4rem;
-
-  > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
+  gap: 0.5rem;
+  font-weight: 600;
 }

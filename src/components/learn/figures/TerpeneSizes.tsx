@@ -1,6 +1,6 @@
 import Link from 'next/link'
+import { litProps } from '@/components/terpenes/lit'
 import { terpenes } from '@/lib/data'
-import { terpeneColor } from '@/lib/terpeneColors'
 import styles from './static.module.scss'
 
 const carbons = (formula: string | null) => Number(formula?.match(/^C(\d+)/)?.[1] ?? 0)
@@ -25,11 +25,8 @@ export default function TerpeneSizes() {
             {terpenes
               .filter(({ formula }) => carbons(formula) === size)
               .map(({ id, name: terpene, aroma, alsoFoundIn }) => (
-                <li key={id}>
-                  <Link href={`/terpenes/${id}`}>
-                    <span style={{ background: terpeneColor(id) }} />
-                    {terpene}
-                  </Link>
+                <li key={id} {...litProps(id)}>
+                  <Link href={`/terpenes/${id}`}>{terpene}</Link>
                   <p>
                     Smells {aroma.slice(0, 3).join(', ')}.
                     {alsoFoundIn.length > 0 && ` Also in ${alsoFoundIn.slice(0, 3).join(', ')}.`}

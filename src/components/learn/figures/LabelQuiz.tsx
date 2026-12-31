@@ -40,28 +40,23 @@ export default function LabelQuiz({ profiles, overlap }: Props) {
       <p className={styles.ask}>Two of these three flowers are listed as indica. Which one is not?</p>
       <ul>
         {profiles.map((profile, index) => (
-          <li key={profile.id} data-picked={picked === profile.id || undefined}>
+          <li key={profile.id} data-odd={(picked && profile.id === odd.id) || undefined}>
             <div className={styles.name}>
               <h3>{picked ? <Link href={`/strains/${profile.id}`}>{profile.name}</Link> : `Flower ${LETTERS[index]}`}</h3>
               {picked && <p>Listed as {profile.type}</p>}
             </div>
-            <div>
-              <div className={styles.bar} aria-hidden="true">
-                {profile.shares.map(({ id, share, color }) => (
-                  <span key={id} style={{ flexGrow: share, background: color }} />
-                ))}
-              </div>
-              <p className={styles.legend}>
-                {profile.shares.slice(0, 3).map(({ id, name, share, color }) => (
-                  <span key={id}>
-                    <i style={{ background: color }} />
-                    {name} {percent(share)}
-                  </span>
-                ))}
-              </p>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- already sized, like the strain cards */}
+            <img src={`/blooms/${profile.id}.webp`} alt="" width={440} height={440} loading="lazy" />
+            <p className={styles.legend}>
+              {profile.shares.slice(0, 3).map(({ id, name, share, color }) => (
+                <span key={id}>
+                  <i style={{ background: color }} />
+                  {name} <b>{percent(share)}</b>
+                </span>
+              ))}
+            </p>
             {!picked && (
-              <button type="button" onClick={() => setPicked(profile.id)}>
+              <button type="button" className={styles.pick} onClick={() => setPicked(profile.id)}>
                 Pick {LETTERS[index]}
               </button>
             )}
@@ -70,13 +65,13 @@ export default function LabelQuiz({ profiles, overlap }: Props) {
       </ul>
       <div className={styles.answer} aria-live="polite">
         {picked ? (
-          <>
+          <div>
             <h3>{picked === odd.id ? `Yes, it is ${odd.name}` : `It is ${odd.name}`}</h3>
             {explanation}
             <button type="button" onClick={() => setPicked(null)}>
               Hide the answer
             </button>
-          </>
+          </div>
         ) : (
           <details>
             <summary>Show the answer without guessing</summary>

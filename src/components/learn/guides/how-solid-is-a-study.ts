@@ -33,6 +33,7 @@ export const howSolidIsAStudy: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 1],
           items: [
             {
               text: 'A sleep trial gave 125 people CBD plus terpenes, or placebo. Nobody got CBD alone, so the small gain cannot be credited to the terpenes.',
@@ -47,6 +48,7 @@ export const howSolidIsAStudy: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [1, 2],
           items: [
             {
               text: 'A study that followed people from birth to age 38 found that persistent cannabis use went with a decline in mental test scores, mostly in those who began as teenagers.',
@@ -83,6 +85,7 @@ export const howSolidIsAStudy: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0],
           items: [
             { note: 'Funding does not make a result wrong. It is a reason to wait for a second team.' },
           ],
@@ -104,6 +107,7 @@ export const howSolidIsAStudy: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [1],
           items: [
             {
               text: 'One lab reported strong, selective binding of beta-caryophyllene to the CB2 receptor.',
@@ -126,6 +130,7 @@ export const howSolidIsAStudy: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             {
               text: 'A review inherits the quality of its studies. Pooled trials linked inhaled lavender to lower anxiety, but most of those trials had a high risk of bias.',

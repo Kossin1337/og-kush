@@ -24,3 +24,19 @@ export function pretendTrials(perGroup: number, trials = 40, seed = 7): number[]
   // Rounded, because trigonometry can differ in the last digits between machines.
   return Array.from({ length: trials }, () => Math.round((average() - average()) * 1000) / 1000)
 }
+
+const LIMIT = 1.5
+const BIG = 0.5
+const BIN = 0.1
+
+/** Stacks trials that land close together, so all of them stay visible. `left` is a percentage. */
+export function stackTrials(gaps: number[]) {
+  const height = new Map<number, number>()
+  return gaps.map((gap) => {
+    const shown = Math.max(-LIMIT, Math.min(LIMIT, gap))
+    const bin = Math.round(shown / BIN)
+    const level = height.get(bin) ?? 0
+    height.set(bin, level + 1)
+    return { left: ((bin * BIN + LIMIT) / (2 * LIMIT)) * 100, level, big: Math.abs(gap) >= BIG }
+  })
+}

@@ -11,24 +11,26 @@
   li {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.15rem 0.6rem;
-    border-radius: 0.35rem;
+    gap: 0.45rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 99rem;
     font-size: 0.95rem;
     font-weight: 650;
+    white-space: nowrap;
   }
 }
 
-.null {
+.tags .null {
   background: $leaf;
   color: $trichome;
 }
 
-.safety {
-  background: #fbe3d8;
-  color: #8a2f0b;
+.tags .safety {
+  background: #7a2708;
+  color: #fff;
 }
 
-.entourage {
-  background: $mist;
+.tags .entourage {
+  background: $trichome;
+  color: $leaf;
 }

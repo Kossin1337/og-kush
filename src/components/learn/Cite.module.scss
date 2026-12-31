@@ -1,19 +1,27 @@
 @use '../../styles/tokens' as *;
 
 .cites a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   margin: 0 0.35rem 0 0;
-  padding: 0.05rem 0.5rem;
-  border-radius: 0.35rem;
-  background: $mist;
+  padding: 0.05rem 0.65rem;
+  border-radius: 99rem;
+  background: var(--cite, $mist);
   color: $leaf;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.6;
   text-decoration: none;
   white-space: nowrap;
+
+  // A finger needs more room than the label takes.
+  &::after {
+    position: absolute;
+    inset: -0.65rem 0;
+    content: '';
+  }
 
   &:hover {
     background: $leaf;

@@ -22,8 +22,15 @@ export type FigureId =
   | 'chance-simulator'
   | 'signals'
 
+/** The sentences of a text. The words stay as they are. */
+export const sentencesOf = (text: string): string[] => text.split(/(?<=[.?!][”"]?)\s+(?=[“"]?[A-Z])/)
+
 export type Block =
-  | { type: 'text'; items: Statement[] }
+  /**
+   * `pull` is the part set large: which item, and which of its sentences (all of them if left out).
+   * Never pull a claim away from the caveat that belongs to it.
+   */
+  | { type: 'text'; items: Statement[]; pull?: [item: number, sentence?: number] }
   | { type: 'list'; items: Statement[] }
   /** A popular claim next to what the papers say. */
   | { type: 'myth'; said: string; found: Statement[] }

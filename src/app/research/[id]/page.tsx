@@ -8,10 +8,10 @@ import { authorNames, citation, doiUrl, paperJsonLd, pubmedUrl, relatedPapers } 
 import { glossaryFor, STUDY_TYPES, VERIFICATION_NOTE } from '@/components/research/studyTypes'
 import StudyScale from '@/components/research/StudyScale'
 import SubjectMark from '@/components/research/SubjectMark'
+import { litProps } from '@/components/terpenes/lit'
 import { guidesCiting } from '@/components/learn/guides'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
-import { parseFinding, subjectOf, topicLabel } from '@/lib/paperFilters'
-import { terpeneColor } from '@/lib/terpeneColors'
+import { parseFinding, SUBJECT_LABEL, SUBJECT_NOTE, subjectOf, topicLabel } from '@/lib/paperFilters'
 import type { Paper } from '@/lib/types'
 import styles from './page.module.scss'
 
@@ -52,86 +52,101 @@ export default async function PaperPage({ params }: Props) {
   const guides = guidesCiting(paper.id)
   const topics = paper.topics ?? []
 
+  const source = paper.doi ? doiUrl(paper.doi) : paper.pmid ? pubmedUrl(paper.pmid) : paper.url
+  const size = text.length < 110 ? 'short' : text.length < 210 ? 'medium' : 'long'
+
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: paperJsonLd(paper) }} />
-      <header className={styles.intro}>
-        <Link href="/research">All papers</Link>
-        <h1 data-long={paper.title.length > 110 || undefined}>{paper.title}</h1>
-        <p>
-          {names.length > 0 ? `${names.join(', ')}${more ? ' and others' : ''}` : 'Author names not recorded yet'}
+      <header className={styles.stage}>
+        <span className={styles.who} aria-hidden="true">
+          <SubjectMark subject={subject} size={600} />
+        </span>
+        <div className={styles.top}>
+          <Link href="/research">All papers</Link>
+          <span>{EVIDENCE_LABEL[paper.evidenceLevel]}</span>
+          <FindingTags tags={tags} />
+        </div>
+        <p className={styles.finding} data-size={size}>
+          <MentionText text={text} ownId={paper.id} />
         </p>
-        <p>{[paper.journal, paper.year].filter(Boolean).join(', ')}</p>
+        <div className={styles.paper}>
+          <div>
+            <h1>{paper.title}</h1>
+            <p>
+              {names.length > 0 ? `${names.join(', ')}${more ? ' and others' : ''}` : 'Author names not recorded yet'}.{' '}
+              {[paper.journal, paper.year].filter(Boolean).join(', ')}
+            </p>
+          </div>
+          {source && <a href={source}>Read the paper</a>}
+        </div>
       </header>
 
-      <div className={styles.body}>
-        <div className={styles.main}>
-          <section>
-            <h2>What it found</h2>
-            <FindingTags tags={tags} />
-            <p className={styles.finding}>
-              <MentionText text={text} ownId={paper.id} />
-            </p>
-          </section>
+      <section className={styles.limits}>
+        <h2>What it cannot tell you</h2>
+        {paper.limitations ? (
+          <p>
+            <MentionText text={paper.limitations} ownId={paper.id} />
+          </p>
+        ) : (
+          <p>We have not recorded any limits for this paper yet. That does not mean there are none.</p>
+        )}
+      </section>
 
-          <section>
-            <h2>What it cannot tell you</h2>
-            {paper.limitations ? (
-              <p>
-                <MentionText text={paper.limitations} ownId={paper.id} />
-              </p>
-            ) : (
-              <p>We have not recorded any limits for this paper yet. That does not mean there are none.</p>
-            )}
-          </section>
-
-          <section>
-            <h2>What kind of study this is</h2>
-            <StudyScale subject={subject} />
-            <p>
-              <strong>{EVIDENCE_LABEL[paper.evidenceLevel]}.</strong> {type.what}
-              {isReview(paper) &&
-                (subject === 'people'
-                  ? ' This one collected studies in people.'
-                  : ' We do not count this one as evidence in people.')}
-            </p>
-            <dl className={styles.canCannot}>
-              <div>
-                <dt>This type can</dt>
-                <dd>{type.can}</dd>
-              </div>
-              <div>
-                <dt>It cannot</dt>
-                <dd>{type.cannot}</dd>
-              </div>
-            </dl>
-            <p>
-              <Link href="/learn/how-solid-is-a-study">How to judge a study</Link>
-            </p>
-          </section>
-
-          {words.length > 0 && (
-            <section>
-              <h2>Terms in this entry</h2>
-              <dl className={styles.words}>
-                {words.map(({ term, meaning }) => (
-                  <div key={term}>
-                    <dt>{term}</dt>
-                    <dd>{meaning}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          <section>
-            <h2>Cite this paper</h2>
-            <CitationBox text={citation(paper)} />
-            {more && <p className={styles.small}>We have only the first authors on record. Check the full list at the source.</p>}
-          </section>
+      <section className={styles.studied}>
+        <h2>Who was studied</h2>
+        <StudyScale subject={subject} />
+        <div className={styles.type}>
+          <p>
+            <strong>
+              {SUBJECT_LABEL[subject]}. {EVIDENCE_LABEL[paper.evidenceLevel]}.
+            </strong>{' '}
+            {type.what}
+            {isReview(paper) &&
+              (subject === 'people' ? ' This one collected studies in people.' : ' We do not count this one as evidence in people.')}{' '}
+            {!isReview(paper) && subject !== 'people' && SUBJECT_NOTE[subject]}
+          </p>
+          <dl>
+            <div>
+              <dt>This type can</dt>
+              <dd>{type.can}</dd>
+            </div>
+            <div>
+              <dt>It cannot</dt>
+              <dd>{type.cannot}</dd>
+            </div>
+          </dl>
         </div>
+        <Link className={styles.more} href="/learn/how-solid-is-a-study">
+          How to judge a study
+        </Link>
+      </section>
 
-        <aside className={styles.side}>
+      <section className={styles.details}>
+        {paper.terpenes.length > 0 ? (
+          <ul className={styles.terpenes} aria-label="Terpenes studied">
+            {paper.terpenes.map((id) => (
+              <li key={id}>
+                <Link href={`/terpenes/${id}`} {...litProps(id)}>
+                  {terpeneName(id)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No single terpene is recorded for this paper.</p>
+        )}
+
+        <div className={styles.columns}>
+          <section>
+            <h2>How we checked it</h2>
+            <p>
+              <strong>{checked.title}.</strong> {checked.text}
+            </p>
+            <p>
+              <Link href="/methodology">Our checking process</Link>
+            </p>
+          </section>
           <section>
             <h2>At the source</h2>
             <dl>
@@ -162,29 +177,23 @@ export default async function PaperPage({ params }: Props) {
             </dl>
           </section>
           <section>
-            <h2>How we checked it</h2>
-            <p>
-              <strong>{checked.title}.</strong> {checked.text}
-            </p>
-            <Link href="/methodology">Our checking process</Link>
+            <h2>Cite this paper</h2>
+            <CitationBox text={citation(paper)} />
+            {more && <p className={styles.small}>We have only the first authors on record. Check the full list at the source.</p>}
           </section>
-          <section>
-            <h2>Terpenes studied</h2>
-            {paper.terpenes.length > 0 ? (
-              <ul className={styles.terpenes}>
-                {paper.terpenes.map((id) => (
-                  <li key={id}>
-                    <Link href={`/terpenes/${id}`}>
-                      <span style={{ background: terpeneColor(id) }} />
-                      {terpeneName(id)}
-                    </Link>
-                  </li>
+          {words.length > 0 && (
+            <section className={styles.words}>
+              <h2>Terms in this entry</h2>
+              <dl>
+                {words.map(({ term, meaning }) => (
+                  <div key={term}>
+                    <dt>{term}</dt>
+                    <dd>{meaning}</dd>
+                  </div>
                 ))}
-              </ul>
-            ) : (
-              <p>No single terpene is recorded for this paper.</p>
-            )}
-          </section>
+              </dl>
+            </section>
+          )}
           {topics.length > 0 && (
             <section>
               <h2>Topics</h2>
@@ -197,8 +206,8 @@ export default async function PaperPage({ params }: Props) {
               </ul>
             </section>
           )}
-        </aside>
-      </div>
+        </div>
+      </section>
 
       {(claims.length > 0 || profiles.length > 0 || guides.length > 0) && (
         <section className={styles.used}>
@@ -247,22 +256,18 @@ export default async function PaperPage({ params }: Props) {
             {related.map(({ paper: other, reason }) => {
               const finding = parseFinding(other.finding)
               return (
-                <li key={other.id}>
-                  <p className={styles.reason}>{reason}</p>
-                  <div>
-                    <h3>
-                      <Link href={`/research/${other.id}`}>{other.title}</Link>
-                    </h3>
-                    <div className={styles.meta}>
-                      <span>
-                        <SubjectMark subject={subjectOf(other)} size={16} />
-                        {EVIDENCE_LABEL[other.evidenceLevel]}
-                        {isReview(other) && subjectOf(other) === 'people' && ' of studies in people'}
-                        {other.year && `, ${other.year}`}
-                      </span>
-                      <FindingTags tags={finding.tags} />
-                    </div>
-                  </div>
+                <li key={other.id} data-result={finding.tags.find((tag) => tag !== 'entourage')}>
+                  <p className={styles.meta}>
+                    <SubjectMark subject={subjectOf(other)} size={20} />
+                    {EVIDENCE_LABEL[other.evidenceLevel]}
+                    {isReview(other) && subjectOf(other) === 'people' && ' of studies in people'}
+                    {other.year && `, ${other.year}`}
+                  </p>
+                  <FindingTags tags={finding.tags} />
+                  <h3>
+                    <Link href={`/research/${other.id}`}>{other.title}</Link>
+                  </h3>
+                  <p>{reason}</p>
                 </li>
               )
             })}

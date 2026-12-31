@@ -16,6 +16,7 @@ export const entourageEffect: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 1],
           items: [
             {
               text: 'A 2011 review argued that terpenes may work together with cannabinoids, and proposed ways to test it. It spoke of synergy “if proven”.',
@@ -106,6 +107,7 @@ export const entourageEffect: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 1],
           items: [
             {
               text: 'The idea is often stretched to CBD softening THC. Pooled studies of healthy people found no consistent evidence for that, and adding CBD did not protect drivers in an on-road test.',
@@ -139,6 +141,7 @@ export const entourageEffect: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             {
               text: 'The limonene dose used in that trial is unlikely to be met by ordinary cannabis flower, according to its own authors.',

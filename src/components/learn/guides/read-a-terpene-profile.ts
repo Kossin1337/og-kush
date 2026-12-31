@@ -31,6 +31,7 @@ export const readATerpeneProfile: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 1],
           items: [
             {
               text: 'Our White Widow profile comes from a study that measured amounts for only six terpenes. Anything else was simply not counted.',
@@ -46,6 +47,7 @@ export const readATerpeneProfile: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             {
               text: 'A profile describes the flower on the day it was tested. In storage, terpenes fell over a year under every condition one study tried.',
@@ -64,6 +66,7 @@ export const readATerpeneProfile: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             { note: 'For many strains we only know which terpene ranks first, second and third. Those profiles are drawn as separate steps, because the source gave no amounts.' },
           ],
@@ -75,6 +78,7 @@ export const readATerpeneProfile: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             { note: 'We never turn a strain’s terpene profile into an expected effect. Strain pages show the chemistry and stop there.' },
             {

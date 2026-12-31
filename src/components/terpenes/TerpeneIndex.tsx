@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import Link from 'next/link'
-import { type ReactNode, useSyncExternalStore } from 'react'
+import { type CSSProperties, type ReactNode, useSyncExternalStore } from 'react'
 import { AROMA_FAMILIES, type AromaFamily } from './aromaFamilies'
 import type { Outcome } from './findings'
 import { type Evidence, filtersToQuery, type IndexFilters, matches, NO_FILTERS, parseFilters } from './indexFilters'
@@ -19,8 +19,8 @@ export interface TerpeneRow {
   lead: { text: string; outcome: Outcome } | null
   /** First safety finding, shown next to the lead so neither hides the other. */
   safety: string | null
-  color: string
-  ink: string
+  /** Colour field and ink, worked out on the server. */
+  lit: { style: CSSProperties; 'data-tone': 'dark' | 'light' }
   /** Drawn on the server, so the browser does not download the coordinates of every molecule. */
   sketch: ReactNode
 }
@@ -55,45 +55,53 @@ function Tile({ row }: { row: TerpeneRow }) {
   return (
     <motion.li
       id={row.id}
-      layout="position"
+      layout
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={EASE}
       className={row.people ? styles.wide : styles.tile}
+      {...row.lit}
     >
-      <div className={styles.field} style={{ background: row.color, color: row.ink }}>
-        {row.sketch}
-      </div>
-      <div className={styles.text}>
-        <h3>
-          <Link href={`/terpenes/${row.id}`}>{row.name}</Link>
-        </h3>
-        {row.aroma.length > 0 && <p>Aroma: {row.aroma.join(', ')}</p>}
+      <motion.div layout="position" transition={EASE} className={styles.inside}>
+        <div className={styles.name}>
+          <h3>
+            <Link href={`/terpenes/${row.id}`}>{row.name}</Link>
+          </h3>
+          {row.aroma.length > 0 && <p>Smells {row.aroma.join(', ')}</p>}
+        </div>
+        <div className={styles.drawing}>{row.sketch}</div>
         {row.people && row.lead ? (
-          <p className={styles.lead}>
-            <OutcomeTag outcome={row.lead.outcome} /> {row.lead.text}
-          </p>
+          <div className={styles.found}>
+            <Finding outcome={row.lead.outcome} text={row.lead.text} />
+            {row.safety && row.lead.outcome !== 'safety' && <Finding outcome="safety" text={row.safety} />}
+          </div>
         ) : (
-          <p className={styles.reach}>{row.reach}</p>
+          <div className={styles.found}>
+            <p>{row.reach}</p>
+            {row.safety && <Finding outcome="safety" text={row.safety} />}
+          </div>
         )}
-        {row.safety && row.lead?.outcome !== 'safety' && (
-          <p className={styles.lead}>
-            <OutcomeTag outcome="safety" /> {row.safety}
-          </p>
-        )}
-      </div>
+      </motion.div>
     </motion.li>
   )
 }
+
+const Finding = ({ outcome, text }: { outcome: Outcome; text: string }) => (
+  <p>
+    <OutcomeTag outcome={outcome} /> {text}
+  </p>
+)
 
 function Group({ title, note, rows }: { title: string; note: string; rows: TerpeneRow[] }) {
   if (rows.length === 0) return null
   return (
     <section className={styles.group}>
-      <h2>{title}</h2>
-      <p>{note}</p>
-      <ul className={styles.list}>
+      <header>
+        <h2>{title}</h2>
+        <p>{note}</p>
+      </header>
+      <ul className={styles.wall}>
         <AnimatePresence initial={false} mode="popLayout">
           {rows.map((row) => (
             <Tile key={row.id} row={row} />
@@ -104,7 +112,8 @@ function Group({ title, note, rows }: { title: string; note: string; rows: Terpe
   )
 }
 
-export default function TerpeneIndex({ rows }: { rows: TerpeneRow[] }) {
+/** `children` is the page's opening, so its light runs on behind the filters. */
+export default function TerpeneIndex({ rows, children }: { rows: TerpeneRow[]; children: ReactNode }) {
   const query = useSyncExternalStore(
     subscribe,
     () => window.location.search,
@@ -118,7 +127,9 @@ export default function TerpeneIndex({ rows }: { rows: TerpeneRow[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.filters}>
+      <div className={styles.stage}>
+        {children}
+        <div className={styles.filters}>
         <fieldset>
           <legend>Smell</legend>
           <button type="button" aria-pressed={!filters.aroma} onClick={() => setFilters({ ...filters, aroma: '' })}>
@@ -136,7 +147,7 @@ export default function TerpeneIndex({ rows }: { rows: TerpeneRow[] }) {
           ))}
         </fieldset>
         <fieldset>
-          <legend>Evidence</legend>
+          <legend>Tested in whom</legend>
           {EVIDENCE.map(({ value, label }) => (
             <button
               key={value}
@@ -148,6 +159,7 @@ export default function TerpeneIndex({ rows }: { rows: TerpeneRow[] }) {
             </button>
           ))}
         </fieldset>
+        </div>
       </div>
       <p className={styles.status} role="status">
         {shown.length === rows.length ? `${rows.length} terpenes` : `${shown.length} of ${rows.length} terpenes`}

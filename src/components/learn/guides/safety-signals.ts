@@ -47,6 +47,7 @@ export const safetySignals: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0],
           items: [{ note: 'These studies mostly show links. They cannot prove that cannabis was the cause.' }],
         },
         {
@@ -85,6 +86,7 @@ export const safetySignals: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [2],
           items: [
             {
               text: 'THC, CBD and cannabis have been reported to interact with medicines where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus. A medicine missing from that list is not proven safe to combine.',
@@ -105,6 +107,7 @@ export const safetySignals: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [2],
           items: [
             {
               text: 'The US National Toxicology Program had rats and mice breathe alpha-pinene for two years. It rated the cancer evidence “clear” in female rats and in mice of both sexes, and “some evidence” in male rats.',
@@ -124,6 +127,7 @@ export const safetySignals: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0],
           items: [
             {
               text: 'Heating myrcene, limonene, linalool or a terpene mix as in dabbing produced methacrolein. Benzene formed too, though none was detected from linalool.',
@@ -142,6 +146,7 @@ export const safetySignals: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [1],
           items: [
             {
               text: 'Short chamber studies had people breathe limonene or alpha-pinene for two hours. The body took up most of it, and some stayed in body fat. They do not address long-term safety.',

@@ -1,33 +1,53 @@
 @use '../../styles/tokens' as *;
+@use '../research/lamp' as *;
 
+/* The best evidence for people comes first and is set largest. */
 .ladder {
+  display: grid;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
-  border-bottom: 2px solid $leaf;
   list-style: none;
 
   li {
     display: grid;
-    gap: 0.4rem 2rem;
-    padding: 1rem 0;
-    border-top: 2px solid $leaf;
+    gap: 0.75rem 2.5rem;
+    align-items: center;
+    padding: 1.4rem clamp(1.4rem, 3vw, 2.25rem);
+    border-radius: 1.75rem;
+    background: $trichome;
 
-    @include from($bp-md) {
-      grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1fr);
+    @include from($bp-lg) {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    &:first-child {
+      @include lamp(80%, 30%, 80% 160%);
+    }
+
+    &:nth-child(2) {
+      background: $limegreen;
     }
   }
 
   h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+
+    li:nth-child(-n + 2) & {
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+    }
   }
 
   a {
-    display: inline-block;
-    padding: 0.3rem 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
   }
 
   p {
     margin: 0;
+    line-height: 1.45;
   }
 }

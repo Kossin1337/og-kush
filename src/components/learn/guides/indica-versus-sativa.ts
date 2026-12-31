@@ -17,6 +17,7 @@ export const indicaVersusSativa: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 1],
           items: [
             {
               text: 'Researchers compared over 100 samples. “Sativa” and “Indica” did not mark genetically distinct groups. The labels did follow a small set of terpenes, and myrcene was the best marker of “Indica”.',
@@ -67,6 +68,7 @@ export const indicaVersusSativa: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [1, 1],
           items: [
             {
               text: 'In a two-week diary study of 101 regular users, “indica-dominant” products were linked to feeling more sluggish. But 78.3% of them already preferred one type for reasons that match industry claims, and products were sorted using Leafly, not lab tests.',
@@ -115,6 +117,7 @@ export const indicaVersusSativa: Guide = {
       blocks: [
         {
           type: 'text',
+          pull: [0, 0],
           items: [
             { note: 'Look for the lab report of the batch in front of you. It lists what was measured in that product, which no label word or strain name can do.' },
             {

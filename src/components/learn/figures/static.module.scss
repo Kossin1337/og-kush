@@ -1,146 +1,189 @@
 @use '../../../styles/tokens' as *;
+@use '../../terpenes/lit' as *;
 @use './figure' as *;
 
 .note {
   @include note;
 }
 
+/* ---------- One large share ---------- */
+
 .share {
-  max-width: 44rem;
-  margin: 1.75rem 0 0;
+  margin: 0;
 
   > div {
-    height: 2.75rem;
+    height: clamp(3.5rem, 9vw, 8rem);
     overflow: hidden;
-    border: 2px solid $leaf;
-    border-radius: 0.5rem;
+    border-radius: 1.75rem;
+    background: rgba($trichome, 0.16);
 
     span {
       display: block;
       height: 100%;
-      background: $leaf;
+      background: $limegreen;
     }
   }
 
   figcaption {
     display: grid;
-    align-items: start;
-    gap: 0.25rem 1.5rem;
-    margin-top: 0.9rem;
+    align-items: end;
+    gap: 0.75rem 2.5rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    line-height: 1.4;
 
     @include from($bp-md) {
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 40rem);
     }
   }
 
   strong {
-    font-family: var(--font-display);
-    font-size: 2.75rem;
-    font-weight: 900;
-    line-height: 1;
+    @include display;
+    color: $limegreen;
+    font-size: clamp(5rem, 15vw, 14rem);
+    letter-spacing: -0.045em;
+    line-height: 0.8;
   }
 }
 
+/* ---------- Two sizes of molecule ---------- */
+
 .sizes {
   display: grid;
-  gap: 2.5rem 3.5rem;
-
-  @include from($bp-lg) {
-    grid-template-columns: 1fr 1fr;
-  }
+  gap: 4rem;
 
   h3 {
-    margin: 0.75rem 0 0.25rem;
-    font-size: 1.4rem;
+    margin: 1rem 0 0.3rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    @include lit(85%, 10%, 90% 110%);
+    flex: 1 1 min(100%, 15rem);
+    padding: 1.2rem 1.4rem 1.3rem;
+    border-radius: 1.75rem;
+
+    // Small text over the whole tile, so light ink gets the plain colour.
+    &[data-tone='light'] {
+      background: var(--field);
+    }
+  }
+
+  li a {
+    @include display;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
   }
 
   p {
     margin: 0;
   }
 
-  ul {
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    padding: 0.75rem 0;
-    border-top: 1px solid rgba($leaf, 0.25);
-  }
-
-  li a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 650;
-
-    span {
-      width: 0.95rem;
-      height: 0.95rem;
-      border-radius: 50%;
-    }
+  li p {
+    margin-top: 0.5rem;
+    line-height: 1.4;
   }
 
   .note {
-    grid-column: 1 / -1;
+    margin-top: -2rem;
   }
 }
 
 .carbons {
   display: flex;
-  gap: 0.3rem;
+  gap: 0.4%;
 
   span {
-    width: clamp(0.7rem, 1.5vw, 1.15rem);
+    flex: 0 1 6.2%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: $leaf;
+    background: $limegreen;
   }
 }
 
-.matrix {
-  @include panel;
+/* ---------- Where each terpene was tested ---------- */
 
-  > p {
-    margin: 0 0 1.25rem;
+.matrix {
+  p {
+    margin: 0 0 1.5rem;
+  }
+
+  .lead {
+    @include display;
+    max-width: 30ch;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   table {
     width: 100%;
     table-layout: fixed;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0 0.3rem;
   }
 
   th,
   td {
-    padding: 0.2rem 0.4rem 0.2rem 0;
-    border-top: 1px solid rgba($leaf, 0.25);
+    padding: 0.3rem 0.4rem;
     text-align: left;
     vertical-align: middle;
   }
 
   thead th {
-    padding-bottom: 0.6rem;
-    border: 0;
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 3.4vw, 1.06rem);
+  }
 
-    svg {
-      display: block;
-      margin-bottom: 0.25rem;
+  thead th svg {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  tbody th,
+  tbody td {
+    background: $trichome;
+  }
+
+  tbody th {
+    padding-left: clamp(0.75rem, 2vw, 1.5rem);
+    border-radius: 1.5rem 0 0 1.5rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
+  }
+
+  tbody td:last-child {
+    border-radius: 0 1.5rem 1.5rem 0;
   }
 
   th:first-child {
     width: 38%;
 
     @media (max-width: 47.99rem) {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
-  }
-
-  tbody th {
-    font-weight: 600;
   }
 
   td a,
@@ -155,57 +198,88 @@
   }
 
   td a {
-    padding: 0.2rem 0.5rem;
-    margin-left: -0.5rem;
-    border-radius: 0.35rem;
+    margin-left: -0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99rem;
 
     &:hover {
-      background: $trichome;
+      background: $glow;
     }
 
     span {
-      width: 0.85rem;
-      height: 0.85rem;
+      width: clamp(0.85rem, 1.5vw, 1.25rem);
+      height: clamp(0.85rem, 1.5vw, 1.25rem);
       border-radius: 50%;
       box-shadow: 0 0 0 1.5px $leaf;
     }
   }
 
   .none {
-    color: rgba($leaf, 0.75);
-    font-size: 0.95rem;
+    color: rgba($leaf, 0.78);
   }
 }
 
+/* ---------- Safety signals ---------- */
+
 .signals {
+  display: grid;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
   li {
-    padding: 1.4rem 0;
-    border-top: 2px solid $leaf;
+    --cite: #fbdccd;
+
+    @include card;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+
+    > span {
+      margin-top: auto;
+    }
   }
 
   h3 {
-    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0 0 1.1rem;
+    font-size: clamp(1.7rem, 2.9vw, 2.6rem);
+
+    &::before {
+      flex: none;
+      width: 0.62em;
+      height: 0.56em;
+      background: currentColor;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      content: '';
+    }
   }
 
   dl {
     display: grid;
-    gap: 0.9rem 2rem;
-    margin: 0 0 0.9rem;
-
-    @include from($bp-md) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    gap: 0.9rem;
+    margin: 0 0 1.25rem;
   }
 
   dt {
-    font-weight: 700;
+    font-weight: 650;
   }
 
   dd {
     margin: 0;
+    line-height: 1.45;
+  }
+
+  dd strong {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
   }
 }

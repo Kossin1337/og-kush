@@ -1,128 +1,256 @@
 @use '../../../styles/tokens' as *;
+@use '../../../components/terpenes/lit' as *;
 
-.intro {
-  display: grid;
-  gap: 1.5rem 3rem;
-  padding: 6.5rem var(--gutter) 2.5rem;
-  background: $limegreen;
-
-  @include from($bp-lg) {
-    grid-template:
-      'title model' auto
-      'facts model' 1fr / minmax(0, 1fr) minmax(0, 1.25fr);
-    padding-top: 7rem;
+.page {
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
   }
+}
+
+.stage {
+  // On phones the words stand above the molecule, so the lamp stays down there with it.
+  @include lit(50%, 66%, 90% 27%);
+
+  @include from($bp-md) {
+    @include lit(63%, 40%, 46% 62%);
+  }
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 5rem var(--gutter) 1.75rem;
+  overflow: hidden;
 
   h1 {
     margin: 0;
-    // Wide display letters are about 0.86em each, so the longest part of a name always fits.
-    font-size: min(clamp(2.5rem, 6.5vw, 5.5rem), calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.86)));
+    font-size: min(24svh, calc((100vw - 2 * var(--gutter)) / var(--part) * 0.985));
+    line-height: 0.86;
+    // One optical size, because the letters were measured at it.
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    // Splits only at hyphens, where the server measured it to.
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
 
-    @include from($bp-lg) {
-      font-size: min(5.5rem, calc(42vw / (var(--longest) * 0.86)));
+  @include from($bp-md) {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    row-gap: 1.25rem;
+    justify-items: start;
+    align-items: start;
+    height: 100svh;
+    min-height: 40rem;
+    max-height: 75rem;
+    padding: 5.5rem var(--gutter) 2.25rem;
+
+    h1 {
+      z-index: 1;
+      grid-row: 4;
+      font-size: min(38svh, calc((100vw - 2 * var(--gutter)) / var(--name) * 0.985));
+      line-height: 0.92;
+      white-space: nowrap;
+      pointer-events: none;
     }
   }
 }
 
-.title {
-  @include from($bp-lg) {
-    grid-area: title;
+/* The site header lies on this stage. On a dark field its words turn light with everything else. */
+:global(body):has(.stage[data-tone='light']) > :global(header) {
+  > a,
+  > nav:not(#mobile-menu) {
+    color: $trichome;
+  }
+
+  > a:focus-visible,
+  > nav:not(#mobile-menu) a:focus-visible {
+    outline-color: $trichome;
   }
 }
 
-.back {
-  margin: 0 0 0.75rem;
+.steps {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 
   a {
-    display: inline-block;
-    padding: 0.6rem 0;
-    font-weight: 600;
+    @include pill(var(--plate), var(--ink));
+    min-height: 2.75rem;
+    padding: 0 clamp(0.85rem, 3.6vw, 1.1rem);
+  }
+
+  // The neighbours show the colour they lead to.
+  a[data-tone] {
+    background: var(--field);
+    box-shadow: 0 0 0 2px rgba(#fff, 0.35);
+
+    span {
+      display: none;
+
+      @include from($bp-md) {
+        display: inline;
+      }
+    }
   }
 }
 
-.facts {
-  margin: 0;
-  order: 1;
+.smell {
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+  margin: 0.45em 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.7rem, 4.4vw, 4.25rem);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.03em;
+  line-height: 1;
 
-  @include from($bp-lg) {
-    grid-area: facts;
-    order: 0;
-    max-width: 34rem;
+  li::first-letter {
+    text-transform: uppercase;
   }
 
-  > div {
+  @include from($bp-md) {
     display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
+    margin-top: 1.25rem;
+    font-size: min(4.4vw, 7svh);
+  }
+}
+
+.section {
+  padding: 6rem var(--gutter);
+}
+
+.lead {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  > p {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+}
+
+.summary {
+  display: grid;
+  gap: 0.75rem 4rem;
+  margin: 2.5rem 0 0;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+}
+
+.nothing {
+  max-width: none;
+  margin: 2.5rem 0 0;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border-radius: 1.75rem;
+  background: color-mix(in oklab, var(--field) 17%, #fff);
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.strains {
+  padding: 6rem var(--gutter);
+  background: color-mix(in oklab, var(--field) 17%, #fff);
+
+  > ol {
+    margin-top: 2.5rem;
+  }
+}
+
+.basics {
+  padding: 6rem var(--gutter);
+
+  dl {
+    display: grid;
     gap: 1rem;
-    padding: 0.7rem 0;
-    border-top: 1px solid rgba($leaf, 0.35);
+    margin: 2.5rem 0 0;
+
+    @include from($bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include from($bp-lg) {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      padding: 1.6rem 1.75rem 1.75rem;
+      border-radius: 1.75rem;
+      background: color-mix(in oklab, var(--field) 17%, #fff);
+    }
+  }
+
+  .nature {
+    background: var(--field);
+    color: var(--ink);
+
+    @include from($bp-md) {
+      grid-column: 1 / -1;
+    }
+
+    @include from($bp-lg) {
+      grid-column: auto;
+    }
   }
 
   dt {
-    font-weight: 650;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
   }
 
   dd {
     margin: 0;
   }
-}
 
-.model {
-  min-width: 0;
+  dt + dd {
+    margin-top: auto;
+    font-family: var(--font-display), serif;
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
 
-  @include from($bp-lg) {
-    grid-area: model;
-  }
-}
+    &::first-letter {
+      text-transform: uppercase;
+    }
 
-.safety {
-  padding: 2.75rem var(--gutter) 3rem;
-  background: $leaf;
-  color: $trichome;
-
-  h2 {
-    margin-bottom: 1.25rem;
-  }
-
-  > ul {
-    display: grid;
-    gap: 2rem 3.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    @include from($bp-lg) {
-      grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    & + dd {
+      margin-top: 0.6rem;
     }
   }
-
-  :focus-visible {
-    outline-color: $trichome;
-  }
 }
 
-.section {
-  padding: 3.5rem var(--gutter) 1.5rem;
-}
-
-.summary {
-  max-width: 66ch;
-  margin: 0 0 2rem;
-}
-
-.strains {
-  padding-bottom: 3.5rem;
-  background: $mist;
-
-  .summary {
-    margin-bottom: 0;
-  }
-}
-
-.closing {
+.about {
   display: grid;
   gap: 2.5rem 4rem;
-  padding-bottom: 4rem;
+  margin-top: 3rem;
 
   @include from($bp-lg) {
     grid-template-columns: 1fr 1fr;
@@ -132,14 +260,17 @@
     min-width: 0;
   }
 
+  h3 {
+    font-size: 1.6rem;
+  }
+
   p {
     margin: 0 0 0.8rem;
   }
 }
 
-.fine {
+.about .fine {
   font-size: 0.95rem;
-  color: rgba($leaf, 0.78);
 
   code {
     font-size: 0.95em;
@@ -149,41 +280,64 @@
 
 .neighbours {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+
+  @include from($bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
 
   a {
+    --room: calc(100vw - 2 * var(--gutter));
+
+    // High enough to stay clear of a name on two lines.
+    @include lit(50%, 34%, 55% 44%);
     display: grid;
-    grid-template-rows: 1fr auto;
-    place-items: center;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     min-width: 0;
-    height: 15rem;
-    padding: 1.5rem 1rem 1rem;
+    height: clamp(19rem, 40vw, 34rem);
+    padding: 1.5rem var(--gutter) 1.75rem;
+    overflow: hidden;
     text-decoration: none;
 
-    &:hover strong {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+    @include from($bp-md) {
+      --room: calc(50vw - 2 * var(--gutter));
     }
 
     &:focus-visible {
-      outline-offset: -6px;
+      outline-offset: -8px;
       outline-width: 4px;
+    }
+
+    &:hover svg {
+      transform: rotate(-8deg) scale(1.08);
     }
   }
 
-  svg {
-    width: calc(var(--sketch-width) * 1.05rem);
-    max-width: 100%;
-    max-height: 100%;
-    min-height: 0;
+  span {
+    font-size: 1.12rem;
+    font-weight: 600;
   }
-}
 
-// Names sit on a light plate: not every terpene colour is dark or light enough for text.
-.plate {
-  padding: 0.5rem 0.9rem;
-  background: $trichome;
-  color: $leaf;
-  text-align: center;
-  overflow-wrap: anywhere;
+  svg {
+    justify-self: center;
+    width: min(100%, calc(var(--sketch-width) * 2.1rem));
+    height: 100%;
+    min-height: 0;
+    padding: 1rem 0;
+    transition: transform 0.6s $ease;
+  }
+
+  strong {
+    font-family: var(--font-display), serif;
+    // Capped, so a long name still leaves room for its drawing.
+    font-size: min(3.6rem, calc(var(--room) / var(--part) * 0.97));
+
+    @include from($bp-md) {
+      font-size: min(6.5rem, 7vw, calc(var(--room) / var(--part) * 0.97));
+    }
+
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
 }

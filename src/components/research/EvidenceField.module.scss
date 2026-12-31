@@ -1,97 +1,166 @@
 @use '../../styles/tokens' as *;
 
 .field {
+  position: relative;
+
+  // One unit for every bloom, so sizes can be compared.
   ul {
+    --unit: 6.3vw;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-around;
+    gap: 1.75rem 0;
     margin: 0;
     padding: 0;
-    border-bottom: 2px solid $leaf;
     list-style: none;
+
+    @include from($bp-md) {
+      --unit: min(1.9vw, 4.7svh);
+
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+
+    @include from($bp-lg) {
+      --unit: min(2.45vw, 4.7svh);
+    }
   }
 
   li {
-    border-top: 2px solid $leaf;
-  }
-
-  a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.35rem 1.5rem;
-    min-height: 3.1rem;
-    padding: 0.6rem 0.75rem;
-    margin: 0 -0.75rem;
-    text-decoration: none;
+    justify-content: end;
 
-    @include from($bp-md) {
-      grid-template-columns: 16rem 2.5rem minmax(0, 1fr);
+    // People first, on a line of their own where the screen is narrow.
+    &:first-child {
+      flex-basis: 100%;
+
+      @include from($bp-md) {
+        flex-basis: auto;
+      }
+    }
+  }
+
+  li > svg {
+    display: block;
+    width: calc(var(--r) * 2 * var(--unit));
+    overflow: visible;
+  }
+
+  // Marks answer to a mouse only. On touch the whole bloom is one large button.
+  svg a {
+    pointer-events: none;
+    transition: transform 0.7s $ease, opacity 0.5s;
+
+    @media (hover: hover) and (pointer: fine) {
+      z-index: 1;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
-    &:hover {
-      background: rgba($trichome, 0.35);
+    &[data-off] {
+      opacity: 0.55;
     }
 
-    &[aria-current] {
-      background: $trichome;
+    &[data-pointed] {
+      color: $trichome;
     }
   }
 }
 
-.name {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-weight: 650;
-  line-height: 1.2;
-}
+.field li > a {
+  display: grid;
+  justify-items: center;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem 0.65rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
 
-.marks {
-  display: flex;
-  flex-wrap: wrap;
-  grid-row: 2;
-  grid-column: 1 / -1;
-  gap: 0.35rem;
+  @include from($bp-lg) {
+    padding-inline: 1.3rem;
+  }
 
-  @include from($bp-md) {
-    grid-row: auto;
-    grid-column: auto;
-    gap: 0.5rem;
+  // The bloom belongs to the button.
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+
+    @media (hover: hover) and (pointer: fine) {
+      inset: auto;
+    }
+  }
+
+  &:hover {
+    background: rgba($trichome, 0.45);
+  }
+
+  &[aria-current] {
+    background: $leaf;
+    color: $trichome;
+  }
+
+  b {
+    font-family: var(--font-display), serif;
+    font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
   }
 
   span {
-    display: flex;
-    transition: opacity 0.25s, transform 0.25s;
-  }
-
-  [data-off] {
-    opacity: 0.22;
-    transform: scale(0.6);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 650;
+    white-space: nowrap;
   }
 }
 
-.count {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 850;
-  text-align: right;
+.caption {
+  display: none;
+
+  @media (hover: hover) and (pointer: fine) {
+    display: block;
+    min-height: 1.6em;
+    margin: 1rem 0 0;
+    overflow: hidden;
+    max-width: none;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 .key {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
+  justify-content: center;
+  gap: 0.3rem 1.5rem;
   max-width: none;
-  margin: 0.9rem 0 0;
-  font-size: 0.95rem;
+  margin: 1.25rem 0 0;
+
+  @include from($bp-md) {
+    margin-top: 0.25rem;
+  }
 
   span {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
 }
 
-/* For screen readers: what the row of marks shows by eye. */
-.spoken {
+/* For screen readers: what the bloom shows by eye. */
+.field li > a > .spoken {
   position: absolute;
   width: 1px;
   height: 1px;

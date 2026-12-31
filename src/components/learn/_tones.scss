@@ -1,0 +1,35 @@
+@use '../../styles/tokens' as *;
+@use '../research/lamp' as *;
+
+/// The colour of a guide, read from `data-tone`. The same on the index, on the guide and under "Keep reading".
+@mixin tones {
+  &[data-tone='leaf'] {
+    background: $leaf;
+    color: $trichome;
+
+    :focus-visible {
+      outline-color: $limegreen;
+    }
+  }
+
+  &[data-tone='lime'] {
+    @include lamp(55%, 60%, 90% 95%);
+  }
+
+  &[data-tone='lemon'] {
+    background: radial-gradient(70% 80% at 65% 55%, #fdf3d0 0%, #f7d766 45%, #f2c31b 85%) #f2c31b;
+  }
+
+  &[data-tone='mist'] {
+    background: $mist;
+  }
+
+  &[data-tone='peach'] {
+    background: #fbdccd;
+    color: #4d1804;
+
+    :focus-visible {
+      outline-color: #4d1804;
+    }
+  }
+}
