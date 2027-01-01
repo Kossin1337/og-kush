@@ -10,7 +10,7 @@ export type EvidenceLevel =
   | 'review'
   | 'chemistry'
 /** What a claim's cited studies showed. `null` as a value means tested and not found. */
-export type ClaimOutcome = 'effect' | 'null' | 'mixed' | 'safety'
+export type ClaimOutcome = 'effect' | 'null' | 'mixed' | 'safety' | 'measured'
 export type Confidence = 'documented' | 'widely-reported' | 'disputed'
 
 export interface Source {
@@ -36,6 +36,8 @@ export interface Paper {
   reviewCovers?: 'people' | 'mixed' | 'animals-and-cells' | null
   finding: string
   limitations: string | null
+  /** What we could and could not confirm. About our reading, where `limitations` are about the study. */
+  checkNote?: string
   verification: Verification
 }
 
@@ -54,6 +56,8 @@ export interface Terpene {
     paperIds: string[]
     /** JSON null when nothing was tested, as in a review that found no studies. */
     outcome: ClaimOutcome | null
+    /** The one outcome this claim is about, when its verdict differs from that of the whole paper. */
+    about?: string
     /** The people or animals got a mix, such as an essential oil, so the result is not about this terpene alone. */
     mixture?: true
   }[]

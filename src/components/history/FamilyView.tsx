@@ -45,15 +45,23 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
 
   const came = trail.at(-1)
   const steps = trail.flatMap((id) => lineage.nodes.find((node) => node.id === id) ?? [])
-  const [copied, setCopied] = useState<string | null>(null)
+  /** What the share button did, and for which strain: a new strain starts afresh. */
+  const [shared, setShared] = useState<{ id: string; said: string } | null>(null)
   const share = async () => {
     const url = window.location.origin + strainHref(selected.id, 'family')
+    if (navigator.share) {
+      try {
+        return await navigator.share({ title: `${name} family tree`, url })
+      } catch (error) {
+        // Closed by the visitor. Anything else means that this browser cannot share, so copy instead.
+        if (error instanceof DOMException && error.name === 'AbortError') return
+      }
+    }
     try {
-      if (navigator.share) return await navigator.share({ title: `${name} family tree`, url })
       await navigator.clipboard.writeText(url)
-      setCopied(selected.id)
+      setShared({ id: selected.id, said: 'Link copied' })
     } catch {
-      // The visitor closed the share sheet, or the browser does not allow copying. The address bar has the same link.
+      setShared({ id: selected.id, said: 'Copy the address of this page' })
     }
   }
 
@@ -121,7 +129,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
               </svg>
             </>
           ) : (
-            <p className={styles.none}>{selected.kind === 'landrace' ? 'A landrace, so there is no recorded cross.' : 'No source names its parents.'}</p>
+            <p className={styles.none}>{selected.kind === 'landrace' ? 'A landrace, so nobody wrote down its parents.' : 'We found no good source for its parents.'}</p>
           )}
         </div>
 
@@ -146,7 +154,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
             </p>
             {selected.lead && <Link href={`/strains/${selected.id}`}>Its terpenes</Link>}
             <button type="button" onClick={share}>
-              <span aria-live="polite">{copied === selected.id ? 'Link copied' : 'Share this family'}</span>
+              <span aria-live="polite">{shared?.id === selected.id ? shared.said : 'Share this family'}</span>
             </button>
           </div>
           <p className={styles.name} aria-live="polite" style={{ '--letters': Math.max(8, name.length) } as CSSProperties}>
@@ -161,7 +169,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
               {list(children, styles.grid)}
             </>
           ) : (
-            <p className={styles.none}>No source names any offspring.</p>
+            <p className={styles.none}>We know of no strain bred from it.</p>
           )}
         </div>
 

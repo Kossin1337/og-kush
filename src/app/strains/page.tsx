@@ -24,7 +24,7 @@ export default async function StrainsPage({ searchParams }: Props) {
         <h2>What a strain name tells you</h2>
         <p>
           Each entry describes samples sold under that name, not a fixed product. The same name can test differently
-          from one grower to the next. <Link href="/methodology">How we check facts</Link>
+          from one grower to the next. If your jar has a lab label, <Link href="/strains/yours">draw the bloom of your own</Link>.
         </p>
         <LabelNote />
       </aside>

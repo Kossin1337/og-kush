@@ -16,9 +16,9 @@ export interface TerpeneRow {
   families: AromaFamily[]
   human: HumanReach
   reach: string
-  lead: { text: string; outcome: Outcome } | null
+  lead: { text: string; outcome: Outcome; about?: string } | null
   /** First safety finding, shown next to the lead so neither hides the other. */
-  safety: string | null
+  safety: { text: string; about?: string } | null
   /** Colour field and ink, worked out on the server. */
   lit: { style: CSSProperties; 'data-tone': 'dark' | 'light' }
   /** Drawn on the server, so the browser does not download the coordinates of every molecule. */
@@ -90,13 +90,13 @@ function Tile({ row }: { row: TerpeneRow }) {
         <div className={styles.drawing}>{row.sketch}</div>
         {row.human !== 'none' && row.lead ? (
           <div className={styles.found}>
-            <Finding outcome={row.lead.outcome} text={row.lead.text} />
-            {row.safety && row.lead.outcome !== 'safety' && <Finding outcome="safety" text={row.safety} />}
+            <Finding outcome={row.lead.outcome} about={row.lead.about} text={row.lead.text} />
+            {row.safety && row.lead.outcome !== 'safety' && <Finding outcome="safety" {...row.safety} />}
           </div>
         ) : (
           <div className={styles.found}>
             <p>{row.reach}</p>
-            {row.safety && <Finding outcome="safety" text={row.safety} />}
+            {row.safety && <Finding outcome="safety" {...row.safety} />}
           </div>
         )}
       </motion.div>
@@ -104,9 +104,9 @@ function Tile({ row }: { row: TerpeneRow }) {
   )
 }
 
-const Finding = ({ outcome, text }: { outcome: Outcome; text: string }) => (
+const Finding = ({ outcome, about, text }: { outcome: Outcome; about?: string; text: string }) => (
   <p>
-    <OutcomeTag outcome={outcome} /> {text}
+    <OutcomeTag outcome={outcome} about={about} /> {text}
   </p>
 )
 

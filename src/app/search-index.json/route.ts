@@ -1,5 +1,6 @@
 import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
+import { TOPIC_PAGES, topicHref } from '@/lib/topicPages'
 import type { SearchEntry } from '@/lib/siteSearch'
 
 export const dynamic = 'force-static'
@@ -7,6 +8,7 @@ export const dynamic = 'force-static'
 const PAGES: SearchEntry[] = [
   { kind: 'Page', title: 'Compare strains', href: '/compare', keywords: 'versus side by side' },
   { kind: 'Page', title: 'Strain galaxy', href: '/strains/galaxy', keywords: 'similar alike closest 3d space' },
+  { kind: 'Page', title: 'Your jar', href: '/strains/yours', keywords: 'label lab report own bloom make build calculator percent coa' },
   { kind: 'Page', title: 'Strain history', href: '/history', keywords: 'timeline eras story origins landraces' },
   { kind: 'Page', title: 'Strain map', href: '/history/map', keywords: 'world origins places landraces history' },
   { kind: 'Page', title: 'Family tree', href: '/history/family', keywords: 'genealogy lineage parents offspring crosses related history' },
@@ -33,6 +35,7 @@ export function GET() {
     ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: [...t.aroma, ...t.alsoFoundIn].join(' ') })),
     ...PAGES,
     ...smellPages,
+    ...TOPIC_PAGES.map(({ slug, name }) => ({ kind: 'Page' as const, title: `Cannabis and ${name}`, href: topicHref(slug), keywords: 'what do we know research studies' })),
     ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
     ...lineage.nodes
       .filter(({ id }) => !strainIds.has(id))
@@ -46,7 +49,7 @@ export function GET() {
       kind: 'Paper' as const,
       title: p.title,
       href: `/research/${p.id}`,
-      keywords: [p.authors, p.year, p.terpenes, p.topics, p.finding, p.limitations].flat().filter(Boolean).join(' '),
+      keywords: [p.authors, p.journal, p.year, p.terpenes, p.topics, p.finding, p.limitations].flat().filter(Boolean).join(' '),
     })),
   ]
   return Response.json(entries)

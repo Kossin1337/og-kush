@@ -1,10 +1,11 @@
 import { shortCite } from '@/components/research/paperInfo'
 import { strains, terpeneName } from '@/lib/data'
-import { subjectOf } from '@/lib/paperFilters'
+import { subjectOf, toLibraryEntry } from '@/lib/paperFilters'
+import { RESULT_LABEL } from '@/lib/paperResult'
 import { terpeneColor } from '@/lib/terpeneColors'
 import Cite, { getPaper } from './Cite'
 import EvidenceLadder from './EvidenceLadder'
-import { ENTOURAGE_TESTS, QUIZ_STRAINS } from './figureData'
+import { ENTOURAGE_TESTS, QUIZ_STRAINS, VERDICT_RESULT } from './figureData'
 import ChanceSimulator from './figures/ChanceSimulator'
 import EntourageLedger from './figures/EntourageLedger'
 import ExplainedShare from './figures/ExplainedShare'
@@ -74,7 +75,13 @@ export default function Figure({ id }: { id: FigureId }) {
         <EntourageLedger
           tests={ENTOURAGE_TESTS.map((test) => {
             const paper = getPaper(test.paperId)
-            return { ...test, subject: subjectOf(paper), cite: shortCite(paper) }
+            const { subject, result } = toLibraryEntry(paper)
+            return {
+              ...test,
+              subject,
+              cite: shortCite(paper),
+              whole: result === VERDICT_RESULT[test.verdict] ? undefined : RESULT_LABEL[result],
+            }
           })}
         />
       )

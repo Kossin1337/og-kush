@@ -36,6 +36,13 @@ export function startSpin(s: SpinState, speed: number): void {
   s.yawSpeed = speed
 }
 
+/** Stops it where it is, without coasting to a rest. */
+export function stopSpin(s: SpinState): void {
+  s.yawSpeed = 0
+  s.pitchSpeed = 0
+  s.pitch = 0
+}
+
 /** Advances time. Returns true while the object is still moving. */
 export function stepSpin(s: SpinState, dt: number, o: SpinOptions): boolean {
   if (s.dragging) {

@@ -39,6 +39,7 @@ const FOOTER = [
     links: [
       { href: "/strains", label: "Strains" },
       { href: "/strains/galaxy", label: "Strain galaxy" },
+      { href: "/strains/yours", label: "Your jar" },
       { href: "/compare", label: "Compare strains" },
       { href: "/terpenes", label: "Terpenes" },
       { href: "/history", label: "History" },

@@ -42,6 +42,8 @@ interface Props {
   terpenes: Choice[]
   /** Stands under the sentence, for example how the papers were checked. */
   children: ReactNode
+  /** Ways in by question, above the papers until a filter is set. */
+  topics?: ReactNode
 }
 
 /** Long groups start short. Every entry stays in the HTML, so search engines and no-script readers get all of it. */
@@ -99,7 +101,7 @@ function Select({
   )
 }
 
-export default function PaperLibrary({ entries, types, terpenes, children }: Props) {
+export default function PaperLibrary({ entries, types, terpenes, children, topics }: Props) {
   const router = useRouter()
   const [query, setQuery] = useUrlQuery()
   const [open, setOpen] = useState(false)
@@ -317,6 +319,7 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
       </div>
 
       <div className={styles.body} id="papers" ref={list}>
+        {active.length === 0 && topics}
         {active.length > 0 && (
           <ul className={styles.active} aria-label="Filters in use">
             {active.map(({ key, label, clear }) => (

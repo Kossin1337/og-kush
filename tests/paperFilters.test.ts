@@ -7,9 +7,11 @@ import {
   type LibraryEntry,
   matchesFilters,
   matchesQuery,
+  mentions,
   NO_FILTERS,
   parseFilters,
   parseFinding,
+  searchTerms,
   sortEntries,
   subjectOf,
   toLibraryEntry,
@@ -173,5 +175,36 @@ describe('links between papers', () => {
   it('gives nearly every paper something to read next', () => {
     const lonely = papers.filter((item) => relatedPapers(item, papers, terpenes).length === 0)
     expect(lonely.length).toBeLessThan(papers.length * 0.05)
+  })
+})
+
+describe('searching with everyday words', () => {
+  const library = papers.map(toLibraryEntry)
+  const found = (query: string) => library.filter((item) => matchesQuery(item, query)).map(({ id }) => id).sort()
+
+  it.each([
+    ['paranoia', 'paranoid', 'spindle-2024-limonene-thc'],
+    ['seizures', 'epilepsy', 'devinsky-2017-dravet'],
+    ['pregnant', 'pregnancy', 'lo-2025-pregnancy'],
+    ['vomiting', 'nausea', 'grimison-2024-cinv'],
+    ['kids', 'children', 'devinsky-2017-dravet'],
+    ['teens', 'adolescence', 'gobbi-2019-adolescent'],
+    ['mouse', 'mice', 'ito-2013-terpinolene'],
+  ])('%s finds what %s finds', (one, other, id) => {
+    expect(found(one)).toContain(id)
+    expect(found(one)).toEqual(found(other))
+  })
+  it('knows an unfinished word', () => {
+    expect(found('paranoi')).toContain('spindle-2024-limonene-thc')
+  })
+  it('does not match short words inside others, or drift to other subjects', () => {
+    expect(searchTerms('rats')).toEqual(['rats'])
+    expect(searchTerms('kids')).not.toContain('kidney')
+    expect(mentions('kidney tumours in rats', 'kids')).toBe(false)
+    expect(mentions('the effect was driven by dose', 'driving')).toBe(false)
+    expect(searchTerms('myrcene')).toEqual(['myrcene'])
+  })
+  it('still needs every word', () => {
+    expect(found('paranoia rats')).toEqual([])
   })
 })

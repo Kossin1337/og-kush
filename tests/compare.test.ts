@@ -1,9 +1,41 @@
 import { describe, expect, it } from 'vitest'
-import { buildComparison } from '@/app/compare/model'
+import { buildComparison, findingFor } from '@/app/compare/model'
+import { findingOf } from '@/components/strains/finding'
 import { strains } from '@/lib/data'
 
 const measured = strains.filter((s) => s.terpeneProfile)
 const ranking = strains.filter((s) => !s.terpeneProfile && s.dominantTerpenes?.length)
+
+describe('findings', () => {
+  const led = (name: string, ids: string[]) => ({ name, terpenes: ids.map((id) => ({ id, name: id })) })
+  it('leads with what two strains share and where they differ', () => {
+    const found = findingOf([
+      led('Purple', ['caryophyllene', 'ocimene', 'myrcene']),
+      led('Diesel', ['limonene', 'caryophyllene', 'myrcene']),
+    ])!
+    expect(found.headline).toBe('Both hold caryophyllene and myrcene in their top three.')
+    expect(found.detail).toBe(
+      'Only Purple has ocimene and only Diesel has limonene there. Caryophyllene leads in Purple and limonene in Diesel.',
+    )
+  })
+  it('does not call a terpene missing when a source names fewer than three', () => {
+    const { headline, detail } = findingOf([led('A', ['myrcene', 'limonene']), led('B', ['myrcene', 'linalool', 'guaiol'])])!
+    expect(headline).not.toMatch(/top three/)
+    expect(detail).toBe('Myrcene leads in both.')
+  })
+  it('never sets an unstated pinene against alpha-pinene', () => {
+    const { headline, detail } = findingOf([
+      led('A', ['alpha-pinene', 'myrcene', 'guaiol']),
+      led('B', ['pinene', 'limonene', 'linalool']),
+    ])!
+    expect(headline).toBe('Both hold pinene in their top three.')
+    expect(detail).not.toMatch(/only . has [^.]*pinene/i)
+  })
+  it('has one for every pair with terpene data', () => {
+    const known = strains.filter((s) => s.terpeneProfile || s.dominantTerpenes?.length).slice(0, 40)
+    for (const a of known) for (const b of known) if (a !== b) expect(findingFor([a, b])?.headline).toMatch(/\.$/)
+  })
+})
 
 describe('buildComparison', () => {
   it('drops unknown and repeated strains and stops at three', () => {

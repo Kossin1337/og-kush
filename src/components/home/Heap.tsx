@@ -66,7 +66,9 @@ export default function Heap({ strains }: Props) {
         item.style.transform = `translate3d(${x - r * 1.08}px, ${y - r * 1.08}px, 0) rotate(${turn}rad)`
       })
       // The name goes along with a strain in the air, because the title may be out of sight on a phone.
-      const label = tag.current!
+      const label = tag.current
+      // A last frame can still arrive while the page is being left.
+      if (!label) return
       label.hidden = !held?.until
       if (!held?.until) return
       const { ball } = held

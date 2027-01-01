@@ -34,6 +34,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
   const ids = useMemo(() => lineage.nodes.map(({ id }) => id), [lineage])
   const [selectedId, select] = useStrain(ids)
   const [filter, setFilter] = useState<string | null>(null)
+  /** Only these have a pin, so only these are counted. */
   const located = useMemo(() => new Set(points.map(({ id }) => id)), [points])
   const detail = useDetail(selectedId, firstDetail)
 
@@ -52,7 +53,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
     { id: null, name: 'All eras' },
     ...eras,
     { id: UNDATED, name: 'No known date' },
-  ].map((item) => ({ ...item, count: inFilter(item.id).length }))
+  ].map((item) => ({ ...item, count: inFilter(item.id).filter(({ id }) => located.has(id)).length }))
   const [opening, rest] = typeof detail === 'string' ? ['', ''] : splitStory(detail.story ?? '')
 
   return (
@@ -106,7 +107,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
                 )}
                 <dl>
                   <dt>Place</dt>
-                  <dd>{[selected.place, selected.country].filter(Boolean).join(', ') || 'Unknown, so it has no pin'}</dd>
+                  <dd>{[selected.place, selected.country].filter(Boolean).join(', ') || 'Not known, so it is not on the map'}</dd>
                   <dt>Date</dt>
                   <dd>{selected.era ?? 'Unknown'}</dd>
                   {typeof detail !== 'string' && detail.breeder && (
@@ -146,9 +147,9 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
         <p>To zoom, use the buttons, pinch, or hold Ctrl or Cmd while you scroll.</p>
         <Meaning />
         {offMap.length > 0 && (
-          <details className={styles.off}>
+          <details id="not-on-the-map" className={styles.off}>
             <summary>
-              {offMap.length} {offMap.length === 1 ? 'strain has' : 'strains have'} no place that a source supports
+              {offMap.length} {offMap.length === 1 ? 'strain is' : 'strains are'} not on the map, because we could not find out where {offMap.length === 1 ? 'it' : 'they'} began
             </summary>
             <ul>
               {offMap.map(({ id, name }) => (

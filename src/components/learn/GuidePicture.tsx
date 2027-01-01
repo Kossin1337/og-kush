@@ -65,11 +65,11 @@ function Entourage() {
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <circle cx="8" cy="8" r="5.7" fill="none" stroke="currentColor" strokeWidth="2.6" />
           </svg>
-          {tests('none')} found none
+          {tests('none')} found no interaction
         </span>
         <span>
           <MixedMark size={16} />
-          {tests('open')} mixed or unable to settle it
+          {tests('open')} mixed or unclear
         </span>
       </figcaption>
     </figure>
@@ -148,7 +148,7 @@ function Chance() {
   )
 }
 
-const SAFETY = papers.map(toLibraryEntry).filter(({ tags }) => tags.includes('safety'))
+const SAFETY = papers.map(toLibraryEntry).filter(({ result }) => result === 'safety')
 
 function Safety() {
   return (

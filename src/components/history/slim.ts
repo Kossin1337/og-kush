@@ -7,6 +7,8 @@ export const DEFAULT_STRAIN = 'og-kush'
 
 /** What the browser gets for every strain. Stories and sources are fetched for one strain at a time. */
 export interface SlimNode extends TreeNode {
+  /** Nicknames, for finding it. */
+  aliases: string[]
   era: string | null
   place: string | null
   country: string | null

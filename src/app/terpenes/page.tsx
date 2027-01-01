@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
 import { familiesOf } from '@/components/terpenes/aromaFamilies'
 import { findingsFor, humanReach, leadFinding } from '@/components/terpenes/findings'
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 const rows: TerpeneRow[] = terpenes.map((terpene) => {
   const findings = findingsFor(terpene, papers)
   const lead = leadFinding(findings)
+  const safety = findings.find(({ outcome }) => outcome === 'safety')
   const molecule = moleculeFor(terpene.id)
   return {
     id: terpene.id,
@@ -25,8 +27,8 @@ const rows: TerpeneRow[] = terpenes.map((terpene) => {
     families: familiesOf(terpene.aroma),
     human: humanReach(findings),
     reach: reach(findings),
-    lead: lead ? { text: lead.text, outcome: lead.outcome } : null,
-    safety: findings.find(({ outcome }) => outcome === 'safety')?.text ?? null,
+    lead: lead ? { text: lead.text, outcome: lead.outcome, about: lead.about } : null,
+    safety: safety ? { text: safety.text, about: safety.about } : null,
     lit: litProps(terpene.id),
     sketch: molecule && <MoleculeSketch molecule={molecule} />,
   }
@@ -41,8 +43,11 @@ export default function TerpenesPage() {
       <TerpeneIndex rows={rows}>
         <header className={styles.intro}>
           {opener && <MoleculeSketch molecule={opener} />}
-          <h1>Every smell has a shape</h1>
-          <p>Terpenes are the molecules behind the smell. Open one to turn it around and see what was tested, and in whom.</p>
+          <h1>Part of the smell has a shape</h1>
+          <p>
+            Terpenes make up part of the smell of cannabis. <Link href="/learn/what-are-terpenes">Other compounds make the rest</Link>.
+            Open a terpene to turn it around and see what was tested, and in whom.
+          </p>
         </header>
       </TerpeneIndex>
       <p className={styles.note}>

@@ -58,7 +58,7 @@ describe('research data follows docs/research/DATA-CONTRACT.md', () => {
     const covers = ['people', 'mixed', 'animals-and-cells', null]
     const reviews = papers.filter((p) => /review/.test(p.evidenceLevel) && !covers.includes(p.reviewCovers as never))
     expect(ids(reviews)).toEqual([])
-    const outcomes = ['effect', 'null', 'mixed', 'safety', null]
+    const outcomes = ['effect', 'null', 'mixed', 'safety', 'measured', null]
     const claims = terpenes.flatMap((t) => t.evidence.filter((e) => !outcomes.includes(e.outcome)).map((e) => e.claim))
     expect(claims).toEqual([])
   })

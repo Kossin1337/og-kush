@@ -38,88 +38,73 @@ $label: 14rem;
     font-size: clamp(2.9rem, 7.4vw, 7rem);
   }
 
+  // The finding is what the page is about, so the title makes room for it.
+  &:has(.finding) h1 {
+    font-size: clamp(1.9rem, 4vw, 3.75rem);
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr auto;
+
+    &:has(.finding) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+      align-items: start;
+    }
+  }
+}
+
+.finding {
   p {
-    max-width: 34ch;
     margin: 0;
     font-weight: 600;
     line-height: 1.4;
   }
 
-  // Only a drawn bloom can be turned.
-  &:not(:has(~ [data-drawn])) span {
-    visibility: hidden;
+  p:first-child {
+    @include display;
+
+    margin-bottom: 0.35em;
+    font-size: clamp(1.5rem, 3vw, 2.9rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+}
+
+.hint {
+  max-width: 34ch;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+
+  &:not(.head > *) {
+    max-width: none;
+    margin-top: 1rem;
+    text-align: center;
   }
 
-  @include from($bp-lg) {
-    grid-template-columns: 1fr auto;
+  // Only a drawn bloom can be turned.
+  .intro:not(:has([data-drawn])) & span {
+    visibility: hidden;
   }
 }
 
 .picker {
-  position: relative;
+  --field-height: 3.75rem;
+  --field-size: 1.25rem;
+
   z-index: 1;
-  display: block;
   width: min(100%, 24rem);
 
-  span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: 1.4rem;
-    width: 0.6rem;
-    height: 0.6rem;
-    border: solid;
-    border-width: 0 3px 3px 0;
-    transform: translateY(-70%) rotate(45deg);
-    pointer-events: none;
-  }
-
-  select {
-    @include display;
-
-    display: block;
-    width: 100%;
-    min-height: 3.75rem;
-    padding: 0 2.75rem 0.1rem 1.5rem;
-    border: 0;
-    border-radius: 99rem;
-    background: $trichome;
-    box-shadow: 0 1rem 2.4rem rgba($leaf, 0.26);
-    font-size: 1.5rem;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    appearance: none;
-
-    option {
-      font-family: var(--font-body), sans-serif;
-      font-size: 1rem;
-      font-weight: 400;
-      letter-spacing: 0;
-    }
-  }
-
   @media (max-width: ($bp-md - 0.01rem)) {
-    &::after {
-      right: 1rem;
-      width: 0.45rem;
-      height: 0.45rem;
-      border-width: 0 2.5px 2.5px 0;
-    }
-
-    select {
-      min-height: 3rem;
-      padding: 0 1.75rem 0.1rem 1rem;
-      font-size: 1.1rem;
-    }
+    --field-height: 3.25rem;
+    --field-size: 1rem;
   }
+}
+
+.send {
+  @include pill;
+
+  margin: 1rem auto 0;
 }
 
 .third {
@@ -127,15 +112,12 @@ $label: 14rem;
   justify-items: center;
   margin-top: 0.75rem;
 
-  .picker select {
-    min-height: 3rem;
-    background: $glow;
-    box-shadow: none;
-    font-size: 1.1rem;
-  }
-
   .picker {
-    width: min(100%, 15rem);
+    --field: #{$glow};
+    --field-height: 3.25rem;
+    --field-size: 1.1rem;
+
+    width: min(100%, 18rem);
   }
 }
 
@@ -198,10 +180,6 @@ $label: 14rem;
       padding: 2.25rem 2.5rem;
     }
 
-    &[data-count='1']:not([data-scored]) li {
-      grid-template-columns: 22rem minmax(0, 1fr);
-    }
-
     &[data-count='1'] {
       --bar-height: 4.25rem;
     }
@@ -209,36 +187,26 @@ $label: 14rem;
   }
 }
 
-.pairs li:has([data-none]) .profile {
-  @media (max-width: ($bp-md - 0.01rem)) {
-    display: none;
-  }
-}
+// What the two have in common comes first, the overlap second.
+.found {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
 
-// Without any bar there is nothing to explain.
-.profiles:not(:has([data-scored], .score:not([data-none]))) .key {
-  @media (max-width: ($bp-md - 0.01rem)) {
-    display: none;
+  h3 {
+    margin: 0;
+    font-size: 1.6rem;
   }
-}
 
-.score {
-  font-size: 1.15rem;
-  line-height: 1.35;
+  p {
+    line-height: 1.4;
+  }
 
   strong {
     @include display;
 
-    display: block;
-    margin-bottom: 0.08em;
-    font-size: clamp(4.5rem, 8vw, 6rem);
-    letter-spacing: -0.045em;
-    line-height: 0.9;
-  }
-
-  &[data-none] strong {
-    font-size: 2.75rem;
-    letter-spacing: -0.02em;
+    font-size: 1.6rem;
+    line-height: 1;
   }
 }
 

@@ -1,0 +1,364 @@
+@use '../../styles/tokens' as *;
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 1.5rem var(--gutter) 2rem;
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  @include from($bp-lg) {
+    margin: 5.5rem var(--gutter) 2rem 0;
+    padding: 1.75rem 2rem 2rem;
+    border-radius: 1.75rem;
+    background: $trichome;
+  }
+
+  @media (max-width: 67.99rem) {
+    background: $trichome;
+  }
+}
+
+.name {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 600;
+
+  input {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 1.1rem 0.1rem;
+    border: 0;
+    border-radius: 1.1rem;
+    background: $mist;
+    font-family: var(--font-display), serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.02em;
+
+    &::placeholder {
+      color: rgba($leaf, 0.62);
+    }
+  }
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+
+  button {
+    @include pill($mist, $leaf);
+
+    min-height: 2.75rem;
+    padding: 0 0.95rem;
+
+    &:hover {
+      background: $glow;
+    }
+
+    &[aria-expanded='true'] {
+      background: $leaf;
+      color: $trichome;
+    }
+  }
+}
+
+.paste {
+  position: relative;
+
+  span {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 5.75rem;
+    padding: 0.8rem 1.1rem;
+    border: 0;
+    border-radius: 1.1rem;
+    background: $mist;
+    color: inherit;
+    font: inherit;
+    line-height: 1.4;
+    resize: vertical;
+
+    &::placeholder {
+      color: rgba($leaf, 0.66);
+    }
+  }
+
+  button {
+    @include pill($leaf, $trichome);
+
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+  }
+}
+
+.starters {
+  div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+  }
+
+  button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.1rem;
+    padding: 0.4rem 0.2rem 0.6rem;
+    border: 0;
+    border-radius: 1.1rem;
+    background: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    img {
+      width: 5.25rem;
+      height: 5.25rem;
+      transition: transform 0.4s $ease;
+    }
+
+    &:hover {
+      background: $mist;
+
+      img {
+        transform: scale(1.12) rotate(-6deg);
+      }
+    }
+  }
+
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-right: 0.9rem solid transparent;
+    border-radius: 99rem;
+    background: $mist;
+    font-weight: 600;
+  }
+}
+
+.said {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.panel .units {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+
+  legend {
+    float: left;
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 1.2;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 99rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  input:checked + span {
+    background: $glow;
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid $leaf;
+    outline-offset: 2px;
+  }
+}
+
+.rows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.25rem;
+    column-gap: 0.5rem;
+    align-items: center;
+  }
+
+  label {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  @include from($bp-md) {
+    li {
+      grid-template-columns: 10.25rem minmax(0, 1fr) 6.25rem;
+    }
+
+    label {
+      grid-column: auto;
+    }
+  }
+}
+
+/* The bar is the slider: full of its colour up to the amount, with a grip at the end. */
+.slide {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: linear-gradient(to right, var(--color) calc(0.7rem + (100% - 1.4rem) * var(--step, 0)), transparent 0)
+    color-mix(in srgb, var(--color) 17%, $trichome);
+  cursor: ew-resize;
+  touch-action: pan-y;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.4rem;
+    height: 2.75rem;
+    border: 0.5rem solid transparent;
+    border-width: 0.6rem 0.5rem;
+    border-radius: 1rem;
+    background: $trichome padding-box;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.4rem;
+    height: 2.75rem;
+    border: solid transparent;
+    border-width: 0.6rem 0.5rem;
+    border-radius: 1rem;
+    background: $trichome padding-box;
+  }
+
+  // Nothing entered: the grip is the only colour, and it asks to be pulled.
+  li:not([data-set]) & {
+    &::-webkit-slider-thumb {
+      background-color: var(--color);
+    }
+
+    &::-moz-range-thumb {
+      background-color: var(--color);
+    }
+  }
+}
+
+.number {
+  position: relative;
+
+  input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 2.9rem 0 0.5rem;
+    border: 0;
+    border-radius: 1rem;
+    background: $mist;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+
+    &::placeholder {
+      color: $leaf;
+    }
+
+    &[aria-invalid] {
+      box-shadow: inset 0 0 0 3px $pistil;
+    }
+  }
+
+  small {
+    position: absolute;
+    top: 0;
+    right: 0.6rem;
+    width: 2.1rem;
+    font-size: 0.875rem;
+    line-height: 2.75rem;
+    pointer-events: none;
+  }
+}
+
+.more {
+  @include pill($mist, $leaf);
+
+  justify-self: start;
+  min-height: 2.75rem;
+
+  &:hover {
+    background: $glow;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}

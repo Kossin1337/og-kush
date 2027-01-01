@@ -26,7 +26,7 @@ export default function NuggetStage({ className = '', zoom }: NuggetStageProps) 
         <img src="/bud.webp" alt="A cannabis bud covered in frosty trichomes" className={styles.poster} fetchPriority="high" />
       )}
       <div className={styles.canvas}>
-        <HeroNugget paused={paused} zoom={zoom} grown={passed} className={styles.fill} onReady={() => setReady(true)} />
+        <HeroNugget paused={paused} zoom={zoom} grown={passed} className={styles.fill} onReady={() => setReady(true)} onStruggle={() => setPaused(true)} />
       </div>
       <button
         hidden={!ready}

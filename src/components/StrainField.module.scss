@@ -1,0 +1,207 @@
+@use '../styles/tokens' as *;
+
+/* The owner sets --field (surface), --field-height and --field-size when the look has to differ. */
+.field {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+
+    &[data-quiet] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--field-height, 3.25rem);
+  border-radius: 99rem;
+  background: var(--field, $trichome);
+  box-shadow: 0 0.75rem 2rem rgba($leaf, 0.2);
+  color: $leaf;
+  /* Room for the floating header when a phone brings the field to the top. */
+  scroll-margin-top: 5.25rem;
+
+  &:focus-within {
+    outline: 3px solid $leaf;
+    outline-offset: 2px;
+  }
+
+  > span:first-child {
+    position: absolute;
+    left: 0.4rem;
+    width: calc(var(--field-height, 3.25rem) - 0.8rem);
+    pointer-events: none;
+  }
+
+  > svg {
+    position: absolute;
+    left: 1.15rem;
+    width: 1.15rem;
+    fill: none;
+    stroke: $leaf;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 1.25rem 0 calc(var(--field-height, 3.25rem) + 0.15rem);
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    /* Never under 16px, or iPhones zoom in. */
+    font-size: max(1rem, var(--field-size, 1.0625rem));
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+
+  select {
+    padding-left: 1.4rem;
+    cursor: pointer;
+  }
+
+  input::placeholder {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: 0.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      background: $mist;
+    }
+
+    svg {
+      width: 1rem;
+      fill: none;
+      stroke: $leaf;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+  }
+}
+
+/* Two side by side on a phone: the name needs the room more than the picture. */
+@container (max-width: 12.5rem) {
+  .box > span:first-child,
+  .box > svg {
+    display: none;
+  }
+
+  .box input {
+    padding: 0 0 0 1rem;
+  }
+}
+
+.count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.missing {
+  position: absolute;
+  top: 100%;
+  margin: 0.4rem 0 0 1.25rem;
+  font-weight: 600;
+}
+
+.list {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: $trichome;
+  box-shadow: 0 1.5rem 3.5rem rgba($leaf, 0.34);
+  color: $leaf;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($leaf, 0.35) transparent;
+
+  > p {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.group {
+  position: sticky;
+  top: -0.5rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.4rem;
+  background: $trichome;
+  font-family: var(--font-display), serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.1rem;
+  padding: 0.2rem 0.9rem 0.2rem 0.5rem;
+  border-radius: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    background: $mist;
+  }
+
+  &[data-picked] {
+    background: $limegreen;
+  }
+
+  &[data-picked][aria-selected='true'] {
+    background: $glow;
+  }
+
+  small {
+    max-width: 9rem;
+    font-size: 0.92rem;
+    font-weight: 400;
+    text-align: right;
+  }
+}

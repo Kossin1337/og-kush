@@ -1,3 +1,4 @@
+import { TOPIC_PAGES, topicHref } from '@/lib/topicPages'
 import GalaxyTeaser from '@/components/galaxy/GalaxyTeaser'
 import Crowd from '@/components/home/Crowd'
 import Heap from '@/components/home/Heap'
@@ -91,7 +92,7 @@ export default function Home() {
 
       <Planet data={planet} profiles={strains.length} />
 
-      <Crowd trials={trials} featured={TOLD} papers={papers.length} />
+      <Crowd trials={trials} featured={TOLD} papers={papers.length} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} />
 
       <Questions />
 

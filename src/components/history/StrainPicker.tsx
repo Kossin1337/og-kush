@@ -1,9 +1,11 @@
-import type { TreeNode } from '@/lib/lineage'
+import { useMemo } from 'react'
+import StrainField from '@/components/StrainField'
+import type { SlimNode } from './slim'
 import styles from './StrainPicker.module.scss'
 
 interface Props {
   label: string
-  nodes: TreeNode[]
+  nodes: SlimNode[]
   value: string
   onChange: (id: string) => void
   /** The page that shows the picked strain. */
@@ -11,31 +13,25 @@ interface Props {
 }
 
 const GROUPS = [
-  { kind: 'landrace', label: 'Landraces' },
-  { kind: 'cultivar', label: 'Cultivars' },
+  { kind: 'landrace', group: 'Landraces', note: 'Landrace' },
+  { kind: 'cultivar', group: 'Bred strains', note: undefined },
 ] as const
 
 export default function StrainPicker({ label, nodes, value, onChange, page }: Props) {
+  const choices = useMemo(
+    () =>
+      GROUPS.flatMap(({ kind, group, note }) =>
+        nodes
+          .filter((node) => node.kind === kind)
+          .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+          .map(({ id, name, aliases, lead }) => ({ id, name, aliases, lead, group, note })),
+      ),
+    [nodes],
+  )
   return (
     // Without JavaScript the form still works: it loads the same page with ?strain=...
-    <form className={styles.picker} action={`/history/${page}`}>
-      <label>
-        {label}
-        <select name="strain" value={value} onChange={(event) => onChange(event.target.value)}>
-          {GROUPS.map((group) => (
-            <optgroup key={group.kind} label={group.label}>
-              {nodes
-                .filter(({ kind }) => kind === group.kind)
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
+    <form className={styles.picker} action={`/history/${page}`} onSubmit={(event) => event.preventDefault()}>
+      <StrainField label={label} name="strain" choices={choices} value={value} onPick={onChange} />
       <noscript>
         <button type="submit">Show</button>
       </noscript>

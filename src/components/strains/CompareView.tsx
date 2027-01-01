@@ -8,13 +8,17 @@ import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/
 import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
+import { byScore, type StrainChoice } from '@/lib/strainChoices'
+import StrainField from '../StrainField'
 import TerpeneBar from '../TerpeneBar'
 import CompareStage from './petals/CompareStage'
+import EvidenceChips from './EvidenceChips'
 import styles from './CompareView.module.scss'
 
-interface Option {
-  id: string
-  name: string
+/** Which strains can get a score: those with measured amounts, and those that score with each strain already chosen. */
+export interface PartnerScores {
+  measured: string[]
+  with: Record<string, string[]>
 }
 type Scale = 'share' | 'amount'
 
@@ -30,11 +34,11 @@ const NO_VALUE: Record<Exclude<CompareStatus['kind'], 'amount' | 'ranked'>, stri
   absent: 'not found',
   unknown: 'no data',
   'see-forms': 'see alpha and beta',
-  'form-unknown': 'pinene, form not stated',
+  'form-unknown': 'pinene, type not stated',
 }
 
 const NO_SCORE = {
-  'not-measured': 'A score needs measured amounts for both. A ranking alone fits very different profiles.',
+  'not-measured': 'It needs measured amounts for both. A ranking alone fits very different profiles.',
   'different-basis':
     'The numbers are of different kinds. Amounts in flower, detector signal and pressed extracts cannot be scored against each other.',
   'too-little-in-common':
@@ -67,17 +71,20 @@ function Pairs({
   const shown = rows.filter(({ cells }) => cells.some(({ kind }) => kind === 'amount' || kind === 'ranked'))
   return (
     <div className={styles.profiles}>
-      {scored && <h2>Side by side</h2>}
+      <h2>Side by side</h2>
       <ul className={styles.pairs} aria-live="polite" data-count={pairs.length} data-scored={scored ? '' : undefined}>
-        {pairs.map(({ names, result, widest }) => (
+        {pairs.map(({ names, finding, result, widest }) => (
           <li key={names.join()}>
-            {!scored && (
-              <p className={styles.score} data-none={result.score === null ? '' : undefined}>
-                <strong>{result.score === null ? 'No score' : percentText(result.score)}</strong>{' '}
-                {result.score === null
-                  ? `for ${names.join(' and ')}`
-                  : `of the profile of ${names.join(' and ')} is the same`}
-              </p>
+            {pairs.length > 1 && (
+              <div className={styles.found}>
+                <h3>{names.join(' and ')}</h3>
+                {finding && <p>{finding.headline}</p>}
+                {result.score !== null && (
+                  <p>
+                    <strong>{percentText(result.score)}</strong> of the two profiles is the same.
+                  </p>
+                )}
+              </div>
             )}
             <div>
               {names.map((name) => {
@@ -91,7 +98,7 @@ function Pairs({
               })}
               <p>
                 {result.score === null
-                  ? NO_SCORE[result.reason]
+                  ? `There is no overlap score. ${NO_SCORE[result.reason]}`
                   : widest &&
                     `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
               </p>
@@ -113,16 +120,18 @@ function Pairs({
 export default function CompareView({
   model,
   options,
+  scores,
   factRows,
   children,
 }: {
   model: CompareModel
-  options: Option[]
+  options: StrainChoice[]
+  scores: PartnerScores
   factRows: string[]
   /** Shown when there is nothing to compare yet. */
   children?: ReactNode
 }) {
-  const { columns, rows, pairs } = model
+  const { columns, rows, pairs, finding } = model
   const router = useRouter()
   const reduceMotion = useReducedMotion()
   const [pending, startTransition] = useTransition()
@@ -141,19 +150,24 @@ export default function CompareView({
     startTransition(() => router.push(query ? `/compare?${query}` : '/compare', { scroll: false }))
   }
 
-  const picker = (slot: number, empty: string) => (
-    <label className={styles.picker}>
-      <span>{SLOT[slot]}</span>
-      <select value={ids[slot] ?? ''} onChange={(event) => choose(slot, event.target.value)}>
-        <option value="">{ids[slot] ? 'Remove' : empty}</option>
-        {options.map(({ id, name }) => (
-          <option key={id} value={id} disabled={ids.includes(id) && ids[slot] !== id}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
+  const picker = (slot: number, empty: string) => {
+    const others = columns.filter((_, column) => column !== slot)
+    const lists = others.length > 0 ? others.map(({ id }) => scores.with[id] ?? []) : [scores.measured]
+    return (
+      <StrainField
+        className={styles.picker}
+        label={SLOT[slot]!}
+        quiet
+        placeholder={empty}
+        name={'abc'[slot]}
+        choices={byScore(options, (id) => lists.every((list) => list.includes(id)), others.map(({ name }) => name).join(' and '))}
+        value={ids[slot] ?? null}
+        taken={others.map(({ id }) => id)}
+        onPick={(id) => choose(slot, id)}
+        onClear={ids[slot] ? () => choose(slot, '') : undefined}
+      />
+    )
+  }
 
   // Amounts share one axis only when every lab used the same unit.
   const units = [...new Set(columns.flatMap(({ unit }) => unit ?? []))]
@@ -215,6 +229,12 @@ export default function CompareView({
     )
   }
 
+  const hint = (
+    <p className={styles.hint}>
+      Solid petals are measured shares. Open rings are an order without amounts. <span>Drag to turn them.</span>
+    </p>
+  )
+
   return (
     <div
       className={styles.page}
@@ -224,15 +244,31 @@ export default function CompareView({
       <header className={styles.intro}>
         <div className={styles.head}>
           <h1>Compare strains</h1>
-          <p>Solid petals are measured shares. Open rings are an order without amounts. <span>Drag to turn them.</span></p>
+          {finding ? (
+            <div className={styles.finding} aria-live="polite">
+              <p>{finding.headline}</p>
+              {finding.detail && <p>{finding.detail}</p>}
+            </div>
+          ) : (
+            hint
+          )}
         </div>
-        <CompareStage
-          columns={columns}
-          slots={slots}
-          pair={joined}
-          picker={(slot) => picker(slot, 'Choose one')}
-        />
-        {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
+        {/* Without JavaScript the fields are plain selects, and this form loads the page with what was picked. */}
+        <form action="/compare" onSubmit={(event) => event.preventDefault()}>
+          <CompareStage
+            columns={columns}
+            slots={slots}
+            pair={joined}
+            picker={(slot) => picker(slot, 'Choose one')}
+          />
+          {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
+        {finding && hint}
+          <noscript>
+            <button type="submit" className={styles.send}>
+              Compare
+            </button>
+          </noscript>
+        </form>
       </header>
 
       {children && <div className={styles.children}>{children}</div>}
@@ -288,6 +324,7 @@ export default function CompareView({
                         {name}
                       </Link>
                       <small>{kind === 'measured' ? 'measured' : kind === 'ranking' ? 'order only' : 'no data'}</small>
+                      <EvidenceChips evidence={columns.find((column) => column.id === id)!.evidence} />
                     </th>
                   ))}
                 </tr>

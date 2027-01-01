@@ -324,6 +324,14 @@
   }
 }
 
+.yours {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
 .legend {
   position: absolute;
   z-index: 1;
@@ -393,17 +401,21 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // Where it scrolls, the edge says that there is more.
+  mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+
   @include from($bp-md) {
     bottom: 5.75rem;
   }
 
-  // Centred while they fit, from the left when they have to scroll.
-  li:first-child {
-    margin-left: auto;
-  }
-
-  li:last-child {
-    margin-right: auto;
+  @include from($bp-lg) {
+    flex-wrap: wrap;
+    justify-content: center;
+    bottom: 5.5rem;
+    max-width: 62rem;
+    margin-inline: auto;
+    overflow: visible;
+    mask-image: none;
   }
 }
 

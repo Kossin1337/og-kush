@@ -1,26 +1,22 @@
 /** One canvas full of petals, each of which can be put anywhere. Same light and materials as the blooms in components/three. */
 import {
-  BackSide,
-  BoxGeometry,
   type BufferGeometry,
   Color,
-  DirectionalLight,
   DoubleSide,
   IcosahedronGeometry,
   InstancedMesh,
   Matrix4,
   Mesh,
-  MeshBasicMaterial,
   MeshStandardMaterial,
   NeutralToneMapping,
   PerspectiveCamera,
-  PMREMGenerator,
   type Quaternion,
   Scene,
   TorusGeometry,
   WebGLRenderer,
 } from 'three'
 import { terpeneColor } from '@/lib/terpeneColors'
+import { lightStudio } from '../../three/studio'
 import { createPetalGeometry } from '../../three/terpeneGeometry'
 import type { CellShape } from '../../three/terpeneMapping'
 import type { Pose } from './pose'
@@ -59,30 +55,7 @@ export function createPetalStage(
   renderer.setClearColor(0x000000, 0)
   renderer.toneMapping = NeutralToneMapping
   const scene = new Scene()
-
-  const studio = new Scene()
-  const box = new BoxGeometry()
-  const panel = (value: number, position: [number, number, number], scale: [number, number, number]) => {
-    const mesh = new Mesh(box, new MeshBasicMaterial({ color: new Color(value, value, value) }))
-    mesh.position.set(...position)
-    mesh.scale.set(...scale)
-    studio.add(mesh)
-    return mesh
-  }
-  panel(0.75, [0, 0, 0], [20, 20, 20]).material.side = BackSide
-  panel(7, [-3, 8, 4], [7, 0.2, 6])
-  panel(5, [8, 1, -2], [0.2, 9, 4])
-  const pmrem = new PMREMGenerator(renderer)
-  const environment = pmrem.fromScene(studio, 0.04).texture
-  pmrem.dispose()
-  box.dispose()
-  scene.environment = environment
-  scene.environmentIntensity = 0.75
-  const key = new DirectionalLight('#fff8ee', 2)
-  key.position.set(-3, 5, 5)
-  const rim = new DirectionalLight('#ffffff', 2.2)
-  rim.position.set(4, 1, -4)
-  scene.add(key, rim)
+  const environment = lightStudio(renderer, scene)
 
   const geometries: Record<CellShape, () => BufferGeometry> = {
     mono: () => createPetalGeometry(2, 20, 9),

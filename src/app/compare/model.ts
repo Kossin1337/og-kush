@@ -1,8 +1,11 @@
 import { VERIFICATION_LABEL } from '@/components/SourceList'
+import { shortName } from '@/components/strains/facts'
+import { type Finding, findingOf } from '@/components/strains/finding'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { parentsOf } from '@/lib/lineage'
 import { potencyOf, testedText } from '@/lib/potency'
 import { overlap, type Similarity } from '@/lib/similarity'
+import { type Evidence, evidenceOf } from '@/lib/strainEvidence'
 import {
   BASIS_LABEL,
   measurement,
@@ -25,6 +28,7 @@ export interface CompareColumn {
   unit: string | null
   basis: Basis | null
   weights: TerpeneWeights | null
+  evidence: Evidence[]
   facts: Record<string, string>
 }
 
@@ -38,6 +42,8 @@ export interface CompareRow {
 
 export interface ComparePair {
   names: [string, string]
+  /** What the two have in common and where they differ. */
+  finding: Finding | null
   result: Similarity
   /** Terpene whose share differs most, among those both labs tested for. */
   widest: { name: string; shares: [number, number] } | null
@@ -57,7 +63,18 @@ export interface CompareModel {
   columns: CompareColumn[]
   rows: CompareRow[]
   pairs: ComparePair[]
+  /** The same over everything on the page. */
+  finding: Finding | null
 }
+
+/** What stands out between these strains, in words. */
+export const findingFor = (chosen: Strain[]): Finding | null =>
+  findingOf(
+    chosen.map((strain) => ({
+      name: shortName(strain.name),
+      terpenes: terpeneWeights(strain)?.weights.map(({ id }) => ({ id, name: terpeneLabel(terpenes, id) })) ?? [],
+    })),
+  )
 
 export const FACT_ROWS = [
   'THC',
@@ -115,7 +132,7 @@ export function buildComparison(ids: string[]): CompareModel {
   const listed = new Set(chosen.flatMap((strain) => terpeneWeights(strain)?.weights.map(({ id }) => id) ?? []))
   const rows = [...listed].map((id) => ({
     id,
-    name: id === 'pinene' ? 'Pinene, form not stated' : terpeneLabel(terpenes, id),
+    name: terpeneLabel(terpenes, id),
     hasPage: terpenes.some((terpene) => terpene.id === id),
     cells: chosen.map((strain, index) => status(strain, profiles[index] ?? null, id)),
   }))
@@ -137,7 +154,9 @@ export function buildComparison(ids: string[]): CompareModel {
       const result = overlap(left, right)
       const shareIn = (profile: Measurement | null, id: string) =>
         profile?.readings.find((r) => r.id === id)?.share ?? 0
-      if (result.score === null) return { names: [a.name, b.name], result, widest: null, parts: [] }
+      const names: [string, string] = [shortName(a.name), shortName(b.name)]
+      const finding = findingFor([a, b])
+      if (result.score === null) return { names, finding, result, widest: null, parts: [] }
       const common = result.shared.map((id): ComparePart => {
         const reported: [number, number] = [shareIn(left, id), shareIn(right, id)]
         return { id, name: terpeneLabel(terpenes, id), shares: reported, reported }
@@ -150,7 +169,7 @@ export function buildComparison(ids: string[]): CompareModel {
         .map((part): ComparePart => ({ ...part, shares: [part.shares[0] / inLeft, part.shares[1] / inRight] }))
         .filter(({ shares }) => Math.max(...shares) > 0)
         .sort((x, y) => Math.min(...y.shares) - Math.min(...x.shares) || Math.max(...y.shares) - Math.max(...x.shares))
-      return { names: [a.name, b.name], result, widest: widest ?? null, parts }
+      return { names, finding, result, widest: widest ?? null, parts }
     }),
   )
 
@@ -159,13 +178,14 @@ export function buildComparison(ids: string[]): CompareModel {
     const weights = terpeneWeights(strain)
     return {
       id: strain.id,
-      name: strain.name,
+      name: shortName(strain.name),
       kind: measured ? 'measured' : weights ? 'ranking' : 'none',
       unit: measured?.unit ?? null,
       basis: measured?.basis ?? null,
       weights,
+      evidence: evidenceOf(strain),
       facts: facts(strain, measured),
     }
   })
-  return { columns, rows, pairs }
+  return { columns, rows, pairs, finding: findingFor(chosen) }
 }

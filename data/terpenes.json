@@ -31,6 +31,7 @@
       {
         "claim": "Lengthened barbiturate-induced sleep in mice at a high dose (200 mg/kg).",
         "outcome": "effect",
+        "about": "sleep under a barbiturate",
         "evidenceLevel": "animal",
         "paperIds": [
           "do-vale-2002-myrcene"
@@ -72,6 +73,7 @@
       {
         "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. In one study, female mice avoided the place where they were given it, a sign of an unpleasant effect.",
         "outcome": "effect",
+        "about": "pain",
         "evidenceLevel": "animal",
         "paperIds": [
           "mcdougall-2022-myrcene-arthritis",
@@ -95,9 +97,9 @@
       },
       {
         "title": "Myrcene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Myrcene",
+        "url": "https://en.wikipedia.org/wiki/Myrcene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "IARC monograph on beta-myrcene (occurrence)",
@@ -142,6 +144,7 @@
       {
         "claim": "Did not reduce anxiety-like behaviour in mice; higher doses looked slightly anxiogenic. In another study, limonene alone did not ease nerve pain in male mice.",
         "outcome": "null",
+        "about": "anxiety and nerve pain",
         "evidenceLevel": "animal",
         "paperIds": [
           "do-vale-2002-myrcene",
@@ -205,9 +208,9 @@
       },
       {
         "title": "Limonene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Limonene",
+        "url": "https://en.wikipedia.org/wiki/Limonene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Terpene properties table (odor)",
@@ -249,6 +252,7 @@
       {
         "claim": "Reduced inflammatory and nerve pain in mice. In one study, mice avoided the place where high doses were injected, a sign of an unpleasant effect.",
         "outcome": "effect",
+        "about": "pain",
         "evidenceLevel": "animal",
         "paperIds": [
           "klauke-2014-bcp-pain",
@@ -264,8 +268,8 @@
         ]
       },
       {
-        "claim": "In 66 people with Helicobacter pylori, it did not clear the infection. Nausea and stomach pain improved in the group taking it, but the abstract does not say clearly whether they improved more than with placebo.",
-        "outcome": "mixed",
+        "claim": "In 66 people with Helicobacter pylori, it did not clear the infection. Nausea and stomach pain improved in the group taking it, but it is not clear whether they improved more than with placebo.",
+        "outcome": "null",
         "evidenceLevel": "rct",
         "paperIds": [
           "shim-2019-bcp-hpylori"
@@ -274,6 +278,7 @@
       {
         "claim": "Regular users reported more pain and negative effects, not fewer, with cannabis products classed as caryophyllene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about the terpene alone.",
         "outcome": "safety",
+        "about": "pain and negative effects",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
@@ -298,9 +303,9 @@
       },
       {
         "title": "Caryophyllene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Caryophyllene",
+        "url": "https://en.wikipedia.org/wiki/Caryophyllene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "trans-Caryophyllene - PubChem",
@@ -338,8 +343,8 @@
         "mixture": true
       },
       {
-        "claim": "Inhaled lavender was linked to lower anxiety scores, but most trials had a high risk of bias.",
-        "outcome": "effect",
+        "claim": "Inhaled lavender was linked to lower anxiety scores but not to lower blood pressure, and most trials had a high risk of bias.",
+        "outcome": "mixed",
         "evidenceLevel": "systematic-review",
         "paperIds": [
           "donelli-2019-lavender-meta"
@@ -411,9 +416,9 @@
       },
       {
         "title": "Linalool - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Linalool",
+        "url": "https://en.wikipedia.org/wiki/Linalool",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       }
     ]
   },
@@ -445,6 +450,7 @@
       {
         "claim": "When inhaled by volunteers, about 60% was taken up by the body, and irritation rose with the dose.",
         "outcome": "safety",
+        "about": "irritation",
         "evidenceLevel": "observational",
         "paperIds": [
           "falk-1990-pinene-uptake"
@@ -502,6 +508,7 @@
       {
         "claim": "Regular users reported fewer negative effects with cannabis products classed as pinene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about pinene alone.",
         "outcome": "effect",
+        "about": "negative effects",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
@@ -512,9 +519,9 @@
     "sources": [
       {
         "title": "Pinene - Wikipedia (SMILES)",
-        "url": "https://www.wikipedia.org/wiki/Pinene",
+        "url": "https://en.wikipedia.org/wiki/Pinene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "alpha-Pinene - NIST WebBook (boiling point 155.9 °C)",
@@ -530,7 +537,7 @@
       },
       {
         "title": "alpha-Pinene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/A-Pinene",
+        "url": "https://en.wikipedia.org/wiki/A-Pinene",
         "sourceType": "press",
         "verification": "search-snippet"
       }
@@ -557,6 +564,7 @@
       {
         "claim": "Produced cannabinoid-like behaviour and brief pain relief in mice at high injected doses.",
         "outcome": "effect",
+        "about": "pain and cannabinoid-like behaviour",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -583,9 +591,9 @@
       },
       {
         "title": "beta-Pinene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Beta-Pinene",
+        "url": "https://en.wikipedia.org/wiki/Beta-Pinene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Beta-pinene - Taylor & Francis (occurrence)",
@@ -633,6 +641,7 @@
       {
         "claim": "Produced cannabinoid-like behaviour and brief pain relief in mice at high injected doses. Mice avoided the place where they were given it, a sign of an unpleasant effect.",
         "outcome": "effect",
+        "about": "pain and cannabinoid-like behaviour",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -642,6 +651,7 @@
       {
         "claim": "At one dose, made THC slightly less potent, not more, in rats trained to recognize it.",
         "outcome": "effect",
+        "about": "the strength of THC at one dose",
         "evidenceLevel": "animal",
         "paperIds": [
           "carey-2024-terpenes-thc-rats"
@@ -657,9 +667,9 @@
       },
       {
         "title": "Humulene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Humulene",
+        "url": "https://en.wikipedia.org/wiki/Humulene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Humulene - Leafly (aroma)",
@@ -701,7 +711,7 @@
       },
       {
         "claim": "The only compound consistently linked to how 91 cannabis samples smelled: citrus and chemical notes. This says nothing about effects.",
-        "outcome": "effect",
+        "outcome": "measured",
         "evidenceLevel": "chemistry",
         "paperIds": [
           "isaacson-2025-aroma-lexicon"
@@ -789,15 +799,15 @@
       },
       {
         "title": "Ocimene - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Ocimene",
+        "url": "https://en.wikipedia.org/wiki/Ocimene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "β-Ocimene, a Key Floral and Foliar Volatile (occurrence)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/28703755/",
         "sourceType": "academic",
-        "verification": "search-snippet"
+        "verification": "abstract"
       }
     ]
   },
@@ -840,9 +850,9 @@
       },
       {
         "title": "Bisabolol - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Bisabolol",
+        "url": "https://en.wikipedia.org/wiki/Bisabolol",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       }
     ]
   },
@@ -871,6 +881,7 @@
       {
         "claim": "Weakened natural cannabinoid signalling in cultured nerve cells at a high concentration, the opposite of a boost. At a tenth of it, nothing happened.",
         "outcome": "effect",
+        "about": "nerolidol alone",
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "dvorakova-2022-neurons"
@@ -926,9 +937,9 @@
       },
       {
         "title": "Guaiol - Wikipedia",
-        "url": "https://www.wikipedia.org/wiki/Guaiol",
+        "url": "https://en.wikipedia.org/wiki/Guaiol",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Guaiol - Weedmaps (aroma)",
@@ -970,6 +981,7 @@
       {
         "claim": "Produced cannabinoid-like behaviour and pain relief in mice at high injected doses. Repeated daily, the relief was gone by the fourth day.",
         "outcome": "effect",
+        "about": "pain and cannabinoid-like behaviour",
         "evidenceLevel": "animal",
         "paperIds": [
           "lavigne-2021-cannabimimetic",
@@ -994,9 +1006,9 @@
       },
       {
         "title": "Geraniol - Wikipedia (boiling point 230 °C, occurrence)",
-        "url": "https://www.wikipedia.org/wiki/Geraniol",
+        "url": "https://en.wikipedia.org/wiki/Geraniol",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Geraniol (aroma) - FlavorDB2",
@@ -1053,7 +1065,7 @@
         "title": "1,8-Cineole - Wikipedia (aroma)",
         "url": "https://en.wikipedia.org/wiki/1,8-cineole",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       },
       {
         "title": "Eucalyptol - WikiDoc (occurrence)",
@@ -1100,10 +1112,10 @@
     ],
     "sources": [
       {
-        "title": "Borneol - Wikipedia mirror (SMILES, occurrence)",
-        "url": "https://wikiwand.com/en/Borneol",
+        "title": "Borneol - Wikipedia (SMILES, occurrence)",
+        "url": "https://en.wikipedia.org/wiki/Borneol",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       }
     ]
   },
@@ -1156,7 +1168,7 @@
         "title": "Camphene - Wikipedia (boiling point, occurrence)",
         "url": "https://en.wikipedia.org/wiki/Camphene",
         "sourceType": "press",
-        "verification": "search-snippet"
+        "verification": "full-text"
       }
     ]
   },
@@ -1224,7 +1236,7 @@
         "title": "Fast quality assessment of German chamomile, PubMed (chamomile)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/22428258/",
         "sourceType": "academic",
-        "verification": "search-snippet"
+        "verification": "abstract"
       }
     ]
   },

@@ -36,7 +36,7 @@ export function resultSentence(
   const unfiltered = Object.entries(plain).every(([key, value]) =>
     Array.isArray(value) ? value.length === 0 : (typeof value === 'string' ? value.trim() : value) === NO_FILTERS[key as keyof PaperFilters],
   )
-  if (unfiltered) return `${count} papers, ${shown.filter(({ subject }) => subject === 'people').length} in people`
+  if (unfiltered) return `${shown.filter(({ subject }) => subject === 'people').length} of our ${count} papers studied people`
 
   const words = filters.q.trim()
   const about = [filters.terpene && inSentence(terpeneName(filters.terpene)), filters.topic && inSentence(topicLabel(filters.topic))].filter(Boolean)

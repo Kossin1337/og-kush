@@ -1,0 +1,131 @@
+@use '../../styles/tokens' as *;
+
+.map {
+  position: relative;
+  display: grid;
+  background: radial-gradient(60% 70% at 64% 50%, #0f5527, $leaf 78%);
+  color: $trichome;
+  overflow: hidden;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(18rem, 1fr) minmax(0, 2.3fr);
+    align-items: center;
+    min-height: 44rem;
+  }
+}
+
+.words {
+  z-index: 1;
+  padding: 4rem var(--gutter) 0;
+
+  h2 {
+    font-size: clamp(2.75rem, 5vw, 4.75rem);
+  }
+
+  p {
+    max-width: 32ch;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  a {
+    @include pill($glow, $leaf);
+
+    &:hover {
+      background: $trichome;
+    }
+  }
+
+  @include from($bp-lg) {
+    padding: 4rem 0 4rem var(--gutter);
+  }
+}
+
+/* A phone shows the part around the jar, a wide screen everything. */
+.window {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 0 3rem;
+
+  @include from($bp-lg) {
+    padding: 2rem 1rem;
+  }
+}
+
+.space {
+  --zoom: 2.1;
+
+  position: relative;
+  width: calc(100% * var(--zoom));
+  // The jar in the middle, without running over the end of the map.
+  margin-left: clamp((1 - var(--zoom)) * 100%, 50% - var(--x) * var(--zoom) * 1%, 0%);
+
+  @include from($bp-lg) {
+    --zoom: 1;
+  }
+
+  > span {
+    position: absolute;
+    aspect-ratio: 1;
+    background-image: url('/galaxy/blooms-128.webp');
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale(1.1);
+
+    &[data-near] {
+      opacity: 1;
+    }
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  line {
+    stroke: $glow;
+    stroke-width: 0.13;
+    stroke-linecap: round;
+  }
+}
+
+.own {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  display: grid;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+  transition:
+    top 0.9s $ease,
+    left 0.9s $ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -45%;
+    border-radius: 50%;
+    background: radial-gradient(rgba($glow, 0.75), rgba($glow, 0) 68%);
+  }
+
+  canvas {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  b {
+    position: absolute;
+    top: 96%;
+    padding: 0.25rem 0.9rem;
+    border-radius: 99rem;
+    background: $trichome;
+    color: $leaf;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

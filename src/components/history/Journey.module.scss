@@ -1,5 +1,12 @@
 @use '../../styles/tokens' as *;
 
+/* Text beside the map. An upright tablet is too narrow for that and stacks them like a phone. Same rule as WIDE in Journey.tsx. */
+@mixin wide {
+  @media (min-width: 68rem), (min-width: 48rem) and (orientation: landscape) {
+    @content;
+  }
+}
+
 .journey {
   position: relative;
   background: $leaf;
@@ -9,7 +16,7 @@
     outline-color: $limegreen;
   }
 
-  @include from($bp-md) {
+  @include wide {
     display: grid;
     grid-template: auto auto / minmax(0, 1fr);
   }
@@ -42,7 +49,7 @@
     background: linear-gradient(transparent, $leaf);
   }
 
-  @include from($bp-md) {
+  @include wide {
     grid-area: 1 / 1 / 3 / 2;
     align-self: start;
     z-index: 0;
@@ -84,7 +91,7 @@
   inset: 0;
   background: radial-gradient(60% 55% at 50% 55%, rgba($limegreen, 0.24), transparent);
 
-  @include from($bp-md) {
+  @include wide {
     background: radial-gradient(38% 52% at 71% 54%, rgba($limegreen, 0.26), transparent);
 
     [data-scene='opening'] > & {
@@ -97,7 +104,7 @@
 .lamp {
   display: none;
 
-  @include from($bp-md) {
+  @include wide {
     position: absolute;
     inset: 0;
     display: block;
@@ -189,7 +196,7 @@
   margin: 0;
   color: $trichome;
   font-family: var(--font-display), serif;
-  font-size: min(2.5rem, calc((100vw - 2 * var(--gutter)) / var(--letters) / 0.8));
+  font-size: min(clamp(2.5rem, 6vw, 3.75rem), calc((100vw - 2 * var(--gutter)) / var(--letters) / 0.8));
   font-weight: 900;
   font-variation-settings: 'SOFT' 100;
   letter-spacing: -0.03em;
@@ -198,7 +205,7 @@
   text-wrap: balance;
   transition: top 0.3s $ease;
 
-  @include from($bp-md) {
+  @include wide {
     --room: calc(100vw - min(44vw, 40rem) - 5rem);
 
     top: calc(1.75rem + var(--header-room) * 0.8);
@@ -262,7 +269,7 @@
     color: $leaf;
   }
 
-  @include from($bp-md) {
+  @include wide {
     z-index: 1;
     grid-area: 1 / 1;
     display: flex;
@@ -313,7 +320,7 @@
 .eras {
   position: relative;
 
-  @include from($bp-md) {
+  @include wide {
     z-index: 1;
     grid-area: 2 / 1;
     padding-bottom: 12svh;
@@ -330,7 +337,7 @@
 .era {
   scroll-margin-top: 45svh;
 
-  @include from($bp-md) {
+  @include wide {
     scroll-margin-top: 0;
 
     & + & {
@@ -364,7 +371,7 @@
     text-shadow: 0 0 2rem rgba($leaf, 0.8);
 
     // Stays in the card column: the date of the first event lies beside it.
-    @include from($bp-md) {
+    @include wide {
       max-width: calc(min(44vw, 40rem) - var(--gutter));
       font-size: clamp(3rem, 6.4vw, 6.5rem);
     }
@@ -377,7 +384,7 @@
     text-shadow: 0 0 1rem $leaf;
   }
 
-  @include from($bp-md) {
+  @include wide {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -394,6 +401,11 @@
   list-style: none;
 
   @include from($bp-md) {
+    gap: 1.5rem;
+    padding: 0 var(--gutter) 2.5rem;
+  }
+
+  @include wide {
     gap: min(8svh, 4.5rem);
     width: min(44vw, 40rem);
     padding: 4svh 0 0 var(--gutter);
@@ -410,7 +422,7 @@
       outline-color: $leaf;
     }
 
-    @include from($bp-md) {
+    @include wide {
       padding: 2rem 2.1rem 1rem;
       box-shadow: 0 2rem 4rem rgba(#010f07, 0.5);
     }
@@ -566,6 +578,10 @@
   }
 
   @include from($bp-md) {
+    padding: 0 var(--gutter) 2.5rem;
+  }
+
+  @include wide {
     width: min(44vw, 40rem);
     padding: min(8svh, 4.5rem) 0 0 var(--gutter);
 
@@ -607,7 +623,7 @@
     transition: transform 0.4s;
   }
 
-  @include from($bp-md) {
+  @include wide {
     display: none;
   }
 }
@@ -616,7 +632,7 @@
 .rail {
   display: none;
 
-  @include from($bp-md) {
+  @include wide {
     position: sticky;
     top: calc(50svh - 9.6rem);
     z-index: 2;

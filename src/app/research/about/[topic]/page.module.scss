@@ -1,0 +1,355 @@
+@use '../../../../styles/tokens' as *;
+
+$safety-on-dark: #ff8a4f;
+
+.page {
+  overflow-wrap: break-word;
+
+  // Ends of sections, so each ground gets its room.
+  > section,
+  > nav {
+    padding: clamp(5rem, 11vw, 10rem) var(--gutter);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    letter-spacing: -0.03em;
+  }
+}
+
+.page h1 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  container-type: inline-size;
+  text-wrap: balance;
+
+  // The topic fills the column, however long the word.
+  span {
+    display: block;
+    margin-top: 0.08em;
+    font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1) * 1.95), 13rem);
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+}
+
+.answer {
+  display: grid;
+  gap: 0.9rem;
+  --cite: #{$glow};
+
+  p {
+    max-width: 30em;
+    margin: 0;
+    font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+    font-weight: 550;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+}
+
+/* People, on dark */
+
+.people {
+  :focus-visible {
+    outline-color: $limegreen;
+  }
+}
+
+.intro,
+.study {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 62svh;
+  padding: 2.5rem 0;
+
+  @include from($bp-lg) {
+    min-height: 100svh;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    color: $limegreen;
+  }
+
+  > p {
+    max-width: 32em;
+    margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+}
+
+.study h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.page .verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.25;
+
+  svg {
+    flex: none;
+  }
+}
+
+.page .people .verdict[data-result='effect'],
+.tally li[data-result='effect'] svg {
+  color: $limegreen;
+}
+
+.page .people .verdict[data-result='safety'],
+.tally li[data-result='safety'] svg {
+  color: $safety-on-dark;
+}
+
+.page .finding {
+  max-width: 30em;
+  margin: 0;
+  font-size: clamp(1.2rem, 1.7vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.page .source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  max-width: 36em;
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 650;
+  }
+
+  span {
+    flex: 1 1 16rem;
+    line-height: 1.4;
+  }
+}
+
+.tally {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: clamp(1.3rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  b {
+    font-family: var(--font-display), serif;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    font-variant-numeric: lining-nums;
+  }
+}
+
+/* Animals and cells, calm */
+
+.lab {
+  .lead {
+    max-width: 30em;
+    margin: 0 0 clamp(3rem, 6vw, 5.5rem);
+    font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+    line-height: 1.38;
+  }
+
+  h2 {
+    max-width: 14em;
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include from($bp-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+
+    > svg {
+      width: clamp(3.25rem, 6vw, 5.5rem);
+      height: auto;
+      color: $canopy;
+    }
+  }
+
+  .finding {
+    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  }
+}
+
+/* Empty flower heads */
+
+.gaps {
+  @include stage(30%, 55%, 75% 95%);
+
+  h2 {
+    max-width: 12em;
+    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include from($bp-lg) {
+      justify-content: space-between;
+    }
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 27rem);
+    aspect-ratio: 1;
+    container-type: inline-size;
+    text-align: center;
+
+    @include from($bp-lg) {
+      width: calc((100% - 2rem) / 3);
+
+      &:nth-child(2) {
+        margin-top: 5rem;
+      }
+    }
+  }
+
+  li > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  p {
+    position: relative;
+    width: 61%;
+    margin: 0;
+    font-size: clamp(1rem, 5cqi, 1.5rem);
+    font-weight: 600;
+    line-height: 1.28;
+    text-wrap: balance;
+    --cite: #{$glow};
+  }
+}
+
+/* Safety */
+
+.safety {
+  background: #fbdccd;
+  color: #4d1804;
+
+  :focus-visible {
+    outline-color: #4d1804;
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin: clamp(2rem, 4vw, 3.5rem) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+
+    > svg {
+      width: clamp(2rem, 4vw, 3.5rem);
+      height: auto;
+      margin-top: 0.3rem;
+      color: $pistil;
+    }
+
+    p {
+      max-width: 27em;
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      text-wrap: pretty;
+      --cite: #{$trichome};
+    }
+  }
+
+  .doctor {
+    max-width: 38em;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+}
+
+.next {
+  background: $leaf;
+  color: $trichome;
+  --head: #{$limegreen};
+
+  :focus-visible {
+    outline-color: $limegreen;
+  }
+
+  ul {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    margin: 2.5rem 0 0;
+  }
+
+  p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+}

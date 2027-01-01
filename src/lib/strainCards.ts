@@ -11,7 +11,7 @@ export interface StrainCardData {
   top: { id: string; name: string; share: number | null }[]
 }
 
-const GENERIC_PINENE = 'Pinene'
+const GENERIC_PINENE = 'Pinene (type not stated)'
 
 export function toCard(strain: Strain, terpenes: readonly Pick<Terpene, 'id' | 'name'>[]): StrainCardData | null {
   const data = terpeneWeights(strain)

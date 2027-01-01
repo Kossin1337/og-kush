@@ -53,6 +53,9 @@ const LEVEL: Record<Verification, string> = {
   'search-snippet': 'seen only in a search excerpt',
 }
 
+/** The day this site opened. */
+const OPENED = '2027-01-01'
+
 /** Corrections shown before the rest folds away. */
 const RECENT = 6
 
@@ -193,6 +196,10 @@ export default function MethodologyPage() {
           our data when this page was built. History sources are counted once each. Other sources are counted each time we
           use them.
         </p>
+        <p className={styles.small}>
+          How a terpene smells, when it boils and where else it is found comes mostly from supplier and reference pages. We
+          have seen most of those only in search excerpts, so treat them as common descriptions.
+        </p>
       </section>
 
       <section className={styles.never}>
@@ -259,6 +266,9 @@ export default function MethodologyPage() {
               where we use it, so nothing is missed. If the meaning changed, the old and new versions are listed here and
               stay here. Spelling fixes and missing identifiers are not listed.
             </p>
+            {CORRECTIONS.every(({ date }) => date <= OPENED) && (
+              <p>All corrections so far date from the last two days before this site opened.</p>
+            )}
             <p>
               We do not have a public address for reporting mistakes yet. Until we do, the link to the original on every
               paper page is the best way to check us.

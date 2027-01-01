@@ -1,0 +1,159 @@
+@use '../../styles/tokens' as *;
+
+.box {
+  position: relative;
+  container-type: size;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The name stands behind the bloom, as large as it fits. */
+.title {
+  position: absolute;
+  top: 4.9rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  margin: 0;
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / var(--one)), 30cqh, 9rem);
+  line-height: 0.84;
+  pointer-events: none;
+
+  span {
+    white-space: nowrap;
+  }
+
+  @include from($bp-lg) {
+    top: 6.2rem;
+    font-size: min(calc((100cqw - 2 * var(--gutter)) / var(--two)), calc(44cqh / var(--lines)), 15rem);
+
+    span {
+      display: block;
+    }
+  }
+}
+
+.bloom {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    position: absolute;
+  }
+}
+
+/* A label on the edge of the bloom. Its tail is where the petal ends. */
+.handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.45s $ease;
+
+  span {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    padding: 0 0.95rem;
+    border-radius: 99rem;
+    background: var(--field);
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 0.35rem 1rem rgba($leaf, 0.28);
+    transform: translateY(-50%);
+    transition:
+      opacity 0.2s,
+      scale 0.3s $ease;
+  }
+
+  i {
+    display: none;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[data-side='left'] span {
+    right: -0.5rem;
+  }
+
+  &[data-side='right'] span {
+    left: -0.5rem;
+  }
+
+  &[data-dim] span {
+    opacity: 0.45;
+  }
+
+  &[data-held] {
+    z-index: 2;
+    cursor: grabbing;
+    transition: none;
+
+    span {
+      scale: 1.14;
+    }
+
+    i {
+      display: inline;
+    }
+  }
+
+  @container (min-width: 620px) {
+    i {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: var(--gutter);
+  margin: 0;
+  font-weight: 600;
+  pointer-events: none;
+
+  @container (max-width: 619px) {
+    display: none;
+  }
+}
+
+.drawn {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  height: 74%;
+  transform: translate(-50%, -50%);
+
+  @container (min-width: 620px) {
+    top: 59%;
+    left: 52%;
+    height: auto;
+    width: min(74cqw, 84cqh);
+  }
+}

@@ -1,12 +1,17 @@
 /** Data shown inside guide figures. Every row names its paper, and tests check that the ids exist. */
 
+import type { PaperResult } from '@/lib/paperResult'
+
 export type Verdict = 'found' | 'none' | 'open'
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
   found: 'Found an interaction',
-  none: 'Found none',
-  open: 'Cannot settle it',
+  none: 'Found no interaction',
+  open: 'Mixed or unclear',
 }
+
+/** The paper's own verdict that each of these goes with. Where they differ, the figure gives both. */
+export const VERDICT_RESULT: Record<Verdict, PaperResult> = { found: 'effect', none: 'null', open: 'mixed' }
 
 export interface EntourageTest {
   paperId: string
@@ -15,11 +20,16 @@ export interface EntourageTest {
   text: string
 }
 
+/**
+ * The verdict here is about one question: did terpenes change what THC or CBD does? It follows the paper's own verdict
+ * in lib/paperResult.ts: no effect is "none", a mixed result is "open", and "found" needs an effect on that question.
+ */
+
 /** Studies that tested terpenes with cannabinoids, or that are often quoted as if they did. */
 export const ENTOURAGE_TESTS: EntourageTest[] = [
   {
     paperId: 'spindle-2024-limonene-thc',
-    verdict: 'found',
+    verdict: 'open',
     text: '15 mg of vaporized limonene lowered “anxious” and “paranoid” ratings after 30 mg of THC. Only 12 people got that dose, always in their last session, and a standard anxiety scale showed no significant change (p = 0.08).',
   },
   {
@@ -34,8 +44,8 @@ export const ENTOURAGE_TESTS: EntourageTest[] = [
   },
   {
     paperId: 'lavigne-2021-cannabimimetic',
-    verdict: 'found',
-    text: 'In mice, humulene, geraniol, linalool and beta-pinene produced cannabinoid-like behaviour, and their effects added to those of a synthetic cannabinoid. THC itself was not the partner tested.',
+    verdict: 'open',
+    text: 'In mice, humulene, geraniol, linalool and beta-pinene produced cannabinoid-like behaviour, and their effects added to those of a synthetic cannabinoid. It was not tested with THC, so it cannot say what terpenes do to THC.',
   },
   {
     paperId: 'carey-2024-terpenes-thc-rats',

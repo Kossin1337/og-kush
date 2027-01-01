@@ -132,8 +132,9 @@ const SHOWN_ELSEWHERE = [TRACE, ABSENT, /^Type is .* label/i]
 export const caveats = (notes: string | null): string[] =>
   sentences(notes).filter((sentence) => !SHOWN_ELSEWHERE.some((pattern) => pattern.test(sentence)))
 
-/** "pinene" means the source did not say which form it measured. */
+/** "pinene" means the source did not say which type it measured. */
 export const terpeneLabel = (terpenes: Pick<Terpene, 'id' | 'name'>[], id: string): string => {
+  if (id === 'pinene') return 'Pinene (type not stated)'
   const name = terpenes.find((t) => t.id === id)?.name ?? id.replace(/-/g, ' ')
   return name.charAt(0).toUpperCase() + name.slice(1)
 }

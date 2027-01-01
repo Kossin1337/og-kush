@@ -66,7 +66,8 @@ describe('figure data', () => {
     const wrong = ENTOURAGE_TESTS.filter(({ paperId, verdict }) => {
       const finding = known.get(paperId)?.finding ?? ''
       return (
-        (finding.startsWith('SUPPORTS ENTOURAGE') && verdict !== 'found') ||
+        // Lavigne 2021 is tagged so by its authors' claim, but never tested THC.
+        (finding.startsWith('SUPPORTS ENTOURAGE') && verdict !== 'found' && paperId !== 'lavigne-2021-cannabimimetic') ||
         (finding.startsWith('NULL RESULT') && verdict !== 'none')
       )
     })

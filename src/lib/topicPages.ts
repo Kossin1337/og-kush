@@ -1,0 +1,875 @@
+/**
+ * The pages "What do we know about cannabis and …?". Every sentence names its papers in data/papers.json or is a note
+ * about our own library, and tests check that its numbers stand in those papers. No advice, no strains, no doses to take.
+ */
+
+export interface Cited {
+  text: string
+  cites: [string, ...string[]]
+}
+/** About what our library holds. Never a finding, so it has no numbers. */
+export interface LibraryNote {
+  note: string
+}
+export type Line = Cited | LibraryNote
+
+export interface TopicStudy {
+  id: string
+  /** What this paper adds to this question, with its most important limit. */
+  text: string
+}
+
+export interface TopicPage {
+  slug: string
+  /** Completes "Cannabis and …" and "What do we know about cannabis and …?". */
+  name: string
+  /** The honest answer, in a sentence or two. */
+  answer: [Line, ...Line[]]
+  people: TopicStudy[]
+  /** Animals, cells and reviews of them. */
+  lab: TopicStudy[]
+  gaps: Line[]
+  safety: Cited[]
+  /** Topics worth reading next. */
+  next: string[]
+}
+
+/**
+ * How many people a paper reports on. Where a review gives only the number of its studies or reports, that is used
+ * instead. Every number stands in the paper's entry.
+ */
+export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies' | 'reports' | 'reviews' }> = {
+  'aminilari-2022-sleep': { count: 5100, of: 'people' },
+  'arkell-2020-driving': { count: 26, of: 'people' },
+  'asbridge-2012-collision': { count: 49411, of: 'people' },
+  'ates-2026-cochrane-neuropathic': { count: 2187, of: 'people' },
+  'baron-2018-headache-strains': { count: 2032, of: 'people' },
+  'bonn-miller-2021-ptsd': { count: 80, of: 'people' },
+  'cogan-2026-entourage-clinical': { count: 32, of: 'reports' },
+  'devinsky-2017-dravet': { count: 120, of: 'people' },
+  'di-forti-2019-psychosis': { count: 2138, of: 'people' },
+  'dold-2023-silexan-meta': { count: 5, of: 'studies' },
+  'donelli-2019-lavender-meta': { count: 1682, of: 'people' },
+  'filippini-2022-cochrane-ms': { count: 3763, of: 'people' },
+  'florian-2025-cbd-liver': { count: 201, of: 'people' },
+  'gilman-2022-card-trial': { count: 186, of: 'people' },
+  'gobbi-2019-adolescent': { count: 23317, of: 'people' },
+  'grimison-2024-cinv': { count: 147, of: 'people' },
+  'han-2024-cbd-anxiety': { count: 316, of: 'people' },
+  'hindley-2020-thc-symptoms': { count: 331, of: 'people' },
+  'hoferl-2006-linalool-stress': { count: 24, of: 'people' },
+  'jackson-2016-twins-iq': { count: 3066, of: 'people' },
+  'johnson-2023-myrcene-driving': { count: 10, of: 'people' },
+  'juergens-2003-cineole-asthma': { count: 32, of: 'people' },
+  'lo-2025-pregnancy': { count: 51, of: 'studies' },
+  'marcotte-2022-driving': { count: 191, of: 'people' },
+  'mccartney-2021-impairment': { count: 80, of: 'reports' },
+  'meier-2012-iq': { count: 1037, of: 'people' },
+  'miller-2013-limonene-breast': { count: 43, of: 'people' },
+  'nachnani-2024-interactions': { count: 889, of: 'people' },
+  'narayan-2024-cbd-insomnia': { count: 30, of: 'people' },
+  'petrilli-2022-potency': { count: 20, of: 'studies' },
+  'pinene-thc-2025-memory': { count: 19, of: 'people' },
+  'ricci-2022-geraniol-ibs': { count: 56, of: 'people' },
+  'rogeberg-2016-crash-risk': { count: 21, of: 'studies' },
+  'shim-2019-bcp-hpylori': { count: 66, of: 'people' },
+  'smith-2015-cochrane-cinv': { count: 23, of: 'studies' },
+  'solmi-2023-umbrella': { count: 101, of: 'reviews' },
+  'sorensen-2017-chs': { count: 183, of: 'reports' },
+  'spindle-2024-limonene-thc': { count: 20, of: 'people' },
+  'suraev-2026-thc-cbd-sleep': { count: 20, of: 'people' },
+  'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
+  'wang-2021-chronic-pain': { count: 5174, of: 'people' },
+  'wang-2025-cbd-terpenes-sleep': { count: 125, of: 'people' },
+  'wilson-2026-mental-health': { count: 2477, of: 'people' },
+  'worth-2009-cineole-copd': { count: 242, of: 'people' },
+}
+
+/** Counts that are two groups of the same paper added up, such as patients and the people they were compared with. */
+export const ADDED_UP: Record<string, number[]> = {
+  'di-forti-2019-psychosis': [901, 1237],
+  'florian-2025-cbd-liver': [151, 50],
+  'jackson-2016-twins-iq': [789, 2277],
+}
+
+export const TOPIC_PAGES: TopicPage[] = [
+  {
+    slug: 'sleep',
+    name: 'sleep',
+    answer: [
+      {
+        text: 'Cannabis medicines may improve sleep a little in people with chronic pain, pooled trials suggest.',
+        cites: ['aminilari-2022-sleep', 'wang-2021-chronic-pain'],
+      },
+      { text: 'CBD alone did no better than placebo for insomnia in a small trial.', cites: ['narayan-2024-cbd-insomnia'] },
+    ],
+    people: [
+      {
+        id: 'narayan-2024-cbd-insomnia',
+        text: 'CBD every night for two weeks did not ease insomnia more than placebo. One objective measure, sleep efficiency, was better after two weeks.',
+      },
+      {
+        id: 'suraev-2026-thc-cbd-sleep',
+        text: 'One dose of THC with CBD shortened sleep by about 25 minutes, a borderline result, and dream sleep by about 34. It was a single night.',
+      },
+      {
+        id: 'aminilari-2022-sleep',
+        text: 'Cannabis medicines may improve sleep in people living with chronic pain, but the benefit is likely small. Nearly all of them were taken by mouth.',
+      },
+      {
+        id: 'wang-2021-chronic-pain',
+        text: 'In trials for chronic pain, sleep improved by a small to very small amount. The review says little about smoked or vaporized flower.',
+      },
+      {
+        id: 'wilson-2026-mental-health',
+        text: 'The evidence of a benefit for insomnia was of low certainty, and 44% of the trials in this review had a high risk of bias.',
+      },
+      {
+        id: 'gilman-2022-card-trial',
+        text: 'Insomnia improved in people who got a medical cannabis card right away. Everyone knew their group, so expectations may have played a part.',
+      },
+      {
+        id: 'wang-2025-cbd-terpenes-sleep',
+        text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, with no change in total sleep time. Nobody got CBD alone, so the terpenes cannot take the credit.',
+      },
+    ],
+    lab: [
+      { id: 'do-vale-2002-myrcene', text: 'Myrcene and limonene lengthened sleep in mice that had been given a barbiturate. The doses were high.' },
+      { id: 'yang-2016-pinene-sleep', text: 'Alpha-pinene helped mice fall asleep sooner and sleep longer without dreaming.' },
+      { id: 'ito-2013-terpinolene', text: 'Breathing terpinolene had a sedative effect in mice.' },
+      {
+        id: 'surendran-2021-myrcene-review',
+        text: 'A review of myrcene found only two studies in people, both of inhaled plant oils that were less than 25% myrcene. It calls for trials.',
+      },
+    ],
+    gaps: [
+      { note: 'Whether smoked or vaporized flower helps anyone sleep. We hold no trial that set out to answer that.' },
+      { note: 'Whether myrcene, or any terpene alone, makes people sleepy.' },
+      { note: 'What years of nightly use do to sleep.' },
+    ],
+    safety: [
+      {
+        text: 'Getting a medical cannabis card right away led to more cannabis use disorder within 12 weeks than waiting, 17.1% against 8.6%.',
+        cites: ['gilman-2022-card-trial'],
+      },
+      { text: 'Side effects in the sleep trials included dizziness, sleepiness and dry mouth.', cites: ['aminilari-2022-sleep'] },
+      {
+        text: 'After one dose of THC with CBD, people felt slightly sleepier the next day. Tests of alertness and simulated driving did not change.',
+        cites: ['suraev-2026-thc-cbd-sleep'],
+      },
+    ],
+    next: ['pain', 'anxiety', 'dependence'],
+  },
+  {
+    slug: 'pain',
+    name: 'pain',
+    answer: [
+      { text: 'Cannabis medicines eased chronic pain by a small to very small amount on average.', cites: ['wang-2021-chronic-pain'] },
+      {
+        text: 'For nerve pain, 21 trials gave no clear evidence that they cut it in half.',
+        cites: ['ates-2026-cochrane-neuropathic'],
+      },
+    ],
+    people: [
+      {
+        id: 'ates-2026-cochrane-neuropathic',
+        text: 'There was no clear evidence that medicines rich in THC, rich in CBD or balanced halve long-term nerve pain. Certainty was mostly low or very low.',
+      },
+      {
+        id: 'gilman-2022-card-trial',
+        text: 'Pain did not improve in people who got a medical cannabis card, compared with people who had to wait for one.',
+      },
+      {
+        id: 'filippini-2022-cochrane-ms',
+        text: 'In multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term. What it does for nerve pain is uncertain.',
+      },
+      {
+        id: 'solmi-2023-umbrella',
+        text: 'Cannabis-based medicines can reduce chronic pain but raise psychological distress. Most links in this review rest on weak evidence.',
+      },
+      {
+        id: 'shim-2019-bcp-hpylori',
+        text: 'Stomach pain improved in people taking beta-caryophyllene by mouth. It is not clear whether it improved more than with placebo.',
+      },
+      {
+        id: 'wang-2021-chronic-pain',
+        text: 'Cannabis medicines that are not inhaled gave a small to very small improvement in chronic pain. Certainty was moderate to high.',
+      },
+      {
+        id: 'wang-2017-borneol-analgesia',
+        text: 'Borneol on the skin lowered pain after surgery by 32 points on a 100-point scale, against 20 with placebo. It was measured once, within the hour.',
+      },
+      {
+        id: 'ricci-2022-geraniol-ibs',
+        text: 'More people with irritable bowel syndrome responded to capsules of geraniol and ginger than to placebo. The maker paid, and geraniol cannot take all the credit.',
+      },
+      {
+        id: 'baron-2018-headache-strains',
+        text: 'A quarter of the medical cannabis patients in an online survey used it for headache. Nobody was compared with them, so it cannot show that it helps.',
+      },
+    ],
+    lab: [
+      {
+        id: 'schwarz-2024-terpenes-pain',
+        text: 'Injected terpenes eased nerve pain in mice for a while, and only geraniol clearly beat a dummy injection over the whole test. Repeated daily, the relief was gone by day 4.',
+      },
+      {
+        id: 'schwarz-2025-terpene-blends',
+        text: 'Terpene blends from cannabis reduced nerve pain in male mice and hardly at all in females.',
+      },
+      {
+        id: 'surendran-2021-myrcene-review',
+        text: 'A review of myrcene found signs of pain relief in animals and cells, but human evidence is lacking.',
+      },
+      { id: 'klauke-2014-bcp-pain', text: 'Beta-caryophyllene by mouth eased inflammatory and nerve pain in mice.' },
+      {
+        id: 'mcdougall-2022-myrcene-arthritis',
+        text: 'Myrcene injected near an inflamed knee eased pain in rats. Adding CBD worked no better.',
+      },
+      {
+        id: 'alayoubi-2025-myrcene-neuropathic',
+        text: 'Myrcene eased nerve pain in mice at high doses. Female mice came to avoid the place where they got it, a sign of an unpleasant effect.',
+      },
+    ],
+    gaps: [
+      { note: 'Whether any terpene in cannabis eases pain when a person inhales it.' },
+      { note: 'Whether one kind of cannabis flower works better for pain than another. No trial we hold compares them.' },
+      { text: 'How smoked or vaporized flower compares. The largest review of trials says little about it.', cites: ['wang-2021-chronic-pain'] },
+    ],
+    safety: [
+      {
+        text: 'Dizziness was 9 percentage points more common than with placebo, and 28 points in trials of 3 months or longer.',
+        cites: ['wang-2021-chronic-pain'],
+      },
+      { text: 'THC-rich medicines caused more side effects of the nervous system.', cites: ['ates-2026-cochrane-neuropathic'] },
+    ],
+    next: ['sleep', 'inflammation', 'other-medicines'],
+  },
+  {
+    slug: 'anxiety',
+    name: 'anxiety',
+    answer: [
+      {
+        text: 'Pooled trials disagree. The larger review found no significant benefit of cannabinoids for anxiety, and a smaller one found that CBD helped.',
+        cites: ['wilson-2026-mental-health', 'han-2024-cbd-anxiety'],
+      },
+      { text: 'THC itself can make people feel anxious or paranoid.', cites: ['spindle-2024-limonene-thc'] },
+    ],
+    people: [
+      {
+        id: 'wilson-2026-mental-health',
+        text: 'Across 54 trials, cannabinoids showed no significant benefit for anxiety or PTSD. 44% of the trials had a high risk of bias.',
+      },
+      {
+        id: 'bonn-miller-2021-ptsd',
+        text: 'Veterans with PTSD smoked cannabis or placebo for three weeks. Every group improved, and no kind of cannabis beat placebo.',
+      },
+      {
+        id: 'gilman-2022-card-trial',
+        text: 'Anxiety did not improve in people who got a medical cannabis card, compared with people who had to wait.',
+      },
+      {
+        id: 'gobbi-2019-adolescent',
+        text: 'Cannabis use in the teenage years was not significantly linked with anxiety in young adulthood. Its links with depression were clearer.',
+      },
+      {
+        id: 'petrilli-2022-potency',
+        text: 'Studies of stronger cannabis gave mixed results for anxiety. They show links, not causes.',
+      },
+      {
+        id: 'spindle-2024-limonene-thc',
+        text: 'Limonene with THC gave lower “anxious” and “paranoid” ratings than THC alone. Only 12 people got the dose that worked, and a standard anxiety scale showed no significant change.',
+      },
+      {
+        id: 'donelli-2019-lavender-meta',
+        text: 'Inhaling lavender oil went with lower anxiety scores, but most trials had a high risk of bias. The oil holds much more than linalool.',
+      },
+      {
+        id: 'hoferl-2006-linalool-stress',
+        text: 'Inhaled linalool lowered a stress hormone. Its two mirror forms pulled heart rate in opposite directions, and nobody was asked how anxious they felt.',
+      },
+      {
+        id: 'han-2024-cbd-anxiety',
+        text: 'CBD reduced anxiety by a large amount on average, but the trials were few and small, and the range of uncertainty almost reached zero.',
+      },
+      {
+        id: 'dold-2023-silexan-meta',
+        text: 'Lavender oil by mouth helped 52% of patients, against 39% on placebo. All five trials were run by its maker. It is not evidence for linalool alone or for cannabis.',
+      },
+    ],
+    lab: [
+      { id: 'myrcene-1991-neurobehavioral', text: 'Myrcene by mouth changed no anxiety-related behaviour in rats and mice.' },
+      { id: 'do-vale-2002-myrcene', text: 'Neither myrcene nor limonene calmed mice. Higher doses looked slightly anxiogenic.' },
+      { id: 'harada-2018-linalool-odor', text: 'The smell of linalool calmed mice, but not mice that could not smell.' },
+      { id: 'goel-2016-nerolidol', text: 'Nerolidol reduced anxiety-like behaviour in mice. How it works was not tested.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis flower helps with an anxiety disorder. The one trial of smoked cannabis we hold was in PTSD.' },
+      { note: 'Whether linalool alone calms people. The trials gave lavender oil.' },
+      { text: 'Whether the limonene in ordinary flower does anything. The authors of the trial say their dose is unlikely in it.', cites: ['spindle-2024-limonene-thc'] },
+    ],
+    safety: [
+      {
+        text: 'In healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect.',
+        cites: ['hindley-2020-thc-symptoms'],
+      },
+      {
+        text: 'Stronger cannabis was linked to more psychosis and more cannabis use disorder. Links do not prove cause.',
+        cites: ['petrilli-2022-potency'],
+      },
+    ],
+    next: ['depression', 'sleep', 'psychosis'],
+  },
+  {
+    slug: 'depression',
+    name: 'depression',
+    answer: [
+      { text: 'A 2026 review looked for trials of cannabinoids in depression and found none.', cites: ['wilson-2026-mental-health'] },
+      {
+        text: 'Cannabis use in the teenage years goes with higher odds of depression later. That link does not prove a cause.',
+        cites: ['gobbi-2019-adolescent'],
+      },
+    ],
+    people: [
+      {
+        id: 'gilman-2022-card-trial',
+        text: 'Depression did not improve in people who got a medical cannabis card, compared with people who had to wait.',
+      },
+      { id: 'petrilli-2022-potency', text: 'Studies of stronger cannabis gave mixed results for depression.' },
+      {
+        id: 'gobbi-2019-adolescent',
+        text: 'Teenagers who used cannabis had higher odds of depression (1.37) and suicidal thoughts (1.50) as young adults. Other causes cannot be ruled out.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'Whether any cannabis medicine treats depression. No trial was found.', cites: ['wilson-2026-mental-health'] },
+      { note: 'Whether any terpene changes mood in people with depression.' },
+    ],
+    safety: [
+      {
+        text: 'The same teenage use went with higher odds of suicide attempts. That estimate is very uncertain, with a range from 1.53 to 7.84.',
+        cites: ['gobbi-2019-adolescent'],
+      },
+      { text: 'Cannabis-based medicines can raise psychological distress.', cites: ['solmi-2023-umbrella'] },
+    ],
+    next: ['anxiety', 'teenagers', 'psychosis'],
+  },
+  {
+    slug: 'nausea',
+    name: 'nausea',
+    answer: [
+      {
+        text: 'Cannabinoid medicines helped people on chemotherapy avoid nausea and vomiting more often than placebo, in trials from 1975 to 1991.',
+        cites: ['smith-2015-cochrane-cinv'],
+      },
+      {
+        text: 'Cannabis use itself is also tied to a syndrome of severe, repeated vomiting.',
+        cites: ['sorensen-2017-chs'],
+      },
+    ],
+    people: [
+      {
+        id: 'shim-2019-bcp-hpylori',
+        text: 'Nausea improved in people with a stomach infection who took beta-caryophyllene. It is not clear whether it improved more than with placebo.',
+      },
+      {
+        id: 'sorensen-2017-chs',
+        text: 'Some people who use cannabis get attacks of severe vomiting, called cannabinoid hyperemesis syndrome. In the reported cases, 96.8% recovered after stopping.',
+      },
+      {
+        id: 'wang-2021-chronic-pain',
+        text: 'In trials for chronic pain, vomiting was slightly more common with cannabis medicines than with placebo.',
+      },
+      {
+        id: 'smith-2015-cochrane-cinv',
+        text: 'People on chemotherapy did better with cannabinoid medicines than with placebo, and about as well as with an older anti-sickness drug. None of the trials compared them with modern drugs.',
+      },
+      {
+        id: 'grimison-2024-cinv',
+        text: 'Added to standard drugs, a THC and CBD capsule raised the share of patients without vomiting or rescue medicine from 8% to 24%. Most of the gain was in needing less rescue medicine.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      {
+        text: 'How cannabinoid medicines compare with modern drugs such as ondansetron. None of the 23 older trials tested that.',
+        cites: ['smith-2015-cochrane-cinv'],
+      },
+      { note: 'Whether smoked or vaporized flower eases nausea. We hold no trial of it.' },
+      { note: 'Whether cannabis is safe for nausea in pregnancy. Our page on pregnancy shows what was found there.' },
+    ],
+    safety: [
+      { text: 'With the capsule, more patients were sedated (18% against 7%) and dizzy (10% against 0%).', cites: ['grimison-2024-cinv'] },
+      { text: 'In the older trials, more people quit because of side effects than with placebo, though the certainty is very low.', cites: ['smith-2015-cochrane-cinv'] },
+    ],
+    next: ['cancer', 'pregnancy', 'other-medicines'],
+  },
+  {
+    slug: 'epilepsy',
+    name: 'epilepsy',
+    answer: [
+      {
+        text: 'Purified CBD, a prescription medicine, cut seizures in children and young adults with Dravet syndrome, a rare epilepsy.',
+        cites: ['devinsky-2017-dravet'],
+      },
+      { note: 'That says nothing about cannabis flower, or about the CBD sold in shops.' },
+    ],
+    people: [
+      {
+        id: 'devinsky-2017-dravet',
+        text: 'With CBD, the median number of convulsive seizures fell from 12.4 to 5.9 a month. With placebo it went from 14.9 to 14.1. The manufacturer paid for the trial.',
+      },
+      {
+        id: 'solmi-2023-umbrella',
+        text: 'A review of many pooled analyses concludes that CBD works for certain epilepsies.',
+      },
+      {
+        id: 'nachnani-2024-interactions',
+        text: 'THC, CBD and cannabis were linked to interactions with valproate, a medicine for epilepsy, among others. These are largely case reports.',
+      },
+      {
+        id: 'florian-2025-cbd-liver',
+        text: 'CBD raised liver enzymes in some healthy adults within four weeks, at a lower dose per kilo than the epilepsy trial used.',
+      },
+    ],
+    lab: [{ id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' }],
+    gaps: [
+      { note: 'Whether cannabis flower changes how often people have seizures. We hold no trial of it.' },
+      { note: 'Whether CBD helps with other kinds of epilepsy. The one trial we hold tested a single rare kind.' },
+      {
+        text: 'What is really in the bottle. Of 84 CBD products bought online, only 26 held what the label said, give or take 10%.',
+        cites: ['bonn-miller-2017-cbd-labels'],
+      },
+    ],
+    safety: [
+      { text: 'Children and young adults on CBD had more sleepiness, raised liver enzymes and withdrawals from the trial.', cites: ['devinsky-2017-dravet'] },
+      {
+        text: 'In the liver study, 8 of 151 healthy adults on CBD had enzymes above three times the normal limit, and nobody on placebo did.',
+        cites: ['florian-2025-cbd-liver'],
+      },
+    ],
+    next: ['other-medicines', 'pain'],
+  },
+  {
+    slug: 'memory',
+    name: 'memory',
+    answer: [
+      { text: 'THC impaired memory in a trial of healthy adults, and alpha-pinene did not prevent it.', cites: ['pinene-thc-2025-memory'] },
+      {
+        text: 'Whether years of use leave a lasting mark is disputed.',
+        cites: ['meier-2012-iq', 'jackson-2016-twins-iq'],
+      },
+    ],
+    people: [
+      {
+        id: 'pinene-thc-2025-memory',
+        text: 'Inhaled alpha-pinene did not reduce the memory impairment caused by THC.',
+      },
+      {
+        id: 'suraev-2026-thc-cbd-sleep',
+        text: 'The day after one dose of THC with CBD, tests of alertness and thinking did not change.',
+      },
+      {
+        id: 'jackson-2016-twins-iq',
+        text: 'Teenage twins who used cannabis lost ground on tests of knowledge, but no more than their twin who did not. Family background may explain the difference.',
+      },
+      {
+        id: 'meier-2012-iq',
+        text: 'People followed from birth to age 38 did worse on mental tests if they kept using cannabis, above all if they started as teenagers. Critics point to social background.',
+      },
+      {
+        id: 'wang-2021-chronic-pain',
+        text: 'In trials for chronic pain, short-term problems with thinking were slightly more common than with placebo.',
+      },
+    ],
+    lab: [
+      {
+        id: 'moore-2026-pinene-limonene-attention',
+        text: 'THC impaired attention in rats. Alpha-pinene made it worse at a high dose and eased some of it at lower ones.',
+      },
+      { id: 'lee-2017-pinene-memory-mice', text: 'Alpha-pinene helped mice with drug-induced memory loss find their way through a maze.' },
+    ],
+    gaps: [
+      { note: 'Whether any terpene protects memory over weeks or months.' },
+      { note: 'Whether cannabis helps or harms people with dementia. We hold no study of it.' },
+    ],
+    safety: [
+      {
+        text: 'In the long study, stopping did not fully restore the scores of people who had started as teenagers.',
+        cites: ['meier-2012-iq'],
+      },
+      { text: 'The twin study does not show that heavy teenage use is safe.', cites: ['jackson-2016-twins-iq'] },
+    ],
+    next: ['teenagers', 'driving', 'dependence'],
+  },
+  {
+    slug: 'driving',
+    name: 'driving',
+    answer: [
+      { text: 'THC makes people drive worse for hours.', cites: ['marcotte-2022-driving', 'arkell-2020-driving', 'mccartney-2021-impairment'] },
+      {
+        text: 'The odds of a crash were about a third higher after using cannabis, in the latest pooled figure.',
+        cites: ['rogeberg-2016-crash-risk'],
+      },
+    ],
+    people: [
+      {
+        id: 'suraev-2026-thc-cbd-sleep',
+        text: 'The day after a single dose of THC with CBD, simulated driving did not change.',
+      },
+      {
+        id: 'marcotte-2022-driving',
+        text: 'Smoking cannabis worsened simulated driving, whatever its THC content. It had mostly worn off by 4.5 hours.',
+      },
+      {
+        id: 'arkell-2020-driving',
+        text: 'In a real car, people weaved more 40 to 100 minutes after vaporizing THC. Adding CBD did not protect them.',
+      },
+      {
+        id: 'asbridge-2012-collision',
+        text: 'Driving soon after use went with about twice the odds of a crash. Other authors later reported errors in this analysis and got a lower figure.',
+      },
+      {
+        id: 'rogeberg-2016-crash-risk',
+        text: 'The odds of a crash were 1.36 times as high after using cannabis, later corrected to 1.32. Other differences between drivers may explain part of it.',
+      },
+      {
+        id: 'mccartney-2021-impairment',
+        text: 'A model predicts that most driving skills recover within about 5 hours of inhaling, and almost all within 7. It is an average, not a safe limit for any one person.',
+      },
+      {
+        id: 'solmi-2023-umbrella',
+        text: 'A review of many pooled analyses says that the evidence supports avoiding cannabis before driving.',
+      },
+      {
+        id: 'johnson-2023-myrcene-driving',
+        text: 'A capsule of myrcene alone worsened speed control, a borderline result, and attention in a simulator. It was a pilot in men only.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'How long edibles affect driving. Effects may last longer when THC is swallowed.', cites: ['mccartney-2021-impairment'] },
+      { text: 'How THC in the blood relates to driving. It did not predict who drove worse.', cites: ['marcotte-2022-driving'] },
+      { note: 'Whether the amounts of myrcene in cannabis flower affect driving.' },
+    ],
+    safety: [
+      {
+        text: 'Feeling ready is not a test. At 90 minutes, while still impaired, 69% of the people who had smoked THC said they would drive.',
+        cites: ['marcotte-2022-driving'],
+      },
+      {
+        text: 'No significant effect was seen on the road after 4 to 5 hours, but the study cannot prove that driving was safe then.',
+        cites: ['arkell-2020-driving'],
+      },
+    ],
+    next: ['memory', 'sleep'],
+  },
+  {
+    slug: 'pregnancy',
+    name: 'pregnancy',
+    answer: [
+      {
+        text: 'Cannabis use in pregnancy goes with higher odds of preterm birth, low birth weight and small babies.',
+        cites: ['lo-2025-pregnancy'],
+      },
+      { note: 'These studies compared people, they did not test anything on them. So they show a link, not a proven cause.' },
+    ],
+    people: [
+      {
+        id: 'lo-2025-pregnancy',
+        text: 'The odds were higher for preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty. The analysis adjusted for tobacco.',
+      },
+      {
+        id: 'solmi-2023-umbrella',
+        text: 'The evidence supports avoiding cannabis in pregnancy. In studies that allowed for other factors, the link with low birth weight was not significant.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'What CBD alone does in pregnancy.' },
+      { note: 'What cannabis does while breastfeeding.' },
+      { note: 'Whether any terpene matters. We hold no study of terpenes in pregnancy.' },
+    ],
+    safety: [
+      {
+        text: 'The odds of death around the time of birth were also higher (1.29), with low certainty.',
+        cites: ['lo-2025-pregnancy'],
+      },
+    ],
+    next: ['nausea', 'dependence'],
+  },
+  {
+    slug: 'psychosis',
+    name: 'psychosis',
+    answer: [
+      {
+        text: 'Daily use goes with about 3 times the odds of a first psychosis, and daily use of strong cannabis with nearly 5 times.',
+        cites: ['di-forti-2019-psychosis'],
+      },
+      { note: 'That is a strong link, not proof of a cause.' },
+    ],
+    people: [
+      {
+        id: 'wilson-2026-mental-health',
+        text: 'As a treatment, cannabinoids showed no significant benefit for psychotic disorders.',
+      },
+      {
+        id: 'di-forti-2019-psychosis',
+        text: 'People with a first psychosis were compared with people without one. The figures allow for tobacco and other drugs, but not for family history.',
+      },
+      { id: 'petrilli-2022-potency', text: 'Stronger cannabis was linked to more psychosis. Links do not prove cause.' },
+      {
+        id: 'hindley-2020-thc-symptoms',
+        text: 'One dose of THC caused temporary psychosis-like symptoms in healthy people. CBD caused none, and did not consistently soften the effects of THC.',
+      },
+      {
+        id: 'solmi-2023-umbrella',
+        text: 'The evidence supports avoiding cannabis for people prone to mental illness.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether any terpene changes the risk. We hold no study of it.' },
+      {
+        text: 'How much of the link is inherited. The largest comparison we hold did not allow for family history.',
+        cites: ['di-forti-2019-psychosis'],
+      },
+    ],
+    safety: [
+      {
+        text: 'The symptoms after one dose were short-lived. They are not a diagnosis of psychosis.',
+        cites: ['hindley-2020-thc-symptoms'],
+      },
+    ],
+    next: ['teenagers', 'anxiety', 'dependence'],
+  },
+  {
+    slug: 'dependence',
+    name: 'dependence',
+    answer: [
+      {
+        text: 'About 22% of people who use cannabis meet the criteria for a cannabis use disorder. The estimate is uncertain.',
+        cites: ['leung-2020-cud'],
+      },
+      { text: 'In a trial, easier access to medical cannabis led to more of it within 12 weeks.', cites: ['gilman-2022-card-trial'] },
+    ],
+    people: [
+      {
+        id: 'wilson-2026-mental-health',
+        text: 'Cannabinoids as a treatment gave different answers: low-certainty evidence of benefit for cannabis use disorder, none for opioid use disorder, and more craving in people with cocaine use disorder.',
+      },
+      {
+        id: 'gilman-2022-card-trial',
+        text: 'People who got a medical cannabis card right away developed more cannabis use disorder than people who waited, 17.1% against 8.6%. It was mostly mild.',
+      },
+      { id: 'petrilli-2022-potency', text: 'Stronger cannabis was linked to more cannabis use disorder.' },
+      {
+        id: 'leung-2020-cud',
+        text: 'About 13% of people who use cannabis meet the criteria for dependence. Among young people who use it weekly or daily, the risk is about 33%.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether any terpene makes cannabis more or less habit-forming.' },
+      { note: 'How dependence develops over years of medical use. The trial we hold ran for weeks.' },
+    ],
+    safety: [
+      { text: 'The risk of dependence among young people who use cannabis weekly or daily could lie anywhere from 22% to 44%.', cites: ['leung-2020-cud'] },
+    ],
+    next: ['teenagers', 'sleep', 'psychosis'],
+  },
+  {
+    slug: 'teenagers',
+    name: 'teenagers',
+    answer: [
+      {
+        text: 'Cannabis use in the teenage years goes with more depression and suicidal thoughts in young adulthood.',
+        cites: ['gobbi-2019-adolescent'],
+      },
+      {
+        text: 'Studies disagree on whether it lowers mental test scores, or whether family background explains the difference.',
+        cites: ['meier-2012-iq', 'jackson-2016-twins-iq'],
+      },
+    ],
+    people: [
+      {
+        id: 'jackson-2016-twins-iq',
+        text: 'Twins who used cannabis lost ground on tests of knowledge, but no more than their twin who did not use it.',
+      },
+      {
+        id: 'gobbi-2019-adolescent',
+        text: 'The odds were higher for depression (1.37), suicidal thoughts (1.50) and suicide attempts (3.46). Other causes cannot be ruled out.',
+      },
+      {
+        id: 'meier-2012-iq',
+        text: 'The decline in test scores was concentrated in people who started as teenagers. Critics say that social background explains it.',
+      },
+      {
+        id: 'leung-2020-cud',
+        text: 'Among young people who use cannabis weekly or daily, the risk of dependence is about 33%.',
+      },
+      { id: 'solmi-2023-umbrella', text: 'The evidence supports avoiding cannabis in adolescence. Most links in this review rest on weak evidence.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'What terpenes do in young people. We hold no study of it.' },
+      {
+        text: 'What today’s stronger cannabis does. Older studies may understate its effect.',
+        cites: ['solmi-2023-umbrella'],
+      },
+    ],
+    safety: [
+      { text: 'The twin study may have missed a small effect, and it does not show that heavy teenage use is safe.', cites: ['jackson-2016-twins-iq'] },
+    ],
+    next: ['depression', 'psychosis', 'memory'],
+  },
+  {
+    slug: 'inflammation',
+    name: 'inflammation',
+    answer: [
+      {
+        text: 'Several terpenes calm inflammation in animals and cells.',
+        cites: ['fernandes-2007-humulene', 'gertsch-2008-bcp-cb2', 'mcdougall-2022-myrcene-arthritis'],
+      },
+      {
+        text: 'In people, eucalyptol helped in two lung diseases. Those trials did not involve cannabis.',
+        cites: ['worth-2009-cineole-copd', 'juergens-2003-cineole-asthma'],
+      },
+    ],
+    people: [
+      {
+        id: 'ricci-2022-geraniol-ibs',
+        text: 'Inflammatory markers in the blood did not differ between a geraniol supplement and placebo.',
+      },
+      {
+        id: 'shim-2019-bcp-hpylori',
+        text: 'One marker of inflammation improved in people taking beta-caryophyllene. It is not clear whether it improved more than with placebo.',
+      },
+      {
+        id: 'worth-2009-cineole-copd',
+        text: 'Eucalyptol on top of normal treatment meant fewer flare-ups of COPD, in 28.2% of people against 45.5%. Lung function did not differ significantly.',
+      },
+      {
+        id: 'juergens-2003-cineole-asthma',
+        text: 'People with severe asthma could cut their steroid tablets by 36% with eucalyptol, against 7% with placebo. It was a small trial.',
+      },
+    ],
+    lab: [
+      { id: 'fernandes-2007-humulene', text: 'Humulene and beta-caryophyllene reduced swelling in mice and rats.' },
+      { id: 'klauke-2014-bcp-pain', text: 'Beta-caryophyllene by mouth eased inflammatory pain in mice, through the CB2 receptor.' },
+      {
+        id: 'surendran-2021-myrcene-review',
+        text: 'A review of myrcene found anti-inflammatory effects in animals and cells, but human evidence is lacking.',
+      },
+      { id: 'mcdougall-2022-myrcene-arthritis', text: 'Myrcene reduced inflammation in the knees of rats. Repeated doses did not change the joint damage.' },
+      { id: 'gertsch-2008-bcp-cb2', text: 'Beta-caryophyllene worked through the CB2 receptor. Later studies found only a weak link to it.' },
+      { id: 'schepetkin-2022-farnesene-neutrophils', text: 'Farnesene made human immune cells react less in the lab.' },
+      {
+        id: 'eddin-2022-bisabolol-review',
+        text: 'A review reports anti-inflammatory effects of bisabolol in cells and animals. The few trials in people used mixtures.',
+      },
+      { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles found no clinical study of humulene.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis or CBD eases an inflammatory disease in people. We hold no trial of it.' },
+      { note: 'Whether the amounts of terpenes in cannabis are enough to do anything to inflammation.' },
+    ],
+    safety: [
+      {
+        text: 'Oxidized limonene and linalool are themselves a cause of skin allergy: 5.0% and 5.9% of dermatology patients reacted to them.',
+        cites: ['audrain-2014-oxidized-terpenes-allergy'],
+      },
+      { text: 'The asthma trial is no reason to change asthma medicine without a doctor.', cites: ['juergens-2003-cineole-asthma'] },
+    ],
+    next: ['pain', 'cancer'],
+  },
+  {
+    slug: 'cancer',
+    name: 'cancer',
+    answer: [
+      { note: 'No study in our library shows that cannabis or a terpene treats cancer in people.' },
+      {
+        text: 'Cells dying in a dish are a long way from a treatment. Healthy lung cells were not much hardier than the cancer cells.',
+        cites: ['yang-2016-guaiol-lung-cells'],
+      },
+    ],
+    people: [
+      {
+        id: 'miller-2013-limonene-breast',
+        text: 'Limonene taken before breast surgery built up in breast tissue. There was no placebo group, and nobody measured whether anyone did better.',
+      },
+    ],
+    lab: [
+      {
+        id: 'yang-2016-guaiol-lung-cells',
+        text: 'Guaiol killed lung cancer cells in a dish and slowed implanted tumours in mice. This is not evidence that it treats cancer.',
+      },
+      {
+        id: 'ntp-2026-alpha-pinene-tr606',
+        text: 'Rats and mice that breathed alpha-pinene for 2 years developed tumours.',
+      },
+      {
+        id: 'ntp-2010-myrcene-tr557',
+        text: 'High doses of myrcene for 2 years caused kidney tumours in male rats and liver tumours in male mice.',
+      },
+      {
+        id: 'ntp-1990-limonene-tr347',
+        text: 'Limonene caused kidney tumours in male rats, but no cancer in female rats or in mice. The cause is linked to a protein specific to male rats.',
+      },
+    ],
+    gaps: [
+      { note: 'Whether cannabis or any part of it shrinks a tumour in a person. We hold no trial of it.' },
+      { note: 'Whether the tumours seen in rats and mice say anything about using cannabis.' },
+    ],
+    safety: [
+      { text: 'While taking limonene, 28% of the women had diarrhoea, and three stopped because of side effects.', cites: ['miller-2013-limonene-breast'] },
+    ],
+    next: ['nausea', 'pain', 'other-medicines'],
+  },
+  {
+    slug: 'other-medicines',
+    name: 'other medicines',
+    answer: [
+      {
+        text: 'THC, CBD and cannabis can interact with medicines where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus.',
+        cites: ['nachnani-2024-interactions'],
+      },
+      {
+        text: 'Most of that comes from case reports, so a medicine missing from the list is not proven safe.',
+        cites: ['nachnani-2024-interactions'],
+      },
+    ],
+    people: [
+      {
+        id: 'nachnani-2024-interactions',
+        text: 'In the seven cases with warfarin, five people needed a new dose and two had side effects.',
+      },
+      {
+        id: 'florian-2025-cbd-liver',
+        text: 'CBD raised liver enzymes above three times the normal limit in 8 of 151 healthy adults. Seven met the trial’s rule for stopping the medicine.',
+      },
+      {
+        id: 'devinsky-2017-dravet',
+        text: 'Children and young adults with epilepsy who took CBD had raised liver enzymes more often, and more sleepiness.',
+      },
+      {
+        id: 'cogan-2026-entourage-clinical',
+        text: 'CBD taken by mouth tended to raise the level of THC in the blood, and sometimes made its effects worse.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'How most common medicines mix with cannabis. What we hold is largely case reports.', cites: ['nachnani-2024-interactions'] },
+      { note: 'Whether terpenes interact with medicines.' },
+    ],
+    safety: [
+      { text: 'The absence of a medicine from the list does not make the combination safe.', cites: ['nachnani-2024-interactions'] },
+    ],
+    next: ['epilepsy', 'pain', 'nausea'],
+  },
+]
+
+export const topicPage = (slug: string): TopicPage | undefined => TOPIC_PAGES.find((page) => page.slug === slug)
+export const topicHref = (slug: string): string => `/research/about/${slug}`
+export const isCited = (line: Line): line is Cited => 'text' in line

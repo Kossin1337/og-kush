@@ -3,7 +3,8 @@ import { DEFAULT_STRAIN, type SlimLineage, type SlimProfile } from '@/components
 import { lineage, strains, terpenes } from '@/lib/data'
 import { erasByStrain, groupEras, type TimelineEvent } from '@/lib/eras'
 import { plainName } from '@/lib/genealogy'
-import { measurement, terpeneWeights } from '@/lib/strainTerpenes'
+import { leadOf } from '@/lib/strainChoices'
+import { measurement } from '@/lib/strainTerpenes'
 import { project } from '@/lib/worldMap'
 import { detailOf } from './detail'
 
@@ -14,23 +15,19 @@ export const eras = groupEras(timeline)
 const eraOf = erasByStrain(lineage.nodes, eras)
 const strainOf = new Map(strains.map((strain) => [strain.id, strain]))
 
-const leadOf = (id: string) => {
-  const strain = strainOf.get(id)
-  return (strain && terpeneWeights(strain)?.weights[0]?.id) ?? null
-}
-
 /** The browser needs every name, place and link, but only one story at a time. */
 export const slim: SlimLineage = {
   nodes: lineage.nodes.map(({ id, name, kind, confidence, era, origin }) => ({
     id,
     name: plainName(name),
+    aliases: strainOf.get(id)?.aliases ?? [],
     kind,
     confidence,
     era,
     place: origin?.place ?? null,
     country: origin?.country ?? null,
     eras: eraOf.get(id) ?? [],
-    lead: leadOf(id),
+    lead: strainOf.has(id) ? leadOf(strainOf.get(id)!) : null,
   })),
   edges: lineage.edges.map(({ parent, child, confidence }) => ({ parent, child, confidence })),
 }

@@ -1,0 +1,169 @@
+import { seedAt } from '../bloom'
+import { ORDER, SHEET, type View, type World } from './world'
+
+/** Draws all seeds of a world. One draw call, so tens of thousands of people stay smooth. */
+export interface Painter {
+  /**
+   * `split`: how far down the dark ground begins, in CSS pixels. Above it the seeds are dark. `lit`: how brightly each
+   * head shines. `open`: 0 to 1, the heads opening from their middles.
+   */
+  draw: (view: View, split: number, lit: number[], open: number) => void
+  resize: () => void
+  dispose: () => void
+}
+
+const MAX_HEADS = 16
+
+const VERTEX = `#version 300 es
+layout(location=0) in vec2 corner;
+layout(location=1) in vec2 spot;
+layout(location=2) in vec4 kind; // head, result, sheet, place from the middle outwards
+uniform vec3 view; // middle, and pixels per seed
+uniform vec2 canvas;
+uniform vec3 heads[${MAX_HEADS}]; // middle and brightness
+uniform float open;
+out vec2 at;
+out float light;
+flat out vec2 shape;
+flat out float size;
+void main() {
+  vec3 head = heads[int(kind.x + .5)];
+  float grown = smoothstep(0., 1., clamp(open * 1.7 - kind.w * .7, 0., 1.));
+  float wide = view.z * (kind.z > .5 ? ${SHEET.toFixed(1)} : 1.) * grown;
+  vec2 place = (head.xy + spot * mix(.35, 1., grown) - view.xy) * view.z;
+  // Never thinner than a pixel and a half: someone far away turns paler, but stays.
+  size = max(wide, 1.5);
+  light = head.z * min(1., wide / size) * grown;
+  float reach = size * .5 + 1.;
+  at = corner * reach / (size * .5);
+  shape = kind.yz;
+  gl_Position = vec4((place + corner * reach) / (canvas * .5) * vec2(1., -1.), 0., 1.);
+}`
+
+/** The shapes of ResultMark: ring, half disc, disc, square, triangle. Sheets carry the same signs. */
+const FRAGMENT = `#version 300 es
+precision highp float;
+in vec2 at;
+in float light;
+flat in vec2 shape;
+flat in float size;
+uniform float split;
+out vec4 color;
+float box(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
+}
+float triangle(vec2 p, float r) {
+  const float k = 1.7320508;
+  p = vec2(abs(p.x) - r, -p.y + r / k);
+  if (p.x + k * p.y > 0.) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.;
+  p.x -= clamp(p.x, -2. * r, 0.);
+  return -length(p) * sign(p.y);
+}
+void main() {
+  int result = int(shape.x + .5);
+  bool sheet = shape.y > .5;
+  // A seed too small to show its shape fills its place, so a large head stays bright.
+  float body = sheet ? box(at, vec2(.6, .78), .12) : length(at) - mix(1.15, .83, smoothstep(1.5, 4., size));
+  float line = sheet ? .14 : .32;
+  float d = body;
+  if (size > 3.) {
+    if (result == 0) d = max(body, -(body + line));
+    if (result == 1) d = min(max(body, -(body + line * .72)), max(body, -at.x));
+    if (result == 3 && !sheet) d = box(at, vec2(.68), .18);
+    if (result == 4) d = sheet ? max(body, -(triangle(at + vec2(0., -.06), .3) - .04)) : triangle(at + vec2(0., -.12), .7) - .1;
+  }
+  float soft = 1. / size;
+  float ink = 1. - smoothstep(-soft, soft, d);
+  vec3 glowing = result == 2 ? vec3(.345, .902, .31) : result == 4 ? vec3(1., .541, .31) : vec3(.969, .988, .949);
+  vec3 tone = gl_FragCoord.y > split ? vec3(.024, .188, .102) : glowing;
+  float a = ink * light;
+  color = vec4(tone * a, a);
+}`
+
+/** Null where the browser has no WebGL 2. The page then shows one circle per study instead. */
+export function createPainter(canvas: HTMLCanvasElement, world: World): Painter | null {
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true })
+  if (!gl || world.heads.length > MAX_HEADS) return null
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return null
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  gl.useProgram(program)
+
+  const total = world.heads.reduce((sum, { count }) => sum + count, 0)
+  const seeds = new Float32Array(total * 6)
+  let at = 0
+  world.heads.forEach(({ count, sheets, result }, head) => {
+    const grow = sheets ? SHEET : 1
+    for (let index = 0; index < count; index++) {
+      const [x, y] = seedAt(index)
+      seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count)], at)
+      at += 6
+    }
+  })
+
+  const array = gl.createVertexArray()
+  gl.bindVertexArray(array)
+  const corners = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, corners)
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0)
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+  const marks = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, marks)
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW)
+  for (const [place, size, offset] of [
+    [1, 2, 0],
+    [2, 4, 8],
+  ] as const) {
+    gl.enableVertexAttribArray(place)
+    gl.vertexAttribPointer(place, size, gl.FLOAT, false, 24, offset)
+    gl.vertexAttribDivisor(place, 1)
+  }
+  gl.enable(gl.BLEND)
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+
+  const uniform = (name: string) => gl.getUniformLocation(program, name)
+  const [view, size, heads, opened, ground] = ['view', 'canvas', 'heads', 'open', 'split'].map(uniform)
+  let ratio = 1
+
+  return {
+    resize() {
+      ratio = Math.min(2, window.devicePixelRatio || 1)
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio))
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio))
+      gl.viewport(0, 0, canvas.width, canvas.height)
+    },
+    draw(camera, split, lit, open) {
+      const { width, height } = canvas
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniform3f(view!, camera.x, camera.y, Math.min(width, height) / camera.across)
+      gl.uniform2f(size!, width, height)
+      gl.uniform1f(opened!, open)
+      gl.uniform1f(ground!, height - split * ratio)
+      gl.uniform3fv(
+        heads!,
+        world.heads.flatMap(({ x, y }, index) => [x, y, lit[index] ?? 1]),
+      )
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, total)
+    },
+    dispose() {
+      gl.deleteBuffer(corners)
+      gl.deleteBuffer(marks)
+      gl.deleteVertexArray(array)
+      gl.deleteProgram(program)
+    },
+  }
+}

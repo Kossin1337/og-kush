@@ -2,7 +2,7 @@
 
 import { animate, AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import SourceList from '@/components/SourceList'
 import type { TimelineEra, TimelineEvent } from '@/lib/eras'
 import { shortName } from '@/lib/genealogy'
@@ -45,7 +45,14 @@ interface Step {
 /** The part of the drawing that holds land. */
 const WORLD: Box = { x: 68, y: 0, width: 845, height: 445 }
 const FIRST_SIZE: Size = { width: 1440, height: 900 }
-const WIDE = 768
+/** When the text stands beside the map. Same rule as in the stylesheet. */
+const WIDE = '(min-width: 68rem), (min-width: 48rem) and (orientation: landscape)'
+
+const onWide = (changed: () => void) => {
+  const media = window.matchMedia(WIDE)
+  media.addEventListener('change', changed)
+  return () => media.removeEventListener('change', changed)
+}
 /** Kept free at the right edge for the era rail. */
 const RAIL = 76
 const NAME_SIZE = 14.5
@@ -55,8 +62,8 @@ const cardEdge = (width: number) => Math.min(width * 0.44, 640)
 type Scene = 'opening' | 'era' | 'event'
 
 /** The part of the stage the text does not cover. */
-function openFrame({ width, height }: Size, scene: Scene): Box {
-  if (width < WIDE) return { x: 26, y: scene === 'opening' ? 20 : 48, width: width - 52, height: height - (scene === 'opening' ? 40 : 84) }
+function openFrame({ width, height }: Size, scene: Scene, narrow: boolean): Box {
+  if (narrow) return { x: 26, y: scene === 'opening' ? 20 : 48, width: width - 52, height: height - (scene === 'opening' ? 40 : 84) }
   if (scene === 'opening') return { x: width * 0.08, y: height * 0.31, width: width * 0.92, height: height * 0.73 }
   if (scene === 'era') return { x: width * 0.34, y: height * 0.1, width: width * 0.66 - RAIL - 30, height: height * 0.72 }
   const left = cardEdge(width)
@@ -76,7 +83,7 @@ const longestLine = (text: string) => {
   return Math.min(...words.map((_, i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length)))
 }
 
-const FIRST_VIEW = fit(WORLD, openFrame(FIRST_SIZE, 'opening'), 10)
+const FIRST_VIEW = fit(WORLD, openFrame(FIRST_SIZE, 'opening', false), 10)
 /** Drawn by the server; from then on the effect below moves the map. */
 const FIRST_TRANSFORM = `translate(${FIRST_VIEW.x} ${FIRST_VIEW.y}) scale(${FIRST_VIEW.k})`
 
@@ -95,7 +102,8 @@ export default function Journey({ eras, lineage, points, places, region, childre
   const view = useRef<View | null>(null)
   const measured = useSize(stage)
   const size = measured ?? FIRST_SIZE
-  const narrow = size.width < WIDE
+  const narrow = !useSyncExternalStore(onWide, () => window.matchMedia(WIDE).matches, () => true)
+  const phone = size.width < 768
 
   // The lamp goes out as the reader leaves the title, and the routes are what still glows.
   const { scrollY } = useScroll()
@@ -185,7 +193,7 @@ export default function Journey({ eras, lineage, points, places, region, childre
   const inRegion = event?.id === REGION_EVENT.event
   const regionEnds = inRegion ? [region, { x: region.x + region.width, y: region.y + region.height }] : []
   const focus = [...regionEnds, ...(place ? [place] : []), ...here, ...eraPlaces, ...routes.flatMap(({ from, to }) => [from, to])]
-  const open = openFrame(size, sceneName)
+  const open = openFrame(size, sceneName, narrow)
   // An era keeps its continent in view; an event goes closer.
   const closest = event ? size.height / (narrow ? 130 : 260) : fit(WORLD, open, 10).k * 1.8
   const target = fit(boxAround(focus) ?? WORLD, open, closest)
@@ -209,9 +217,9 @@ export default function Journey({ eras, lineage, points, places, region, childre
   // What grows on the map at an event: the strains it names, their parents a size smaller, and the name of the place.
   const behind = event ? [...new Set(routes.map(({ edge }) => edge.parent))].filter((id) => !event.strainIds.includes(id)) : []
   // A small map has room for about four.
-  const parentIds = size.width < 1088 && here.length + behind.length > 4 ? [] : behind
+  const parentIds = (phone || (!narrow && size.width < 1088)) && here.length + behind.length > 4 ? [] : behind
   const onScreen = ({ x, y }: MapPoint) => ({ x: x * target.k + target.x, y: y * target.k + target.y })
-  const sizes = narrow ? { main: 60, parent: 44 } : size.width < 1088 ? { main: here.length > 3 ? 62 : 80, parent: 54 } : { main: here.length < 3 ? 132 : 104, parent: 72 }
+  const sizes = phone ? { main: 60, parent: 44 } : size.width < 1088 ? { main: here.length > 3 ? 62 : 80, parent: 54 } : { main: here.length < 3 ? 132 : 104, parent: 72 }
   const plant = (id: string, main: boolean) => {
     const point = pointOf.get(id)
     if (!point) return []
@@ -231,7 +239,8 @@ export default function Journey({ eras, lineage, points, places, region, childre
   // The date lies over the top of the map, on one line or two.
   const dateText = event ? headline(event.yearLabel) : ''
   const twoLines = longestLine(dateText) < dateText.length
-  const dateRoom = narrow ? (twoLines ? 96 : 58) : size.height * (twoLines ? 0.33 : 0.23)
+  const dateSize = Math.min(60, Math.max(40, size.width * 0.06))
+  const dateRoom = narrow ? dateSize * (twoLines ? 1.84 : 0.92) + 21 : size.height * (twoLines ? 0.33 : 0.23)
   const grown = growSprouts(sprouts, {
     x: narrow ? 6 : cardEdge(size.width) + 24,
     y: dateRoom,

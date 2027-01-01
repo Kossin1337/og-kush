@@ -14,6 +14,8 @@ interface Props {
   /** Trials told one at a time, in this order. */
   featured: string[]
   papers: number
+  /** The pages that answer one question each. */
+  topics: { href: string; name: string }[]
 }
 
 /** The same condition as the `pinned` mixin. Otherwise the trials simply follow each other, as drawings. */
@@ -50,7 +52,7 @@ function People({ trial, widest }: { trial: Trial; widest?: number }) {
 }
 
 /** Everyone who took part in the human trials, one mark each: first as a number, then trial by trial, then all at once. */
-export default function Crowd({ trials, featured, papers }: Props) {
+export default function Crowd({ trials, featured, papers, topics }: Props) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -216,7 +218,19 @@ export default function Crowd({ trials, featured, papers }: Props) {
             The shape is the result of the whole trial, not of each person. An effect can be good or bad, and one trial is
             never the last word.
           </p>
-          <Link href="/research">Browse all {papers} papers</Link>
+          <Link className={styles.all} href="/research">
+            Browse all {papers} papers
+          </Link>
+          <div className={styles.topics}>
+            <h3>What do we know about…</h3>
+            <ul>
+              {topics.map(({ href, name }) => (
+                <li key={href}>
+                  <Link href={href}>{name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

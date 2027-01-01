@@ -65,6 +65,11 @@
   }
 }
 
+// While a name is typed, its answers matter more than other ways in. Those step aside, and the field stays where it is.
+.stage[data-searching] :is(.smells, .kinds, .leads):not([data-used]) {
+  display: none;
+}
+
 .ask {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -309,6 +314,19 @@
     font-size: 1em;
     font-variant-numeric: tabular-nums;
   }
+
+  // "Pinene" with "type not stated" on a second line.
+  i {
+    display: block;
+    font-size: 0.78rem;
+    font-style: normal;
+    line-height: 1.1;
+  }
+
+  span {
+    line-height: 1.1;
+    text-align: left;
+  }
 }
 
 .toolbar {
@@ -329,6 +347,13 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
+
+    // The title right above already says what is counted.
+    > span {
+      @media (max-width: 30rem) {
+        @include hidden-text;
+      }
+    }
   }
 
   strong {
@@ -350,6 +375,10 @@
 
   min-height: 2.75rem;
   padding: 0 1.2rem;
+
+  @media (max-width: 30rem) {
+    padding: 0 0.85rem;
+  }
 
   &[aria-expanded='true'] {
     background: $leaf;
@@ -443,6 +472,26 @@
 
   @include from($bp-lg) {
     select {
+      width: 7rem;
+      padding-right: 1.6rem;
+      padding-left: 0.9rem;
+    }
+
+    span {
+      left: 0.9rem;
+    }
+
+    &::after {
+      right: 0.9rem;
+    }
+
+    &:last-child select {
+      width: 9.5rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    select {
       width: 7.6rem;
     }
 
@@ -471,6 +520,8 @@
 }
 
 .clear {
+  gap: 0.3em;
+
   @media (max-width: ($bp-md - 0.01rem)) {
     order: 4;
 
@@ -478,6 +529,20 @@
     .choices:not([data-open]) ~ & {
       display: none;
     }
+  }
+}
+
+// One line for the whole toolbar, also on a small laptop with every filter in use.
+@media (min-width: $bp-lg) and (max-width: 79.99rem) {
+  .clear span,
+  .views a span {
+    @include hidden-text;
+  }
+
+  .toolbar .views a {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
   }
 }
 
@@ -763,7 +828,7 @@
       grid-template: 'group name bar lead pick' auto / 2.25rem 13rem minmax(0, 1fr) 13rem 2.75rem;
       column-gap: 1.25rem;
       min-height: 2.75rem;
-      padding-block: 0;
+      padding-block: 0.2rem;
 
       > div,
       > p {
@@ -850,7 +915,7 @@
 // Terpene names need more room than letters, so they get their own line.
 .list[data-sort='lead'] li[data-first] {
   @include from($bp-md) {
-    grid-template-rows: auto 2.75rem;
+    grid-template-rows: auto minmax(2.75rem, auto);
     grid-template-areas: 'group group group group group group' '. name bar lead type pick';
 
     &:not(:first-child) .group {

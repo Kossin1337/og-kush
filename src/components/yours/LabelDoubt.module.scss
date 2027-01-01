@@ -1,0 +1,56 @@
+@use '../../styles/tokens' as *;
+
+.doubt {
+  display: grid;
+  gap: 2rem 3rem;
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  background: $mist;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .lead {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  article {
+    strong {
+      display: block;
+      font-family: var(--font-display), serif;
+      font-size: clamp(5rem, 13vw, 12rem);
+      font-weight: 900;
+      font-variation-settings: 'SOFT' 100;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+    }
+
+    p {
+      max-width: 48ch;
+      margin: 1rem 0 0.75rem;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+  }
+
+  article .limits {
+    margin-top: 0;
+    font-size: 0.95rem;
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+
+    .lead {
+      align-self: end;
+    }
+  }
+}

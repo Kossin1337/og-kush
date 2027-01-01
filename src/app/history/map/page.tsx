@@ -19,7 +19,11 @@ export default async function StrainMapPage({ searchParams }: Props) {
   return (
     <StrainMap lineage={slim} firstDetail={firstDetail} eras={eras.map(({ id, name }) => ({ id, name }))} points={points}>
       <div>
-        <h1>Every strain on the map</h1>
+        <h1>{points.length} strains with a known home</h1>
+        <p>
+          Where the other {slim.nodes.length - points.length} began, we could not find out. They are{' '}
+          <a href="#not-on-the-map">listed below the map</a>.
+        </p>
       </div>
     </StrainMap>
   )

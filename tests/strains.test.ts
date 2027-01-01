@@ -1,5 +1,8 @@
 import { buildComparison } from '@/app/compare/model'
-import { distinctCaveats, otherNames, studyCount } from '@/components/strains/facts'
+import { distinctCaveats, otherNames, shortName, testedInPeople } from '@/components/strains/facts'
+import { sharedTop } from '@/components/strains/shared'
+import { buildGalaxy } from '@/lib/galaxy'
+import { evidenceOf, UNCHECKED } from '@/lib/strainEvidence'
 import { joinBlooms } from '@/components/strains/petals/joint'
 import { barPose, createPose } from '@/components/strains/petals/pose'
 import { buildTerpeneCells, CELLS, isSesquiterpene } from '@/components/three/terpeneMapping'
@@ -303,9 +306,37 @@ describe('facts in words', () => {
     expect(otherNames({ name: 'ACDC', aliases: ['AC/DC'] })).toEqual([])
     expect(otherNames({ name: 'Sour Diesel', aliases: ['Sour D'] })).toEqual(['Sour D'])
   })
-  it('counts studies in plain words', () => {
-    expect(studyCount('rct', 1)).toBe('1 human trial')
-    expect(studyCount('animal', 4)).toBe('4 animal studies')
+  it('uses the short name after the title', () => {
+    expect(shortName('MAC (Miracle Alien Cookies)')).toBe('MAC')
+    expect(shortName('Sour Diesel')).toBe('Sour Diesel')
+  })
+  it('says whether a terpene was studied in people, alone or in a mixture', () => {
+    const by = (id: string) => testedInPeople(terpenes.find((terpene) => terpene.id === id)!)
+    expect([by('limonene'), by('camphene'), by('humulene')]).toEqual(['itself', 'mixture', 'none'])
+  })
+  it('never tells visitors what we did or did not see in a source', () => {
+    for (const { notes } of strains) {
+      for (const sentence of distinctCaveats(caveats(notes))) expect(sentence).not.toMatch(/\bseen\b|could not see|could read/)
+    }
+  })
+  it('marks every result that was never checked at the source, and every single sample', () => {
+    for (const strain of strains) {
+      const weak = evidenceOf(strain).filter((note) => note.weak).map(({ text }) => text)
+      const status = strain.terpeneProfile?.verification ?? strain.dominantSources?.[0]?.verification
+      expect(weak.includes(UNCHECKED), strain.id).toBe(status === 'search-snippet')
+      if (strain.terpeneProfile?.n === 1) expect(weak.some((text) => text.startsWith('1 ')), strain.id).toBe(true)
+    }
+  })
+  it('lists the same strains as the galaxy when there is no score', () => {
+    const { strains: placed } = buildGalaxy(strains, terpenes)
+    for (const { id, near } of placed) {
+      const strain = strains.find((entry) => entry.id === id)!
+      if (near.some(({ score }) => score !== null)) continue
+      const own = sharedTop(strain, strains)
+      expect(own.map((entry) => [entry.strain.id, entry.label]), id).toEqual(
+        near.slice(0, own.length).map(({ index, label }) => [placed[index]!.id, label]),
+      )
+    }
   })
   it('gives every warning once', () => {
     const kept = distinctCaveats([

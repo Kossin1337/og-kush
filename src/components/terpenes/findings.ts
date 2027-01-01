@@ -1,18 +1,20 @@
 import { EVIDENCE_ORDER } from '@/lib/data'
 import { type LibraryPaper, type Subject, subjectOf, SUBJECTS, toLibraryEntry } from '@/lib/paperFilters'
-import type { ClaimOutcome, EvidenceLevel, Terpene } from '@/lib/types'
+import { type PaperResult, RESULT_LABEL } from '@/lib/paperResult'
+import type { EvidenceLevel, Terpene } from '@/lib/types'
 
-/**
- * `safety` = harm or a sign of it, `null` = looked for an effect and found none, `mixed` = results conflict,
- * `measured` = described without testing an effect, `untested` = no study to report.
- */
-export type Outcome = ClaimOutcome | 'measured' | 'untested'
+/** A paper's verdict, or `untested` when a claim only says that studies are missing. */
+export type Outcome = PaperResult | 'untested'
+
+export const OUTCOME_LABEL: Record<Outcome, string> = { ...RESULT_LABEL, untested: 'No study to report' }
 
 export interface Finding {
   text: string
   level: EvidenceLevel
   subject: Subject
   outcome: Outcome
+  /** The one outcome this verdict is about, when the paper as a whole got another. */
+  about?: string
   mixture: boolean
   papers: LibraryPaper[]
 }
@@ -36,13 +38,15 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
  * by a claim yet, so nothing in the library stays hidden. Closest to people first.
  */
 export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[] {
-  const claims = terpene.evidence.map(({ claim, evidenceLevel, paperIds, outcome, mixture }): Finding => {
+  const claims = terpene.evidence.map(({ claim, evidenceLevel, paperIds, outcome, about, mixture }): Finding => {
     const cited = paperIds.flatMap((id) => papers.find((paper) => paper.id === id) ?? [])
     return {
       text: capital(withoutMarker(claim)),
       level: evidenceLevel,
       subject: claimSubject(evidenceLevel, cited),
-      outcome: outcome ?? 'untested',
+      // One paper has one verdict everywhere. Only a claim that names another outcome may differ from it.
+      outcome: outcome === null ? 'untested' : cited.length === 1 && !about ? toLibraryEntry(cited[0]!).result : outcome,
+      about,
       mixture: mixture ?? false,
       papers: cited,
     }

@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest'
+import { papers } from '@/lib/data'
+import { subjectOf } from '@/lib/paperFilters'
+import { ADDED_UP, isCited, TOOK_PART, TOPIC_PAGES } from '@/lib/topicPages'
+
+const known = new Map(papers.map((paper) => [paper.id, paper]))
+const entryText = (id: string) => {
+  const paper = known.get(id)
+  return `${paper?.title} ${paper?.finding} ${paper?.limitations} ${paper?.year}`
+}
+const digits = (text: string) => text.replace(/(\d),(\d)/g, '$1$2').match(/\d+(?:\.\d+)?/g) ?? []
+const WORDS: Record<string, string> = { three: '3', five: '5', seven: '7' }
+
+describe.each(TOPIC_PAGES.map((page) => [page.slug, page] as const))('topic %s', (slug, page) => {
+  const studies = [...page.people, ...page.lab]
+  const cited = [...page.answer, ...page.gaps, ...page.safety].filter(isCited)
+
+  it('names papers in the library, each once per list', () => {
+    const ids = [...studies.map(({ id }) => id), ...cited.flatMap(({ cites }) => cites)]
+    expect(ids.filter((id) => !known.has(id))).toEqual([])
+    expect(new Set(studies.map(({ id }) => id)).size).toBe(studies.length)
+    expect(studies.length).toBeGreaterThanOrEqual(2)
+  })
+  it('keeps people apart from animals and cells', () => {
+    expect(page.people.filter(({ id }) => subjectOf(known.get(id)!) !== 'people').map(({ id }) => id)).toEqual([])
+    expect(page.lab.filter(({ id }) => subjectOf(known.get(id)!) === 'people').map(({ id }) => id)).toEqual([])
+  })
+  it('repeats only numbers that stand in the papers', () => {
+    const lines = [...studies.map(({ id, text }) => ({ text, cites: [id] })), ...cited]
+    const wrong = lines.flatMap(({ text, cites }) => {
+      const have = new Set(digits(cites.map(entryText).join(' ')))
+      return digits(text)
+        .filter((number) => !have.has(number))
+        .map((number) => `${number} in "${text}"`)
+    })
+    expect(wrong).toEqual([])
+  })
+  it('has no numbers in notes without a source', () => {
+    expect([...page.answer, ...page.gaps].flatMap((line) => (!isCited(line) && /\d/.test(line.note) ? line.note : []))).toEqual([])
+  })
+  it('gives no advice, no dose to take and no strain', () => {
+    const text = [...studies.map((study) => study.text), ...cited.map((line) => line.text)].join(' ')
+    expect(text).not.toMatch(/\b(you should|try |we recommend|best strain|indica|sativa)\b/i)
+  })
+  it('leads to other topics', () => {
+    expect(page.next.filter((next) => next === slug || !TOPIC_PAGES.some((other) => other.slug === next))).toEqual([])
+  })
+})
+
+describe('participants', () => {
+  it('has a number for every study in people it can, and only for those', () => {
+    const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
+    expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
+    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['leung-2020-cud'])
+  })
+  it('takes them from the entry', () => {
+    const wrong = Object.entries(TOOK_PART).flatMap(([id, { count }]) => {
+      const text = entryText(id)
+      const have = new Set([...digits(text), ...Object.entries(WORDS).flatMap(([word, number]) => (text.toLowerCase().includes(word) ? number : []))])
+      const parts = ADDED_UP[id] ?? [count]
+      return parts.reduce((sum, part) => sum + part, 0) === count && parts.every((part) => have.has(String(part))) ? [] : [`${id}: ${count}`]
+    })
+    expect(wrong).toEqual([])
+  })
+})
+
+/** Tagged with the topic, but the entry holds no result on it. */
+const LEFT_OUT: Record<string, string> = {
+  'ikei-2016-pinene-hrv': 'measured the heart, not anxiety',
+  'mccartney-2021-impairment': 'the entry gives driving skills, not memory',
+  'lavigne-2021-cannabimimetic': 'the entry does not give pain on its own',
+  'andre-2024-entourage-review': 'about the entourage effect, the entry gives no result on pain',
+}
+
+it('leaves out no paper that the library files under the same topic', () => {
+  const missing = TOPIC_PAGES.flatMap(({ slug, people, lab }) =>
+    papers
+      .filter((paper) => paper.topics?.includes(slug as never) && !LEFT_OUT[paper.id])
+      .filter(({ id }) => ![...people, ...lab].some((study) => study.id === id))
+      .map(({ id }) => `${slug}: ${id}`),
+  )
+  expect(missing).toEqual([])
+})

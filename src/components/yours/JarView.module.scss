@@ -1,0 +1,36 @@
+@use '../../styles/tokens' as *;
+
+.make {
+  @include stage(50%, 14rem, 30rem 24rem);
+  position: relative;
+
+  @include from($bp-lg) {
+    @include stage(30%, 52%, 42% 66%);
+    background-attachment: scroll;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(28rem, 38%);
+  }
+}
+
+/* The bloom stays in view while the amounts below or beside it change. */
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: clamp(20rem, 47svh, 30rem);
+
+  @include stage(50%, 62%, 56% 66%);
+  border-radius: 0 0 1.75rem 1.75rem;
+  overflow: hidden;
+
+  @include from($bp-lg) {
+    height: 100svh;
+    min-height: 36rem;
+    border-radius: 0;
+    background: none;
+  }
+}
+
+.page {
+  background: $trichome;
+}

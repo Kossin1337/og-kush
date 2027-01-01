@@ -189,6 +189,71 @@ export const normaliseText = (text: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+/** Words people use for the same thing. A search for one finds all of its group. */
+const SAME: string[][] = [
+  ['paranoia', 'paranoid'],
+  ['anxiety', 'anxious', 'anxiogenic', 'anxiolytic'],
+  ['depression', 'depressed', 'depressive', 'low mood'],
+  ['epilepsy', 'epileptic', 'seizure', 'convulsive', 'dravet'],
+  ['pregnancy', 'pregnant', 'prenatal'],
+  ['nausea', 'nauseous', 'vomit', 'sickness', 'emesis', 'hyperemesis'],
+  ['children', 'child', 'kids', 'kid', 'boys', 'paediatric', 'pediatric'],
+  ['teenager', 'teenage', 'teen', 'adolescent', 'adolescence', 'youth'],
+  ['sleep', 'insomnia', 'sleepless'],
+  ['psychosis', 'psychotic', 'schizophrenia'],
+  ['addiction', 'addicted', 'dependence', 'use disorder'],
+  ['cancer', 'tumour', 'tumor', 'carcinogenic'],
+  ['driving', 'driver', 'drive', 'crash'],
+  ['memory', 'memories'],
+  ['pain', 'painful', 'analgesic', 'analgesia', 'antinociception', 'antinociceptive'],
+  ['inflammation', 'inflammatory', 'inflamed'],
+  ['mouse', 'mice'],
+  ['heart', 'cardiac', 'cardiovascular', 'coronary'],
+  ['stomach', 'gastric'],
+  ['skunk', 'skunky'],
+  ['smell', 'odor', 'odour', 'aroma', 'scent'],
+]
+
+/** Words that would otherwise find "driven" and the like. */
+const WHOLE = new Set(['drive', 'child'])
+
+/** "seizures" to "seizure", "drivers" to "driver", "vomiting" to "vomit". Short words stay as they are. */
+function stemOf(word: string): string {
+  for (const [ending, instead] of [['ies', 'y'], ['ing', ''], ['ed', ''], ['es', ''], ['s', '']] as const) {
+    const stem = word.slice(0, -ending.length) + instead
+    if (word.endsWith(ending) && !word.endsWith('ss') && stem.length >= 4) return stem
+  }
+  return word
+}
+
+/**
+ * Everything a search word may stand for, itself first: its stem, and words that mean the same. Expects one word from
+ * `normaliseText`. Use `mentions` to look them up in a text.
+ */
+export function searchTerms(word: string): string[] {
+  const stem = stemOf(word)
+  // An unfinished word counts once it is long enough to be meant: "paranoi", "seizu".
+  const means = (known: string) => known === word || stemOf(known) === stem || (word.length >= 5 && known.startsWith(word))
+  const same = SAME.filter((group) => group.some(means)).flat()
+  return [...new Set([word, stem, ...same, ...same.map(stemOf)])]
+}
+
+/**
+ * Whether a text that went through `normaliseText` mentions a search word, its stem or a word that means the same.
+ * A word of five letters may sit inside another one. The rest must begin a word, and short ones must be the whole word, so
+ * "kids" finds children but not kidneys.
+ */
+export function mentions(text: string, word: string): boolean {
+  const padded = ` ${text} `
+  return (
+    padded.includes(` ${word}`) ||
+    (word.length > 4 && text.includes(word)) ||
+    searchTerms(word).some((term) =>
+      term.length > 4 && !WHOLE.has(term) ? padded.includes(` ${term}`) : padded.includes(` ${term} `) || padded.includes(` ${term}s `),
+    )
+  )
+}
+
 /** Every word must appear somewhere in the entry. The last word may be unfinished, so parts of words match. */
 export function matchesQuery(entry: LibraryEntry, query: string): boolean {
   const words = normaliseText(query).split(' ').filter(Boolean)
@@ -207,7 +272,7 @@ export function matchesQuery(entry: LibraryEntry, query: string): boolean {
       RESULT_LABEL[entry.result],
     ].join(' '),
   )
-  return words.every((word) => text.includes(word))
+  return words.every((word) => mentions(text, word))
 }
 
 export const matchesFilters = (entry: LibraryEntry, filters: PaperFilters): boolean =>

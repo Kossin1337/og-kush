@@ -74,7 +74,7 @@ export default function Family({ lineage, firstDetail, layout, profiles, terpene
             <li data-line="widely-reported">Widely reported</li>
             <li data-line="disputed">Disputed</li>
             <li data-mark="landrace">Landrace</li>
-            <li data-mark="hollow">Hollow mark: origin story disputed</li>
+            <li data-mark="hollow">Hollow: its origin is disputed</li>
           </ul>
           <FamilyGraph lineage={lineage} layout={layout} selectedId={selectedId} onSelect={choose} path={path} />
         </section>

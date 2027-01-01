@@ -15,6 +15,7 @@ import { sentencesOf } from '@/components/learn/types'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
 import { parseFinding, type Subject, subjectOf, toLibraryEntry, topicLabel } from '@/lib/paperFilters'
 import { RESULT_LABEL } from '@/lib/paperResult'
+import { topicHref, TOPIC_PAGES } from '@/lib/topicPages'
 import type { Paper } from '@/lib/types'
 import styles from './page.module.scss'
 
@@ -64,6 +65,7 @@ export default async function PaperPage({ params }: Props) {
   const profiles = strains.filter(({ terpeneProfile }) => terpeneProfile?.sourceIds.includes(paper.id))
   const guides = guidesCiting(paper.id)
   const topics = paper.topics ?? []
+  const questions = TOPIC_PAGES.filter(({ people, lab }) => [...people, ...lab].some(({ id }) => id === paper.id))
 
   const source = paper.doi ? doiUrl(paper.doi) : paper.pmid ? pubmedUrl(paper.pmid) : paper.url
   const size = text.length < 110 ? 'short' : text.length < 210 ? 'medium' : 'long'
@@ -146,6 +148,7 @@ export default async function PaperPage({ params }: Props) {
             <h2>How we checked it</h2>
             <p>
               <strong>{checked.title}.</strong> {checked.text}
+              {paper.checkNote && ` ${paper.checkNote}`}
             </p>
             <p>
               <Link href="/methodology">Our checking process</Link>
@@ -213,7 +216,7 @@ export default async function PaperPage({ params }: Props) {
         </div>
       </section>
 
-      {(claims.length > 0 || profiles.length > 0 || guides.length > 0) && (
+      {(claims.length > 0 || profiles.length > 0 || guides.length > 0 || questions.length > 0) && (
         <section className={styles.used}>
           <h2>Where we rely on it</h2>
           <ul>
@@ -231,6 +234,19 @@ export default async function PaperPage({ params }: Props) {
                     <span key={id}>
                       {index > 0 && ', '}
                       <Link href={`/strains/${id}`}>{name}</Link>
+                    </span>
+                  ))}
+                </span>
+              </li>
+            )}
+            {questions.length > 0 && (
+              <li>
+                <span className={styles.usedLabel}>What we know about</span>
+                <span>
+                  {questions.map(({ slug, name }, index) => (
+                    <span key={slug}>
+                      {index > 0 && ', '}
+                      <Link href={topicHref(slug)}>{name}</Link>
                     </span>
                   ))}
                 </span>

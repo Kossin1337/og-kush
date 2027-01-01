@@ -1,0 +1,79 @@
+@use '../../styles/tokens' as *;
+
+.people {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+
+  header {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+
+    p {
+      max-width: 52ch;
+      margin: 0;
+      font-size: 1.15rem;
+    }
+  }
+
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    gap: 2.5rem 1rem;
+    flex-basis: 17rem;
+    min-width: 0;
+    padding: 1.25rem 1.4rem 1.4rem;
+    border-radius: 1.75rem;
+    transition: border-radius 0.4s $ease;
+
+    &:hover {
+      border-radius: 3.25rem 1.75rem;
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2vw, 1.8rem);
+
+    a {
+      text-decoration: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+    }
+  }
+
+  li:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+
+  b {
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  li p {
+    grid-column: 1 / -1;
+    align-self: end;
+    max-width: 30ch;
+    margin: 0;
+    line-height: 1.35;
+  }
+}

@@ -10,6 +10,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react'
+import Link from 'next/link'
 import { ageCheck } from '@/lib/ageCheck'
 import { type Galaxy, strainTowards, upright } from '@/lib/galaxy'
 import { percentText } from '@/lib/strainTerpenes'
@@ -287,6 +288,9 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
             <span>Drag to move, pinch to zoom, tap a bloom.</span>
           </p>
         )}
+        <Link href="/strains/yours" className={styles.yours}>
+          Add your own jar
+        </Link>
       </div>
 
       <ul ref={legend} className={styles.legend} aria-label="Show one leading terpene">

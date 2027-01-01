@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { shortName } from '@/lib/genealogy'
 import type { CSSProperties, Ref } from 'react'
 import type { GalaxyStrain } from '@/lib/galaxy'
 import { percentText } from '@/lib/strainTerpenes'
@@ -23,7 +24,8 @@ const listed = new Intl.ListFormat('en-GB')
 
 /** What is known about the open strain, and where to go from it. */
 export default function Panel({ ref, strain, strains, picked, full, onPick, onOpen, onClose }: PanelProps) {
-  const { id, name, kind, samples, aromas, terpenes, near } = strain
+  const { id, kind, samples, aromas, terpenes, near } = strain
+  const name = shortName(strain.name)
   const most = terpenes[0]?.share ?? 1
   const scored = near.some(({ score }) => score !== null)
   return (
@@ -61,10 +63,10 @@ export default function Panel({ ref, strain, strains, picked, full, onPick, onOp
         <p className={styles.note}>
           {kind === 'measured'
             ? `Shares of all terpenes the lab reported${samples ? `, from ${samples} ${samples === 1 ? 'sample' : 'samples'}` : ''}.`
-            : 'The source says which terpenes lead, not how much there is, so its place is a rough one.'}
+            : 'The source gives the order of the terpenes, not the amounts.'}
         </p>
 
-        <h3>Nearest strains, {scored ? 'by overlap' : 'by order'}</h3>
+        <h3>{scored ? 'Nearest strains, by overlap' : 'Share top terpenes with'}</h3>
         <ul className={styles.near}>
           {near.map(({ index, label }) => {
             const other = strains[index]!
@@ -73,7 +75,7 @@ export default function Panel({ ref, strain, strains, picked, full, onPick, onOp
                 <button type="button" onClick={() => onOpen(index)}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
                   <img src={`/blooms/${other.id}.webp`} alt="" width={44} height={44} />
-                  <span>{other.name}</span>
+                  <span>{shortName(other.name)}</span>
                   <b>{label}</b>
                 </button>
               </li>

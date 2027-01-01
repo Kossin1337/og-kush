@@ -8,7 +8,12 @@ import { type Subject, SUBJECT_LABEL } from '@/lib/paperFilters'
 import { type EntourageTest, type Verdict, VERDICT_LABEL } from '../figureData'
 import styles from './EntourageLedger.module.scss'
 
-export type LedgerTest = EntourageTest & { subject: Subject; cite: string }
+export type LedgerTest = EntourageTest & {
+  subject: Subject
+  cite: string
+  /** The verdict on the whole paper, when it differs because the paper also asked something else. */
+  whole?: string
+}
 
 const VERDICTS: Verdict[] = ['found', 'none', 'open']
 /** From the ground up: what was done in people carries the rest. */
@@ -58,15 +63,19 @@ export default function EntourageLedger({ tests }: { tests: LedgerTest[] }) {
 
       <div className={styles.steps}>
         <p data-step id="all-tests" className={styles.lead}>
-          {tests.length} studies tested terpenes with cannabinoids, or are often quoted as if they did.
+          {tests.length} studies tested terpenes with cannabinoids, or are often quoted as if they did. Did the terpenes
+          change what the cannabinoid does?
         </p>
         {VERDICTS.map((verdict) => (
           <section key={verdict} data-verdict={verdict}>
             <h3>{VERDICT_LABEL[verdict]}</h3>
             <ul>
-              {tube(verdict).map(({ paperId, text, subject, cite }) => (
+              {tube(verdict).map(({ paperId, text, subject, cite, whole }) => (
                 <li key={paperId} id={paperId} data-step>
-                  <p>{text}</p>
+                  <p>
+                    {text}
+                    {whole && ` For the paper as a whole we say “${whole}”, because it also tested something else.`}
+                  </p>
                   <Link href={`/research/${paperId}`}>
                     <SubjectMark subject={subject} size={18} />
                     {cite}, {SUBJECT_LABEL[subject].toLowerCase()}
@@ -82,8 +91,8 @@ export default function EntourageLedger({ tests }: { tests: LedgerTest[] }) {
         <div data-step id="only-people" className={styles.lead}>
           <p>And the {word(count('animals'))} in animals.</p>
           <p>
-            In people, {word(left('found', ['people']))} found an interaction, {word(left('none', ['people']))} found none and{' '}
-            {word(left('open', ['people']))} cannot settle it. {capital(word(count('people')))} studies are all there is.
+            In people, {word(left('found', ['people']))} found an interaction, {word(left('none', ['people']))} found no interaction and{' '}
+            {word(left('open', ['people']))} {left('open', ['people']) === 1 ? 'was' : 'were'} mixed or unclear. {capital(word(count('people')))} studies are all there is.
           </p>
           <p className={styles.note}>
             Counting is not weighing, and our library may have missed one. The point is how few involved people.

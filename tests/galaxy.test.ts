@@ -13,6 +13,7 @@ import {
   upright,
 } from '@/lib/galaxy'
 import { similarity } from '@/lib/similarity'
+import { leadCounts, toRow } from '@/lib/strainFilters'
 
 const galaxy = buildGalaxy(strains, terpenes, WORD_BOXES)
 const placed = galaxy.strains
@@ -102,8 +103,10 @@ describe('galaxy', () => {
   it('counts every strain in the region of its leading terpene', () => {
     expect(galaxy.regions.reduce((sum, { count }) => sum + count, 0)).toBe(placed.length)
     expect(galaxy.regions[placed[find('og-kush')]!.region]!.id).toBe('myrcene')
-    // Alpha-pinene and a pinene without a stated form belong together.
-    expect(placed[find('bedrobinol')]!.region).toBe(placed[find('big-bud')]!.region)
+    // As on the list of strains, a pinene without a stated form is not counted as alpha-pinene.
+    for (const { id, count } of leadCounts(strains.map((strain) => toRow(strain, terpenes)))) {
+      expect(galaxy.regions.find((region) => region.id === id)?.count, id).toBe(count)
+    }
   })
 
   it('has a picture for every strain and a drawn name for every region', () => {

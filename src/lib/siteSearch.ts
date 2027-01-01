@@ -1,3 +1,4 @@
+import { mentions, normaliseText } from './paperFilters'
 import { normalise, soundsLike } from './search'
 
 export type SearchKind = 'Strain' | 'Terpene' | 'Paper' | 'History' | 'Page'
@@ -35,17 +36,30 @@ const split = (text: string) => text.split(/[^\p{L}\p{N}]+/u).map(normalise).fil
 /** A paper that mentions something in passing comes after the page about the thing itself. */
 const BEHIND: Partial<Record<SearchKind, number>> = { Paper: 2.5, History: 0.5 }
 
+/** Long texts get the same treatment as in the research library, so both find "paranoid" for "paranoia" and count alike. */
+const texts = new WeakMap<SearchEntry, string>()
+function textOf(entry: SearchEntry): string {
+  const known = texts.get(entry)
+  if (known !== undefined) return known
+  const text = normaliseText(`${names(entry).join(' ')} ${entry.keywords}`)
+  texts.set(entry, text)
+  return text
+}
+
 /** Every word of the query must appear; title matches beat the rest, and among them names that start with the query. */
 export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   const words = query.split(/\s+/).map(normalise).filter(Boolean)
   const whole = words.join('')
+  const asked = normaliseText(query).split(' ').filter(Boolean)
   if (!whole) return []
   const scored = entries.flatMap((entry) => {
     const title = normalise(entry.title)
     const name = names(entry).map(normalise).join(' ')
     // Names match anywhere, so "ogkush" works. Longer texts only match where a word begins, so "cat" does not find "indicate".
     const rest = split(entry.keywords)
-    if (!words.every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))) return []
+    const direct = words.every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))
+    const meant = (entry.kind === 'Paper' || entry.kind === 'Page') && asked.length > 0 && asked.every((word) => mentions(textOf(entry), word))
+    if (!direct && !meant) return []
     const begins = title.startsWith(whole) || split(entry.title).some((word) => word.startsWith(whole))
     const score = title === whole ? 0 : begins ? 1 : title.includes(whole) ? 2 : 3
     // Limonene smells of citrus before anything else, farnesene a little: the earlier the word, the better the match.

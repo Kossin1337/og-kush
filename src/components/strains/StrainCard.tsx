@@ -3,7 +3,9 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { StrainCardData } from '@/lib/strainCards'
 import { matchesTerpene } from '@/lib/strainFilters'
 import type { Potency } from '@/lib/potency'
+import type { Evidence } from '@/lib/strainEvidence'
 import { terpeneColor } from '@/lib/terpeneColors'
+import EvidenceChips from './EvidenceChips'
 import styles from './StrainCard.module.scss'
 
 interface Props {
@@ -18,10 +20,12 @@ interface Props {
   potency?: Potency[]
   /** How much testing the THC and CBD figures rest on. Always shown with them. */
   tested?: string
+  /** Sample count and status of the terpene numbers. */
+  evidence?: Evidence[]
 }
 
 /** A strain as its terpene bloom, on the colour of the terpene that leads. Works in server and client components. */
-export default function StrainCard({ strain, lazy = true, badge, mark, nickname, potency = [], tested }: Props) {
+export default function StrainCard({ strain, lazy = true, badge, mark, nickname, potency = [], tested, evidence = [] }: Props) {
   const { id, name, type, aromas, top } = strain
   const corner = badge ?? type
   return (
@@ -47,6 +51,7 @@ export default function StrainCard({ strain, lazy = true, badge, mark, nickname,
             {terpene.share !== null && <b>{terpene.share}%</b>}
           </span>
         ))}
+        <EvidenceChips evidence={evidence} />
       </span>
       {potency.length > 0 && (
         <span className={styles.potency}>

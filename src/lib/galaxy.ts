@@ -33,7 +33,7 @@ const PARTING = 0.22
 /** More room between blooms of two groups. */
 const GAP = 0.6
 /** So many names are written large. The others belong to one or two strains. */
-const LARGE = 5
+const LARGE = 4
 const WIDEST_WORD = 13
 /** Names may stand this far outside the field of blooms. */
 const ROOM = { x: 7, y: 4 }
@@ -94,12 +94,15 @@ export interface Galaxy {
 export type WordBox = { width: number; height: number }
 
 const isPinene = (id: string) => id === 'pinene' || id.endsWith('-pinene')
-/** Alpha, beta and unstated pinene share one region: the lists do not all say which one they mean. */
-const regionOf = (id: string) => (isPinene(id) ? 'pinene' : id)
+/** For comparing orders, alpha, beta and unstated pinene count as one: the lists do not all say which one they mean. */
+const comparable = (id: string) => (isPinene(id) ? 'pinene' : id)
+/** Regions keep them apart, as the list of strains does. */
+const regionName = (terpenes: readonly Pick<Terpene, 'id' | 'name'>[], id: string) =>
+  id === 'pinene' ? 'Pinene (type not stated)' : terpeneLabel([...terpenes], id)
 
 /** The first three terpenes as falling weights that add up to 1, with every form of pinene as one. */
 export function orderWeights(ids: readonly string[]): Map<string, number> {
-  const listed = [...new Set(ids.map(regionOf))].slice(0, LISTED)
+  const listed = [...new Set(ids.map(comparable))].slice(0, LISTED)
   const total = (listed.length * (listed.length + 1)) / 2
   return new Map(listed.map((id, index) => [id, (listed.length - index) / total]))
 }
@@ -342,7 +345,7 @@ export function buildGalaxy(
   majorize(x, y, pairs)
   level(x, y)
 
-  const lead = entries.map(({ order }) => order.keys().next().value!)
+  const lead = entries.map(({ strain }) => terpeneWeights(strain)!.weights[0]!.id)
   const counts = new Map<string, number>()
   for (const id of lead) counts.set(id, (counts.get(id) ?? 0) + 1)
   const regionIds = [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)! || (a < b ? -1 : 1))
@@ -407,7 +410,7 @@ export function buildGalaxy(
       const members = group.flatMap((other, i) => (other === region ? [i] : []))
       return {
         id,
-        name: terpeneLabel(names, id),
+        name: regionName(names, id),
         count: members.length,
         centre: [round(average(members.map((i) => x[i]! - mx))), round(average(members.map((i) => y[i]! - my)))],
         word: words[region]!,

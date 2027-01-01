@@ -37,7 +37,7 @@ import {
 import { buildNuggetLayout, type InstanceSet } from './nuggetLayout'
 import { type Growth, growing } from './nuggetGrowth'
 import { createCalyxMaterial, createLeafMaterial, createTrichomeMaterial } from './nuggetMaterials'
-import { createSpin, dragSpin, type SpinState, startSpin, stepSpin } from './spin'
+import { createSpin, dragSpin, type SpinState, startSpin, stepSpin, stopSpin } from './spin'
 import { useInView, useReducedMotion, webglAvailable } from './hooks'
 
 export interface HeroNuggetProps {
@@ -50,6 +50,8 @@ export interface HeroNuggetProps {
   grown?: boolean
   /** Called once the first frame is on screen, so a still image underneath can be removed. */
   onReady?: () => void
+  /** The device cannot turn the bud at a bearable speed. */
+  onStruggle?: () => void
 }
 
 function instanced(geometry: BufferGeometry, material: Material, set: InstanceSet, attributes: Record<string, [Float32Array, number]> = {}): InstancedMesh {
@@ -152,24 +154,37 @@ function StudioLight() {
   return null
 }
 
-/** Lowers the resolution one step at a time when the GPU cannot keep up. Never raises it again, so it cannot flicker. */
-function AdaptiveResolution({ maxDpr }: { maxDpr: number }) {
+const SMOOTH = 1 / 40
+/** Seconds per frame from which turning by itself costs more than it gives: links would wait for the bud. */
+const HOPELESS = 0.12
+const LOWEST_DPR = 0.75
+
+/**
+ * Lowers the resolution one step at a time when the GPU cannot keep up. Never raises it again, so it cannot flicker.
+ * When even the lowest is far too slow, it says so, and the bud comes to rest.
+ */
+function AdaptiveResolution({ maxDpr, onStruggle }: { maxDpr: number; onStruggle?: () => void }) {
   const setDpr = useThree((s) => s.setDpr)
-  const state = useRef({ frames: 0, time: 0, dpr: 0 })
+  const state = useRef({ frames: 0, counted: 0, time: 0, dpr: 0, gaps: 0 })
   useFrame((_, delta) => {
     const s = state.current
-    // A long gap means drawing was paused, not slow; the first frames include shader compilation.
-    if (delta > 1) return
+    // One long gap means drawing was paused; several in a row mean it is slow.
+    s.gaps = delta > 1 ? s.gaps + 1 : 0
+    if (s.gaps === 1) return
     s.frames++
-    if (s.frames <= 10) return
+    // The first frames include shader compilation.
+    if (s.frames <= (delta > HOPELESS ? 3 : 10)) return
+    s.counted++
     s.time += delta
-    if (s.frames < 50) return
+    if (s.counted < 40 && !(s.time > 1.5 && s.counted >= 4)) return
+    const average = s.time / s.counted
     const dpr = s.dpr || Math.min(window.devicePixelRatio, maxDpr)
-    if (s.time / 40 > 1 / 40 && dpr > 0.75) {
-      s.dpr = Math.max(0.75, dpr * 0.75)
+    if (average > SMOOTH && dpr > LOWEST_DPR) {
+      s.dpr = average > HOPELESS ? LOWEST_DPR : Math.max(LOWEST_DPR, dpr * 0.75)
       setDpr(s.dpr)
-    }
+    } else if (average > HOPELESS) onStruggle?.()
     s.frames = 0
+    s.counted = 0
     s.time = 0
   })
   return null
@@ -282,11 +297,11 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
     group.current?.position.setY(STEM_END * 0.9 * (1 - size))
     // Shadows are drawn from full-size parts, so they only come in once the parts have opened.
     if (light.current) light.current.shadow.intensity = Math.max(0, growth.get() * 2.5 - 1.5)
-    const following = stepLamp(lamp.current, Math.min(delta, 0.05))
+    const following = stepLamp(lamp.current, Math.min(delta, 0.25))
     const { x, y } = lamp.current
     light.current?.position.set(key.position[0] + x * 3.4, key.position[1] + y * 2, key.position[2])
     glint.value.set(GLINT[0] + x * 0.55, GLINT[1] + y * 0.4, 0)
-    const moving = stepSpin(spin.current, Math.min(delta, 0.05), {
+    const moving = stepSpin(spin.current, Math.min(delta, 0.25), {
       autoSpin,
       inertia: cfg.motion.inertia,
       maxTilt: cfg.motion.maxTilt,
@@ -328,10 +343,11 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
   )
 }
 
-export default function HeroNugget({ className, paused = false, zoom, grown = true, onReady }: HeroNuggetProps) {
+export default function HeroNugget({ className, paused = false, zoom, grown = true, onReady, onStruggle }: HeroNuggetProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const spin = useRef<SpinState>(createSpin(0.4))
   const lamp = useRef<Lamp>(createLamp())
+  const [struggling, setStruggling] = useState(false)
   const redraw = useRef<() => void>(() => {})
   const reducedMotion = useReducedMotion()
   const visible = useInView(wrapper, '80px')
@@ -344,7 +360,7 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
 
   // Listens on the window: text and controls lie over the bud and would swallow the pointer.
   useEffect(() => {
-    if (reducedMotion || !visible) return
+    if (reducedMotion || !visible || struggling) return
     const aim = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return
       aimLamp(lamp.current, (e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2)
@@ -352,7 +368,13 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
     }
     window.addEventListener('pointermove', aim, { passive: true })
     return () => window.removeEventListener('pointermove', aim)
-  }, [reducedMotion, visible])
+  }, [reducedMotion, visible, struggling])
+
+  const rest = () => {
+    setStruggling(true)
+    stopSpin(spin.current)
+    onStruggle?.()
+  }
 
   useEffect(() => {
     const el = wrapper.current
@@ -418,7 +440,7 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
         >
           <StudioLight />
           <FitCamera zoom={zoom} />
-          <AdaptiveResolution maxDpr={quality.maxDpr} />
+          <AdaptiveResolution maxDpr={quality.maxDpr} onStruggle={rest} />
           <Bud quality={quality} spin={spin} lamp={lamp} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} grown={grown || reducedMotion} onReady={onReady} />
         </Canvas>
       )}

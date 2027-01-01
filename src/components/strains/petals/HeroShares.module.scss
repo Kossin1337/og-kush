@@ -1,16 +1,29 @@
 @use '../../../styles/tokens' as *;
 
 .shares {
+  // The widest number sets the column, so the colours always stand in one line.
   ol {
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    gap: 0 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @include from($bp-md) {
+      column-gap: 0.8rem;
+    }
+  }
+
+  li,
+  li > * {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
   }
 
   li > * {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
     min-height: 2.75rem;
     font-size: 1.15rem;
     font-weight: 600;
@@ -29,7 +42,6 @@
 
   // The number is as big as the share it states.
   b {
-    min-width: 7.9rem;
     font-family: var(--font-display), serif;
     font-size: calc(1.4rem + 4.4rem * var(--share, 0.6));
     font-weight: 900;
@@ -38,13 +50,6 @@
     letter-spacing: -0.04em;
     line-height: 0.95;
 
-    @include from($bp-md) {
-      min-width: 9.2rem;
-    }
-
-    &:not([style]) {
-      min-width: 3.25rem;
-    }
   }
 
   // The stage is green too, so a swatch needs an edge of its own.

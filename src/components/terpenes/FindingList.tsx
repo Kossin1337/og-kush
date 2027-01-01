@@ -4,7 +4,7 @@ import { VERIFICATION_LABEL } from '@/components/SourceList'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import type { Molecule } from '@/lib/molecules'
 import { SUBJECT_NOTE, type Subject, SUBJECTS } from '@/lib/paperFilters'
-import type { Finding, Outcome } from './findings'
+import { type Finding, OUTCOME_LABEL } from './findings'
 import styles from './FindingList.module.scss'
 import FindingStage from './FindingStage'
 import OutcomeTag from './OutcomeTag'
@@ -17,20 +17,11 @@ const HEADING: Record<Subject, string> = {
   chemistry: 'In the lab',
 }
 
-const LABEL: Record<Outcome, string> = {
-  safety: 'Safety finding',
-  null: 'No effect found',
-  mixed: 'Mixed result',
-  effect: 'Found an effect',
-  measured: 'Measured or described',
-  untested: 'No study to report',
-}
-
 function FindingItem({ finding, id }: { finding: Finding; id: string }) {
   return (
     <li id={id} data-finding className={styles.item}>
       <p className={styles.kind}>
-        <OutcomeTag outcome={finding.outcome} />
+        <OutcomeTag outcome={finding.outcome} about={finding.about} />
         <strong>{EVIDENCE_LABEL[finding.level]}</strong>
         {finding.mixture && <span>Given as a mixture</span>}
       </p>
@@ -66,7 +57,7 @@ export default function FindingList({ findings, molecule }: { findings: Finding[
         id: idOf(finding),
         subject: finding.subject,
         result: finding.outcome === 'untested' ? 'measured' : finding.outcome,
-        label: LABEL[finding.outcome],
+        label: OUTCOME_LABEL[finding.outcome],
       }))}
     >
       {SUBJECTS.map((subject) => {

@@ -2,6 +2,7 @@ import { type Potency, potencyOf, testedText } from './potency'
 import { normalise, searchStrains, soundsLike } from './search'
 import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
+import { type Evidence, evidenceOf } from './strainEvidence'
 import type { Strain, Terpene } from './types'
 
 export type DataKind = 'measured' | 'ranking' | 'none'
@@ -31,6 +32,8 @@ export interface StrainRow {
   potency: Potency[]
   /** "4 samples tested". Empty without a figure. */
   tested: string
+  /** What stands behind the terpene numbers. */
+  evidence: Evidence[]
 }
 
 export const TOP = 3
@@ -51,6 +54,7 @@ export function toRow(strain: Strain, terpenes: Terpene[]): StrainRow {
     described: strain.aromas ?? [],
     potency: potencyOf(strain.cannabinoids),
     tested: strain.cannabinoids ? testedText(strain.cannabinoids) : '',
+    evidence: evidenceOf(strain),
   }
 }
 
@@ -243,9 +247,9 @@ export interface Option {
 export function filterOptions(rows: StrainRow[]): { has: Option[]; aroma: Option[]; type: Option[]; potency: Option[] } {
   const names = new Map(rows.flatMap((row) => row.terpenes.map(({ id, name }) => [id, name] as const)))
   const has = [...names]
-    .map(([value, name]) => ({ value, label: value === 'pinene' ? 'Pinene, form not stated' : name }))
+    .map(([value, label]) => ({ value, label }))
     .sort((a, b) => a.label.localeCompare(b.label))
-  if (PINENES.filter((id) => names.has(id)).length > 1) has.push({ value: ANY_PINENE, label: 'Pinene, any form' })
+  if (PINENES.filter((id) => names.has(id)).length > 1) has.push({ value: ANY_PINENE, label: 'Pinene, any type' })
   const words = (list: string[]) =>
     [...new Set(list)].sort().map((value) => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))
   const type = words(rows.flatMap((row) => row.type ?? []))

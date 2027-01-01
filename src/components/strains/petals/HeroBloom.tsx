@@ -40,7 +40,7 @@ function notesFor(listed: Listed[], ranked: boolean, cellsOf: (id: string) => nu
       note(first, `${first.name} is first`, 'Its rings float highest. Order is all we know, so the rings are open.'),
       ...(listed.length > 1 ? [note(last, `${last.name} is last`, 'Its rings sit closest to the gland.')] : []),
       ...(listed.length > 2
-        ? [note(listed[1]!, 'Same number of rings each', 'Nobody published the amounts, so no terpene gets more.')]
+        ? [note(listed[1]!, 'Same number of rings each', 'We have no amounts, so no terpene gets more.')]
         : []),
     ]
   }

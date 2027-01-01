@@ -54,7 +54,8 @@
       "beta-caryophyllene"
     ],
     "finding": "52 women with obesity and food addiction took 100 mg/day beta-caryophyllene or placebo for 8 weeks. The food-addiction score fell slightly more than with placebo (1.5 vs 0.7 points), a borderline result (corrected P = 0.05). Body composition, appetite, eating behaviour, mental health, oxytocin and NPY did not differ.",
-    "limitations": "Small single trial of an oral capsule, not cannabis. The main result is borderline, and the abstract prints the two changes with inconsistent plus and minus signs. The trial registry planned 84 participants in three groups, but the paper reports 52 in two. Read the full text before quoting it.",
+    "limitations": "Small single trial of an oral capsule, not cannabis. The main result is borderline. The trial registry planned 84 participants in three groups, but the paper reports 52 in two.",
+    "checkNote": "The abstract prints the two changes with inconsistent plus and minus signs, so read the full text before quoting them.",
     "verification": "abstract",
     "topics": []
   },
@@ -284,7 +285,8 @@
       "alpha-pinene"
     ],
     "finding": "SAFETY. In 2-year inhalation studies, NTP rated carcinogenic activity as 'some evidence' in male rats (urinary bladder tumours) and 'clear evidence' in female rats (mammary gland tumours) and in male and female mice (Harderian gland, liver and lung tumours). Female rats on the highest dose also had more tumours of the uterus.",
-    "limitations": "Rodents breathing alpha-pinene for 2 years (rats up to 200 ppm, mice up to 400 ppm); relevance to cannabis use is not established. PubMed holds only a shortened abstract. It confirms the rat tumours, but not NTP's ratings or the mouse tumours, which we saw only in an excerpt of the report.",
+    "limitations": "Rodents breathing alpha-pinene for 2 years (rats up to 200 ppm, mice up to 400 ppm). Relevance to cannabis use is not established.",
+    "checkNote": "PubMed holds only a shortened abstract. It confirms the rat tumours, but not NTP's ratings or the mouse tumours, which we saw only in an excerpt of the report.",
     "verification": "search-snippet",
     "topics": [
       "safety"
@@ -441,7 +443,8 @@
     "evidenceLevel": "in-vitro",
     "terpenes": [],
     "finding": "SUPPORTS ENTOURAGE. In frog egg cells carrying CB1, 16 terpenes each activated the receptor at about 10-50% of THC's level, and some terpene-THC mixtures activated it more than the sum of the parts.",
-    "limitations": "One artificial cell system, in conflict with other labs. Four authors, including the first, are employees of Bazelet, a medical cannabis company. The abstract does not name the terpenes, so none are tagged.",
+    "limitations": "One artificial cell system, in conflict with other labs. Four authors, including the first, are employees of Bazelet, a medical cannabis company.",
+    "checkNote": "The abstract does not name the terpenes, so none are tagged.",
     "verification": "abstract",
     "topics": [
       "entourage"
@@ -1109,7 +1112,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Mapped 28 major compounds in 35 coffee-shop samples (18 sold as Amnesia, 17 as White Widow) and three pharmacy samples. Chemistry could sort them into groups, which supports classing cannabis by \"chemovar\" rather than by strain name.",
-    "limitations": "Only two street names and few samples. The two names did separate chemically here, though coffee-shop samples varied a lot. The abstract does not give the sample counts, which come from search excerpts.",
+    "limitations": "Only two street names and few samples. The two names did separate chemically here, though coffee-shop samples varied a lot.",
+    "checkNote": "The abstract does not give the sample counts. They come from search excerpts.",
     "verification": "abstract",
     "topics": [
       "labels",
@@ -1154,7 +1158,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Plants grown from 32 seed sources varied widely in terpenes, even between plants sold under the same cultivar name. The enzymes that make terpenes form three cannabis-specific groups. Of the 33 terpene genes found, 13 had not been characterized before.",
-    "limitations": "The survey of 32 seed sources measured leaves. Flowers were analysed in five cloned cultivars, with Purple Kush as the reference genome. The amounts we show come from mature flowers of six cultivars, nine samples each, and those details come from search excerpts.",
+    "limitations": "The survey of 32 seed sources measured leaves. Flowers were analysed in five cloned cultivars, with Purple Kush as the reference genome.",
+    "checkNote": "The amounts we show come from mature flowers of six cultivars, nine samples each. Those details come from search excerpts.",
     "verification": "abstract",
     "topics": [
       "genetics",
@@ -1249,7 +1254,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Of 84 CBD products bought online from 31 companies, only 26 (31%) contained within 10% of the CBD on the label. Vape liquids were the least accurate.",
-    "limitations": "Bought online in the US before 2018; today's products may differ. The PubMed abstract states only the aim, so these numbers come from search excerpts. The first author had received fees from cannabis companies.",
+    "limitations": "Bought online in the US before 2018; today's products may differ. The first author had received fees from cannabis companies.",
+    "checkNote": "The PubMed abstract states only the aim, so the numbers come from search excerpts.",
     "verification": "search-snippet",
     "topics": [
       "labels",
@@ -1306,7 +1312,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Air-dried buds lost about 31% of their volatile oil after one week, 45% after one month and 55% after three months. The lighter monoterpenes fell from about 92% to 62% of the oil.",
-    "limitations": "Often misquoted as \"terpene loss\": the percentages describe total volatile oil, and one later review disputes the terpene reading. The PubMed abstract does not give these percentages. It says drying changed neither which compounds were present nor whether people recognized the smell.",
+    "limitations": "Often misquoted as \"terpene loss\": the percentages describe total volatile oil, and one later review disputes the terpene reading. Drying changed neither which compounds were present nor whether people recognized the smell.",
+    "checkNote": "The PubMed abstract does not give the percentages, which we saw in search excerpts. The part about the smell is in the abstract.",
     "verification": "search-snippet",
     "topics": [
       "chemistry",
@@ -1615,7 +1622,8 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "NULL RESULT. Across 54 trials with 2,477 people, cannabinoids showed no significant benefit for anxiety, PTSD, psychotic disorders, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-certainty evidence of benefit for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
-    "limitations": "44% of the trials had a high risk of bias. There was too little data to pool results for OCD, ADHD, bipolar disorder or tobacco use, so it cannot say whether cannabinoids help there. Side effects were more common than with placebo, though serious ones were not. An erratum exists that we have not read.",
+    "limitations": "44% of the trials had a high risk of bias. There was too little data to pool results for OCD, ADHD, bipolar disorder or tobacco use, so it cannot say whether cannabinoids help there. Side effects were more common than with placebo, though serious ones were not.",
+    "checkNote": "An erratum exists that we have not read.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
@@ -1833,7 +1841,8 @@
     "evidenceLevel": "observational",
     "terpenes": [],
     "finding": "SAFETY. In 1,037 people followed from birth to age 38, persistent cannabis use went with a decline in mental test scores. It was concentrated in people who started as teenagers, and quitting did not fully restore their scores.",
-    "limitations": "Disputed. A critique argued that social background explains it, and twin studies point the same way (Jackson 2016). The authors reject the critique. The often-quoted loss of about 8 IQ points is not in the abstract; we saw it only in search excerpts.",
+    "limitations": "Disputed. A critique argued that social background explains it, and twin studies point the same way (Jackson 2016). The authors reject the critique.",
+    "checkNote": "The often-quoted loss of about 8 IQ points is not in the abstract. We saw it only in search excerpts.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
@@ -1911,7 +1920,8 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. Pooling 80 publications, a model predicts that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7 hours. The authors advise waiting at least 5 hours after inhaling.",
-    "limitations": "A model average, not a safe limit for any one person. Effects may last longer when THC is swallowed. Regular users were less impaired. A search excerpt gave a wider window of 3 to 10 hours, depending on dose and route, which is not in the abstract.",
+    "limitations": "A model average, not a safe limit for any one person. Effects may last longer when THC is swallowed. Regular users were less impaired.",
+    "checkNote": "A search excerpt gave a wider window of 3 to 10 hours, depending on dose and route. That is not in the abstract.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
@@ -2009,7 +2019,8 @@
     "evidenceLevel": "rct",
     "terpenes": [],
     "finding": "SAFETY. In a four-week trial, 8 of 151 healthy adults taking CBD (5 mg/kg a day) had liver enzymes above three times the normal limit, against none of 50 on placebo. Seven met the trial's stopping rule for possible drug-induced liver injury.",
-    "limitations": "Longer use was not tested. The abstract gives the rate as 5.6%, counting only people who followed the plan. Search excerpts say no one had symptoms and levels returned to normal within two weeks of stopping. We could not confirm either in the abstract.",
+    "limitations": "Longer use was not tested. Counting only people who followed the plan, the rate was 5.6%.",
+    "checkNote": "Search excerpts say that no one had symptoms and that levels returned to normal within two weeks of stopping. We could not confirm either in the abstract.",
     "verification": "abstract",
     "topics": [
       "safety",
@@ -2069,7 +2080,8 @@
       "beta-caryophyllene"
     ],
     "finding": "NULL RESULT. In 66 people with Helicobacter pylori, 126 mg a day of beta-caryophyllene for eight weeks did not clear the infection. In the group taking it, nausea, stomach pain and one inflammatory marker (IL-1β) improved.",
-    "limitations": "Small. The abstract does not say clearly whether the gains were larger than with placebo. They are secondary results and need repeating. An oral supplement, not cannabis.",
+    "limitations": "Small. It is not clear whether the gains were larger than with placebo. They are secondary results and need repeating. An oral supplement, not cannabis.",
+    "checkNote": "We read the abstract. It does not say clearly how the gains compare with placebo.",
     "verification": "abstract",
     "topics": [
       "inflammation",
@@ -2110,7 +2122,8 @@
       "limonene"
     ],
     "finding": "Volunteers breathed d-limonene for two hours at up to 450 mg/m³. About 70% was taken up through the lungs, and it seemed to linger in body fat. They felt no irritation, but lung capacity dropped at the highest level.",
-    "limitations": "Short exposure to room air, not smoke or vapour. The abstract gives neither the number of volunteers (eight, according to search excerpts) nor the size of the drop in lung capacity.",
+    "limitations": "Few volunteers and a short exposure to room air, not smoke or vapour.",
+    "checkNote": "The abstract gives neither the number of volunteers (eight, according to search excerpts) nor the size of the drop in lung capacity.",
     "verification": "abstract",
     "topics": [
       "safety",
@@ -2152,7 +2165,8 @@
       "alpha-pinene"
     ],
     "finding": "In 13 female students, smelling alpha-pinene lowered heart rate and raised a heart-rhythm sign of relaxation (+46.8%) compared with plain air.",
-    "limitations": "Tiny. Anxiety itself was not measured. About half smelled pinene first and half plain air first, but the excerpts did not say the order was randomized.",
+    "limitations": "Tiny. Anxiety itself was not measured. About half smelled pinene first and half plain air first.",
+    "checkNote": "The excerpts we saw did not say whether the order was randomized.",
     "verification": "search-snippet",
     "topics": [
       "aroma",
@@ -2173,7 +2187,8 @@
       "linalool"
     ],
     "finding": "In 24 stressed volunteers, inhaling either mirror form of linalool lowered the stress hormone cortisol in saliva. Otherwise they pulled in opposite directions: one lowered heart rate, the other raised heart rate and blood pressure.",
-    "limitations": "Small. PubMed tags it as a randomized trial, but the abstract mentions neither randomization nor a placebo group, so we do not count it as a controlled trial. Body signals only, not felt anxiety. Shows that \"linalool\" on a label does not say which form is present.",
+    "limitations": "Small. Body signals only, not felt anxiety. We do not count it as a controlled trial, because no randomization or placebo group is described. Shows that \"linalool\" on a label does not say which form is present.",
+    "checkNote": "PubMed tags it as a randomized trial, but the abstract mentions neither randomization nor a placebo group.",
     "verification": "abstract",
     "topics": [
       "anxiety",
@@ -2390,7 +2405,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Developed a method for measuring terpenes with 23 reference compounds and applied it to five pharmacy varieties from Bedrocan: three rich in THC, one rich in CBD and one balanced.",
-    "limitations": "A methods paper on five varieties from one producer. The abstract does not give the amounts found in each variety.",
+    "limitations": "A methods paper on five varieties from one producer.",
+    "checkNote": "The abstract does not give the amounts found in each variety.",
     "verification": "abstract",
     "topics": [
       "chemistry"
@@ -2408,7 +2424,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Detected 146 terpenes and terpenoids across six cannabis strains.",
-    "limitations": "Six strains. Only one result was visible in our search, so read the paper before quoting more.",
+    "limitations": "Six strains only.",
+    "checkNote": "Only one result was visible in our search, so read the paper before quoting more.",
     "verification": "search-snippet",
     "topics": [
       "chemistry"
@@ -2489,7 +2506,8 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. Pooling 21 observational studies, driving after using cannabis went with a small to moderate rise in the odds of a crash: 1.36 (range 1.15 to 1.61).",
-    "limitations": "Observational, so other differences between drivers may explain part of the link. Results varied by study type. A 2018 correction (10.1111/add.14140) lowered the figure to 1.32 (range 1.09 to 1.59). We saw that only in a search excerpt.",
+    "limitations": "Observational, so other differences between drivers may explain part of the link. Results varied by study type. A 2018 correction (10.1111/add.14140) lowered the figure to 1.32 (range 1.09 to 1.59).",
+    "checkNote": "We saw the 2018 correction only in a search excerpt.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
@@ -2546,7 +2564,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Cannabis makes its cannabinoids and terpenes in glandular trichomes, the tiny resin glands on the flower. Stalked trichomes had 12 to 16 secretory disc cells and a terpene mix strongly dominated by monoterpenes. Stalkless (sessile) ones had eight, with a less monoterpene-heavy mix. Stalked trichomes appear to develop from stalkless ones.",
-    "limitations": "About how the plant makes resin, not what it does in people. The abstract gives no number of plants or varieties. Two of the ten authors list Anandia Laboratories, a cannabis company, as an affiliation.",
+    "limitations": "About how the plant makes resin, not what it does in people. Two of the ten authors list Anandia Laboratories, a cannabis company, as an affiliation.",
+    "checkNote": "The abstract gives no number of plants or varieties.",
     "verification": "abstract",
     "topics": [
       "chemistry",

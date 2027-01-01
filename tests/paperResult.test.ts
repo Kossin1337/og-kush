@@ -42,8 +42,8 @@ describe('resultSentence', () => {
     return resultSentence(entries.filter((item) => matchesFilters(item, filters)), filters).replace(/^\d+/, 'N')
   }
   it('opens with the whole library', () => {
-    expect(resultSentence(entries, NO_FILTERS)).toMatch(/^\d+ papers, \d+ in people$/)
-    expect(say({ sort: 'newest' })).toMatch(/^N papers, \d+ in people$/)
+    expect(resultSentence(entries, NO_FILTERS)).toMatch(/^\d+ of our \d+ papers studied people$/)
+    expect(say({ sort: 'newest' })).toMatch(/^N of our \d+ papers studied people$/)
   })
   it('says what was asked for and what came out', () => {
     expect(say({ topic: 'sleep', found: ['null'] })).toMatch(/^(N|No) papers? on sleep found no effect$/)

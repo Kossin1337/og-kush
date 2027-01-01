@@ -87,3 +87,69 @@ export function resultOf(paper: { id: string }, tags: FindingTag[], subject: Sub
 }
 
 export const READ_IDS = Object.keys(READ_AS)
+
+/** A verdict, and which outcome it is about when that is not the whole paper. */
+export interface Verdict {
+  result: PaperResult
+  about?: string
+}
+
+/**
+ * A paper has one verdict, and every page shows that one. Here are the only exceptions: big papers that answer several
+ * questions, by topic page. Each names the outcome, and the page then shows the verdict on the whole paper as well.
+ */
+const ON_TOPIC: Record<string, Record<string, Verdict>> = {
+  'wilson-2026-mental-health': {
+    sleep: { result: 'effect', about: 'insomnia, with low certainty' },
+    dependence: { result: 'mixed', about: 'addictions' },
+  },
+  'gilman-2022-card-trial': {
+    sleep: { result: 'effect', about: 'insomnia' },
+    pain: { result: 'null', about: 'pain' },
+    anxiety: { result: 'null', about: 'anxiety' },
+    depression: { result: 'null', about: 'depression' },
+  },
+  'petrilli-2022-potency': {
+    anxiety: { result: 'mixed', about: 'anxiety' },
+    depression: { result: 'mixed', about: 'depression' },
+  },
+  'gobbi-2019-adolescent': { anxiety: { result: 'null', about: 'a link with anxiety' } },
+  'solmi-2023-umbrella': {
+    epilepsy: { result: 'effect', about: 'certain epilepsies' },
+    driving: { result: 'safety', about: 'driving' },
+    pregnancy: { result: 'safety', about: 'pregnancy' },
+    psychosis: { result: 'safety', about: 'people prone to mental illness' },
+    teenagers: { result: 'safety', about: 'adolescence' },
+  },
+  'suraev-2026-thc-cbd-sleep': {
+    driving: { result: 'null', about: 'simulated driving the next day' },
+    memory: { result: 'null', about: 'thinking the next day' },
+  },
+  'wang-2021-chronic-pain': {
+    memory: { result: 'safety', about: 'thinking' },
+    nausea: { result: 'safety', about: 'vomiting' },
+  },
+  'shim-2019-bcp-hpylori': {
+    nausea: { result: 'mixed', about: 'nausea' },
+    pain: { result: 'mixed', about: 'stomach pain' },
+    inflammation: { result: 'mixed', about: 'one marker in the blood' },
+  },
+  'ricci-2022-geraniol-ibs': { inflammation: { result: 'null', about: 'markers in the blood' } },
+  'devinsky-2017-dravet': { 'other-medicines': { result: 'safety', about: 'side effects' } },
+  'cogan-2026-entourage-clinical': { 'other-medicines': { result: 'safety', about: 'CBD with THC' } },
+  'do-vale-2002-myrcene': {
+    sleep: { result: 'effect', about: 'sleep under a barbiturate' },
+    anxiety: { result: 'null', about: 'anxiety' },
+  },
+}
+
+/** The verdict of a paper on a topic page: its own, unless it is listed above with the outcome it is about. */
+export const verdictOn = ({ id, result }: { id: string; result: PaperResult }, topic: string): Verdict =>
+  ON_TOPIC[id]?.[topic] ?? { result }
+
+export const TOPIC_VERDICTS = Object.entries(ON_TOPIC).flatMap(([id, topics]) =>
+  Object.entries(topics).map(([topic, verdict]) => ({ id, topic, ...verdict })),
+)
+
+/** "Found an effect", or "Found an effect: insomnia" when the verdict is about one outcome. */
+export const verdictLabel = ({ result, about }: Verdict): string => (about ? `${RESULT_LABEL[result]}: ${about}` : RESULT_LABEL[result])

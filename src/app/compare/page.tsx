@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import CompareView from '@/components/strains/CompareView'
+import CompareView, { type PartnerScores } from '@/components/strains/CompareView'
 import { strains } from '@/lib/data'
-import { extremePairs, mostSimilar, sameOrder } from '@/lib/similarity'
+import { shortName } from '@/components/strains/facts'
+import { sharedTop } from '@/components/strains/shared'
+import { extremePairs, mostSimilar, similarity } from '@/lib/similarity'
+import { strainChoices } from '@/lib/strainChoices'
+import { measurement, percentText } from '@/lib/strainTerpenes'
 import type { Strain } from '@/lib/types'
-import { buildComparison, FACT_ROWS } from './model'
+import { buildComparison, FACT_ROWS, findingFor } from './model'
 import styles from './page.module.scss'
 
 type Query = Record<string, string | string[] | undefined>
@@ -43,22 +47,36 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   }
 }
 
+/** Pairs to start with. Each says what makes it worth a look. */
 function suggestions(first: Strain | undefined): { text: string; pair: [Strain, Strain] }[] {
+  const overlapOf = ([a, b]: [Strain, Strain]) => {
+    const { score } = similarity(a, b)
+    return score === null ? '' : percentText(score)
+  }
+  const found = (pair: [Strain, Strain]) => findingFor(pair)?.headline ?? ''
   if (first) {
     const near = mostSimilar(first, strains, 3).map(({ strain }) => strain)
-    return (near.length > 0 ? near : sameOrder(first, strains).slice(0, 3)).map((other) => ({
-      text: near.length > 0 ? 'Similar measured profile' : 'Same published order',
-      pair: [first, other],
-    }))
+    const others = near.length > 0 ? near : sharedTop(first, strains, 3).map(({ strain }) => strain)
+    return others.map((other) => {
+      const pair: [Strain, Strain] = [first, other]
+      const overlap = overlapOf(pair)
+      return { text: `${overlap && `${overlap} overlap. `}${found(pair)}`, pair }
+    })
   }
   const extremes = extremePairs(strains)
-  const known = KNOWN.map((ids) => ids.flatMap((id) => strains.find((strain) => strain.id === id) ?? []))
+  const known = KNOWN.flatMap((ids): [Strain, Strain][] => {
+    const [a, b] = ids.flatMap((id) => strains.find((strain) => strain.id === id) ?? [])
+    return a && b ? [[a, b]] : []
+  })
   return [
-    ...known.flatMap(([a, b]) => (a && b ? [{ text: 'Two names you know', pair: [a, b] as [Strain, Strain] }] : [])),
+    ...known.map((pair) => {
+      const detail = findingFor(pair)?.detail.split(/(?<=\.) /).at(-1) ?? ''
+      return { text: `${found(pair)} ${detail}`.trim(), pair }
+    }),
     ...(extremes
       ? [
-          { text: 'The closest measured pair', pair: extremes.closest },
-          { text: 'The furthest apart', pair: extremes.furthest },
+          { text: `The closest pair we can score: ${overlapOf(extremes.closest)} overlap.`, pair: extremes.closest },
+          { text: `The furthest apart we can score: ${overlapOf(extremes.furthest)} overlap.`, pair: extremes.furthest },
         ]
       : []),
   ]
@@ -68,11 +86,16 @@ export default async function ComparePage({ searchParams }: Props) {
   const ids = requested(await searchParams)
   const model = buildComparison(ids)
   const unknown = ids.filter((id) => !strains.some((strain) => strain.id === id))
-  const options = strains.map(({ id, name }) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  const chosen = model.columns.flatMap(({ id }) => strains.find((strain) => strain.id === id) ?? [])
+  const options = strainChoices(strains)
+  const scores: PartnerScores = {
+    measured: strains.filter((strain) => measurement(strain)).map(({ id }) => id),
+    with: Object.fromEntries(chosen.map((a) => [a.id, strains.filter((b) => similarity(a, b).score !== null).map(({ id }) => id)])),
+  }
   const ideas = model.columns.length < 2 ? suggestions(strains.find(({ id }) => id === model.columns[0]?.id)) : []
 
   return (
-    <CompareView model={model} options={options} factRows={[...FACT_ROWS]}>
+    <CompareView model={model} options={options} scores={scores} factRows={[...FACT_ROWS]}>
       {unknown.length + ideas.length > 0 ? (
         <>
           {unknown.length > 0 && <p>We have no strain called {listed.format(unknown.map((id) => `“${id}”`))}.</p>}
@@ -90,7 +113,7 @@ export default async function ComparePage({ searchParams }: Props) {
                         ))}
                       </span>
                       <strong>
-                        {a.name} and {b.name}
+                        {shortName(a.name)} and {shortName(b.name)}
                       </strong>
                       <span>{text}</span>
                     </Link>

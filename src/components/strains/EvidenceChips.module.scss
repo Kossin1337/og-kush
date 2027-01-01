@@ -1,0 +1,22 @@
+@use '../../styles/tokens' as *;
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+
+  // A broken line: nothing closed, nothing certain yet.
+  [data-weak] {
+    padding: 0.2rem 0.65rem 0.25rem;
+    border: 2px dashed $leaf;
+    border-radius: 1rem;
+    background: $trichome;
+    color: $leaf;
+    font-weight: 600;
+  }
+}

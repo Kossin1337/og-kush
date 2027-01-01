@@ -1,0 +1,62 @@
+@use '../../styles/tokens' as *;
+
+.keep {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+
+  h2 {
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+  }
+
+  p {
+    max-width: 52ch;
+    line-height: 1.5;
+  }
+
+  canvas {
+    width: min(100%, 27rem);
+    height: auto;
+    justify-self: center;
+    border-radius: 1.75rem;
+    background: $limegreen;
+    box-shadow: 0 2rem 4rem rgba($leaf, 0.25);
+    rotate: 2.5deg;
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1.2fr 1fr;
+
+    &[data-empty] {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.5rem 0;
+
+  button {
+    @include pill($mist, $leaf);
+
+    &:first-child {
+      background: $leaf;
+      color: $trichome;
+    }
+
+    &:hover {
+      background: $glow;
+      color: $leaf;
+    }
+  }
+
+  p {
+    margin: 0 0 0 0.5rem;
+    font-weight: 600;
+  }
+}

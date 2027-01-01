@@ -27,6 +27,7 @@ import {
 } from '@/lib/strainFilters'
 import { percentText } from '@/lib/strainTerpenes'
 import { terpeneField } from './strains/field'
+import EvidenceChips from './strains/EvidenceChips'
 import { MAX_PICKS, pickStore } from './strains/picks'
 import StrainCard from './strains/StrainCard'
 import TerpeneBar from './TerpeneBar'
@@ -111,6 +112,16 @@ function Lead({ row, focus }: { row: StrainRow; focus: string }) {
   }
   const share = shareOf(row, focus)
   return <>{share === null ? `${name}: place ${found + 1}, amount unknown` : `${name}: ${percentText(share)}`}</>
+}
+
+/** What stands in brackets goes on a line of its own, so the longest name does not need the widest button. */
+function LeadName({ name }: { name: string }) {
+  const [main, note] = name.split(/ (?=\()/)
+  return (
+    <span>
+      {main} {note && <i>{note}</i>}
+    </span>
+  )
 }
 
 function PotencyText({ row, only }: { row: StrainRow; only: 'thc' | 'cbd' }) {
@@ -242,6 +253,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               nickname={matchedNickname(row, filters.q)}
               potency={row.potency}
               tested={row.tested}
+              evidence={row.evidence}
             />
             {pick(row, styles.add)}
           </motion.li>
@@ -280,6 +292,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               <TerpeneBar segments={row.terpenes} focus={filters.has} />
               <span className={styles.lead}>
                 {byPotency ? <PotencyText row={row} only={byPotency} /> : <Lead row={row} focus={filters.has} />}
+                <EvidenceChips evidence={row.evidence} />
               </span>
               <span className={styles.type}>{row.type ?? 'unlabelled'}</span>
               {pick(row, styles.pick)}
@@ -292,7 +305,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
 
   return (
     <>
-      <section className={styles.stage}>
+      <section className={styles.stage} data-searching={filters.q.trim() ? '' : undefined}>
         <div className={styles.ask}>
           <h1>Strains</h1>
           <form className={styles.search} action="/strains" role="search" onSubmit={(event) => event.preventDefault()}>
@@ -311,7 +324,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               onChange={(event) => set({ q: event.target.value })}
             />
           </form>
-          <fieldset className={styles.smells}>
+          <fieldset className={styles.smells} data-used={filters.aroma ? '' : undefined}>
             <legend>Smells like</legend>
             <div>
               {smells.map(({ word }) => (
@@ -328,7 +341,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
           </fieldset>
         </div>
 
-        <div className={styles.kinds} role="group" aria-label="Kind of data">
+        <div
+          className={styles.kinds}
+          role="group"
+          aria-label="Kind of data"
+          data-used={filters.kind ? '' : undefined}
+        >
           {KINDS.map(({ kind, title, text }) => {
             const found = ofKind(kind)
             const shown = found[0] ?? rows.find((row) => row.kind === kind)
@@ -364,7 +382,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
           })}
         </div>
 
-        <fieldset className={styles.leads}>
+        <fieldset className={styles.leads} data-used={filters.lead ? '' : undefined}>
           <legend>Main terpene</legend>
           <div>
             {leads.map(({ id, name, count }) => (
@@ -377,7 +395,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                 style={{ ...terpeneField(id), flexGrow: count > ALONE ? count : 0 }}
                 onClick={() => set({ lead: filters.lead === id ? '' : id })}
               >
-                {name} <small>{reachable.get(id) ?? 0}</small>
+                <LeadName name={name} /> <small>{reachable.get(id) ?? 0}</small>
               </button>
             ))}
           </div>
@@ -386,7 +404,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
 
       <div className={styles.toolbar}>
         <p aria-live="polite">
-          <strong>{visible.length}</strong> {visible.length === 1 ? 'strain' : 'strains'}
+          <strong>{visible.length}</strong> <span>{visible.length === 1 ? 'strain' : 'strains'}</span>
         </p>
         <button
           type="button"
@@ -417,7 +435,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         </div>
         {anyFilter && (
           <button type="button" className={styles.clear} onClick={clear}>
-            Clear filters
+            Clear <span>filters</span>
           </button>
         )}
         <div className={styles.views} role="group" aria-label="Show strains as">
@@ -439,7 +457,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d={GALAXY_ICON} />
             </svg>
-            Galaxy
+            <span>Galaxy</span>
           </Link>
         </div>
       </div>
