@@ -3,7 +3,7 @@
 .questions {
   background: $leaf;
   color: $glow;
-  padding: clamp(5rem, 14svh, 9rem) var(--gutter);
+  padding: clamp(3.5rem, 9svh, 6rem) var(--gutter);
 
   // The questions themselves are the heading you see.
   h2 {
@@ -16,7 +16,7 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-display), serif;
-    font-size: clamp(2.5rem, 6.9vw, 8.25rem);
+    font-size: clamp(2.25rem, 5.7vw, 6.75rem);
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
     letter-spacing: -0.035em;

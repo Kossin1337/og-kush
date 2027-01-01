@@ -59,7 +59,8 @@ const smells: Smell[] = NOSE.flatMap((id) => {
       .filter(({ share }, index) => share >= 5 || index === 0),
     sketch: <MoleculeSketch molecule={molecule} />,
   }
-}).filter((smell) => smell.strains.length > 0)
+  // One strain shows nothing about a smell.
+}).filter((smell) => smell.strains.length > 1)
 const completeStrains = new Set(NOSE.flatMap((id) => complete(id).map((strain) => strain.id))).size
 /** One of each kind of result, told one by one. */
 const TOLD = ['devinsky-2017-dravet', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc', 'johnson-2023-myrcene-driving']

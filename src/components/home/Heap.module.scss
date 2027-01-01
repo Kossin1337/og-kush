@@ -3,7 +3,7 @@
 /* The page ends under the lamp it began with. */
 .heap {
   position: relative;
-  padding-top: clamp(4rem, 12svh, 8rem);
+  padding-top: clamp(3rem, 8svh, 5rem);
   overflow: hidden;
   @include stage(50%, 62%, 75% 80%);
 }
@@ -42,6 +42,7 @@
 
   p {
     width: 100%;
+    max-width: none;
     margin: 0 1rem 0 0;
     font-size: 1.15rem;
   }
@@ -74,7 +75,7 @@
 
 .floor {
   position: relative;
-  height: 46rem;
+  height: 38rem;
   overflow: hidden;
   cursor: grab;
 
@@ -86,7 +87,7 @@
   margin-top: -6rem;
 
   @include from($bp-md) {
-    height: clamp(26rem, 70svh, 44rem);
+    height: clamp(24rem, 62svh, 42rem);
   }
 
   .tag {

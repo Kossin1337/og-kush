@@ -91,7 +91,8 @@ export default function Planet({ data, profiles }: { data: PlanetData; profiles:
       const { top, height } = root.getBoundingClientRect()
       const room = window.innerHeight
       const along = -top / Math.max(1, height - room)
-      return along * (last + 1.35) - 0.85
+      // The first chapter waits until the title has left.
+      return along * (last + 1.65) - 1.3
     }
 
     const tick = (now: number) => {

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import ResultMark from '@/components/research/ResultMark'
 import { RESULT_LABEL, RESULT_VERB } from '@/lib/paperResult'
-import { SUBSTANCE_LABEL, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
+import { SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
 import { createCrowd, RING } from './crowdCanvas'
 import { huddle } from './huddle'
 import { GROUPS, type Trial } from './trials'
@@ -222,63 +222,75 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
         </div>
       </div>
 
+      {/* All at once: one field per result, with cannabis above and terpenes on their own below. */}
       <div className={styles.overview}>
         {GROUPS.map((result) => {
           const group = trials.filter((trial) => trial.result === result)
+          const kinds = SUBSTANCES.map((substance) => ({ substance, kind: group.filter((trial) => trial.substance === substance) })).filter(({ kind }) => kind.length > 0)
           return (
             <div key={result} className={styles.group} data-result={result}>
               <h3>
                 <b>{group.length}</b> {RESULT_VERB[result][group.length === 1 ? 0 : 1]}
               </h3>
+              <p className={styles.counts} aria-hidden="true">
+                {kinds.map(({ substance, kind }) => (
+                  <span key={substance}>
+                    <SubstanceMark substance={substance} />
+                    {SUBSTANCE_SHORT[substance]}: {kind.length}
+                  </span>
+                ))}
+              </p>
               <div className={styles.kinds}>
-                {SUBSTANCES.map((substance) => {
-                  const kind = group.filter((trial) => trial.substance === substance)
-                  if (kind.length === 0) return null
-                  return (
-                    <div key={substance}>
-                      <h4>
-                        <SubstanceMark substance={substance} />
-                        {SUBSTANCE_LABEL[substance]}: {kind.length}
-                      </h4>
-                      <ul>
-                        {kind.map((trial) => (
-                          <li key={trial.id} style={{ '--w': huddle(trial.groups).width, '--h': huddle(trial.groups).height } as CSSProperties}>
-                            <Link href={`/research/${trial.id}`}>
-                              <span className={styles.small} data-box="all" data-ring={substance !== 'cannabis' || undefined}>
-                                <People trial={trial} />
-                              </span>
-                              <strong>{trial.topic}</strong>
-                              <span>{trial.people} people</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )
-                })}
+                {kinds.map(({ substance, kind }) => (
+                  <div key={substance} data-substance={substance}>
+                    <h4>
+                      <SubstanceMark substance={substance} />
+                      {SUBSTANCE_SHORT[substance]}: {kind.length}
+                    </h4>
+                    <ul>
+                      {kind.map((trial) => (
+                        <li key={trial.id} style={{ '--w': round(huddle(trial.groups).width), '--h': round(huddle(trial.groups).height) } as CSSProperties}>
+                          <Link href={`/research/${trial.id}`}>
+                            <span className={styles.small} data-box="all" data-ring={substance !== 'cannabis' || undefined}>
+                              <People trial={trial} />
+                            </span>
+                            <strong>{trial.topic}</strong>
+                            <span>{trial.people} people</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           )
         })}
-        <div className={styles.end} data-result="effect">
-          <p>
-            The shape is the result of the whole trial, not of each person. An effect can be good or bad, and one trial is
-            never the last word.
-          </p>
-          <Link className={styles.all} href="/research">
-            Browse all {papers} papers
-          </Link>
-          <div className={styles.topics}>
-            <h3>What do we know about…</h3>
-            <ul>
-              {topics.map(({ href, name }) => (
-                <li key={href}>
-                  <Link href={href}>{name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className={styles.key}>
+          <ul>
+            {SUBSTANCES.map((substance) => (
+              <li key={substance}>
+                <SubstanceMark substance={substance} />
+                {SUBSTANCE_LABEL[substance]}
+              </li>
+            ))}
+          </ul>
+          <p>Marks show a whole trial’s result, not each person’s. Effects can be good or bad.</p>
         </div>
+      </div>
+
+      <div className={styles.topics}>
+        <h3>What do we know about…</h3>
+        <ul>
+          {topics.map(({ href, name }) => (
+            <li key={href}>
+              <Link href={href}>{name}</Link>
+            </li>
+          ))}
+        </ul>
+        <Link className={styles.all} href="/research">
+          Browse all {papers} papers
+        </Link>
       </div>
     </section>
   )

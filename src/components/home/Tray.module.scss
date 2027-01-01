@@ -3,7 +3,7 @@
 
 /* The light in the room takes on the colour of the terpene that leads in the strain in hand. */
 .tray {
-  --size: min(78vw, 44svh);
+  --size: min(76vw, 40svh);
   --from: calc(50vw - var(--size) / 2 - 4vw);
   position: relative;
   display: grid;
@@ -223,7 +223,7 @@
 }
 
 .facts {
-  min-height: 8rem;
+  min-height: 7.25rem;
 
   @include wide {
     min-height: 0;

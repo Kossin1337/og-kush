@@ -89,7 +89,7 @@ export default function Nose({ smells, complete, example }: Props) {
       const line = window.innerHeight * READING_LINE
       const box = list.getBoundingClientRect()
       if (box.bottom < -line || box.top > window.innerHeight + line) return
-      setBegun(box.top < window.innerHeight * 0.72)
+      setBegun(box.top < window.innerHeight * 0.6)
       const distance = (word: Element) => {
         const { top, height } = word.getBoundingClientRect()
         return Math.abs(top + height / 2 - line)
@@ -140,7 +140,7 @@ export default function Nose({ smells, complete, example }: Props) {
             </div>
           )
         })}
-        {smells.map(({ id, strains }, index) => (
+        {smells.map(({ id, name, strains }, index) => (
           <ul key={id} className={styles.blooms} data-on={index === active || undefined}>
             {strains.map((strain, place) => (
               <li key={strain.id} style={{ '--i': place } as CSSProperties}>
@@ -148,7 +148,7 @@ export default function Nose({ smells, complete, example }: Props) {
                   {/* eslint-disable-next-line @next/next/no-img-element -- sized by Next's image route */}
                   <img src={place === 0 ? `/blooms/${strain.id}.webp` : bloomSrc(strain.id, 256)} alt="" width={440} height={440} loading="lazy" draggable={false} />
                   <span>
-                    <strong>{strain.name}</strong> {strain.share}%, {samplesOf(strain)}
+                    <strong>{strain.name}</strong> {strain.share}% {name.toLowerCase()}, {samplesOf(strain)}
                     <em>{smellOf(strain)}</em>
                   </span>
                 </Link>
@@ -166,8 +166,8 @@ export default function Nose({ smells, complete, example }: Props) {
             <Link href="/learn/what-are-terpenes">What terpenes are</Link>
           </p>
           <p>
-            Each smell brings up the strains with the most of its terpene, among the {complete} whose smell and number of
-            samples we know too. They need not smell of it: {shown.strains[0]!.name} has the most {shown.name.toLowerCase()}, which smells{' '}
+            Each smell brings up the strains with the most of its terpene, as a share of all terpenes measured. We compare
+            the {complete} strains whose smell and number of samples we know. They need not smell of it: {shown.strains[0]!.name} has the most {shown.name.toLowerCase()}, which smells{' '}
             {shown.word}, and is said to smell {list.format(shown.strains[0]!.aromas)}.
           </p>
         </div>
@@ -193,9 +193,10 @@ export default function Nose({ smells, complete, example }: Props) {
         </Link>
       </div>
 
+      {/* Where there is no room for labels on the blooms or for the terpene beside its word. */}
       <p className={styles.caption} aria-hidden="true">
-        <strong>Most {smells[active]!.name.toLowerCase()}</strong>
-        {/* On a phone there is no room for labels on the blooms. */}
+        <strong>{smells[active]!.name}</strong>
+        {smells[active]!.also.length > 0 && `, also in ${smells[active]!.also.join(' and ')}`}
         {smells[active]!.strains.slice(0, 2).map((strain) => (
           <span key={strain.id}>
             <strong>{strain.name}</strong> {strain.share}%, {samplesOf(strain)}. {smellOf(strain)}
