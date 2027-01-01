@@ -1,0 +1,20 @@
+.root {
+  position: relative;
+}
+
+/* Lies over the page and follows the window, but never catches a click. */
+.layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    will-change: transform;
+  }
+}

@@ -1,4 +1,5 @@
-import { searchStrains } from './search'
+import { type Potency, potencyOf, testedText } from './potency'
+import { normalise, searchStrains, soundsLike } from './search'
 import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
 import type { Strain, Terpene } from './types'
@@ -26,6 +27,10 @@ export interface StrainRow {
   aromas: string[]
   /** Words growers, press or papers use for the strain itself. Empty when we have no source. */
   described: string[]
+  /** THC and CBD. Empty when we have no sourced figure. */
+  potency: Potency[]
+  /** "4 samples tested". Empty without a figure. */
+  tested: string
 }
 
 export const TOP = 3
@@ -44,11 +49,13 @@ export function toRow(strain: Strain, terpenes: Terpene[]): StrainRow {
     samples: measured?.n ?? null,
     aromas: [...new Set(listed.slice(0, TOP).flatMap(({ id }) => aromaOf(terpenes, id)))],
     described: strain.aromas ?? [],
+    potency: potencyOf(strain.cannabinoids),
+    tested: strain.cannabinoids ? testedText(strain.cannabinoids) : '',
   }
 }
 
 /** The first one is the default: the best measured strains open the page. */
-export const SORTS = ['samples', 'name', 'lead', 'share'] as const
+export const SORTS = ['samples', 'name', 'lead', 'share', 'thc', 'cbd'] as const
 export type Sort = (typeof SORTS)[number]
 export const VIEWS = ['grid', 'list'] as const
 export type View = (typeof VIEWS)[number]
@@ -63,6 +70,8 @@ export interface StrainFilters {
   aroma: string
   kind: string
   type: string
+  /** "thc" for strains with a THC figure, "cbd" for those with more than a trace of CBD. */
+  potency: string
   sort: Sort
   view: View
 }
@@ -74,6 +83,7 @@ export const NO_FILTERS: StrainFilters = {
   aroma: '',
   kind: '',
   type: '',
+  potency: '',
   sort: SORTS[0],
   view: VIEWS[0],
 }
@@ -119,17 +129,29 @@ const OF_TERPENE = 'terpene-'
 const matchesAroma = (row: StrainRow, wanted: string): boolean =>
   wanted.startsWith(OF_TERPENE) ? row.aromas.includes(wanted.slice(OF_TERPENE.length)) : row.described.includes(wanted)
 
+const amountOf = (row: StrainRow, key: Potency['key']) => row.potency.find((entry) => entry.key === key)?.max ?? null
+
+/** CBD at or below this is a trace, which nearly every strain has. */
+const REAL_CBD = 1
+
+const matchesPotency = (row: StrainRow, wanted: string): boolean => {
+  const [thc, cbd] = [amountOf(row, 'thc'), amountOf(row, 'cbd')]
+  if (wanted === 'cbd') return cbd !== null && cbd > REAL_CBD
+  return wanted === 'thc' && thc !== null
+}
+
 const byName = (a: StrainRow, b: StrainRow) => a.name.localeCompare(b.name, 'en')
 
 export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow[] {
-  const { q, lead, has, aroma, kind, type, sort } = filters
+  const { q, lead, has, aroma, kind, type, potency, sort } = filters
   const found = searchStrains(rows, q).filter(
     (row) =>
       (!lead || row.terpenes[0]?.id === lead) &&
       (!has || row.terpenes.some(({ id }) => matchesTerpene(id, has))) &&
       (!aroma || matchesAroma(row, aroma)) &&
       (!kind || row.kind === kind) &&
-      (!type || (row.type ?? 'none') === type),
+      (!type || (row.type ?? 'none') === type) &&
+      (!potency || matchesPotency(row, potency)),
   )
   // A search by name keeps its own order: names that start with the query first.
   if (sort === NO_FILTERS.sort && q.trim()) return found
@@ -153,24 +175,40 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
       return place(a) === place(b) ? 0 : place(a) - place(b)
     },
     samples: (a, b) => results(b) - results(a),
+    // Strains without a figure follow.
+    thc: (a, b) => (amountOf(b, 'thc') ?? -1) - (amountOf(a, 'thc') ?? -1),
+    cbd: (a, b) => (amountOf(b, 'cbd') ?? -1) - (amountOf(a, 'cbd') ?? -1),
   }
   return [...found].sort((a, b) => compare[sort](a, b) || byName(a, b))
 }
 
 const CARD_TERPENES = 3
+const CARD_SMELLS = 3
 
-/** The row as a card. A terpene the list is filtered by is always on it, in place of the third one if need be. */
-export function rowToCard(row: StrainRow, wanted = ''): StrainCardData {
+/** The row as a card. A terpene or smell the list is filtered by is always on it, in place of the third one if need be. */
+export function rowToCard(row: StrainRow, wanted = '', smell = ''): StrainCardData {
   const listed = row.terpenes.slice(0, CARD_TERPENES)
   const found = wanted ? row.terpenes.find(({ id }) => matchesTerpene(id, wanted)) : undefined
   if (found && !listed.includes(found)) listed.splice(-1, 1, found)
+  const aromas = row.described.slice(0, CARD_SMELLS)
+  if (row.described.includes(smell) && !aromas.includes(smell)) aromas.splice(-1, 1, smell)
   return {
     id: row.id,
     name: row.name,
     type: row.type,
-    aromas: row.described.slice(0, 3),
+    aromas,
     top: listed.map(({ id, name, share }) => ({ id, name, share: share === null ? null : Math.round(share * 100) })),
   }
+}
+
+/** The nickname a search found, when the name itself does not contain what was typed. */
+export function matchedNickname({ name, aliases }: Pick<StrainRow, 'name' | 'aliases'>, query: string): string | null {
+  const needle = normalise(query)
+  if (!needle || normalise(name).includes(needle)) return null
+  return (
+    aliases.find((alias) => normalise(alias).includes(needle)) ??
+    (soundsLike(query, name) ? null : (aliases.find((alias) => soundsLike(query, alias)) ?? null))
+  )
 }
 
 /** Words used for the strains themselves, most used first. */
@@ -202,7 +240,7 @@ export interface Option {
 }
 
 /** Choices that exist in the data, so no filter can offer something that never matches. */
-export function filterOptions(rows: StrainRow[]): { has: Option[]; aroma: Option[]; type: Option[] } {
+export function filterOptions(rows: StrainRow[]): { has: Option[]; aroma: Option[]; type: Option[]; potency: Option[] } {
   const names = new Map(rows.flatMap((row) => row.terpenes.map(({ id, name }) => [id, name] as const)))
   const has = [...names]
     .map(([value, name]) => ({ value, label: value === 'pinene' ? 'Pinene, form not stated' : name }))
@@ -223,5 +261,9 @@ export function filterOptions(rows: StrainRow[]): { has: Option[]; aroma: Option
       group: 'A main terpene smells',
     })),
   ]
-  return { has, aroma, type }
+  const potency = [
+    { value: 'thc', label: 'THC figure known' },
+    { value: 'cbd', label: `CBD above ${REAL_CBD}%` },
+  ].filter(({ value }) => rows.some((row) => matchesPotency(row, value)))
+  return { has, aroma, type, potency }
 }

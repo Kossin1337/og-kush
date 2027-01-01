@@ -1,4 +1,9 @@
-import { isSesquiterpene } from '@/components/three/terpeneMapping'
+import { buildComparison } from '@/app/compare/model'
+import { distinctCaveats, otherNames, studyCount } from '@/components/strains/facts'
+import { joinBlooms } from '@/components/strains/petals/joint'
+import { barPose, createPose } from '@/components/strains/petals/pose'
+import { buildTerpeneCells, CELLS, isSesquiterpene } from '@/components/three/terpeneMapping'
+import { potencyNotes, potencyOf, testedText } from '@/lib/potency'
 import { describe, expect, it } from 'vitest'
 import { strains, terpenes } from '@/lib/data'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
@@ -10,6 +15,7 @@ import {
   leadCounts,
   NO_FILTERS,
   parseFilters,
+  matchedNickname,
   rowToCard,
   shareOf,
   smellCounts,
@@ -286,5 +292,74 @@ describe('3D form', () => {
   it('draws every C15 terpene in the data as a sesquiterpene, and no other', () => {
     const wrong = terpenes.filter((t) => isSesquiterpene(t.id) !== /^sesqui/.test(t.class ?? '')).map((t) => t.id)
     expect(wrong).toEqual([])
+  })
+})
+
+describe('facts in words', () => {
+  it('leaves out other names that only repeat the name', () => {
+    expect(
+      otherNames({ name: 'MAC (Miracle Alien Cookies)', aliases: ['MAC', 'Miracle Alien Cookies'] }),
+    ).toEqual([])
+    expect(otherNames({ name: 'ACDC', aliases: ['AC/DC'] })).toEqual([])
+    expect(otherNames({ name: 'Sour Diesel', aliases: ['Sour D'] })).toEqual(['Sour D'])
+  })
+  it('counts studies in plain words', () => {
+    expect(studyCount('rct', 1)).toBe('1 human trial')
+    expect(studyCount('animal', 4)).toBe('4 animal studies')
+  })
+  it('gives every warning once', () => {
+    const kept = distinctCaveats([
+      'This is a share of the detected signal, not an amount in the flower.',
+      'One flower sample was tested five times.',
+      'Ocimene here means the cis form.',
+      'Values are shares of the total signal, not amounts. One flower per strain name, tested five times.',
+      'Chemistry only, not effects.',
+    ])
+    expect(kept).toHaveLength(3)
+  })
+  it('never shows a THC figure without saying how much was tested', () => {
+    for (const { cannabinoids } of strains) {
+      if (!cannabinoids) continue
+      expect(testedText(cannabinoids)).toMatch(/tested|not stated/)
+      if (cannabinoids.n === 1) expect(potencyNotes(cannabinoids)[0]).toMatch(/one flower/)
+    }
+    expect(
+      potencyOf({
+        thc: { min: 15.71, max: 17.86, unit: '% by weight' },
+        cbd: { min: null, max: 0.04, unit: '% by weight' },
+        sources: [],
+      }).map(({ amount }) => amount),
+    ).toEqual(['15.7 to 17.9%', 'up to 0.04%'])
+  })
+  it('names the nickname a search found', () => {
+    expect(matchedNickname({ name: 'Sour Diesel', aliases: ['Sour D'] }, 'sour d')).toBeNull()
+    expect(matchedNickname({ name: 'Granddaddy Purple', aliases: ['GDP'] }, 'gdp')).toBe('GDP')
+  })
+})
+
+describe('petals', () => {
+  const box = { x: 100, y: -200, width: 300, height: 50 }
+  it('fills a bar exactly as far as the amount goes', () => {
+    for (const count of [1, 2, 3, 7, 40, 131]) {
+      const tips = Array.from({ length: count }, (_, index) => {
+        const { position, scale } = barPose(index, count, box, createPose())
+        return position.x + scale.y
+      })
+      expect(Math.max(...tips)).toBeCloseTo(box.x + box.width)
+      expect(Math.max(...tips)).toBeLessThanOrEqual(box.x + box.width + 1e-6)
+    }
+  })
+  it('covers as much of the joint bloom as two strains overlap', () => {
+    const measured = strains.filter((strain) => strain.terpeneProfile).slice(0, 12)
+    for (const a of measured)
+      for (const b of measured) {
+        const { pairs, columns } = buildComparison([a.id, b.id])
+        const pair = pairs[0]
+        if (!pair || pair.result.score === null) continue
+        const [left, right] = columns.map(({ weights }) => buildTerpeneCells(weights!.weights))
+        const joint = joinBlooms(pair.parts, [left!, right!])
+        expect(Math.abs(joint.cells.length / CELLS - pair.result.score)).toBeLessThan(0.05)
+        expect(joint.ways[0]).toHaveLength(left!.length)
+      }
   })
 })

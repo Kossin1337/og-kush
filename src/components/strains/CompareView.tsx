@@ -9,7 +9,7 @@ import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import TerpeneBar from '../TerpeneBar'
-import BloomStage from './BloomStage'
+import CompareStage from './petals/CompareStage'
 import styles from './CompareView.module.scss'
 
 interface Option {
@@ -51,44 +51,62 @@ const segmentsOf = (rows: CompareModel['rows'], column: number): Segment[] => {
   return listed.sort((a, b) => a.place - b.place)
 }
 
-/** The overlap of each pair as a number, the two profiles above each other, and why some pairs have no number. */
+/** The profiles of each pair above each other, their overlap as a number, and why some pairs have no number. */
 function Pairs({
   pairs,
   columns,
   rows,
+  scored,
 }: {
   pairs: ComparePair[]
   columns: CompareColumn[]
   rows: CompareModel['rows']
+  /** The number already stands on the stage. */
+  scored: boolean
 }) {
+  const shown = rows.filter(({ cells }) => cells.some(({ kind }) => kind === 'amount' || kind === 'ranked'))
   return (
-    <ul className={styles.pairs} aria-live="polite" data-count={pairs.length}>
-      {pairs.map(({ names, result, widest }) => (
-        <li key={names.join()}>
-          <p className={styles.score} data-none={result.score === null ? '' : undefined}>
-            <strong>{result.score === null ? 'No score' : percentText(result.score)}</strong>{' '}
-            {result.score === null ? `for ${names.join(' and ')}` : `of the profile of ${names.join(' and ')} overlaps`}
-          </p>
-          <div>
-            {names.map((name) => {
-              const column = columns.findIndex((entry) => entry.name === name)
-              return (
-                <div key={name} className={styles.profile}>
-                  <span>{name}</span>
-                  <TerpeneBar segments={segmentsOf(rows, column)} />
-                </div>
-              )
-            })}
-            <p>
-              {result.score === null
-                ? NO_SCORE[result.reason]
-                : widest &&
-                  `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className={styles.profiles}>
+      {scored && <h2>Side by side</h2>}
+      <ul className={styles.pairs} aria-live="polite" data-count={pairs.length} data-scored={scored ? '' : undefined}>
+        {pairs.map(({ names, result, widest }) => (
+          <li key={names.join()}>
+            {!scored && (
+              <p className={styles.score} data-none={result.score === null ? '' : undefined}>
+                <strong>{result.score === null ? 'No score' : percentText(result.score)}</strong>{' '}
+                {result.score === null
+                  ? `for ${names.join(' and ')}`
+                  : `of the profile of ${names.join(' and ')} is the same`}
+              </p>
+            )}
+            <div>
+              {names.map((name) => {
+                const column = columns.findIndex((entry) => entry.name === name)
+                return (
+                  <div key={name} className={styles.profile}>
+                    <span>{name}</span>
+                    <TerpeneBar segments={segmentsOf(rows, column)} />
+                  </div>
+                )
+              })}
+              <p>
+                {result.score === null
+                  ? NO_SCORE[result.reason]
+                  : widest &&
+                    `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul className={styles.key} aria-label="Colours in the bars">
+        {shown.map(({ id, name }) => (
+          <li key={id}>
+            <i style={{ background: terpeneColor(id) }} /> {name}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -111,6 +129,8 @@ export default function CompareView({
   const [wanted, setWanted] = useState<Scale>('share')
 
   const ids = columns.map(({ id }) => id)
+  // Two measured strains are put together on the stage, which also says how much they overlap.
+  const joined = pairs.length === 1 && pairs[0]!.result.score !== null ? pairs[0] : undefined
   const slots = Math.max(2, columns.length)
 
   const choose = (slot: number, id: string) => {
@@ -204,33 +224,14 @@ export default function CompareView({
       <header className={styles.intro}>
         <div className={styles.head}>
           <h1>Compare strains</h1>
-          <p>Solid petals are measured shares. Open rings are an order without amounts.</p>
+          <p>Solid petals are measured shares. Open rings are an order without amounts. <span>Drag to turn them.</span></p>
         </div>
-        <div className={styles.stage} data-count={slots}>
-          {Array.from({ length: slots }, (_, slot) => {
-            const column = columns[slot]
-            // Only neighbours have a place between them; the first and the third are scored below.
-            const score = pairs.find(({ names }) => names[0] === column?.name && names[1] === columns[slot + 1]?.name)
-              ?.result.score
-            return (
-              <div key={slot} className={styles.slot}>
-                {column?.weights ? (
-                  <BloomStage key={column.id} id={column.id} data={column.weights} className={styles.form} />
-                ) : (
-                  <div className={styles.blank}>
-                    <p>{column ? 'No sourced terpene data yet' : 'Its bloom appears here'}</p>
-                  </div>
-                )}
-                {picker(slot, 'Choose one')}
-                {score != null && (
-                  <p key={ids.join()} className={styles.between} aria-hidden="true">
-                    <strong>{percentText(score)}</strong> overlap
-                  </p>
-                )}
-              </div>
-            )
-          })}
-        </div>
+        <CompareStage
+          columns={columns}
+          slots={slots}
+          pair={joined}
+          picker={(slot) => picker(slot, 'Choose one')}
+        />
         {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
       </header>
 
@@ -239,7 +240,7 @@ export default function CompareView({
       {columns.length > 0 && (
         <>
           <section className={styles.body}>
-            {pairs.length > 0 && <Pairs pairs={pairs} columns={columns} rows={rows} />}
+            {pairs.length > 0 && <Pairs pairs={pairs} columns={columns} rows={rows} scored={joined !== undefined} />}
 
             <h2>Terpene by terpene</h2>
 
@@ -268,7 +269,9 @@ export default function CompareView({
 
             <table className={styles.table} role="table">
               <caption>
-                Terpenes, largest first.
+                {measured > 0
+                  ? `Largest share in ${columns.find(({ kind }) => kind === 'measured')?.name} first.`
+                  : 'In the order of the first ranking.'}
                 {showsReference && ` The upright mark repeats the value of ${columns[0]?.name}.`}
                 {scale === 'amount' && ' The light line is the spread each source reports.'}
               </caption>

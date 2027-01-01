@@ -3,30 +3,32 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
 import SourceList, { VERIFICATION_LABEL } from '@/components/SourceList'
-import BloomStage from '@/components/strains/BloomStage'
 import CompareWith from '@/components/strains/CompareWith'
 import FamilyTree from '@/components/strains/FamilyTree'
+import { distinctCaveats, HISTORY_SUPPORT, otherNames, studyCount } from '@/components/strains/facts'
 import { terpeneField } from '@/components/strains/field'
-import { fitName } from '@/components/strains/nameSize'
+import { fitName, widthOf } from '@/components/strains/nameSize'
+import HeroBloom from '@/components/strains/petals/HeroBloom'
+import HeroShares from '@/components/strains/petals/HeroShares'
+import PetalFall from '@/components/strains/petals/PetalFall'
 import StrainCard from '@/components/strains/StrainCard'
-import { MeasuredAmounts, RankedOrder, shortPercent } from '@/components/strains/TerpeneAmounts'
-import { EVIDENCE_LABEL, EVIDENCE_ORDER, lineage, papers, strains, terpenes } from '@/lib/data'
+import { MeasuredAmounts, RankedOrder } from '@/components/strains/TerpeneAmounts'
+import { EVIDENCE_ORDER, lineage, papers, strains, terpenes } from '@/lib/data'
 import { childrenOf, parentsOf } from '@/lib/lineage'
+import { potencyNotes, potencyOf, testedText } from '@/lib/potency'
 import { mostSimilar, sameOrder } from '@/lib/similarity'
 import { toCard } from '@/lib/strainCards'
 import { toRow } from '@/lib/strainFilters'
 import {
   aromaOf,
   BASIS_LABEL,
-  cannabinoidText,
   caveats,
   measurement,
   percentText,
   terpeneLabel,
   terpeneWeights,
 } from '@/lib/strainTerpenes'
-import { terpeneColor } from '@/lib/terpeneColors'
-import type { Confidence, Source, Strain } from '@/lib/types'
+import type { Source, Strain } from '@/lib/types'
 import styles from './page.module.scss'
 
 type Props = { params: Promise<{ id: string }> }
@@ -66,12 +68,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${strain.name}. ${summary(strain)}`,
     alternates: { canonical: `/strains/${strain.id}` },
   }
-}
-
-const SUPPORT: Record<Confidence, string> = {
-  documented: 'Documented',
-  'widely-reported': 'Widely reported, not proven',
-  disputed: 'Disputed between sources',
 }
 
 const listed = new Intl.ListFormat('en-GB')
@@ -138,11 +134,16 @@ export default async function StrainPage({ params }: Props) {
   const leading = new Map(strains.map((entry) => [entry.id, terpeneWeights(entry)?.weights[0]?.id ?? ''] as const))
   const mainWeight = data?.weights.slice(0, 3).map(({ weight }) => weight) ?? []
   const profilePapers = papers.filter((paper) => profile?.sourceIds.includes(paper.id))
-  const open = [...profilePapers.flatMap((paper) => paper.limitations ?? []), ...caveats(strain.notes)]
+  // What was noted about this strain comes before what the study says about all of its strains.
+  const open = distinctCaveats([...caveats(strain.notes), ...profilePapers.flatMap((paper) => paper.limitations ?? [])])
   const profileSources = (profile?.sources ?? []).filter(
     ({ url, title }) => !profilePapers.some((paper) => paper.url === url || paper.title === title),
   )
-  const { thc, cbd, sources: cannabinoidSources = [] } = strain.cannabinoids ?? {}
+  const cannabinoidSources = strain.cannabinoids?.sources ?? []
+  const potency = potencyOf(strain.cannabinoids)
+  const aliases = otherNames(strain)
+  const onMap = node?.origin?.lat != null
+  const samples = measured?.n ?? null
   const smellSources = strain.aromaSources ?? []
   const historySources = uniqueSources([
     ...(node?.sources ?? []),
@@ -167,106 +168,138 @@ export default async function StrainPage({ params }: Props) {
     return found && <StrainCard strain={found} badge={badge} />
   }
 
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <header className={styles.hero}>
-        <h1 style={{ '--one': title.one, '--two': title.two } as CSSProperties}>
-          {title.lines.map((line, index) => (
-            <span key={line}>
-              {index > 0 && ' '}
-              {line}
-            </span>
-          ))}
-        </h1>
-        {data && <BloomStage id={id} data={data} className={`${styles.bloom} ${data.ranked ? styles.rings : ''}`} />}
-        <div className={styles.legend}>
-          <p>
-            {summary(strain)}
-            {strain.aliases.length > 0 && ` Also called ${listed.format(strain.aliases)}.`}
-          </p>
-          <ol data-ranked={measured ? undefined : ''}>
-            {segments.map(({ id: terpeneId, name, share }, index) => {
-              const color = terpeneColor(terpeneId)
-              const inside = (
-                <>
-                  <b style={share === null ? undefined : ({ '--share': Math.sqrt(share) } as CSSProperties)}>
-                    {share === null ? index + 1 : shortPercent(share)}
-                  </b>
-                  <i style={{ color }} data-ring={share === null ? '' : undefined} />
-                  <span>{name}</span>
-                </>
-              )
-              return (
-                <li key={terpeneId}>
-                  {terpenes.some((terpene) => terpene.id === terpeneId) ? (
-                    <Link href={`/terpenes/${terpeneId}`}>{inside}</Link>
-                  ) : (
-                    <div>{inside}</div>
-                  )}
-                </li>
-              )
-            })}
-          </ol>
-          {data && (
-            <details>
-              <summary>How to read the bloom</summary>
-              {measured ? (
-                <p>
-                  It stands for one gland of the plant, enlarged. Each colour is a terpene. The larger its share, the
-                  more petals it gets and the longer they grow. Pointed petals are monoterpenes; three-sided ones are
-                  the heavier sesquiterpenes.
-                </p>
-              ) : (
-                <p>
-                  Open rings mean we know the order but not the amounts. Each terpene gets the same number of rings. The
-                  first in the ranking sits on top with the longest ones.
-                </p>
-              )}
-            </details>
-          )}
-        </div>
-      </header>
+  const hero = (
+    <header className={styles.hero}>
+      <h1 style={{ '--one': title.one, '--two': title.two } as CSSProperties}>
+        {title.lines.map((line, index) => (
+          <span key={line}>
+            {index > 0 && ' '}
+            {line}
+          </span>
+        ))}
+      </h1>
+      {data && <HeroBloom id={id} name={strain.name} data={data} listed={segments} className={styles.bloom} />}
+      <div className={styles.legend}>
+        {aliases.length > 0 && <p>Also called {listed.format(aliases)}.</p>}
+        {data && (
+          <>
+            <p>
+              {measured
+                ? samples === null
+                  ? 'Its terpenes, as measured in a lab:'
+                  : samples === 1
+                    ? 'Its terpenes in one lab-tested sample:'
+                    : `Its terpenes, averaged over ${samples} lab-tested samples:`
+                : 'Its terpenes in order. Nobody published the amounts:'}
+            </p>
+            <HeroShares
+              listed={segments.map((segment) => ({
+                ...segment,
+                hasPage: terpenes.some((terpene) => terpene.id === segment.id),
+              }))}
+            />
+          </>
+        )}
+        {strain.cannabinoids && potency.length > 0 && (
+          <details className={styles.potency}>
+            <summary>
+              {potency.map(({ key, name, amount, unit }) => (
+                <span key={key}>
+                  {name} <strong>{amount}</strong> {unit}
+                </span>
+              ))}
+              <small>{capital(testedText(strain.cannabinoids))}</small>
+            </summary>
+            {potencyNotes(strain.cannabinoids).map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+          </details>
+        )}
+      </div>
+    </header>
+  )
 
-      <section className={styles.glance} aria-label="At a glance">
-        <dl>
-          <div style={main[0] ? terpeneField(main[0]) : undefined}>
-            <dt>Smells</dt>
-            <dd>
-              <strong>{strain.aromas?.length ? listed.format(strain.aromas) : 'Not recorded'}</strong>
-              <p>
-                {strain.aromas?.length
-                  ? 'As people describe it, not as a lab measured it.'
-                  : 'We have no sourced description yet.'}
-              </p>
-            </dd>
-          </div>
-          <div>
-            <dt>Shop label</dt>
-            <dd>
-              <strong>{capital(strain.type ?? 'none')}</strong>
-              <p>
-                Shop labels do not predict chemistry. <Link href="/strains#shop-labels">What studies found</Link>
-              </p>
-            </dd>
-          </div>
-          <div>
-            <dt>Comes from</dt>
-            <dd>
-              {/* Our notes on where the map pin sits stay in the full facts further down. */}
-              <strong>{node?.origin?.place.replace(/\s*\(.*$/, '') ?? 'Place unknown'}</strong>
-              <p>{[node?.origin?.country, node?.era].filter(Boolean).join(', ') || 'No sourced place or date yet.'}</p>
-            </dd>
-          </div>
-          <div>
-            <dt>Parents</dt>
-            <dd>
-              {parents.length > 0 ? (
+  const chart = (
+    <section id="terpenes" className={styles.measured}>
+      <h2>{measured ? 'What the lab measured' : 'What is known about its terpenes'}</h2>
+      <div>
+        {measured ? (
+          <MeasuredAmounts data={measured} name={strain.name} />
+        ) : data ? (
+          <>
+            <p>Highest first, as listed by the source. We have no full set of amounts, so none are shown.</p>
+            <RankedOrder order={data.weights.map((weight) => weight.id)} />
+          </>
+        ) : (
+          <p>We have not found a sourced terpene profile for this strain, so nothing is shown here.</p>
+        )}
+      </div>
+      <aside>
+        <h3>About this data</h3>
+        <Facts
+          items={[
+            ['Kind', measured ? BASIS_LABEL[measured.basis] : data ? 'Order only' : 'None yet'],
+            ['Samples', measured?.n],
+            ['Method', measured && (measured.method ?? 'Not stated')],
+            ['Unit', measured?.unit],
+            ['Source status', profile && capital(VERIFICATION_LABEL[profile.verification])],
+          ]}
+        />
+        {open.length > 0 && (
+          <ul className={styles.caveats}>
+            {open.map((sentence) => (
+              <li key={sentence}>{linked(sentence)}</li>
+            ))}
+          </ul>
+        )}
+      </aside>
+    </section>
+  )
+
+  // Only what is known. The history section further down says what is not.
+  const place = node?.origin?.place.replace(/\s*\(.*$/, '')
+  const when = [node?.origin?.country, node?.era].filter(Boolean).join(', ')
+  const tiles = [
+    strain.aromas && strain.aromas.length > 0 && (
+      <div key="smell" data-tile="smell" style={main[0] ? terpeneField(main[0]) : undefined}>
+        <dt>Smells</dt>
+        <dd>
+          <strong>{listed.format(strain.aromas)}</strong>
+          <p>As people describe it, not as a lab measured it.</p>
+        </dd>
+      </div>
+    ),
+    strain.type && (
+      <div key="label">
+        <dt>Shop label</dt>
+        <dd>
+          <strong>{capital(strain.type)}</strong>
+          <p>
+            Shop labels do not predict chemistry. <Link href="/strains#shop-labels">What studies found</Link>
+          </p>
+        </dd>
+      </div>
+    ),
+    (place || when) && (
+      <div key="origin" data-tile="origin">
+        <dt>{place ? 'Comes from' : 'First seen'}</dt>
+        <dd>
+          {/* Our notes on where the map pin sits stay in the full facts further down. */}
+          <strong>{place ?? when}</strong>
+          {place && when && <p>{when}</p>}
+        </dd>
+      </div>
+    ),
+    (parents.length > 0 || node?.kind === 'landrace') && (
+      <div key="parents" data-tile="parents">
+        <dt>Parents</dt>
+        <dd>
+          {parents.length > 0 ? (
                 <ul>
                   {parents.map(({ node: parent, edge }) => (
                     <li key={parent.id}>
                       <Link
-                        href={leading.has(parent.id) ? `/strains/${parent.id}` : `/history?strain=${parent.id}#atlas`}
+                        href={leading.has(parent.id) ? `/strains/${parent.id}` : `/history/map?strain=${parent.id}`}
                       >
                         {leading.has(parent.id) && (
                           // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
@@ -278,59 +311,43 @@ export default async function StrainPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <strong>{node?.kind === 'landrace' ? 'None, a landrace' : 'Unknown'}</strong>
-              )}
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section className={styles.measured}>
-        <h2>{measured ? 'What the lab measured' : 'What is known about its terpenes'}</h2>
-        <div>
-          {measured ? (
-            <MeasuredAmounts data={measured} name={strain.name} />
-          ) : data ? (
-            <>
-              <p>Highest first, as listed by the source. We have no full set of amounts, so none are shown.</p>
-              <RankedOrder order={data.weights.map((weight) => weight.id)} />
-            </>
           ) : (
-            <p>We have not found a sourced terpene profile for this strain, so nothing is shown here.</p>
+            <strong>None, a landrace</strong>
           )}
-        </div>
-        <aside>
-          <h3>About this data</h3>
-          <Facts
-            items={[
-              ['Kind', measured ? BASIS_LABEL[measured.basis] : data ? 'Order only' : 'None yet'],
-              ['Samples', measured?.n],
-              ['Method', measured && (measured.method ?? 'Not stated')],
-              ['Unit', measured?.unit],
-              ['Source status', profile && capital(VERIFICATION_LABEL[profile.verification])],
-              ['THC', thc && cannabinoidText(thc)],
-              ['CBD', cbd && cannabinoidText(cbd)],
-            ]}
-          />
-          {open.length > 0 && (
-            <ul className={styles.caveats}>
-              {open.map((sentence) => (
-                <li key={sentence}>{linked(sentence)}</li>
-              ))}
-            </ul>
-          )}
-        </aside>
-      </section>
+        </dd>
+      </div>
+    ),
+  ].filter(Boolean)
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      {data ? (
+        <PetalFall id={id} data={data}>
+          {hero}
+          {chart}
+        </PetalFall>
+      ) : (
+        <>
+          {hero}
+          {chart}
+        </>
+      )}
+
+      {tiles.length > 0 && (
+        <section className={styles.glance} aria-label="At a glance">
+          <dl>{tiles}</dl>
+        </section>
+      )}
 
       {main.length > 0 && (
         <section className={styles.smell}>
           <header>
-            <h2>{strain.aromas?.length ? `Smells ${listed.format(strain.aromas)}` : 'The smells inside'}</h2>
+            <h2>The smells inside</h2>
             <div>
               {strain.aromas && strain.aromas.length > 0 && (
                 <p>
-                  That is how {strain.name} is described: an impression, not a measurement. Source:{' '}
+                  {strain.name} is described as {listed.format(strain.aromas)}. Source:{' '}
                   {smellSources.map((source, index) => (
                     <span key={source.url}>
                       {index > 0 && ', '}
@@ -342,7 +359,7 @@ export default async function StrainPage({ params }: Props) {
               )}
               <p>
                 Below is what its main terpenes smell like when isolated, and the kinds of studies we list for them.
-                None of it says what {strain.name} does.
+                This is chemistry: none of it says what {strain.name} does.
               </p>
             </div>
           </header>
@@ -351,14 +368,23 @@ export default async function StrainPage({ params }: Props) {
               const terpene = terpenes.find((t) => t.id === terpeneId)
               const levels = EVIDENCE_ORDER.flatMap((level) => {
                 const count = terpene?.evidence.filter((item) => item.evidenceLevel === level).length ?? 0
-                return count ? [`${EVIDENCE_LABEL[level].toLowerCase()} ${count}`] : []
+                return count ? [studyCount(level, count)] : []
               })
               return (
                 <li
                   key={terpeneId}
                   style={{ ...terpeneField(terpeneId), flexGrow: measured ? mainWeight[index]! / mainWeight[0]! : 1 }}
                 >
-                  <p className={styles.words}>{aromaOf(terpenes, terpeneId).join(', ')}</p>
+                  <p
+                    className={styles.words}
+                    style={
+                      {
+                        '--widest': Math.max(...aromaOf(terpenes, terpeneId).map((word) => widthOf(`${word},`))),
+                      } as CSSProperties
+                    }
+                  >
+                    {aromaOf(terpenes, terpeneId).join(', ')}
+                  </p>
                   <h3>
                     {terpene ? (
                       <Link href={`/terpenes/${terpeneId}`}>{terpene.name}</Link>
@@ -368,7 +394,7 @@ export default async function StrainPage({ params }: Props) {
                   </h3>
                   {terpene && terpene.alsoFoundIn.length > 0 && <p>Also in {terpene.alsoFoundIn.join(', ')}.</p>}
                   {terpene ? (
-                    <p>{levels.length > 0 ? `Findings we list: ${levels.join(', ')}.` : 'No sourced findings yet.'}</p>
+                    <p>{levels.length > 0 ? `We list ${listed.format(levels)}.` : 'No sourced findings yet.'}</p>
                   ) : (
                     <p>
                       The source does not say if this is <Link href="/terpenes/alpha-pinene">alpha-pinene</Link> or{' '}
@@ -386,7 +412,10 @@ export default async function StrainPage({ params }: Props) {
         <h2>Where it comes from</h2>
         {node ? (
           <div className={styles.origin}>
-            <p className={styles.story}>{node.story ?? 'No sourced story yet.'}</p>
+            <div className={styles.story}>
+              <p>{node.story ?? 'No sourced story yet.'}</p>
+              {node.story && <p>{HISTORY_SUPPORT[node.confidence]}</p>}
+            </div>
             <Facts
               items={[
                 [
@@ -395,7 +424,6 @@ export default async function StrainPage({ params }: Props) {
                 ],
                 ['Era', node.era ?? 'Unknown'],
                 ['Breeder', node.breeder ?? (node.kind === 'landrace' ? 'None, a landrace' : 'Unknown')],
-                ['How sure', SUPPORT[node.confidence]],
               ]}
             />
           </div>
@@ -405,8 +433,8 @@ export default async function StrainPage({ params }: Props) {
         {node && hasFamily && (
           <>
             <FamilyTree lineage={lineage} node={node} name={strain.name} leading={leading} />
-            <Link className={styles.button} href={`/history?strain=${id}#atlas`}>
-              See {strain.name} on the history map
+            <Link className={styles.button} href={`/history/${onMap ? 'map' : 'family'}?strain=${id}`}>
+              {onMap ? `See ${strain.name} on the history map` : `See ${strain.name} in the whole family tree`}
             </Link>
           </>
         )}
@@ -425,7 +453,7 @@ export default async function StrainPage({ params }: Props) {
             <p>
               {measured
                 ? similar.length > 0
-                  ? 'The percentage is how much of the two profiles overlaps, counting only terpenes both labs tested for. It compares chemistry, not effects. Samples vary a lot, so a gap of a few points means little.'
+                  ? 'The percentage is how much of the two profiles overlaps, counting only terpenes both labs tested for. Samples vary a lot, so a gap of a few points means little.'
                   : 'No other strain here has numbers that can be compared fairly with these, so we give no score.'
                 : twins.length > 0
                   ? 'Our sources list the same order for these strains. Without amounts nobody can say how close they really are, so there is no score.'

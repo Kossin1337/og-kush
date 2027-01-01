@@ -313,7 +313,8 @@
 
 .toolbar {
   position: sticky;
-  top: 0;
+  top: var(--header-room);
+  transition: top 0.3s $ease;
   z-index: 4;
   display: flex;
   flex-wrap: wrap;
@@ -442,11 +443,21 @@
 
   @include from($bp-lg) {
     select {
+      width: 7.6rem;
+    }
+
+    &:last-child select {
+      width: 11rem;
+    }
+  }
+
+  @media (min-width: 90rem) {
+    select {
       width: 9.5rem;
     }
 
     &:last-child select {
-      width: 13rem;
+      width: 12.5rem;
     }
   }
 }
@@ -493,7 +504,31 @@
     }
   }
 
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 0.8rem;
+    border-radius: 99rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      background: $glow;
+    }
+
+    // Only the sign on phones, so the toolbar stays one line high.
+    @media (max-width: 47.99rem) {
+      width: 2.75rem;
+      padding: 0 0 0 0.82rem;
+      gap: 2rem;
+      overflow: hidden;
+    }
+  }
+
   svg {
+    flex: none;
     width: 1.1rem;
     fill: currentColor;
   }
@@ -525,19 +560,28 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 0.9rem;
+  gap: 0 0.9rem;
   margin: 0;
-  padding: 0.75rem var(--gutter) 5rem;
+  padding: 0.75rem var(--gutter) 3rem;
   list-style: none;
 
   @include from($bp-md) {
     grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
-    gap: 3rem 1.25rem;
+    gap: 0 1.25rem;
   }
 
+  // The five lines of a card: picture, name, smell, terpenes, THC and CBD.
   li {
     position: relative;
     display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-bottom: 2rem;
+
+    @include from($bp-md) {
+      padding-bottom: 3rem;
+    }
   }
 }
 
@@ -730,6 +774,12 @@
     @include from($bp-lg) {
       grid-template: 'group name bar lead type pick' auto / 2.25rem 16rem minmax(0, 1fr) 20.5rem 5.25rem 2.75rem;
     }
+  }
+
+  a small {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
   }
 
   a {

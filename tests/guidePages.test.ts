@@ -2,9 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { pretendTrials, stackTrials } from '@/components/learn/chance'
 import { guides } from '@/components/learn/guides'
 import { sentencesOf } from '@/components/learn/types'
-import { bloomRadius, seedAt } from '@/components/research/bloom'
+import { ENTOURAGE_TESTS } from '@/components/learn/figureData'
+import { arrangeBlooms, arrangeYears, bloomRadius, FIELD, nextSpot, seedAt, spotAt } from '@/components/research/bloom'
+import { checkedText } from '@/components/research/CheckBadge'
 import { contrast, fieldOf } from '@/components/terpenes/ink'
+import { papers } from '@/lib/data'
 import { TERPENE_COLORS } from '@/lib/terpeneColors'
+import type { Verification } from '@/lib/types'
 
 describe('terpene fields', () => {
   it('carry small text at AA contrast in every terpene colour', () => {
@@ -50,6 +54,83 @@ describe('pretend trials', () => {
     for (let people = 5; people <= 150; people += 1) {
       const highest = Math.max(...stackTrials(pretendTrials(people)).map(({ level }) => level))
       expect(highest).toBeLessThan(18)
+    }
+  })
+})
+
+describe('marks of the research chart', () => {
+  const ids = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}-${index}`)
+  const closest = (spots: Map<string, [number, number]>) => {
+    const all = [...spots.values()]
+    return Math.min(...all.flatMap(([x, y], index) => all.slice(index + 1).map(([a, b]) => Math.hypot(a - x, b - y))))
+  }
+  const inside = (spots: Map<string, [number, number]>) =>
+    [...spots.values()].every(([x, y]) => x >= 0 && x <= FIELD.width && y >= 0 && y <= FIELD.height)
+
+  it('give every paper one place inside the field, without overlap', () => {
+    const { spots, scale } = arrangeBlooms([
+      { key: 'people', ids: ids('p', 58) },
+      { key: 'none', ids: [] },
+      { key: 'animals', ids: ids('a', 21) },
+      { key: 'cells', ids: ids('c', 11) },
+      { key: 'chemistry', ids: ids('m', 40) },
+    ])
+    expect(spots.size).toBe(130)
+    expect(inside(spots)).toBe(true)
+    expect(closest(spots)).toBeGreaterThan(scale * 0.5)
+  })
+
+  it('stand in the column of their year', () => {
+    const papers = [
+      { id: 'old', year: 1999 },
+      { id: 'undated', year: null },
+      { id: 'a', year: 2020 },
+      { id: 'b', year: 2020 },
+      { id: 'c', year: 2021 },
+    ]
+    const { spots } = arrangeYears(papers, 2015, 2021)
+    expect(spots.size).toBe(papers.length)
+    expect(inside(spots)).toBe(true)
+    expect(spots.get('a')![0]).toBe(spots.get('b')![0])
+    expect(spots.get('c')![0]).toBeGreaterThan(spots.get('a')![0])
+    expect(spots.get('old')![0]).toBeLessThan(spots.get('a')![0])
+  })
+
+  it('can be reached with arrow keys and by touch', () => {
+    const spots = new Map<string, [number, number]>([
+      ['left', [1, 5]],
+      ['middle', [5, 5]],
+      ['right', [9, 5]],
+      ['below', [5, 9]],
+    ])
+    expect(nextSpot(spots, 'left', 'ArrowRight')).toBe('middle')
+    expect(nextSpot(spots, 'middle', 'ArrowDown')).toBe('below')
+    expect(nextSpot(spots, 'left', 'ArrowLeft')).toBeNull()
+    expect(nextSpot(spots, 'left', 'Enter')).toBeNull()
+    expect(spotAt(spots, 5.6, 5.4)).toBe('middle')
+    expect(spotAt(spots, 20, 20)).toBeNull()
+  })
+})
+
+describe('how far the checking has come', () => {
+  const papers = (...levels: Verification[]) => levels.map((verification) => ({ verification }))
+
+  it('is said without claiming more than was done', () => {
+    expect(checkedText(papers('full-text', 'abstract', 'search-snippet'))).toBe('1 of 3 opened in full text')
+    expect(checkedText(papers('full-text', 'full-text'))).toBe('All 2 opened in full text')
+    expect(checkedText(papers('abstract', 'abstract'))).toBe('Checked against abstracts only')
+    expect(checkedText(papers('abstract', 'search-snippet'))).toBe('Not opened in full text yet')
+  })
+})
+
+describe('tests of the entourage effect', () => {
+  it('quote only numbers that stand in the entry of their paper', () => {
+    for (const { paperId, text } of ENTOURAGE_TESTS) {
+      const paper = papers.find(({ id }) => id === paperId)
+      const entry = `${paper?.finding} ${paper?.limitations ?? ''} ${paper?.title}`.replace(/,/g, '')
+      for (const number of text.replace(/,/g, '').match(/\d+(\.\d+)?/g) ?? []) {
+        expect(entry, `${paperId}: ${number}`).toContain(number)
+      }
     }
   })
 })

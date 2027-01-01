@@ -1,6 +1,7 @@
 import { VERIFICATION_LABEL } from '@/components/SourceList'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { parentsOf } from '@/lib/lineage'
+import { potencyOf, testedText } from '@/lib/potency'
 import { overlap, type Similarity } from '@/lib/similarity'
 import {
   BASIS_LABEL,
@@ -40,6 +41,16 @@ export interface ComparePair {
   result: Similarity
   /** Terpene whose share differs most, among those both labs tested for. */
   widest: { name: string; shares: [number, number] } | null
+  /** Shares of the terpenes both labs tested for, each profile adding up to 1. What the score is made of. */
+  parts: ComparePart[]
+}
+
+export interface ComparePart {
+  id: string
+  name: string
+  shares: [number, number]
+  /** The same two shares as part of everything each lab reported, as in the table. */
+  reported: [number, number]
 }
 
 export interface CompareModel {
@@ -49,6 +60,8 @@ export interface CompareModel {
 }
 
 export const FACT_ROWS = [
+  'THC',
+  'CBD',
   'Data',
   'Samples',
   'Method',
@@ -68,7 +81,13 @@ function facts(strain: Strain, measured: Measurement | null): Record<(typeof FAC
   const parents = parentsOf(lineage, strain.id).map(({ node: parent, edge }) =>
     edge.confidence === 'documented' ? parent.name : `${parent.name} (${edge.confidence.replace('-', ' ')})`,
   )
+  const figure = (wanted: 'thc' | 'cbd') => {
+    const found = potencyOf(strain.cannabinoids).find(({ key }) => key === wanted)
+    return found && strain.cannabinoids ? `${found.amount} ${found.unit}, ${testedText(strain.cannabinoids)}` : ''
+  }
   return {
+    THC: figure('thc'),
+    CBD: figure('cbd'),
     Data: measured ? `${BASIS_LABEL[measured.basis]}, ${measured.unit}` : ranked ? 'Order only' : 'None yet',
     Samples: measured?.n?.toString() ?? '',
     Method: measured?.method ?? (measured || ranked ? 'Not stated' : ''),
@@ -100,10 +119,17 @@ export function buildComparison(ids: string[]): CompareModel {
     hasPage: terpenes.some((terpene) => terpene.id === id),
     cells: chosen.map((strain, index) => status(strain, profiles[index] ?? null, id)),
   }))
-  // Largest measured share first. Terpenes known only from a ranking follow in that order.
-  const share = (row: CompareRow) => Math.max(0, ...row.cells.map((c) => (c.kind === 'amount' ? c.reading.share : 0)))
+  // The first measured column runs from its largest share down. What it does not have follows, by the next column.
+  const share = (row: CompareRow, column: number) => {
+    const cell = row.cells[column]
+    return cell?.kind === 'amount' ? cell.reading.share : 0
+  }
   const place = (row: CompareRow) => Math.min(...row.cells.map((c) => (c.kind === 'ranked' ? c.place : Infinity)))
-  rows.sort((a, b) => share(b) - share(a) || place(a) - place(b))
+  rows.sort(
+    (a, b) =>
+      chosen.map((_, column) => share(b, column) - share(a, column)).find((difference) => difference !== 0) ??
+      place(a) - place(b),
+  )
 
   const pairs = chosen.flatMap((a, i) =>
     chosen.slice(i + 1).map((b, offset): ComparePair => {
@@ -111,16 +137,20 @@ export function buildComparison(ids: string[]): CompareModel {
       const result = overlap(left, right)
       const shareIn = (profile: Measurement | null, id: string) =>
         profile?.readings.find((r) => r.id === id)?.share ?? 0
-      const [widest] =
-        result.score === null
-          ? []
-          : result.shared
-              .map((id) => ({
-                name: terpeneLabel(terpenes, id),
-                shares: [shareIn(left, id), shareIn(right, id)] as [number, number],
-              }))
-              .sort((x, y) => Math.abs(y.shares[0] - y.shares[1]) - Math.abs(x.shares[0] - x.shares[1]))
-      return { names: [a.name, b.name], result, widest: widest ?? null }
+      if (result.score === null) return { names: [a.name, b.name], result, widest: null, parts: [] }
+      const common = result.shared.map((id): ComparePart => {
+        const reported: [number, number] = [shareIn(left, id), shareIn(right, id)]
+        return { id, name: terpeneLabel(terpenes, id), shares: reported, reported }
+      })
+      const gap = ({ shares: [x, y] }: ComparePart) => Math.abs(x - y)
+      const [widest] = [...common].sort((x, y) => gap(y) - gap(x))
+      const total = (side: 0 | 1) => common.reduce((sum, { shares }) => sum + shares[side], 0)
+      const [inLeft, inRight] = [total(0), total(1)]
+      const parts = common
+        .map((part): ComparePart => ({ ...part, shares: [part.shares[0] / inLeft, part.shares[1] / inRight] }))
+        .filter(({ shares }) => Math.max(...shares) > 0)
+        .sort((x, y) => Math.min(...y.shares) - Math.min(...x.shares) || Math.max(...y.shares) - Math.max(...x.shares))
+      return { names: [a.name, b.name], result, widest: widest ?? null, parts }
     }),
   )
 

@@ -59,7 +59,7 @@ export default function FamilyTree({ lineage, node, name, leading }: Props) {
       <li key={relative.id} data-confidence={edge.confidence}>
         {picture(relative)}
         <div>
-          <Link href={leading.has(relative.id) ? `/strains/${relative.id}` : `/history?strain=${relative.id}#atlas`}>
+          <Link href={leading.has(relative.id) ? `/strains/${relative.id}` : `/history/map?strain=${relative.id}`}>
             {relative.name}
           </Link>
           <p>
@@ -99,7 +99,7 @@ export default function FamilyTree({ lineage, node, name, leading }: Props) {
         )}
         {hidden > 0 && (
           <p className={styles.rest}>
-            <Link href={`/history?strain=${node.id}#atlas`}>{hidden} more on the history page</Link>
+            <Link href={`/history/family?strain=${node.id}`}>{hidden} more on the history page</Link>
           </p>
         )}
       </div>

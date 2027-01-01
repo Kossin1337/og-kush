@@ -1,11 +1,9 @@
 import Link from 'next/link'
 import { terpenes } from '@/lib/data'
-import { amountFormat, percentText, terpeneLabel, type Measurement } from '@/lib/strainTerpenes'
+import { amountFormat, terpeneLabel, type Measurement } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
+import { shortPercent } from './percent'
 import styles from './TerpeneAmounts.module.scss'
-
-/** For big numerals, where "under 1%" would not fit. */
-export const shortPercent = (share: number) => (share > 0 && share < 0.005 ? '<1%' : percentText(share))
 
 /** Unspecified pinene has no page of its own. */
 function TerpeneName({ id }: { id: string }) {
@@ -31,7 +29,7 @@ function Missing({ title, ids }: { title: string; ids: string[] }) {
 
 /** A table whose middle column is a bar chart on one shared scale. The thin line is the spread the source reports. */
 export function MeasuredAmounts({ data, name }: { data: Measurement; name: string }) {
-  const { readings, unit, trace, absent } = data
+  const { readings, unit, n, trace, absent } = data
   const top = Math.max(...readings.map(({ value, sd }) => value + (sd ?? 0)))
   const format = amountFormat(readings)
   const hasSpread = readings.some(({ sd }) => sd !== null)
@@ -55,7 +53,10 @@ export function MeasuredAmounts({ data, name }: { data: Measurement; name: strin
               </th>
               <td className={styles.plot}>
                 <div>
-                  <span style={{ width: `${(value / top) * 100}%`, background: terpeneColor(id) }} />
+                  <span
+                    data-petals-to={id}
+                    style={{ width: `${(value / top) * 100}%`, background: terpeneColor(id) }}
+                  />
                   {sd !== null && (
                     <i
                       style={{
@@ -79,8 +80,8 @@ export function MeasuredAmounts({ data, name }: { data: Measurement; name: strin
       <Missing title="Found, but too little to count:" ids={trace} />
       {hasSpread && (
         <p className={styles.key}>
-          The light line on each bar is the spread the source reports, either side of the average. Where it is long, the
-          results differed a lot from each other.
+          The light line on each bar is the spread the source reports, either side of the average.
+          {n !== 1 && ' Where it is long, the results differed a lot from each other.'}
         </p>
       )}
     </>
@@ -93,7 +94,7 @@ export function RankedOrder({ order }: { order: string[] }) {
     <ol className={styles.order}>
       {order.map((id) => (
         <li key={id}>
-          <span style={{ borderColor: terpeneColor(id) }} aria-hidden="true" />
+          <span data-petals-to={id} style={{ borderColor: terpeneColor(id) }} aria-hidden="true" />
           <strong>
             <TerpeneName id={id} />
           </strong>

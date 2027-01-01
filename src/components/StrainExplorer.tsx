@@ -3,13 +3,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ANY_PINENE,
   filterOptions,
   filterRows,
   filtersToQuery,
   leadCounts,
+  matchedNickname,
   matchesTerpene,
   NO_FILTERS,
   parseFilters,
@@ -26,6 +27,7 @@ import {
 } from '@/lib/strainFilters'
 import { percentText } from '@/lib/strainTerpenes'
 import { terpeneField } from './strains/field'
+import { MAX_PICKS, pickStore } from './strains/picks'
 import StrainCard from './strains/StrainCard'
 import TerpeneBar from './TerpeneBar'
 import styles from './StrainExplorer.module.scss'
@@ -33,7 +35,6 @@ import styles from './StrainExplorer.module.scss'
 /** Typing re-renders the list on every key, and most cards stay as they are. */
 const Card = memo(StrainCard)
 
-const MAX_COMPARE = 3
 const SMELLS_SHOWN = 12
 /** Terpenes that lead this few strains keep their own width, so they never fill a line by themselves. */
 const ALONE = 2
@@ -51,6 +52,9 @@ const ICON: Record<View, string> = {
   grid: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
   list: 'M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z',
 }
+/** Blooms scattered in a space, as on the page it leads to. */
+const GALAXY_ICON =
+  'M5 4.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM12 1.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 9a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM4.5 11.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z'
 const VIEW_LABEL: Record<View, string> = { grid: 'Pictures', list: 'Table' }
 
 function Choice({
@@ -109,6 +113,17 @@ function Lead({ row, focus }: { row: StrainRow; focus: string }) {
   return <>{share === null ? `${name}: place ${found + 1}, amount unknown` : `${name}: ${percentText(share)}`}</>
 }
 
+function PotencyText({ row, only }: { row: StrainRow; only: 'thc' | 'cbd' }) {
+  const found = row.potency.find(({ key }) => key === only)
+  return found ? (
+    <>
+      {found.amount} {found.unit}, {row.tested}
+    </>
+  ) : (
+    'no figure'
+  )
+}
+
 function Bloom({ id, className, size = 440 }: { id: string; className?: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
   return <img className={className} src={`/blooms/${id}.webp`} alt="" width={size} height={size} />
@@ -119,7 +134,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   const reduceMotion = useReducedMotion()
   const [filters, setFilters] = useState<StrainFilters>(() => parseFilters(params))
   const [open, setOpen] = useState(false)
-  const [picked, setPicked] = useState<string[]>([])
+  const picked = useSyncExternalStore(pickStore.subscribe, pickStore.read, pickStore.readOnServer)
   const results = useRef<HTMLDivElement>(null)
 
   // The address follows the filters. Links and the back button work the other way round.
@@ -148,7 +163,10 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
 
   const options = useMemo(() => filterOptions(rows), [rows])
   const visible = useMemo(() => filterRows(rows, filters), [rows, filters])
-  const cards = useMemo(() => new Map(rows.map((row) => [row.id, rowToCard(row, filters.has)])), [rows, filters.has])
+  const cards = useMemo(
+    () => new Map(rows.map((row) => [row.id, rowToCard(row, filters.has, filters.aroma)])),
+    [rows, filters.has, filters.aroma],
+  )
   const leads = useMemo(() => leadCounts(rows), [rows])
   const smells = useMemo(() => smellCounts(rows).slice(0, SMELLS_SHOWN), [rows])
   // Counts on the controls answer "how many would I see", given every other filter.
@@ -167,8 +185,10 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     { value: 'name', label: 'Name' },
     { value: 'lead', label: 'Leading terpene' },
     { value: 'share', label: hasName ? `Most ${hasName.toLowerCase()}` : 'Most one-sided profile' },
+    { value: 'thc', label: 'Highest THC figure' },
+    { value: 'cbd', label: 'Highest CBD figure' },
   ]
-  const active = (['lead', 'has', 'aroma', 'kind', 'type'] as const).filter((key) => filters[key]).length
+  const active = (['lead', 'has', 'aroma', 'kind', 'type', 'potency'] as const).filter((key) => filters[key]).length
   const anyFilter = active > 0 || Boolean(filters.q.trim())
   const clear = () => setFilters((current) => ({ ...NO_FILTERS, sort: current.sort, view: current.view }))
 
@@ -177,8 +197,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     return filters.sort === 'name' ? row.name.charAt(0).toUpperCase() : ''
   }
 
+  const byPotency = filters.sort === 'thc' || filters.sort === 'cbd' ? filters.sort : null
+  const withFigure = rows.filter(({ potency }) => potency.length > 0).length
+  const withSmell = rows.filter(({ described }) => described.length > 0).length
+
   const toggle = (id: string) =>
-    setPicked((current) => (current.includes(id) ? current.filter((other) => other !== id) : [...current, id]))
+    pickStore.write(picked.includes(id) ? picked.filter((other) => other !== id) : [...picked, id])
   const pickedRows = picked.flatMap((id) => rows.find((row) => row.id === id) ?? [])
   const compareHref = `/compare?${pickedRows.map(({ id }, index) => `${'abc'[index]}=${id}`).join('&')}`
 
@@ -187,7 +211,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
       <input
         type="checkbox"
         checked={picked.includes(id)}
-        disabled={!picked.includes(id) && picked.length >= MAX_COMPARE}
+        disabled={!picked.includes(id) && picked.length >= MAX_PICKS}
         onChange={() => toggle(id)}
       />
       <span>
@@ -200,7 +224,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   const order = visible.map(({ id }) => id).join()
 
   const grid = (
-    <ul className={styles.grid}>
+    <ul className={styles.grid} data-card-grid>
       <AnimatePresence initial={false}>
         {visible.map((row, index) => (
           <motion.li
@@ -211,7 +235,14 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <Card strain={cards.get(row.id)!} mark={filters.has} lazy={index >= EAGER} />
+            <Card
+              strain={cards.get(row.id)!}
+              mark={filters.has}
+              lazy={index >= EAGER}
+              nickname={matchedNickname(row, filters.q)}
+              potency={row.potency}
+              tested={row.tested}
+            />
             {pick(row, styles.add)}
           </motion.li>
         ))}
@@ -224,7 +255,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
       <div className={styles.columns} aria-hidden="true">
         <span>Strain</span>
         <span>All reported terpenes</span>
-        <span>{hasName && filters.has ? hasName : 'Main terpenes'}</span>
+        <span>{byPotency ? byPotency.toUpperCase() : hasName && filters.has ? hasName : 'Main terpenes'}</span>
         <span>Label</span>
         <span>Compare</span>
       </div>
@@ -242,10 +273,13 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               data-first={first ? '' : undefined}
             >
               <span className={styles.group}>{first && group}</span>
-              <Link href={`/strains/${row.id}`}>{row.name}</Link>
+              <Link href={`/strains/${row.id}`}>
+                {row.name}
+                {matchedNickname(row, filters.q) && <small>also called {matchedNickname(row, filters.q)}</small>}
+              </Link>
               <TerpeneBar segments={row.terpenes} focus={filters.has} />
               <span className={styles.lead}>
-                <Lead row={row} focus={filters.has} />
+                {byPotency ? <PotencyText row={row} only={byPotency} /> : <Lead row={row} focus={filters.has} />}
               </span>
               <span className={styles.type}>{row.type ?? 'unlabelled'}</span>
               {pick(row, styles.pick)}
@@ -368,6 +402,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
           <Choice label="Smell" value={filters.aroma} options={options.aroma} onChange={(aroma) => set({ aroma })} />
           <Choice label="Shop label" value={filters.type} options={options.type} onChange={(type) => set({ type })} />
           <Choice
+            label="THC and CBD"
+            value={filters.potency}
+            options={options.potency}
+            onChange={(potency) => set({ potency })}
+          />
+          <Choice
             label="Sort by"
             value={filters.sort}
             options={sorts}
@@ -395,6 +435,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               </svg>
             </button>
           ))}
+          <Link href="/strains/galaxy">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d={GALAXY_ICON} />
+            </svg>
+            Galaxy
+          </Link>
         </div>
       </div>
 
@@ -403,6 +449,18 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
           <p className={styles.note}>
             Indica, sativa and hybrid are shop labels. They do not predict which terpenes are inside.{' '}
             <a href="#shop-labels">What studies found</a>
+          </p>
+        )}
+        {filters.aroma && !filters.aroma.startsWith('terpene-') && (
+          <p className={styles.note}>
+            We have a sourced smell for {withSmell} of {rows.length} strains. The other {rows.length - withSmell} cannot
+            show up here.
+          </p>
+        )}
+        {(filters.potency || byPotency) && (
+          <p className={styles.note}>
+            We have a lab figure for {withFigure} of {rows.length} strains, often from very few flowers. The same name can
+            test very differently elsewhere.
           </p>
         )}
         {visible.length === 0 ? (
@@ -454,11 +512,11 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                   </motion.li>
                 ))}
               </AnimatePresence>
-              {Array.from({ length: MAX_COMPARE - pickedRows.length }, (_, index) => (
+              {Array.from({ length: MAX_PICKS - pickedRows.length }, (_, index) => (
                 <li key={`free-${index}`} className={styles.free} aria-hidden="true" />
               ))}
             </ul>
-            <button type="button" className={styles.reset} onClick={() => setPicked([])}>
+            <button type="button" className={styles.reset} onClick={() => pickStore.write([])}>
               Clear
             </button>
             <Link href={compareHref}>{pickedRows.length === 1 ? 'Pick one more' : `Compare ${pickedRows.length}`}</Link>

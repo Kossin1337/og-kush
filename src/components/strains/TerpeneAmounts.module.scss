@@ -88,9 +88,24 @@
     border-radius: 1rem;
   }
 
+  // The petals of the bloom lie on the bar, so the bar itself is only the shade under them.
+  [data-live] & div {
+    animation: none;
+  }
+
+  [data-live] & span {
+    clip-path: inset(0 calc(100% - var(--fill, 0) * 100%) 0 0 round 1rem);
+    filter: brightness(0.75) saturate(1.1);
+  }
+
+  [data-live] & i {
+    opacity: var(--fill, 0);
+  }
+
   // The spread: light with a dark edge, so it shows on every colour and past the end of the bar.
   i {
     position: absolute;
+    z-index: 2;
     top: calc(50% - 4px);
     height: 8px;
     border: 2px solid $leaf;
@@ -221,6 +236,16 @@
     &::before {
       content: counter(place);
       color: $leaf;
+    }
+
+    // The rings of the bloom take the place of the drawn one.
+    [data-live] & {
+      border-color: transparent !important;
+
+      &::before {
+        opacity: var(--fill, 0);
+        scale: calc(0.5 + 0.5 * var(--fill, 0));
+      }
     }
   }
 

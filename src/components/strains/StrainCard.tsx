@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import type { StrainCardData } from '@/lib/strainCards'
 import { matchesTerpene } from '@/lib/strainFilters'
+import type { Potency } from '@/lib/potency'
 import { terpeneColor } from '@/lib/terpeneColors'
 import styles from './StrainCard.module.scss'
 
@@ -12,10 +13,15 @@ interface Props {
   badge?: ReactNode
   /** The terpene the visitor asked for, set in bold. */
   mark?: string
+  /** The nickname that made a search find this strain. */
+  nickname?: string | null
+  potency?: Potency[]
+  /** How much testing the THC and CBD figures rest on. Always shown with them. */
+  tested?: string
 }
 
 /** A strain as its terpene bloom, on the colour of the terpene that leads. Works in server and client components. */
-export default function StrainCard({ strain, lazy = true, badge, mark }: Props) {
+export default function StrainCard({ strain, lazy = true, badge, mark, nickname, potency = [], tested }: Props) {
   const { id, name, type, aromas, top } = strain
   const corner = badge ?? type
   return (
@@ -25,10 +31,13 @@ export default function StrainCard({ strain, lazy = true, badge, mark }: Props) 
         <img data-morph="bloom" src={`/blooms/${id}.webp`} alt="" width={440} height={440} loading={lazy ? 'lazy' : 'eager'} />
         {corner && <span className={badge ? styles.badge : styles.type}>{corner}</span>}
       </span>
-      <Link href={`/strains/${id}`} className={styles.name}>
-        {name}
-      </Link>
-      {aromas.length > 0 && <span className={styles.smell}>Smells {aromas.join(', ')}</span>}
+      <div className={styles.title}>
+        <Link href={`/strains/${id}`} className={styles.name}>
+          {name}
+        </Link>
+        {nickname && <span>Also called {nickname}</span>}
+      </div>
+      <span className={styles.smell}>{aromas.length > 0 ? `Smells ${aromas.join(', ')}` : 'No smell on record'}</span>
       <span className={styles.terpenes}>
         {top.map((terpene) => (
           <span key={terpene.id} data-marked={mark && matchesTerpene(terpene.id, mark) ? '' : undefined}>
@@ -39,6 +48,18 @@ export default function StrainCard({ strain, lazy = true, badge, mark }: Props) 
           </span>
         ))}
       </span>
+      {potency.length > 0 && (
+        <span className={styles.potency}>
+          {potency.map(({ key, name: label, amount }) => (
+            <b key={key}>
+              {label} {amount}
+            </b>
+          ))}{' '}
+          <span>
+            {potency[0]!.unit}, {tested}
+          </span>
+        </span>
+      )}
     </article>
   )
 }
