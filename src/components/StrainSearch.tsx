@@ -4,44 +4,61 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useId, useState, type FormEvent } from 'react'
 import { searchStrains, type SearchableStrain } from '@/lib/search'
+import { searchSite } from '@/lib/siteSearch'
+import { terpeneField } from './strains/field'
+import { useSearchIndex } from './search/useSearchIndex'
 import styles from './StrainSearch.module.scss'
 
+/** The field in the hero. Strains come with the page and answer at once; terpenes, guides and papers follow from the site's index. */
 export default function StrainSearch({ strains }: { strains: SearchableStrain[] }) {
   const router = useRouter()
   const inputId = useId()
   const [query, setQuery] = useState('')
-  const matches = query.trim() ? searchStrains(strains, query).slice(0, 5) : []
+  const { entries, load } = useSearchIndex()
+  const asked = query.trim()
+  const named = asked ? searchStrains(strains, asked) : []
+  const hits = asked && entries ? searchSite(entries, asked) : []
+  const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page') && !(close && named.length > 0)).slice(0, 3)
+  const papers = hits.filter(({ kind, close }) => kind === 'Paper' && !close).length
+  const matches = named.slice(0, others.length + Math.sign(papers) > 1 ? 3 : 4)
+  const papersHref = `/research?q=${encodeURIComponent(asked)}`
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     // Read the field itself: on a slow phone it can be filled in before React is listening.
     const typed = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-    const first = typed ? searchStrains(strains, typed)[0] : undefined
-    router.push(first ? `/strains/${first.id}` : `/strains?q=${encodeURIComponent(typed)}`)
+    const strain = typed ? searchStrains(strains, typed)[0] : undefined
+    const found = typed && entries ? searchSite(entries, typed) : []
+    const paper = found[0]?.kind === 'Paper'
+    // Someone who types "limonene" wants the terpene, and someone who types "sleep" wants the studies.
+    if (paper && !strain) return router.push(`/research?q=${encodeURIComponent(typed)}`)
+    const top = found[0] && !found[0].close && !paper ? found[0].href : undefined
+    router.push(top ?? (strain ? `/strains/${strain.id}` : (found[0]?.href ?? `/strains?q=${encodeURIComponent(typed)}`)))
   }
 
   return (
     <form className={styles.form} action="/strains" onSubmit={onSubmit} role="search">
-      <label htmlFor={inputId}>Find a strain</label>
+      <label htmlFor={inputId}>Find a strain, a terpene or a study</label>
       <div className={styles.row}>
         <input
           id={inputId}
           type="search"
           name="q"
           autoComplete="off"
-          placeholder="Search 112 strains"
+          placeholder="Blue Dream, citrus, sleep"
+          onFocus={load}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         <button type="submit">Search</button>
       </div>
       <div aria-live="polite" className={styles.results}>
-        {query.trim() && matches.length === 0 && (
+        {asked && entries && matches.length + others.length + papers === 0 && (
           <p className={styles.empty}>
-            No strain called &ldquo;{query}&rdquo; yet. <Link href="/strains">See all strains</Link>
+            Nothing found for &ldquo;{query}&rdquo;. <Link href="/strains">See all strains</Link>
           </p>
         )}
-        {matches.length > 0 && (
+        {matches.length + others.length + papers > 0 && (
           <ul className={styles.matches}>
             {matches.map(({ id, name }) => (
               <li key={id}>
@@ -52,6 +69,22 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
                 </Link>
               </li>
             ))}
+            {others.map(({ kind, title, href }) => (
+              <li key={href}>
+                <Link href={href}>
+                  <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />
+                  {title}
+                </Link>
+              </li>
+            ))}
+            {papers > 0 && (
+              <li>
+                <Link href={papersHref}>
+                  <i data-count>{papers}</i>
+                  {papers === 1 ? 'Paper that mentions' : 'Papers that mention'} &ldquo;{asked}&rdquo;
+                </Link>
+              </li>
+            )}
           </ul>
         )}
       </div>

@@ -38,6 +38,7 @@
   }
 
   a {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -54,6 +55,13 @@
 
   @include from($bp-md) {
     display: block;
+  }
+}
+
+// Between tablet and laptop there is only room for the five parts.
+.tool {
+  @media (max-width: 61.99rem) {
+    display: none;
   }
 }
 
@@ -91,6 +99,7 @@
   }
 
   li {
+    position: relative;
     display: flex;
     flex: 1;
 
@@ -100,7 +109,7 @@
     }
   }
 
-  a {
+  li > a {
     display: flex;
     flex: 1;
     align-items: flex-end;
@@ -124,6 +133,29 @@
     &:focus-visible {
       outline-color: currentColor;
       outline-offset: -5px;
+    }
+  }
+
+  .tools {
+    position: absolute;
+    top: 4.75rem;
+    left: var(--gutter);
+    display: flex;
+    gap: 0.5rem;
+
+    a {
+      padding: 0.55rem 1.1rem;
+      border-radius: 99rem;
+      background: rgba($trichome, 0.9);
+      color: $leaf;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &[aria-current] {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+      }
     }
   }
 

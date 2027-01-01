@@ -6,12 +6,21 @@ export const dynamic = 'force-static'
 
 const PAGES: SearchEntry[] = [
   { kind: 'Page', title: 'Compare strains', href: '/compare', keywords: 'versus side by side' },
+  { kind: 'Page', title: 'Strain galaxy', href: '/strains/galaxy', keywords: 'similar alike closest 3d space' },
   { kind: 'Page', title: 'Strain history', href: '/history', keywords: 'timeline eras story origins landraces' },
   { kind: 'Page', title: 'Strain map', href: '/history/map', keywords: 'world origins places landraces history' },
   { kind: 'Page', title: 'Family tree', href: '/history/family', keywords: 'genealogy lineage parents offspring crosses related history' },
   { kind: 'Page', title: 'Guides', href: '/learn', keywords: 'learn entourage effect indica sativa safety basics' },
   { kind: 'Page', title: 'How we check facts', href: '/methodology', keywords: 'methodology sources evidence corrections' },
 ]
+
+const smells = Map.groupBy(strains.flatMap(({ aromas = [] }) => aromas), (smell) => smell)
+const smellPages: SearchEntry[] = [...smells].map(([smell, { length }]) => ({
+  kind: 'Page',
+  title: `${length} ${length === 1 ? 'strain' : 'strains'} described as ${smell}`,
+  href: `/strains?aroma=${encodeURIComponent(smell)}`,
+  keywords: 'smell aroma',
+}))
 
 /** Loaded the first time someone opens search, so ordinary page views do not pay for it. */
 export function GET() {
@@ -21,8 +30,9 @@ export function GET() {
   )
   const entries: SearchEntry[] = [
     ...strains.map((s) => ({ kind: 'Strain' as const, title: s.name, href: `/strains/${s.id}`, aliases: s.aliases, keywords: '', ...(popular.has(s.id) && { popular: true as const }) })),
-    ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: t.aroma.join(' ') })),
+    ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: [...t.aroma, ...t.alsoFoundIn].join(' ') })),
     ...PAGES,
+    ...smellPages,
     ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
     ...lineage.nodes
       .filter(({ id }) => !strainIds.has(id))
@@ -36,7 +46,7 @@ export function GET() {
       kind: 'Paper' as const,
       title: p.title,
       href: `/research/${p.id}`,
-      keywords: [p.authors, p.year, p.terpenes].flat().filter(Boolean).join(' '),
+      keywords: [p.authors, p.year, p.terpenes, p.topics, p.finding, p.limitations].flat().filter(Boolean).join(' '),
     })),
   ]
   return Response.json(entries)

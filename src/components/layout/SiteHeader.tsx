@@ -18,6 +18,12 @@ const NAV = [
   { href: '/learn', label: 'Guides', field: fieldOf(terpeneColor('terpinolene')) },
 ]
 
+/** Two ways to look at the strains that deserve their own door. */
+const TOOLS = [
+  { href: '/strains/galaxy', label: 'Galaxy' },
+  { href: '/compare', label: 'Compare' },
+]
+
 export default function SiteHeader() {
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
@@ -48,7 +54,8 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  const current = (href: string) => (pathname.startsWith(href) ? 'page' : undefined)
+  const tool = TOOLS.find(({ href }) => pathname.startsWith(href))
+  const current = (href: string) => ((tool ? tool.href === href : pathname.startsWith(href)) ? 'page' : undefined)
 
   return (
     <header
@@ -68,6 +75,13 @@ export default function SiteHeader() {
         <ul>
           {NAV.map(({ href, label }) => (
             <li key={href}>
+              <Link href={href} aria-current={current(href)}>
+                {label}
+              </Link>
+            </li>
+          ))}
+          {TOOLS.map(({ href, label }) => (
+            <li key={href} className={styles.tool}>
               <Link href={href} aria-current={current(href)}>
                 {label}
               </Link>
@@ -105,6 +119,15 @@ export default function SiteHeader() {
                   <Link href={href} aria-current={current(href)}>
                     <span>{label}</span>
                   </Link>
+                  {href === '/strains' && (
+                    <div className={styles.tools}>
+                      {TOOLS.map((entry) => (
+                        <Link key={entry.href} href={entry.href} aria-current={current(entry.href)}>
+                          {entry.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

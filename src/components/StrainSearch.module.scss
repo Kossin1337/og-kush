@@ -85,8 +85,25 @@
     background: $mist;
   }
 
-  img {
+  img,
+  i {
+    flex: none;
     width: 2.75rem;
     height: 2.75rem;
+  }
+
+  // A terpene shows its colour, a page of ours is lime, and the studies show how many there are.
+  i {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $limegreen;
+    font-style: normal;
+    scale: 0.8;
+
+    &[data-count] {
+      background: $leaf;
+      color: $trichome;
+    }
   }
 }

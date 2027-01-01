@@ -6,9 +6,9 @@ export interface SearchEntry {
   kind: SearchKind
   title: string
   href: string
-  /** Extra words that should also find this entry: aliases, aromas, authors. */
   /** Searched one by one, so a match can say which of them it was. */
   aliases?: string[]
+  /** Extra words that should also find this entry, such as smells and authors. The most telling ones come first. */
   keywords: string
   /** A few are offered before anything is typed. */
   popular?: true
@@ -30,7 +30,10 @@ export interface SearchGroup {
 const KIND_ORDER: SearchKind[] = ['Strain', 'Terpene', 'Page', 'History', 'Paper']
 const SHOWN: Record<SearchKind, number> = { Strain: 6, Terpene: 4, Page: 3, History: 4, Paper: 4 }
 
-const text = (entry: SearchEntry) => [entry.title, ...(entry.aliases ?? []), entry.keywords]
+const names = (entry: SearchEntry) => [entry.title, ...(entry.aliases ?? [])]
+const split = (text: string) => text.split(/[^\p{L}\p{N}]+/u).map(normalise).filter(Boolean)
+/** A paper that mentions something in passing comes after the page about the thing itself. */
+const BEHIND: Partial<Record<SearchKind, number>> = { Paper: 2.5, History: 0.5 }
 
 /** Every word of the query must appear; title matches beat the rest, and among them names that start with the query. */
 export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
@@ -39,14 +42,19 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   if (!whole) return []
   const scored = entries.flatMap((entry) => {
     const title = normalise(entry.title)
-    const all = text(entry).map(normalise).join('')
-    if (!words.every((word) => all.includes(word))) return []
-    const score = title === whole ? 0 : title.startsWith(whole) ? 1 : title.includes(whole) ? 2 : 3
+    const name = names(entry).map(normalise).join(' ')
+    // Names match anywhere, so "ogkush" works. Longer texts only match where a word begins, so "cat" does not find "indicate".
+    const rest = split(entry.keywords)
+    if (!words.every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))) return []
+    const begins = title.startsWith(whole) || split(entry.title).some((word) => word.startsWith(whole))
+    const score = title === whole ? 0 : begins ? 1 : title.includes(whole) ? 2 : 3
+    // Limonene smells of citrus before anything else, farnesene a little: the earlier the word, the better the match.
+    const depth = score === 3 && entry.kind === 'Terpene' ? Math.max(0, rest.findIndex((known) => known.startsWith(whole))) / 100 : 0
     const knownAs = score === 3 ? entry.aliases?.find((alias) => normalise(alias).includes(whole)) : undefined
-    return [{ hit: { ...entry, knownAs }, score: knownAs ? 2 : score }]
+    return [{ hit: { ...entry, knownAs }, score: (knownAs ? 2 : score + depth) + (title === whole ? 0 : (BEHIND[entry.kind] ?? 0)) }]
   })
-  const close = scored.length > 0 ? [] : entries.filter((entry) => text(entry).some((part) => soundsLike(query, part)))
-  return [...scored, ...close.map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 4 }))]
+  const close = scored.length > 0 ? [] : entries.filter((entry) => [...names(entry), ...(entry.kind === 'Terpene' ? split(entry.keywords) : [])].some((part) => soundsLike(query, part)))
+  return [...scored, ...close.map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 9 }))]
     .sort(
       (a, b) =>
         a.score - b.score ||

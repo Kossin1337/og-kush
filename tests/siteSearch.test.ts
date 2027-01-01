@@ -23,6 +23,15 @@ describe('searchSite', () => {
     expect(titles('ogkush')).toEqual(['OG Kush'])
     expect(titles('spindle kush')).toEqual([])
   })
+  it('finds words in longer texts only where they begin, and puts papers last', () => {
+    const all = [entry('Paper', 'Sleep trial', 'indicate lavender'), entry('Terpene', 'Linalool', 'floral lavender')]
+    expect(searchSite(all, 'lavender').map(({ title }) => title)).toEqual(['Linalool', 'Sleep trial'])
+    expect(searchSite(all, 'cat')).toEqual([])
+  })
+  it('prefers the terpene that smells of it most', () => {
+    const all = [entry('Terpene', 'Farnesene', 'woody citrus'), entry('Terpene', 'Limonene', 'citrus orange')]
+    expect(searchSite(all, 'citrus').map(({ title }) => title)).toEqual(['Limonene', 'Farnesene'])
+  })
   it('returns nothing for an empty query', () => {
     expect(titles('  ')).toEqual([])
   })

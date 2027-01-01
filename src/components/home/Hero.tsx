@@ -92,7 +92,7 @@ export default function Hero({ strains, smells, example }: HeroProps) {
         </motion.div>
 
         <motion.div className={styles.finder} style={{ opacity: at(finder, 1), visibility: at(finderOff, 'visible') }}>
-          <p>Strains, terpenes and the medical studies behind them. Every claim links to its source.</p>
+          <p>Strains, terpenes and the medical studies behind them. Every claim names its source and says how well we checked it.</p>
           <StrainSearch strains={strains} />
           <ul className={styles.smells} aria-label="Find strains by smell">
             {smells.map((smell) => (
@@ -104,9 +104,9 @@ export default function Hero({ strains, smells, example }: HeroProps) {
         </motion.div>
 
         <motion.div className={styles.frost} style={{ opacity: at(frost, 1), visibility: at(frostOff, 'visible'), y: at(frostY, 0) }}>
-          <h2>The smell is made in the frost</h2>
+          <h2>It happens in the frost</h2>
           <p>
-            Each white dot is a gland called a trichome. It makes the terpenes and the cannabinoids.{' '}
+            Each white dot is a gland called a trichome. It makes the cannabinoids, and the terpenes that are part of the smell.{' '}
             <Link href="/research/livingston-2020-trichomes">Livingston 2020</Link>
           </p>
         </motion.div>

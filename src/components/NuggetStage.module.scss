@@ -12,9 +12,9 @@
 /* Same box as the 3D bud: see three/budFrame.ts. */
 .poster {
   position: absolute;
-  top: 46%;
+  top: calc(44% + 36px);
   left: 50%;
-  height: 84%;
+  height: calc(88% - 72px);
   max-width: none;
   transform: translate(-50%, -50%);
 

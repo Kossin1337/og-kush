@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 
 import { groupHits, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { fieldOf } from '../terpenes/ink'
+import { useSearchIndex } from './useSearchIndex'
 import styles from './SiteSearch.module.scss'
 
 const HEADING: Record<SearchKind, string> = {
@@ -32,9 +33,7 @@ export default function SiteSearch() {
   const router = useRouter()
   const listId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
-  const requested = useRef(false)
-  const [entries, setEntries] = useState<SearchEntry[] | null>(null)
-  const [failed, setFailed] = useState(false)
+  const { entries, failed, load } = useSearchIndex()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
 
@@ -48,24 +47,10 @@ export default function SiteSearch() {
   // The library looks for the words as typed, so a slip is replaced by what it was taken for.
   const paperQuery = results[0]?.close ? results[0].title : query.trim()
 
-  const load = async () => {
-    if (requested.current) return
-    requested.current = true
-    setFailed(false)
-    try {
-      const response = await fetch('/search-index.json')
-      if (!response.ok) throw new Error(String(response.status))
-      setEntries((await response.json()) as SearchEntry[])
-    } catch {
-      requested.current = false
-      setFailed(true)
-    }
-  }
-
   const open = () => {
     if (document.querySelector('dialog[open]')) return
     dialog.current?.showModal()
-    void load()
+    load()
   }
 
   useEffect(() => {
