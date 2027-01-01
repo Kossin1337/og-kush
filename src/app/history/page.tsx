@@ -52,7 +52,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
         <div className={styles.fine}>
           <p className={styles.count}>
             For {claims.all.opened} of the {claims.all.total} events, origin stories and family links told here, we opened a source
-            and read it. The others are marked. On the globe, a seed without a bloom is a strain we have no terpene data for.
+            and read it. The others are marked. On the globe, a plain dot is a strain we have no terpene data for.
           </p>
           <Meaning of="events" />
           <p>

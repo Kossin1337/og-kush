@@ -113,6 +113,12 @@
     font-weight: 400;
   }
 
+  b {
+    padding: 0.1rem 0.7rem 0.15rem;
+    border-radius: 99rem;
+    font-size: 0.9rem;
+  }
+
   [data-kind='Strain'] > & {
     flex-direction: column;
     flex-wrap: nowrap;

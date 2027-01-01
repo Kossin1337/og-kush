@@ -245,7 +245,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
               type="search"
               name="q"
               value={filters.q}
-              placeholder="Try “sleep” or “rats”"
+              placeholder="Sleep, pain or rats"
               onChange={(event) => update({ q: event.target.value })}
             />
           </label>
@@ -455,7 +455,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
           {visible.length > 0 && (
             <p className={styles.legend}>
               {byQuestion && 'What do we know about cannabis and sleep, pain or driving? Open a question to see its papers. '}
-              Each seed is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene, plant oil or mixture without cannabis.
+              Each mark is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene, plant oil or mixture without cannabis.
             </p>
           )}
           {groups.map((group, index) => (

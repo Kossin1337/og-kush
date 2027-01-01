@@ -359,7 +359,7 @@ function Versus() {
     <figure className={`${styles.exhibit} ${styles.versus}`}>
       <Head title="Two groups, counted in hundreds">
         147 people still got sick from chemotherapy despite standard drugs. Chance gave some of them placebo on top, the others a
-        capsule with THC and CBD. Each seed is one in a hundred people of its group.
+        capsule with THC and CBD. Each mark is one in a hundred people of its group.
       </Head>
       <div className={styles.halves}>
         <p>Placebo</p>
@@ -517,7 +517,7 @@ function Shares() {
   return (
     <figure className={`${styles.exhibit} ${styles.shares}`}>
       <Head title="Out of a hundred">
-        Full seeds are the least the authors expect. Open ones may come on top, because nobody knows the number exactly.
+        Full marks are the least the authors expect. Open ones may come on top, because nobody knows the number exactly.
       </Head>
       <ul>
         {SHARES.groups.map(({ range, who, what }) => {

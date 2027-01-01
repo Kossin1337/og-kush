@@ -58,7 +58,7 @@ A profile needs at least four measured terpenes; fewer count as a ranking.
 - What a paper tested is listed in `src/lib/paperSubstance.ts`: cannabis, both, or no cannabis. The last group holds pure terpenes, plant oils and mixtures, so never call it "terpene alone". A new paper counts as cannabis until it is added there.
 - `papers.json`: `design` - optional, where the study type alone would mislead: `open` (randomized, not blinded). It picks the standard text on the paper page.
 - `papers.json`: `interests` - optional. Who paid, and which authors could gain, as PubMed or the paper declares it. Shown next to the finding, so it never goes into `limitations`. No field means that we hold no declaration, not that there is none.
-- `papers.json`: `linkOnly` - optional, `true`. What was compared was looked up or guessed, not measured. The verdict then reads "Link only" everywhere.
+- `papers.json`: `linkOnly` - optional, `true`. What was compared was looked up or guessed, not measured. The verdict then reads "Seen together only" everywhere.
 - `papers.json`: `ranges` - optional, `[{ of, unit: 'times' | 'percent', value, low, high }]`. Figures with their range, copied from the abstract. `percent` is out of a hundred or percentage points. The range is the 95% one unless `level: 90` says otherwise. The drawings on the topic pages read them from here.
 - `papers.json`: `unreadErratum` - optional, `{ pmid, title }`. A published correction we could not read. Remove it once it has been read and the entry checked against it.
 - `papers.json`: `checkNote` - optional. What we could and could not confirm, shown under "How we checked it". `limitations` are about the study itself.

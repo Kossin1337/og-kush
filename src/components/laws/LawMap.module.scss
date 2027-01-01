@@ -8,8 +8,16 @@ $tray: #0b1730;
   height: 100svh;
   min-height: 38rem;
   overflow: hidden;
+  transition: height 0.6s $ease;
   background: radial-gradient(70% 80% at 46% 40%, #2b4f8c, #16294f 58%, #0c1733);
   color: $trichome;
+
+  /* On an upright tablet the whole world is a strip: the map is as tall as that needs until a country opens. */
+  @media (min-width: $bp-md) and (max-width: #{$bp-lg - 0.01rem}) and (orientation: portrait) {
+    &:not([data-open]) {
+      height: min(100svh, 48vw + 23rem);
+    }
+  }
 }
 
 .sheet {
@@ -47,10 +55,10 @@ $tray: #0b1730;
 
 .poster {
   position: absolute;
-  top: 5.25rem;
+  top: 7.75rem;
   left: 50%;
   width: calc(100% - 2rem);
-  height: calc(100% - 12.25rem);
+  height: calc(100% - 14.25rem);
   object-fit: contain;
   transform: translateX(-50%);
 
@@ -113,6 +121,31 @@ $tray: #0b1730;
   pointer-events: none;
   transform: translate(-50%, -50%);
   animation: words 0.2s;
+}
+
+/* A narrow window shows a part of the world. */
+.more {
+  position: absolute;
+  right: 0;
+  bottom: 11.25rem;
+  left: 0;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.5rem 1.1rem;
+  border-radius: 99rem;
+  background: $tray;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.3s;
+
+  [data-open] &,
+  [data-away] & {
+    opacity: 0;
+  }
+
+  @include from($bp-md) {
+    display: none;
+  }
 }
 
 .failed {
@@ -180,8 +213,18 @@ $tray: #0b1730;
     }
   }
 
-  @media (min-width: $bp-md) and (max-width: #{$bp-lg - 0.01rem}) {
+  /* In one line, so that they do not lie on Canada. */
+  @include from($bp-md) {
     grid-template-columns: 1fr auto;
+  }
+
+  @include from($bp-lg) {
+    width: 41rem;
+    transition: width 0.5s $ease;
+
+    [data-open] & {
+      width: min(41rem, calc(100% - 46rem));
+    }
   }
 }
 

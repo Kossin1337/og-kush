@@ -54,7 +54,7 @@ export const CORRECTIONS: Correction[] = [
     date: '2027-01-01',
     what: 'Terpenes and pain in a survey of cannabis users',
     before: 'Headed “Safety finding: pain and negative effects”.',
-    after: '“Link only”. The authors looked up each product’s terpenes by name on a website. Nothing was tested in a lab.',
+    after: '“Seen together only”. The authors looked up each product’s terpenes by name on a website. Nothing was tested in a lab.',
     paperIds: ['okey-2023-indica-sativa-effects'],
   },
   {

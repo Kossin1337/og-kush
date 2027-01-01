@@ -22,7 +22,7 @@ const SMALL: Record<EffectSize, string> = { small: 'Found a small effect', 'very
 
 /** The verdict in words. An effect that its authors call small is called small wherever it is named. */
 export const resultLabel = ({ result, effectSize, linkOnly }: { result: PaperResult; effectSize?: EffectSize; linkOnly?: boolean }): string =>
-  linkOnly ? 'Link only' : result === 'effect' && effectSize ? SMALL[effectSize] : RESULT_LABEL[result]
+  linkOnly ? 'Seen together only' : result === 'effect' && effectSize ? SMALL[effectSize] : RESULT_LABEL[result]
 
 /** For sentences: "3 papers on sleep found no clear effect". */
 export const RESULT_VERB: Record<PaperResult, [one: string, many: string]> = {

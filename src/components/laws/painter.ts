@@ -58,6 +58,8 @@ const MARK = 3.4
 const FADE = 480
 const LIFT = 620
 const TRACE = 1100
+/** Asked for most, and narrow: their names may reach over their borders, and go before others. */
+const WANTED = ['de', 'fr', 'th', 'jp', 'za', 'nl']
 /** From this zoom the US states have their names. */
 const STATES_AT = 2.8
 
@@ -103,7 +105,7 @@ export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names
   const spots = new Map(Object.entries(outline.boxes).map(([id, [x0 = 0, y0 = 0, x1 = 0, y1 = 0]]) => [id, { x: (x0 + x1) / 2, y: (y0 + y1) / 2, width: x1 - x0, height: y1 - y0 }]))
   const labels = new Map(Object.entries(outline.labels))
   /** Large places first: where two names collide, the larger one stays. */
-  const sorted = () => [...labels].sort(([a], [b]) => (spots.get(b)?.width ?? 0) * (spots.get(b)?.height ?? 0) - (spots.get(a)?.width ?? 0) * (spots.get(a)?.height ?? 0))
+  const sorted = () => [...labels].sort(([a], [b]) => Number(WANTED.includes(b)) - Number(WANTED.includes(a)) || (spots.get(b)?.width ?? 0) * (spots.get(b)?.height ?? 0) - (spots.get(a)?.width ?? 0) * (spots.get(a)?.height ?? 0))
   let order = sorted()
 
   const paints = new Map<string, Paint>()
@@ -320,14 +322,15 @@ export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names
       const wide = box.width * view.k
       const pixels = Math.min(21, Math.max(11, wide / (name.length * 0.62)))
       const room = wide / (name.length * pixels * 0.56)
-      if (room < 0.92 || box.height * view.k < pixels * 1.6) continue
+      // A name is there or it is not: half faded it would be unreadable for as long as the map rests.
+      if (WANTED.includes(id) ? room < 0.52 : room < 0.95 || box.height * view.k < pixels * 1.6) continue
       const [half, tall] = [name.length * pixels * 0.29, pixels * 0.6]
       const [cx, cy] = [x * view.k + view.x, y * view.k + view.y]
       if (written.some(([a, b, c, d]) => cx - half < c && cx + half > a && cy - tall < d && cy + tall > b)) continue
       const { color, alpha } = colorNow(id, now)
       if (alpha < 0.55) continue
       written.push([cx - half, cy - tall, cx + half, cy + tall])
-      write(name, x * view.k + view.x, y * view.k + view.y, pixels, color, Math.min(1, (room - 0.92) * 9) * alpha)
+      write(name, x * view.k + view.x, y * view.k + view.y, pixels, color, alpha)
     }
     frame = moving && !frame ? requestAnimationFrame(draw) : frame
   }

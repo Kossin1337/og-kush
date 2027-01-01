@@ -44,6 +44,15 @@ $bar: 62rem;
     }
   }
 
+  // The chemistry has a place of its own once there is room. Before that the terpenes lead there.
+  li[data-roomy] {
+    display: none;
+
+    @include from(80rem) {
+      display: list-item;
+    }
+  }
+
   a {
     white-space: nowrap;
     display: inline-flex;
@@ -140,27 +149,35 @@ $bar: 62rem;
   }
 }
 
-/* Five fields that share the whole window, each with its word as large as it goes. */
+/* Six fields that share the whole window, each with its word as large as it goes. They scroll where the window is too low. */
 .sheet {
+  --word: min(19.5vw, 12.5dvh);
+
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow-y: auto;
   background: $leaf;
 
   ul {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
+    min-height: 100dvh;
   }
 
   li {
     position: relative;
     display: flex;
-    flex: 1;
+    flex: 1 0 auto;
+    min-height: calc(var(--word) + 0.5rem);
 
-    // Room for the header, which stays on top.
+    // Room for the header, which stays on top, and for the ways in above the word.
     &:first-child {
-      flex: 1.55;
+      min-height: calc(8rem + var(--word));
+    }
+
+    &:nth-child(2) {
+      min-height: calc(3.9rem + var(--word));
     }
   }
 
@@ -172,7 +189,7 @@ $bar: 62rem;
     overflow: hidden;
     color: inherit;
     font-family: var(--font-display), serif;
-    font-size: min(19.5vw, 12.5dvh);
+    font-size: var(--word);
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
     letter-spacing: -0.045em;
@@ -213,6 +230,10 @@ $bar: 62rem;
         text-decoration-thickness: 2px;
       }
     }
+  }
+
+  li:nth-child(2) .tools {
+    top: 0.9rem;
   }
 
   span {

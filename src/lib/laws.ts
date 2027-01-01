@@ -56,7 +56,7 @@ export const STATUS: Record<LawStatus, Look> = {
   decriminalised: { label: 'Decriminalised', means: 'Forbidden, but a small amount is no crime: a fine, a warning or nothing, never prison.', color: '#ffdd33', ink: '#3a2c00' },
   fine: { label: 'Illegal, milder for a little', short: 'Illegal, milder', means: 'A crime, but the law has a milder way for a small amount, such as a fine, treatment or a dropped case.', color: '#ff9a2b', ink: '#3b1a00' },
   jail: { label: 'Illegal, prison', means: 'A crime with prison, and we found no milder way in the law.', color: '#f2492f', ink: '#350500' },
-  severe: { label: 'Illegal, harshest laws', short: 'Illegal, harshest', means: 'A crime, and the country’s law allows the death penalty for drug offences that include cannabis.', color: '#a566f5', ink: '#1d0440' },
+  severe: { label: 'Illegal, death penalty in the law', short: 'Death penalty in law', means: 'A crime, and for some drug offences that include cannabis the law allows the death penalty. What a small amount can bring stands with each country.', color: '#a566f5', ink: '#1d0440' },
   unknown: { label: 'Not clear', means: 'Our sources are missing or contradict each other.', color: '#8fa0b3', ink: '#101c28' },
 }
 export const STATUSES = Object.keys(STATUS) as LawStatus[]

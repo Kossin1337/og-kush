@@ -1,5 +1,6 @@
 import { mentions, normaliseText, queryText } from './paperFilters'
 import { gapIn, type Gap } from './gaps'
+import type { LawStatus } from './laws'
 import { topicsMisspelt, understand } from './questions'
 import { normalise, soundsLike } from './search'
 import { asksForSmell, smellHref, smellsNamed, withoutSmellTalk } from './smells'
@@ -15,6 +16,8 @@ export interface SearchEntry {
   aliases?: string[]
   /** Extra words that should also find this entry, such as smells and authors. The most telling ones come first. */
   keywords: string
+  /** What the law says, for a country or a state. */
+  law?: LawStatus
   /** A few are offered before anything is typed. */
   popular?: true
 }

@@ -15,7 +15,6 @@ export default async function ChemistryImage() {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 60px 0 52px', background: 'radial-gradient(circle at 72% 46%, #7a4fd0 0%, #2a1552 74%)', color: '#f7fcf2', fontFamily: 'Fraunces' }}>
         <div style={{ fontSize: 150, letterSpacing: -7, lineHeight: 0.9, maxWidth: 560 }}>One kit, every smell</div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- drawn into the picture */}
         <img alt="" src={`data:image/png;base64,${drawing.data.toString('base64')}`} width={width} height={height} />
       </div>
     ),

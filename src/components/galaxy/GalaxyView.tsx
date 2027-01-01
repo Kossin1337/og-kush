@@ -110,7 +110,9 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
       const { offsetTop, offsetHeight, offsetLeft, offsetWidth } = head.current!
       return box.width >= 1088
         ? { top: 84, right: 24, bottom, left: offsetLeft + offsetWidth * (box.width < 1320 ? 0.95 : 0.55) }
-        : { top: offsetTop + offsetHeight + 8, right: 18, bottom, left: 18 }
+        : box.width > box.height * 1.3
+          ? { top: 64, right: 18, bottom, left: Math.max(...[...head.current!.children].map((words) => wordsOf(words).getBoundingClientRect().right)) - box.left - 24 }
+          : { top: offsetTop + offsetHeight + 8, right: 18, bottom, left: 18 }
     }
     const taken = (): Taken[] => {
       const box = stage.current!.getBoundingClientRect()

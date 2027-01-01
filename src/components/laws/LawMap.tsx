@@ -38,8 +38,8 @@ const CLOSEST = 260
 
 const openArea = (size: Size, panel: boolean) => {
   const large = size.width >= LARGE
-  const top = large ? 84 : 196
-  const foot = large ? 112 : 132
+  const top = large ? 124 : 196
+  const foot = large ? 104 : 132
   if (!panel) return { x: 0, y: top, width: size.width, height: size.height - top - foot }
   return large ? { x: 24, y: top, width: size.width - PANEL - 72, height: size.height - top - foot } : { x: 12, y: 150, width: size.width - 24, height: size.height * 0.44 - 150 }
 }
@@ -92,8 +92,8 @@ export default function LawMap({ places, checked }: Props) {
       return fit({ x: box[0], y: box[1], width: box[2] - box[0], height: box[3] - box[1] }, { x: area.x + inset, y: area.y + inset, width: area.width - inset * 2, height: area.height - inset * 2 }, Math.max(box[2] - box[0], box[3] - box[1]) < 3 ? CLOSEST : CLOSE)
     }
     const view = fit(WORLD, { ...openArea(size, false), x: 16, width: size.width - 32 }, 6)
-    // On an upright window the whole world would be a strip: it opens on the Atlantic, and a finger brings the rest.
-    const k = Math.max(view.k, Math.min(1.25, (size.height * 0.5) / WORLD.height))
+    // On a phone the whole world would be a strip: it opens on the Atlantic, and a finger brings the rest.
+    const k = size.width < 768 ? Math.max(view.k, Math.min(1.25, (size.height * 0.5) / WORLD.height)) : view.k
     return k === view.k ? view : { k, x: size.width / 2 - 470 * k, y: area.y + area.height / 2 - (WORLD.y + WORLD.height * 0.46) * k }
   }
   const { box, size, view, zoomBy, showAll, touchAction, handlers } = useViewport<string | null>({
@@ -270,6 +270,11 @@ export default function LawMap({ places, checked }: Props) {
         )}
       </div>
       {hinted === 'now' && <p className={styles.wheel}>Hold {/Mac/.test(navigator.platform) ? 'Cmd' : 'Ctrl'} and scroll to zoom</p>}
+      {mode !== 'years' && !failed && (
+        <p className={styles.more} aria-hidden>
+          Drag to see the rest of the world
+        </p>
+      )}
       <p className={styles.failed} role="status">
         {failed && 'The map could not be loaded. Every country is in the list below.'}
       </p>

@@ -186,7 +186,7 @@ export default function StrainResearch({ name, bands }: { name: string; bands: B
             The amounts in a trial are not the amounts in a flower, so no result here says what {name} does.
           </p>
           <p>
-            Open a terpene to see its studies. {counted && 'Each seed is one person, in the shape of the verdict. '}
+            Open a terpene to see its studies. {counted && 'Each mark is one person, in the shape of the verdict. '}
             {reacted && 'Where only some people reacted, they have the shape and all others are dots. '}
             {pooled && 'A sheet is a whole study. '}
             {empty && 'An empty circle means not tested in people, or not proven.'}

@@ -45,10 +45,17 @@
   }
 
   &[data-wide] img {
-    margin-block: -8% -11%;
+    margin-block: -8% -3%;
   }
 
   @include from($bp-md) {
+    img {
+      width: 21rem;
+    }
+  }
+
+  // Before that there is no room for it beside the finding.
+  @include from(60rem) {
     position: absolute;
     top: 50%;
     right: var(--gutter);
@@ -143,7 +150,7 @@
   }
 
   // Leaves room for the picture of who was studied.
-  @include from($bp-md) {
+  @include from(60rem) {
     max-width: 60%;
   }
 }

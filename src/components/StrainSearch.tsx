@@ -97,7 +97,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
           type="search"
           name="q"
           autoComplete="off"
-          placeholder="Blue Dream, sleep"
+          placeholder="Haze or sleep"
           onFocus={load}
           value={query}
           onChange={(event) => {

@@ -715,10 +715,10 @@
   }
 
   /* No room for seven dates: dots, and the date of the current era. */
-  @media (width < 44rem) {
+  @media (width < 62rem) {
     li:has([aria-current]) {
       flex: none;
-      min-width: 5.5rem;
+      min-width: 8.5rem;
     }
 
     a:not([aria-current]) span {

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { echoOf, remember, repeats } from '@/lib/asked'
 import { admission, groupHits, papersIn, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
+import { STATUS } from '@/lib/laws'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { fieldOf } from '../terpenes/ink'
 import { useSearchIndex } from './useSearchIndex'
@@ -157,6 +158,9 @@ export default function SiteSearch() {
                         <img src={hit.href.replace('/strains/', '/blooms/') + '.webp'} alt="" width={120} height={120} />
                       )}
                       <span>{hit.title}</span>
+                      {hit.law && (
+                        <b style={{ background: STATUS[hit.law].color, color: STATUS[hit.law].ink }}>{STATUS[hit.law].label}</b>
+                      )}
                       {hit.knownAs && <small>{hit.knownAs}</small>}
                     </div>
                   )

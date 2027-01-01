@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BuildStory from '@/components/chemistry/BuildStory'
+import NowOpen from '@/components/chemistry/NowOpen'
 import { pathMolecules, pathSources, pathSteps } from '@/lib/chemistry'
 
 export const metadata: Metadata = {
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 }
 
 export default function ChemistryPage() {
-  return <BuildStory steps={pathSteps} molecules={pathMolecules} sources={pathSources} />
+  return (
+    <>
+      <BuildStory steps={pathSteps} molecules={pathMolecules} sources={pathSources} />
+      <NowOpen steps={pathSteps} />
+    </>
+  )
 }

@@ -71,7 +71,8 @@ $column: 47rem;
   --ring: #{$glow};
 
   > a,
-  > nav:not(:global(#mobile-menu)) {
+  > nav:not(:global(#mobile-menu)),
+  > div > a {
     color: $trichome;
   }
 }

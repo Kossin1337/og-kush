@@ -107,7 +107,7 @@ function readStudy({ id, text, beside, alone }: TopicStudy, topic: string) {
     erratum: paper.unreadErratum,
     interests: paper.interests,
     note: [
-      crowded && 'We draw one sheet, because one seed for each of them would make the other studies too small to see.',
+      crowded && 'We draw one sheet, because one mark for each of them would make the other studies too small to see.',
       unknown &&
         verdict.about &&
         `We draw one sheet, because we could not find out how many people the result on ${verdict.about} rests on.${took ? ` The whole paper covers ${size}.` : ''}`,
@@ -405,7 +405,7 @@ export default async function TopicRoute({ params }: Props) {
                 path={page.slug}
                 full={
                   <>
-                    <h2>Every seed is one person</h2>
+                    <h2>Every mark is one person</h2>
                     <p>
                       Our library holds {asked.length === 1 ? 'one paper' : `${word(asked.length)} papers`} in people on this
                       question.
@@ -430,7 +430,7 @@ export default async function TopicRoute({ params }: Props) {
                   <>
                     <h2>{upper(plural(asked.length, 'paper', 'papers'))} in people</h2>
                     <p>
-                      A seed is a person{sheets.length > 0 && ', a sheet a whole study'}. Size is not proof.
+                      A mark is a person{sheets.length > 0 && ', a sheet a whole study'}. Size is not proof.
                       {outlined.length > 0 && ` ${outlineNote(outlined)}`}
                       {faint && ' Faint means little certainty.'}
                     </p>

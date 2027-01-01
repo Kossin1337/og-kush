@@ -154,7 +154,7 @@ export default function Nose({ smells, compared }: Props) {
       </div>
 
       <div className={styles.front}>
-        <h2 id="nose-title">Follow your nose</h2>
+        <h2 id="nose-title">Your nose gets part of the story</h2>
         <p className={styles.intro}>
           Each word lights the petals of one terpene, only part of a strain’s smell. So a strain can hold much of it and be
           said to smell of something else.{' '}

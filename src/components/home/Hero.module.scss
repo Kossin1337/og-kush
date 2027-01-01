@@ -128,8 +128,8 @@
     line-height: 1.35;
     text-wrap: balance;
 
-    // No room for it next to the bud on small phones and sideways tablets; screen readers still get it.
-    @media (max-width: 67.99rem) and (max-height: 46rem), (max-width: 67.99rem) and (orientation: landscape) {
+    // No room for it next to the smells on small phones and windows of a middle width; screen readers still get it.
+    @media (max-width: 82.99rem) and (max-height: 46rem), (max-width: 82.99rem) and (orientation: landscape) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -142,7 +142,7 @@
     inset: auto 0 2.25rem;
   }
 
-  @include from($bp-lg) {
+  @include from(83rem) {
     > p {
       position: absolute;
       bottom: 0.2rem;

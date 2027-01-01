@@ -75,3 +75,6 @@ from one page into the next, give the clicked element `data-morph="<name>"` and 
 `data-arrive="<name>"`. The names in use are `bloom` (a strain) and `field` (a coloured panel). Styles are under
 "Page changes" in `globals.scss`. The header comes back on scrolling up, so anything sticky uses
 `top: var(--header-room)`.
+- Look at every page at 360 x 640, 844 x 390, 820 x 1180 and 1100 x 800 too. Words ran into each other there and nowhere else. `e2e/fit.spec.ts` checks the menu and the home page.
+- One dot in a picture of people or papers is a "mark". "Seed" only means a seed.
+- A strain has one name in all data files. Other names are aliases on its page.

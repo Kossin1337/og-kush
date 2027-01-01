@@ -24,6 +24,8 @@ const TOOLS = [
   { href: '/strains/galaxy', label: 'Galaxy' },
   { href: '/compare', label: 'Compare' },
 ]
+/** The film of how the plant builds them belongs to the terpenes. */
+const CHEMISTRY = { href: '/chemistry', label: 'Chemistry' }
 /** Beside the search, because it starts with what the visitor has and not with what we have. */
 const JAR = { href: '/strains/yours', label: 'Your jar' }
 
@@ -64,7 +66,7 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  const tool = [...TOOLS, JAR].find(({ href }) => pathname.startsWith(href))
+  const tool = [...TOOLS, JAR, CHEMISTRY].find(({ href }) => pathname.startsWith(href))
   const current = (href: string) => ((tool ? tool.href === href : pathname.startsWith(href)) ? 'page' : undefined)
 
   return (
@@ -91,8 +93,8 @@ export default function SiteHeader() {
               </Link>
             </li>
           ))}
-          {TOOLS.map(({ href, label }) => (
-            <li key={href}>
+          {[...TOOLS, CHEMISTRY].map(({ href, label }) => (
+            <li key={href} data-roomy={href === CHEMISTRY.href || undefined}>
               <Link href={href} aria-current={current(href)}>
                 {label}
               </Link>
@@ -136,9 +138,9 @@ export default function SiteHeader() {
                   <Link href={href} aria-current={current(href)}>
                     <span>{label}</span>
                   </Link>
-                  {href === '/strains' && (
+                  {(href === '/strains' || href === '/terpenes') && (
                     <div className={styles.tools}>
-                      {[...TOOLS, JAR].map((entry) => (
+                      {(href === '/strains' ? [...TOOLS, JAR] : [CHEMISTRY]).map((entry) => (
                         <Link key={entry.href} href={entry.href} aria-current={current(entry.href)}>
                           {entry.label}
                         </Link>

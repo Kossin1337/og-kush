@@ -219,7 +219,7 @@ export const SCENES: Scene[] = [
     era: 'era-legal-markets-and-genomes',
     child: 'gelato',
     parents: ['sunset-sherbet', 'girl-scout-cookies'],
-    text: 'GSC crossed with its own offspring. The makers chose the best plants at a private tasting in June 2014.',
+    text: 'Girl Scout Cookies crossed with its own offspring. The makers chose the best plants at a private tasting in June 2014.',
     light: 'day',
     lon: -122,
     lat: -26,
@@ -246,12 +246,12 @@ export const SCENES: Scene[] = [
 /** When each era began, short enough for the time line at the foot of the story. */
 export const ERA_START: Record<string, string> = {
   'era-origins-and-early-use': 'Stone Age',
-  'era-landraces-travel-the-world': '1300s',
-  'era-hippie-trail-and-first-breeders': '1950s',
-  'era-dutch-seed-banks': '1984',
+  'era-landraces-travel-the-world': '1300s to 1937',
+  'era-hippie-trail-and-first-breeders': '1950s to 1970s',
+  'era-dutch-seed-banks': '1984 to 1993',
   'era-chemdog-og-and-diesel-years': '1990s',
-  'era-cookies-era': '2007',
-  'era-legal-markets-and-genomes': '2012',
+  'era-cookies-era': '2007 to 2013',
+  'era-legal-markets-and-genomes': '2012 to 2026',
 }
 
 /** The years each era covers, as people say them. Read off the dates of its events. */

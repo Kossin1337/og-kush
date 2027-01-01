@@ -251,7 +251,8 @@ $low: 'all and (min-aspect-ratio: 1/1) and (max-height: 33.75rem)';
   color: $leaf;
   transform: translateX(-50%);
 
-  @media #{$low} {
+  /* Beside the words, which pass on the left. */
+  @media (min-aspect-ratio: 1/1) {
     right: var(--gutter);
     left: auto;
     transform: none;

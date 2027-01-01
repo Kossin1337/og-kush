@@ -1,0 +1,49 @@
+import { expect, type Page, test } from '@playwright/test'
+
+/** In-between windows, where words have run into each other before. */
+test.beforeEach(async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'sets its own window sizes')
+  await page.addInitScript(() => localStorage.setItem('age-confirmed', 'yes'))
+})
+
+/** Pairs among the words found by the selectors that lie on each other, by the room their letters take. */
+const clashes = (page: Page, selector: string) =>
+  page.evaluate((wanted) => {
+    const boxes = [...document.querySelectorAll(wanted)].flatMap((element) => {
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      const box = range.getBoundingClientRect()
+      const { left, right } = box
+      // A line of type is taller than its letters.
+      const size = parseFloat(getComputedStyle(element).fontSize)
+      const [top, bottom] = [box.top + size * 0.26, box.bottom - size * 0.24]
+      return right - left > 2 && bottom - top > 2 && element.checkVisibility() && getComputedStyle(element).clipPath === 'none'
+        ? [{ name: element.textContent!.slice(0, 30), left, right, top, bottom }]
+        : []
+    })
+    return boxes.flatMap((a, i) =>
+      boxes.slice(i + 1).flatMap((b) => (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1 ? [`${a.name} / ${b.name}`] : [])),
+    )
+  }, selector)
+
+for (const [width, height] of [[360, 640], [390, 844], [844, 390], [820, 1180]] as const) {
+  test(`the menu keeps its words apart at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/methodology')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await expect(page.locator('#mobile-menu')).toBeVisible()
+    await page.waitForTimeout(1200)
+    expect(await clashes(page, 'header > a, #mobile-menu a')).toEqual([])
+    await page.locator('#mobile-menu').getByRole('link', { name: 'Guides' }).scrollIntoViewIfNeeded()
+    await expect(page.locator('#mobile-menu').getByRole('link', { name: 'Guides' })).toBeInViewport()
+  })
+}
+
+const SMELLS = 'ul[aria-label="Find strains by smell"]'
+for (const width of [1100, 1180, 1290, 1340, 1440]) {
+  test(`the first words of the home page clear the smells at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    expect(await clashes(page, `${SMELLS} a, div:has(> ${SMELLS}) > p`)).toEqual([])
+  })
+}

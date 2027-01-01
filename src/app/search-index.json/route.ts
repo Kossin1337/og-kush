@@ -41,7 +41,7 @@ export function GET() {
     ...PAGES,
     ...smellPages,
     ...TOPIC_PAGES.map(({ slug, name }) => ({ kind: 'Page' as const, title: `Cannabis and ${name}`, href: topicHref(slug), keywords: 'what do we know research studies' })),
-    ...lawPlaces.map(({ id, name, status }) => ({ kind: 'Law' as const, title: name, aliases: ALSO[id], href: lawHref(id), keywords: `law legal illegal legality possession fine jail prison allowed weed cannabis ${isState(id) ? 'us state' : 'country'} ${STATUS[status].label}` })),
+    ...lawPlaces.map(({ id, name, status }) => ({ kind: 'Law' as const, title: name, aliases: ALSO[id], href: lawHref(id), law: status, keywords: `law legal illegal legality possession fine jail prison allowed weed cannabis ${isState(id) ? 'us state' : 'country'} ${STATUS[status].label}` })),
     ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
     ...lineage.nodes
       .filter(({ id }) => !strainIds.has(id))
