@@ -75,7 +75,7 @@
 
 .floor {
   position: relative;
-  height: 38rem;
+  height: 35rem;
   overflow: hidden;
   cursor: grab;
 
@@ -87,7 +87,7 @@
   margin-top: -6rem;
 
   @include from($bp-md) {
-    height: clamp(24rem, 62svh, 42rem);
+    height: clamp(24rem, 54svh, 40rem);
   }
 
   .tag {

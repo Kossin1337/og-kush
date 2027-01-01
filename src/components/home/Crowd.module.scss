@@ -65,18 +65,60 @@
   visibility: hidden;
 }
 
+/*
+ * One scene lies over the other, each with its own ground. The next one is uncovered by a hard edge that the canvas
+ * moves along with its marks: up from below, or down again on the way back. Scenes out of sight stay in reach of Tab.
+ */
+@mixin scene {
+  @include pinned {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0);
+    pointer-events: none;
+
+    &[data-was] {
+      z-index: 1;
+      clip-path: none;
+    }
+
+    &[data-on] {
+      z-index: 2;
+      clip-path: inset(calc((1 - var(--wipe, 1)) * 100%) 0 0);
+      pointer-events: auto;
+
+      [data-back] > * > & {
+        clip-path: inset(0 0 calc((1 - var(--wipe, 1)) * 100%));
+      }
+    }
+  }
+}
+
 .opening {
+  @include scene;
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: 1.5rem 3rem;
   padding: clamp(3rem, 8svh, 6rem) var(--gutter) 1rem;
+  background: $glow;
+
+  @include pinned {
+    align-content: space-evenly;
+    padding-block: 2rem;
+  }
 
   h2 {
     max-width: 14ch;
     margin: 0;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-size: clamp(2.75rem, min(6vw, 12svh), 5.5rem);
+
+    @include pinned {
+      @media (max-aspect-ratio: 1/1) {
+        max-width: 9ch;
+        font-size: min(15vw, 9svh);
+      }
+    }
   }
 }
 
@@ -109,15 +151,14 @@
 }
 
 .track {
-  @include grounds;
-
   @include pinned {
-    height: calc(100svh + (var(--steps) - 0.4) * 34svh);
-    background: var(--ground);
-    color: var(--ink);
-    transition:
-      background 0.5s,
-      color 0.3s;
+    // How far one trial holds.
+    --hold: 44svh;
+    height: calc(100svh + var(--holds) * var(--hold));
+
+    @include wide {
+      --hold: min(60svh, 34rem);
+    }
   }
 }
 
@@ -141,6 +182,7 @@
 
 .step {
   @include grounds;
+  @include scene;
   display: grid;
   grid-template-areas: 'box' 'head' 'body';
   gap: 1rem;
@@ -161,26 +203,16 @@
   }
 
   @include pinned {
-    position: absolute;
-    inset: 0;
     grid-template-rows: minmax(18svh, 1fr) auto auto;
     gap: 0.5rem;
     padding: 1.25rem var(--gutter) 2.75rem;
-    background: none;
-    pointer-events: none;
 
     &[data-place='right'],
     &[data-place='bottom'] {
       grid-template-areas: 'head' 'body' 'box';
-      grid-template-rows: auto auto minmax(18svh, 1fr);
-    }
-
-    &[data-on] {
-      pointer-events: auto;
-    }
-
-    &:not([data-on]) > .box {
-      visibility: hidden;
+      grid-template-rows: auto auto minmax(16svh, 1fr);
+      // The menu comes back on the way up, over the top of the window.
+      padding-top: 5rem;
     }
   }
 
@@ -193,6 +225,7 @@
     &[data-place='right'] {
       grid-template-areas: 'head box' 'body box';
       grid-template-rows: 1fr 1fr;
+      padding-top: 4.5rem;
     }
 
     // Across the whole width, with the words in two columns under or over it.
@@ -218,6 +251,7 @@
     &[data-place='bottom'] {
       grid-template-rows: auto minmax(0, 1fr);
       grid-template-areas: 'head body' 'box box';
+      padding-top: 6rem;
     }
 
     // Between the number and the words, if there is room for three columns.
@@ -228,6 +262,46 @@
         grid-template-areas: 'head box body';
         gap: 2vw;
       }
+    }
+  }
+}
+
+/*
+ * A tablet held upright: the number of people as wide as the page, large words, and a crowd that takes the room it needs
+ * and no more. Ten people stand beside their words, so nothing is left empty.
+ */
+@mixin upright {
+  @include pinned {
+    @media (min-width: $bp-md) and (max-aspect-ratio: 999/1000) {
+      @content;
+    }
+  }
+}
+
+.step {
+  @include upright {
+    &,
+    &[data-place] {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      grid-template-areas: 'box' 'head' 'body';
+      align-content: space-evenly;
+      gap: 0;
+      padding-block: 2rem 5rem;
+    }
+
+    &[data-place='right'],
+    &[data-place='bottom'] {
+      grid-template-areas: 'head' 'body' 'box';
+      padding-top: 5rem;
+    }
+
+    &[data-place='middle'] {
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: auto auto;
+      grid-template-areas: 'head head' 'body box';
+      align-content: center;
+      gap: 7svh 2rem;
     }
   }
 }
@@ -265,16 +339,18 @@
 
   @include pinned {
     height: 100%;
-
-    // The text below says it, and there is no room between the two.
-    p {
-      display: none;
-    }
   }
 
-  @include pinned-wide {
-    p {
-      display: block;
+  @include upright {
+    --one: min((100vw - 2 * var(--gutter)) / var(--widest), 1.9svh);
+    height: calc((var(--h) + 2.4) * var(--one) + var(--names, 0px));
+
+    &:has(p) {
+      --names: 4rem;
+    }
+
+    [data-place='middle'] > & {
+      height: 100%;
     }
   }
 }
@@ -286,30 +362,11 @@
 
   > * {
     margin: 0 0 clamp(0.6rem, 2svh, 1.25rem);
-
-    // The old words go at once and the new ones come up line by line.
-    @include pinned {
-      opacity: 0;
-      transform: translateY(1.75rem);
-      transition: opacity 0.12s;
-
-      [data-on] > & {
-        opacity: 1;
-        transform: none;
-        transition:
-          opacity 0.35s calc(0.16s + var(--line) * 0.06s),
-          transform 0.6s $ease calc(0.16s + var(--line) * 0.06s);
-      }
-    }
   }
 }
 
 .head {
   grid-area: head;
-
-  > * {
-    --line: 0;
-  }
 
   @include from($bp-md) {
     align-self: end;
@@ -355,18 +412,6 @@
 .body {
   grid-area: body;
 
-  > * {
-    --line: 2;
-  }
-
-  > :nth-child(2) {
-    --line: 3;
-  }
-
-  > :nth-child(3) {
-    --line: 4;
-  }
-
   @include pinned-wide {
     @include wide {
       [data-place='middle'] > & {
@@ -403,8 +448,36 @@
   }
 }
 
+@include upright {
+  .step .head,
+  .step .body {
+    align-self: start;
+  }
+
+  .step .head h3 {
+    font-size: min(18vw, 12svh);
+
+    span {
+      font-size: 0.3em;
+    }
+  }
+
+  .step .body .finding {
+    max-width: 34ch;
+    font-size: min(3.3vw, 2.4svh);
+  }
+
+  .step .body p {
+    max-width: 42ch;
+    font-size: min(2.5vw, 1.8svh);
+  }
+
+  .step[data-place='middle'] .body .finding {
+    font-size: min(3.8vw, 2.8svh);
+  }
+}
+
 .head .tags {
-  --line: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -740,10 +813,19 @@
 
 /* One word per question, large enough to choose by. */
 .topics {
-  padding: clamp(3rem, 8svh, 5rem) var(--gutter);
+  padding: clamp(2.5rem, 6svh, 4rem) var(--gutter);
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1rem;
+  }
 
   h3 {
-    margin: 0 0 1rem;
+    margin: 0;
     font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   }
 
@@ -762,7 +844,7 @@
     list-style: none;
 
     @include from($bp-md) {
-      font-size: clamp(2.5rem, 5vw, 5.25rem);
+      font-size: clamp(2.5rem, 4.1vw, 5rem);
       line-height: 1.02;
     }
   }
@@ -789,6 +871,5 @@
 
   .all {
     @include pill;
-    margin-top: 2rem;
   }
 }

@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef } from 'react'
 import ResultMark from '@/components/research/ResultMark'
 import { widthOf } from '@/components/strains/nameSize'
 import { RESULT_VERB, resultLabel } from '@/lib/paperResult'
 import { SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
-import { createCrowd, RING } from './crowdCanvas'
+import { createCrowd, holds, RING } from './crowdCanvas'
 import { huddle } from './huddle'
 import { GROUPS, isTiny, type Trial } from './trials'
 import styles from './Crowd.module.scss'
@@ -77,7 +77,6 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const [step, setStep] = useState(0)
   const told = featured.flatMap((id) => trials.find((trial) => trial.id === id) ?? [])
   const widest = Math.max(...told.map(({ groups }) => huddle(groups).width))
   const number = trials.reduce((sum, { people }) => sum + people, 0).toLocaleString('en')
@@ -87,11 +86,11 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
     const surface = canvas.current
     if (!root || !surface) return
     const pinned = window.matchMedia(PINNED)
-    const find = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-box='${name}']`)]
+    const find = (name: string) => [...root.querySelectorAll<HTMLElement>(name === 'scene' ? '[data-scene]' : `[data-box='${name}']`)]
     let stop = () => {}
 
     const start = () => {
-      const crowd = createCrowd(surface, trials, { number: find('number')[0]!, track: track.current!, steps: find('step'), all: find('all') }, setStep)
+      const crowd = createCrowd(surface, trials, { number: find('number')[0]!, track: track.current!, scenes: find('scene'), steps: find('step'), all: find('all') })
       let frame = 0
       let visible = false
       const draw = (now: number) => {
@@ -157,7 +156,10 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
     const box = track.current!
     if (!window.matchMedia(PINNED).matches) return
     const { top, height } = box.getBoundingClientRect()
-    window.scrollTo({ top: window.scrollY + top + ((height - window.innerHeight) * index) / (told.length - 0.4), behavior: 'instant' })
+    const lengths = holds(told.length)
+    const sum = (until: number) => lengths.slice(0, until).reduce((all, length) => all + length, 0)
+    const middle = (sum(index + 1) + lengths[index + 1]! / 2) / sum(lengths.length)
+    window.scrollTo({ top: window.scrollY + top + (height - box.firstElementChild!.clientHeight) * middle, behavior: 'instant' })
   }
 
   return (
@@ -166,20 +168,20 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
         <canvas ref={canvas} className={styles.canvas} />
       </div>
 
-      <div className={styles.opening}>
-        <h2 id="crowd-title">What happened when people took part</h2>
-        <p className={styles.lead}>Every mark is one person from the {trials.length} human trials in our library.</p>
-        <p className={styles.number} data-box="number" style={{ '--em': round(widthOf(number) * 1.04) } as CSSProperties}>
-          {number}
-        </p>
-      </div>
-
-      <div ref={track} className={styles.track} data-result={told[step]!.result} style={{ '--steps': told.length } as CSSProperties}>
+      <div ref={track} className={styles.track} style={{ '--holds': round(holds(told.length).reduce((sum, length) => sum + length, 0)) } as CSSProperties}>
         <div className={styles.pin}>
+          {/* The canvas sets data-on and data-was on the scenes, in step with its own clock. */}
+          <div className={styles.opening} data-scene data-on>
+            <h2 id="crowd-title">What happened when people took part</h2>
+            <p className={styles.lead}>Every mark is one person from the {trials.length} human trials in our library.</p>
+            <p className={styles.number} data-box="number" style={{ '--em': round(widthOf(number) * 1.04) } as CSSProperties}>
+              {number}
+            </p>
+          </div>
           {told.map((trial, index) => {
             const { centres, height } = huddle(trial.groups)
             return (
-              <article key={trial.id} className={styles.step} data-result={trial.result} data-place={PLACES[index]} data-on={index === step || undefined}>
+              <article key={trial.id} className={styles.step} data-result={trial.result} data-place={PLACES[index]} data-scene>
                 <div
                   className={styles.box}
                   data-box="step"
@@ -283,7 +285,12 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
       </div>
 
       <div className={styles.topics}>
-        <h3>What do we know about…</h3>
+        <header>
+          <h3>What do we know about…</h3>
+          <Link className={styles.all} href="/research">
+            Browse all {papers} papers
+          </Link>
+        </header>
         <ul>
           {topics.map(({ href, name }) => (
             <li key={href}>
@@ -291,9 +298,6 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
             </li>
           ))}
         </ul>
-        <Link className={styles.all} href="/research">
-          Browse all {papers} papers
-        </Link>
       </div>
     </section>
   )

@@ -9,15 +9,6 @@ const SHADES = Array.from({ length: 11 }, (_, i) => {
   return `rgb(${mix(6, 247)} ${mix(48, 252)} ${mix(26, 242)})`
 })
 
-interface Spot {
-  x: number
-  y: number
-  /** Diameter of the mark. */
-  size: number
-  /** 0 is dark, 1 is light. */
-  light: number
-}
-
 interface Person {
   trial: number
   /** Place within the trial. */
@@ -26,26 +17,38 @@ interface Person {
   a: number
   b: number
   c: number
-  // Where it was when the last move began, relative to where it is going.
+  // Where it was when the last move began, and where it was drawn last.
   fromX: number
   fromY: number
   fromSize: number
-  fromLight: number
-  delay: number
-  // Where it was drawn last.
   x: number
   y: number
   size: number
-  light: number
 }
 
 const noise = (n: number) => {
   const value = Math.sin(n * 127.1 + 311.7) * 43758.5453
   return value - Math.floor(value)
 }
+const clamp = (t: number) => Math.min(1, Math.max(0, t))
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
+const land = (t: number) => 1 - (1 - t) ** 3
 /** Falls, hits the ground and springs up once. */
 const drop = (t: number) => (t < 0.62 ? (t / 0.62) ** 2 : 1 - 0.1 * (1 - ((t - 0.81) / 0.19) ** 2))
+
+/**
+ * A change of trial runs by the clock, however fast someone scrolls: the old crowd leaves, a hard edge wipes the next
+ * colour and its words over the window, then the new crowd comes in. In milliseconds.
+ */
+const LEAVE = { spread: 130, time: 300 }
+const WIPE = { start: 240, time: 420 }
+const ENTER = { start: 560, spread: 480, time: 520 }
+const DONE = ENTER.start + ENTER.spread + ENTER.time + 400
+
+/** How long each scene holds: the number, the trials, and the last one, which also has the way out. */
+const HOLD = { number: 0.4, first: 0.9, trial: 1, last: 0.65 }
+export const holds = (trials: number): number[] =>
+  Array.from({ length: trials + 1 }, (_, scene) => (scene === 0 ? HOLD.number : scene === trials ? HOLD.last : scene === 1 ? HOLD.first : HOLD.trial))
 
 /** Diameter of a mark in a trial with a very small effect, as a part of the usual one. */
 export const TINY = 0.5
@@ -108,28 +111,34 @@ export interface Crowd {
 
 interface Boxes {
   number: HTMLElement
-  /** Scrolls through the window while the trials stand still in it. */
+  /** Scrolls through the window while the scenes stand still in it. */
   track: HTMLElement
+  /** The number, then the trials that are told, one over the other. */
+  scenes: HTMLElement[]
   steps: HTMLElement[]
   all: HTMLElement[]
 }
 
+/** A way in or out of the window that does not cross the words. */
+type Way = 'sky' | 'floor' | 'left' | 'right' | 'both'
+
 /**
- * Every person in every trial as one mark on a canvas that stays in the window. The marks belong to boxes in the page:
- * first the big number, then the trial being read, then the place of each trial in the overview. Scrolling carries the
- * boxes, and the marks with them. Whoever is not being talked about waits along the bottom edge.
+ * Every person in every trial as one mark on a canvas that stays in the window: first in the big number, then trial by
+ * trial, then all at once. Whoever is not being talked about waits along the bottom edge.
  */
-export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: Boxes, onStep: (step: number) => void): Crowd {
+export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: Boxes): Crowd {
   const ctx = canvas.getContext('2d')!
   const people: Person[] = trials.flatMap(({ people }, trial) =>
-    Array.from({ length: people }, (_, index) => ({ trial, index, a: 0, b: 0, c: 0, fromX: 0, fromY: 0, fromSize: 0, fromLight: 0, delay: 0, x: 0, y: 0, size: 0, light: 0 })),
+    Array.from({ length: people }, (_, index) => ({ trial, index, a: 0, b: 0, c: 0, fromX: 0, fromY: 0, fromSize: 0, x: 0, y: 0, size: 0 })),
   )
   people.forEach((person, i) => Object.assign(person, { a: noise(i), b: noise(i + 5000), c: noise(i + 9000) }))
   // Who stands where in the number has nothing to do with the trial they were in.
   const inNumber = people.map((_, i) => i).sort((i, j) => people[i]!.c - people[j]!.c)
   const huddles = trials.map(({ groups }) => huddle(groups))
   const featured = boxes.steps.map((box) => Number(box.dataset.trial))
-  const places = boxes.steps.map((box) => box.dataset.place)
+  const lightOf = (at: number) => (at > 0 ? LIGHT[trials[featured[at - 1]!]!.result] : 0)
+  const lengths = holds(boxes.steps.length)
+  const total = lengths.reduce((sum, length) => sum + length, 0)
 
   let width = 0
   let height = 0
@@ -137,8 +146,13 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
   /** Diameter of one person in the trials that are told. The same in all of them, so that ten people look like few. */
   let unit = 1
   let ink = { spots: [] as [number, number][], gap: 1 }
+  let ways: Way[] = []
+  /** 0 is the number, then one per trial. */
   let scene = -1
+  let before = 0
   let began = 0
+  /** When each trial began to gather in the overview. 0 while its place is out of sight. */
+  const gathered = trials.map(() => 0)
   const pointer = { x: -999, y: -999, force: 0, goal: 0 }
 
   const resize = () => {
@@ -154,122 +168,86 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         const { width: across, height: tall } = huddles[featured[step]!]!
         const ring = substance === 'cannabis' ? 0 : RING.gap * 2 + RING.stroke
         // Two groups have their names below them.
-        return Math.min(box.clientWidth / (across + ring), (box.clientHeight - (groups.length > 1 && width >= 768 ? 64 : 0)) / (tall + ring))
+        return Math.min(box.clientWidth / (across + ring), (box.clientHeight - (groups.length > 1 ? 64 : 0)) / (tall + ring))
       }),
     )
     boxes.steps.forEach((box) => box.style.setProperty('--person', `${unit}px`))
+    ways = boxes.steps.map((box) => {
+      const own = box.getBoundingClientRect()
+      const words = [...box.parentElement!.children].filter((part) => part !== box).map((part) => part.getBoundingClientRect())
+      const beside = words.filter(({ left, right }) => right > own.left + 8 && left < own.right - 8)
+      if (beside.some(({ top }) => top >= own.bottom - 8)) return 'sky'
+      if (beside.length > 0) return 'floor'
+      const [left, right] = [words.every((word) => word.left >= own.right - 8), words.every((word) => word.right <= own.left + 8)]
+      return left ? 'left' : right ? 'right' : 'both'
+    })
   }
 
-  /** 0 is the number, then one per step, then the overview. */
   const currentScene = () => {
-    if (boxes.all[0]!.getBoundingClientRect().top < height * 0.9) return boxes.steps.length + 1
     const { top, height: tall } = boxes.track.getBoundingClientRect()
-    if (top > height * 0.45) return 0
-    // The stretch in which the trials stand still, in equal parts. The first one also has the way in.
-    const along = -top / Math.max(1, tall - height)
-    return 1 + Math.min(boxes.steps.length - 1, Math.max(0, Math.floor(along * (boxes.steps.length - 0.4) + 0.4)))
+    let along = (-top / Math.max(1, tall - boxes.track.firstElementChild!.clientHeight)) * total
+    return lengths.findIndex((length, at) => (along -= length) < 0 || at === lengths.length - 1)
   }
 
   const frame = (now: number) => {
     const next = currentScene()
     const first = scene === -1
-    const changed = next !== scene
-    if (changed) {
+    if (next !== scene) {
+      before = first ? next : scene
       scene = next
       began = first ? -1e6 : now
-      onStep(Math.min(boxes.steps.length, Math.max(1, scene)) - 1)
+      boxes.scenes.forEach((element, at) => {
+        element.toggleAttribute('data-on', at === scene)
+        element.toggleAttribute('data-was', at === before && before !== scene)
+      })
+      boxes.track.toggleAttribute('data-back', scene < before)
+      for (const person of people) Object.assign(person, { fromX: person.x, fromY: person.y, fromSize: person.size })
     }
-    const end = boxes.steps.length + 1
-    const numberBox = scene === 0 ? boxes.number.getBoundingClientRect() : null
-    const step = scene > 0 && scene < end ? scene - 1 : -1
-    const stepBox = step >= 0 ? boxes.steps[step]!.getBoundingClientRect() : null
-    const ground = step >= 0 ? LIGHT[trials[featured[step]!]!.result] : 0
-    const allBoxes = scene === end ? boxes.all.map((box) => box.getBoundingClientRect()) : null
+    const since = now - began
+    const wiped = ease(clamp((since - WIPE.start) / WIPE.time))
+    boxes.track.style.setProperty('--wipe', `${wiped}`)
     const top = canvas.getBoundingClientRect().top
-
-    // They wait on the lower edge of the stretch that stands still, so they come and go with it.
     const track = boxes.track.getBoundingClientRect()
+    // They wait on the lower edge of the stretch that stands still, so they come and go with it.
     const edge = height + Math.max(0, track.top) + Math.min(0, track.bottom - height)
+    /** The light a mark needs on the colour that lies under it while the edge passes. */
+    const back = scene < before
+    const pin = boxes.track.firstElementChild!.getBoundingClientRect()
+    const front = pin.top - top + (back ? wiped : 1 - wiped) * pin.height
+    const under = (y: number) => ((back ? y < front : y > front) || wiped === 1 ? lightOf(scene) : lightOf(before))
 
-    const goal = (person: Person, i: number): Spot => {
-      if (numberBox) {
-        const [u, v] = ink.spots[inNumber[i]!]!
-        return { x: numberBox.left + u * numberBox.width, y: numberBox.top - top + v * numberBox.height, size: ink.gap * 0.84, light: 0 }
-      }
-      if (stepBox && featured[step] === person.trial) {
-        const [x, y] = huddles[person.trial]!.spots[person.index]!
-        return { x: stepBox.left + stepBox.width / 2 + x * unit, y: stepBox.top - top + stepBox.height / 2 + y * unit, size: unit * 0.9, light: ground }
-      }
-      if (allBoxes) {
-        const box = allBoxes[person.trial]!
-        const one = box.width / huddles[person.trial]!.width
-        const [x, y] = huddles[person.trial]!.spots[person.index]!
-        return { x: box.left + box.width / 2 + x * one, y: box.top - top + box.height / 2 + y * one, size: one * 0.9 * (isTiny(trials[person.trial]!) ? TINY : 1), light: LIGHT[trials[person.trial]!.result] }
-      }
-      const small = width < 768 ? 2.5 : 4
-      return { x: person.a * width, y: edge + 2 - person.b ** 2.2 * (width < 768 ? 34 : 64), size: small + person.c * small * 0.5, light: ground }
-    }
+    const numberBox = scene === 0 ? boxes.number.getBoundingClientRect() : null
+    const step = scene - 1
+    const stepBox = step >= 0 ? boxes.steps[step]!.getBoundingClientRect() : null
+    const wayOut = before > 0 && ways[before - 1] === 'sky' ? 'sky' : 'floor'
+    const wayIn = step >= 0 ? ways[step]! : 'floor'
+    const small = width < 768
 
-    /** Every trial comes on in its own way, which goes with where it stands. */
-    const arrive = (person: Person, to: Spot) => {
-      const order = person.index / trials[person.trial]!.people
-      const from = (x: number, y: number, delay: number) => Object.assign(person, { fromX: x - to.x, fromY: y - to.y, fromSize: to.size, fromLight: to.light, delay })
-      const place = places[step]
-      // One behind the other, in from the side.
-      if (place === 'right') from(width + 20, edge - 12, order * 750)
-      // Out of the sky.
-      if (place === 'top') from(to.x, -20 - person.b * 160, person.a * 550)
-      // Straight up from the floor.
-      if (place === 'bottom') from(to.x + (person.c - 0.5) * 160, edge, order * 500)
-      // From all sides at once.
-      if (place === 'middle') from(to.x + Math.cos(order * 6.283) * width * 0.6, to.y + Math.sin(order * 6.283) * width * 0.6, order * 350)
-    }
-
-    let moving = false
+    let moving = since < DONE
     pointer.force += (pointer.goal - pointer.force) * 0.12
     if (Math.abs(pointer.goal - pointer.force) > 0.01) moving = true
 
+    const places = boxes.all.map((box, trial) => {
+      const place = box.getBoundingClientRect()
+      if (place.top > height) gathered[trial] = 0
+      else if (gathered[trial] === 0 && place.top < height * 0.94) gathered[trial] = first ? -1e6 : now
+      return place
+    })
+
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     ctx.clearRect(0, 0, width, height)
-    people.forEach((person, i) => {
-      const to = goal(person, i)
-      if (changed) {
-        person.fromX = first ? 0 : person.x - to.x
-        person.fromY = first ? 0 : person.y - to.y
-        person.fromSize = first ? to.size : person.size
-        person.fromLight = first ? to.light : person.light
-        person.delay = person.c * 420
-        if (!first && step >= 0 && featured[step] === person.trial) arrive(person, to)
-      }
-      const t = Math.min(1, Math.max(0, (now - began - person.delay) / (850 + person.a * 350)))
-      if (t < 1) moving = true
-      const spoken = step >= 0 && featured[step] === person.trial
-      const left = 1 - (spoken && places[step] === 'top' ? drop(t) : ease(t))
-      // Everyone takes a slightly curved way, so a group swings over instead of sliding. Around the middle they spiral in.
-      const bend = Math.sin(t * Math.PI) * (spoken && places[step] === 'middle' ? 0.55 : 0.16 * (person.b - 0.3))
-      person.x = to.x + person.fromX * left - person.fromY * bend
-      person.y = to.y + person.fromY * left + person.fromX * bend
-      person.size = to.size + (person.fromSize - to.size) * left
-      // The ground changes faster than people walk.
-      person.light = to.light + (person.fromLight - to.light) * Math.max(0, 1 - t * 2.5)
 
-      let [x, y] = [person.x, person.y]
-      if (pointer.force > 0.01 && scene < end) {
+    const mark = (x: number, y: number, size: number, light: number, show: PaperResult | 'plain') => {
+      if (size < 0.2 || y < -20 || y > height + 20) return
+      if (pointer.force > 0.01) {
         const [dx, dy] = [x - pointer.x, y - pointer.y]
         const away = Math.hypot(dx, dy) || 1
         const push = Math.max(0, 1 - away / 130) ** 2 * 70 * pointer.force
         x += (dx / away) * push
         y += (dy / away) * push
       }
-      if (y < -20 || y > height + 20) return
-
-      const { result, marked } = trials[person.trial]!
-      const show: PaperResult | 'plain' =
-        allBoxes && t > 0.5 ? result : spoken && t > 0.5 ? (marked > 0 ? (person.index < marked ? 'safety' : 'plain') : result) : 'plain'
-      // Where the source counts some people apart, they stand out and the rest step back.
-      const r = (person.size / 2) * (spoken && marked > 0 && t > 0.5 ? (show === 'safety' ? 1.5 : 0.62) : 1)
-      ctx.globalAlpha = step >= 0 && !spoken ? 0.45 + 0.55 * left : 1
-      ctx.fillStyle = ctx.strokeStyle = SHADES[Math.round(person.light * 10)]!
+      const r = size / 2
+      ctx.fillStyle = ctx.strokeStyle = SHADES[light * 10]!
       ctx.beginPath()
       if (show === 'safety') {
         ctx.moveTo(x, y - r * 1.05)
@@ -291,28 +269,100 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         ctx.arc(x, y, r, 0, 7)
         ctx.fill()
       }
+    }
+
+    people.forEach((person, i) => {
+      const { trial, index, a, b, c } = person
+      const { people: many, marked, result } = trials[trial]!
+      const spoken = step >= 0 && featured[step] === trial
+      const wasSpoken = before === 0 || featured[before - 1] === trial
+      const outside = wayOut === 'sky' ? -30 : height + 30
+
+      // The old crowd goes straight up or down, out of the window.
+      if (wasSpoken && before !== scene) {
+        const t = clamp((since - c * LEAVE.spread) / LEAVE.time)
+        if (t < 1) {
+          person.x = person.fromX
+          person.y = person.fromY + (outside - person.fromY) * t ** 2
+          person.size = person.fromSize
+          mark(person.x, person.y, person.size, under(person.y), 'plain')
+          return
+        }
+      }
+
+      if (numberBox || spoken) {
+        let to: [x: number, y: number, size: number]
+        if (numberBox) {
+          const [u, v] = ink.spots[inNumber[i]!]!
+          to = [numberBox.left + u * numberBox.width, numberBox.top - top + v * numberBox.height, ink.gap * 0.84]
+        } else {
+          const [x, y] = huddles[trial]!.spots[index]!
+          to = [stepBox!.left + stepBox!.width / 2 + x * unit, stepBox!.top - top + stepBox!.height / 2 + y * unit, unit * 0.9]
+        }
+        const way = wayIn === 'both' ? (index % 2 ? 'sky' : 'floor') : wayIn
+        const order = numberBox ? c : way === 'sky' ? a : index / many
+        const t = clamp((since - ENTER.start - order * ENTER.spread) / ENTER.time)
+        // In a straight line through its own column.
+        const [x, y] = way === 'sky' ? [to[0], -20 - b * 90] : way === 'left' ? [-20, to[1]] : way === 'right' ? [width + 20, to[1]] : [to[0], height + 20]
+        const left = 1 - (way === 'sky' ? drop(t) : land(t))
+        person.x = to[0] + (x - to[0]) * left
+        person.y = to[1] + (y - to[1]) * left
+        person.size = t > 0 ? to[2] : 0
+        // Where the source counts some people apart, they stand out and the rest step back.
+        const apart = spoken && marked > 0
+        const show = numberBox ? 'plain' : apart ? (index < marked ? 'safety' : 'plain') : result
+        mark(person.x, person.y, person.size * (apart ? (show === 'safety' ? 1.5 : 0.62) : 1), under(person.y), show)
+        return
+      }
+
+      // Everyone else waits, and sinks out of sight once their trial gathers below.
+      const rise = wasSpoken && before !== scene ? land(clamp((since - LEAVE.spread - LEAVE.time - a * 300) / 350)) : 1
+      const sunk = gathered[trial] ? clamp((now - gathered[trial]!) / 300) : 0
+      const depth = b ** 2.2 * (small ? 34 : 64)
+      person.x = a * width
+      person.y = edge + 2 - depth + (depth + 12) * (1 - rise * (1 - sunk))
+      person.size = (small ? 2.5 : 4) * (1 + c * 0.5)
+      if (person.y > edge + 4) return
+      ctx.globalAlpha = 0.45
+      mark(person.x, person.y, person.size, under(person.y), 'plain')
+      ctx.globalAlpha = 1
     })
 
-    // A ring around a group that took no cannabis, and a broken one around a group that took terpenes with it.
-    const settled = Math.min(1, Math.max(0, (now - began - 900) / 400))
-    if (step >= 0 || allBoxes) {
-      if (settled < 1) moving = true
-      trials.forEach(({ substance, result }, trial) => {
-        const box = allBoxes ? allBoxes[trial]! : featured[step] === trial ? stepBox! : null
-        if (!box || substance === 'cannabis') return
-        const one = allBoxes ? box.width / huddles[trial]!.width : unit
-        const radius = (huddles[trial]!.width / 2 + RING.gap) * one
-        ctx.globalAlpha = settled
-        ctx.strokeStyle = SHADES[LIGHT[result] * 10]!
-        ctx.lineWidth = RING.stroke * one
-        ctx.setLineDash(substance === 'both' ? [(radius * Math.PI) / 9] : [])
-        ctx.beginPath()
-        ctx.arc(box.left + box.width / 2, box.top - top + box.height / 2, radius, 0, Math.PI * 2)
-        ctx.stroke()
-      })
+    /** Cannabis has no ring, terpenes with it a broken one, and trials without cannabis a whole one. */
+    const ring = (trial: number, x: number, y: number, one: number, light: number, alpha: number) => {
+      const { substance } = trials[trial]!
+      if (substance === 'cannabis' || alpha <= 0) return
+      const radius = (huddles[trial]!.width / 2 + RING.gap) * one
+      ctx.globalAlpha = alpha
+      ctx.strokeStyle = SHADES[light * 10]!
+      ctx.lineWidth = RING.stroke * one
+      ctx.setLineDash(substance === 'both' ? [(radius * Math.PI) / 9] : [])
+      ctx.beginPath()
+      ctx.arc(x, y, radius, 0, Math.PI * 2)
+      ctx.stroke()
       ctx.setLineDash([])
+      ctx.globalAlpha = 1
     }
-    ctx.globalAlpha = 1
+    if (stepBox) {
+      const settled = clamp((since - ENTER.start - ENTER.spread - ENTER.time * 0.7) / 300)
+      ring(featured[step]!, stepBox.left + stepBox.width / 2, stepBox.top - top + stepBox.height / 2, unit, lightOf(scene), settled)
+    }
+
+    // The overview: every trial opens from its middle when its place comes into the window.
+    places.forEach((box, trial) => {
+      if (!gathered[trial] || box.bottom < -20) return
+      const own = trials[trial]!
+      const since = now - gathered[trial]!
+      if (since < 1000) moving = true
+      const { spots, width: across } = huddles[trial]!
+      const one = box.width / across
+      const [x, y] = [box.left + box.width / 2, box.top - top + box.height / 2]
+      spots.forEach(([dx, dy], index) => {
+        const t = land(clamp((since - (index / spots.length) * 400) / 450))
+        mark(x + dx * one * t, y + dy * one * t, t * one * 0.9 * (isTiny(own) ? TINY : 1), LIGHT[own.result], own.result)
+      })
+      ring(trial, x, y, one, LIGHT[own.result], clamp((since - 600) / 300))
+    })
     return moving
   }
 

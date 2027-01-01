@@ -1,9 +1,23 @@
 @use '../../styles/tokens' as *;
 @use '../terpenes/lit' as *;
 
-/* Room for the words next to four blooms with their labels. Smaller windows list the strains in a bar instead. */
+/* Room for the words next to three blooms with their labels beside them. */
 @mixin wide {
-  @media (min-width: 75rem) and (min-aspect-ratio: 1/1) {
+  @media (min-width: 62rem) and (min-aspect-ratio: 1/1) {
+    @content;
+  }
+}
+
+/* A tablet held upright: words on the left, a column of blooms on the right, each with its label below it. */
+@mixin upright {
+  @media (min-width: 48rem) and (max-aspect-ratio: 999/1000) {
+    @content;
+  }
+}
+
+/* Everything smaller lists the strains in a bar at the lower edge. */
+@mixin small {
+  @media (max-width: 47.99rem), (max-width: 61.99rem) and (min-aspect-ratio: 1/1) {
     @content;
   }
 }
@@ -37,6 +51,15 @@
 
   &[data-first] {
     animation: none;
+  }
+
+  @include upright {
+    @include lit(70%, 62%, 74% 66%);
+
+    // Light ink: the lamp stands low on the left, behind the large words and away from the labels.
+    &[data-tone='light'] {
+      @include lit(20%, 104%, 42% 34%);
+    }
   }
 
   @include wide {
@@ -144,6 +167,30 @@
       display: none;
     }
 
+    // One above the other, each with its label below it.
+    @include upright {
+      --under: 6.9rem;
+      --gap: calc(var(--under) + 1.6svh);
+      --s: min(36vw, 24.5svh);
+      --b: var(--gap);
+      --l: 54vw;
+      right: auto;
+      left: var(--l);
+
+      &:nth-child(2) {
+        --s: min(29vw, 19.5svh);
+        --b: calc(var(--gap) * 2 + min(36vw, 24.5svh));
+        --l: 61vw;
+      }
+
+      &:nth-child(3) {
+        --s: min(23vw, 15.5svh);
+        --b: calc(var(--gap) * 3 + min(36vw, 24.5svh) + min(29vw, 19.5svh));
+        --l: 55vw;
+        display: block;
+      }
+    }
+
     // One above the other, each with its label on the right.
     @include wide {
       --label: min(20rem, 17vw);
@@ -220,19 +267,31 @@
 }
 
 .label {
-  display: none;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+
+  @include small {
+    display: none;
+  }
+
+  @include upright {
+    top: calc(100% + 0.1rem);
+    left: 0.5rem;
+    width: calc(100vw - var(--l) - 1.25rem);
+    font-size: 1rem;
+  }
 
   @include wide {
-    position: absolute;
     top: 50%;
     left: calc(100% + 0.9rem);
-    display: flex;
-    flex-direction: column;
     width: var(--label);
     font-size: clamp(0.95rem, 1.05vw, 1.2rem);
-    line-height: 1.3;
     transform: translateY(-50%);
+  }
 
+  & {
     strong {
       font-size: 1.05em;
     }
@@ -260,14 +319,14 @@
 
 /* Without room beside it, the introduction is read before the first strains come up. */
 .nose:not([data-begun]) .blooms li {
-  @media (max-width: 74.99rem), (max-aspect-ratio: 1/1) {
+  @include small {
     opacity: 0;
     transform: translate(60%, 40%) scale(0.3) rotate(60deg);
   }
 }
 
 .nose:not([data-begun]) .caption {
-  @media (max-width: 74.99rem), (max-aspect-ratio: 1/1) {
+  @include small {
     translate: 0 100%;
   }
 }
@@ -300,6 +359,10 @@
     font-size: 0.95rem;
   }
 
+  @include upright {
+    display: none;
+  }
+
   @include wide {
     display: none;
   }
@@ -321,13 +384,13 @@
   }
 
   @include wide {
-    padding-bottom: 22svh;
+    padding-bottom: 9.5svh;
   }
 }
 
 .intro {
   max-width: 34ch;
-  margin: 1.25rem 0 8svh;
+  margin: 1.25rem 0 6svh;
   font-size: clamp(1.15rem, 1.4vw, 1.4rem);
   line-height: 1.4;
 
@@ -338,6 +401,10 @@
     padding-block: 0.7rem;
     color: inherit;
     font-weight: 600;
+  }
+
+  @include upright {
+    max-width: 47vw;
   }
 
   @include wide {
@@ -354,8 +421,15 @@
   li {
     --word: min(22vw, 30svh, 16rem);
 
+    // The line about its terpene stands below a word, on its own ground.
+    @include upright {
+      --word: min(16.5vw, 12svh);
+      position: relative;
+      padding-bottom: 2.75rem;
+    }
+
     @include wide {
-      --word: min(14vw, 15rem);
+      --word: min(clamp(12.5vw, 21.2vw - 5.4rem, 14vw), 15rem);
       display: flex;
       align-items: center;
       gap: 1.5rem;
@@ -377,6 +451,10 @@
       text-transform: uppercase;
     }
 
+    @include upright {
+      line-height: 0.98;
+    }
+
     @include wide {
       line-height: 0.96;
     }
@@ -395,6 +473,27 @@
     margin: 0;
     overflow: hidden;
     clip-path: inset(50%);
+
+    @include upright {
+      bottom: 0;
+      left: 0.25rem;
+      width: 50vw;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      opacity: 0;
+      font-size: 1.05rem;
+      transition: opacity 0.3s;
+
+      // "Limonene, also in citrus peel" on one line.
+      strong + span:not(.spoken) {
+        text-transform: lowercase;
+
+        &::before {
+          content: ', ';
+        }
+      }
+    }
 
     @include wide {
       position: relative;
@@ -435,4 +534,8 @@
 .compared {
   max-width: min(34ch, 54vw);
   margin: 1rem 0 0;
+
+  @include upright {
+    max-width: 46vw;
+  }
 }
