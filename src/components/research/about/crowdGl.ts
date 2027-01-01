@@ -1,5 +1,5 @@
 import { seedAt } from '../bloom'
-import { ORDER, SHEET, type View, type World } from './world'
+import { ORDER, type View, type World } from './world'
 
 type Rgb = [number, number, number]
 /** `plain` for cannabis, `terpene` for a terpene alone, `effect` and `safety` where a result has its own colour. */
@@ -30,6 +30,7 @@ uniform vec3 view; // middle, and pixels per seed
 uniform vec2 canvas;
 uniform vec3 heads[${MAX_HEADS}]; // middle and brightness
 uniform float open;
+uniform float sheet;
 out vec2 at;
 out float light;
 flat out vec2 shape;
@@ -38,7 +39,7 @@ flat out float size;
 void main() {
   vec3 head = heads[int(kind.x + .5)];
   float grown = smoothstep(0., 1., clamp(open * 1.7 - kind.w * .7, 0., 1.));
-  float wide = view.z * (kind.z > .5 ? ${SHEET.toFixed(1)} : 1.) * grown;
+  float wide = view.z * (kind.z > .5 ? sheet : 1.) * grown;
   vec2 place = (head.xy + spot * mix(.35, 1., grown) - view.xy) * view.z;
   // Never thinner than a pixel and a half: someone far away turns paler, but stays.
   size = max(wide, 1.5);
@@ -79,7 +80,8 @@ void main() {
   float body = sheet ? box(at, vec2(.6, .78), .12) : length(at) - mix(1.15, .83, smoothstep(1.5, 4., size));
   float line = sheet ? .14 : .32;
   float d = body;
-  if (size > 3.) {
+  // Below five pixels a ring is only grey, so a seed stays whole.
+  if (size > 5.) {
     if (result == 0) d = max(body, -(body + line));
     if (result == 1) d = min(max(body, -(body + line * .72)), max(body, -at.x));
     if (result == 3 && !sheet) d = box(at, vec2(.68), .18);
@@ -120,7 +122,7 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
   const seeds = new Float32Array(total * 8)
   let at = 0
   world.heads.forEach(({ count, sheets, result, side, faint }, head) => {
-    const grow = sheets ? SHEET : 1
+    const grow = sheets ? world.sheet : 1
     for (let index = 0; index < count; index++) {
       const [x, y] = seedAt(index)
       seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count), side === 'terpene' ? 1 : 0, faint ? 1 : 0], at)
@@ -152,6 +154,7 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
 
   const uniform = (name: string) => gl.getUniformLocation(program, name)
   const [view, size, heads, opened, ground] = ['view', 'canvas', 'heads', 'open', 'split'].map(uniform)
+  gl.uniform1f(uniform('sheet')!, world.sheet)
   let ratio = 1
 
   return {

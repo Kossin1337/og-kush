@@ -206,6 +206,41 @@ export default function MethodologyPage() {
         </p>
       </section>
 
+      <section id="selection" className={styles.selection}>
+        <h2>We did not choose our papers systematically</h2>
+        <div>
+          <div>
+            <h3>What we did</h3>
+            <p>
+              We looked for studies on terpenes in cannabis, and on the questions people ask about it: sleep, pain, driving,
+              pregnancy and others. We used web search results and PubMed, on 31 December 2026 and 1 January 2027, and followed
+              what we found. Some papers came later, to check or balance a claim that was already here.
+            </p>
+            <p>
+              We did not write down our search words, set rules in advance for what counts, or keep a list of what we left out.
+              So nobody can repeat our search.
+            </p>
+            <p>
+              A few choices are on record. Fenchol and valencene have no page, because we had found only one lab or animal study
+              for each. One study on immunotherapy is missing, because{' '}
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40940851/">a published comment</a> lists serious errors in its statistics.
+            </p>
+          </div>
+          <div>
+            <h3>What follows from that</h3>
+            <ul>
+              <li>An important paper can be missing.</li>
+              <li>Ten papers that agree do not settle a question. The number only counts what we found.</li>
+              <li>An empty place means that our library has nothing. It does not mean that nobody studied it.</li>
+            </ul>
+            <p>
+              Systematic reviews search by fixed rules, and say which papers they left out. Trust them more than our choice.
+            </p>
+            <Link href="/research?type=systematic-review">See the systematic reviews we hold</Link>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.never}>
         <h2>What we never do</h2>
         <ul>
@@ -261,6 +296,21 @@ export default function MethodologyPage() {
         </section>
       </div>
 
+      <section id="who" className={styles.who}>
+        <h2>No doctor or pharmacist has reviewed these pages yet</h2>
+        <div>
+          <p>
+            We do not say here yet who runs this site. So do not take our word for anything: every finding links to its paper,
+            and the paper counts, not our summary of it.
+          </p>
+          <p>
+            We do not have a public address for reporting mistakes yet either. Until we do, the link to the original on every
+            paper page is the best way to check us.
+          </p>
+          <p>If a decision about your health depends on it, ask a doctor or pharmacist.</p>
+        </div>
+      </section>
+
       <section id="corrections" className={styles.section}>
         <div className={styles.head}>
           <h2>What we got wrong</h2>
@@ -273,10 +323,6 @@ export default function MethodologyPage() {
             {CORRECTIONS.every(({ date }) => date <= OPENED) && (
               <p>All corrections so far date from the last two days before this site opened.</p>
             )}
-            <p>
-              We do not have a public address for reporting mistakes yet. Until we do, the link to the original on every
-              paper page is the best way to check us.
-            </p>
           </div>
         </div>
         <CorrectionList items={CORRECTIONS.slice(0, RECENT)} />

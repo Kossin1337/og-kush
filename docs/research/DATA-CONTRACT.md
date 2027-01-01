@@ -50,7 +50,9 @@ A profile needs at least four measured terpenes; fewer count as a ranking.
 - A paper's own verdict comes from `src/lib/paperResult.ts` alone. A claim whose `outcome` differs from it must say in `about` which outcome it means ("pain"). Tests check this.
 - `papers.json`: `plain` - required. The finding in everyday words, 200 characters at most, no number that the entry does not hold, no benefit the verdict does not carry. Lists and page openings show it, `finding` follows below.
 - `papers.json`: `certainty` - optional, `high` | `moderate` | `low` | `very-low`, only as the authors rated their main result. `low` and `very-low` are drawn faint everywhere.
-- `papers.json`: `outcomes[]` - optional, `{ topic, result, about, participants, certainty? }`, when a paper's verdict on one topic differs from its verdict as a whole.
-  `participants` counts the people of that outcome only; `null` when the paper does not say, and then a sheet is drawn instead of people.
+- `papers.json`: `outcomes[]` - optional, `{ topic, result, about, participants, studies?, certainty? }`, when a paper's verdict on one topic differs from its verdict as a whole, or rests on fewer people or studies than the whole paper.
+  `participants` counts the people of that outcome only; `null` when the paper does not say, and then a sheet is drawn instead of people. `studies` is the number of studies pooled for that outcome, where only that is known. Never put the size of a whole review here.
 - Whether a paper tested cannabis, a terpene alone or both is listed in `src/lib/paperSubstance.ts`. A new paper counts as cannabis until it is added there.
+- `papers.json`: `design` - optional, where the study type alone would mislead: `open` (randomized, not blinded), `given` (people were given something, no controlled trial), `case-report`. It picks the standard text on the paper page.
+- `papers.json`: `unreadErratum` - optional, `{ pmid, title }`. A published correction we could not read. Remove it once it has been read and the entry checked against it.
 - `papers.json`: `checkNote` - optional. What we could and could not confirm, shown under "How we checked it". `limitations` are about the study itself.

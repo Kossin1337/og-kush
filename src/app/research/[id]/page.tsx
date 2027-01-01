@@ -6,7 +6,7 @@ import FindingTags from '@/components/research/FindingTags'
 import MentionText from '@/components/research/MentionText'
 import { authorNames, citation, doiUrl, paperJsonLd, pubmedUrl, relatedPapers } from '@/components/research/paperInfo'
 import ResultMark from '@/components/research/ResultMark'
-import { glossaryFor, STUDY_TYPES, VERIFICATION_NOTE } from '@/components/research/studyTypes'
+import { glossaryFor, studyTypeOf, VERIFICATION_NOTE } from '@/components/research/studyTypes'
 import StudyScale from '@/components/research/StudyScale'
 import SubjectMark from '@/components/research/SubjectMark'
 import { litProps } from '@/components/terpenes/lit'
@@ -56,7 +56,7 @@ export default async function PaperPage({ params }: Props) {
   const { text, tags } = parseFinding(paper.finding)
   const entry = toLibraryEntry(paper)
   const { subject, result } = entry
-  const type = STUDY_TYPES[paper.evidenceLevel]
+  const type = studyTypeOf(paper)
   const checked = VERIFICATION_NOTE[paper.verification]
   const { names, more } = authorNames(paper.authors)
   const words = glossaryFor(`${text} ${paper.limitations ?? ''}`)
@@ -162,6 +162,12 @@ export default async function PaperPage({ params }: Props) {
               <strong>{checked.title}.</strong> {checked.text}
               {paper.checkNote && ` ${paper.checkNote}`}
             </p>
+            {paper.unreadErratum && (
+              <p>
+                The journal has published <a href={pubmedUrl(paper.unreadErratum.pmid)}>a correction to this paper</a> that we could
+                not read. Its title is “{paper.unreadErratum.title}”. It may change something on this page.
+              </p>
+            )}
             <p>
               <Link href="/methodology">Our checking process</Link>
             </p>

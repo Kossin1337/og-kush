@@ -84,10 +84,13 @@ describe('certainty', () => {
   it('never lends the people of a whole paper to one outcome', () => {
     expect(verdictOn(wilson, 'sleep').participants).toBeNull()
   })
-  it('takes the people of an outcome from the entry', () => {
-    const wrong = papers.flatMap(({ id, finding, limitations, outcomes = [] }) =>
-      outcomes.filter(({ participants }) => participants !== null && !`${finding} ${limitations}`.match(new RegExp(`\\b${participants}\\b`))).map(({ topic }) => `${id}: ${topic}`),
-    )
+  it('takes the people and studies of an outcome from the entry', () => {
+    const wrong = papers.flatMap(({ id, finding, limitations, outcomes = [] }) => {
+      const text = `${finding} ${limitations}`.replace(/(\d),(\d)/g, '$1$2')
+      return outcomes
+        .filter(({ participants, studies }) => [participants, studies].some((count) => count && !new RegExp(`\\b${count}\\b`).test(text)))
+        .map(({ topic }) => `${id}: ${topic}`)
+    })
     expect(wrong).toEqual([])
   })
 })

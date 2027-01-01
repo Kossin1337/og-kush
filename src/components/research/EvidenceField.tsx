@@ -166,7 +166,7 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
           <ul className={styles.names}>
             {layout.labels.map(({ key, x, y }) => (
               <li key={key} style={place(x, y)}>
-                <button type="button" aria-pressed={active.includes(key)} onClick={() => onPick(key)}>
+                <button type="button" aria-pressed={active.includes(key)} data-none={count(key) === 0 || undefined} onClick={() => onPick(key)}>
                   <b>{count(key)}</b>
                   <span>
                     {question === 'who' ? (

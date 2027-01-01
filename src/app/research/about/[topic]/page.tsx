@@ -7,7 +7,7 @@ import TopicWords from '@/components/research/about/TopicWords'
 import { LOOK } from '@/components/research/about/look'
 import { inOrder, type Side, sideOf, SIDES } from '@/components/research/about/world'
 import { bloomRadius, seedAt } from '@/components/research/bloom'
-import { shortCite } from '@/components/research/paperInfo'
+import { pubmedUrl, shortCite } from '@/components/research/paperInfo'
 import ResultMark from '@/components/research/ResultMark'
 import { VERIFICATION_NOTE } from '@/components/research/studyTypes'
 import SubjectMark from '@/components/research/SubjectMark'
@@ -55,7 +55,8 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
   // A verdict on one outcome counts only the people in it. Where nobody says how many, the study is one sheet.
   const own = verdict.about ? verdict.participants : undefined
   const people = own ?? (verdict.about || took?.of !== 'people' ? undefined : took.count)
-  const unknown = people === undefined && (verdict.about !== undefined || !took)
+  const pooled = people === undefined ? verdict.studies : undefined
+  const unknown = people === undefined && !pooled && (verdict.about !== undefined || !took)
   return {
     id,
     text,
@@ -64,16 +65,29 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
     faint: isFaint(verdict),
     side: sideOf(entry.substance),
     substance: entry.substance,
-    count: people ?? (unknown ? 1 : took!.count),
+    count: people ?? pooled ?? (unknown ? 1 : took!.count),
     sheets: people === undefined,
-    size: people !== undefined ? `${people.toLocaleString('en-US')} people` : unknown ? (review ? 'One review' : 'One study') : size!,
+    size:
+      people === 1
+        ? 'One person'
+        : people !== undefined
+          ? `${people.toLocaleString('en-US')} people`
+          : pooled
+            ? `${pooled} studies`
+            : unknown
+              ? review
+                ? 'One review'
+                : 'One study'
+              : size!,
+    erratum: paper.unreadErratum,
     note: [
       unknown &&
         verdict.about &&
         `We draw one sheet, because we could not find out how many people the result on ${verdict.about} rests on.${took ? ` The whole paper covers ${size}.` : ''}`,
       unknown && !verdict.about && 'We draw one sheet, because we could not find out how many people took part.',
       people !== undefined && took && took.count !== people && `These are the people behind the result on ${verdict.about}. The whole paper covers ${size}.`,
-      people === undefined && !unknown && 'Each sheet is a whole study, because our entry does not give the number of people.',
+      pooled && `Each sheet is one of the ${pooled} studies behind the result on ${verdict.about}, because our entry does not give the number of people.${took ? ` The whole paper covers ${size}.` : ''}`,
+      people === undefined && !pooled && !unknown && 'Each sheet is a whole study, because our entry does not give the number of people.',
       entry.result !== verdict.result &&
         `The paper asked other questions too. Across all of them we file it under “${RESULT_LABEL[entry.result]}”.`,
     ].filter((line) => typeof line === 'string'),
@@ -102,6 +116,13 @@ function Source({ study }: { study: Read }) {
       <span>
         {study.type}. {study.checked}.
       </span>
+      {study.erratum && (
+        <p>
+          The journal has published{' '}
+          <a href={pubmedUrl(study.erratum.pmid)}>a correction to this paper</a> that we could not read. Its title is
+          “{study.erratum.title}”.
+        </p>
+      )}
       {study.note.length > 0 && (
         <details>
           <summary>About this number</summary>
@@ -207,7 +228,7 @@ export default async function TopicRoute({ params }: Props) {
                 {counted.length > 1 && (
                   <>
                     Our library holds {word(people.length)} papers in people on this question. The smallest had{' '}
-                    {Math.min(...counted).toLocaleString('en-US')} people, the largest {Math.max(...counted).toLocaleString('en-US')}.
+                    {Math.min(...counted) === 1 ? 'one person' : `${Math.min(...counted).toLocaleString('en-US')} people`}, the largest {Math.max(...counted).toLocaleString('en-US')}.
                   </>
                 )}
                 {counted.length === 1 &&
@@ -342,7 +363,7 @@ export default async function TopicRoute({ params }: Props) {
         <h2 id="next-topics">What do we know about…</h2>
         <TopicWords topics={page.next.flatMap((slug) => topicPage(slug) ?? [])} />
         <p>
-          <Link href="/research#topics">All topics and papers</Link> <Link href="/methodology">How we choose and check papers</Link>
+          <Link href="/research#topics">All topics and papers</Link> <Link href="/methodology#selection">How we choose and check papers</Link>
         </p>
       </nav>
     </article>

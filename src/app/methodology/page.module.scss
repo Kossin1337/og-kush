@@ -119,6 +119,67 @@
   margin: 2.25rem 0 0;
 }
 
+/* ---------- How papers get in ---------- */
+
+.selection {
+  @include stage(20%, 80%, 100% 90%);
+  padding: 5.5rem var(--gutter);
+  scroll-margin-top: 3rem;
+
+  h2 {
+    max-width: 13ch;
+    margin: 0 0 2.5rem;
+    font-size: clamp(2.9rem, 8vw, 8rem);
+    line-height: 0.94;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  }
+
+  > div {
+    display: grid;
+    gap: 3rem clamp(2.5rem, 6vw, 6rem);
+
+    @include from($bp-lg) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  p {
+    max-width: 52ch;
+    margin: 0 0 1.1rem;
+    font-size: 1.15rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    @include display;
+    max-width: 28ch;
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+
+  div > a {
+    @include pill;
+
+    &:hover {
+      background: $trichome;
+      color: $leaf;
+    }
+  }
+}
+
 /* ---------- Promises ---------- */
 
 .never {
@@ -241,6 +302,34 @@
 
   > section:last-child a:hover {
     background: $limegreen;
+  }
+}
+
+/* ---------- Who ---------- */
+
+.who {
+  display: grid;
+  gap: 2rem clamp(2.5rem, 6vw, 6rem);
+  align-items: end;
+  padding: 5.5rem var(--gutter);
+  background: $leaf;
+  color: $trichome;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  h2 {
+    margin: 0;
+    color: $limegreen;
+    font-size: clamp(2.6rem, 5.6vw, 5.5rem);
+    line-height: 0.98;
+  }
+
+  p {
+    max-width: 50ch;
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
   }
 }
 

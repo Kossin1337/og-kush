@@ -30,6 +30,8 @@ export interface PaperOutcome {
   about: string
   /** People in this outcome alone, null when our sources do not say. */
   participants: number | null
+  /** How many of a review's studies were pooled for this outcome, where only that is known. */
+  studies?: number
   certainty?: Certainty
 }
 
@@ -55,6 +57,13 @@ export interface Paper {
   /** Papers that answer several questions: the verdict on one of them, for that topic's page. */
   outcomes?: PaperOutcome[]
   limitations: string | null
+  /** A published correction of which we could read only the title. */
+  unreadErratum?: { pmid: string; title: string }
+  /**
+   * Where the study type alone would mislead: an `open` trial without blinding, `given` when researchers gave people the
+   * substance without a controlled trial, `case-report` for one or a few people.
+   */
+  design?: 'open' | 'given' | 'case-report'
   /** What we could and could not confirm. About our reading, where `limitations` are about the study. */
   checkNote?: string
   verification: Verification

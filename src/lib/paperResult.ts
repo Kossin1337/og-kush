@@ -66,6 +66,8 @@ const READ_AS: Record<string, PaperResult> = {
   'jackson-2016-twins-iq': 'mixed',
   // Reviews whose studies disagree.
   'andre-2024-entourage-review': 'mixed',
+  // Against it as a treatment for cancer, possibly useful for nausea.
+  'braun-2024-asco-guideline': 'mixed',
   'donzelli-2026-entourage-sr': 'mixed',
   'cogan-2026-entourage-clinical': 'mixed',
   // Overviews, uptake in the body, and smell ratings.
@@ -98,6 +100,8 @@ export interface Verdict {
   certainty?: Certainty
   /** For one outcome: how many people it is about, null when unknown. */
   participants?: number | null
+  /** For one outcome of a review: how many studies were pooled for it. */
+  studies?: number
 }
 
 /**
@@ -109,7 +113,7 @@ export function verdictOn(
   topic: string,
 ): Verdict {
   const own = outcomes?.find((outcome) => outcome.topic === topic)
-  return own ? { result: own.result, about: own.about, certainty: own.certainty, participants: own.participants } : { result, certainty }
+  return own ? { result: own.result, about: own.about, certainty: own.certainty, participants: own.participants, studies: own.studies } : { result, certainty }
 }
 
 /** Low certainty must look faint wherever a result is drawn. */

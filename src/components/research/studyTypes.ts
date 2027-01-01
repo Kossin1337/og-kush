@@ -1,7 +1,13 @@
-import type { EvidenceLevel, Verification } from '@/lib/types'
+import type { EvidenceLevel, Paper, Verification } from '@/lib/types'
+
+interface StudyType {
+  what: string
+  can: string
+  cannot: string
+}
 
 /** What each kind of study can and cannot tell a reader. */
-export const STUDY_TYPES: Record<EvidenceLevel, { what: string; can: string; cannot: string }> = {
+export const STUDY_TYPES: Record<EvidenceLevel, StudyType> = {
   'systematic-review': {
     what: 'Collects every study that fits rules set in advance, sometimes pooling the numbers.',
     can: 'Show whether separate studies point the same way.',
@@ -38,6 +44,28 @@ export const STUDY_TYPES: Record<EvidenceLevel, { what: string; can: string; can
     cannot: 'Show any effect on health, or what is in a different sample.',
   },
 }
+
+/** For papers whose `design` in the data makes the standard text above wrong. */
+export const DESIGN_TYPES: Record<NonNullable<Paper['design']>, StudyType> = {
+  open: {
+    what: 'Chance decided who was in which group, but everyone knew their own. Nobody got a placebo.',
+    can: 'Show that the groups came to differ because of what they were given.',
+    cannot: 'Separate what the substance did from what people expected of it.',
+  },
+  given: {
+    what: 'People were given the substance, or smelled or touched it, and the response was recorded. We do not count it as a randomized trial.',
+    can: 'Show what happened in these people afterwards.',
+    cannot: 'Show as firmly as a randomized trial that the substance was the cause.',
+  },
+  'case-report': {
+    what: 'Describes what happened to one person or a few.',
+    can: 'Raise a warning that deserves a proper study.',
+    cannot: 'Show how often it happens, or prove what caused it.',
+  },
+}
+
+export const studyTypeOf = ({ design, evidenceLevel }: Pick<Paper, 'design' | 'evidenceLevel'>): StudyType =>
+  design ? DESIGN_TYPES[design] : STUDY_TYPES[evidenceLevel]
 
 /** Longer wording than VERIFICATION_LABEL, for places with room to explain. */
 export const VERIFICATION_NOTE: Record<Verification, { title: string; text: string }> = {

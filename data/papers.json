@@ -82,7 +82,15 @@
       "anxiety",
       "entourage"
     ],
-    "plain": "A large dose of limonene made THC feel less anxious and paranoid in a small trial. Smaller doses did not."
+    "plain": "A large dose of limonene made THC feel less anxious and paranoid in a small trial. Smaller doses did not.",
+    "outcomes": [
+      {
+        "topic": "anxiety",
+        "result": "mixed",
+        "about": "THC with 15 mg of limonene",
+        "participants": 12
+      }
+    ]
   },
   {
     "id": "pinene-thc-2025-memory",
@@ -863,7 +871,8 @@
     "topics": [
       "safety"
     ],
-    "plain": "About one in twenty skin patients reacted to limonene or linalool that had been exposed to air."
+    "plain": "About one in twenty skin patients reacted to limonene or linalool that had been exposed to air.",
+    "design": "given"
   },
   {
     "id": "fernandes-2007-humulene",
@@ -1172,7 +1181,8 @@
     "topics": [
       "safety"
     ],
-    "plain": "Few skin patients reacted to fresh geraniol, and more did once it had been exposed to air."
+    "plain": "Few skin patients reacted to fresh geraniol, and more did once it had been exposed to air.",
+    "design": "given"
   },
   {
     "id": "hazekamp-2012-chemovar",
@@ -1522,7 +1532,8 @@
       "aroma",
       "labels"
     ],
-    "plain": "People expected citrus-smelling cannabis to be stronger, but how strong they rated it did not match its THC."
+    "plain": "People expected citrus-smelling cannabis to be stronger, but how strong they rated it did not match its THC.",
+    "design": "given"
   },
   {
     "id": "plumb-2022-nose-knows",
@@ -1542,7 +1553,8 @@
       "aroma",
       "labels"
     ],
-    "plain": "A pleasant smell went with pleasant effects. The amount of THC or terpenes did not."
+    "plain": "A pleasant smell went with pleasant effects. The amount of THC or terpenes did not.",
+    "design": "given"
   },
   {
     "id": "isaacson-2025-aroma-lexicon",
@@ -1578,7 +1590,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "In 32 trials with 5,174 adults, non-inhaled medical cannabis or cannabinoids gave a small to very small improvement in chronic pain, physical function and sleep. The certainty of the evidence was moderate to high.",
+    "finding": "Non-inhaled medical cannabis or cannabinoids gave a small to very small improvement in chronic pain, physical function and sleep. The certainty of the evidence was moderate to high. The review covers 32 trials with 5,174 adults in all.",
     "limitations": "More dizziness (9 percentage points more than placebo, and 28 in trials of 3 months or longer). Slightly more short-term cognitive problems, vomiting and drowsiness. Says little about smoked or vaporized flower.",
     "verification": "abstract",
     "topics": [
@@ -1608,6 +1620,13 @@
         "about": "vomiting",
         "participants": null,
         "certainty": "moderate"
+      },
+      {
+        "topic": "pain",
+        "result": "effect",
+        "about": "chronic pain",
+        "participants": null,
+        "certainty": "moderate"
       }
     ],
     "plain": "Cannabis medicines that are not inhaled eased chronic pain a little, and sleep improved a little too."
@@ -1624,15 +1643,24 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. In 21 trials with 2,187 adults, there was no clear evidence that THC-rich, CBD-rich or balanced medicines halve long-term nerve pain. THC-rich medicines caused more nervous-system side effects.",
-    "limitations": "Mostly low or very low certainty, and trials lasted 2 to 26 weeks. Balanced THC and CBD medicines may slightly raise the share of people with 30% pain relief, but the authors judged the gain too small to matter.",
+    "finding": "NULL RESULT. There was no clear evidence that THC-rich, CBD-rich or balanced medicines halve long-term nerve pain. THC-rich medicines caused more nervous-system side effects. The review covers 21 trials with 2,187 adults in all.",
+    "limitations": "The results on halving pain rest on 534 people for THC-rich medicines, 746 for balanced ones and 208 for CBD-rich ones. Mostly low or very low certainty, and trials lasted 2 to 26 weeks. Balanced THC and CBD medicines may slightly raise the share of people with 30% pain relief, but the authors judged the gain too small to matter.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
       "pain"
     ],
     "certainty": "very-low",
-    "plain": "There is no clear evidence that cannabis medicines halve long-term nerve pain."
+    "plain": "There is no clear evidence that cannabis medicines halve long-term nerve pain.",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "null",
+        "about": "halving nerve pain",
+        "participants": null,
+        "certainty": "very-low"
+      }
+    ]
   },
   {
     "id": "smith-2015-cochrane-cinv",
@@ -1646,14 +1674,23 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "People on chemotherapy were more likely to avoid nausea and vomiting with cannabinoid medicines than with placebo. There was no clear difference from prochlorperazine, an older anti-sickness drug.",
+    "finding": "People on chemotherapy were more likely to avoid nausea and vomiting with cannabinoid medicines than with placebo (3 trials with 288 people). There was no clear difference from prochlorperazine, an older anti-sickness drug (4 trials with 414 people).",
     "limitations": "The 23 trials date from 1975 to 1991 and none compared against modern drugs such as ondansetron. Low to moderate certainty. More people quit because of side effects than with placebo (very low certainty). Dizziness, low mood and sedation were more common than with prochlorperazine.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine"
     ],
     "certainty": "low",
-    "plain": "Cannabinoid medicines helped people on chemotherapy avoid nausea and vomiting better than placebo did."
+    "plain": "Cannabinoid medicines helped people on chemotherapy avoid nausea and vomiting better than placebo did.",
+    "outcomes": [
+      {
+        "topic": "nausea",
+        "result": "effect",
+        "about": "avoiding nausea and vomiting",
+        "participants": 288,
+        "certainty": "moderate"
+      }
+    ]
   },
   {
     "id": "grimison-2024-cinv",
@@ -1686,7 +1723,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "Across 25 trials with 3,763 people with multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term. The effect on nerve pain is uncertain.",
+    "finding": "In people with multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term (5 trials with 1,143 people). The effect on nerve pain is uncertain. The review covers 25 trials with 3,763 people in all.",
     "limitations": "Short-term. May increase nervous-system and psychiatric side effects (low certainty). About a licensed medicine, not cannabis flower. The result on nerve pain rests on one trial with 48 people.",
     "verification": "abstract",
     "topics": [
@@ -1744,15 +1781,24 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "In 39 trials with 5,100 patients, medical cannabis and cannabinoids may improve sleep in people living with chronic pain, but the benefit is likely small.",
-    "limitations": "Nearly all oral products. Side effects include dizziness, sleepiness and dry mouth. Not evidence that a particular strain helps sleep.",
+    "finding": "In people living with chronic pain, medical cannabis and cannabinoids may improve sleep, but the benefit is likely small. The review covers 39 trials with 5,100 patients in all, and 33 of those trials were in people with chronic pain, from cancer or another cause.",
+    "limitations": "The abstract does not say how many people the result on sleep quality rests on. In all but one trial the medicine was taken by mouth. Side effects include dizziness, sleepiness and dry mouth. Not evidence that a particular strain helps sleep, or that cannabis helps people who sleep badly without pain.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
       "sleep"
     ],
     "certainty": "moderate",
-    "plain": "Cannabis medicines may improve sleep in people with chronic pain, but probably only a little."
+    "plain": "Cannabis medicines may improve sleep in people with chronic pain, but probably only a little.",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "effect",
+        "about": "sleep in people with chronic pain",
+        "participants": null,
+        "certainty": "moderate"
+      }
+    ]
   },
   {
     "id": "wilson-2026-mental-health",
@@ -1766,9 +1812,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. Across 54 trials with 2,477 people, cannabinoids showed no significant benefit for anxiety, PTSD, psychotic disorders, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-certainty evidence of benefit for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
+    "finding": "NULL RESULT. A review of 54 trials with 2,477 people, all conditions together. Cannabinoids showed no significant benefit for anxiety, PTSD, psychotic disorders, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-certainty evidence of benefit for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
     "limitations": "44% of the trials had a high risk of bias. There was too little data to pool results for OCD, ADHD, bipolar disorder or tobacco use, so it cannot say whether cannabinoids help there. Side effects were more common than with placebo, though serious ones were not.",
-    "checkNote": "An erratum exists that we have not read.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
@@ -1806,7 +1851,11 @@
         "participants": null,
         "certainty": "low"
       }
-    ]
+    ],
+    "unreadErratum": {
+      "pmid": "42302809",
+      "title": "Correction to Lancet Psychiatry 2026; 13: 304-15"
+    }
   },
   {
     "id": "solmi-2023-umbrella",
@@ -1991,7 +2040,8 @@
         "participants": null
       }
     ],
-    "plain": "Getting a medical cannabis card led to more cannabis use disorder. Insomnia improved, pain and mood did not."
+    "plain": "Getting a medical cannabis card led to more cannabis use disorder. Insomnia improved, pain and mood did not.",
+    "design": "open"
   },
   {
     "id": "han-2024-cbd-anxiety",
@@ -2045,7 +2095,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Across 20 studies, stronger cannabis was linked to more psychosis and more cannabis use disorder. Results for anxiety and depression were mixed.",
+    "finding": "SAFETY. Stronger cannabis was linked to more psychosis (8 studies) and more cannabis use disorder (6 studies). Results for anxiety (8 studies) and depression (7 studies) were mixed. The review covers 20 studies in all.",
     "limitations": "Links between potency and mental health do not prove cause. Only 20 of 4,171 articles screened qualified.",
     "verification": "abstract",
     "topics": [
@@ -2057,13 +2107,29 @@
         "topic": "anxiety",
         "result": "mixed",
         "about": "anxiety",
-        "participants": null
+        "participants": null,
+        "studies": 8
       },
       {
         "topic": "depression",
         "result": "mixed",
         "about": "depression",
-        "participants": null
+        "participants": null,
+        "studies": 7
+      },
+      {
+        "topic": "psychosis",
+        "result": "safety",
+        "about": "psychosis",
+        "participants": null,
+        "studies": 8
+      },
+      {
+        "topic": "dependence",
+        "result": "safety",
+        "about": "cannabis use disorder",
+        "participants": null,
+        "studies": 6
       }
     ],
     "plain": "Stronger cannabis was linked to more psychosis and more cannabis use disorder."
@@ -2100,8 +2166,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In 11 studies with 23,317 people, cannabis use in the teenage years went with higher odds of depression (1.37), suicidal thoughts (1.50) and suicide attempts (3.46) in young adulthood. The link with anxiety was not significant.",
-    "limitations": "Observational, so other causes cannot be ruled out. The estimate for suicide attempts is very uncertain (range 1.53 to 7.84). A 2019 erratum concerns the discussion section.",
+    "finding": "SAFETY. Cannabis use in the teenage years went with higher odds of depression (1.37), suicidal thoughts (1.50) and suicide attempts (3.46) in young adulthood. The link with anxiety was not significant. The review pooled 11 studies with 23,317 people in all.",
+    "limitations": "Observational, so other causes cannot be ruled out. The estimate for suicide attempts is very uncertain (range 1.53 to 7.84). The abstract does not say how many people stand behind each figure.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
@@ -2113,9 +2179,25 @@
         "result": "null",
         "about": "a link with anxiety",
         "participants": null
+      },
+      {
+        "topic": "depression",
+        "result": "safety",
+        "about": "depression",
+        "participants": null
+      },
+      {
+        "topic": "teenagers",
+        "result": "safety",
+        "about": "depression and suicidal thoughts",
+        "participants": null
       }
     ],
-    "plain": "Teenagers who used cannabis had higher odds of depression and suicidal thoughts as young adults."
+    "plain": "Teenagers who used cannabis had higher odds of depression and suicidal thoughts as young adults.",
+    "unreadErratum": {
+      "pmid": "30865235",
+      "title": "Error in Discussion Section"
+    }
   },
   {
     "id": "meier-2012-iq",
@@ -2211,8 +2293,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Pooling 80 publications, a model predicts that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7 hours. The authors advise waiting at least 5 hours after inhaling.",
-    "limitations": "A model average, not a safe limit for any one person. Effects may last longer when THC is swallowed. Regular users were less impaired.",
+    "finding": "SAFETY. In people who do not use cannabis regularly, a model predicts that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7 hours. The authors advise waiting at least 5 hours after inhaling before driving or similar tasks. The review covers 80 publications in all.",
+    "limitations": "A model average for one amount of inhaled THC, not a safe limit for any one person. Effects may last longer when THC is swallowed. Regular users were less impaired.",
     "checkNote": "A search excerpt gave a wider window of 3 to 10 hours, depending on dose and route. That is not in the abstract.",
     "verification": "abstract",
     "topics": [
@@ -2220,7 +2302,15 @@
       "driving",
       "memory"
     ],
-    "plain": "Driving skills take about five hours to recover after inhaling THC, a model predicts, and sometimes longer."
+    "plain": "After inhaling 20 mg of THC, driving skills take about five hours to recover, a model predicts, and sometimes longer.",
+    "outcomes": [
+      {
+        "topic": "driving",
+        "result": "safety",
+        "about": "recovery after inhaling THC",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "asbridge-2012-collision",
@@ -2255,14 +2345,24 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In 51 studies, cannabis use in pregnancy went with higher odds of preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty.",
-    "limitations": "Observational, though the analysis adjusted for tobacco. The link with death around the time of birth (1.29) had low certainty.",
+    "finding": "SAFETY. Cannabis use in pregnancy went with higher odds of preterm birth (1.52, from 20 studies), low birth weight (1.75, from 20 studies) and small babies (1.57, from 12 studies), at moderate certainty. The review covers 51 studies in all.",
+    "limitations": "Observational, though the analysis adjusted for tobacco. The link with death around the time of birth (1.29, from 6 studies) had low certainty.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
     ],
     "certainty": "moderate",
-    "plain": "Cannabis use in pregnancy went with higher odds of early birth, low birth weight and small babies."
+    "plain": "Cannabis use in pregnancy went with higher odds of early birth, low birth weight and small babies.",
+    "outcomes": [
+      {
+        "topic": "pregnancy",
+        "result": "safety",
+        "about": "early birth and low birth weight",
+        "participants": null,
+        "studies": 20,
+        "certainty": "moderate"
+      }
+    ]
   },
   {
     "id": "storck-2025-cardiovascular",
@@ -2276,8 +2376,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In 24 studies, cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from cardiovascular disease (2.10 times).",
-    "limitations": "Observational and mostly cross-sectional, so cause is not proven.",
+    "finding": "SAFETY. Cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from cardiovascular disease (2.10 times). The review covers 24 studies in all.",
+    "limitations": "Observational and mostly cross-sectional, so cause is not proven. The abstract does not say how many studies stand behind each figure.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
@@ -2297,13 +2397,27 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 31 reports covering 889 people, THC, CBD and cannabis were linked to interactions with drugs where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus. In the seven warfarin cases, five needed a new dose and two people had side effects.",
-    "limitations": "Largely case reports. The absence of a drug from the list does not make the combination safe. Three authors worked for a cannabis company.",
+    "limitations": "Largely case reports. Of the 889 people, 603 used cannabis or a cannabinoid. The absence of a drug from the list does not make the combination safe. Three authors worked for a cannabis company.",
     "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-harms"
     ],
-    "plain": "Cannabis, THC and CBD can interact with medicines where the dose is critical, such as warfarin."
+    "plain": "Cannabis, THC and CBD can interact with medicines where the dose is critical, such as warfarin.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "interactions",
+        "participants": 603
+      },
+      {
+        "topic": "epilepsy",
+        "result": "safety",
+        "about": "valproate",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "florian-2025-cbd-liver",
@@ -2344,7 +2458,15 @@
     "topics": [
       "cannabis-harms"
     ],
-    "plain": "Some people who use cannabis get attacks of severe vomiting. Nearly all recovered after stopping."
+    "plain": "Some people who use cannabis get attacks of severe vomiting. Nearly all recovered after stopping.",
+    "outcomes": [
+      {
+        "topic": "nausea",
+        "result": "safety",
+        "about": "attacks of vomiting",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "hindley-2020-thc-symptoms",
@@ -2358,14 +2480,22 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In 15 studies of 331 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect. CBD caused none, and there was no consistent evidence that it softens THC's effects: only one of four studies, in six people, clearly found that it did.",
+    "finding": "SAFETY. In 14 studies of 324 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect. CBD caused none, and there was no consistent evidence that it softens THC's effects: only one of four studies, in six people, clearly found that it did. The review covers 15 studies with 331 people in all.",
     "limitations": "Short-lived symptoms after a single dose, not a diagnosis of psychosis. Most studies gave THC into a vein, which had stronger effects than inhaling it, and most participants were young men. Studies with no effect may have gone unpublished.",
     "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "entourage"
     ],
-    "plain": "One dose of THC can cause short-lived symptoms like those of psychosis in healthy people. CBD did not."
+    "plain": "One dose of THC can cause short-lived symptoms like those of psychosis in healthy people. CBD did not.",
+    "outcomes": [
+      {
+        "topic": "psychosis",
+        "result": "safety",
+        "about": "psychosis-like symptoms",
+        "participants": 324
+      }
+    ]
   },
   {
     "id": "shim-2019-bcp-hpylori",
@@ -2429,7 +2559,8 @@
     "topics": [
       "cancer-lab"
     ],
-    "plain": "Limonene by mouth reached breast tissue, but most signs of tumour growth hardly changed."
+    "plain": "Limonene by mouth reached breast tissue, but most signs of tumour growth hardly changed.",
+    "design": "given"
   },
   {
     "id": "falk-filipsson-1993-limonene-inhalation",
@@ -2452,7 +2583,8 @@
       "safety",
       "chemistry"
     ],
-    "plain": "Most of the limonene people breathe in is taken up through the lungs."
+    "plain": "Most of the limonene people breathe in is taken up through the lungs.",
+    "design": "given"
   },
   {
     "id": "falk-1990-pinene-uptake",
@@ -2474,7 +2606,8 @@
       "safety",
       "chemistry"
     ],
-    "plain": "More than half of the alpha-pinene people breathe in is taken up by the body."
+    "plain": "More than half of the alpha-pinene people breathe in is taken up by the body.",
+    "design": "given"
   },
   {
     "id": "ikei-2016-pinene-hrv",
@@ -2497,7 +2630,8 @@
       "aroma",
       "anxiety"
     ],
-    "plain": "Smelling alpha-pinene slowed the heart a little in 13 students."
+    "plain": "Smelling alpha-pinene slowed the heart a little in 13 students.",
+    "design": "given"
   },
   {
     "id": "hoferl-2006-linalool-stress",
@@ -2520,7 +2654,8 @@
       "anxiety",
       "aroma"
     ],
-    "plain": "Breathing linalool lowered a stress hormone. Its two mirror forms moved heart rate in opposite directions."
+    "plain": "Breathing linalool lowered a stress hormone. Its two mirror forms moved heart rate in opposite directions.",
+    "design": "given"
   },
   {
     "id": "ricci-2022-geraniol-ibs",
@@ -2594,7 +2729,8 @@
     "topics": [
       "safety"
     ],
-    "plain": "Three boys grew breast tissue while using products with lavender or tea tree oil. It went away afterwards."
+    "plain": "Three boys grew breast tissue while using products with lavender or tea tree oil. It went away afterwards.",
+    "design": "case-report"
   },
   {
     "id": "juergens-2003-cineole-asthma",
@@ -2837,8 +2973,8 @@
     "terpenes": [
       "camphene"
     ],
-    "finding": "In five trials with 344 people, a medicine made of six terpenes helped more ureter stones pass than placebo or control (risk ratio 1.34). It did not differ clearly from alpha-blockers, the usual drugs (0.79, range 0.59 to 1.06).",
-    "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Few, small trials, and those against alpha-blockers disagreed strongly. A 90-person trial (2011) found no significant effect. Not cannabis.",
+    "finding": "A medicine made of six terpenes helped more ureter stones pass than placebo or control (risk ratio 1.34). It did not differ clearly from alpha-blockers, the usual drugs (0.79, range 0.59 to 1.06). The analysis covers five trials with 344 people in all.",
+    "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Few, small trials, split between the two comparisons, and those against alpha-blockers disagreed strongly. A 90-person trial (2011) found no significant effect. Not cannabis.",
     "verification": "abstract",
     "topics": [],
     "plain": "A medicine made of six terpenes helped stones pass more often than placebo or a control treatment."
@@ -3055,14 +3191,27 @@
     "reviewCovers": "people",
     "terpenes": [],
     "certainty": "low",
-    "finding": "SAFETY. In a review of 25 studies, more than 10 years of cannabis use went with higher odds of testicular cancer (1.36, range 1.03 to 1.81). Any use was not linked with cancers of the head, neck or mouth. Findings for lung cancer were mixed.",
-    "plain": "Long-term cannabis use went with more testicular cancer. No link was seen with cancers of the head and neck, and results for lung cancer were mixed.",
-    "limitations": "The authors call the evidence low-strength: only 2 of the 25 studies had a low risk of bias. Use was low and poorly recorded, and few people smoked cannabis without tobacco. The studies show links, not causes.",
-    "checkNote": "An erratum exists that we have not read.",
+    "finding": "SAFETY. Pooling three case-control studies, more than 10 years of cannabis use went with higher odds of testicular cancer (1.36, range 1.03 to 1.81). Any use was not linked with cancers of the head, neck or mouth. Findings for lung cancer were mixed.",
+    "plain": "In three pooled studies, long-term cannabis use went with more testicular cancer. No link was seen with cancers of the head and neck, and results for lung cancer were mixed.",
+    "limitations": "The figure for testicular cancer rests on 3 studies that looked back, not on all 25 studies in the review. The authors call the evidence low-strength: only 2 of the 25 had a low risk of bias. Use was low and poorly recorded, and few people smoked cannabis without tobacco. The studies show links, not causes.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
       "safety"
+    ],
+    "unreadErratum": {
+      "pmid": "31940033",
+      "title": "Error in Table 1"
+    },
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "safety",
+        "about": "testicular cancer",
+        "participants": null,
+        "studies": 3,
+        "certainty": "low"
+      }
     ]
   },
   {
@@ -3077,13 +3226,126 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In two studies that followed people over time, cannabis smoking went with about twice the risk of lung cancer (2.06, range 1.04 to 4.07). Four studies that looked back found no clear link (1.16, range 0.71 to 1.88).",
+    "finding": "SAFETY. Pooling 2 studies that followed people over time, cannabis smoking went with about twice the risk of lung cancer (2.06, range 1.04 to 4.07). Four studies that looked back found no clear link (1.16, range 0.71 to 1.88).",
     "plain": "It is uncertain whether smoking cannabis raises the risk of lung cancer. Two studies over time point to it, four looking back do not clearly.",
     "limitations": "In our view the title, which says that cannabis increases the risk, claims more than the results support. Of only 6 studies, two followed people over time. Their results differ widely (I² 75%), and the range starts at 1.04, close to no difference. The four that looked back differ widely too (I² 82%). All show links, not causes. The abstract does not say how the studies separated cannabis from tobacco, and gives no rating of certainty.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
       "safety"
+    ],
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "safety",
+        "about": "lung cancer",
+        "participants": null,
+        "studies": 2
+      }
     ]
+  },
+  {
+    "id": "braun-2024-asco-guideline",
+    "title": "Cannabis and Cannabinoids in Adults With Cancer: ASCO Guideline",
+    "authors": "Braun IM, Bohlke K, Abrams DI, Anderson H, Balneaves LG, Bar-Sela G, Bowles DW, Chai PR, Damani A, Gupta A, Hallmeyer S, Subbiah IM, Twelves C, Wallace MS, Roeland EJ",
+    "year": 2024,
+    "journal": "Journal of Clinical Oncology",
+    "doi": "10.1200/JCO.23.02596",
+    "pmid": "38478773",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38478773/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "A guideline by an expert panel tells doctors to recommend against cannabis or cannabinoids as a treatment for the cancer itself, unless in a clinical trial. Added to standard drugs, they may ease chemotherapy nausea that those drugs do not stop. Whether they help with anything else in cancer care is uncertain.",
+    "limitations": "The panel rated the certainty of most outcomes as low or very low. It drew on 13 systematic reviews and five further studies, found by a search up to January 2023. Newer studies are not in it. A guideline is the judgement of experts, not a new test.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "plain": "A guideline for cancer doctors advises against cannabis as a treatment for the cancer itself. It may ease nausea that standard drugs do not stop.",
+    "certainty": "low"
+  },
+  {
+    "id": "hadid-2024-immunotherapy",
+    "title": "Association between cannabis use and clinical outcomes in patients with solid malignancies receiving immune checkpoint inhibitors",
+    "authors": "Hadid T, Biedny A, Mamdani H, Azmi A, Kim S, Jang H, Uprety D, Al Hallak MN, Sukari A",
+    "year": 2024,
+    "journal": "Therapeutic Advances in Vaccines and Immunotherapy",
+    "doi": "10.1177/25151355241309095",
+    "pmid": "39737331",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39737331/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the records of 106 people with cancer on immunotherapy at one centre, the 28 who used cannabis or a cannabinoid medicine lived for a median of 6.7 months, against 17.3 months for the rest (hazard ratio 1.78, range 1.06 to 2.97).",
+    "limitations": "It looks back at records, so it cannot show that cannabis was the cause. People who felt worse may have been more likely to take it. Most users (82%) took dronabinol, a THC medicine, so it says little about cannabis itself. One centre and few users. One of the 106 people was left out of the analysis.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "plain": "In one centre’s records, people on immunotherapy who used cannabis or a THC medicine died sooner. That does not show that cannabis was the cause."
+  },
+  {
+    "id": "coschi-2025-immunotherapy",
+    "title": "Effects of cannabinoids on immune checkpoint inhibitor response: CCTG pooled analysis of individual patient data",
+    "authors": "Coschi CH, Ding K, Tong J, Tu D, O'Callaghan C, Leighl NB, Vera-Badillo F, Juergens RA, Hao D, Seymour L, Renouf DJ, Chen E, Gaudreau PO, Fung AS",
+    "year": 2025,
+    "journal": "Immunotherapy",
+    "doi": "10.1080/1750743X.2025.2485012",
+    "pmid": "40184324",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40184324/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In four trials of combined immunotherapy with 684 patients, 65 took cannabinoids at some point. Their survival, the response of their tumours and immune side effects did not differ significantly. One of several measures of progression looked better in those who took them from the start (p = 0.05).",
+    "limitations": "Nobody was assigned to take cannabinoids, and only 32 took them from the start, so a real difference could have been missed. The abstract does not say which products or how much. The authors say that the study supports the safe use of cannabinoids with this treatment. In our view so few users cannot settle that.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "plain": "In four immunotherapy trials, patients who took cannabinoids did not clearly do better or worse than the rest."
+  },
+  {
+    "id": "engels-2007-cancer-drugs",
+    "title": "Medicinal cannabis does not influence the clinical pharmacokinetics of irinotecan and docetaxel",
+    "authors": "Engels FK, de Jong FA, Sparreboom A, Mathot RA, Loos WJ, Kitzen JJ, de Bruijn P, Verweij J, Mathijssen RH",
+    "year": 2007,
+    "journal": "The Oncologist",
+    "doi": "10.1634/theoncologist.12-3-291",
+    "pmid": "17405893",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17405893/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In 24 people with cancer, drinking cannabis tea for 15 days did not significantly change how much of their cancer drug the body was exposed to. 12 of them got irinotecan and 12 docetaxel, each once without and once with the tea.",
+    "limitations": "Small, one product, and only as tea. It says nothing about inhaled cannabis, CBD or other cancer drugs. It measured the drugs in the blood, not whether the treatment worked as well.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In a small study, cannabis tea did not clearly change the blood levels of two cancer drugs.",
+    "design": "given"
+  },
+  {
+    "id": "parihar-2022-tamoxifen",
+    "title": "Reduction in Tamoxifen Metabolites Endoxifen and N-desmethyltamoxifen With Chronic Administration of Low Dose Cannabidiol: A CYP3A4 and CYP2D6 Drug Interaction",
+    "authors": "Parihar V, Rogers A, Blain AM, Zacharias SRK, Patterson LL, Siyam MA",
+    "year": 2022,
+    "journal": "Journal of Pharmacy Practice",
+    "doi": "10.1177/0897190020972208",
+    "pmid": "33191836",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33191836/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. One woman took tamoxifen to keep breast cancer from coming back. After she stopped taking CBD as well (40 mg a day), the level of endoxifen, the form of the drug that does the work, rose by 18.75%.",
+    "limitations": "One person, and the only comparison is with the same person 60 days after stopping. It measured levels in the blood, not whether the cancer came back. The authors suspect that CBD slows the step that makes endoxifen. They ask for further studies, and for patients on such drugs who take CBD to be monitored.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "plain": "In one woman, CBD went with a lower level of the active form of tamoxifen, a breast cancer medicine.",
+    "design": "case-report"
   }
 ]

@@ -118,7 +118,7 @@ export const howSolidIsAStudy: Guide = {
               cites: ['finlay-2020-no-entourage', 'wiley-2024-minor-cannabinoids-terpenes'],
             },
             {
-              text: 'Reviews can clash too. One pooled eight trials and found that CBD reduced anxiety. A larger one, covering 54 trials of cannabinoids, found no significant benefit for anxiety.',
+              text: 'Reviews can clash too. One pooled eight trials and found that CBD reduced anxiety. Another, covering 54 trials of cannabinoids for many conditions, found no significant benefit for anxiety.',
               cites: ['han-2024-cbd-anxiety', 'wilson-2026-mental-health'],
             },
           ],

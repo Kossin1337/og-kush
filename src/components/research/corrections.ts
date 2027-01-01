@@ -14,6 +14,52 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'Cannabis and testicular cancer',
+    before: 'Gave the higher odds of 1.36 as if they came from all 25 studies in a review, and drew 25 studies.',
+    after: 'They come from 3 studies that looked back at long-term use. The page now draws 3.',
+    paperIds: ['ghasemiesfe-2019-cannabis-cancer'],
+    link: { href: '/research/about/cancer', label: 'What we know about cancer' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'The size of a review and the size of a result',
+    before:
+      'In 12 more reviews and one trial, showed everyone or every study in the paper beside a result that rests on fewer. One example is 23 trials for a result on chemotherapy nausea that comes from 3.',
+    after:
+      'Each result now carries its own number. Where the paper does not say how many people are behind it, we draw one sheet and say so.',
+    paperIds: [
+      'smith-2015-cochrane-cinv',
+      'aminilari-2022-sleep',
+      'wang-2021-chronic-pain',
+      'ates-2026-cochrane-neuropathic',
+      'petrilli-2022-potency',
+      'gobbi-2019-adolescent',
+      'mccartney-2021-impairment',
+      'lo-2025-pregnancy',
+      'nachnani-2024-interactions',
+      'sorensen-2017-chs',
+      'hindley-2020-thc-symptoms',
+      'karimi-2026-cannabis-lung-cancer',
+      'spindle-2024-limonene-thc',
+    ],
+  },
+  {
+    date: '2027-01-01',
+    what: 'How long driving is affected',
+    before: 'Said that most driving skills recover within about 5 hours of inhaling.',
+    after: 'That holds for 20 mg of inhaled THC in people who do not use cannabis regularly. The authors advise waiting at least 5 hours.',
+    paperIds: ['mccartney-2021-impairment'],
+    link: { href: '/research/about/driving', label: 'What we know about driving' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'Who knew what in the medical card trial',
+    before: 'The page for this trial said that everyone knew their group, and further down that people usually do not.',
+    after: 'Trials without blinding now have their own description. So do studies that gave people a substance without a control group.',
+    paperIds: ['gilman-2022-card-trial'],
+  },
+  {
+    date: '2027-01-01',
     what: 'Cannabinoids and sleeplessness',
     before: 'Drew all 2,477 people of a large review as if they had taken part in its tests of insomnia.',
     after: 'The review does not say how many did, and its authors have little certainty in the result. We draw one faint sheet.',

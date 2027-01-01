@@ -347,6 +347,8 @@ export interface Question {
   key: string
   heading: string
   href?: string
+  /** The first sentence of our answer. */
+  answer?: string
   ids: string[]
 }
 

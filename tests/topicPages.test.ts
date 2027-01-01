@@ -11,7 +11,7 @@ const entryText = (id: string) => {
   return `${paper?.title} ${paper?.finding} ${paper?.limitations} ${paper?.year}`
 }
 const digits = (text: string) => text.replace(/(\d),(\d)/g, '$1$2').match(/\d+(?:\.\d+)?/g) ?? []
-const WORDS: Record<string, string> = { three: '3', five: '5', seven: '7' }
+const WORDS: Record<string, string> = { 'one woman': '1', three: '3', five: '5', seven: '7' }
 
 describe.each(TOPIC_PAGES.map((page) => [page.slug, page] as const))('topic %s', (slug, page) => {
   const studies = [...page.people, ...page.lab]
@@ -53,7 +53,7 @@ describe('participants', () => {
   it('has a number for every study in people it can, and only for those', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
-    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['leung-2020-cud'])
+    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['leung-2020-cud', 'braun-2024-asco-guideline'])
   })
   it('takes them from the entry', () => {
     const wrong = Object.entries(TOOK_PART).flatMap(([id, { count }]) => {
@@ -64,6 +64,29 @@ describe('participants', () => {
     })
     expect(wrong).toEqual([])
   })
+})
+
+/** Reviews whose whole size stands behind the result we quote, or that are drawn as one sheet. */
+const WHOLE_REVIEW = [
+  'asbridge-2012-collision',
+  'braun-2024-asco-guideline',
+  'dold-2023-silexan-meta',
+  'donelli-2019-lavender-meta',
+  'han-2024-cbd-anxiety',
+  'leung-2020-cud',
+  'rogeberg-2016-crash-risk',
+  'zhang-2015-cannabis-lung-cancer',
+]
+
+it('never draws a whole review behind a result that rests on part of it', () => {
+  const unchecked = TOPIC_PAGES.flatMap(({ slug, people }) =>
+    people
+      .map(({ id }) => known.get(id)!)
+      .filter(({ evidenceLevel }) => /review/.test(evidenceLevel))
+      .filter(({ id, outcomes }) => !WHOLE_REVIEW.includes(id) && !outcomes?.some(({ topic }) => topic === slug))
+      .map(({ id }) => `${slug}: ${id}`),
+  )
+  expect(unchecked).toEqual([])
 })
 
 /** Tagged with the topic, but the entry holds no result on it. */

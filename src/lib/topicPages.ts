@@ -35,7 +35,8 @@ export interface TopicPage {
 }
 
 /**
- * How many people a paper reports on. Where a review gives only the number of its studies or reports, that is used
+ * How many people a paper reports on as a whole. What a page draws for one outcome of a large review comes from `outcomes`
+ * in the data, never from here. Where a review gives only the number of its studies or reports, that is used
  * instead. Every number stands in the paper's entry.
  */
 export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies' | 'reports' | 'reviews' }> = {
@@ -46,16 +47,19 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'baron-2018-headache-strains': { count: 2032, of: 'people' },
   'bonn-miller-2021-ptsd': { count: 80, of: 'people' },
   'cogan-2026-entourage-clinical': { count: 32, of: 'reports' },
+  'coschi-2025-immunotherapy': { count: 684, of: 'people' },
   'devinsky-2017-dravet': { count: 120, of: 'people' },
   'di-forti-2019-psychosis': { count: 2138, of: 'people' },
   'dold-2023-silexan-meta': { count: 5, of: 'studies' },
   'donelli-2019-lavender-meta': { count: 1682, of: 'people' },
+  'engels-2007-cancer-drugs': { count: 24, of: 'people' },
   'filippini-2022-cochrane-ms': { count: 3763, of: 'people' },
   'florian-2025-cbd-liver': { count: 201, of: 'people' },
   'ghasemiesfe-2019-cannabis-cancer': { count: 25, of: 'studies' },
   'gilman-2022-card-trial': { count: 186, of: 'people' },
   'gobbi-2019-adolescent': { count: 23317, of: 'people' },
   'grimison-2024-cinv': { count: 147, of: 'people' },
+  'hadid-2024-immunotherapy': { count: 106, of: 'people' },
   'han-2024-cbd-anxiety': { count: 316, of: 'people' },
   'hindley-2020-thc-symptoms': { count: 331, of: 'people' },
   'hoferl-2006-linalool-stress': { count: 24, of: 'people' },
@@ -70,6 +74,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'miller-2013-limonene-breast': { count: 43, of: 'people' },
   'nachnani-2024-interactions': { count: 889, of: 'people' },
   'narayan-2024-cbd-insomnia': { count: 30, of: 'people' },
+  'parihar-2022-tamoxifen': { count: 1, of: 'people' },
   'petrilli-2022-potency': { count: 20, of: 'studies' },
   'pinene-thc-2025-memory': { count: 19, of: 'people' },
   'ricci-2022-geraniol-ibs': { count: 56, of: 'people' },
@@ -119,7 +124,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'aminilari-2022-sleep',
-        text: 'Cannabis medicines may improve sleep in people living with chronic pain, but the benefit is likely small. Nearly all of them were taken by mouth.',
+        text: 'Cannabis medicines may improve sleep in people living with chronic pain, but the benefit is likely small. Of the 39 trials in the review, 33 were in people with chronic pain, so it says little about anyone else.',
       },
       {
         id: 'wang-2021-chronic-pain',
@@ -171,14 +176,14 @@ export const TOPIC_PAGES: TopicPage[] = [
     answer: [
       { text: 'Cannabis medicines eased chronic pain by a small to very small amount on average.', cites: ['wang-2021-chronic-pain'] },
       {
-        text: 'For nerve pain, 21 trials gave no clear evidence that they cut it in half.',
+        text: 'For nerve pain, a review of trials found no clear evidence that they cut it in half.',
         cites: ['ates-2026-cochrane-neuropathic'],
       },
     ],
     people: [
       {
         id: 'ates-2026-cochrane-neuropathic',
-        text: 'There was no clear evidence that medicines rich in THC, rich in CBD or balanced halve long-term nerve pain. Certainty was mostly low or very low.',
+        text: 'There was no clear evidence that medicines rich in THC, rich in CBD or balanced halve long-term nerve pain. That rests on 534 people for THC-rich medicines, 746 for balanced ones and 208 for CBD-rich ones.',
       },
       {
         id: 'gilman-2022-card-trial',
@@ -186,7 +191,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'filippini-2022-cochrane-ms',
-        text: 'In multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term. What it does for nerve pain is uncertain.',
+        text: 'In multiple sclerosis, one small trial tested a cannabis medicine for nerve pain. What it does is uncertain. The review is clearer on stiff muscles, which the mouth spray nabiximols probably eases.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -255,7 +260,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'anxiety',
     answer: [
       {
-        text: 'Pooled trials disagree. The larger review found no significant benefit of cannabinoids for anxiety, and a smaller one found that CBD helped.',
+        text: 'Pooled trials disagree. One review found no significant benefit of cannabinoids for anxiety, and another found that CBD helped.',
         cites: ['wilson-2026-mental-health', 'han-2024-cbd-anxiety'],
       },
       { text: 'THC itself can make people feel anxious or paranoid.', cites: ['spindle-2024-limonene-thc'] },
@@ -263,7 +268,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'wilson-2026-mental-health',
-        text: 'Across 54 trials, cannabinoids showed no significant benefit for anxiety or PTSD. 44% of the trials had a high risk of bias.',
+        text: 'Cannabinoids showed no significant benefit for anxiety or PTSD. The review covers 54 trials on all kinds of conditions, and 44% of them had a high risk of bias.',
       },
       {
         id: 'bonn-miller-2021-ptsd',
@@ -315,7 +320,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'In healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect.',
+        text: 'In 324 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect.',
         cites: ['hindley-2020-thc-symptoms'],
       },
       {
@@ -388,7 +393,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'smith-2015-cochrane-cinv',
-        text: 'People on chemotherapy did better with cannabinoid medicines than with placebo, and about as well as with an older anti-sickness drug. None of the trials compared them with modern drugs.',
+        text: 'More people on chemotherapy had no nausea or vomiting with cannabinoid medicines than with placebo. Against an older anti-sickness drug, 4 trials showed no clear difference. None compared them with modern drugs.',
       },
       {
         id: 'grimison-2024-cinv',
@@ -431,7 +436,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'nachnani-2024-interactions',
-        text: 'THC, CBD and cannabis were linked to interactions with valproate, a medicine for epilepsy, among others. These are largely case reports.',
+        text: 'THC, CBD and cannabis were linked to interactions with valproate, a medicine for epilepsy, among others. We do not know how many of the people in this review took it.',
       },
       {
         id: 'florian-2025-cbd-liver',
@@ -541,7 +546,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'mccartney-2021-impairment',
-        text: 'A model predicts that most driving skills recover within about 5 hours of inhaling, and almost all within 7. It is an average, not a safe limit for any one person.',
+        text: 'A model predicts that most driving skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7, in people who do not use cannabis regularly. That is an average, not a safe limit. The authors advise waiting at least 5 hours.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -587,7 +592,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'lo-2025-pregnancy',
-        text: 'The odds were higher for preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty. Tobacco was allowed for.',
+        text: 'The odds were higher for preterm birth (1.52) and low birth weight (1.75), each from 20 studies, and for small babies (1.57), from 12. Tobacco was allowed for.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -602,7 +607,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'The odds of death around the time of birth were also higher (1.29), with low certainty.',
+        text: 'The odds of death around the time of birth were also higher (1.29, from 6 studies), with low certainty.',
         cites: ['lo-2025-pregnancy'],
       },
     ],
@@ -800,11 +805,11 @@ export const TOPIC_PAGES: TopicPage[] = [
     answer: [
       { note: 'No study in our library shows that cannabis or a terpene treats cancer in people.' },
       {
-        text: 'One trial in people with a returning brain tumour hints at longer survival, but it was far too small to show it.',
-        cites: ['twelves-2021-nabiximols-glioblastoma'],
+        text: 'A 2024 guideline for cancer doctors advises against it as a treatment for the cancer itself, outside a clinical trial.',
+        cites: ['braun-2024-asco-guideline'],
       },
       {
-        text: 'Whether smoking cannabis causes cancer is open too. Reviews disagree about lung cancer, and long use went with more testicular cancer.',
+        text: 'Whether smoking cannabis causes cancer is open too. Reviews disagree about lung cancer. For testicular cancer, a link with long use rests on three studies.',
         cites: ['zhang-2015-cannabis-lung-cancer', 'karimi-2026-cannabis-lung-cancer', 'ghasemiesfe-2019-cannabis-cancer'],
       },
     ],
@@ -814,12 +819,32 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it.',
       },
       {
+        id: 'braun-2024-asco-guideline',
+        text: 'A guideline advises against cannabis or cannabinoids as a treatment for the cancer itself, outside a clinical trial. They may ease chemotherapy nausea that standard drugs do not stop. For most questions the certainty was low or very low.',
+      },
+      {
+        id: 'hadid-2024-immunotherapy',
+        text: 'In the records of one centre, people on immunotherapy who used cannabis or a THC medicine lived for a median of 6.7 months, against 17.3 for the rest. Only 28 of them used it, and people who felt worse may have been more likely to.',
+      },
+      {
+        id: 'coschi-2025-immunotherapy',
+        text: 'In four immunotherapy trials, the 65 patients who took cannabinoids did not differ clearly in survival, in how their tumours responded or in immune side effects. So few users cannot rule out a difference.',
+      },
+      {
+        id: 'engels-2007-cancer-drugs',
+        text: 'Cannabis tea did not clearly change how much irinotecan or docetaxel, two cancer drugs, the body was exposed to. It says nothing about inhaled cannabis or CBD.',
+      },
+      {
+        id: 'parihar-2022-tamoxifen',
+        text: 'One woman took CBD along with tamoxifen, a breast cancer medicine. After she stopped the CBD, the active form of tamoxifen in her blood rose by 18.75%. One case cannot show how often this happens.',
+      },
+      {
         id: 'zhang-2015-cannabis-lung-cancer',
         text: 'People who smoked cannabis habitually did not clearly get lung cancer more often, once tobacco was allowed for. Few had smoked a lot, so harm from heavy use cannot be excluded.',
       },
       {
         id: 'ghasemiesfe-2019-cannabis-cancer',
-        text: 'More than 10 years of use went with higher odds of testicular cancer (1.36). There was no link with cancers of the head, neck or mouth. Only 2 of the 25 studies had a low risk of bias.',
+        text: 'In three pooled studies that looked back, more than 10 years of use went with higher odds of testicular cancer (1.36). The authors call the evidence low-strength. Any use was not linked with cancers of the head, neck or mouth.',
       },
       {
         id: 'karimi-2026-cannabis-lung-cancer',
@@ -857,10 +882,30 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'What decades of heavy smoking do. Few people in the studies had smoked that much.',
         cites: ['zhang-2015-cannabis-lung-cancer'],
       },
+      {
+        text: 'Whether cannabis weakens immunotherapy. One study points that way and another does not.',
+        cites: ['hadid-2024-immunotherapy', 'coschi-2025-immunotherapy'],
+      },
+      { note: 'How cannabis mixes with most cancer drugs. Our library holds studies of only a few.' },
       { note: 'Whether the tumours seen in rats and mice say anything about using cannabis.' },
     ],
     safety: [
-      { text: 'While taking limonene, 28% of the women had diarrhoea, and three stopped because of side effects.', cites: ['miller-2013-limonene-breast'] },
+      {
+        text: 'In one centre’s records, people on immunotherapy who used cannabis or a THC medicine died sooner. In four pooled trials, survival did not differ clearly. Neither study can show a cause.',
+        cites: ['hadid-2024-immunotherapy', 'coschi-2025-immunotherapy'],
+      },
+      {
+        text: 'CBD may lower the level of the active form of tamoxifen. That rests on one woman, and its authors say that such patients need to be monitored.',
+        cites: ['parihar-2022-tamoxifen'],
+      },
+      {
+        text: 'During chemotherapy, a THC and CBD capsule left more patients sedated (18% against 7%) and dizzy (10% against 0%) than placebo.',
+        cites: ['grimison-2024-cinv'],
+      },
+      {
+        text: 'Of the women who took 2 g of limonene a day before breast surgery, 28% had diarrhoea and three stopped because of side effects.',
+        cites: ['miller-2013-limonene-breast'],
+      },
     ],
     next: ['nausea', 'pain', 'other-medicines'],
   },
@@ -891,6 +936,14 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Children and young adults with epilepsy who took CBD had raised liver enzymes more often, and more sleepiness.',
       },
       {
+        id: 'parihar-2022-tamoxifen',
+        text: 'After one woman stopped taking CBD, the active form of tamoxifen, a breast cancer medicine, rose by 18.75% in her blood. One case cannot show how often this happens.',
+      },
+      {
+        id: 'engels-2007-cancer-drugs',
+        text: 'Cannabis tea did not clearly change how much irinotecan or docetaxel, two cancer drugs, the body was exposed to. Each was tested in 12 people.',
+      },
+      {
         id: 'cogan-2026-entourage-clinical',
         text: 'CBD taken by mouth tended to raise the level of THC in the blood, and sometimes made its effects worse.',
       },
@@ -903,7 +956,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     safety: [
       { text: 'The absence of a medicine from the list does not make the combination safe.', cites: ['nachnani-2024-interactions'] },
     ],
-    next: ['epilepsy', 'pain', 'nausea'],
+    next: ['epilepsy', 'cancer', 'nausea'],
   },
 ]
 

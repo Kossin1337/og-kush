@@ -8,7 +8,7 @@ import { boxOf, buildWorld, flight, type Study, type View } from './world'
 
 /**
  * Where the words stand. `swing`: they change sides from step to step and the picture is as wide as the page.
- * `quiet`: a small picture that never moves, for topics with little to show.
+ * `quiet`: a picture that never moves, for topics with little to show or much to worry about.
  */
 export type Arrangement = 'right' | 'left' | 'swing' | 'quiet'
 
@@ -51,7 +51,7 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
   const dark = useRef<HTMLDivElement>(null)
   const names = useRef<HTMLUListElement>(null)
   const [ready, setReady] = useState<boolean | null>(null)
-  const world = useMemo(() => buildWorld(studies), [studies])
+  const world = useMemo(() => buildWorld(studies, arrangement === 'quiet'), [studies, arrangement])
   const { left, top, right, bottom } = world.box
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
       const dim = swing() ? 0 : 0.17
       const lit = world.heads.map((head) => between((step) => (focus[step]!.has(head) ? 1 : dim)))
       // On small screens the picture stands above the text, on a dark ground of its own.
-      const split = beside.matches ? dark.current!.getBoundingClientRect().top - sheet.getBoundingClientRect().top : 0
+      const split = beside.matches && arrangement !== 'quiet' ? dark.current!.getBoundingClientRect().top - sheet.getBoundingClientRect().top : 0
       if (swing()) {
         const aside = between((step) => ('turn' in steps[step]!.dataset ? 0.24 : -0.24)) * width
         view.x += (aside * view.across) / Math.min(width, height)

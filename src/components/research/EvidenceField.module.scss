@@ -138,6 +138,13 @@
   }
 }
 
+// Lower still: groups without a match give up their names, so the others do not touch.
+@container (max-height: 15rem) {
+  .names button[data-none]:not([aria-pressed='true']) {
+    visibility: hidden;
+  }
+}
+
 // A low window: count and name share one line, so a label never reaches the flower below it.
 @container (max-height: 22rem) {
   .names button {

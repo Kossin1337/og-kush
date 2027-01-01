@@ -19,7 +19,7 @@
 /*
  * The bright room: white paper, green ink, lime only as a marker pen.
  * A desk and a stack of papers. The desk holds the question, the search and the chart and never leaves the window;
- * the papers pass beside it. On small screens the desk comes first and only its search stays.
+ * the papers pass beside it. On small screens the desk comes first and scrolls away with the page.
  */
 .library {
   @include from($bp-lg) {
@@ -383,10 +383,6 @@
     position: relative;
   }
 
-  .controls {
-    position: sticky;
-    top: var(--header-room);
-  }
 }
 
 /* ---------- Papers ---------- */
@@ -430,11 +426,84 @@
   padding: 2rem 0;
 
   h2 {
-    font-size: clamp(4rem, 9vw, 9rem);
+    font-size: clamp(3rem, 6vw, 5.5rem);
   }
 
   p {
+    max-width: 40ch;
     font-size: 1.25rem;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.6rem 0;
+  }
+}
+
+/* The question was about one of our topics, so our answer comes before any paper. */
+.asked {
+  position: relative;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    line-height: 1.1;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+
+    // The whole field leads to the page.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.75rem;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid $leaf;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  &[data-first] {
+    margin: 0.5rem 0 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1.75rem;
+    background: $limegreen;
+    transition: background 0.25s;
+
+    &:hover {
+      background: $glow;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.7vw, 3.5rem);
+      line-height: 0.98;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    p {
+      max-width: 34ch;
+      margin: 1rem 0 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
   }
 }
 

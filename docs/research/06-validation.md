@@ -245,3 +245,27 @@ Company ties or funding were added or made precise for, among others, Worth, San
 These are on PubMed Central, but their full text was not available through the interface we used, so they stay at `abstract`: Arkell, Bonn-Miller 2017 (`search-snippet`), Booth 2020, Filippini, Florian, Gertsch, Gobbi, Jackson, Lo, Meier, Narayan, Russo, Smith 2015, Sorensen, Turkez, Wang 2025 and Zager. We found no open copy of the rest.
 
 The open points listed in round three still stand, except Spindle.
+
+# Fifth round: the number of a review and the number of a result
+
+**In short:** large reviews pool a different set of studies for each question. We had often shown the size of the whole review beside one result. We compared every pooled paper with its PubMed abstract again (1 January 2027).
+
+| Paper | Shown | Behind the result |
+|---|---|---|
+| Ghasemiesfe 2019 (testicular cancer, 1.36) | 25 studies | 3 case-control studies |
+| Smith 2015 (no nausea or vomiting) | 23 trials | 3 trials, 288 people |
+| Filippini 2022 (spasticity) | 25 trials, 3,763 people | 5 trials, 1,143 people |
+| Petrilli 2022 (potency) | 20 studies | Psychosis 8, anxiety 8, depression 7, cannabis use disorder 6 |
+| Hindley 2020 (psychosis-like symptoms) | 331 people | 14 studies, 324 people |
+| Lo 2025 (pregnancy) | 51 studies | Early birth 20, low birth weight 20, small babies 12, death around birth 6 |
+| Karimi 2026 (lung cancer, 2.06) | 6 studies | 2 cohort studies |
+| Nachnani 2024 (interactions) | 889 people | 603 of them used cannabis or a cannabinoid |
+| Ates 2026 (half the nerve pain) | 2,187 people | THC-rich 534, balanced 746, CBD-rich 208 |
+| Spindle 2024 (limonene, 15 mg) | 20 people | 12 people |
+| Aminilari, Wang 2021, Gobbi, McCartney, Sorensen, Storck, Chua | The whole paper | The abstract does not say, so we draw one sheet or say "in all" |
+
+Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they collected for the result we quote.
+
+**Corrections we could not read.** PubMed lists one for Wilson 2026 (42302809, title only), Ghasemiesfe 2019 (31940033, "Error in Table 1") and Gobbi 2019 (30865235, "Error in Discussion Section"). They are in the field `unreadErratum` and shown wherever a topic page uses these papers. The notice for Florian 2025 (40788640) is titled "Change in Publication License", so it is not shown.
+
+**Added, for people in cancer treatment:** the ASCO guideline (`braun-2024-asco-guideline`), two studies on immunotherapy that disagree (`hadid-2024-immunotherapy`, `coschi-2025-immunotherapy`) and two small interaction studies (`engels-2007-cancer-drugs`, `parihar-2022-tamoxifen`), all from their PubMed abstracts. **Left out:** Bar-Sela 2020 (32872248), because a published comment (40940851) lists serious errors in its statistics, and Behling-Hess 2025 (39921765), a review of immune markers in the blood, not of how patients did.

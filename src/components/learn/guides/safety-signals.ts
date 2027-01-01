@@ -31,7 +31,7 @@ export const safetySignals: Guide = {
               cites: ['marcotte-2022-driving'],
             },
             {
-              text: 'A model built on 80 publications estimates that most driving-related skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. This is an average, not a safe limit.',
+              text: 'In people who do not use cannabis regularly, a model predicts that most driving skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. That is an average, not a safe limit. Its authors advise waiting at least 5 hours.',
               cites: ['mccartney-2021-impairment'],
             },
             {

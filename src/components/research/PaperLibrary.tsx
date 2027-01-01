@@ -26,6 +26,7 @@ import {
 } from '@/lib/paperFilters'
 import { isFaint, type PaperResult, RESULT_LABEL, RESULTS, verdictLabel } from '@/lib/paperResult'
 import { resultSentence } from '@/lib/paperSentence'
+import { namesIn, readSearch } from '@/lib/paperSearch'
 import { type Substance, SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES } from '@/lib/paperSubstance'
 import { bloomRadius, seedAt } from './bloom'
 import EvidenceField from './EvidenceField'
@@ -143,7 +144,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
     // The list has changed, so start it from the top. Side by side, the page itself starts there.
     const papers = list.current
     if (papers && papers.getBoundingClientRect().top < 0) {
-      window.scrollTo({ top: window.matchMedia('(min-width: 68rem)').matches ? 0 : papers.offsetTop - 220, behavior: 'instant' })
+      window.scrollTo({ top: window.matchMedia('(min-width: 68rem)').matches ? 0 : papers.offsetTop - 90, behavior: 'instant' })
     }
   }
   const toggleSubject = (who: Subject) => update({ who: filters.who === who ? '' : who })
@@ -174,14 +175,25 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
     }
   }, [entries, types, terpenes])
 
-  const visible = useMemo(() => entries.filter((entry) => matchesFilters(entry, filters)), [entries, filters])
+  const names = useMemo(() => namesIn(entries), [entries])
+  const search = useMemo(() => readSearch(filters.q, questions, names), [filters.q, questions, names])
+  const visible = useMemo(
+    () => entries.filter((entry) => matchesFilters(entry, { ...filters, q: '' }) && search.matches(entry)),
+    [entries, filters, search],
+  )
   const matching = useMemo(() => new Set(visible.map(({ id }) => id)), [visible])
   // The chart shows where in the library the reader is.
   const here = useCrossing(list, 'li[data-paper]', query, 30)
 
   const typeLabel = (id: string) => types.find((type) => type.id === id)?.label ?? id
   const terpeneLabel = (id: string) => terpenes.find((terpene) => terpene.id === id)?.label ?? id.replace(/-/g, ' ')
-  const sentence = resultSentence(visible, filters, terpeneLabel)
+  const sentence = resultSentence(
+    visible,
+    filters,
+    terpeneLabel,
+    search.asked.map(({ heading }) => heading.toLowerCase()),
+    search.named,
+  )
 
   const active: { key: string; label: string; clear: Partial<PaperFilters> }[] = [
     ...(filters.q.trim() ? [{ key: 'q', label: `“${filters.q.trim()}”`, clear: { q: '' } }] : []),
@@ -198,6 +210,11 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
     })),
   ]
   const sorted = sortEntries(visible, filters.sort)
+  // Someone who asked about one thing should not meet a review of everything first.
+  if (search.asked.length > 0 && filters.sort === 'question') {
+    const broad = (entry: LibraryEntry) => Number((entry.outcomes?.length ?? 0) > 3)
+    sorted.sort((a, b) => SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) || broad(a) - broad(b))
+  }
   const byQuestion = filters.sort === 'question' && active.length === 0
   const groups: (EntryGroup & { href?: string })[] = byQuestion ? groupByQuestion(sorted, questions) : groupEntries(sorted, filters.sort)
   const allOpen = active.length > 0 && visible.length <= SHORT_LIST
@@ -383,13 +400,26 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
           </ul>
         )}
 
+        {search.asked.map(({ key, heading, href, answer }, index) => {
+          const title = `What do we know about cannabis and ${heading.toLowerCase()}?`
+          return (
+            <section key={key} className={styles.asked} data-first={index === 0 || undefined}>
+              <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>
+              {index === 0 && answer && <p>{answer} The page names the papers behind this.</p>}
+            </section>
+          )
+        })}
+
         {visible.length === 0 && (
           <div className={styles.empty}>
-            <h2>A gap</h2>
+            <h2>Nothing here yet</h2>
             <p>
-              Perhaps nobody has studied it, or we have not added the study yet.
-              {filters.who === 'people' && ' Many terpenes have never been tested in people.'} Remove a filter to widen
-              the search.
+              {filters.q.trim() ? 'Our library has no paper that matches these words.' : 'Our library has no paper that fits these filters.'} It
+              is small and was not put together by a systematic search, so a study may well exist.
+            </p>
+            <p>
+              {active.length > 1 ? 'Remove a filter, or try' : 'Try'} a shorter word such as “sleep” or “limonene”.{' '}
+              <Link href="/methodology#selection">How papers get into our library</Link>
             </p>
           </div>
         )}

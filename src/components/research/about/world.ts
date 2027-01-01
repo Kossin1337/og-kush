@@ -48,6 +48,8 @@ export interface World {
   heads: Head[]
   groups: Group[]
   box: { left: number; top: number; right: number; bottom: number }
+  /** How many seeds wide a sheet is. */
+  sheet: number
 }
 
 /** What one reads first: what was looked for and not found, then doubts, then effects, then harm. */
@@ -107,8 +109,14 @@ export const boxOf = (circles: Circle[]) => ({
   bottom: Math.max(...circles.map(({ y, r }) => y + r)),
 })
 
-export function buildWorld(studies: Study[]): World {
-  const radius = ({ count, sheets }: Study) => bloomRadius(count) * (sheets ? SHEET : 1)
+/**
+ * `still`: the camera never comes closer, so sheets have to be readable next to the largest head, and the two sides move
+ * together.
+ */
+export function buildWorld(studies: Study[], still = false): World {
+  const crowd = Math.max(0, ...studies.filter(({ sheets }) => !sheets).map(({ count }) => bloomRadius(count)))
+  const sheet = still ? Math.max(SHEET, crowd * 0.3) : SHEET
+  const radius = ({ count, sheets }: Study) => bloomRadius(count) * (sheets ? sheet : 1)
   const largest = Math.max(...studies.map(radius))
   const sides = SIDES.map((side) => {
     const clusters = ORDER.map((result) => studies.filter((study) => study.side === side && study.result === result))
@@ -123,7 +131,7 @@ export function buildWorld(studies: Study[]): World {
     return moved(clusters, pack(clusters, largest * 0.3))
   }).filter((clusters) => clusters.length > 0)
   // The two sides never mix: a wide gap lies between them, so no one reads a plant oil as cannabis.
-  const placed = moved(sides, beside(sides, largest * 0.9)).flat()
+  const placed = moved(sides, beside(sides, largest * (still ? 0.4 : 0.9))).flat()
   const heads = placed.flat()
   return {
     heads,
@@ -133,6 +141,7 @@ export function buildWorld(studies: Study[]): World {
       return { side, result, count: members.length, x: (box.left + box.right) / 2, ...box }
     }),
     box: boxOf(heads),
+    sheet,
   }
 }
 
