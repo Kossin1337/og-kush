@@ -27,19 +27,27 @@ Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice
 - Findings belong to a terpene or a paper, never to a strain. No "strains for anxiety", no predicted effects, no dosing advice.
 - Null and safety findings are shown as prominently as positive ones.
 - No factual statement in UI copy unless it is in `data/` with a source.
+- A paper has one verdict, from `src/lib/paperResult.ts`. Where a claim is about one outcome of a paper, name the outcome
+  ("Found an effect: pain"). `tests/oneVerdict.test.ts` guards this.
+- Terpenes are part of the smell, never "the smell": the skunk was traced to sulfur compounds.
+- "Most linalool" is not "smells floral". A strain's smell is its own record in the data.
+- Weak evidence looks weak where the number is large: `EvidenceChips` beside hero numbers, sample counts in every ranking.
 - Show the study type and how the source was checked. "No data" is a normal, designed state.
 
 ## Code
 - Next.js App Router, React 19, strict TypeScript, SCSS modules with `@use '../styles/tokens' as *`. framer-motion, three/r3f.
 - Read data through `src/lib/data.ts`. Pure logic goes in `src/lib/*.ts` with tests in `tests/`.
 - Server components by default; `'use client'` only where there is interaction. All facts must be in server-rendered HTML.
+- Picking a strain is always `StrainField`. Short names come from `shortName()`, landraces from `plainName()`.
+- 3D must leave room for the page: a scene stops drawing when nothing moves, and rests when the device is far too slow
+  (`AdaptiveResolution` in `HeroNugget`). Otherwise links wait for the picture.
 - 3D and SVG visuals always have the same information available as text. Never more than 3 WebGL canvases on a page.
 - WCAG AA contrast, full keyboard use, visible focus, 44px touch targets, works at 360px with no horizontal scroll.
 - Limegreen on white fails contrast for text: use `$leaf` for text.
 
 ## Working together
 - Stay inside the files you own. Need a change elsewhere? Say so in your report.
-- One dev server runs at http://localhost:3111 for everyone. Do not start another, do not run `next build`, do not commit.
+- One server runs for everyone. Do not start another, do not run `next build`, do not commit.
 - JSON files: write to a temp file and move it into place so nobody reads half a file.
 
 ## Moving between pages

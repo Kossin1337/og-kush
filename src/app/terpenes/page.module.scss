@@ -3,13 +3,8 @@
 .intro {
   position: relative;
   display: grid;
-  gap: 1.25rem 4rem;
-  align-items: end;
+  gap: 1.5rem;
   padding: 7rem var(--gutter) 2.5rem;
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) 24rem;
-  }
 
   h1 {
     max-width: 9ch;
@@ -28,6 +23,12 @@
     opacity: 0.45;
     transform: translateY(-42%) rotate(9deg);
     pointer-events: none;
+
+    // Beside the words there is room for it alone, so it can shine.
+    @include from($bp-lg) {
+      width: min(42vw, 44rem);
+      opacity: 0.95;
+    }
   }
 
   h1,
@@ -37,7 +38,8 @@
   }
 
   p {
-    margin: 0 0 0.6rem;
+    max-width: 46ch;
+    margin: 0;
     font-size: 1.2rem;
     font-weight: 500;
     line-height: 1.4;
