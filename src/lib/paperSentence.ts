@@ -36,6 +36,9 @@ export function resultSentence(
   shown: LibraryEntry[],
   filters: PaperFilters,
   terpeneName: (id: string) => string = (id) => id.replace(/-/g, ' '),
+  /** The topics and names a search was understood to be about. Without them it is taken word by word. */
+  asked: string[] = [],
+  named: string[] = [],
 ): string {
   const count = shown.length
   const one = count === 1
@@ -45,8 +48,10 @@ export function resultSentence(
   )
   if (unfiltered) return `${shown.filter(({ subject }) => subject === 'people').length} of our ${count} papers studied people`
 
-  const words = filters.q.trim()
-  const about = [filters.terpene && inSentence(terpeneName(filters.terpene)), filters.topic && inSentence(topicLabel(filters.topic))].filter(Boolean)
+  const words = asked.length > 0 ? named.join(' ') : filters.q.trim()
+  const about = [
+    ...asked,
+    filters.terpene && inSentence(terpeneName(filters.terpene)), filters.topic && inSentence(topicLabel(filters.topic))].filter(Boolean)
   const kind = isType(filters.type)
     ? TYPE[filters.type][one ? 0 : 1]
     : `${(filters.who && KIND[filters.who]) || 'paper'}${one ? '' : 's'}`

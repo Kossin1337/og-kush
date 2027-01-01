@@ -1,5 +1,5 @@
 import type { Question } from './paperFilters'
-import { TOPIC_PAGES, topicHref } from './topicPages'
+import { isCited, TOPIC_PAGES, topicHref } from './topicPages'
 import type { Paper } from './types'
 
 /** Questions about the plant itself, by the topics papers carry. */
@@ -15,10 +15,11 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 /** Every paper stands under at least one question: our topic pages first, then the plant, then whatever is left. */
 export function questionsFor(papers: Paper[]): Question[] {
   const questions: Question[] = [
-    ...TOPIC_PAGES.map(({ slug, name, people, lab }) => ({
+    ...TOPIC_PAGES.map(({ slug, name, answer, people, lab }) => ({
       key: slug,
       heading: capital(name),
       href: topicHref(slug),
+      answer: isCited(answer[0]) ? answer[0].text : answer[0].note,
       ids: [...people, ...lab].map(({ id }) => id),
     })),
     ...PLANT.map(({ key, heading, topics }) => ({
