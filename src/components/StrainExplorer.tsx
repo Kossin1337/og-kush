@@ -10,7 +10,6 @@ import {
   filterOptions,
   filterRows,
   filtersToQuery,
-  groupOrders,
   isChecked,
   leadCounts,
   matchedNickname,
@@ -25,7 +24,6 @@ import {
   TOP,
   type DataKind,
   type Option,
-  type OrderGroup,
   type Shelf,
   type Sort,
   type StrainFilters,
@@ -56,14 +54,14 @@ const EAGER = 10
 /** The two kinds of data. Each is shown by a bloom from the list, so the picture explains itself and filters too. */
 const KINDS: { kind: DataKind; title: string; text: string }[] = [
   { kind: 'measured', title: 'Lab results', text: 'Longer petals, and more of them, mean more of that terpene.' },
-  { kind: 'ranking', title: 'Order only', text: 'Open rings: we know which terpenes lead, not how much there is.' },
+  { kind: 'ranking', title: 'Order only', text: 'Open rings: only the order is known. Inside is the smell people report.' },
 ]
 
 const SHELF: Record<Shelf['kind'], { title: string; text: string }> = {
   measured: { title: 'Measured in a lab', text: 'We know how much of each terpene there is.' },
   order: {
     title: 'We know the order, not the amounts',
-    text: 'The sources name their terpenes from most to least and give no numbers. The same order makes the same bloom.',
+    text: 'The sources name their terpenes from most to least and give no numbers. Inside the open rings is what people say the strain smells like.',
   },
 }
 
@@ -191,14 +189,6 @@ function PotencyText({ row, only }: { row: StrainRow; only: 'thc' | 'cbd' }) {
 
 /** Said once per shelf, not on every card. The strain's own page always says it. */
 const withoutStatus = (evidence: Evidence[]) => evidence.filter(({ text }) => text !== UNCHECKED)
-
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-const inWords = (count: number) => WORDS[count] ?? String(count)
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-const SMELLS_IN_GROUP = 3
-const smellsOf = ({ described }: StrainRow, wanted: string) =>
-  described.includes(wanted) ? [wanted, ...described.filter((word) => word !== wanted).slice(0, SMELLS_IN_GROUP - 1)] : described.slice(0, SMELLS_IN_GROUP)
 
 /** How many sources of a shelf nobody opened yet, and a switch that leaves those strains out. */
 function Status({ rows, only, onChange }: { rows: StrainRow[]; only: boolean; onChange: (source: string) => void }) {
@@ -333,8 +323,6 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
 
   const byPotency = filters.sort === 'thc' || filters.sort === 'cbd' ? filters.sort : null
   const figures = byPotency !== null || filters.potency !== ''
-  // Strains with one order stand together, unless the visitor asked for a list by name, match or THC.
-  const byOrder = !filters.q.trim() && !byPotency && filters.sort !== 'name'
   const withFigure = rows.filter(({ potency }) => potency.length > 0).length
   const withSmell = rows.filter(({ described }) => described.length > 0).length
 
@@ -391,53 +379,6 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
         ])}
       </AnimatePresence>
     </ul>
-  )
-
-  const orders = ({ groups, alone }: { groups: OrderGroup[]; alone: StrainRow[] }) => (
-    <>
-      <ul className={styles.orders}>
-        {groups.map(({ key, rows: [first, ...others], total }) => {
-          const members = [first!, ...others]
-          return (
-            <li key={key} className={styles.order} data-large={members.length > 4 ? '' : undefined}>
-              <Bloom id={first!.id} />
-              <div>
-                <h3>
-                  {members.length === total
-                    ? `These ${inWords(total)} share one order`
-                    : `${capital(inWords(members.length))} of the ${inWords(total)} strains with this order`}
-                </h3>
-                <ol>
-                  {first!.terpenes.map(({ id, name }) => (
-                    <li key={id}>
-                      <i style={{ color: terpeneColor(id) }} /> {name}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <ul>
-                {members.map((row) => (
-                  <li key={row.id}>
-                    <div>
-                      <Link href={`/strains/${row.id}`}>{row.name}</Link>
-                      <span>{row.described.length > 0 ? smellsOf(row, filters.aroma).join(', ') : 'no smell on record'}</span>
-                      {row.cbd && <b className={styles.cbd}>{MORE_CBD}</b>}
-                    </div>
-                    {pick(row, styles.add)}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          )
-        })}
-      </ul>
-      {alone.length > 0 && (
-        <>
-          {groups.length > 0 && <h3 className={styles.alone}>An order of their own</h3>}
-          {grid(alone, 0)}
-        </>
-      )}
-    </>
   )
 
   const table = (shown: StrainRow[]) => (
@@ -512,7 +453,9 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
                   aria-pressed={filters.aroma === word}
                   onClick={() => set({ aroma: filters.aroma === word ? '' : word })}
                 >
-                  {word}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                  <img src={`/smells/${word}.webp`} alt="" width={200} height={200} />
+                  <span>{word}</span>
                 </button>
               ))}
             </div>
@@ -746,9 +689,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
               </div>
               {filters.view === 'list'
                 ? table(shown)
-                : kind === 'order' && byOrder
-                  ? orders(groupOrders(shown, rows, filters.sort === 'samples'))
-                  : grid(shown, place === 0 ? EAGER : 0)}
+                : grid(shown, place === 0 ? EAGER : 0)}
             </section>
           ))
         )}

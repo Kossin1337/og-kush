@@ -4,6 +4,8 @@ export interface TerpeneWeights {
   weights: { id: string; weight: number }[]
   /** True when the source gave only an order, so weights are steps and not amounts. */
   ranked: boolean
+  /** Up to three smells people report, only when there is nothing but an order. */
+  smells?: string[]
 }
 
 export function terpeneWeights(strain: Strain): TerpeneWeights | null {
@@ -20,6 +22,8 @@ export function terpeneWeights(strain: Strain): TerpeneWeights | null {
   return {
     weights: order.map((id, index) => ({ id, weight: order.length - index })),
     ranked: true,
+    // Shown inside the open rings. A measured bloom is closed, and its petals leave no room.
+    smells: (strain.aromas ?? []).slice(0, 3),
   }
 }
 

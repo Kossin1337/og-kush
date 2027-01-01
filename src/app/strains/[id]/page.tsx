@@ -336,6 +336,12 @@ export default async function StrainPage({ params }: Props) {
       <div key="smell" data-tile="smell" style={main[0] ? terpeneField(main[0]) : undefined}>
         <dt>Smells</dt>
         <dd>
+          <span className={styles.smells} aria-hidden="true">
+            {strain.aromas.slice(0, 4).map((word) => (
+              // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
+              <img key={word} src={`/smells/${word}.webp`} alt="" width={200} height={200} loading="lazy" />
+            ))}
+          </span>
           <strong>{listed.format(strain.aromas)}</strong>
           <p>As people describe it, not as a lab measured it.</p>
         </dd>

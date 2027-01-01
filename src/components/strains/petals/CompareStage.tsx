@@ -205,6 +205,7 @@ export default function CompareStage({
       (JSON.parse(key) as Pick<CompareColumn, 'id' | 'weights'>[]).map(({ id, weights }) => ({
         id,
         yaw: ((hashString(id) % 360) * Math.PI) / 180,
+        smells: weights?.smells ?? [],
         cells: weights ? buildTerpeneCells(weights.weights, weights.ranked) : [],
       })),
     [key],
@@ -241,13 +242,15 @@ export default function CompareStage({
 
     void (async () => {
       const [{ createPetalStage }, pose] = await Promise.all([import('./stage'), import('./pose')])
+      const { createSmells } = blooms.some(({ smells }) => smells.length > 0) ? await import('../../three/smells/cage') : {}
       if (gone) return
+      const insides = blooms.map(({ smells, yaw }) => (smells.length > 0 && createSmells ? createSmells(smells, yaw) : null))
       const { barPose, between, bloomPose, bloomTurn, createPose, flights, smooth } = pose
       const canvas = document.createElement('canvas')
       holder.append(canvas)
       let stage: ReturnType<typeof createPetalStage>
       try {
-        stage = createPetalStage(canvas, petals, blooms.length)
+        stage = createPetalStage(canvas, petals, blooms.length, insides)
       } catch {
         // No WebGL: the pictures stay, and so do the words.
         canvas.remove()
@@ -354,7 +357,7 @@ export default function CompareStage({
           const view = viewOf(seat, fit, yaw)
           cells.forEach((cell, own) => {
             const petal = index++
-            bloomPose(cell, view, from)
+            bloomPose(cell, view, from, 1, insides[side] !== null)
             const way = joint?.ways[side as 0 | 1]?.[own]
             if (!way || !center || shift === 0) {
               stage.place(petal, from)
@@ -512,7 +515,7 @@ export default function CompareStage({
                   data-seat
                   className={styles.seat}
                   role="img"
-                  aria-label={`${column.name}. ${describeTerpenes(column.weights.weights, column.weights.ranked)}`}
+                  aria-label={`${column.name}. ${describeTerpenes(column.weights.weights, column.weights.ranked, column.weights.smells)}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
                   <img key={column.id} src={`/blooms/${column.id}.webp`} alt="" draggable={false} />

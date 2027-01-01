@@ -265,29 +265,6 @@ export function shelvesOf(rows: StrainRow[], searching = false): Shelf[] {
   return shelves.filter((shelf) => shelf.rows.length > 0)
 }
 
-/** Strains whose sources name the same terpenes in the same order. They get the same bloom, so they stand together. */
-export interface OrderGroup {
-  key: string
-  rows: StrainRow[]
-  /** How many strains have this order, also those a filter hides. */
-  total: number
-}
-
-const orderOf = (row: StrainRow) => row.terpenes.map(({ id }) => id).join()
-
-/** Groups of at least two, and the rows whose order nobody shares. Keeps the order of `shown`, or the largest first. */
-export function groupOrders(shown: StrainRow[], all: StrainRow[], largestFirst = false): { groups: OrderGroup[]; alone: StrainRow[] } {
-  const totals = new Map<string, number>()
-  for (const row of all) if (row.kind === 'ranking') totals.set(orderOf(row), (totals.get(orderOf(row)) ?? 0) + 1)
-  const found = new Map<string, StrainRow[]>()
-  for (const row of shown) found.set(orderOf(row), [...(found.get(orderOf(row)) ?? []), row])
-  const groups = [...found]
-    .filter(([, rows]) => rows.length > 1)
-    .map(([key, rows]) => ({ key, rows, total: totals.get(key) ?? rows.length }))
-  if (largestFirst) groups.sort((a, b) => b.rows.length - a.rows.length)
-  return { groups, alone: [...found.values()].filter((rows) => rows.length === 1).flat() }
-}
-
 const CARD_TERPENES = 3
 const CARD_SMELLS = 3
 

@@ -5,6 +5,7 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import { createRng } from '../../three/random'
 import type { TerpeneCell } from '../../three/terpeneMapping'
+import { ringSize } from '../../three/smells/opening'
 import { ROOT, TILT } from './fit'
 
 export interface Pose {
@@ -46,7 +47,8 @@ const direction = new Vector3()
 export const bloomTurn = ({ yaw, pitch }: BloomView, out = turned) =>
   out.setFromEuler(euler.set(TILT + pitch, yaw, 0, 'XYZ'))
 
-export function bloomPose(cell: TerpeneCell, view: BloomView, out: Pose, stretch = 1): Pose {
+/** `open`: the rings make way for the smells inside. */
+export function bloomPose(cell: TerpeneCell, view: BloomView, out: Pose, stretch = 1, open = false): Pose {
   const all = bloomTurn(view)
   direction.set(...cell.direction)
   const ring = cell.shape === 'ring'
@@ -55,9 +57,10 @@ export function bloomPose(cell: TerpeneCell, view: BloomView, out: Pose, stretch
     .copy(direction)
     .multiplyScalar((ring ? 1 + cell.length * stretch : ROOT) * view.unit)
     .applyQuaternion(all)
+  const size = ring && open ? Math.max(0.001, ringSize(out.position.z / out.position.length())) : 1
   out.position.x += view.x
   out.position.y += view.y
-  const width = cell.width * view.unit
+  const width = cell.width * view.unit * size
   out.scale.set(width, ring ? width : cell.length * stretch * view.unit, width)
   return out
 }

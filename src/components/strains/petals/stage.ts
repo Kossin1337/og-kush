@@ -3,6 +3,7 @@ import {
   type BufferGeometry,
   Color,
   DoubleSide,
+  Group,
   IcosahedronGeometry,
   InstancedMesh,
   Matrix4,
@@ -18,6 +19,7 @@ import {
 import { terpeneColor } from '@/lib/terpeneColors'
 import { lightStudio } from '../../three/studio'
 import { createPetalGeometry } from '../../three/terpeneGeometry'
+import type { Smells } from '../../three/smells/cage'
 import type { CellShape } from '../../three/terpeneMapping'
 import type { Pose } from './pose'
 
@@ -44,6 +46,8 @@ export function createPetalStage(
   canvas: HTMLCanvasElement,
   petals: readonly { id: string; shape: CellShape }[],
   cores = 1,
+  /** What lies in the middle instead of the dark gland, by core. */
+  inside: readonly (Smells | null)[] = [],
 ): PetalStage {
   const renderer = new WebGLRenderer({
     canvas,
@@ -88,8 +92,9 @@ export function createPetalStage(
     color: '#0b3b1e',
     roughness: 0.6,
   })
-  const balls = Array.from({ length: cores }, () => {
-    const ball = new Mesh(coreGeometry, coreMaterial)
+  const balls = Array.from({ length: cores }, (_, index) => {
+    // A group inside a group: the outer one is turned with the bloom.
+    const ball = inside[index] ? new Group().add(inside[index].group) : new Mesh(coreGeometry, coreMaterial)
     ball.scale.setScalar(0.0001)
     scene.add(ball)
     return ball
@@ -144,6 +149,7 @@ export function createPetalStage(
       }
       coreGeometry.dispose()
       coreMaterial.dispose()
+      inside.forEach((smells) => smells?.dispose())
       solid.dispose()
       hollow.dispose()
       environment.dispose()

@@ -204,6 +204,20 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
     font-weight: 600;
   }
 
+  .smells {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0.5rem 0 auto;
+
+    img {
+      width: clamp(3.5rem, 7vw, 6rem);
+      min-width: 0;
+      flex-shrink: 1;
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+
   strong {
     @include display;
 

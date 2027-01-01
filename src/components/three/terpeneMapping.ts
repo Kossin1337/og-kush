@@ -134,10 +134,11 @@ export function buildTerpeneCells(weights: readonly TerpeneWeight[], ranked = fa
 const readable = (id: string): string => id.replace(/-/g, ' ')
 
 /** Text version of the form for screen readers. */
-export function describeTerpenes(weights: readonly TerpeneWeight[], ranked = false): string {
+export function describeTerpenes(weights: readonly TerpeneWeight[], ranked = false, smells: readonly string[] = []): string {
   if (ranked) {
     const names = rankShares(weights).map((s) => readable(s.id))
-    return names.length ? `Terpenes in order, amounts not published: ${names.join(', ')}` : ''
+    const inside = smells.length ? `. Inside, what people say it smells like: ${smells.join(', ')}` : ''
+    return names.length ? `Terpenes in order, amounts not published: ${names.join(', ')}${inside}` : ''
   }
   const parts = normalizeWeights(weights).map((s) => {
     const percent = Math.round(s.share * 100)

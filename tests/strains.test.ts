@@ -25,7 +25,6 @@ import {
   parseFilters,
   matchedNickname,
   rowToCard,
-  groupOrders,
   isChecked,
   shareOf,
   shelvesOf,
@@ -443,20 +442,6 @@ describe('facts in words', () => {
   })
   it('marks more CBD than THC only where a source gives both', () => {
     expect(strains.filter(leadsInCbd).map(({ id }) => id).sort()).toEqual(['acdc', 'bediol', 'bedrolite', 'canna-tsu', 'harlequin'])
-  })
-  it('puts strains with one order together and loses none', () => {
-    const rows = strains.map((strain) => toRow(strain, terpenes))
-    const shelf = rows.filter(({ kind }) => kind === 'ranking')
-    const { groups, alone } = groupOrders(shelf, rows, true)
-    expect(groups.flatMap((group) => group.rows).length + alone.length).toBe(shelf.length)
-    expect(groups[0]!.rows.map(({ id }) => id)).toEqual(expect.arrayContaining(['acdc', 'harlequin', 'ak-47', 'cheese']))
-    for (const { rows: same, total } of groups) {
-      expect(new Set(same.map((row) => row.terpenes.map(({ id }) => id).join())).size).toBe(1)
-      expect(total).toBe(same.length)
-    }
-    // A filter may hide some of them. The group still says how many there are.
-    const some = groupOrders(shelf.filter(({ id }) => ['acdc', 'cheese'].includes(id)), rows)
-    expect(some.groups[0]).toMatchObject({ total: groups[0]!.total })
   })
   it('can leave out strains whose source was not opened', () => {
     const rows = strains.map((strain) => toRow(strain, terpenes))

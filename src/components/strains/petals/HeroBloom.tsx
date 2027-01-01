@@ -216,7 +216,7 @@ export default function HeroBloom({
             <TerpeneStage className={styles.fill} seed={id} {...data} />
           </div>
         ) : (
-          <div role="img" aria-label={describeTerpenes(data.weights, data.ranked)} className={styles.fill}>
+          <div role="img" aria-label={describeTerpenes(data.weights, data.ranked, data.smells)} className={styles.fill}>
             {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; must not wait for JavaScript */}
             <img
               src={`/blooms/${id}.webp`}
@@ -251,12 +251,16 @@ export default function HeroBloom({
               </li>
             ))}
             <li className={styles.gland}>
-              <span>The round middle stands for one resin gland of the plant, far enlarged.</span>
+              <span>
+                {data.smells?.length
+                  ? `Inside: ${listFormat.format(data.smells)}. That is how people describe the smell. Nobody measured it.`
+                  : 'The round middle stands for one resin gland of the plant, far enlarged.'}
+              </span>
               {twins.length > 0 && (
                 <span>
                   {' '}
                   {twins.length > 3 ? `${twins.slice(0, 2).join(', ')} and ${twins.length - 2} more strains` : listFormat.format(twins)}{' '}
-                  {twins.length > 1 ? 'have' : 'has'} the same order, and so the same bloom.
+                  {twins.length > 1 ? 'have' : 'has'} the same order{data.smells?.length ? ', and so the same rings' : ', and so the same bloom'}.
                 </span>
               )}
             </li>

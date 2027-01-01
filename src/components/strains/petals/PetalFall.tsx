@@ -133,7 +133,7 @@ function createLoop(yaw: number) {
  */
 export default function PetalFall({
   id,
-  data: { weights, ranked },
+  data: { weights, ranked, smells },
   children,
 }: {
   id: string
@@ -152,6 +152,7 @@ export default function PetalFall({
   const mode = less === null ? 'waiting' : failed || !webglAvailable() ? 'picture' : less ? 'still' : 'live'
 
   const key = JSON.stringify(weights)
+  const smellKey = JSON.stringify(smells ?? [])
   const cells = useMemo(() => buildTerpeneCells(JSON.parse(key) as TerpeneWeights['weights'], ranked), [key, ranked])
   const startYaw = ((hashString(id) % 360) * Math.PI) / 180
 
@@ -173,13 +174,15 @@ export default function PetalFall({
         import('three'),
         new Promise((resolve) => setTimeout(resolve, AFTER_ARRIVAL)),
       ])
-      if (gone) return
+      const words = JSON.parse(smellKey) as string[]
+      const inside = words.length > 0 ? (await import('../../three/smells/cage')).createSmells(words, startYaw) : null
+      if (gone) return inside?.dispose()
       const { barPose, between, bloomPose, bloomTurn, createPose, flights, smooth, tipOf, wreathPose } = pose
       const canvas = document.createElement('canvas')
       holder.append(canvas)
       let stage: ReturnType<typeof createPetalStage>
       try {
-        stage = createPetalStage(canvas, cells)
+        stage = createPetalStage(canvas, cells, 1, [inside])
       } catch {
         canvas.remove()
         setFailed(true)
@@ -304,7 +307,7 @@ export default function PetalFall({
             let result: Pose = there
             const bright = shown.get(cell.id) ?? 1
             if (t < 1) {
-              bloomPose(cell, view, from, 0.35 + 0.65 * bright)
+              bloomPose(cell, view, from, 0.35 + 0.65 * bright, inside !== null)
               result = t > 0 ? between(from, there, t, ways[index]!, Math.min(160, size.width * 0.12), now) : from
             }
             stage.place(index, result, 1, t < 1 ? (1 - bright) * 0.62 : 0)
@@ -318,7 +321,7 @@ export default function PetalFall({
         // Terpenes without a bar of their own stay in the bloom.
         const landed = new Set(targets.flatMap(({ members }) => members))
         cells.forEach((cell, index) => {
-          if (!landed.has(index)) stage.place(index, bloomPose(cell, view, from, 0.35 + 0.65 * (shown.get(cell.id) ?? 1)))
+          if (!landed.has(index)) stage.place(index, bloomPose(cell, view, from, 0.35 + 0.65 * (shown.get(cell.id) ?? 1), inside !== null))
         })
         stage.core(0, view.x, view.y, view.unit, bloomTurn(view))
 
@@ -385,7 +388,7 @@ export default function PetalFall({
       stop()
       setDrawn(false)
     }
-  }, [mode, cells, startYaw, loop])
+  }, [mode, cells, startYaw, loop, smellKey])
 
   return (
     <div ref={root} className={styles.root}>

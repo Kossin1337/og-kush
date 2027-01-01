@@ -13,6 +13,7 @@ import {
   Mesh,
   MeshStandardMaterial,
   NeutralToneMapping,
+  type Object3D,
   PerspectiveCamera,
   Quaternion,
   Scene,
@@ -25,6 +26,8 @@ import { terpeneColor } from '@/lib/terpeneColors'
 import { drawnByProcessor } from './hooks'
 import { lightStudio } from './studio'
 import { createPetalGeometry } from './terpeneGeometry'
+import type { Smells } from './smells/cage'
+import { ringSize } from './smells/opening'
 import type { CellShape, TerpeneCell } from './terpeneMapping'
 
 const UP = new Vector3(0, 1, 0)
@@ -41,10 +44,18 @@ export interface FormHandle {
   dispose: () => void
 }
 
+interface Cage {
+  rings: InstancedMesh
+  cells: readonly TerpeneCell[]
+  smells: Smells
+}
+
 interface Form {
   canvas: HTMLCanvasElement
   context: CanvasRenderingContext2D
   group: Group
+  /** Rings that make way for the smells inside, and the smells. */
+  cage: Cage | null
   camera: PerspectiveCamera
   yaw: number
   visible: boolean
@@ -97,9 +108,9 @@ function createShared(): Shared {
   }
 }
 
-function buildGroup(s: Shared, cells: readonly TerpeneCell[]): Group {
+function buildGroup(s: Shared, cells: readonly TerpeneCell[], inside: Object3D): Group {
   const group = new Group()
-  group.add(s.core.clone())
+  group.add(inside)
   const matrix = new Matrix4()
   const q = new Quaternion()
   const color = new Color()
@@ -131,6 +142,25 @@ function buildGroup(s: Shared, cells: readonly TerpeneCell[]): Group {
   return group
 }
 
+const ringPlace = new Vector3()
+const ringTurn = new Quaternion()
+const ringScale = new Vector3()
+const ringMatrix = new Matrix4()
+const towardsCamera = new Vector3()
+
+/** Rings that now stand in front of the smells shrink away. */
+function openCage({ rings, cells }: Cage, yaw: number, camera: PerspectiveCamera): void {
+  towardsCamera.copy(camera.position).normalize().applyAxisAngle(UP, -yaw)
+  cells.forEach((cell, i) => {
+    ringPlace.set(...cell.direction)
+    const size = Math.max(0.001, ringSize(ringPlace.dot(towardsCamera)))
+    ringTurn.setFromUnitVectors(FORWARD, ringPlace)
+    ringPlace.multiplyScalar(1 + cell.length)
+    rings.setMatrixAt(i, ringMatrix.compose(ringPlace, ringTurn, ringScale.setScalar(cell.width * size)))
+  })
+  rings.instanceMatrix.needsUpdate = true
+}
+
 function draw(form: Form): void {
   if (!shared) return
   const ratio = Math.min(window.devicePixelRatio || 1, shared.sharpness)
@@ -157,6 +187,7 @@ function draw(form: Form): void {
   form.camera.position.set(0, 1.95, 8.3).multiplyScalar(Math.max(1, height / width))
   form.camera.lookAt(0, 0, 0)
   form.camera.updateProjectionMatrix()
+  if (form.cage) openCage(form.cage, form.yaw, form.camera)
 
   scene.add(form.group)
   renderer.render(scene, form.camera)
@@ -204,7 +235,13 @@ function schedule(): void {
   if (frame === 0) frame = requestAnimationFrame(tick)
 }
 
-export function mountForm(canvas: HTMLCanvasElement, cells: readonly TerpeneCell[], startYaw: number): FormHandle | null {
+export function mountForm(
+  canvas: HTMLCanvasElement,
+  cells: readonly TerpeneCell[],
+  startYaw: number,
+  /** Lies in the middle instead of the dark gland. Belongs to the form, which disposes of it. */
+  smells: Smells | null = null,
+): FormHandle | null {
   const context = canvas.getContext('2d')
   if (!context) return null
   try {
@@ -213,10 +250,13 @@ export function mountForm(canvas: HTMLCanvasElement, cells: readonly TerpeneCell
     // No WebGL: the caller keeps its text label.
     return null
   }
+  const group = buildGroup(shared, cells, smells?.group ?? shared.core.clone())
+  const rings = group.children.find((child) => child instanceof InstancedMesh)
   const form: Form = {
     canvas,
     context,
-    group: buildGroup(shared, cells),
+    group,
+    cage: smells && rings ? { rings, cells, smells } : null,
     camera: new PerspectiveCamera(25, 1, 1, 60),
     yaw: startYaw,
     visible: false,
@@ -251,6 +291,7 @@ export function mountForm(canvas: HTMLCanvasElement, cells: readonly TerpeneCell
       resize.disconnect()
       forms.delete(form)
       form.group.children.forEach((child) => child instanceof InstancedMesh && child.dispose())
+      smells?.dispose()
       if (forms.size === 0) releaseShared()
     },
   }
