@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { checkOf, checkText, countClaims, countExcerpts, splitSources } from '@/components/history/check'
 import { lineage } from '@/lib/data'
 import type { Source } from '@/lib/types'
-import { firstYear, yearSteps } from '@/lib/years'
+import { crowds, firstYear, STRETCHES, stretchOf, timeLine, yearSteps } from '@/lib/years'
 
 describe('the years on the map', () => {
   it('takes the earliest year a source gives', () => {
@@ -20,6 +20,20 @@ describe('the years on the map', () => {
     expect(years).toEqual([...new Set(years)].sort((a, b) => a - b))
     expect(steps.findIndex(({ year }) => year === null)).toBe(steps.length - 1)
     expect(steps.flatMap(({ ids }) => ids).sort()).toEqual(lineage.nodes.map(({ id }) => id).sort())
+  })
+})
+
+describe('the time line', () => {
+  const steps = yearSteps(lineage.nodes.filter(({ origin }) => origin?.lat != null))
+  it('puts every year in its era, in order, and gives no era an empty stretch', () => {
+    expect([1500, 1960, 1984, 1990, 2007, 2012, null].map(stretchOf)).toEqual([0, 1, 2, 3, 4, 5, 6])
+    const at = timeLine(steps)
+    expect(at).toEqual(at.toSorted((a, b) => a - b))
+    expect(new Set(at).size).toBe(steps.length)
+    expect(new Set(at.map(Math.floor)).size).toBe(STRETCHES.length)
+  })
+  it('finds the places where many strains began', () => {
+    expect(crowds([{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 8, y: 0 }, { id: 'c', x: 16, y: 0 }, { id: 'far', x: 90, y: 0 }], 10)).toEqual([['a', 'b', 'c']])
   })
 })
 

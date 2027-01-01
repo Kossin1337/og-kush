@@ -1,7 +1,6 @@
 import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import countries110 from 'world-atlas/countries-110m.json'
 import land110 from 'world-atlas/land-110m.json'
 import land50 from 'world-atlas/land-50m.json'
 import { MAP_HEIGHT, MAP_WIDTH } from './mapSize'
@@ -60,16 +59,3 @@ export const gridPath = () =>
 
 /** Land outline detailed enough to zoom into a single coast. Large, so it is served once by /history/land.svg. */
 export const detailedLandPath = () => thinPath(outline(land50), 0.25, MAP_HEIGHT)
-
-/** China, Mongolia, the Koreas, Japan and Taiwan: the United Nations region "Eastern Asia", by country number. */
-const EAST_ASIA = new Set(['156', '496', '408', '410', '392', '158'])
-
-/** East Asia as one area, for events that a source places in the region but in no town. */
-export function eastAsia(): { path: string; box: { x: number; y: number; width: number; height: number } } {
-  const topology = countries110 as unknown as Topology<{ countries: GeometryCollection }>
-  const { features } = feature(topology, topology.objects.countries)
-  const area = { type: 'FeatureCollection' as const, features: features.filter(({ id }) => EAST_ASIA.has(String(id))) }
-  const draw = geoPath(projection)
-  const [[x, y], [right, bottom]] = draw.bounds(area)
-  return { path: thinPath(draw(area) ?? '', 0.4, MAP_HEIGHT), box: { x, y, width: right - x, height: bottom - y } }
-}

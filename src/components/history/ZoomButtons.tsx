@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 import styles from './ZoomButtons.module.scss'
 
 interface Props {
-  all: string
+  all: ReactNode
   onZoom: (factor: number) => void
   onAll: () => void
   /** Under the drawing instead of on top of it. */

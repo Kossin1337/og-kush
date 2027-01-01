@@ -20,6 +20,8 @@ interface Options<Scene> {
   open?: (size: Size) => Box
   /** How much empty room may show beside the drawing, in px. */
   slack?: number
+  /** How small the drawing may get, as a part of the scale at which all of it fits. */
+  least?: number
 }
 
 const DRAG_START = 5
@@ -27,7 +29,7 @@ const PAN_STEP = 80
 const SLACK = 60
 
 /** Pan and zoom by mouse, touch, trackpad and keyboard, for a drawing inside a fixed box. */
-export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, follow = false, home, open = whole, slack = SLACK }: Options<Scene>) {
+export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, follow = false, home, open = whole, slack = SLACK, least = 0.96 }: Options<Scene>) {
   const box = useRef<HTMLDivElement>(null)
   const measured = useSize(box)
   const size = measured ?? assumed
@@ -54,7 +56,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   useEffect(() => () => running.current?.stop(), [])
 
   const free = open(size)
-  const minK = Math.min(free.width / content.width, free.height / content.height) * 0.96
+  const minK = Math.min(free.width / content.width, free.height / content.height) * least
 
   /** Keeps the drawing from being lost outside the box. */
   const hold = useCallback(
@@ -111,6 +113,17 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
     byHand.current = false
     flyTo(home(size, scene as Scene))
   })
+
+  /** Flies to a part of the drawing that the reader asked for, and tells where the flight ends. */
+  const show = useCallback(
+    (next: View) => {
+      setEngaged(true)
+      byHand.current = true
+      flyTo(next)
+      return hold(next)
+    },
+    [flyTo, hold],
+  )
 
   const zoomBy = useCallback(
     (factor: number) => {
@@ -212,6 +225,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
     view,
     minK,
     flyTo,
+    show,
     zoomBy,
     showAll,
     touchAction: engaged ? 'none' : 'pan-y',

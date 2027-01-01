@@ -1,23 +1,44 @@
 @use '../../styles/tokens' as *;
 
+/* On the line of the years where there is room for it, otherwise above that line. On a small window a strain's card takes their place. */
 .over {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 6.75rem;
   left: var(--gutter);
-  z-index: 1;
+  z-index: 3;
+
+  &[data-right] {
+    right: 0.75rem;
+    bottom: 11rem;
+    left: auto;
+    flex-direction: column;
+    align-items: flex-end;
+  }
 
   @media (width < $bp-lg) {
-    /* The running year has this corner: the buttons stand under the drawing. */
-    &[data-right] {
-      top: calc(100% + 1rem);
-      bottom: auto;
+    &:not([data-right]) {
+      display: none;
+    }
+
+    /* A short word fits above the line of the years. */
+    span {
+      display: none;
+    }
+  }
+
+  b {
+    font-weight: inherit;
+
+    @include from($bp-lg) {
+      display: none;
     }
   }
 
   @include from($bp-lg) {
     &[data-right] {
       right: var(--gutter);
-      left: auto;
+      bottom: 1.65rem;
+      flex-direction: row;
     }
   }
 }
@@ -29,6 +50,10 @@
 
 .over,
 .below {
+  @media (scripting: none) {
+    visibility: hidden;
+  }
+
   display: flex;
   gap: 0.35rem;
 

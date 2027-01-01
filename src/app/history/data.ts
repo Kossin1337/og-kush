@@ -58,7 +58,6 @@ const onMap = (items: { id: string; at: { lat: number | null; lon: number | null
     return position ? [{ id, x: position[0], y: position[1] }] : []
   })
 export const points = onMap(lineage.nodes.map(({ id, origin }) => ({ id, at: origin })))
-export const places = onMap(timeline.map(({ id, place }) => ({ id, at: place })))
 
 export type StrainQuery = Promise<{ strain?: string | string[] }>
 

@@ -1,0 +1,131 @@
+@use '../../styles/tokens' as *;
+
+/* A sheet from the right edge, on a phone from below. */
+.sheet {
+  width: min(40rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem 0 0 1.75rem;
+  background: $trichome;
+  color: $leaf;
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgba($leaf, 0.45);
+  }
+
+  &[open] {
+    animation: from-side 0.5s $ease;
+  }
+
+  @media (width < 48rem) {
+    width: 100vw;
+    height: 86dvh;
+    margin: auto 0 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+
+    &[open] {
+      animation-name: from-below;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@keyframes from-side {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes from-below {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.inside {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  header {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    justify-content: space-between;
+    padding: 1.5rem clamp(1.25rem, 4vw, 2.25rem) 1rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  header button {
+    @include pill;
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+  }
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 clamp(1.25rem, 4vw, 2.25rem) 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  > p {
+    margin: 0;
+  }
+
+  article {
+    margin-top: 1rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+    border-radius: 1.75rem;
+    background: $mist;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+.facts {
+  font-weight: 650;
+
+  span {
+    display: block;
+    font-weight: 400;
+  }
+}
+
+.proof {
+  font-weight: 650;
+}

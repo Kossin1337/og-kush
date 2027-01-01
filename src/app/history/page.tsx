@@ -3,21 +3,19 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Bloom from '@/components/history/Bloom'
 import Entries from '@/components/history/Entries'
-import Journey from '@/components/history/Journey'
+import GlobeStory from '@/components/history/GlobeStory'
 import Meaning from '@/components/history/Meaning'
 import { strainHref } from '@/components/history/strainHref'
 import { shortName } from '@/lib/genealogy'
-import { eastAsia } from '@/lib/worldMap'
-import { claims, eras, places, points, slim, type StrainQuery } from './data'
+import { claims, eras, points, slim, type StrainQuery } from './data'
+import { crosses, globe } from './globe'
 import styles from './page.module.scss'
 
 export const metadata: Metadata = {
   title: 'Strain history',
-  description: 'How cannabis travelled from its first farmers to today’s strains, told era by era on a moving world map, with sources.',
+  description: 'How cannabis travelled from its first farmers to today’s strains, told era by era around a turning globe, with the crossings that made them and the sources.',
   alternates: { canonical: '/history' },
 }
-
-const { box: region } = eastAsia()
 
 /** Strains the story has just told about, to go on with. */
 const GO_ON = ['thai', 'skunk-1', 'chemdog', 'og-kush', 'girl-scout-cookies', 'runtz']
@@ -30,15 +28,15 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
   const entries = <Entries lineage={slim} located={points.length} />
   return (
     <>
-      <Journey eras={eras} lineage={slim} points={points} places={places} region={region}>
-        <h1>
+      <GlobeStory eras={eras} globe={globe} crosses={crosses}>
+        <h1 data-measure="">
           <span>Where strains</span> <span>come from</span>
         </h1>
         <div>
-          <p>Scroll to follow the plant from its first farmers to today, or go straight to a strain.</p>
+          <p data-measure="">Each bloom stands where sources say a strain began. Scroll to watch them travel, meet and cross.</p>
           {entries}
         </div>
-      </Journey>
+      </GlobeStory>
 
       <section className={styles.on} aria-labelledby="on-title">
         <h2 id="on-title">Now pick a strain</h2>
@@ -56,7 +54,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
         <div className={styles.fine}>
           <p className={styles.count}>
             For {claims.all.opened} of the {claims.all.total} events, origin stories and family links told here, we opened a source
-            and read it. The others are marked.
+            and read it. The others are marked. On the globe, a seed without a bloom is a strain we have no terpene data for.
           </p>
           <Meaning of="events" />
           <p>

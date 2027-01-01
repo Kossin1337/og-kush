@@ -5,6 +5,8 @@ import styles from './StrainPicker.module.scss'
 
 interface Props {
   label: string
+  /** The label is for screen readers only. */
+  quiet?: boolean
   nodes: SlimNode[]
   value: string | null
   onChange: (id: string) => void
@@ -17,7 +19,7 @@ const GROUPS = [
   { kind: 'cultivar', group: 'Bred strains', note: undefined },
 ] as const
 
-export default function StrainPicker({ label, nodes, value, onChange, page }: Props) {
+export default function StrainPicker({ label, quiet, nodes, value, onChange, page }: Props) {
   const choices = useMemo(
     () =>
       GROUPS.flatMap(({ kind, group, note }) =>
@@ -31,7 +33,7 @@ export default function StrainPicker({ label, nodes, value, onChange, page }: Pr
   return (
     // Without JavaScript the form still works: it loads the same page with ?strain=...
     <form className={styles.picker} action={`/history/${page}`} onSubmit={(event) => event.preventDefault()}>
-      <StrainField label={label} name="strain" choices={choices} value={value} onPick={onChange} />
+      <StrainField label={label} quiet={quiet} name="strain" choices={choices} value={value} onPick={onChange} />
       <noscript>
         <button type="submit">Show</button>
       </noscript>

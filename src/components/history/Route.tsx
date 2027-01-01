@@ -10,8 +10,8 @@ interface Props {
   from: { x: number; y: number }
   to: { x: number; y: number }
   confidence: Confidence
-  /** `web` is the thin net of crosses in the background, `lead` a route the story is about, `night` one of many on the dark map. */
-  tone?: 'lead' | 'web' | 'night'
+  /** `lead` is a route the story is about, `night` one of many on the dark map. */
+  tone?: 'lead' | 'night'
   /** Seconds before the line starts to grow, or null to show it whole. */
   delay: number | null
   /** No source for it has been opened yet. */
@@ -31,13 +31,13 @@ export default function Route({ from, to, confidence, tone = 'lead', delay, fain
 
   useEffect(() => {
     if (delay === null) return drawn.set(1)
-    const run = animate(drawn, 1, { duration: tone === 'web' ? 1.7 : 1.3, delay, ease: [0.4, 0, 0.2, 1] })
+    const run = animate(drawn, 1, { duration: 1.3, delay, ease: [0.4, 0, 0.2, 1] })
     return () => run.stop()
-  }, [delay, drawn, tone])
+  }, [delay, drawn])
 
   return (
-    <g className={tone === 'web' ? styles.web : styles.route} data-tone={tone} data-disputed={confidence === 'disputed' || undefined} data-faint={faint || undefined}>
-      {tone !== 'web' && <motion.path className={styles.casing} d={d} />}
+    <g className={styles.route} data-tone={tone} data-disputed={confidence === 'disputed' || undefined} data-faint={faint || undefined}>
+      <motion.path className={styles.casing} d={d} />
       <motion.path className={styles.line} d={d} />
       {delay !== null && (
         <motion.g transform={tip} style={{ opacity: tipOpacity }}>
