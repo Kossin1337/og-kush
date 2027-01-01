@@ -878,6 +878,8 @@ export function createEngine(options: EngineOptions): Engine | null {
     await document.fonts.ready
     if (disposed || resources !== mine) return
     writeLabels(mine.labelSheet)
+    // A megabyte more is not ours to spend when the visitor saves data.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
     const big = await loadBitmap(`/galaxy/blooms-${large}.webp`, abort.signal)
     // Uploading the large sheet takes a moment, so it waits for the opening to end.
     while (!disposed && !settled()) await new Promise((next) => setTimeout(next, 200))

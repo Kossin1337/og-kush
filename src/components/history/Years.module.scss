@@ -15,6 +15,12 @@
     > :last-child {
       grid-column: 1 / -1;
     }
+
+    // Five lines of names are no taller than the year, so the play button never moves away from a finger.
+    .names {
+      padding: 0;
+      font-size: 0.9rem;
+    }
   }
 
   p {
@@ -32,6 +38,10 @@
   font-variation-settings: 'SOFT' 100;
   letter-spacing: -0.045em;
   line-height: 0.9;
+
+  &:not([data-words]) {
+    min-width: 2.15em;
+  }
 
   &[data-words] {
     font-size: clamp(2.1rem, 9vw, 2.75rem);
