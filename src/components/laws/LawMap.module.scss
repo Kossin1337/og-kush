@@ -68,18 +68,32 @@
   left: 0;
   z-index: 2;
   margin: 0;
-  padding: 0.5rem 1rem;
-  border-radius: 99rem;
-  background: $trichome;
-  color: $leaf;
+  width: 19rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--color);
+  box-shadow: 0 1rem 2.5rem rgb(3 10 25 / 0.45);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.35;
   pointer-events: none;
-  transform: translate(clamp(1rem, calc(var(--x) - 50%), calc(100vw - 100% - 1rem)), calc(var(--y) - 3.6rem));
+  transform: translate(clamp(1rem, calc(var(--x) + 1.4rem), calc(100vw - 100% - 1rem)), clamp(5.5rem, calc(var(--y) - 50%), calc(100svh - 100% - 7rem)));
+
+  /* Left of the pointer where the right side is full. */
+  &[data-left] {
+    transform: translate(calc(var(--x) - 100% - 1.4rem), clamp(5.5rem, calc(var(--y) - 50%), calc(100svh - 100% - 7rem)));
+  }
 
   strong {
-    margin-right: 0.35rem;
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.35rem;
   }
 }
 
@@ -311,9 +325,8 @@
 
   p {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
-    align-items: baseline;
+    gap: 0 1.5rem;
+    align-items: end;
     justify-content: end;
     margin: 0;
     font-size: 1.15rem;
@@ -326,11 +339,14 @@
     font-size: clamp(3.5rem, 8vw, 7.5rem);
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
+    font-variant-numeric: tabular-nums;
+    order: 1;
     line-height: 0.9;
   }
 
+  /* The year keeps its place, and the names end beside it. */
   span {
-    max-width: 34rem;
+    max-width: min(26rem, 46vw);
   }
 
   > div {

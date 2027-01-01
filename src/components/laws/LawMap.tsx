@@ -195,6 +195,7 @@ export default function LawMap({ places, checked }: Props) {
 
   const current = selected ? byId.get(selected) : undefined
   const hint = pointed && byId.get(pointed.id)
+  const hintLook = hint && (mode === 'patients' ? MEDICAL[hint.medical] : STATUS[hint.status])
   const legend = mode === 'adults' ? STATUSES.map((id) => ({ id, ...STATUS[id], count: countries.filter(({ status }) => status === id).length })) : MEDICALS.map((id) => ({ id, ...MEDICAL[id], count: countries.filter(({ medical }) => medical === id).length }))
   const now = years[year]
   const soFar = years.slice(0, year + 1).flatMap(({ places: list }) => list)
@@ -219,9 +220,13 @@ export default function LawMap({ places, checked }: Props) {
         {/* eslint-disable-next-line @next/next/no-img-element -- the same map as a drawing, until the canvas takes over */}
         <img src="/laws/world.svg" alt="World map. The list under it has the law of every country." className={styles.poster} data-gone={outline ? '' : undefined} draggable={false} />
         <canvas ref={canvas} aria-hidden data-pointing={pointed ? '' : undefined} />
-        {hint && pointed && (
-          <p className={styles.hint} style={{ '--x': `${pointed.x}px`, '--y': `${pointed.y}px` } as CSSProperties}>
-            <strong>{hint.name}</strong> {mode === 'patients' ? MEDICAL[hint.medical].label : STATUS[hint.status].label}
+        {hint && pointed && hintLook && (
+          <p
+            className={styles.hint}
+            data-left={pointed.x > size.width - 360 || undefined}
+            style={{ '--x': `${pointed.x}px`, '--y': `${pointed.y}px`, '--color': hintLook.color, '--ink': hintLook.ink } as CSSProperties}
+          >
+            <strong>{hint.name}</strong> <b>{hintLook.label}</b> {mode === 'patients' ? hintLook.means : hint.summary}
           </p>
         )}
       </div>
