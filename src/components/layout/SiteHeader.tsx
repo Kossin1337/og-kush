@@ -14,6 +14,7 @@ const NAV = [
   { href: '/strains', label: 'Strains', field: fieldOf(terpeneColor('myrcene')) },
   { href: '/terpenes', label: 'Terpenes', field: fieldOf(terpeneColor('limonene')) },
   { href: '/history', label: 'History', field: fieldOf(terpeneColor('beta-caryophyllene')) },
+  { href: '/laws', label: 'Laws', field: fieldOf(terpeneColor('alpha-pinene')) },
   { href: '/research', label: 'Research', field: fieldOf(terpeneColor('linalool')) },
   { href: '/learn', label: 'Guides', field: fieldOf(terpeneColor('terpinolene')) },
 ]

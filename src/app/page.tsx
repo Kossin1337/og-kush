@@ -3,6 +3,8 @@ import GalaxyTeaser from '@/components/galaxy/GalaxyTeaser'
 import Crowd from '@/components/home/Crowd'
 import Heap from '@/components/home/Heap'
 import Hero from '@/components/home/Hero'
+import KitTeaser from '@/components/home/KitTeaser'
+import LawTeaser from '@/components/home/LawTeaser'
 import Nose, { type Smell } from '@/components/home/Nose'
 import Tray from '@/components/home/Tray'
 import { noseData } from '@/components/home/noseData'
@@ -59,9 +61,13 @@ export default function Home() {
 
       <Nose smells={smells} compared={nose.compared} />
 
+      <KitTeaser />
+
       <Planet data={planet} />
 
       <Crowd trials={trials} featured={TOLD} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} />
+
+      <LawTeaser />
 
       <Heap strains={strains.map(({ id, name }) => ({ id, name }))} />
     </>

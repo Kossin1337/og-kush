@@ -18,7 +18,7 @@
     "topics": [
       "inflammation"
     ],
-    "plain": "Beta-caryophyllene switched on one of the body’s two cannabinoid receptors, the one that does not make people high. In mice it calmed inflammation."
+    "plain": "Beta-caryophyllene switched on a cannabinoid receptor that does not make people high, and calmed inflammation in mice. Later lab studies found only a weak link to it, or hardly any."
   },
   {
     "id": "klauke-2014-bcp-pain",
@@ -1055,15 +1055,22 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "In rats with an inflamed knee, myrcene injected near the joint (1 and 5 mg/kg) reduced pain and inflammation through cannabinoid receptors. Adding a low dose of CBD worked no better than myrcene alone.",
-    "limitations": "Male rats only, 6-8 per group, and only one CBD dose was tried. Repeated dosing did not change joint damage or inflammatory cytokines. Dosing at the joint is nothing like inhaling cannabis.",
+    "finding": "In rats with an inflamed knee, myrcene injected near the joint (1 and 5 mg/kg) reduced pain and inflammation through cannabinoid receptors. Repeated doses changed neither joint damage nor inflammatory signals (cytokines). Adding a low dose of CBD worked no better than myrcene alone.",
+    "limitations": "Male rats only, 6-8 per group, and only one CBD dose was tried. Dosing at the joint is nothing like inhaling cannabis.",
     "verification": "full-text",
     "topics": [
       "pain",
       "inflammation",
       "entourage"
     ],
-    "plain": "Myrcene injected near an inflamed knee eased pain in rats. Adding CBD worked no better."
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "mixed",
+        "about": "inflamed knees"
+      }
+    ],
+    "plain": "Myrcene injected near an inflamed knee eased pain in rats, but repeated doses changed neither the joint damage nor signals of inflammation. Adding CBD worked no better."
   },
   {
     "id": "alayoubi-2025-myrcene-neuropathic",
@@ -1478,7 +1485,7 @@
       "genetics",
       "chemistry"
     ],
-    "plain": "Genetic markers pointed to two species of cannabis, sativa and indica."
+    "plain": "Genetic markers pointed to two species of cannabis, sativa and indica. Later studies of strains on sale found no consistent split."
   },
   {
     "id": "oswald-2021-vsc-skunk",
@@ -1997,6 +2004,12 @@
         "about": "psychotic disorders",
         "participants": null,
         "certainty": "low"
+      },
+      {
+        "topic": "depression",
+        "result": "measured",
+        "about": "a search for trials",
+        "participants": null
       }
     ],
     "unreadErratum": {
@@ -2140,6 +2153,14 @@
     "topics": [
       "cannabis-medicine",
       "anxiety"
+    ],
+    "outcomes": [
+      {
+        "topic": "anxiety",
+        "result": "null",
+        "about": "PTSD",
+        "participants": 80
+      }
     ],
     "plain": "Smoked cannabis did not beat placebo for veterans with PTSD. Every group got better."
   },
@@ -2408,7 +2429,21 @@
       "cannabis-harms",
       "memory"
     ],
-    "plain": "People who kept using cannabis, above all from their teens, did worse on mental tests by the age of 38."
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "safety",
+        "about": "test scores",
+        "participants": 1037
+      },
+      {
+        "topic": "teenagers",
+        "result": "safety",
+        "about": "test scores",
+        "participants": 1037
+      }
+    ],
+    "plain": "People who kept using cannabis, above all from their teens, did worse on mental tests by the age of 38. Critics say that social background explains it."
   },
   {
     "id": "jackson-2016-twins-iq",
@@ -2421,12 +2456,26 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26787878/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "In two groups of teenage twins (789 and 2,277), cannabis users lost ground on tests of acquired knowledge, but no more than their twin who did not use it. There was no dose-response link. Family background may explain the difference.",
+    "finding": "In two groups of teenage twins (789 and 2,277, together 3,066), cannabis users lost ground on tests of acquired knowledge, but no more than their twin who did not use it. There was no dose-response link. Family background may explain the difference.",
     "limitations": "May have been too small to detect a minor effect, and heavy users may have dropped out. Does not show that heavy teenage use is safe.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
       "memory"
+    ],
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "mixed",
+        "about": "test scores",
+        "participants": 3066
+      },
+      {
+        "topic": "teenagers",
+        "result": "mixed",
+        "about": "test scores",
+        "participants": 3066
+      }
     ],
     "plain": "Teenage twins who used cannabis lost ground on tests, but no more than their twin who did not."
   },
@@ -2516,14 +2565,14 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In nine observational studies of 49,411 people, driving soon after using cannabis went with about twice the odds of a crash (1.92). The link was clear for fatal crashes but not for non-fatal ones.",
-    "limitations": "Studies disagreed strongly, and most did not fully account for other differences between drivers. It could not test whether more THC meant more risk. Other authors later reported errors in this analysis; their updated pooling of 21 studies gave a lower figure, 1.36, corrected to 1.32 in 2018.",
+    "finding": "SAFETY. In nine observational studies of 49,411 people, driving soon after using cannabis went with about twice the odds of a crash (1.92). Other authors later reported errors in this analysis. Their own pooling gave 1.36, corrected to 1.32 in 2018. In this review the link was clear for fatal crashes but not for non-fatal ones.",
+    "limitations": "Studies disagreed strongly, and most did not fully account for other differences between drivers. It could not test whether more THC meant more risk. The lower figure comes from 21 studies (Rogeberg 2016).",
     "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "driving"
     ],
-    "plain": "Driving soon after using cannabis went with about twice the odds of a crash."
+    "plain": "Driving soon after using cannabis went with more crashes. This review said about twice the odds. Other authors found errors in it and put the odds about a third higher."
   },
   {
     "id": "lo-2025-pregnancy",
@@ -2765,7 +2814,7 @@
     "terpenes": [
       "beta-caryophyllene"
     ],
-    "finding": "NULL RESULT. In 66 people with Helicobacter pylori, 126 mg a day of beta-caryophyllene for eight weeks did not clear the infection. In the group taking it, nausea, stomach pain and one inflammatory marker (IL-1β) improved.",
+    "finding": "NULL RESULT. In 66 people with Helicobacter pylori, 33 of them on placebo, 126 mg a day of beta-caryophyllene for eight weeks did not clear the infection. In the group taking it, nausea, stomach pain and one inflammatory marker (IL-1β) improved.",
     "limitations": "Small. It is not clear whether the gains were larger than with placebo. They are secondary results and need repeating. An oral supplement, not cannabis.",
     "checkNote": "We read the abstract. It does not say clearly how the gains compare with placebo.",
     "verification": "abstract",
@@ -2905,6 +2954,14 @@
       "anxiety",
       "aroma"
     ],
+    "outcomes": [
+      {
+        "topic": "anxiety",
+        "result": "mixed",
+        "about": "a stress hormone",
+        "participants": 24
+      }
+    ],
     "plain": "Breathing linalool lowered a stress hormone. Its two mirror forms moved heart rate in opposite directions."
   },
   {
@@ -2934,6 +2991,12 @@
         "result": "null",
         "about": "markers in the blood",
         "participants": null
+      },
+      {
+        "topic": "pain",
+        "result": "effect",
+        "about": "irritable bowel symptoms",
+        "participants": 56
       }
     ],
     "plain": "Half of people with irritable bowel syndrome felt better on capsules of ginger with some geraniol, against one in six on placebo."
@@ -2981,7 +3044,7 @@
     "topics": [
       "safety"
     ],
-    "plain": "Three boys grew breast tissue while using products with lavender or tea tree oil. It went away afterwards."
+    "plain": "Three boys grew breast tissue while using products with lavender or tea tree oil. It went away afterwards. A later review found little to no evidence that lavender was the cause."
   },
   {
     "id": "juergens-2003-cineole-asthma",
@@ -2996,11 +3059,19 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "In 32 people with asthma who depended on steroid tablets, 600 mg of eucalyptol a day for 12 weeks allowed a 36% cut in the steroid dose, against 7% with placebo.",
+    "finding": "In 32 people with asthma who depended on steroid tablets, 600 mg of eucalyptol a day for 12 weeks allowed a 36% cut in the steroid dose, against 7% with placebo. 12 of 16 could take less, against 4 of 16.",
     "limitations": "Small. Not cannabis. No reason to change asthma medicine without a doctor.",
     "verification": "abstract",
     "topics": [
       "inflammation"
+    ],
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "steroid tablets in asthma",
+        "participants": 32
+      }
     ],
     "plain": "People with severe asthma could cut their steroid tablets by a third with eucalyptol, and hardly with placebo."
   },
@@ -3023,6 +3094,14 @@
     "verification": "full-text",
     "topics": [
       "inflammation"
+    ],
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "flare-ups of COPD",
+        "participants": 242
+      }
     ],
     "plain": "People with the lung disease COPD had fewer flare-ups in winter with eucalyptol than with placebo."
   },
@@ -3246,15 +3325,15 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Pooling 21 observational studies, driving after using cannabis went with a small to moderate rise in the odds of a crash: 1.36 (range 1.15 to 1.61).",
-    "limitations": "Observational, so other differences between drivers may explain part of the link. Results varied by study type. A 2018 correction (10.1111/add.14140) lowered the figure to 1.32 (range 1.09 to 1.59).",
+    "finding": "SAFETY. Pooling 21 observational studies, driving after using cannabis went with a small to moderate rise in the odds of a crash: 1.36 (range 1.15 to 1.61). A correction in 2018 lowered it to 1.32 (range 1.09 to 1.59).",
+    "limitations": "Observational, so other differences between drivers may explain part of the link. Results varied by study type. The correction of 2018 is 10.1111/add.14140.",
     "checkNote": "We saw the 2018 correction only in a search excerpt.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms",
       "driving"
     ],
-    "plain": "Driving after using cannabis went with a small to moderate rise in the odds of a crash."
+    "plain": "Driving after using cannabis went with a small to moderate rise in the odds of a crash, about a third higher after a correction in 2018."
   },
   {
     "id": "schepetkin-2022-farnesene-neutrophils",
@@ -3408,7 +3487,7 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33623076/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial of 21 people whose brain cancer had come back, all on chemotherapy, a third in both the nabiximols and the placebo group had no growth of the tumour at 6 months. After a year, 83% were alive with nabiximols and 44% with placebo (p = 0.042).",
+    "finding": "In a trial of 21 people whose brain cancer had come back, all on chemotherapy, 12 got nabiximols and 9 placebo. A third in both the nabiximols and the placebo group had no growth of the tumour at 6 months. After a year, 83% were alive with nabiximols and 44% with placebo (p = 0.042).",
     "plain": "More people with a returning brain tumour were alive after a year with a THC and CBD spray than with placebo. The trial was far too small to show that the spray was the reason.",
     "limitations": "Built to test safety, and far too small to show that the spray prolongs life. Two people on placebo died within the first 40 days. A larger trial, ARISTOCRAT, was designed to test survival. Our search found no results from it yet. Vomiting, dizziness, tiredness, nausea and headache were the most common side effects. The abstract does not say how many people had them.",
     "interests": "Three of the authors worked for the maker and hold share options.",
@@ -3544,6 +3623,14 @@
       "cannabis-harms",
       "safety"
     ],
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "safety",
+        "about": "survival on immunotherapy",
+        "participants": 106
+      }
+    ],
     "plain": "In one centre’s records, people on immunotherapy who used cannabis or a THC medicine died sooner. That does not show that cannabis was the cause."
   },
   {
@@ -3564,6 +3651,14 @@
       "cannabis-harms",
       "safety"
     ],
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "null",
+        "about": "survival on immunotherapy",
+        "participants": 684
+      }
+    ],
     "plain": "In four immunotherapy trials, patients who took cannabinoids did not clearly do better or worse than the rest."
   },
   {
@@ -3583,6 +3678,14 @@
     "topics": [
       "safety",
       "cannabis-medicine"
+    ],
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "null",
+        "about": "levels of two cancer drugs",
+        "participants": 24
+      }
     ],
     "plain": "In a small study, cannabis tea did not clearly change the blood levels of two cancer drugs."
   },

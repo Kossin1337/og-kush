@@ -19,6 +19,10 @@ export interface TopicStudy {
   id: string
   /** What this paper adds to this question, with its most important limit. */
   text: string
+  /** It counted something close to the topic, which its outcome in the data names. Listed on its own, never drawn as a result. */
+  beside?: true
+  /** The paper also tested cannabinoids, but what we tell here came from the terpene alone. */
+  alone?: true
 }
 
 export interface TopicPage {
@@ -119,6 +123,26 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'worth-2009-cineole-copd': { count: 242, of: 'people' },
   'zhang-2015-cannabis-lung-cancer': { count: 5144, of: 'people' },
 }
+
+/**
+ * How many of the people a topic page draws got placebo, or no cannabis. They become thin outlines. Null: a comparison
+ * group of a size we could not find out, so nobody may look treated. Trials in which everyone took everything in turn have
+ * none. Every number stands in the paper's entry, where needed as the rest: 106 people, of whom 28 used cannabis.
+ */
+export const UNTREATED: Record<string, { count: number; rest?: number } | null> = {
+  'shim-2019-bcp-hpylori': { count: 33 },
+  'twelves-2021-nabiximols-glioblastoma': { count: 9 },
+  'hadid-2024-immunotherapy': { count: 78, rest: 28 },
+  'coschi-2025-immunotherapy': { count: 619, rest: 65 },
+  'bonn-miller-2021-ptsd': null,
+  'donelli-2019-lavender-meta': null,
+  'filippini-2022-cochrane-ms': null,
+  'han-2024-cbd-anxiety': null,
+  'wang-2017-borneol-analgesia': null,
+}
+
+/** Drawn with users and non-users alike, because the entry does not say how many used cannabis. The page says so. */
+export const USERS_UNKNOWN = ['jackson-2016-twins-iq', 'meier-2012-iq', 'zhang-2015-cannabis-lung-cancer']
 
 /** Counts that are two groups of the same paper added up, such as patients and the people they were compared with. */
 export const ADDED_UP: Record<string, number[]> = {
@@ -241,6 +265,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'ricci-2022-geraniol-ibs',
+        beside: true,
         text: 'More people with irritable bowel syndrome responded to capsules of ginger with some geraniol than to placebo. Nobody can say which part worked.',
       },
       {
@@ -264,6 +289,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'klauke-2014-bcp-pain', text: 'Beta-caryophyllene by mouth eased inflammatory and nerve pain in mice.' },
       {
         id: 'mcdougall-2022-myrcene-arthritis',
+        alone: true,
         text: 'Myrcene injected near an inflamed knee eased pain in rats. Adding CBD worked no better.',
       },
       {
@@ -326,6 +352,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'hoferl-2006-linalool-stress',
+        beside: true,
         text: 'Inhaled linalool lowered a stress hormone. Its two mirror forms pulled heart rate in opposite directions, and nobody was asked how anxious they felt.',
       },
       {
@@ -375,6 +402,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
     ],
     people: [
+      { id: 'wilson-2026-mental-health', text: 'This review of 54 trials on mental health and addiction found none on depression.' },
       {
         id: 'gilman-2022-card-trial',
         text: 'Depression did not improve in people who got a medical cannabis card, compared with people who had to wait.',
@@ -642,7 +670,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'asbridge-2012-collision',
-        text: 'Driving soon after use went with about twice the odds of a crash. Other authors later reported errors in this analysis and got a lower figure.',
+        text: 'Driving soon after use went with about twice the odds of a crash, a figure that other authors later corrected to about a third higher. They had found errors in this analysis.',
       },
       {
         id: 'rogeberg-2016-crash-risk',
@@ -958,7 +986,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['fernandes-2007-humulene', 'gertsch-2008-bcp-cb2', 'mcdougall-2022-myrcene-arthritis'],
       },
       {
-        text: 'In people, eucalyptol helped in two lung diseases. Those trials did not involve cannabis.',
+        text: 'In people, eucalyptol meant fewer flare-ups of COPD and fewer steroid tablets in severe asthma. Neither counts inflammation itself, and nobody got cannabis.',
         cites: ['worth-2009-cineole-copd', 'juergens-2003-cineole-asthma'],
       },
     ],
@@ -973,10 +1001,12 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'worth-2009-cineole-copd',
+        beside: true,
         text: 'Eucalyptol on top of normal treatment meant fewer flare-ups of COPD, in 28.2% of people against 45.5%. The abstract says that lung function improved as part of a combined measure. On its own it did not differ significantly.',
       },
       {
         id: 'juergens-2003-cineole-asthma',
+        beside: true,
         text: 'People with severe asthma could cut their steroid tablets by 36% with eucalyptol, against 7% with placebo. It was a small trial.',
       },
     ],
@@ -987,7 +1017,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'surendran-2021-myrcene-review',
         text: 'A review of myrcene found anti-inflammatory effects in animals and cells, but human evidence is lacking.',
       },
-      { id: 'mcdougall-2022-myrcene-arthritis', text: 'Myrcene reduced inflammation in the knees of rats. Repeated doses did not change the joint damage.' },
+      { id: 'mcdougall-2022-myrcene-arthritis', alone: true, text: 'Myrcene reduced inflammation in the knees of rats, but repeated doses changed neither the joint damage nor the signals of inflammation (cytokines).' },
       { id: 'gertsch-2008-bcp-cb2', text: 'Beta-caryophyllene worked through the CB2 receptor. Later studies found only a weak link to it.' },
       { id: 'schepetkin-2022-farnesene-neutrophils', text: 'Farnesene made human immune cells react less in the lab.' },
       {

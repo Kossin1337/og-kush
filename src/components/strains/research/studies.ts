@@ -1,3 +1,5 @@
+import { CROWDS, markedIn } from '@/components/research/crowds'
+import { TOGETHER } from '@/components/research/crowds'
 import { shortCite } from '@/components/research/paperInfo'
 import { type Finding, findingsFor, humanReach, type HumanReach, outcomeLabel, type Outcome } from '@/components/terpenes/findings'
 import { EVIDENCE_LABEL, papers, terpenes } from '@/lib/data'
@@ -16,6 +18,7 @@ import type { Paper } from '@/lib/types'
 export const MORE_COUNTS: Record<string, number> = {
   'alizadeh-2022-bcp-food-addiction': 52,
   'audrain-2014-oxidized-terpenes-allergy': 4731,
+  'hagvall-2018-oxidized-geraniol': 1476,
   'hawkins-2020-lavender-endocrine': 11,
   'ikei-2016-pinene-hrv': 13,
   'okey-2023-indica-sativa-effects': 101,
@@ -69,10 +72,14 @@ export interface Study {
   outcome: Outcome
   /** "No clear effect", with the one question it is about where the paper asked several. */
   verdict: string
+  /** The verdict alone, to count studies that came out the same. */
+  label: string
   faint: boolean
   /** One seed each. Null when the paper does not say how many. */
   count: number | null
   of: 'people' | 'studies'
+  /** How many of them the verdict is about, where the paper says so: 237 of 4,731 reacted. Null when it is about all. */
+  marked: number | null
   /** "52 people". */
   size: string
   mixture: boolean
@@ -106,16 +113,25 @@ const countOf = ({ id }: Paper) => TOOK_PART[id] ?? (MORE_COUNTS[id] ? { count: 
 
 /** Trials cited together add up. Otherwise a review may hold the same people as a report beside it, so the larger counts. */
 function sizeOf(cited: Paper[]): Pick<Study, 'count' | 'of' | 'size'> {
+  const both = TOGETHER[cited.map(({ id }) => id).join()]
   const counts = cited.flatMap((paper) => countOf(paper) ?? [])
   const people = counts.filter(({ of }) => of === 'people').map(({ count }) => count)
   if (people.length > 0) {
     const trials = cited.every(({ evidenceLevel }) => evidenceLevel === 'rct') && people.length === cited.length
     const count = trials ? people.reduce((sum, one) => sum + one, 0) : Math.max(...people)
-    return { count, of: 'people', size: `${count.toLocaleString('en-US')} people${trials && people.length > 1 ? ` in ${people.length} trials` : ''}` }
+    return { count, of: 'people', size: both ?? `${count.toLocaleString('en-US')} people${trials && people.length > 1 ? ` in ${people.length} trials` : ''}` }
   }
   const pooled = counts[0]?.count
   if (pooled) return { count: pooled, of: 'studies', size: `${pooled} pooled studies` }
   return { count: null, of: 'people', size: 'Number of people unknown' }
+}
+
+/** Most people in a patch test do not react. A share is only used where it says how many of them the result is about. */
+function reactedIn(cited: Paper[], terpene: string): Pick<Study, 'marked'> & { size?: string } {
+  const crowd = cited.length === 1 ? CROWDS[cited[0]!.id] : undefined
+  const share = typeof crowd?.share === 'number' ? crowd.share : crowd?.share?.[terpene]
+  if (!crowd?.n || !share) return { marked: null }
+  return { marked: markedIn(crowd, terpene), size: `${share}% of ${crowd.n.toLocaleString('en-US')} ${crowd.who ?? 'people'} ${crowd.did}` }
 }
 
 /** `index` counts from the top of the terpene's page, where every finding has its own anchor. */
@@ -129,8 +145,9 @@ function toStudy({ terpene, finding, index }: { terpene: string; finding: Findin
     href: `/terpenes/${terpene}#finding-${index + 1}`,
     outcome,
     verdict: about ? `${label}: ${about}` : label,
+    label,
     faint: cited.length === 1 && isFaint(cited[0]!),
-    ...(outcome === 'untested' ? { count: 0, of: 'people' as const, size: '' } : sizeOf(cited)),
+    ...(outcome === 'untested' ? { count: 0, of: 'people' as const, size: '', marked: null } : { ...sizeOf(cited), ...reactedIn(cited, terpene) }),
     mixture,
     subject,
     papers: cited.map(toPaper),
@@ -161,7 +178,7 @@ export function researchFor(ids: string[]): { bands: Band[]; papers: Paper[] } {
     const measured = shown.filter(({ outcome }) => outcome === 'measured')
     const warnings = found.filter(({ finding: { subject, outcome } }) => subject !== 'people' && outcome === 'safety').map(toStudy)
     const reach = humanReach(findings)
-    for (const study of people) if (study.outcome === 'untested') study.verdict = reach === 'none' ? 'Not tested in people' : 'Unproven in people'
+    for (const study of people) if (study.outcome === 'untested') study.label = study.verdict = reach === 'none' ? 'Not tested in people' : 'Unproven in people'
     const short = forms.find((terpene) => terpene.short)?.short
     return {
       id,

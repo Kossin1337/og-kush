@@ -179,6 +179,11 @@ export const FEWER: { name: string; paperId: string; cbd: [number] | [number, nu
 
 export const ODDS = { paperId: 'di-forti-2019-psychosis', names: ['Daily use', 'Daily use of strong cannabis'] }
 
+/* ---------- Depression: the trials that exist, and the place where one on depression would be ---------- */
+
+/** Nine across and seven down, without the three by three in the middle, makes 54. */
+export const NO_TRIAL = { paperId: 'wilson-2026-mental-health', trials: 54, across: 9, down: 7, hole: 3 }
+
 /* ---------- Dependence: out of a hundred ---------- */
 
 export const SHARES = {
@@ -262,7 +267,12 @@ export const KNOWN: MedicineGroup[] = [
       {
         name: 'valproate',
         text: 'CBD did not change its level in a way that matters for patients. But in one trial, all 16 children on CBD whose liver values rose also took valproate. Case reports name it too.',
-        paperIds: ['miller-2020-dravet', 'morrison-2019-cbd-epilepsy-medicines', 'ben-menachem-2020-stiripentol-valproate', 'nachnani-2024-interactions'],
+        paperIds: [
+          'miller-2020-dravet',
+          'morrison-2019-cbd-epilepsy-medicines',
+          'ben-menachem-2020-stiripentol-valproate',
+          'nachnani-2024-interactions',
+        ],
         result: 'safety',
       },
     ],

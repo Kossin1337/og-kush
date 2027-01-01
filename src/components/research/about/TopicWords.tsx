@@ -10,12 +10,12 @@ import { inOrder, sideOf } from './world'
 
 const entries = new Map(papers.map((paper) => [paper.id, { ...toLibraryEntry(paper), alone: nobodyCompared(paper) }]))
 
-/** The verdicts on a topic as a small flower head, one seed per paper on people. Violet: no cannabis in it. */
+/** The verdicts on a topic as a small flower head, one seed per paper on people that asked about it. Violet: no cannabis in it. */
 function Head({ topic }: { topic: TopicPage }) {
   const seeds = inOrder(
-    topic.people.flatMap(({ id }) => {
+    topic.people.flatMap(({ id, beside }) => {
       const entry = entries.get(id)
-      if (!entry) return []
+      if (!entry || beside) return []
       const verdict = verdictOn(entry, topic.slug)
       return { id, result: verdict.result, faint: isFaint(verdict) || entry.alone, side: sideOf(entry.substance), count: 0, sheets: false }
     }),

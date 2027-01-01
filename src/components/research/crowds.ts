@@ -18,6 +18,11 @@ export interface Crowd {
   did?: string
 }
 
+/** Findings that rest on a report and a later review of all such reports, by their papers. Every page words it the same. */
+export const TOGETHER: Record<string, string> = {
+  'henley-2007-gynecomastia,hawkins-2020-lavender-endocrine': '3 boys, 11 reported children in all',
+}
+
 const SKIN = { who: 'skin patients', did: 'reacted' }
 
 export const CROWDS: Record<string, Crowd> = {
@@ -55,7 +60,7 @@ export const CROWDS: Record<string, Crowd> = {
   'gilman-2022-card-trial': { n: 186, who: 'adults' },
   'marcotte-2022-driving': { n: 191, who: 'regular users' },
   'arkell-2020-driving': { n: 26 },
-  'florian-2025-cbd-liver': { n: 201, marked: 8, who: 'healthy adults', did: 'had raised liver values' },
+  'florian-2025-cbd-liver': { n: 201, marked: 8, who: 'healthy adults', did: 'of the 151 on CBD had raised liver values' },
   'twelves-2021-nabiximols-glioblastoma': { n: 21 },
   'dujic-2024-cbd-blood-pressure': { n: 70 },
   'jadoon-2017-cbd-blood-pressure': { n: 9, who: 'healthy men' },
@@ -127,8 +132,10 @@ export interface Figure {
 
 function crowdFigure(crowd: Crowd, tone: Tone, terpene?: string): Figure {
   const { n, who = 'people', marked, did } = crowd
-  const each = peoplePerFigure(n ?? 1)
-  const figures = Math.round((n ?? 1) / each)
+  // One figure would read as a study of one person.
+  if (n === null) return { file: SUBJECT_FIGURE.reviews, caption: 'The summary does not say how many people' }
+  const each = peoplePerFigure(n)
+  const figures = Math.round(n / each)
   const red = markedIn(crowd, terpene)
   // Without anybody marked, both light grounds get the same picture.
   const own = { figures, marked: red, tone: tone === 'pale' && red === 0 ? ('dark' as const) : tone }
@@ -136,10 +143,7 @@ function crowdFigure(crowd: Crowd, tone: Tone, terpene?: string): Figure {
   const part = marked ? `${numbers.format(marked)} ${did}` : percent ? `${percent}% ${did}` : ''
   return {
     file: `people-${own.figures}${red ? `-${red}` : ''}-${own.tone}`,
-    caption:
-      n === null
-        ? 'The summary does not say how many people'
-        : [[`${numbers.format(n)} ${who}`, part].filter(Boolean).join(', '), each > 1 && `Each figure is ${numbers.format(each)} people`].filter(Boolean).join('. '),
+    caption: [[`${numbers.format(n)} ${who}`, part].filter(Boolean).join(', '), each > 1 && `Each figure is ${numbers.format(each)} people`].filter(Boolean).join('. '),
     people: own,
   }
 }
@@ -163,7 +167,10 @@ export function figureFor(
   terpene: string,
 ): Figure {
   const crowd = CROWDS[papers[0]?.id ?? '']
-  if (subject === 'people' && crowd) return crowdFigure(crowd, toneOn(terpene, outcome === 'untested' ? 'measured' : outcome), terpene)
+  if (subject === 'people' && crowd) {
+    const figure = crowdFigure(crowd, toneOn(terpene, outcome === 'untested' ? 'measured' : outcome), terpene)
+    return { ...figure, caption: TOGETHER[papers.map(({ id }) => id).join()] ?? figure.caption }
+  }
   return thingFigure(subject, text, papers)
 }
 

@@ -1,0 +1,185 @@
+@use '../../../styles/tokens' as *;
+
+.place {
+  background: $trichome;
+  color: $leaf;
+}
+
+/* The country itself, in the colour of its law, cut out of the page. */
+.top {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(86svh, 58rem);
+  padding: 7rem var(--gutter) clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+  background: var(--color);
+  color: var(--ink);
+
+  > div {
+    position: relative;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    width: min(52vw, 62rem);
+    height: calc(100% - 8rem);
+    overflow: visible;
+    fill: color-mix(in srgb, var(--color) 78%, black);
+    transform: translateY(-48%);
+
+    path:last-child {
+      fill: color-mix(in srgb, var(--color) 62%, white);
+    }
+  }
+
+  @media (max-width: #{$bp-lg - 0.01rem}) {
+    grid-template-rows: 1fr auto;
+    min-height: 0;
+    padding-top: 5.5rem;
+
+    svg {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: 100%;
+      height: min(38svh, 90vw);
+      margin-bottom: 1rem;
+      transform: none;
+    }
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(3.6rem, 11vw, 11rem);
+    line-height: 0.86;
+    overflow-wrap: break-word;
+
+    span {
+      font-size: 0.42em;
+      letter-spacing: -0.015em;
+      line-height: 1;
+
+      &:first-child {
+        display: block;
+        margin-bottom: 0.25em;
+      }
+
+      &:last-child {
+        font-size: 1em;
+      }
+    }
+
+    &[data-long] {
+      font-size: clamp(2.6rem, 7vw, 7rem);
+
+      span:first-child {
+        font-size: 0.6em;
+      }
+    }
+  }
+}
+
+.back {
+  margin: 0 0 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font-weight: 600;
+  }
+}
+
+.verdict {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+}
+
+.summary {
+  max-width: 36rem;
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.body {
+  max-width: 76rem;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter);
+  --column: 19rem;
+}
+
+.federal {
+  margin: 1.5rem 0 0;
+
+  a {
+    color: inherit;
+    font-weight: 600;
+  }
+}
+
+.near {
+  margin: 0;
+  padding: 0 var(--gutter) 1.5rem;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+.neighbours {
+  padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    flex: 1 1 13rem;
+    background: var(--color);
+    color: var(--ink);
+
+    &:first-child {
+      border-radius: 1.5rem 0 0 1.5rem;
+    }
+
+    &:last-child {
+      border-radius: 0 1.5rem 1.5rem 0;
+    }
+
+    &:only-child {
+      border-radius: 1.5rem;
+    }
+  }
+
+  a {
+    display: block;
+    padding: 1.1rem 1.4rem;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover strong {
+      text-decoration: underline;
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}

@@ -230,8 +230,9 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
     return index < 0 ? Infinity : index
   }
   const leadIndex = (row: StrainRow) => (row.terpenes[0] ? leads.indexOf(row.terpenes[0].id) : leads.length)
-  // Some papers do not state how many samples they tested. Those still come before an order without amounts.
-  const results = (row: StrainRow) => row.samples ?? (row.kind === 'measured' ? 0 : -1)
+  // Some papers do not state how many samples they tested. Those still come before an order without amounts, and an order
+  // with a smell on record before one without.
+  const results = (row: StrainRow) => row.samples ?? (row.kind === 'measured' ? 0 : row.described.length > 0 ? -1 : -2)
   const compare: Record<Sort, (a: StrainRow, b: StrainRow) => number> = {
     name: byName,
     lead: (a, b) => leadIndex(a) - leadIndex(b),

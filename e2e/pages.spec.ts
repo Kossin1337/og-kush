@@ -31,6 +31,12 @@ const ROUTES = [
   '/terpenes/myrcene',
   '/history/text',
   '/methodology',
+  '/chemistry',
+  '/laws',
+  '/laws?place=de',
+  '/laws/sg',
+  '/laws/us',
+  '/laws/us-tx',
 ]
 
 for (const route of ROUTES) {

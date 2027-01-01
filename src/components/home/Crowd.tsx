@@ -99,9 +99,18 @@ export default function Crowd({ trials, featured, topics }: Props) {
       const crowd = createCrowd(surface, trials, { number: find('number')[0]!, track: track.current!, scenes: find('scene'), steps: find('step'), all: find('all') })
       let frame = 0
       let visible = false
+      /** Frames in a row that broke off. One must not end the animation, but a picture that always breaks may not run on forever. */
+      let failed = 0
       const draw = (now: number) => {
         frame = 0
-        if (crowd.frame(now) && visible) ask()
+        let moving = true
+        try {
+          moving = crowd.frame(now)
+          failed = 0
+        } catch (error) {
+          if (failed++ === 0) console.error(error)
+        }
+        if (moving && visible && failed < 120) ask()
       }
       const ask = () => {
         frame ||= requestAnimationFrame(draw)
@@ -128,6 +137,11 @@ export default function Crowd({ trials, featured, topics }: Props) {
       window.addEventListener('scroll', ask, { passive: true })
       const sized = new ResizeObserver(resize)
       sized.observe(surface)
+      // A page above that grows moves the trials without a scroll, and they would wait for the next one to gather.
+      const moved = new ResizeObserver(ask)
+      moved.observe(document.body)
+      const reached = new IntersectionObserver(ask)
+      find('all').forEach((box) => reached.observe(box))
       root.addEventListener('pointermove', point)
       root.addEventListener('pointerleave', leave)
       return () => {
@@ -135,6 +149,8 @@ export default function Crowd({ trials, featured, topics }: Props) {
         cancelAnimationFrame(frame)
         seen.disconnect()
         sized.disconnect()
+        moved.disconnect()
+        reached.disconnect()
         window.removeEventListener('scroll', ask)
         root.removeEventListener('pointermove', point)
         root.removeEventListener('pointerleave', leave)

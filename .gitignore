@@ -37,3 +37,4 @@ yarn-error.log*
 # playwright
 /test-results/
 /playwright-report/
+__pycache__/

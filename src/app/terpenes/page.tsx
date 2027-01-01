@@ -42,7 +42,7 @@ export default function TerpenesPage() {
           <h1>Molecules you can smell</h1>
           <p>
             Terpenes make up part of the smell of cannabis. <Link href="/learn/what-are-terpenes">Other compounds make the rest</Link>.
-            Open a terpene to turn it around and see what was tested, and in whom.
+            Open a terpene to turn it around and see what was tested, and in whom. Or <Link href="/chemistry">watch the plant build them</Link>.
           </p>
         </header>
       </TerpeneIndex>

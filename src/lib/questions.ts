@@ -89,6 +89,9 @@ export function namedIn(entries: SearchEntry[], query: string): SearchEntry[] {
   return found.sort((a, b) => a.at - b.at).map(({ entry }) => entry)
 }
 
+/** Asking about the law: "is weed legal in Germany", "fines in Texas". */
+const LAW = /\b(legal\w*|illegal|laws?|police|arrest\w*|jail|prison|fines?|allowed|decriminali[sz]ed|fly with|travel\w*|possession)\b/
+
 const idOf = ({ href }: SearchEntry) => href.replace(/^.*(\/|strain=)/, '')
 const nameOf = ({ title }: SearchEntry) => title.replace(/\s*\(.*\)/, '')
 
@@ -115,6 +118,8 @@ export function understand(entries: SearchEntry[], query: string): SearchHit[] {
   const smells = asksForSmell(query) ? smellsNamed(query).flatMap((smell) => at(smellHref(smell))) : []
   const [smellsFirst, smellsAfter] = comparesSmell(query) ? [smells, []] : [[], smells]
 
-  const hits: SearchHit[] = [...topics, ...smellsFirst, ...compared, ...family, ...(text.startsWith('where') ? origin : []), ...strains, ...smellsAfter, ...origin, ...terpenes, ...guides]
+  const laws = LAW.test(text) ? [...namedIn(entries.filter(({ kind }) => kind === 'Law'), query), ...at('/laws')] : []
+
+  const hits: SearchHit[] = [...laws, ...topics, ...smellsFirst, ...compared, ...family, ...(text.startsWith('where') ? origin : []), ...strains, ...smellsAfter, ...origin, ...terpenes, ...guides]
   return hits.filter(({ href }, index) => hits.findIndex((hit) => hit.href === href) === index)
 }

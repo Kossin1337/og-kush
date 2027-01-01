@@ -354,3 +354,19 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Lo 2025, pregnancy | Ranges not stored | Four ranges stored and drawn first and largest |
 | Nidey 2026, breastfeeding | The largest shape on the page | Last, and begins with what it does not show |
 | CBD and clobazam | Three bars that looked equally sure | Each bar names its study. The one from 13 children is paler and shows its range, 1.9 to 7.1 times. Morrison 2019 gives no range |
+
+## Tenth round: what was counted, and who was treated
+
+**In short:** no number was wrong. What some of them stood for was. From PubMed abstracts, 1 January 2027.
+
+| What | Before | Now |
+|---|---|---|
+| Worth 2009, Juergens 2003 on inflammation | Drawn as effects on inflammation | They counted flare-ups of COPD and steroid tablets. Listed apart, not drawn |
+| Ricci 2022 on pain, Höferl 2006 on anxiety | Drawn as results on the topic | They counted bowel symptoms and a stress hormone. Listed apart, not drawn |
+| People on placebo | Drawn like treated people | Thin outlines. 33 of 66 in Shim 2019, 9 of 21 in Twelves 2021. In Hadid 2024 and Coschi 2025, 78 and 619 who used no cannabis |
+| Wang 2017, Bonn-Miller 2021, Han 2024, Donelli 2019, Filippini 2022 | As above | Everyone is an outline, because neither entry nor abstract gives the size of the placebo group |
+| Jackson 2016, Meier 2012, Zhang 2015 | Users and non-users alike | Still alike, and the page says that the number of users is not known |
+| McDougall 2022 (myrcene, rats) | Left out a null result | Mixed: repeated doses changed neither joint damage nor cytokines |
+| Asbridge 2012, Rogeberg 2016, Gertsch 2008, Hillig 2004, Henley 2007, Meier 2012 | Later corrections and disputes only among the limits | In the headline |
+| Studies that do not say how many took part | One toy person | A stack of papers |
+| Henley 2007 with Hawkins 2020 | "3 boys" on one page, "11 people" on another | "3 boys, 11 reported children in all" on both |

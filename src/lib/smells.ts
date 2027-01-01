@@ -51,6 +51,24 @@ export const SMELLS: [asks: RegExp, smells: string[]][] = [
   [/\bchestnuts?\b/, ['chestnut']],
 ]
 
+/** Smells that sources write down under one name or another, so that whoever looks for one may miss the other. */
+const SAME_GROUP: string[][] = [
+  ['orange', 'tangerine', 'mandarin'],
+  ['citrus', 'lemon'],
+  ['diesel', 'fuel', 'gassy'],
+  ['berry', 'strawberry'],
+  ['spicy', 'peppery'],
+  ['woody', 'sandalwood'],
+  ['tropical', 'pineapple', 'mango'],
+  ['skunky', 'pungent'],
+  ['nutty', 'chestnut'],
+  ['sweet', 'candy'],
+]
+
+/** The closely related smells that an answer for these words leaves out. */
+export const closeSmells = (words: string[]): string[] =>
+  [...new Set(SAME_GROUP.filter((group) => group.some((word) => words.includes(word))).flat())].filter((word) => !words.includes(word))
+
 const SMELLING = /\b(smell\w*|aromas?|aromatic|scent\w*|stinks?|tast(e|es|ing)|flavou?r\w*|odou?rs?|reek\w*)\b/
 /** "Smells like blueberry" asks for the smell, "smell of Blueberry" may well mean the strain. */
 const LIKE = /\b(smell|scent|stink|tast|flavou?r|reek)\w* (\w+ )?(like|similar to)\b/

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CitationBox from '@/components/research/CitationBox'
-import { isWide, paperFigure } from '@/components/research/crowds'
+import { CROWDS, isWide, paperFigure } from '@/components/research/crowds'
 import FindingTags from '@/components/research/FindingTags'
 import MentionText from '@/components/research/MentionText'
 import { authorNames, citation, doiUrl, paperJsonLd, pubmedUrl, relatedPapers } from '@/components/research/paperInfo'
@@ -134,7 +134,7 @@ export default async function PaperPage({ params }: Props) {
       </section>
 
       <section className={styles.studied}>
-        <StudyScale subject={subject} />
+        <StudyScale subject={subject} uncounted={CROWDS[paper.id]?.n === null} />
         <div>
           <h2>{subject === 'people' && isReview(paper) ? 'This paper collects studies in people.' : WHO[subject]}</h2>
           <div>

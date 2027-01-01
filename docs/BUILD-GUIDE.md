@@ -14,6 +14,9 @@ The home page (`src/app/page.tsx`, `src/components/home`) is the reference. Ever
 - **Show, then tell.** Lead with a picture made from data: a bloom, a molecule, a map, a big coloured field. A page must not open
   as a table or a list of text. Every strain has a still in `/blooms/<id>.webp` (440px, transparent): use it wherever a strain is named
   in a list. `StrainCard` + `toCard()` is the way to show a strain.
+- **Every picture counts something real.** A measured strain is a closed bloom. With only an order the rings are open, and inside lies
+  what a source says it smells like (`public/smells`, at most three); no smell on record leaves the dark middle. A study in people
+  shows one figure per person (`public/figures`, numbers in `research/crowds.ts`), a study in rats shows a rat.
 - **Colour comes from terpenes** (`terpeneColor(id)`, `inkOn()`): big fields and tints, not only small dots.
 - **Type.** Fraunces, black weight, `'SOFT' 100` for display (h1-h3 get it from globals; elsewhere set all four properties
   as in `StrainCard.name`). Go big: section headings `clamp(2.75rem, 6vw, 5.5rem)`. Instrument Sans for everything else.
@@ -37,6 +40,13 @@ Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice
 - "Most linalool" is not "smells floral". A strain's smell is its own record in the data.
 - Weak evidence looks weak where the number is large: `EvidenceChips` beside hero numbers, sample counts in every ranking.
 - Show the study type and how the source was checked. "No data" is a normal, designed state.
+
+## Law pages (hard)
+- Data rules: `docs/research/LAWS.md`. The status is what the law does to an adult with a small amount, not how strict people think it is.
+- Every place has its official page if we found one, its sources, how they were read, and the date. Never "safe to", no advice on buying or on avoiding the police.
+- A colour never stands alone: its words are next to it. Colours and words live in `src/lib/laws.ts` only.
+- "We found no amount" is not "no fine". Null stays visible as unknown.
+- Borders follow the maps of the United Nations. Disputed areas are hatched, and no page takes a side.
 
 ## Code
 - Next.js App Router, React 19, strict TypeScript, SCSS modules with `@use '../styles/tokens' as *`. framer-motion, three/r3f.

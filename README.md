@@ -50,6 +50,10 @@ yarn build && yarn e2e   # browser and accessibility tests, desktop and phone
    node scripts/blooms/render.mjs http://localhost:3000 og-kush   # leave out the id to draw all
    node scripts/blooms/atlas.mjs http://localhost:3000
    node scripts/blooms/galaxy-still.mjs http://localhost:3000
+   node scripts/blooms/smells.mjs    # after a new smell in the data: its object goes in src/components/three/smells
+   node scripts/laws/borders.mjs     # after a change in data/laws.json: the map picture shows its colours. Downloads Natural Earth
+   node scripts/molecules/stills.cjs http://localhost:3000   # after a change in the chemistry scene, with the site running
+   node scripts/blooms/figures.mjs   # after a new paper in people: its numbers go in src/components/research/crowds.ts
    ```
 
    Then delete `.next/cache/images` and `.next/dev/cache/images`, which keep old versions.

@@ -30,6 +30,7 @@ import {
   type StrainRow,
   type View,
 } from '@/lib/strainFilters'
+import { closeSmells } from '@/lib/smells'
 import { type Evidence, UNCHECKED } from '@/lib/strainEvidence'
 import { percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
@@ -287,6 +288,15 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
     if (to.right > from.right - 24 || to.left < from.left) line.scrollLeft += to.left - from.left - (from.width - to.width) / 2
   }, [ofStrain])
   const smell = useMemo(() => smellInsteadOfName(rows, filters.q), [rows, filters.q])
+  /** Tangie is filed under tangerine, and who looks for orange should hear of it. */
+  const alsoClose = useMemo(
+    () =>
+      closeSmells(ofStrain ? [ofStrain] : (smell?.words ?? [])).flatMap((word) => {
+        const count = rows.filter(({ described }) => described.includes(word)).length
+        return count > 0 ? [{ word, count }] : []
+      }),
+    [rows, ofStrain, smell],
+  )
   const alsoSmell = useMemo(() => (smell ? null : askedSmell(rows, filters.q)), [rows, filters.q, smell])
   // Strains with the smell asked for, before the other filters.
   const smelling = useMemo(
@@ -635,6 +645,16 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
                 <button type="button" onClick={clear}>
                   Show all {rows.length}
                 </button>
+              </div>
+            )}
+            {alsoClose.length > 0 && (
+              <div>
+                <span>Also close:</span>
+                {alsoClose.map(({ word, count }) => (
+                  <button key={word} type="button" onClick={() => set({ q: '', aroma: word })}>
+                    {word} ({count})
+                  </button>
+                ))}
               </div>
             )}
             {!filters.aroma.startsWith('terpene-') && (

@@ -13,7 +13,8 @@ export interface Gap {
   none?: true
 }
 
-const LAW = 'We do not cover the law. Rules differ by country and state, so check the ones where you live.'
+const LAW = 'This is not legal advice. Laws change, so check the official page we link for the place you mean.'
+const LAWS = { title: 'Where is cannabis legal?', href: '/laws' }
 const SAFETY = { title: 'Side effects and risks', href: '/learn/safety-signals' }
 const ALL_TOPICS = { title: 'The questions we cover', href: '/research#topics' }
 const nothingOn = (about: string) => `We hold no study on ${about}. That does not mean it is safe, or that it helps.`
@@ -97,9 +98,9 @@ export const GAPS: Gap[] = [
     instead: SAFETY,
   },
   { asks: /\b(buy|dispensar\w*|shops?|weed delivery|prices?|cheap)\b/, text: 'We do not sell cannabis, and we do not list shops.', instead: { title: 'All strains', href: '/strains' } },
-  { asks: /\b(legal\w*|illegal|laws?|police|arrest\w*|fly with)\b/, text: LAW },
+  { asks: /\b(legal\w*|illegal|laws?|police|arrest\w*|fly with|jail|prison|decriminali[sz]ed)\b/, text: LAW, instead: LAWS },
   { asks: /\b(how to grow|growing (weed|cannabis)|grow (weed|cannabis|my|your)|germinat\w*|hydroponic\w*|fertili[sz]er)\b/, text: 'We have no page on growing.', instead: { title: 'Where strains come from', href: '/history' } },
-  { asks: /\b(strongest|highest thc|most potent)\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
+  { asks: /\b(strongest|most potent|(most|highest|high|higher|strong|stronger|max\w*) (\w+ ){0,2}thc|thc (\w+ )?(strongest|highest)|thc (rich|heavy))\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
   { asks: /\b(fertil\w*|infertil\w*|sperm\w*|testosterone|impoten\w*|erectile|sex drive|libido)\b/, text: nothingOn('fertility or sex'), none: true },
   { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: nothingOn('cannabis with alcohol'), instead: OTHER_MEDICINES, none: true },
   { asks: /\b(covid\w*|corona(virus)?|flu|common cold)\b/, text: nothingOn('infections such as covid'), none: true },

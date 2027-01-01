@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GET } from '@/app/search-index.json/route'
 import { topicsAsked } from '@/lib/questions'
-import { SMELLS, smellsNamed } from '@/lib/smells'
+import { closeSmells, SMELLS, smellsNamed } from '@/lib/smells'
 import { searchStrains } from '@/lib/search'
 import { searchSite, type SearchEntry } from '@/lib/siteSearch'
 import { strains } from '@/lib/data'
@@ -73,6 +73,15 @@ describe('questions', () => {
     const described = new Set(strains.flatMap(({ aromas = [] }) => aromas))
     for (const smell of SMELLS.flatMap(([, smells]) => smells)) expect(described.has(smell), smell).toBe(true)
     for (const smell of described) expect(smellsNamed(smell), smell).toContain(smell)
+  })
+  it('offers the smells next door, and only ones that strains are described with', () => {
+    const described = new Set(strains.flatMap(({ aromas = [] }) => aromas))
+    expect(closeSmells(['orange'])).toEqual(['tangerine', 'mandarin'])
+    expect(closeSmells(['tangerine'])).toContain('orange')
+    expect(closeSmells(smellsNamed('something that smells like oranges'))).toEqual([])
+    expect(closeSmells(['pine'])).toEqual([])
+    expect(closeSmells([])).toEqual([])
+    for (const smell of described) for (const other of closeSmells([smell])) expect(described.has(other), other).toBe(true)
   })
   it('does not take ordinary words for a topic', () => {
     for (const query of ['og kush', 'citrus', 'best tasting strain', 'caryophyllene oxide']) expect(topicsAsked(query), query).toEqual([])

@@ -18,6 +18,8 @@ export interface NoseStrain {
   samples: number
   /** How the strain itself is said to smell. Often not like the terpene. */
   aromas: string[]
+  /** The word of its terpene is among them. */
+  matches: boolean
 }
 
 export interface NoseSmell {
@@ -26,15 +28,15 @@ export interface NoseSmell {
   name: string
   word: string
   also: string[]
-  /** Measured in flower, largest share first. */
+  /** Measured in flower. Those said to smell of the word come first, then the largest shares. */
   strains: NoseStrain[]
 }
 
 /** Detector signal and pressed extracts cannot be ranked next to amounts in flower. */
-const completeFor = (id: string, strains: Strain[]): NoseStrain[] =>
+const completeFor = (id: string, word: string | undefined, strains: Strain[]): NoseStrain[] =>
   occurrence(id, strains).measured.flatMap(({ strain, share, samples, basis }) =>
     basis === 'flower' && samples && strain.aromas?.length
-      ? [{ id: strain.id, name: strain.name, share: Math.round(share * 100), samples, aromas: strain.aromas }]
+      ? [{ id: strain.id, name: strain.name, share: Math.round(share * 100), samples, aromas: strain.aromas, matches: strain.aromas.some((aroma) => aroma === word) }]
       : [],
   )
 
@@ -46,11 +48,14 @@ export function noseData(terpenes: Terpene[], strains: Strain[]): { smells: Nose
     const word = aroma.find((smell) => ![...words.values()].includes(smell))
     if (word && ORDER.includes(id)) words.set(id, word)
   }
-  const all = ORDER.map((id) => ({ id, strains: completeFor(id, strains) }))
+  const all = ORDER.map((id) => ({ id, strains: completeFor(id, words.get(id), strains) }))
   const smells = all.flatMap(({ id, strains: complete }) => {
     const terpene = terpenes.find((one) => one.id === id)
     const word = words.get(id)
-    const most = complete.slice(0, STRAINS).filter(({ share }, index) => share >= 5 || index === 0)
+    const most = complete
+      .filter(({ share }, index) => share >= 5 || index === 0)
+      .sort((a, b) => Number(b.matches) - Number(a.matches))
+      .slice(0, STRAINS)
     // One strain shows nothing about a smell.
     return terpene && word && most.length > 1 ? [{ id, name: terpene.name, word, also: terpene.alsoFoundIn.slice(0, 2), strains: most }] : []
   })

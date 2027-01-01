@@ -210,7 +210,7 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
     }
 
     ctx!.setTransform(ratio, 0, 0, ratio, 0, 0)
-    painter(ctx!, { size, view, light, grown, linked, crosses: shownCrosses, pins: shownPins, words: words[current] ? [words[current]] : [] })
+    painter(ctx!, { size, view, light, grown, linked, crosses: shownCrosses, pins: shownPins, words: words[current] ? [words[current]] : [], spoken: 1 - span(Math.abs(position - current), 0.04, 0.5) })
 
     // Only pictures that follow each other say something about the speed.
     if (took < 400) pace += (took - pace) * 0.08

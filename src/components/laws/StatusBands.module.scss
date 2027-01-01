@@ -1,0 +1,74 @@
+@use '../../styles/tokens' as *;
+
+.bands {
+  section {
+    display: grid;
+    gap: 1.5rem 4rem;
+    padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+    background: var(--color);
+    color: var(--ink);
+
+    @include from($bp-lg) {
+      grid-template-columns: 19rem 1fr;
+    }
+  }
+
+  div {
+    @include from($bp-lg) {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+    line-height: 1;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.9rem, 1.6vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.3rem 0;
+    color: inherit;
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s;
+
+    &:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  section:first-child a {
+    font-size: clamp(2rem, 4.6vw, 4.4rem);
+    font-family: var(--font-display), serif;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  &[data-small] section:first-child a {
+    font-family: inherit;
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+}

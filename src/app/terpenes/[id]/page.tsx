@@ -15,6 +15,7 @@ import StrainOccurrence from '@/components/terpenes/StrainOccurrence'
 import { papers, strains, terpenes } from '@/lib/data'
 import { describeMolecule, stereoNote, subscript } from '@/lib/moleculeGeometry'
 import { moleculeFor, moleculesAbout } from '@/lib/molecules'
+import { pathSteps } from '@/lib/chemistry'
 import { terpeneColor } from '@/lib/terpeneColors'
 import type { Terpene } from '@/lib/types'
 import styles from './page.module.scss'
@@ -68,6 +69,7 @@ export default async function TerpenePage({ params }: Props) {
   if (!terpene) notFound()
 
   const molecule = moleculeFor(terpene.id)
+  const built = pathSteps.find((step) => step.terpene === terpene.id)
   const color = terpeneColor(terpene.id)
   const findings = findingsFor(terpene, papers)
   const count = (outcome: string) => findings.filter((finding) => finding.outcome === outcome).length
@@ -187,6 +189,11 @@ export default async function TerpenePage({ params }: Props) {
             <div>
               <h3>About the model</h3>
               <p>{describeMolecule(molecule)}</p>
+              {built && (
+                <p>
+                  <Link href={`/chemistry#${built.id}`}>Watch the plant build it</Link>, atom by atom.
+                </p>
+              )}
               <p>
                 The 3D shape is computed, not measured. A program tried many shapes and kept the one with the lowest
                 energy. A real molecule keeps bending and turning.

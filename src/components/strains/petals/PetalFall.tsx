@@ -56,8 +56,9 @@ const AFTER_ARRIVAL = 900
 /** Part of the window drawn above and below it, so quick scrolling never uncovers an edge. */
 const MARGIN = 0.18
 /**
- * A bar calls its petals when it has come this far up the window, and lets them go again below the second line. A fall
- * runs by the clock from there to its end, whichever way, so petals never rest in the air over words.
+ * Once the first bar has come this far up the window, all bars call their petals, one after the other, and they let them go
+ * again when it is below the second line. A fall runs by the clock from there to its end, whichever way: petals never rest
+ * in the air over words, and no bar that can be seen waits for more scrolling.
  */
 const CALL = 0.84
 const LET_GO = 0.95
@@ -286,10 +287,11 @@ export default function PetalFall({
         }
         for (const [terpene, value] of shown) shown.set(terpene, towards(value, !focus || focus === terpene ? 1 : 0))
 
+        const first = targets[0] ? -targets[0].box.y - top : Infinity
         for (const [place, target] of targets.entries()) {
           const y = -target.box.y - top
-          if (y < CALL * room) target.called = true
-          else if (y > LET_GO * room) target.called = false
+          if (first < CALL * room) target.called = true
+          else if (first > LET_GO * room) target.called = false
           const above = targets[place - 1]
           const waits = target.called && target.progress === 0 && above && above.progress < NEXT
           const step = waits ? 0 : Math.min(0.1, passed) / FALL

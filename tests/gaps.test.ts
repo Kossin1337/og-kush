@@ -26,6 +26,20 @@ describe('what we admit we do not hold', () => {
   })
 })
 
+describe('which strain is strongest', () => {
+  it.each(['strongest strain', 'which strain has the most thc', 'highest thc', 'highest in thc', 'strain with the highest amount of thc', 'strong thc weed', 'strongest thc strain', 'most potent weed', 'what weed has the most THC?'])(
+    '"%s" gets the same answer',
+    (query) => {
+      const hits = searchSite(entries, query)
+      expect(admission(query, hits)?.text).toMatch(/^We do not rank strains by strength/)
+      expect(hits[0]?.href).toBe('/strains?sort=thc')
+    },
+  )
+  it.each(['does thc help with sleep', 'how strong is the evidence', 'thc', 'how much thc is too much'])('"%s" is another question', (query) => {
+    expect(gapIn(query)?.text ?? '').not.toMatch(/rank strains/)
+  })
+})
+
 describe('medical words', () => {
   it.each([
     ['zoloft', 'other-medicines'],

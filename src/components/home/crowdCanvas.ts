@@ -235,7 +235,7 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     const places = boxes.all.map((box, trial) => {
       const place = box.getBoundingClientRect()
       if (place.top > height) gathered[trial] = 0
-      else if (gathered[trial] === 0 && place.top < height * 0.94) gathered[trial] = first ? -1e6 : now
+      else if (gathered[trial] === 0) gathered[trial] = first ? -1e6 : now
       return place
     })
 
@@ -265,8 +265,10 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         ctx.arc(x, y, r * 0.79, 0, 7)
         ctx.stroke()
       } else if (show === 'placebo') {
-        ctx.lineWidth = Math.max(r * 0.28, 0.7)
-        ctx.arc(x, y, r - ctx.lineWidth / 2, 0, 7)
+        // Never thicker than the mark itself: an arc with a radius below 0 throws and would end the drawing.
+        const line = Math.min(r, Math.max(r * 0.28, 0.7))
+        ctx.lineWidth = line
+        ctx.arc(x, y, Math.max(0, r - line / 2), 0, 7)
         ctx.stroke()
       } else if (show === 'mixed') {
         ctx.lineWidth = r * 0.3
@@ -343,7 +345,7 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     const ring = (trial: number, x: number, y: number, one: number, light: number, alpha: number) => {
       const { substance } = trials[trial]!
       if (substance === 'cannabis' || alpha <= 0) return
-      const radius = (huddles[trial]!.width / 2 + RING.gap) * one
+      const radius = Math.max(0, (huddles[trial]!.width / 2 + RING.gap) * one)
       ctx.globalAlpha = alpha
       ctx.strokeStyle = SHADES[light * 10]!
       ctx.lineWidth = RING.stroke * one

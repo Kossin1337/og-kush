@@ -83,6 +83,14 @@ describe('follow your nose', () => {
     expect(files.filter((file) => !existsSync(new URL(`../${file}`, import.meta.url)))).toEqual([])
   })
 
+  it('puts strains that are said to smell of the word first, and knows which ones are not', () => {
+    for (const { word, strains: own } of smells) {
+      for (const { aromas, matches } of own) expect(matches, word).toBe(aromas.includes(word))
+      expect(own.map(({ matches }) => matches), word).toEqual(own.map(({ matches }) => matches).toSorted((a, b) => Number(b) - Number(a)))
+    }
+    expect(smells.find(({ word }) => word === 'floral')!.strains[0]!.id).toBe('purple-cream')
+  })
+
   it('never shows a smell with a single strain, or more strains than were compared', () => {
     expect(Math.min(...smells.map(({ strains: own }) => own.length))).toBeGreaterThan(1)
     expect(new Set(smells.flatMap(({ strains: own }) => own.map(({ id }) => id))).size).toBeLessThanOrEqual(compared)

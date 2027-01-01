@@ -14,10 +14,10 @@
   transition: background 0.8s;
 
   @include wide {
-    --size: min(46vw, 66svh, 42rem);
+    --size: min(42vw, 54svh, 36rem);
     --from: clamp(0rem, 5vw, 8rem);
     grid-template-rows: auto 1fr auto;
-    min-height: min(100svh, 72rem);
+    min-height: min(82svh, 58rem);
   }
 
   header {

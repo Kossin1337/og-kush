@@ -45,6 +45,11 @@ const spring = (t: number) => 1 - Math.cos(t * Math.PI * 2.4) * (1 - t) ** 2.6
 /** The same with less swing, for a bloom that already fills its place. */
 const bloomOpen = (t: number) => 1 - Math.cos(t * Math.PI * 1.7) * (1 - t) ** 3.2
 
+/** Lines fade out over this many pixels before they reach the words. */
+const FADE = 90
+const distanceTo = ({ x, y, width, height }: Rect, at: { x: number; y: number }) =>
+  Math.hypot(Math.max(x - at.x, 0, at.x - x - width), Math.max(y - at.y, 0, at.y - y - height))
+
 /** The moments of a crossing, as parts of its whole length. */
 export const MOMENTS = { fly: [0.06, 0.46], turn: [0.46, 0.68], open: [0.64, 0.92], root: [0.72, 0.95] } as const
 export interface Pin extends Partial<Place> {
@@ -66,6 +71,8 @@ export interface Frame {
   pins: Pin[]
   /** What the words cover. Labels keep out. */
   words: Rect[]
+  /** From 0 to 1: how clearly the words can be read, and so how far the lines step back behind them. */
+  spoken: number
 }
 
 interface Ctx extends CanvasRenderingContext2D {}
@@ -123,26 +130,40 @@ export function createPainter({ planted, links }: GlobeData, crosses: Record<str
   }
 
   /** A line over the ground, up to `head` of its way. */
-  const drawRoute = (ctx: Ctx, view: View, { between, height }: ReturnType<typeof routeOf>, head: number) => {
+  const drawRoute = (ctx: Ctx, view: View, { between, height }: ReturnType<typeof routeOf>, head: number, clear?: (at: { x: number; y: number }) => number) => {
     const place = placer(view)
+    const full = ctx.globalAlpha
     ctx.beginPath()
     let drawing = false
-    const steps = 36
+    /** How clear the piece of line is that is being drawn, in tenths, so a line is stroked in few pieces. */
+    let tone = 10
+    const steps = clear ? 72 : 36
     for (let step = 0; step <= steps * head; step++) {
       const along = step / steps
       const [lon, lat] = between(along)
       const at = place(lon, lat, Math.sin(along * Math.PI) * height)
-      if (isHidden(view, at)) drawing = false
-      else if (drawing) ctx.lineTo(at.x, at.y)
-      else {
-        ctx.moveTo(at.x, at.y)
-        drawing = true
+      if (isHidden(view, at)) {
+        drawing = false
+        continue
       }
+      if (drawing) ctx.lineTo(at.x, at.y)
+      const next = clear ? Math.round(clear(at) * 10) : 10
+      if (next !== tone) {
+        ctx.globalAlpha = (full * tone) / 10
+        ctx.stroke()
+        ctx.beginPath()
+        tone = next
+        drawing = false
+      }
+      if (!drawing) ctx.moveTo(at.x, at.y)
+      drawing = true
     }
+    ctx.globalAlpha = (full * tone) / 10
     ctx.stroke()
+    ctx.globalAlpha = full
   }
 
-  return (ctx: Ctx, { size, view, light, grown, linked, crosses: shown, pins, words }: Frame) => {
+  return (ctx: Ctx, { size, view, light, grown, linked, crosses: shown, pins, words, spoken }: Frame) => {
     const { width: w, height: h } = size
     const { x, y, radius } = view
     const place = placer(view)
@@ -192,7 +213,8 @@ export function createPainter({ planted, links }: GlobeData, crosses: Record<str
     for (const one of standing) if (one.foot.z < 0) stand(one)
     drawSphere(ctx, view, light)
 
-    ctx.lineCap = 'round'
+    const clearOfWords = (at: { x: number; y: number }) => 1 - spoken * (1 - smooth(Math.min(1, ...words.map((rect) => distanceTo(rect, at) / FADE))))
+    ctx.lineCap = spoken > 0 ? 'butt' : 'round'
     routes.forEach((route, index) => {
       const t = linked[index]!
       if (t <= 0) return
@@ -200,8 +222,9 @@ export function createPainter({ planted, links }: GlobeData, crosses: Record<str
       ctx.strokeStyle = `rgb(${light.line} / ${0.75 - calm * 0.5})`
       ctx.lineWidth = Math.max(1, (2.6 - calm * 1.2) * unit)
       ctx.setLineDash(route.unsure ? [4, 8] : [])
-      drawRoute(ctx, view, route, easeOut(Math.min(1, t * 1.25)))
+      drawRoute(ctx, view, route, easeOut(Math.min(1, t * 1.25)), clearOfWords)
     })
+    ctx.lineCap = 'round'
     ctx.setLineDash([])
     for (const one of standing) if (one.foot.z >= 0) stand(one)
 

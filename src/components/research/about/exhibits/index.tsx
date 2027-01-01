@@ -13,6 +13,7 @@ import {
   MISSING,
   MODEL,
   NIGHT,
+  NO_TRIAL,
   NOTICED,
   ODDS,
   ROAD,
@@ -104,6 +105,36 @@ function Road() {
 function slice(share: number) {
   const angle = share * 2 * Math.PI
   return `M0 0V-50A50 50 0 ${share > 0.5 ? 1 : 0} 1 ${(50 * Math.sin(angle)).toFixed(2)} ${(-50 * Math.cos(angle)).toFixed(2)}Z`
+}
+
+/** Every trial a large review found, as sheets around the empty place of the one it did not find. */
+function NoTrial() {
+  const { paperId, trials, across, down, hole } = NO_TRIAL
+  const [left, top] = [(across - hole) / 2, (down - hole) / 2]
+  const inHole = (x: number, y: number) => x >= left && x < left + hole && y >= top && y < top + hole
+  const sheets = Array.from({ length: across * down }, (_, index) => [index % across, Math.floor(index / across)] as const)
+  return (
+    <figure className={`${styles.exhibit} ${styles.missing}`}>
+      <Head title={`${trials} trials, none on depression`}>
+        A review from 2026 gathered trials of cannabinoids for mental health and addiction. Each sheet is one of them. The place
+        in the middle stayed empty.
+      </Head>
+      <div className={styles.sheets}>
+        <svg viewBox={`0 0 ${across * 10} ${down * 12}`} aria-hidden="true">
+          {sheets
+            .filter(([x, y]) => !inHole(x, y))
+            .map(([x, y]) => (
+              <rect key={`${x} ${y}`} x={x * 10 + 1} y={y * 12 + 1} width="8" height="10" rx="1.6" />
+            ))}
+          <rect data-empty="" x={left * 10 + 1.5} y={top * 12 + 1.5} width={hole * 10 - 3} height={hole * 12 - 3} rx="4" />
+        </svg>
+        <p>
+          <b>0</b> trials on depression
+        </p>
+      </div>
+      <From ids={[paperId]} />
+    </figure>
+  )
 }
 
 /** People out of a hundred as discs, minutes as bars of an hour, and a share of the night as a strip. */
@@ -599,6 +630,7 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   nausea: { Drawing: Versus, place: 'below' },
   epilepsy: { Drawing: Months, place: 'below' },
   pregnancy: { Drawing: Births, place: 'below' },
+  depression: { Drawing: NoTrial, place: 'beside' },
   psychosis: { Drawing: Pillars, place: 'beside' },
   dependence: { Drawing: Shares, place: 'below' },
   'other-medicines': { Drawing: Medicines, place: 'below' },

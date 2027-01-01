@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import ResultMark from '@/components/research/ResultMark'
+import { type PaperResult, RESULTS } from '@/lib/paperResult'
 import { terpeneField } from '../field'
 import SeedDisc from './SeedDisc'
 import type { Band, Study } from './studies'
@@ -27,14 +28,14 @@ function factsOf({ size, subject, papers, mixture, outcome }: Study): string {
 
 /** One study: its verdict, what it asked and how many took part. The whole of it leads to the finding in full. */
 function Result({ study, field }: { study: Study; field: string }) {
-  const { outcome, verdict, topic, href, count, of, faint } = study
+  const { outcome, verdict, topic, href, count, of, marked, faint } = study
   return (
     <li>
       {outcome === 'untested' ? (
         <span className={styles.empty} aria-hidden="true" />
       ) : (
         <span className={styles.disc} style={terpeneField(field)}>
-          <SeedDisc count={count} of={of} result={outcome} faint={faint} />
+          <SeedDisc count={count} of={of} marked={marked} result={outcome} faint={faint} />
         </span>
       )}
       <div>
@@ -53,9 +54,11 @@ function Result({ study, field }: { study: Study; field: string }) {
   )
 }
 
+const warningsOf = (studies: Study[]) =>
+  `${studies.length === 1 ? 'Safety finding' : `${studies.length} safety findings`} in ${listed.format([...new Set(studies.map(({ subject }) => WHERE[subject] ?? 'reviews'))])}`
+
 /** Safety findings in animals and the lab share one disc, and each keeps its own words. */
 function Warnings({ studies, field }: { studies: Study[]; field: string }) {
-  const where = listed.format([...new Set(studies.map(({ subject }) => WHERE[subject] ?? 'reviews'))])
   return (
     <li>
       <span className={styles.disc} style={terpeneField(field)}>
@@ -64,7 +67,7 @@ function Warnings({ studies, field }: { studies: Study[]; field: string }) {
       <div>
         <p className={styles.verdict}>
           <ResultMark result="safety" size={16} />
-          {studies.length === 1 ? 'Safety finding' : `${studies.length} safety findings`} in {where}
+          {warningsOf(studies)}
         </p>
         {studies.map(({ key, href, topic }) => (
           <p key={key}>
@@ -78,11 +81,47 @@ function Warnings({ studies, field }: { studies: Study[]; field: string }) {
   )
 }
 
-function Terpene({ band: { id, name, links, reach, inPeople, people, warnings, measured, elsewhere, closest } }: { band: Band }) {
+/** Every verdict on a terpene at a glance: what a reader could miss comes first, and nothing is left out. */
+function Verdicts({ people, warnings, measured }: Band) {
+  const labels = [...new Set(people.map(({ label }) => label))].map((label) => people.filter((study) => study.label === label))
+  const place = (outcome: Study['outcome']) => (outcome === 'untested' ? RESULTS.length : RESULTS.indexOf(outcome as PaperResult))
+  labels.sort((a, b) => place(a[0]!.outcome) - place(b[0]!.outcome))
   return (
-    <section className={styles.band}>
-      <header>
+    <span className={styles.verdicts}>
+      {people.length === 0 && (
+        <span>
+          <i /> {measured.length > 0 ? 'No result in people' : 'Not tested in people'}
+        </span>
+      )}
+      {labels.map(([study, ...same]) => {
+        const { label, outcome, faint } = study!
+        return (
+          <span key={label}>
+            {outcome === 'untested' ? <i /> : <ResultMark result={outcome} faint={faint && same.every((one) => one.faint)} size={18} />}{' '}
+            {label}
+            {same.length > 0 && ` in ${same.length + 1} studies`}
+          </span>
+        )
+      })}
+      {warnings.length > 0 && (
+        <span>
+          <ResultMark result="safety" size={18} /> {warningsOf(warnings)}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** Closed, a terpene is one row with all its verdicts. The studies behind them open below it, and are in the page either way. */
+function Terpene({ band }: { band: Band }) {
+  const { id, name, links, reach, inPeople, people, warnings, measured, elsewhere, closest } = band
+  return (
+    <details className={styles.band}>
+      <summary>
         <h3>{name}</h3>
+        <Verdicts {...band} />
+      </summary>
+      <header>
         {id === 'pinene' && <p>The source does not say which pinene, so both forms are here.</p>}
         <p>
           {listed.format([
@@ -120,12 +159,12 @@ function Terpene({ band: { id, name, links, reach, inPeople, people, warnings, m
         ))}
         {warnings.length > 0 && <Warnings studies={warnings} field={id} />}
       </ul>
-    </section>
+    </details>
   )
 }
 
 /**
- * The evidence on a strain's main terpenes, summed up: every result in people and every safety finding, each with its
+ * The evidence on a strain's main terpenes, one row for each: every result in people and every safety finding, each with its
  * verdict, so the short form never looks better than the full one. It says once that none of it is about the strain, and
  * then only speaks of terpenes and papers. What each study found stands on the page of the terpene.
  */
@@ -134,6 +173,7 @@ export default function StrainResearch({ name, bands }: { name: string; bands: B
   const counted = studies.some(({ count, of }) => count && of === 'people')
   const empty = bands.some(({ reach }) => reach === 'none') || studies.some(({ outcome }) => outcome === 'untested')
   const pooled = studies.some(({ of }) => of === 'studies')
+  const reacted = studies.some(({ marked }) => marked !== null)
   return (
     <section id="tested" className={styles.research}>
       <header className={styles.intro}>
@@ -146,7 +186,8 @@ export default function StrainResearch({ name, bands }: { name: string; bands: B
             The amounts in a trial are not the amounts in a flower, so no result here says what {name} does.
           </p>
           <p>
-            {counted && 'Each seed is one person, in the shape of the verdict. '}
+            Open a terpene to see its studies. {counted && 'Each seed is one person, in the shape of the verdict. '}
+            {reacted && 'Where only some people reacted, they have the shape and all others are dots. '}
             {pooled && 'A sheet is a whole study. '}
             {empty && 'An empty circle means not tested in people, or not proven.'}
           </p>

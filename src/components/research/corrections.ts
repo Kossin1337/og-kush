@@ -14,6 +14,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'Cannabis and car crashes, Asbridge 2012',
+    before: 'The headline of the paper’s page said about twice the odds of a crash. That other authors had corrected the figure stood only among the limits.',
+    after: 'The headline now gives both: about twice the odds, and about a third higher after the correction. Five more papers that later work corrected or disputed now say so in the headline as well.',
+    paperIds: ['asbridge-2012-collision', 'rogeberg-2016-crash-risk', 'gertsch-2008-bcp-cb2', 'hillig-2004-chemotaxonomy', 'henley-2007-gynecomastia', 'meier-2012-iq'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Eucalyptol and myrcene on the page about inflammation',
+    before: 'Counted two trials in lung disease as effects on inflammation and drew everyone in them as treated. Said that myrcene reduced inflammation in rats, without its null result.',
+    after: 'The trials counted flare-ups and steroid tablets, so they stand apart and out of the picture. Myrcene is a mixed result: repeated doses changed neither joint damage nor the signals of inflammation. People on placebo are thin outlines on every topic page.',
+    paperIds: ['worth-2009-cineole-copd', 'juergens-2003-cineole-asthma', 'mcdougall-2022-myrcene-arthritis'],
+    link: { href: '/research/about/inflammation', label: 'Cannabis and inflammation' },
+  },
+  {
+    date: '2027-01-01',
     what: 'CBD and kinds of epilepsy',
     before: 'The page rested on one trial in Dravet syndrome and said that we do not know whether CBD helps in other kinds of epilepsy.',
     after: 'It now holds five placebo-controlled trials in Dravet syndrome, Lennox-Gastaut syndrome and tuberous sclerosis. In all five seizures fell more with CBD than with placebo.',

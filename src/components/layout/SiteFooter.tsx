@@ -15,7 +15,9 @@ const LINKS = [
       { href: '/strains/yours', label: 'Your jar' },
       { href: '/compare', label: 'Compare strains' },
       { href: '/terpenes', label: 'Terpenes' },
+      { href: '/chemistry', label: 'How the plant builds them' },
       { href: '/history', label: 'History' },
+      { href: '/laws', label: 'Laws by country' },
     ],
   },
   {

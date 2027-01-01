@@ -242,3 +242,53 @@ test('the strain map: Escape closes a strain from anywhere and takes it out of t
   await field.press('Escape')
   await expect(title).toBeVisible()
 })
+
+test('the law map: search flies to a country, its panel links to the official page, Escape closes it', async ({ page }) => {
+  await page.goto('/laws')
+  const field = page.getByRole('combobox', { name: 'Find a country or a US state' })
+  // Names in other languages work too.
+  await field.fill('Niemcy')
+  await field.press('Enter')
+  const panel = page.getByRole('complementary', { name: 'Germany' })
+  await expect(panel.getByRole('heading', { name: 'Germany', exact: true })).toBeVisible()
+  await expect(page).toHaveURL(/place=de$/)
+  await expect(panel.getByRole('link', { name: /^Read the law/ })).toHaveAttribute('href', /^https:\/\/www\.gesetze-im-internet\.de/)
+  await expect(panel.getByText('Jail for having it')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await expect(page).toHaveURL(/\/laws$/)
+})
+
+test('the law map: a click on the land opens the country under it', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The place under a point depends on the window.')
+  await page.goto('/laws')
+  await expect(page.locator('img[src="/laws/world.svg"]')).toBeHidden()
+  const { width, height } = page.viewportSize()!
+  const place = page.getByRole('complementary')
+  // Somewhere in the middle of Brazil, Algeria or their neighbours: what opens must be a country.
+  await expect(async () => {
+    await page.mouse.click(width * 0.54, height * 0.42)
+    await expect(place.getByRole('heading', { level: 2 })).toBeVisible({ timeout: 1500 })
+  }).toPass()
+  await expect(page).toHaveURL(/place=[a-z]{2}$/)
+})
+
+test('the law map: colours, patients and years', async ({ page }) => {
+  await page.goto('/laws')
+  const legal = page.getByRole('button', { name: /^6 Legal/ })
+  await legal.click()
+  await expect(legal).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Patients' }).click()
+  await expect(page.getByRole('button', { name: /Legal for patients/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Year by year' }).click()
+  await expect(page.getByRole('slider', { name: 'Year' })).toBeVisible()
+  await page.getByRole('slider', { name: 'Year' }).fill('0')
+  await expect(page.getByRole('slider', { name: 'Year' })).toHaveAttribute('aria-valuetext', '2012')
+})
+
+test('site search answers a question about the law', async ({ page }) => {
+  await page.goto('/methodology')
+  await page.getByRole('button', { name: /^Search/ }).first().click()
+  await page.getByRole('combobox').fill('is weed legal in germany')
+  await expect(page.getByRole('option').first()).toContainText('Germany')
+})

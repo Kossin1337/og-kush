@@ -19,6 +19,10 @@ export interface Study {
   side: Side
   /** Low certainty: the seeds are drawn faint. */
   faint: boolean
+  /** How many of them got placebo, or no cannabis. They lie outermost and are thin outlines. */
+  hollow?: number
+  /** The outcome that was counted, where it is not the whole topic. */
+  about?: string
 }
 
 /** What people were given. Terpenes tested with cannabinoids stand with cannabis, a terpene or plant oil alone stands apart. */
@@ -36,6 +40,8 @@ export type Head = Study & Circle
 export interface Group {
   side: Side
   result: PaperResult | 'sheets'
+  /** The outcome, where a single study stands here. */
+  about?: string
   x: number
   left: number
   right: number
@@ -148,8 +154,9 @@ export function buildWorld(studies: Study[], still = false): World {
     heads,
     groups: placed.map((members) => {
       const box = boxOf(members)
-      const { side, result } = members[0]!
-      return { side, result: !still && listed(members).length === members.length ? 'sheets' : result, x: (box.left + box.right) / 2, ...box }
+      const { side, result, about } = members[0]!
+      const loose = !still && listed(members).length === members.length
+      return { side, result: loose ? 'sheets' : result, ...(members.length === 1 && { about }), x: (box.left + box.right) / 2, ...box }
     }),
     box: boxOf(heads),
     sheet,

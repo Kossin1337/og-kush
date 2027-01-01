@@ -5,7 +5,7 @@ import { normalise, soundsLike } from './search'
 import { asksForSmell, smellHref, smellsNamed, withoutSmellTalk } from './smells'
 import { tellingWords } from './stopWords'
 
-export type SearchKind = 'Strain' | 'Terpene' | 'Paper' | 'History' | 'Page'
+export type SearchKind = 'Strain' | 'Terpene' | 'Paper' | 'History' | 'Page' | 'Law'
 
 export interface SearchEntry {
   kind: SearchKind
@@ -34,8 +34,8 @@ export interface SearchGroup {
   total: number
 }
 
-const KIND_ORDER: SearchKind[] = ['Strain', 'Terpene', 'Page', 'History', 'Paper']
-const SHOWN: Record<SearchKind, number> = { Strain: 6, Terpene: 4, Page: 3, History: 4, Paper: 4 }
+const KIND_ORDER: SearchKind[] = ['Strain', 'Terpene', 'Page', 'Law', 'History', 'Paper']
+const SHOWN: Record<SearchKind, number> = { Strain: 6, Terpene: 4, Page: 3, Law: 4, History: 4, Paper: 4 }
 
 const names = (entry: SearchEntry) => [entry.title, ...(entry.aliases ?? [])]
 const split = (text: string) => text.split(/[^\p{L}\p{N}]+/u).map(normalise).filter(Boolean)

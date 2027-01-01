@@ -1,5 +1,7 @@
 import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
+import { lawPlaces } from '@/lib/lawData'
+import { ALSO, isState, lawHref, STATUS } from '@/lib/laws'
 import { smellHref } from '@/lib/smells'
 import { TOPIC_PAGES, topicHref } from '@/lib/topicPages'
 import type { SearchEntry } from '@/lib/siteSearch'
@@ -13,6 +15,8 @@ const PAGES: SearchEntry[] = [
   { kind: 'Page', title: 'Strain history', href: '/history', keywords: 'timeline eras story origins landraces' },
   { kind: 'Page', title: 'Strain map', href: '/history/map', keywords: 'world origins places landraces history' },
   { kind: 'Page', title: 'Family tree', href: '/history/family', keywords: 'genealogy lineage parents offspring crosses related history' },
+  { kind: 'Page', title: 'Where is cannabis legal?', href: '/laws', keywords: 'law laws legal illegal legality map world countries fine jail prison police allowed decriminalised decriminalized travel' },
+  { kind: 'Page', title: 'How the plant builds terpenes, THC and CBD', href: '/chemistry', keywords: 'chemistry molecule molecules biosynthesis enzyme synthase cbga thca decarboxylation 3d atoms compounds' },
   { kind: 'Page', title: 'Guides', href: '/learn', keywords: 'learn entourage effect indica sativa safety basics' },
   { kind: 'Page', title: 'How we check facts', href: '/methodology', keywords: 'methodology sources evidence corrections' },
 ]
@@ -37,6 +41,7 @@ export function GET() {
     ...PAGES,
     ...smellPages,
     ...TOPIC_PAGES.map(({ slug, name }) => ({ kind: 'Page' as const, title: `Cannabis and ${name}`, href: topicHref(slug), keywords: 'what do we know research studies' })),
+    ...lawPlaces.map(({ id, name, status }) => ({ kind: 'Law' as const, title: name, aliases: ALSO[id], href: lawHref(id), keywords: `law legal illegal legality possession fine jail prison allowed weed cannabis ${isState(id) ? 'us state' : 'country'} ${STATUS[status].label}` })),
     ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
     ...lineage.nodes
       .filter(({ id }) => !strainIds.has(id))

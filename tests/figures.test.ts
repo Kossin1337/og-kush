@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CROWDS, figureFor, markedIn, onDark, paperFigure, SUBJECT_FIGURE } from '@/components/research/crowds'
+import { CROWDS, figureFor, markedIn, onDark, paperFigure, SUBJECT_FIGURE, TOGETHER } from '@/components/research/crowds'
+import { researchFor } from '@/components/strains/research/studies'
 import { findingsFor } from '@/components/terpenes/findings'
 import { papers, terpenes } from '@/lib/data'
 import { type LibraryPaper, subjectOf } from '@/lib/paperFilters'
@@ -55,6 +56,22 @@ describe('figures beside the evidence', () => {
   it('counts the people of every trial, or says that the summary does not', () => {
     const trials = papers.filter((paper) => ['rct', 'uncontrolled', 'reaction-test', 'case-report'].includes(paper.evidenceLevel))
     expect(trials.filter((paper) => subjectOf(paper) === 'people' && !CROWDS[paper.id]).map(({ id }) => id)).toEqual([])
+  })
+  it('never shows one person where the summary does not say how many took part', () => {
+    const unknown = papers.filter(({ id }) => CROWDS[id]?.n === null) as LibraryPaper[]
+    expect(unknown.length).toBeGreaterThan(0)
+    for (const { file, people } of [...unknown.map(paperFigure), ...all.filter(({ finding }) => CROWDS[finding.papers[0]?.id ?? '']?.n === null).map(({ figure }) => figure)]) {
+      expect(file).toBe(SUBJECT_FIGURE.reviews)
+      expect(people).toBeUndefined()
+    }
+  })
+  it('words a report and the review of all such reports the same on terpene and strain pages', () => {
+    for (const [ids, text] of Object.entries(TOGETHER)) {
+      expect(all.find(({ finding }) => finding.papers.map(({ id }) => id).join() === ids)!.figure.caption).toBe(text)
+      expect(researchFor(['linalool']).bands[0]!.people.map(({ size }) => size)).toContain(text)
+      const said = numbersIn(ids.split(',').map((id) => papers.find((paper) => paper.id === id)!.finding).join(' '))
+      for (const number of numbersIn(text)) expect(said).toContain(number)
+    }
   })
   it('never shows a mouse for a study in rats', () => {
     for (const { finding, figure } of all) {

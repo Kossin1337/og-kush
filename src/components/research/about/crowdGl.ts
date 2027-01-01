@@ -25,7 +25,7 @@ const VERTEX = `#version 300 es
 layout(location=0) in vec2 corner;
 layout(location=1) in vec2 spot;
 layout(location=2) in vec4 kind; // head, result, sheet, place from the middle outwards
-layout(location=3) in vec2 more; // a terpene alone, faint
+layout(location=3) in vec2 more; // a terpene alone, and faint (1) or on placebo (2) or both (3)
 uniform vec3 view; // middle, and pixels per seed
 uniform vec2 canvas;
 uniform vec3 heads[${MAX_HEADS}]; // middle and brightness
@@ -91,13 +91,17 @@ void main() {
     if (result == 3 && !sheet) d = box(at, vec2(.68), .18);
     if (result == 4) d = sheet ? max(body, -(triangle(at + vec2(0., -.06), .3) - .04)) : triangle(at + vec2(0., -.12), .7) - .1;
   }
+  // Placebo, or no cannabis: nothing but a thin line, whatever the result was.
+  bool hollow = mark.y > 1.5;
+  if (hollow) d = max(body, size > 3.5 ? -(body + max(.16, 2. / size)) : -1.);
   float soft = 1. / size;
   float ink = 1. - smoothstep(-soft, soft, d);
   bool alone = mark.x > .5;
   vec3 glowing = result == 4 ? colours[5] : alone ? colours[4] : result == 2 ? colours[3] : colours[2];
   vec3 tone = gl_FragCoord.y > split ? colours[alone ? 1 : 0] : glowing;
   // Low certainty: an outline around a pale seed.
-  if (mark.y > .5) ink *= size > 5. ? mix(.2, .8, smoothstep(-.13 - soft, -.13 + soft, d)) : .42;
+  if (hollow) ink *= size > 3.5 ? .85 : .35;
+  if (mod(mark.y + .1, 2.) > 1.) ink *= hollow ? .6 : size > 5. ? mix(.2, .8, smoothstep(-.13 - soft, -.13 + soft, d)) : .42;
   float a = ink * light;
   color = vec4(tone * a, a);
 }`
@@ -125,11 +129,11 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
   const total = world.heads.reduce((sum, { count }) => sum + count, 0)
   const seeds = new Float32Array(total * 8)
   let at = 0
-  world.heads.forEach(({ count, sheets, result, side, faint }, head) => {
+  world.heads.forEach(({ count, sheets, result, side, faint, hollow = 0 }, head) => {
     const grow = sheets ? world.sheet : 1
     for (let index = 0; index < count; index++) {
       const [x, y] = seedAt(index)
-      seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count), side === 'terpene' ? 1 : 0, faint ? 1 : 0], at)
+      seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count), side === 'terpene' ? 1 : 0, (faint ? 1 : 0) + (index >= count - hollow ? 2 : 0)], at)
       at += 8
     }
   })

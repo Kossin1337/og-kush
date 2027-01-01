@@ -509,6 +509,12 @@ describe('research on the main terpenes of a strain', () => {
     expect(finding).toContain(`${NAME_CHECK.samples} commercial samples`)
     expect(finding).toContain(`Most of the ${NAME_CHECK.names} strain names`)
   })
+  it('marks only those who reacted as a safety finding, where the paper says how many', () => {
+    const skin = (id: string) => researchFor([id]).bands[0]!.people.find(({ of, count }) => of === 'people' && count === 4731)!
+    expect([skin('limonene').marked, skin('limonene').size]).toEqual([237, '5% of 4,731 skin patients reacted'])
+    expect([skin('linalool').marked, skin('linalool').size]).toEqual([279, '5.9% of 4,731 skin patients reacted'])
+    expect(researchFor(['myrcene']).bands[0]!.people[0]!.marked).toBeNull()
+  })
   it('keeps what was only measured out of the results, but names it', () => {
     const { bands, papers: cited } = researchFor(['limonene'])
     expect(bands[0]!.people.map(({ outcome }) => outcome)).not.toContain('measured')

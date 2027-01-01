@@ -18,7 +18,17 @@ import { EVIDENCE_LABEL } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
 import { isFaint, nobodyCompared, type PaperResult, RESULT_LABEL, RESULT_VERB, verdictLabel, verdictOn } from '@/lib/paperResult'
 import { wholeSentences } from '@/lib/paperSentence'
-import { isCited, type Line, TOOK_PART, topicHref, TOPIC_PAGES, topicPage, type TopicStudy } from '@/lib/topicPages'
+import {
+  isCited,
+  type Line,
+  TOOK_PART,
+  topicHref,
+  TOPIC_PAGES,
+  topicPage,
+  type TopicStudy,
+  UNTREATED,
+  USERS_UNKNOWN,
+} from '@/lib/topicPages'
 import styles from './page.module.scss'
 
 type Props = { params: Promise<{ topic: string }> }
@@ -51,8 +61,8 @@ const DRAWABLE = 50_000
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const word = (count: number) => NUMBERS[count] ?? String(count)
 
-/** Everything a page shows about one paper. `single`: one sheet each, so that no finding looks larger for lack of a number. */
-function readStudy({ id, text }: TopicStudy, topic: string, single = false) {
+/** Everything a page shows about one paper. */
+function readStudy({ id, text, beside, alone }: TopicStudy, topic: string) {
   const paper = getPaper(id)
   const entry = toLibraryEntry(paper)
   const verdict = verdictOn(entry, topic)
@@ -65,16 +75,22 @@ function readStudy({ id, text }: TopicStudy, topic: string, single = false) {
   const pooled = people === undefined ? verdict.studies : undefined
   const crowded = people !== undefined && people > DRAWABLE
   const unknown = people === undefined && !pooled && (verdict.about !== undefined || !took)
+  const sheets = people === undefined || crowded
+  const count = crowded ? 1 : (people ?? pooled ?? (unknown ? 1 : took!.count))
+  const untreated = UNTREATED[id]
   return {
     id,
     text,
+    beside: Boolean(beside),
     verdict,
     result: verdict.result,
     faint: isFaint(verdict) || nobodyCompared(paper),
-    side: sideOf(entry.substance),
+    side: alone ? ('terpene' as const) : sideOf(entry.substance),
     substance: entry.substance,
-    count: crowded || single ? 1 : (people ?? pooled ?? (unknown ? 1 : took!.count)),
-    sheets: people === undefined || crowded,
+    count,
+    sheets,
+    // Where nobody says how many got placebo, nobody may look treated.
+    hollow: sheets || untreated === undefined ? 0 : (untreated?.count ?? count),
     known: people !== undefined || Boolean(pooled) || !unknown,
     size:
       people === 1
@@ -90,7 +106,7 @@ function readStudy({ id, text }: TopicStudy, topic: string, single = false) {
               : size!,
     erratum: paper.unreadErratum,
     interests: paper.interests,
-    note: (single ? [took && `The whole paper covers ${size}.`] : [
+    note: [
       crowded && 'We draw one sheet, because one seed for each of them would make the other studies too small to see.',
       unknown &&
         verdict.about &&
@@ -108,7 +124,7 @@ function readStudy({ id, text }: TopicStudy, topic: string, single = false) {
         'Each sheet is a whole study, because our entry does not give the number of people.',
       entry.result !== verdict.result &&
         `The paper asked other questions too. Across all of them we file it under “${RESULT_LABEL[entry.result]}”.`,
-    ]).filter((line) => typeof line === 'string'),
+    ].filter((line) => typeof line === 'string'),
     cite: shortCite(paper),
     type: EVIDENCE_LABEL[paper.evidenceLevel],
     review,
@@ -168,6 +184,22 @@ function Finding({ text }: { text: string }) {
 }
 
 /** One paper to a row: what was found, in whom and how many, how sure. */
+function Paper({ study, named }: { study: Read; named: boolean }) {
+  return (
+    <li>
+      <div>
+        {named && <Verdict study={study} />}
+        <Finding text={study.text} />
+        {study.substance === 'both' && <p>People got terpenes together with cannabinoids.</p>}
+      </div>
+      <p className={styles.whom}>
+        <b>{study.size}</b> {WHO[study.id]}
+      </p>
+      <Source study={study} />
+    </li>
+  )
+}
+
 function Papers({ studies, order }: { studies: Read[]; order: PaperResult[] }) {
   return order
     .map((result) => studies.filter((study) => study.result === result))
@@ -182,23 +214,43 @@ function Papers({ studies, order }: { studies: Read[]; order: PaperResult[] }) {
           </h3>
           <ul>
             {same.map((study) => (
-              <li key={study.id}>
-                <div>
-                  {/* The heading says it already, unless there is more to say. */}
-                  {verdictLabel(study.verdict) !== RESULT_LABEL[study.result] && <Verdict study={study} />}
-                  <Finding text={study.text} />
-                  {study.substance === 'both' && <p>People got terpenes together with cannabinoids.</p>}
-                </div>
-                <p className={styles.whom}>
-                  <b>{study.size}</b> {WHO[study.id]}
-                </p>
-                <Source study={study} />
-              </li>
+              // The heading says the verdict already, unless there is more to say.
+              <Paper key={study.id} study={study} named={verdictLabel(study.verdict) !== RESULT_LABEL[study.result]} />
             ))}
           </ul>
         </section>
       )
     })
+}
+
+/** What papers counted that are only close to the topic. Without a verdict in the heading, since it would be one on the topic. */
+function Near({ studies, topic }: { studies: Read[]; topic: string }) {
+  if (studies.length === 0) return null
+  return (
+    <section className={styles.band} data-near="" data-side={studies[0]!.side}>
+      <h3>
+        {upper(word(studies.length))} counted something other than {topic}
+      </h3>
+      <ul>
+        {studies.map((study) => (
+          <Paper key={study.id} study={study} named />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** What the thin outlines in the picture mean on this page. */
+const outlineNote = (studies: Read[]) => {
+  const sure = studies.filter(({ id }) => UNTREATED[id])
+  const watched = sure.some(({ type }) => /observational/i.test(type))
+  return [
+    sure.length > 0 && `Thin outlines got placebo${watched ? ' or used no cannabis' : ''}.`,
+    sure.length < studies.length &&
+      `Where we do not know how many got placebo, everyone ${sure.length > 0 ? 'is a thin outline' : 'is drawn as a thin outline'}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }
 
 const SIDE_TITLE: Record<Side, string> = {
@@ -229,27 +281,31 @@ export default async function TopicRoute({ params }: Props) {
   const page = topicPage((await params).topic)
   if (!page) notFound()
 
-  const first = page.people.map((study) => readStudy(study, page.slug))
-  // Nobody can be counted here, so every paper gets the same sheet.
-  const single = first.every(({ sheets }) => sheets)
-  const read = single ? page.people.map((study) => readStudy(study, page.slug, true)) : first
+  const read = page.people.map((study) => readStudy(study, page.slug))
   // Where harm comes first, the gravest does too, in the order we wrote them down. Elsewhere the largest study leads.
   const people = page.harmsFirst ? read : inOrder(read)
+  // What counted something else than the topic is told, but never drawn or tallied as a result on it.
+  const asked = people.filter(({ beside }) => !beside)
+  const near = people.length - asked.length
   const lab = page.lab.map((study) => readStudy(study, page.slug))
-  const counted = people.filter(({ sheets }) => !sheets).map(({ count }) => count)
-  const sheets = people.filter((study) => study.sheets)
+  const counted = asked.filter(({ sheets }) => !sheets).map(({ count }) => count)
+  const sheets = asked.filter((study) => study.sheets)
   const pooled = sheets.some(({ count }) => count > 1)
-  const faint = people.some((study) => study.faint)
+  const faint = asked.some((study) => study.faint)
+  const outlined = asked.filter(({ hollow }) => hollow > 0)
   // A short name stays on one line.
   const longest = Math.max(...(page.name.length < 11 ? [page.name] : page.name.split(' ')).map(wide))
-  const reviews = people.filter(({ review }) => review).length
+  const reviews = asked.filter(({ review }) => review).length
   const { arrangement, night } = LOOK[page.slug] ?? { arrangement: 'right' }
   const order = page.harmsFirst ? [...new Set<PaperResult>(['safety', ...ORDER])] : ORDER
 
   const sides = SIDES.map((side) => ({ side, studies: people.filter((study) => study.side === side) })).filter(
     ({ studies }) => studies.length > 0,
   )
-  const mixed = sides.length > 1
+  const tallied = sides.flatMap(({ side, studies }) => {
+    const own = studies.filter(({ beside }) => !beside)
+    return own.length > 0 ? { side, studies: own } : []
+  })
   const papersOn = (side: Side) => people.filter((study) => study.side === side).length
   const verdictsOf = (studies: Read[]) =>
     order
@@ -331,13 +387,15 @@ export default async function TopicRoute({ params }: Props) {
       ) : (
         <TopicCrowd
           arrangement={arrangement === 'own' ? 'right' : arrangement}
-          studies={people.map(({ id, result, count, sheets: asSheets, side, faint: pale }) => ({
+          studies={asked.map(({ id, result, count, sheets: asSheets, side, faint: pale, hollow, verdict }) => ({
             id,
             result,
             count,
             sheets: asSheets,
             side,
             faint: pale,
+            hollow,
+            about: verdict.about,
           }))}
           opening={opening}
         >
@@ -347,35 +405,42 @@ export default async function TopicRoute({ params }: Props) {
                 path={page.slug}
                 full={
                   <>
-                    <h2>{counted.length > 0 ? 'Every seed is one person' : 'Every sheet is one paper'}</h2>
+                    <h2>Every seed is one person</h2>
                     <p>
-                      Our library holds {people.length === 1 ? 'one paper' : `${word(people.length)} papers`} in people on this
+                      Our library holds {asked.length === 1 ? 'one paper' : `${word(asked.length)} papers`} in people on this
                       question.
                       {sheets.length > 0 &&
-                        counted.length > 0 &&
                         (pooled
                           ? ' A sheet is a whole study, where we cannot draw the people behind a result.'
                           : ' A sheet is a whole paper, where we cannot draw the people behind a result.')}
-                      {counted.length === 0 && ' We could not find out how many people stand behind these results, so all sheets have the same size.'}
+                      {outlined.length > 0 && ` ${outlineNote(outlined)}`}
+                      {asked.some(({ id, sheets: asSheets }) => !asSheets && USERS_UNKNOWN.includes(id)) &&
+                        ' In studies that only watched people, those who used cannabis and those who did not look alike, because we do not know how many used it.'}
                       {faint && ' Faint means little certainty: the authors say so, or nobody was compared with these people.'}
                     </p>
+                    {near > 0 && (
+                      <p>
+                        {upper(word(near))} more counted something other than {page.name}. {near === 1 ? 'It is' : 'They are'} in
+                        the list below, not in the picture.
+                      </p>
+                    )}
                   </>
                 }
                 short={
                   <>
-                    <h2>{upper(plural(people.length, 'paper', 'papers'))} in people</h2>
+                    <h2>{upper(plural(asked.length, 'paper', 'papers'))} in people</h2>
                     <p>
-                      {counted.length > 0 ? 'A seed is a person, a sheet a whole study.' : 'A sheet is a whole paper.'}{' '}
-                      {counted.length > 0 && 'Size is not proof.'}
+                      A seed is a person{sheets.length > 0 && ', a sheet a whole study'}. Size is not proof.
+                      {outlined.length > 0 && ` ${outlineNote(outlined)}`}
                       {faint && ' Faint means little certainty.'}
                     </p>
                   </>
                 }
               />
               <div className={styles.tallies}>
-                {sides.map(({ side, studies }) => (
+                {tallied.map(({ side, studies }) => (
                   <div key={side} className={styles.tally} data-side={side}>
-                    {(mixed || side === 'terpene') && <h3>{SIDE_TITLE[side]}</h3>}
+                    {(tallied.length > 1 || side === 'terpene') && <h3>{SIDE_TITLE[side]}</h3>}
                     <ul>
                       {verdictsOf(studies).map(({ result, pale, small, count }) => (
                         <li key={result} data-result={result}>
@@ -395,12 +460,10 @@ export default async function TopicRoute({ params }: Props) {
               <FirstTime
                 path={page.slug}
                 full={
-                  single ? null : (
-                    <p>
-                      Size is not proof. A large survey can mislead, and a small careful trial can be right.
-                      {reviews > 1 && ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
-                    </p>
-                  )
+                  <p>
+                    Size is not proof. A large survey can mislead, and a small careful trial can be right.
+                    {reviews > 1 && ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
+                  </p>
                 }
                 short={null}
               />
@@ -419,7 +482,8 @@ export default async function TopicRoute({ params }: Props) {
                 so {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis does.
               </p>
             )}
-            <Papers studies={studies} order={order} />
+            <Papers studies={studies.filter(({ beside }) => !beside)} order={order} />
+            <Near studies={studies.filter(({ beside }) => beside)} topic={page.name} />
           </div>
         ))}
       </section>
@@ -437,7 +501,13 @@ export default async function TopicRoute({ params }: Props) {
                   {studies.map((study) => (
                     <li key={study.id}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-                      <img src={`/figures/${paperFigure(getPaper(study.id)).file}.webp`} alt="" width={900} height={900} loading="lazy" />
+                      <img
+                        src={`/figures/${paperFigure(getPaper(study.id)).file}.webp`}
+                        alt=""
+                        width={900}
+                        height={900}
+                        loading="lazy"
+                      />
                       <div>
                         <Verdict study={study} />
                         <Finding text={study.text} />

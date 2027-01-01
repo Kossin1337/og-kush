@@ -9,6 +9,7 @@ import {
   MISSING,
   MODEL,
   NIGHT,
+  NO_TRIAL,
   NOTICED,
   ODDS,
   ROAD,
@@ -40,6 +41,11 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     expect([MODEL.most, MODEL.almostAll].filter((number) => !has(entry(MODEL.paperId), number))).toEqual([])
     const all = entry(...ROAD_TEXT.map(({ paperId }) => paperId))
     expect(ROAD_TEXT.flatMap(({ text }) => digits(text)).filter((number) => !has(all, number))).toEqual([])
+  })
+  it('depression draws every trial of the review, and none in the middle', () => {
+    const { paperId, trials, across, down, hole } = NO_TRIAL
+    expect(across * down - hole ** 2).toBe(trials)
+    expect(entry(paperId)).toMatch(/54 trials.*No trial on depression was found/)
   })
   it('sleep', () => {
     const held = [
@@ -136,6 +142,7 @@ it('names as missing only medicines that no paper is about, and says so where a 
 it('shows only papers that the page itself explains', () => {
   const used: Record<string, string[]> = {
     driving: [...ROAD.map(({ paperId }) => paperId), MODEL.paperId],
+    depression: [NO_TRIAL.paperId],
     sleep: [...NOTICED, MINUTES, NIGHT].map(({ paperId }) => paperId),
     pregnancy: [BIRTH.paperId],
     heart: HEART.flatMap(({ rows }) => rows.map(({ paperId }) => paperId)),

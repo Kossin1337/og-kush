@@ -1,0 +1,32 @@
+@use '../../styles/tokens' as *;
+
+.words,
+.checked {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  background: $trichome;
+  color: $leaf;
+
+  h2 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 6.4vw, 6.4rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 44rem;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  a {
+    color: inherit;
+    font-weight: 600;
+  }
+}
+
+.checked h2 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}

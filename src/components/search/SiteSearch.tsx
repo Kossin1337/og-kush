@@ -14,6 +14,7 @@ const HEADING: Record<SearchKind, string> = {
   Strain: 'Strains',
   Terpene: 'Terpenes',
   Page: 'Guides and pages',
+  Law: 'The law',
   History: 'Family tree and map',
   Paper: 'Papers',
 }

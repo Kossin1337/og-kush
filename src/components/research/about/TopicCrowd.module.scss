@@ -139,6 +139,11 @@
       fill: var(--seed-safety);
     }
 
+    &[data-hollow] {
+      fill: none;
+      stroke: currentColor;
+    }
+
     &[data-faint] {
       fill-opacity: 0.3;
       stroke: currentColor;

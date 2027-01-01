@@ -175,12 +175,12 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
 
       // The groups get their names once all of them are in view on the dark ground.
       names.current!.style.opacity = String(shown.names)
-      if (shown.names > 0) nameGroups(shown.view)
+      if (shown.names > 0) nameGroups(shown.view, split)
       if (visible && (from || open < 1)) ask()
     }
 
     /** Each name stands below its group, or above or beside it where it would cover someone. */
-    const nameGroups = (view: View) => {
+    const nameGroups = (view: View, split: number) => {
       const scale = Math.min(width, height) / view.across
       const placeX = (x: number) => (x - view.x) * scale + width / 2
       const placeY = (y: number) => (y - view.y) * scale + height / 2
@@ -203,7 +203,8 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
         ].map(([px = 0, py = 0]) => ({ x: px, y: py, w, h }))
         const free = (box: (typeof spots)[number]) =>
           box.x >= 0 &&
-          box.y >= 0 &&
+          // The names are written for the dark ground.
+          box.y >= Math.max(0, split) &&
           box.x + w <= width &&
           box.y + h <= height &&
           !taken.some((other) => box.x < other.x + other.w + 4 && other.x < box.x + w + 4 && box.y < other.y + other.h && other.y < box.y + h) &&
@@ -258,22 +259,23 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
         <canvas ref={canvas} />
         {/* Without WebGL or JavaScript: one circle per study, at the same scale. */}
         <svg viewBox={[left, top, right - left, bottom - top].map(round).join(' ')}>
-          {world.heads.map(({ id, x, y, r, result, side, faint }) => (
+          {world.heads.map(({ id, x, y, r, result, side, faint, count, hollow = 0 }) => (
             <circle
               key={id}
               cx={round(x)}
               cy={round(y)}
-              r={round(r)}
+              r={round(r * Math.sqrt(1 - hollow / count))}
               data-result={result}
               data-side={side}
               data-faint={faint || undefined}
             />
           ))}
+          {world.heads.map(({ id, x, y, r, hollow }) => hollow && <circle key={id} cx={round(x)} cy={round(y)} r={round(r)} data-hollow="" />)}
         </svg>
         <ul ref={names}>
-          {world.groups.map(({ side, result }) => (
+          {world.groups.map(({ side, result, about }) => (
             <li key={side + result} data-side={side}>
-              {result === 'sheets' ? 'Drawn as sheets' : RESULT_LABEL[result]}
+              {result === 'sheets' ? 'Drawn as sheets' : `${RESULT_LABEL[result]}${about ? `: ${about}` : ''}`}
             </li>
           ))}
         </ul>

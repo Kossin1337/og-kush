@@ -4,7 +4,7 @@ import { LOOK } from '@/components/research/about/look'
 import { WHO } from '@/components/research/about/who'
 import { subjectOf } from '@/lib/paperFilters'
 import { substanceOf } from '@/lib/paperSubstance'
-import { ADDED_UP, isCited, TOOK_PART, TOPIC_PAGES } from '@/lib/topicPages'
+import { ADDED_UP, isCited, TOOK_PART, TOPIC_PAGES, UNTREATED, USERS_UNKNOWN } from '@/lib/topicPages'
 
 const known = new Map(papers.map((paper) => [paper.id, paper]))
 const entryText = (id: string) => {
@@ -87,6 +87,46 @@ describe('participants', () => {
         : [`${id}: ${count}`]
     })
     expect(wrong).toEqual([])
+  })
+})
+
+describe('who looks treated', () => {
+  const crowds = TOPIC_PAGES.filter(({ slug }) => LOOK[slug]!.arrangement !== 'own')
+  const drawn = [...new Set(crowds.flatMap(({ people }) => people.filter(({ beside }) => !beside).map(({ id }) => id)))]
+  it('takes the number on placebo from the entry, or from the whole without the rest', () => {
+    const wrong = Object.entries(UNTREATED).filter(([id, group]) => {
+      if (!group) return false
+      const have: string[] = digits(entryText(id))
+      return group.rest === undefined
+        ? !have.includes(String(group.count))
+        : !have.includes(String(group.rest)) || group.count + group.rest !== TOOK_PART[id]!.count
+    })
+    expect(wrong).toEqual([])
+    expect([...Object.keys(UNTREATED), ...USERS_UNKNOWN].filter((id) => !drawn.includes(id))).toEqual([])
+  })
+  it('has looked at every trial with placebo, and every one drawn with its people', () => {
+    /** Everyone took everything in turn, or nobody got placebo. Or the page draws one sheet. */
+    const NONE = [
+      'pinene-thc-2025-memory',
+      'suraev-2026-thc-cbd-sleep',
+      'spindle-2024-limonene-thc',
+      'gilman-2022-card-trial',
+      'ricci-2022-geraniol-ibs',
+    ]
+    const trials = drawn.filter((id) => known.get(id)!.evidenceLevel === 'rct' && !(id in UNTREATED))
+    expect(trials.filter((id) => !NONE.includes(id))).toEqual([])
+  })
+  it('names the outcome of every paper that counted something else than the topic', () => {
+    const silent = TOPIC_PAGES.flatMap(({ slug, people }) =>
+      people
+        .filter(({ id, beside }) => beside && !known.get(id)!.outcomes?.some(({ topic, about }) => topic === slug && about))
+        .map(({ id }) => id),
+    )
+    expect(silent).toEqual([])
+    // Only crowd pages set them apart.
+    expect(
+      TOPIC_PAGES.filter(({ slug, people }) => LOOK[slug]!.arrangement === 'own' && people.some(({ beside }) => beside)),
+    ).toEqual([])
   })
 })
 

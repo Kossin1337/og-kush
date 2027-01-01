@@ -1,0 +1,123 @@
+@use '../../styles/tokens' as *;
+
+.laws {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) 1.5rem;
+  overflow: hidden;
+  background: radial-gradient(70% 80% at 60% 40%, #2b4f8c, #16294f 58%, #0c1733);
+  color: $trichome;
+
+  @include from($bp-lg) {
+    min-height: min(100svh, 60vw);
+  }
+
+  ul {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    flex: var(--share) 1 auto;
+    padding: 0.55rem 1rem;
+    border-radius: 0.6rem;
+    background: var(--color);
+    color: var(--ink);
+    font-weight: 600;
+
+    strong {
+      font-size: 1.3em;
+      font-weight: 700;
+    }
+  }
+}
+
+.world {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    /* Without colour first, and the colours spread over it from Uruguay. */
+    &:first-child {
+      filter: grayscale(1) brightness(0.55);
+    }
+
+    &:last-child {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      view-timeline: --world block;
+
+      img:last-child {
+        animation: fill linear both;
+        animation-timeline: --world;
+        animation-range: cover 22% cover 58%;
+      }
+    }
+  }
+
+  position: relative;
+  margin-inline: calc(var(--gutter) * -0.5);
+
+  @include from($bp-lg) {
+    position: absolute;
+    top: 1.5rem;
+    right: -3vw;
+    width: min(78vw, 150svh);
+    margin: 0;
+  }
+
+  @media (max-width: #{$bp-lg - 0.01rem}) {
+    order: 1;
+  }
+}
+
+@keyframes fill {
+  from {
+    clip-path: circle(0 at 31.5% 80%);
+  }
+
+  to {
+    clip-path: circle(95% at 31.5% 80%);
+  }
+}
+
+.words {
+  position: relative;
+
+  h2 {
+    max-width: 8ch;
+    margin: 0;
+    font-size: clamp(3rem, 5.6vw, 6.2rem);
+    line-height: 0.9;
+    text-wrap: wrap;
+  }
+
+  p {
+    max-width: 21rem;
+    margin: 1.25rem 0 1.5rem;
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  a {
+    @include pill($glow, $leaf);
+  }
+
+  ~ ul {
+    order: 2;
+  }
+}

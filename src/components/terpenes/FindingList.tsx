@@ -73,7 +73,7 @@ export default function FindingList({ terpene, findings, molecule }: { terpene: 
               <>
                 <p className={styles.note}>
                   {SUBJECT_NOTE[subject]}
-                  {subject === 'people' && items.some((finding) => figureFor(finding, terpene).file) && ' In the picture, each figure is one person who took part.'}
+                  {subject === 'people' && items.some((finding) => figureFor(finding, terpene).people) && ' In the picture, each figure is one person who took part.'}
                 </p>
                 <ul className={styles.list}>
                   {items.map((finding) => (

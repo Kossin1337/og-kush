@@ -56,19 +56,70 @@
   }
 }
 
-// One terpene: its name on the left, its studies as equally large discs beside it.
+// One terpene: a row with its name and every verdict. Open, its studies stand below as equally large discs.
 .band {
-  display: grid;
-  gap: 1.25rem 3rem;
-  margin-bottom: 0.75rem;
-  padding: 1.25rem 1.25rem 1.5rem;
+  margin-bottom: 0.6rem;
   border-radius: 1.75rem;
   background: $trichome;
 
+  > summary {
+    position: relative;
+    display: grid;
+    gap: 0.6rem 2rem;
+    align-items: center;
+    min-height: 4rem;
+    padding: 1.1rem 4rem 1.1rem 1.25rem;
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $leaf;
+      outline-offset: 3px;
+    }
+
+    // A plus that loses its upright when the row is open.
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2.1rem;
+      right: 1.5rem;
+      width: 1.25rem;
+      height: 4px;
+      border-radius: 99rem;
+      background: currentcolor;
+      transition: rotate 0.25s $ease;
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+  }
+
+  &[open] > summary::after {
+    rotate: 0deg;
+  }
+
   h3 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.9rem, 2.4vw, 2.3rem);
+    margin: 0;
+    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
     line-height: 1;
+  }
+
+  summary:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+
+  > header,
+  > ul {
+    margin: 0 1.25rem;
   }
 
   > header {
@@ -88,6 +139,7 @@
   > ul {
     display: grid;
     gap: 1.25rem 1.5rem;
+    padding: 0.75rem 0 1.5rem;
   }
 
   // On a phone the words stand beside the disc, otherwise below it.
@@ -129,11 +181,26 @@
   }
 
   @include from($bp-md) {
-    padding: 2.25rem;
+    > summary {
+      grid-template-columns: minmax(13rem, 1fr) 3fr;
+      padding: 1.25rem 5rem 1.25rem 2rem;
+
+      &::before,
+      &::after {
+        top: calc(50% - 2px);
+        right: 2rem;
+      }
+    }
+
+    > header,
+    > ul {
+      margin: 0 2rem;
+    }
 
     > ul {
-      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
       row-gap: 2rem;
+      padding: 1.5rem 0 2.25rem;
     }
 
     li {
@@ -146,9 +213,38 @@
       width: 7rem;
     }
   }
+}
 
-  @include from($bp-lg) {
-    grid-template-columns: 17rem minmax(0, 1fr);
+.verdicts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+
+  > span {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    line-height: 1.3;
+  }
+
+  svg,
+  i {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  // The empty circle of an open row, in small.
+  i {
+    border: 2px dashed currentcolor;
+    border-radius: 50%;
+  }
+}
+
+@media print {
+  .band::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 }
 

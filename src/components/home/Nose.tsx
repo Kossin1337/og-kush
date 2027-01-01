@@ -30,12 +30,13 @@ interface Props {
 }
 
 const samplesOf = ({ samples }: NoseStrain) => (samples === 1 ? '1 sample' : `${samples} samples`)
-const saidOf = ({ aromas }: NoseStrain) => `Said to smell ${list.format(aromas)}`
+/** Many a strain with much of a terpene is not said to smell like it, and then that comes first. */
+const saidOf = ({ aromas, matches }: NoseStrain, word: string) => `${matches ? 'Said to smell' : `Not said to smell ${word}, but`} ${list.format(aromas)}`
 const list = new Intl.ListFormat('en-GB')
 
 /**
  * One smell at a time. The word nearest the middle, or under the pointer, fills the whole section with the colour of
- * its terpene, draws the molecule behind the words and calls up the strains that hold most of it. Then all their other
+ * its terpene, draws the molecule behind the words and calls up strains that hold much of it. Then all their other
  * petals turn pale. scripts/blooms/glow.mjs makes the pictures, turned so that the lit part is about as large as the share.
  */
 export default function Nose({ smells, compared }: Props) {
@@ -125,7 +126,7 @@ export default function Nose({ smells, compared }: Props) {
             </div>
           )
         })}
-        {smells.map(({ id, name, strains }, index) => (
+        {smells.map(({ id, name, word, strains }, index) => (
           <ul key={id} className={styles.blooms} data-on={index === active || undefined}>
             {near.has(index) &&
               strains.map((strain, place) => (
@@ -143,7 +144,7 @@ export default function Nose({ smells, compared }: Props) {
                         {strain.share}% <span>{name.toLowerCase()}</span>
                       </b>
                       <span>of the terpenes in {samplesOf(strain)}</span>
-                      <span>{saidOf(strain)}</span>
+                      <span>{saidOf(strain, word)}</span>
                     </span>
                   </Link>
                 </li>
@@ -155,7 +156,8 @@ export default function Nose({ smells, compared }: Props) {
       <div className={styles.front}>
         <h2 id="nose-title">Follow your nose</h2>
         <p className={styles.intro}>
-          Each word lights the petals of one terpene, only part of a strain’s smell.{' '}
+          Each word lights the petals of one terpene, only part of a strain’s smell. So a strain can hold much of it and be
+          said to smell of something else.{' '}
           <Link href="/learn/what-are-terpenes">What terpenes are</Link>
         </p>
         <ul ref={words} className={styles.words}>
@@ -168,8 +170,8 @@ export default function Nose({ smells, compared }: Props) {
                 <strong>{name}</strong>
                 {also.length > 0 && <span>Also in {also.join(' and ')}</span>}
                 <span className={styles.spoken}>
-                  Strains with the most {name.toLowerCase()}, as a share of all terpenes measured:{' '}
-                  {strains.map((strain) => `${strain.name}, ${strain.share}%, ${samplesOf(strain)}, ${saidOf(strain).toLowerCase()}`).join('; ')}.
+                  Strains with {name.toLowerCase()}, as a share of all terpenes measured:{' '}
+                  {strains.map((strain) => `${strain.name}, ${strain.share}%, ${samplesOf(strain)}, ${saidOf(strain, word).toLowerCase()}`).join('; ')}.
                 </span>
               </p>
             </li>
@@ -189,7 +191,7 @@ export default function Nose({ smells, compared }: Props) {
         {smells[active]!.also.length > 0 && `, also in ${smells[active]!.also.join(' and ')}`}
         {smells[active]!.strains.slice(0, 2).map((strain) => (
           <span key={strain.id}>
-            <strong>{strain.name}</strong> {strain.share}% of its terpenes, {samplesOf(strain)}. {saidOf(strain)}
+            <strong>{strain.name}</strong> {strain.share}% of its terpenes, {samplesOf(strain)}. {saidOf(strain, smells[active]!.word)}
           </span>
         ))}
       </p>

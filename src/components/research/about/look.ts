@@ -9,7 +9,7 @@ export const LOOK: Record<string, { arrangement: Arrangement | 'own'; night?: bo
   sleep: { arrangement: 'own', night: true },
   pain: { arrangement: 'right', night: true },
   anxiety: { arrangement: 'right' },
-  depression: { arrangement: 'quiet', night: true },
+  depression: { arrangement: 'own', night: true },
   nausea: { arrangement: 'own' },
   epilepsy: { arrangement: 'own' },
   memory: { arrangement: 'right' },
