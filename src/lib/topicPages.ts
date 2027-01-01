@@ -41,10 +41,13 @@ export interface TopicPage {
  */
 export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies' | 'reports' | 'reviews' }> = {
   'aminilari-2022-sleep': { count: 5100, of: 'people' },
+  'anderson-2021-cbd-citalopram': { count: 6, of: 'people' },
   'arkell-2020-driving': { count: 26, of: 'people' },
   'asbridge-2012-collision': { count: 49411, of: 'people' },
   'ates-2026-cochrane-neuropathic': { count: 2187, of: 'people' },
+  'baker-2018-breast-milk': { count: 8, of: 'people' },
   'baron-2018-headache-strains': { count: 2032, of: 'people' },
+  'bertrand-2018-breast-milk': { count: 50, of: 'people' },
   'bonn-miller-2021-ptsd': { count: 80, of: 'people' },
   'cogan-2026-entourage-clinical': { count: 32, of: 'reports' },
   'coschi-2025-immunotherapy': { count: 684, of: 'people' },
@@ -52,6 +55,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'di-forti-2019-psychosis': { count: 2138, of: 'people' },
   'dold-2023-silexan-meta': { count: 5, of: 'studies' },
   'donelli-2019-lavender-meta': { count: 1682, of: 'people' },
+  'dujic-2024-cbd-blood-pressure': { count: 70, of: 'people' },
   'engels-2007-cancer-drugs': { count: 24, of: 'people' },
   'filippini-2022-cochrane-ms': { count: 3763, of: 'people' },
   'florian-2025-cbd-liver': { count: 201, of: 'people' },
@@ -64,27 +68,38 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'hindley-2020-thc-symptoms': { count: 331, of: 'people' },
   'hoferl-2006-linalool-stress': { count: 24, of: 'people' },
   'jackson-2016-twins-iq': { count: 3066, of: 'people' },
+  'jadoon-2017-cbd-blood-pressure': { count: 9, of: 'people' },
+  'jeffers-2024-heart-survey': { count: 434104, of: 'people' },
   'johnson-2023-myrcene-driving': { count: 10, of: 'people' },
   'juergens-2003-cineole-asthma': { count: 32, of: 'people' },
   'karimi-2026-cannabis-lung-cancer': { count: 6, of: 'studies' },
+  'keyhani-2025-veterans-heart': { count: 4285, of: 'people' },
+  'lin-2022-heart-rhythm': { count: 23561884, of: 'people' },
   'lo-2025-pregnancy': { count: 51, of: 'studies' },
   'marcotte-2022-driving': { count: 191, of: 'people' },
   'mccartney-2021-impairment': { count: 80, of: 'reports' },
   'meier-2012-iq': { count: 1037, of: 'people' },
   'miller-2013-limonene-breast': { count: 43, of: 'people' },
+  'mittleman-2001-heart-attack-trigger': { count: 3882, of: 'people' },
   'nachnani-2024-interactions': { count: 889, of: 'people' },
   'narayan-2024-cbd-insomnia': { count: 30, of: 'people' },
+  'nidey-2026-breastfed-development': { count: 1520, of: 'people' },
   'parihar-2022-tamoxifen': { count: 1, of: 'people' },
   'petrilli-2022-potency': { count: 20, of: 'studies' },
   'pinene-thc-2025-memory': { count: 19, of: 'people' },
+  'reis-2017-cardia-heart': { count: 5113, of: 'people' },
   'ricci-2022-geraniol-ibs': { count: 56, of: 'people' },
   'rogeberg-2016-crash-risk': { count: 21, of: 'studies' },
+  'salcedo-2026-cbd-citalopram': { count: 40, of: 'people' },
   'shim-2019-bcp-hpylori': { count: 66, of: 'people' },
   'smith-2015-cochrane-cinv': { count: 23, of: 'studies' },
   'solmi-2023-umbrella': { count: 101, of: 'reviews' },
   'sorensen-2017-chs': { count: 183, of: 'reports' },
   'spindle-2024-limonene-thc': { count: 20, of: 'people' },
+  'storck-2025-cardiovascular': { count: 24, of: 'studies' },
   'suraev-2026-thc-cbd-sleep': { count: 20, of: 'people' },
+  'teraoka-2024-heart-rhythm': { count: 150554, of: 'people' },
+  'theerasuwipakorn-2023-heart': { count: 20, of: 'studies' },
   'twelves-2021-nabiximols-glioblastoma': { count: 21, of: 'people' },
   'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
   'wang-2021-chronic-pain': { count: 5174, of: 'people' },
@@ -99,6 +114,7 @@ export const ADDED_UP: Record<string, number[]> = {
   'di-forti-2019-psychosis': [901, 1237],
   'florian-2025-cbd-liver': [151, 50],
   'jackson-2016-twins-iq': [789, 2277],
+  'salcedo-2026-cbd-citalopram': [20, 20],
   'zhang-2015-cannabis-lung-cancer': [2159, 2985],
 }
 
@@ -140,7 +156,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'wang-2025-cbd-terpenes-sleep',
-        text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, with no change in total sleep time. Nobody got CBD alone, so the terpenes cannot take the credit.',
+        text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, which is very little. People did not sleep longer. Nobody got CBD alone, so the terpenes cannot take the credit.',
       },
     ],
     lab: [
@@ -211,7 +227,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'ricci-2022-geraniol-ibs',
-        text: 'More people with irritable bowel syndrome responded to capsules of geraniol and ginger than to placebo. The maker paid, and geraniol cannot take all the credit.',
+        text: 'More people with irritable bowel syndrome responded to capsules of ginger with some geraniol than to placebo. The maker paid, and nobody can say which part worked.',
       },
       {
         id: 'baron-2018-headache-strains',
@@ -248,10 +264,10 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'Dizziness was 9 percentage points more common than with placebo, and 28 points in trials of 3 months or longer.',
+        text: 'In trials shorter than 3 months, dizziness was 9 percentage points more common than with placebo. In trials of 3 months or longer it was 28 points.',
         cites: ['wang-2021-chronic-pain'],
       },
-      { text: 'THC-rich medicines caused more side effects of the nervous system.', cites: ['ates-2026-cochrane-neuropathic'] },
+      { text: 'For nerve pain, THC-rich medicines may cause more side effects of the nervous system. The review calls that low certainty.', cites: ['ates-2026-cochrane-neuropathic'] },
     ],
     next: ['sleep', 'inflammation', 'other-medicines'],
   },
@@ -519,6 +535,10 @@ export const TOPIC_PAGES: TopicPage[] = [
     answer: [
       { text: 'THC makes people drive worse for hours.', cites: ['marcotte-2022-driving', 'arkell-2020-driving', 'mccartney-2021-impairment'] },
       {
+        text: 'How long? In people who do not use cannabis regularly, a model predicts that most driving skills recover within about 5 hours of inhaling 20 mg of THC, and almost all within 7. That is an average, not a safe limit. Swallowed THC may last longer.',
+        cites: ['mccartney-2021-impairment'],
+      },
+      {
         text: 'Using cannabis went with about a third higher odds of a crash, in a 2016 analysis that was corrected in 2018.',
         cites: ['rogeberg-2016-crash-risk'],
       },
@@ -576,6 +596,87 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['memory', 'sleep'],
   },
   {
+    slug: 'heart',
+    name: 'the heart',
+    answer: [
+      {
+        text: 'Reviews disagree. One from 2025 links cannabis use with more sudden heart trouble, such as heart attacks, more strokes, and about twice the risk of dying from heart disease. One from 2023 found no clear link.',
+        cites: ['storck-2025-cardiovascular', 'theerasuwipakorn-2023-heart'],
+      },
+      {
+        text: 'Two studies that followed thousands of people for years found no clear link with heart attacks or strokes either.',
+        cites: ['reis-2017-cardia-heart', 'keyhani-2025-veterans-heart'],
+      },
+      { note: 'None of these studies can prove that cannabis is the cause, and none shows that it is safe for the heart.' },
+    ],
+    people: [
+      {
+        id: 'storck-2025-cardiovascular',
+        text: 'The risk was higher for acute coronary syndrome, which includes heart attacks (1.29 times), for stroke (1.20 times) and for death from cardiovascular disease (2.10 times). Most studies looked at one point in time, so they cannot show a cause.',
+      },
+      {
+        id: 'theerasuwipakorn-2023-heart',
+        text: 'No clear link with heart attack (1.29) or stroke (1.35). But the ranges run from 0.80 to 2.08 and from 0.74 to 2.47, so a higher risk is not ruled out.',
+      },
+      {
+        id: 'reis-2017-cardia-heart',
+        text: 'Followed for more than 25 years from the age of 18 to 30, people who used cannabis did not get more heart disease or strokes by middle age.',
+      },
+      {
+        id: 'keyhani-2025-veterans-heart',
+        text: 'These veterans already had heart disease. Over 3.3 years, those who smoked cannabis did not clearly have more heart attacks, strokes or deaths. Only 2% were women.',
+      },
+      {
+        id: 'teraoka-2024-heart-rhythm',
+        text: 'Over about 6 years, people who had ever used cannabis did not get atrial fibrillation, an irregular heartbeat, more often. The study knew how often they had used it in their lives, but not how.',
+      },
+      {
+        id: 'mittleman-2001-heart-attack-trigger',
+        text: 'The risk of a heart attack was 4.8 times as high in the hour after smoking cannabis. Only 9 people had smoked within that hour, and the authors call it a rare trigger.',
+      },
+      {
+        id: 'jeffers-2024-heart-survey',
+        text: 'Daily users had higher odds of a past heart attack (1.25) and stroke (1.42), and so did those who never smoked tobacco. People were asked once, so nobody knows which came first.',
+      },
+      {
+        id: 'lin-2022-heart-rhythm',
+        text: 'People whose hospital records noted cannabis use were more likely to develop an irregular heartbeat (1.35). Such records may pick out people who are less healthy.',
+      },
+      {
+        id: 'dujic-2024-cbd-blood-pressure',
+        text: 'In people with high blood pressure, CBD lowered the upper value by about 5 mmHg after two and a half weeks. Whether that prevents heart attacks was not tested.',
+      },
+      {
+        id: 'jadoon-2017-cbd-blood-pressure',
+        text: 'One dose of CBD lowered blood pressure in healthy men, and made the heart beat faster.',
+      },
+    ],
+    lab: [],
+    gaps: [
+      {
+        text: 'Whether smoking, vaping and eating cannabis differ for the heart. A study of 150,554 people could not tell them apart.',
+        cites: ['teraoka-2024-heart-rhythm'],
+      },
+      { note: 'How much of the link comes from tobacco, other drugs and poor health.' },
+      { text: 'Whether CBD protects the heart. The longest trial we hold ran for five weeks and measured blood pressure, not heart attacks.', cites: ['dujic-2024-cbd-blood-pressure'] },
+    ],
+    safety: [
+      {
+        text: 'In the hour after smoking cannabis, the risk of a heart attack was 4.8 times as high, a figure that rests on 9 people. It fell quickly after that.',
+        cites: ['mittleman-2001-heart-attack-trigger'],
+      },
+      {
+        text: 'One dose of CBD raised the heart rate and lowered blood pressure. The authors say that people who take it should have this in mind.',
+        cites: ['jadoon-2017-cbd-blood-pressure'],
+      },
+      {
+        text: 'Cannabis and CBD can interact with warfarin, a blood thinner. Five of seven people in published cases needed a new dose.',
+        cites: ['nachnani-2024-interactions'],
+      },
+    ],
+    next: ['other-medicines', 'dependence', 'pregnancy'],
+  },
+  {
     slug: 'pregnancy',
     name: 'pregnancy',
     answer: [
@@ -583,7 +684,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Cannabis use in pregnancy goes with higher odds of preterm birth, low birth weight and small babies.',
         cites: ['lo-2025-pregnancy'],
       },
-      { note: 'These studies compared people, they did not test anything on them. So they show a link, not a proven cause.' },
+      {
+        text: 'THC passes into breast milk, and was found there up to about 6 days after use. What it does to a breastfed baby, the studies we hold do not say.',
+        cites: ['bertrand-2018-breast-milk', 'baker-2018-breast-milk'],
+      },
+      { note: 'The studies of pregnancy compared people, they did not test anything on them. So they show a link, not a proven cause.' },
       {
         text: 'Two reviews disagree on low birth weight. In 2023 the link was not significant once studies allowed for other factors. In 2025 a review that allowed for tobacco, with newer studies, did find it, at moderate certainty.',
         cites: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
@@ -598,11 +703,23 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'solmi-2023-umbrella',
         text: 'The evidence supports avoiding cannabis in pregnancy. The link with low birth weight was not significant in studies that allowed for other factors. A newer review came to another result.',
       },
+      {
+        id: 'bertrand-2018-breast-milk',
+        text: 'THC was in 63% of the milk samples these women gave, up to about 6 days after they last used cannabis. Nobody measured how much a baby took in.',
+      },
+      {
+        id: 'baker-2018-breast-milk',
+        text: 'After one smoke, a little THC passed into the milk. The authors estimate that a fully breastfed baby takes in 2.5% of the mother’s dose on average. They advise mothers to be cautious.',
+      },
+      {
+        id: 'nidey-2026-breastfed-development',
+        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. That does not show that cannabis in milk is harmless.',
+      },
     ],
     lab: [],
     gaps: [
       { note: 'What CBD alone does in pregnancy.' },
-      { note: 'What cannabis does while breastfeeding.' },
+      { text: 'What THC in breast milk does to a baby’s brain in the long run.', cites: ['baker-2018-breast-milk'] },
       { note: 'Whether any terpene matters. Our library holds no study of terpenes in pregnancy.' },
     ],
     safety: [
@@ -671,7 +788,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'wilson-2026-mental-health',
-        text: 'Cannabinoids as a treatment gave different answers: low-certainty evidence of benefit for cannabis use disorder, none for opioid use disorder, and more craving in people with cocaine use disorder.',
+        text: 'Cannabinoids as a treatment gave different answers: low-certainty evidence that CBD together with THC helps with cannabis use disorder, no clear benefit for opioid use disorder, and more craving in people with cocaine use disorder.',
       },
       {
         id: 'gilman-2022-card-trial',
@@ -691,7 +808,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     safety: [
       { text: 'The risk of dependence among young people who use cannabis weekly or daily could lie anywhere from 22% to 44%.', cites: ['leung-2020-cud'] },
     ],
-    next: ['teenagers', 'sleep', 'psychosis'],
+    next: ['heart', 'teenagers', 'psychosis'],
   },
   {
     slug: 'teenagers',
@@ -742,7 +859,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     slug: 'inflammation',
     name: 'inflammation',
     answer: [
-      { note: 'Our library holds no trial of cannabis or CBD for an inflammatory disease in people. What follows is about terpenes and plant oils.' },
+      { note: 'Our library holds no trial of cannabis or CBD for an inflammatory disease in people. What follows is about terpenes, plant oils and mixtures.' },
       {
         text: 'Several terpenes calm inflammation in animals and cells.',
         cites: ['fernandes-2007-humulene', 'gertsch-2008-bcp-cb2', 'mcdougall-2022-myrcene-arthritis'],
@@ -755,7 +872,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'ricci-2022-geraniol-ibs',
-        text: 'Inflammatory markers in the blood did not differ between a geraniol supplement and placebo.',
+        text: 'Inflammatory markers in the blood did not differ between capsules of ginger with some geraniol and placebo.',
       },
       {
         id: 'shim-2019-bcp-hpylori',
@@ -763,7 +880,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'worth-2009-cineole-copd',
-        text: 'Eucalyptol on top of normal treatment meant fewer flare-ups of COPD, in 28.2% of people against 45.5%. Lung function did not differ significantly.',
+        text: 'Eucalyptol on top of normal treatment meant fewer flare-ups of COPD, in 28.2% of people against 45.5%. The abstract says that lung function improved as part of a combined measure. On its own it did not differ significantly.',
       },
       {
         id: 'juergens-2003-cineole-asthma',
@@ -918,7 +1035,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['nachnani-2024-interactions'],
       },
       {
-        text: 'Most of that comes from case reports, so a medicine missing from the list is not proven safe.',
+        text: 'Antidepressants: CBD raised the level of citalopram in the blood, and probably that of escitalopram. For THC our library holds only a computer model, which predicts higher levels too.',
+        cites: ['salcedo-2026-cbd-citalopram', 'anderson-2021-cbd-citalopram', 'vaughn-2021-antidepressants-thc'],
+      },
+      {
+        text: 'Most of what is known comes from case reports, so a medicine missing from the list is not proven safe.',
         cites: ['nachnani-2024-interactions'],
       },
     ],
@@ -926,6 +1047,18 @@ export const TOPIC_PAGES: TopicPage[] = [
       {
         id: 'nachnani-2024-interactions',
         text: 'In the seven cases with warfarin, five people needed a new dose and two had side effects.',
+      },
+      {
+        id: 'salcedo-2026-cbd-citalopram',
+        text: 'After 12 days of CBD, healthy adults were exposed to 43% more of the antidepressant citalopram. It was a single dose, so nobody knows from this whether side effects increase. Morphine hardly changed in another 20 people.',
+      },
+      {
+        id: 'anderson-2021-cbd-citalopram',
+        text: 'Six people on citalopram or escitalopram had more of the antidepressant in their blood once CBD was added. In the lab, CBD hardly changed how sertraline, fluoxetine and mirtazapine are broken down.',
+      },
+      {
+        id: 'vaughn-2021-antidepressants-thc',
+        text: 'Computer models predict that THC and CBD raise the levels of sertraline, citalopram and escitalopram in teenagers. For sertraline that disagrees with a lab test, and nobody has measured it here.',
       },
       {
         id: 'florian-2025-cbd-liver',
@@ -951,12 +1084,17 @@ export const TOPIC_PAGES: TopicPage[] = [
     lab: [],
     gaps: [
       { text: 'How most common medicines mix with cannabis. What we hold is largely case reports.', cites: ['nachnani-2024-interactions'] },
+      { note: 'What THC does to people who take an antidepressant. Our library holds no study that measured it.' },
       { note: 'Whether terpenes interact with medicines.' },
     ],
     safety: [
+      {
+        text: 'The authors of the study in six people ask doctors to watch for side effects when CBD is added to citalopram or escitalopram.',
+        cites: ['anderson-2021-cbd-citalopram'],
+      },
       { text: 'The absence of a medicine from the list does not make the combination safe.', cites: ['nachnani-2024-interactions'] },
     ],
-    next: ['epilepsy', 'cancer', 'nausea'],
+    next: ['heart', 'epilepsy', 'cancer'],
   },
 ]
 

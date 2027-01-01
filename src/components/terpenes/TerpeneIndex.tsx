@@ -15,10 +15,10 @@ export interface TerpeneRow {
   aroma: string[]
   families: AromaFamily[]
   human: HumanReach
-  reach: string
-  lead: { text: string; outcome: Outcome; about?: string } | null
-  /** First safety finding, shown next to the lead so neither hides the other. */
-  safety: { text: string; about?: string } | null
+  /** The finding closest to people, in one sentence. */
+  line: string
+  /** Its verdict, and a sign where there is a safety finding too. The terpene's page has the rest. */
+  verdicts: Outcome[]
   /** Colour field and ink, worked out on the server. */
   lit: { style: CSSProperties; 'data-tone': 'dark' | 'light' }
   /** Drawn on the server, so the browser does not download the coordinates of every molecule. */
@@ -88,27 +88,20 @@ function Tile({ row }: { row: TerpeneRow }) {
           {row.aroma.length > 0 && <p>Smells {row.aroma.join(', ')}</p>}
         </div>
         <div className={styles.drawing}>{row.sketch}</div>
-        {row.human !== 'none' && row.lead ? (
-          <div className={styles.found}>
-            <Finding outcome={row.lead.outcome} about={row.lead.about} text={row.lead.text} />
-            {row.safety && row.lead.outcome !== 'safety' && <Finding outcome="safety" {...row.safety} />}
-          </div>
-        ) : (
-          <div className={styles.found}>
-            <p>{row.reach}</p>
-            {row.safety && <Finding outcome="safety" {...row.safety} />}
-          </div>
-        )}
+        <div className={styles.found}>
+          {row.verdicts.length > 0 && (
+            <div>
+              {row.verdicts.map((outcome) => (
+                <OutcomeTag key={outcome} outcome={outcome} />
+              ))}
+            </div>
+          )}
+          <p>{row.line}</p>
+        </div>
       </motion.div>
     </motion.li>
   )
 }
-
-const Finding = ({ outcome, about, text }: { outcome: Outcome; about?: string; text: string }) => (
-  <p>
-    <OutcomeTag outcome={outcome} about={about} /> {text}
-  </p>
-)
 
 function Group({ title, note, rows }: { title: string; note: string; rows: TerpeneRow[] }) {
   if (rows.length === 0) return null

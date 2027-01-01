@@ -81,6 +81,13 @@
     --deep-head: #eaff9e;
   }
 
+  // Deep red, with one warm light.
+  &[data-topic='heart'] {
+    --day: radial-gradient(54% 66% at 24% 50%, #b01645, #620a2b 58%, #2a0414) #2a0414;
+    --deep: #2a0414;
+    --deep-head: #ffb3c4;
+  }
+
   &[data-topic='pregnancy'] {
     --day: #fdf1e7;
     --day-ink: #4d1804;
@@ -221,21 +228,10 @@
   }
 }
 
-/* A swinging page is as wide as the window, its words are not. */
-@include from($bp-lg) {
-  .page[data-arrange='swing'] .people [data-step] {
-    width: 42%;
-
-    &[data-turn] {
-      margin-left: 58%;
-    }
-  }
-}
-
 /* A quiet page is read, not flown over. */
 .page[data-arrange='quiet'] {
   .study,
-  .intro {
+  .aside {
     min-height: 0;
     padding: clamp(1.75rem, 3.5vw, 3rem) 0;
   }
@@ -265,16 +261,18 @@
   }
 }
 
+/* Only a study whose people we can draw gets a screen for itself. */
 .intro,
+.aside,
+.sheets,
 .study {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 62svh;
   padding: 2.5rem 0;
 
   @include from($bp-lg) {
-    min-height: 100svh;
+    padding: 4rem 0;
   }
 
   h2 {
@@ -289,6 +287,57 @@
     line-height: 1.45;
     text-wrap: pretty;
   }
+}
+
+.intro,
+.study:not([data-sheets]) {
+  min-height: 56svh;
+
+  @include from($bp-lg) {
+    min-height: 88svh;
+  }
+}
+
+.sheets {
+  h3 {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(1.75rem, 2.6vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .verdict {
+    margin-bottom: 0.4rem;
+  }
+
+  .finding {
+    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  }
+
+  .page & .source {
+    margin-top: 0.15rem;
+
+    details {
+      flex: 0 1 auto;
+
+      &[open] {
+        flex-basis: 100%;
+      }
+    }
+  }
+}
+
+.aside h2 {
+  max-width: 11em;
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
 }
 
 .study h3 {
@@ -405,9 +454,13 @@
   }
 }
 
-.tally {
-  margin-bottom: 1.75rem;
+.tallies {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.75rem 0;
+}
 
+.tally {
   &[data-side='terpene'] {
     --seed-effect: var(--seed-terpene);
 
@@ -435,7 +488,7 @@
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    font-size: clamp(1.3rem, 2vw, 1.9rem);
+    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
     font-weight: 600;
     line-height: 1.2;
   }

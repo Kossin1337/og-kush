@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { noseData } from '@/components/home/noseData'
 import { planetData } from '@/components/home/planetData'
-import { humanTrials, PEOPLE } from '@/components/home/trials'
-import { lineage, papers } from '@/lib/data'
+import { humanTrials, isTiny, PEOPLE } from '@/components/home/trials'
+import { lineage, papers, strains, terpenes } from '@/lib/data'
 
 const WORDS: Record<number, string> = { 80: 'Eighty' }
 
@@ -32,10 +34,32 @@ describe('people in the trials on the home page', () => {
     expect(effects.slice(-without.length).map(({ id }) => id)).toEqual(without)
   })
 
+  it('says that the sleep trial found very little', () => {
+    expect(humanTrials(papers).filter(isTiny).map(({ id }) => id)).toEqual(['wang-2025-cbd-terpenes-sleep'])
+  })
+
+  it('does not give geraniol the credit for capsules that were mostly ginger', () => {
+    expect(PEOPLE['ricci-2022-geraniol-ibs']!.topic).toMatch(/^Ginger/)
+  })
+
   it('keeps nulls and harms in view', () => {
     const results = humanTrials(papers).map(({ result }) => result)
     expect(results.filter((result) => result === 'null').length).toBeGreaterThan(2)
     expect(results.filter((result) => result === 'safety').length).toBeGreaterThan(3)
+  })
+})
+
+describe('follow your nose', () => {
+  const { smells, compared } = noseData(terpenes, strains)
+
+  it('has both pictures of every bloom (rerun scripts/blooms/glow.mjs if not)', () => {
+    const files = smells.flatMap(({ id, strains: own }) => own.flatMap((strain) => ['', '-calm'].map((state) => `public/blooms/glow/${strain.id}-${id}${state}.webp`)))
+    expect(files.filter((file) => !existsSync(new URL(`../${file}`, import.meta.url)))).toEqual([])
+  })
+
+  it('never shows a smell with a single strain, or more strains than were compared', () => {
+    expect(Math.min(...smells.map(({ strains: own }) => own.length))).toBeGreaterThan(1)
+    expect(new Set(smells.flatMap(({ strains: own }) => own.map(({ id }) => id))).size).toBeLessThanOrEqual(compared)
   })
 })
 

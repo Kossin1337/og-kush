@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
 import { familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, humanReach, leadFinding } from '@/components/terpenes/findings'
-import { reach } from '@/components/terpenes/indexFilters'
+import { findingsFor, humanReach, type Outcome } from '@/components/terpenes/findings'
 import { litProps } from '@/components/terpenes/lit'
 import TerpeneIndex, { type TerpeneRow } from '@/components/terpenes/TerpeneIndex'
 import { papers, terpenes } from '@/lib/data'
+import { toLibraryEntry } from '@/lib/paperFilters'
 import { moleculeFor } from '@/lib/molecules'
 import styles from './page.module.scss'
 
@@ -17,18 +17,20 @@ export const metadata: Metadata = {
 
 const rows: TerpeneRow[] = terpenes.map((terpene) => {
   const findings = findingsFor(terpene, papers)
-  const lead = leadFinding(findings)
-  const safety = findings.find(({ outcome }) => outcome === 'safety')
+  const human = humanReach(findings)
+  const told = papers.filter(({ id }) => terpene.short?.paperIds.includes(id)).map(toLibraryEntry)
+  // Animals and cells get no verdict here, where it could be read as one about people.
+  const verdicts: Outcome[] = human === 'none' ? [] : [...new Set(told.map(({ result }) => result))]
+  if (findings.some(({ outcome }) => outcome === 'safety') && !verdicts.includes('safety')) verdicts.push('safety')
   const molecule = moleculeFor(terpene.id)
   return {
     id: terpene.id,
     name: terpene.name,
     aroma: terpene.aroma,
     families: familiesOf(terpene.aroma),
-    human: humanReach(findings),
-    reach: reach(findings),
-    lead: lead ? { text: lead.text, outcome: lead.outcome, about: lead.about } : null,
-    safety: safety ? { text: safety.text, about: safety.about } : null,
+    human,
+    line: terpene.short?.text ?? 'Our library holds no study of it.',
+    verdicts,
     lit: litProps(terpene.id),
     sketch: molecule && <MoleculeSketch molecule={molecule} />,
   }

@@ -1,6 +1,6 @@
 import { huddle } from './huddle'
 import type { PaperResult } from '@/lib/paperResult'
-import type { Trial } from './trials'
+import { isTiny, type Trial } from './trials'
 
 /** The marks are dark on light ground and light on dark ground. This is how light, per result: see the grounds in Crowd.module.scss. */
 const LIGHT: Record<PaperResult, number> = { null: 1, mixed: 1, safety: 0, effect: 0, measured: 0 }
@@ -46,6 +46,9 @@ const noise = (n: number) => {
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
 /** Falls, hits the ground and springs up once. */
 const drop = (t: number) => (t < 0.62 ? (t / 0.62) ** 2 : 1 - 0.1 * (1 - ((t - 0.81) / 0.19) ** 2))
+
+/** Diameter of a mark in a trial with a very small effect, as a part of the usual one. */
+export const TINY = 0.5
 
 /** From the edge of a group to the ring around it, and the stroke of the ring, in marks. */
 export const RING = { gap: 1, stroke: 0.3 }
@@ -201,7 +204,7 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         const box = allBoxes[person.trial]!
         const one = box.width / huddles[person.trial]!.width
         const [x, y] = huddles[person.trial]!.spots[person.index]!
-        return { x: box.left + box.width / 2 + x * one, y: box.top - top + box.height / 2 + y * one, size: one * 0.9, light: LIGHT[trials[person.trial]!.result] }
+        return { x: box.left + box.width / 2 + x * one, y: box.top - top + box.height / 2 + y * one, size: one * 0.9 * (isTiny(trials[person.trial]!) ? TINY : 1), light: LIGHT[trials[person.trial]!.result] }
       }
       const small = width < 768 ? 2.5 : 4
       return { x: person.a * width, y: edge + 2 - person.b ** 2.2 * (width < 768 ? 34 : 64), size: small + person.c * small * 0.5, light: ground }

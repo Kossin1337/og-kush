@@ -29,6 +29,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    padding: 0.3rem 0;
     line-height: 1.15;
     font-size: 1.15rem;
     font-weight: 600;
@@ -46,7 +47,8 @@
 
 .columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  // Wide enough for the longest link on one line, also on small phones.
+  grid-template-columns: 1fr auto;
   gap: 2.5rem clamp(1rem, 8vw, 9rem);
   padding: 0 var(--gutter);
 

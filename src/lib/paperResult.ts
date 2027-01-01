@@ -1,5 +1,5 @@
 import type { FindingTag, Subject } from './paperFilters'
-import type { Certainty, PaperOutcome } from './types'
+import type { Certainty, EffectSize, PaperOutcome } from './types'
 
 /**
  * What a paper reports, in one word. `effect` says only that something changed, which is not the same as a benefit:
@@ -17,6 +17,12 @@ export const RESULT_LABEL: Record<PaperResult, string> = {
   effect: 'Found an effect',
   measured: 'Measured or described',
 }
+
+const SMALL: Record<EffectSize, string> = { small: 'Found a small effect', 'very-small': 'Found a very small effect' }
+
+/** The verdict in words. An effect that its authors call small is called small wherever it is named. */
+export const resultLabel = ({ result, effectSize }: { result: PaperResult; effectSize?: EffectSize }): string =>
+  result === 'effect' && effectSize ? SMALL[effectSize] : RESULT_LABEL[result]
 
 /** For sentences: "3 papers on sleep found no clear effect". */
 export const RESULT_VERB: Record<PaperResult, [one: string, many: string]> = {
@@ -98,6 +104,7 @@ export interface Verdict {
   result: PaperResult
   about?: string
   certainty?: Certainty
+  effectSize?: EffectSize
   /** For one outcome: how many people it is about, null when unknown. */
   participants?: number | null
   /** For one outcome of a review: how many studies were pooled for it. */
@@ -109,11 +116,20 @@ export interface Verdict {
  * questions. Their `outcomes` in the data name the topic page, the outcome, and how many people it is about.
  */
 export function verdictOn(
-  { result, certainty, outcomes }: { result: PaperResult; certainty?: Certainty; outcomes?: PaperOutcome[] },
+  { result, certainty, effectSize, outcomes }: { result: PaperResult; certainty?: Certainty; effectSize?: EffectSize; outcomes?: PaperOutcome[] },
   topic: string,
 ): Verdict {
   const own = outcomes?.find((outcome) => outcome.topic === topic)
-  return own ? { result: own.result, about: own.about, certainty: own.certainty, participants: own.participants, studies: own.studies } : { result, certainty }
+  return own
+    ? {
+        result: own.result,
+        about: own.about,
+        certainty: own.certainty,
+        effectSize: own.effectSize,
+        participants: own.participants,
+        studies: own.studies,
+      }
+    : { result, certainty, effectSize }
 }
 
 /** Low certainty must look faint wherever a result is drawn. */
@@ -128,6 +144,6 @@ export const CERTAINTY_LABEL: Record<Certainty, string> = {
 
 /** "Found an effect", or "Found an effect: insomnia, low certainty" when it is about one outcome and hardly sure. */
 export const verdictLabel = (verdict: Verdict): string => {
-  const label = verdict.about ? `${RESULT_LABEL[verdict.result]}: ${verdict.about}` : RESULT_LABEL[verdict.result]
+  const label = verdict.about ? `${resultLabel(verdict)}: ${verdict.about}` : resultLabel(verdict)
   return verdict.certainty && isFaint(verdict) ? `${label}, ${CERTAINTY_LABEL[verdict.certainty]}` : label
 }

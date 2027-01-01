@@ -22,6 +22,8 @@ export interface Source {
 
 export type Certainty = 'high' | 'moderate' | 'low' | 'very-low'
 
+/** How large an effect is, in the authors' own words. Only for effects that are small, so nobody reads them as more. */
+export type EffectSize = 'small' | 'very-small'
 export interface PaperOutcome {
   /** Slug of the topic page. */
   topic: string
@@ -33,6 +35,7 @@ export interface PaperOutcome {
   /** How many of a review's studies were pooled for this outcome, where only that is known. */
   studies?: number
   certainty?: Certainty
+  effectSize?: EffectSize
 }
 
 export interface Paper {
@@ -54,6 +57,8 @@ export interface Paper {
   plain?: string
   /** How sure the authors are of their main result, where they rate it. */
   certainty?: Certainty
+  /** Where the authors call their main effect small. */
+  effectSize?: EffectSize
   /** Papers that answer several questions: the verdict on one of them, for that topic's page. */
   outcomes?: PaperOutcome[]
   limitations: string | null
@@ -78,6 +83,8 @@ export interface Terpene {
   aroma: string[]
   boilingPointC: number | null
   alsoFoundIn: string[]
+  /** One plain sentence for lists: the finding closest to people. Names the species, and says no more than `evidence`. */
+  short?: { text: string; paperIds: string[] }
   evidence: {
     claim: string
     evidenceLevel: EvidenceLevel

@@ -1,82 +1,74 @@
 @use '../../styles/tokens' as *;
 
+/* On the ground of the topics above it, as the smaller half of the same scene. */
 .questions {
-  background: $leaf;
-  color: $glow;
-  padding: clamp(3.5rem, 9svh, 6rem) var(--gutter);
+  padding: 0 var(--gutter) clamp(3rem, 8svh, 5rem);
+  background: $glow;
+  color: $leaf;
 
-  // The questions themselves are the heading you see.
   h2 {
-    margin: 0 0 1.25rem;
-    color: $limegreen;
-    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   }
 
   ul {
+    display: grid;
+    gap: 0.25rem clamp(1.5rem, 3vw, 3.5rem);
     margin: 0;
     padding: 0;
-    font-family: var(--font-display), serif;
-    font-size: clamp(2.25rem, 5.7vw, 6.75rem);
-    font-weight: 900;
-    font-variation-settings: 'SOFT' 100;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
     list-style: none;
-  }
 
-  li {
-    display: inline;
+    @include from($bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
 
-    // Every other question is thin, so it is plain where one stops and the next begins.
-    &:nth-child(even) {
-      font-weight: 300;
-      letter-spacing: -0.045em;
+    @include from($bp-lg) {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 1rem;
     }
   }
 
   a {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4rem;
+    color: inherit;
+    font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.25;
     text-decoration: none;
-    // A marker pen: drawn over the question from its first word to its last.
-    background: linear-gradient($glow, $glow) 0 50% / 0 100% no-repeat;
-    box-decoration-break: slice;
-    transition:
-      background-size 0.55s $ease,
-      color 0.3s;
+
+    &:hover span,
+    &:focus-visible span {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
+    }
+
+    &:hover i > * {
+      transform: scale(1.15) rotate(-8deg);
+    }
   }
 
-  // While one question is pointed at, the others step back. They stay readable.
-  ul:has(a:hover) a:not(:hover) {
-    color: rgba($glow, 0.62);
-  }
+  // All pictures take the same room, so the questions start in line.
+  i {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 2.75rem;
 
-  a:hover,
-  a:focus-visible {
-    background-size: 100% 100%;
-    color: $leaf;
-    outline: none;
-  }
-}
+    > * {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      transition: transform 0.6s $ease;
+    }
 
-.pair {
-  white-space: nowrap;
-}
-
-.pair i {
-  display: inline-flex;
-  height: 0.84em;
-  vertical-align: -0.1em;
-
-  > * {
-    width: auto;
-    height: 100%;
-    transition: transform 0.6s $ease;
-  }
-
-  img + img {
-    margin-left: -0.22em;
-  }
-
-  a:hover & > * {
-    transform: scale(1.18) rotate(-8deg);
+    img + img {
+      margin-left: -0.9rem;
+    }
   }
 }

@@ -1,18 +1,22 @@
 import { EVIDENCE_ORDER } from '@/lib/data'
 import { type LibraryPaper, type Subject, subjectOf, SUBJECTS, toLibraryEntry } from '@/lib/paperFilters'
-import { type PaperResult, RESULT_LABEL } from '@/lib/paperResult'
-import type { EvidenceLevel, Terpene } from '@/lib/types'
+import { type PaperResult, RESULT_LABEL, resultLabel } from '@/lib/paperResult'
+import type { EffectSize, EvidenceLevel, Terpene } from '@/lib/types'
 
 /** A paper's verdict, or `untested` when a claim only says that studies are missing. */
 export type Outcome = PaperResult | 'untested'
 
 export const OUTCOME_LABEL: Record<Outcome, string> = { ...RESULT_LABEL, untested: 'No study to report' }
 
+export const outcomeLabel = ({ outcome, effectSize }: { outcome: Outcome; effectSize?: EffectSize }): string =>
+  outcome === 'untested' ? OUTCOME_LABEL.untested : resultLabel({ result: outcome, effectSize })
+
 export interface Finding {
   text: string
   level: EvidenceLevel
   subject: Subject
   outcome: Outcome
+  effectSize?: EffectSize
   /** The one outcome this verdict is about, when the paper as a whole got another. */
   about?: string
   mixture: boolean
@@ -47,6 +51,7 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
       // One paper has one verdict everywhere. Only a claim that names another outcome may differ from it.
       outcome: outcome === null ? 'untested' : cited.length === 1 && !about ? toLibraryEntry(cited[0]!).result : outcome,
       about,
+      effectSize: cited.length === 1 ? cited[0]!.effectSize : undefined,
       mixture: mixture ?? false,
       papers: cited,
     }
@@ -61,6 +66,7 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
         level: paper.evidenceLevel,
         subject,
         outcome: result,
+        effectSize: paper.effectSize,
         mixture: false,
         papers: [paper],
       }
@@ -80,9 +86,3 @@ export function humanReach(findings: Pick<Finding, 'subject' | 'mixture'>[]): Hu
   const inPeople = findings.filter(({ subject }) => subject === 'people')
   return inPeople.length === 0 ? 'none' : inPeople.some(({ mixture }) => !mixture) ? 'alone' : 'mixture'
 }
-
-/** The one to show in a list: what people experienced, not only a safety note, when there is a choice. */
-export const leadFinding = (findings: Finding[]): Finding | undefined =>
-  findings.find(({ subject, outcome }) => subject === 'people' && outcome !== 'safety') ??
-  findings.find(({ subject }) => subject === 'people') ??
-  findings[0]

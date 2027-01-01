@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildWorld, flight, inOrder, type Side, type Study } from '@/components/research/about/world'
+import { boxOf, buildWorld, flight, inOrder, type Side, type Study } from '@/components/research/about/world'
 
 const study = (id: string, result: Study['result'], count: number, sheets = false, side: Side = 'cannabis'): Study => ({
   id,
@@ -39,6 +39,14 @@ describe('the world of a topic', () => {
     expect(oil.y - oil.r).toBeGreaterThan(bottom)
     expect(groups.filter(({ result }) => result === 'null')).toHaveLength(2)
     expect(inOrder(both).at(-1)!.id).toBe('oil')
+  })
+  it('lays sheets side by side, so the page can list them next to the picture', () => {
+    const { heads, groups } = buildWorld([...studies, study('g', 'null', 1, true), study('h', 'safety', 1, true)])
+    const sheets = heads.filter(({ sheets: asSheets }) => asSheets)
+    expect(groups.filter(({ result }) => result === 'sheets')).toHaveLength(1)
+    const box = boxOf(sheets)
+    const others = heads.filter((head) => !head.sheets)
+    expect(others.filter(({ x, y }) => x > box.left && x < box.right && y > box.top && y < box.bottom)).toEqual([])
   })
   it('tells what was not found first, and the largest study of each verdict first', () => {
     expect(inOrder(studies).map(({ id }) => id)).toEqual(['c', 'd', 'a', 'b', 'f', 'e'])

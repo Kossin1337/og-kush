@@ -81,6 +81,17 @@ describe('certainty', () => {
     expect(verdictLabel(sleep)).toBe('Found an effect: insomnia, low certainty')
     expect(verdictLabel(wilson)).toBe('No clear effect, low certainty')
   })
+  it('calls an effect small where its authors do', () => {
+    const named = (id: string, topic: string) => verdictLabel(verdictOn(library.find((entry) => entry.id === id)!, topic))
+    expect(named('wang-2025-cbd-terpenes-sleep', 'sleep')).toBe('Found a very small effect')
+    expect(named('wang-2021-chronic-pain', 'pain')).toBe('Found a small effect: chronic pain')
+    // Size says nothing about a harm, a null result or a mixed one.
+    const sized = library.flatMap(({ id, result, effectSize, outcomes = [] }) => [
+      ...(effectSize ? [{ id, result }] : []),
+      ...outcomes.filter((outcome) => outcome.effectSize).map((outcome) => ({ id, result: outcome.result })),
+    ])
+    expect(sized.filter(({ result }) => result !== 'effect')).toEqual([])
+  })
   it('never lends the people of a whole paper to one outcome', () => {
     expect(verdictOn(wilson, 'sleep').participants).toBeNull()
   })

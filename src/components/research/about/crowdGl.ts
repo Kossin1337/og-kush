@@ -40,7 +40,11 @@ void main() {
   vec3 head = heads[int(kind.x + .5)];
   float grown = smoothstep(0., 1., clamp(open * 1.7 - kind.w * .7, 0., 1.));
   float wide = view.z * (kind.z > .5 ? sheet : 1.) * grown;
-  vec2 place = (head.xy + spot * mix(.35, 1., grown) - view.xy) * view.z;
+  // From far away the even order of the seeds beats against the pixels and draws crosses and rings that are not there.
+  // A small random step for each seed breaks that up, and is gone once one can see single seeds.
+  vec2 stray = fract(sin(vec2(dot(spot, vec2(12.9898, 78.233)), dot(spot, vec2(39.346, 11.135)))) * 43758.5453) - .5;
+  stray *= kind.z > .5 ? 0. : 1. - smoothstep(3.5, 7., view.z);
+  vec2 place = (head.xy + spot * mix(.35, 1., grown) + stray - view.xy) * view.z;
   // Never thinner than a pixel and a half: someone far away turns paler, but stays.
   size = max(wide, 1.5);
   light = head.z * min(1., wide / size) * grown;

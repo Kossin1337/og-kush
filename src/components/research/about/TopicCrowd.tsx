@@ -7,26 +7,36 @@ import styles from './TopicCrowd.module.scss'
 import { boxOf, buildWorld, flight, type Study, type View } from './world'
 
 /**
- * Where the words stand. `swing`: they change sides from step to step and the picture is as wide as the page.
- * `quiet`: a picture that never moves, for topics with little to show or much to worry about.
+ * Which side the picture has to itself. `quiet`: on the right, and it never moves, for topics with little to show or much
+ * to worry about.
  */
-export type Arrangement = 'right' | 'left' | 'swing' | 'quiet'
+export type Arrangement = 'right' | 'left' | 'quiet'
+
+interface Shown {
+  view: View
+  /** How brightly each head shines. */
+  lit: number[]
+  /** 0 to 1: how clearly the groups' names show. */
+  names: number
+}
 
 interface Props {
   studies: Study[]
   arrangement: Arrangement
   opening: ReactNode
   /**
-   * An element with `data-step="<study id>"` brings the camera to that study, `data-step="cannabis"` or "terpene" to
-   * that side, and `data-step="all"` shows every study. `data-turn` moves the picture to the left of a swinging page.
+   * An element with `data-step="<study id>"` brings the camera to that study, several ids to all of them together,
+   * `data-step="cannabis"` or "terpene" to that side, and `data-step="all"` shows every study. With `data-only`, one of
+   * them is lit. Steps may lie inside each other.
    */
   children: ReactNode
 }
 
-const smooth = (from: number, to: number, value: number) => {
-  const t = Math.min(1, Math.max(0, (value - from) / (to - from)))
-  return t * t * (3 - 2 * t)
-}
+/** A flight takes this many milliseconds, and always runs to its end. */
+const FLIGHT = 1150
+/** How far past the edge of a step the reader must be before the camera leaves, as a share of the window. */
+const SLACK = 0.04
+
 const round = (value: number) => Math.round(value * 10) / 10
 
 /** The colours the page sets as `--seed-…`, so a new ground needs no new code. */
@@ -42,8 +52,8 @@ function coloursOf(element: HTMLElement): Colours {
 }
 
 /**
- * Everyone who took part, as one seed each. The camera flies from study to study while the reader passes them, always
- * over the same plane, so twenty people look like few and five thousand like many.
+ * Everyone who took part, as one seed each. When the reader reaches a study, the camera flies there by the clock and
+ * lands, wherever the page stops. It is always the same plane, so twenty people look like few and five thousand like many.
  */
 export default function TopicCrowd({ studies, arrangement, opening, children }: Props) {
   const root = useRef<HTMLDivElement>(null)
@@ -65,18 +75,22 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
     const labels = [...names.current!.children] as HTMLElement[]
     /** The heads each step is about. */
     const focus = steps.map(({ dataset: { step } }) => {
-      const one = world.heads.filter(({ id, side }) => id === step || side === step)
+      const wanted = step!.split(' ')
+      const one = world.heads.filter(({ id, side }) => wanted.includes(id) || side === step)
       return new Set(one.length > 0 ? one : world.heads)
     })
+    const only = steps.map(({ dataset }) => dataset.only)
     const whole = focus.map((set) => set.size === world.heads.length)
-    const swing = () => arrangement === 'swing' && beside.matches
     painter.paint(coloursOf(root.current!))
 
     let [width, height] = [1, 1]
     let views: View[] = []
-    let flights: ((t: number) => View)[] = []
-    let at = -1
-    let last = 0
+    /** What the picture shows now, and where the running flight started and leads. */
+    let shown: Shown | null = null
+    let from: Shown | null = null
+    let way: ((t: number) => View) | null = null
+    let goal = 0
+    let left = 0
     let began = 0
     let request = 0
     let visible = true
@@ -85,70 +99,84 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
       painter.resize()
       ;[width, height] = [sheet.clientWidth, sheet.clientHeight]
       const short = Math.min(width, height)
-      const room = swing() ? width * 0.5 : width
       views = focus.map((set, step) => {
         const heads = [...set]
         // The quiet picture shows everyone all the time. Only the light moves.
         if (heads.length === 1 && arrangement !== 'quiet') {
           const head = heads[0]!
-          return { x: head.x, y: head.y, across: Math.max((head.r * 2.5 * short) / Math.min(room, height), 7) }
+          return { x: head.x, y: head.y, across: Math.max((head.r * 2.5 * short) / Math.min(width, height), 7) }
         }
         const box = arrangement === 'quiet' ? world.box : boxOf(heads)
         const view = {
           x: (box.left + box.right) / 2,
           y: (box.top + box.bottom) / 2,
-          across: Math.max(((box.right - box.left) * short) / (room * 0.86), ((box.bottom - box.top) * short) / (height * 0.78)),
+          across: Math.max(((box.right - box.left) * short) / (width * 0.86), ((box.bottom - box.top) * short) / (height * 0.78)),
         }
+        // A few sheets need no more than half the picture.
+        if (!whole[step]) view.across = Math.max(view.across, 16)
         // In the opening the picture stands a little lower, clear of the menu.
         return step === 0 && beside.matches ? { ...view, y: view.y - view.across * 0.03 } : view
       })
-      flights = views.slice(1).map((view, index) => flight(views[index]!, view))
+      // Whatever was under way, a new size starts from its end.
+      shown = null
     }
 
-    /** How far the reader is, counted in steps. Around each step the picture holds still for a while. */
-    const goal = () => {
-      const line = window.innerHeight * (beside.matches ? 0.5 : 0.72)
-      const middles = steps.map((step) => {
-        const box = step.getBoundingClientRect()
-        return box.top + box.height / 2
-      })
-      const next = middles.findIndex((middle) => middle > line)
-      if (next === 0) return 0
-      if (next < 0) return steps.length - 1
-      const part = (line - middles[next - 1]!) / (middles[next]! - middles[next - 1]!)
-      return next - 1 + (still.matches ? Math.round(part) : smooth(0.22, 0.78, part))
+    /** The step the reader is at: the last one whose top has passed the reading line. */
+    const stepAt = () => {
+      const high = window.innerHeight
+      const line = high * (beside.matches ? 0.5 : 0.72)
+      const tops = steps.map((step) => step.getBoundingClientRect().top - line)
+      const passed = (slack: number) => Math.max(0, tops.findLastIndex((top) => top <= slack))
+      // Near an edge the camera stays where it is, so a trembling finger cannot send it back and forth.
+      return Math.min(Math.max(goal, passed(-SLACK * high)), passed(SLACK * high))
     }
+
+    const rest = (step: number): Shown => ({
+      view: views[step]!,
+      // The others stay as a glow. In the quiet picture that is how one sees who is meant.
+      lit: world.heads.map((head) => (!focus[step]!.has(head) ? 0.17 : !only[step] || head.id === only[step] ? 1 : 0.38)),
+      names: whole[step] && step > 0 ? 1 : 0,
+    })
 
     const frame = (now: number) => {
       request = 0
-      const wanted = goal()
-      const pace = Math.min(0.05, (now - last) / 1000)
-      last = now
       began ||= now
-      at = at < 0 || still.matches ? wanted : at + (wanted - at) * (1 - Math.exp(-pace * 9))
-      if (Math.abs(wanted - at) < 0.0005) at = wanted
+      const next = stepAt()
+      if (!shown || still.matches) {
+        goal = next
+        shown = rest(goal)
+        from = null
+      } else if (next !== goal) {
+        goal = next
+        from = shown
+        way = flight(from.view, views[goal]!)
+        left = now
+      }
+      if (from) {
+        const part = Math.min(1, (now - left) / FLIGHT)
+        // Off quickly, and down gently.
+        const along = (1 - Math.cos(Math.PI * part ** 0.8)) / 2
+        const to = rest(goal)
+        const mix = (a: number, b: number) => a + (b - a) * along
+        shown = {
+          view: way!(along),
+          lit: to.lit.map((light, index) => mix(from!.lit[index]!, light)),
+          names: to.names * Math.max(0, along * 4 - 3),
+        }
+        if (part === 1) {
+          shown = to
+          from = null
+        }
+      }
       const open = still.matches ? 1 : Math.min(1, (now - began) / 1500)
-      const index = Math.min(Math.floor(at), steps.length - 2)
-      const part = at - index
-      const view = { ...flights[index]!(part) }
-      const between = (value: (step: number) => number) => value(index) * (1 - part) + value(index + 1) * part
-
-      // On a swinging page the others would stand behind the words, so there they go out.
-      const dim = swing() ? 0 : 0.17
-      const lit = world.heads.map((head) => between((step) => (focus[step]!.has(head) ? 1 : dim)))
       // On small screens the picture stands above the text, on a dark ground of its own.
       const split = beside.matches && arrangement !== 'quiet' ? dark.current!.getBoundingClientRect().top - sheet.getBoundingClientRect().top : 0
-      if (swing()) {
-        const aside = between((step) => ('turn' in steps[step]!.dataset ? 0.24 : -0.24)) * width
-        view.x += (aside * view.across) / Math.min(width, height)
-      }
-      painter.draw(view, split, lit, 1 - (1 - open) ** 3)
+      painter.draw(shown.view, split, shown.lit, 1 - (1 - open) ** 3)
 
       // The groups get their names once all of them are in view on the dark ground.
-      const named = between((step) => (whole[step] && step > 0 ? 1 : 0))
-      names.current!.style.opacity = String(smooth(0.75, 1, named))
-      if (named > 0.7) nameGroups(view)
-      if (visible && (at !== wanted || open < 1)) ask()
+      names.current!.style.opacity = String(shown.names)
+      if (shown.names > 0) nameGroups(shown.view)
+      if (visible && (from || open < 1)) ask()
     }
 
     /** Each name stands below its group, or above or beside it where it would cover someone. */
@@ -243,9 +271,9 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
           ))}
         </svg>
         <ul ref={names}>
-          {world.groups.map(({ side, result, count }) => (
+          {world.groups.map(({ side, result }) => (
             <li key={side + result} data-side={side}>
-              {RESULT_LABEL[result]}: {count}
+              {result === 'sheets' ? 'Drawn as sheets' : RESULT_LABEL[result]}
             </li>
           ))}
         </ul>

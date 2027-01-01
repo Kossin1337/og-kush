@@ -4,7 +4,7 @@ import { VERIFICATION_LABEL } from '@/components/SourceList'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import type { Molecule } from '@/lib/molecules'
 import { SUBJECT_NOTE, type Subject, SUBJECTS } from '@/lib/paperFilters'
-import { type Finding, OUTCOME_LABEL } from './findings'
+import { type Finding, outcomeLabel } from './findings'
 import styles from './FindingList.module.scss'
 import FindingStage from './FindingStage'
 import OutcomeTag from './OutcomeTag'
@@ -21,7 +21,7 @@ function FindingItem({ finding, id }: { finding: Finding; id: string }) {
   return (
     <li id={id} data-finding className={styles.item}>
       <p className={styles.kind}>
-        <OutcomeTag outcome={finding.outcome} about={finding.about} />
+        <OutcomeTag outcome={finding.outcome} effectSize={finding.effectSize} about={finding.about} />
         <strong>{EVIDENCE_LABEL[finding.level]}</strong>
         {finding.mixture && <span>Given as a mixture</span>}
       </p>
@@ -57,7 +57,7 @@ export default function FindingList({ findings, molecule }: { findings: Finding[
         id: idOf(finding),
         subject: finding.subject,
         result: finding.outcome === 'untested' ? 'measured' : finding.outcome,
-        label: OUTCOME_LABEL[finding.outcome],
+        label: outcomeLabel(finding),
       }))}
     >
       {SUBJECTS.map((subject) => {

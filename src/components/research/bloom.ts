@@ -17,7 +17,15 @@ export const bloomRadius = (count: number): number => SPACING * Math.sqrt(Math.m
 /* ---------- Arranging the whole library ---------- */
 
 /** The field every arrangement fits into, measured in marks. */
-export const FIELD = { width: 28, height: 20 }
+export const FIELD: Field = { width: 28, height: 20 }
+/** For a low window: all blooms in one row on one ground, names in one line. */
+export const ROW: Field = { width: 48, height: 15 }
+export interface Field {
+  width: number
+  height: number
+}
+/** In a row, no column is narrower than its count and name, here from the letters in it. */
+const nameWidth = (letters: number) => letters * 0.74 + 2.3
 /** Room under a bloom for its count and name. */
 const LABEL = 2.9
 const GAP = 1.4
@@ -76,16 +84,42 @@ export function arrangeBlooms(heaps: Heap[]): Arrangement {
   return { spots, labels, scale: round(scale) }
 }
 
+/** Every bloom beside the next, all standing on the same line. */
+export function arrangeRow(heaps: (Heap & { name: string })[], { width, height }: Field = ROW): Arrangement {
+  const filled = heaps.filter(({ ids }) => ids.length > 0)
+  if (filled.length === 0) return { spots: new Map(), labels: [], scale: 1 }
+  const size = (heap: Heap) => bloomRadius(heap.ids.length) * 2
+  // Names keep their size when the blooms shrink, so only the blooms give way.
+  const scale = [1.25, 1.15, 1.05, 0.95, 0.85, 0.75, 0.65, 0.55].find(
+    (tried) => filled.reduce((sum, heap) => sum + Math.max(size(heap) * tried, nameWidth(heap.name.length)), 0) <= width && Math.max(...filled.map(size)) * tried <= height - LABEL,
+  ) ?? 0.45
+  const widths = filled.map((heap) => Math.max(size(heap) * scale, nameWidth(heap.name.length)))
+  const gap = (width - widths.reduce((sum, value) => sum + value, 0)) / filled.length
+  const ground = height - LABEL
+  const spots: Arrangement['spots'] = new Map()
+  let left = gap / 2
+  const labels = filled.map((heap, index) => {
+    const x = left + widths[index]! / 2
+    left += widths[index]! + gap
+    heap.ids.forEach((id, place) => {
+      const [dx, dy] = seedAt(place)
+      spots.set(id, [round(x + dx * scale), round(ground - (size(heap) * scale) / 2 + dy * scale)])
+    })
+    return { key: heap.key, x: round(x), y: ground }
+  })
+  return { spots, labels, scale: round(scale) }
+}
+
 /** One column per year, stacked from the ground. Everything before `first` shares two columns at the left. */
-export function arrangeYears(papers: { id: string; year: number | null }[], first: number, last: number): Arrangement {
+export function arrangeYears(papers: { id: string; year: number | null }[], first: number, last: number, field: Field = FIELD): Arrangement {
   const columns = last - first + 1
   const early = papers.filter(({ year }) => (year ?? 0) < first)
   const ofYear = (year: number) => papers.filter((paper) => paper.year === year)
   const years = Array.from({ length: columns }, (_, index) => first + index)
   const tallest = Math.max(Math.ceil(early.length / 2), ...years.map((year) => ofYear(year).length))
-  const step = FIELD.width / (columns + 2.5)
-  const rise = Math.min(step, (FIELD.height - LABEL) / tallest)
-  const ground = FIELD.height - LABEL
+  const step = field.width / (columns + 2.5)
+  const rise = Math.min(step, (field.height - LABEL) / tallest)
+  const ground = field.height - LABEL
   const spots: Arrangement['spots'] = new Map()
   early.forEach(({ id }, index) => spots.set(id, [round(step * ((index % 2) + 0.5)), round(ground - rise * (Math.floor(index / 2) + 0.5))]))
   years.forEach((year, column) =>

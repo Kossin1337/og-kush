@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Fragment, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { bloomSrc } from '@/components/history/Bloom'
 import { bloomRadius, seedAt } from '@/components/research/bloom'
 import { guides } from '@/components/learn/guides'
@@ -28,7 +28,7 @@ function Seeds({ count, children }: { count: number; children: (index: number) =
 }
 
 const molecule = moleculeFor('limonene')
-/** A small picture that stands in the sentence like a word. Each takes the place of the subject of its question. */
+/** A small picture for the subject of each question. */
 const PICTURE: Record<string, ReactNode> = {
   'entourage-effect': (
     <svg viewBox="0 0 30 20" aria-hidden="true">
@@ -53,30 +53,20 @@ const PICTURE: Record<string, ReactNode> = {
   ),
 }
 
-/** Every guide as one long breath of questions. Each question is a link. */
+/** The guides, as the questions they answer, each with a small picture. Follows the topics on the same ground. */
 export default function Questions() {
   return (
     <section className={styles.questions} aria-labelledby="questions-title">
-      <h2 id="questions-title">People ask</h2>
+      <h2 id="questions-title">People also ask</h2>
       <ul>
-        {guides.map(({ slug, question }) => {
-          // The picture goes after the first few words, never at the start of a line on its own.
-          const words = question.split(' ')
-          const at = Math.min(3, words.length - 2)
-          return (
-            <Fragment key={slug}>
-              <li>
-                <Link href={`/learn/${slug}`}>
-                  {words.slice(0, at - 1).join(' ')}{' '}
-                  <span className={styles.pair}>
-                    {words[at - 1]} <i>{PICTURE[slug]}</i>
-                  </span>{' '}
-                  {words.slice(at).join(' ')}
-                </Link>
-              </li>{' '}
-            </Fragment>
-          )
-        })}
+        {guides.map(({ slug, question }) => (
+          <li key={slug}>
+            <Link href={`/learn/${slug}`}>
+              <i>{PICTURE[slug]}</i>
+              <span>{question}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   )

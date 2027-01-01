@@ -2,10 +2,10 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type CSSProperties, type KeyboardEvent, type PointerEvent, useId, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { type LibraryEntry, type Sort, SUBJECT_LABEL, SUBJECTS } from '@/lib/paperFilters'
-import { isFaint, type PaperResult, RESULT_LABEL, RESULTS, verdictLabel } from '@/lib/paperResult'
-import { type Arrangement, arrangeBlooms, arrangeYears, FIELD, nextSpot, spotAt } from './bloom'
+import { isFaint, type PaperResult, resultLabel, RESULTS, verdictLabel } from '@/lib/paperResult'
+import { type Arrangement, type Field, arrangeBlooms, arrangeRow, arrangeYears, FIELD, nextSpot, ROW, spotAt } from './bloom'
 import styles from './EvidenceField.module.scss'
 import ResultMark, { FAINT_SHAPE, RESULT_SHAPE } from './ResultMark'
 import SubjectMark from './SubjectMark'
@@ -40,26 +40,39 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
   const router = useRouter()
   const id = useId()
   const field = useRef<SVGSVGElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const [low, setLow] = useState(false)
+  const room = low ? ROW : FIELD
   const touch = useRef(false)
   const [picked, setPicked] = useState<{ id: string; tap: boolean } | null>(null)
   const question = questionOf(sort)
+
+  useEffect(() => {
+    const watch = new ResizeObserver(([entry]) => {
+      const { width, height } = entry!.contentRect
+      if (height > 0) setLow(height < 250 && width / height > 1.6)
+    })
+    watch.observe(box.current!)
+    return () => watch.disconnect()
+  }, [])
 
   const layout: Arrangement = useMemo(() => {
     // Safety and "no effect" sit in the middle of a bloom, where nobody can miss them.
     const byResult = [...entries].sort((a, b) => RESULTS.indexOf(a.result) - RESULTS.indexOf(b.result))
     if (question === 'when') {
-      return arrangeYears(byResult, FIRST_YEAR, Math.max(...entries.map(({ year }) => year ?? 0)))
+      return arrangeYears(byResult, FIRST_YEAR, Math.max(...entries.map(({ year }) => year ?? 0)), low ? ROW : FIELD)
     }
     // Matches take the middle, the rest drift to the rim.
     const inside = byResult.sort((a, b) => Number(matching.has(b.id)) - Number(matching.has(a.id)))
     const heaps = question === 'who' ? SUBJECTS : RESULTS
-    return arrangeBlooms(
+    return (low ? arrangeRow : arrangeBlooms)(
       heaps.map((key) => ({
         key,
+        name: question === 'who' ? SUBJECT_LABEL[key as (typeof SUBJECTS)[number]] : SHORT[key as PaperResult],
         ids: inside.filter((entry) => (question === 'who' ? entry.subject : entry.result) === key).map((entry) => entry.id),
       })),
     )
-  }, [entries, matching, question])
+  }, [entries, matching, question, low])
 
   /** Only matching marks can be reached. */
   const reachable = useMemo(() => new Map([...layout.spots].filter(([key]) => matching.has(key))), [layout, matching])
@@ -68,12 +81,12 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
   const reading = here && matching.has(here) ? layout.spots.get(here) : undefined
 
   const near = (event: { clientX: number; clientY: number }) => {
-    const box = field.current?.getBoundingClientRect()
-    if (!box) return null
+    const area = field.current?.getBoundingClientRect()
+    if (!area) return null
     return spotAt(
       reachable,
-      ((event.clientX - box.left) / box.width) * FIELD.width,
-      ((event.clientY - box.top) / box.height) * FIELD.height,
+      ((event.clientX - area.left) / area.width) * room.width,
+      ((event.clientY - area.top) / area.height) * room.height,
     )
   }
   const onPointerMove = (event: PointerEvent) => {
@@ -98,11 +111,11 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
     entries.filter((entry) => matching.has(entry.id) && (question === 'who' ? entry.subject : entry.result) === key).length
 
   return (
-    <div className={styles.box}>
-      <div className={styles.field} style={{ '--w': FIELD.width, '--h': FIELD.height } as CSSProperties} data-question={question}>
+    <div ref={box} className={styles.box}>
+      <div className={styles.field} style={{ '--w': room.width, '--h': room.height } as CSSProperties} data-question={question} data-low={low || undefined}>
         <svg
           ref={field}
-          viewBox={`0 0 ${FIELD.width} ${FIELD.height}`}
+          viewBox={`0 0 ${room.width} ${room.height}`}
           fill="currentColor"
           role="listbox"
           tabIndex={0}
@@ -134,7 +147,7 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
                 role="option"
                 aria-selected={shown?.id === entry.id}
                 aria-hidden={!on || undefined}
-                aria-label={`${entry.title}${entry.year ? `, ${entry.year}` : ''}. ${RESULT_LABEL[entry.result]}.`}
+                aria-label={`${entry.title}${entry.year ? `, ${entry.year}` : ''}. ${resultLabel(entry)}.`}
                 className={styles.mark}
                 data-off={!on || undefined}
                 data-result={entry.result}
@@ -157,7 +170,7 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
             {layout.labels
               .filter(({ key }, index, all) => key === 'early' || index === all.length - 1 || (Number(key) % 5 === 0 && index < all.length - 3))
               .map(({ key, x, y }) => (
-                <li key={key} style={place(x, y)}>
+                <li key={key} style={place(x, y, room)}>
                   {key === 'early' ? 'Earlier' : key}
                 </li>
               ))}
@@ -165,7 +178,7 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
         ) : (
           <ul className={styles.names}>
             {layout.labels.map(({ key, x, y }) => (
-              <li key={key} style={place(x, y)}>
+              <li key={key} style={place(x, y, room)}>
                 <button type="button" aria-pressed={active.includes(key)} data-none={count(key) === 0 || undefined} onClick={() => onPick(key)}>
                   <b>{count(key)}</b>
                   <span>
@@ -186,9 +199,9 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
           <div
             className={styles.card}
             data-tap={picked?.tap || undefined}
-            data-below={spot[1] < FIELD.height * 0.5 || undefined}
+            data-below={spot[1] < room.height * 0.5 || undefined}
             // Shifted by its own share of the width, so the card never leaves the field.
-            style={{ ...place(spot[0], spot[1]), '--shift': `${(-spot[0] / FIELD.width) * 100}%` } as CSSProperties}
+            style={{ ...place(spot[0], spot[1], room), '--shift': `${(-spot[0] / room.width) * 100}%` } as CSSProperties}
           >
             <p>
               <ResultMark result={shown.result} faint={isFaint(shown)} size={14} /> {verdictLabel(shown)}
@@ -216,7 +229,7 @@ const SHORT: Record<PaperResult, string> = {
   measured: 'Measured',
 }
 
-const place = (x: number, y: number): CSSProperties => ({
-  left: `${(x / FIELD.width) * 100}%`,
-  top: `${(y / FIELD.height) * 100}%`,
+const place = (x: number, y: number, room: Field): CSSProperties => ({
+  left: `${(x / room.width) * 100}%`,
+  top: `${(y / room.height) * 100}%`,
 })

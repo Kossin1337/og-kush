@@ -40,7 +40,7 @@ export const ENTOURAGE_TESTS: EntourageTest[] = [
   {
     paperId: 'wang-2025-cbd-terpenes-sleep',
     verdict: 'open',
-    text: '125 people with insomnia took CBD with terpenes, or placebo. Deep and dream sleep rose slightly, but nobody got CBD alone, so the gain cannot be credited to the terpenes.',
+    text: '125 people with insomnia took CBD with terpenes, or placebo. The share of deep and dream sleep rose very slightly and people did not sleep longer. Nobody got CBD alone, so the gain cannot be credited to the terpenes.',
   },
   {
     paperId: 'lavigne-2021-cannabimimetic',

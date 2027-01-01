@@ -24,7 +24,7 @@ import {
   TAG_LABEL,
   topicLabel,
 } from '@/lib/paperFilters'
-import { isFaint, type PaperResult, RESULT_LABEL, RESULTS, verdictLabel } from '@/lib/paperResult'
+import { isFaint, type PaperResult, RESULT_LABEL, resultLabel, RESULTS, verdictLabel } from '@/lib/paperResult'
 import { resultSentence } from '@/lib/paperSentence'
 import { namesIn, readSearch } from '@/lib/paperSearch'
 import { type Substance, SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES } from '@/lib/paperSubstance'
@@ -428,7 +428,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
           {visible.length > 0 && (
             <p className={styles.legend}>
               {byQuestion && 'What do we know about cannabis and sleep, pain or driving? Open a question to see its papers. '}
-              Each seed is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene or plant oil without cannabis.
+              Each seed is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene, plant oil or mixture without cannabis.
             </p>
           )}
           {groups.map((group, index) => (
@@ -455,7 +455,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
                       <summary>
                         <span className={styles.shape}>
                           <ResultMark result={entry.result} faint={isFaint(entry)} size={24} />
-                          <span className={styles.spoken}>{RESULT_LABEL[entry.result]}. </span>
+                          <span className={styles.spoken}>{resultLabel(entry)}. </span>
                         </span>
                         <span className={styles.line}>{entry.line}</span>
                         <span className={styles.year}>{entry.year}</span>

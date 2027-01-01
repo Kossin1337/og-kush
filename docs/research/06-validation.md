@@ -269,3 +269,26 @@ Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they col
 **Corrections we could not read.** PubMed lists one for Wilson 2026 (42302809, title only), Ghasemiesfe 2019 (31940033, "Error in Table 1") and Gobbi 2019 (30865235, "Error in Discussion Section"). They are in the field `unreadErratum` and shown wherever a topic page uses these papers. The notice for Florian 2025 (40788640) is titled "Change in Publication License", so it is not shown.
 
 **Added, for people in cancer treatment:** the ASCO guideline (`braun-2024-asco-guideline`), two studies on immunotherapy that disagree (`hadid-2024-immunotherapy`, `coschi-2025-immunotherapy`) and two small interaction studies (`engels-2007-cancer-drugs`, `parihar-2022-tamoxifen`), all from their PubMed abstracts. **Left out:** Bar-Sela 2020 (32872248), because a published comment (40940851) lists serious errors in its statistics, and Behling-Hess 2025 (39921765), a review of immune markers in the blood, not of how patients did.
+
+## Sixth round: the heart, breast milk, antidepressants
+
+**In short:** 15 papers added from their PubMed abstracts (1 January 2027), null and conflicting results included, and seven wordings corrected.
+
+| Question | Papers | They agree? |
+|---|---|---|
+| Heart disease and stroke | Storck 2025, Theerasuwipakorn 2023, Jeffers 2024, Mittleman 2001, Reis 2017, Keyhani 2025 | No. Three link cannabis with more, three found no clear link |
+| Irregular heartbeat | Teraoka 2024, Lin 2022 | No |
+| Blood pressure and CBD | Dujic 2024, Jadoon 2017 | Yes, slightly lower. Neither tested heart attacks |
+| Breast milk | Bertrand 2018, Baker 2018, Nidey 2026 | THC passes into milk. Nobody has shown what it does to the baby |
+| Antidepressants | Salcedo 2026, Anderson 2021, Vaughn 2021 | CBD raises citalopram. For sertraline a model and a lab test disagree. Nothing measured for THC |
+
+| Paper | Before | Now |
+|---|---|---|
+| Ates 2026 | THC-rich medicines caused more side effects | May cause, low certainty |
+| Wang 2021 | Dizziness 9 points | 9 in trials under 3 months, 28 in longer ones |
+| Worth 2009 | Lung function did not differ | The abstract reports a gain in a combined measure. Alone it did not differ (open article, round three) |
+| Wilson 2026 | Benefit for cannabis use disorder | With CBD and THC together |
+| Wang 2025 | Found an effect | Very small effect, sleep not longer |
+| Ricci 2022 | Terpene alone | Mostly ginger, so the group is now "No cannabis" |
+
+**Not used:** Wymore 2021 (33683306), because its abstract gives no result. Chehade 2026 (43018041) and Ravi 2018 (29357394), reviews without pooled numbers that overlap with those above.

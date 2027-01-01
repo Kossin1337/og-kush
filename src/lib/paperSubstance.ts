@@ -1,6 +1,8 @@
 /**
- * What a paper tested: cannabis or cannabinoids, a terpene or plant oil on its own, or both. Borneol rubbed on skin
- * is not evidence about cannabis, so pages that ask about cannabis keep the three apart.
+ * What a paper tested: cannabis or cannabinoids, something from a plant without any cannabinoid, or both. Borneol rubbed
+ * on skin is not evidence about cannabis, so pages that ask about cannabis keep the three apart. The last group is named
+ * by what was not in it: besides pure terpenes it holds lavender oil, a mix of six terpenes, and capsules that were
+ * mostly ginger.
  */
 export type Substance = 'cannabis' | 'terpene' | 'both'
 
@@ -9,11 +11,11 @@ export const SUBSTANCES: Substance[] = ['cannabis', 'both', 'terpene']
 export const SUBSTANCE_LABEL: Record<Substance, string> = {
   cannabis: 'Cannabis or cannabinoids',
   both: 'Terpenes with cannabinoids',
-  terpene: 'A terpene or plant oil, no cannabis',
+  terpene: 'Terpene, plant oil or mixture, no cannabis',
 }
 
 /** For tight places, such as filters. */
-export const SUBSTANCE_SHORT: Record<Substance, string> = { cannabis: 'Cannabis', both: 'Both', terpene: 'Terpene alone' }
+export const SUBSTANCE_SHORT: Record<Substance, string> = { cannabis: 'Cannabis', both: 'Both', terpene: 'No cannabis' }
 
 /** No cannabis and no cannabinoid was given. Terpenes taken from cannabis and given without cannabinoids count too. */
 const TERPENE = [

@@ -1,7 +1,7 @@
 import { type PaperResult, RESULT_LABEL, resultOf, RESULTS } from './paperResult'
 import { tellingWords } from './stopWords'
 import { type Substance, SUBSTANCES, substanceOf } from './paperSubstance'
-import type { Certainty, EvidenceLevel, Paper, PaperOutcome } from './types'
+import type { Certainty, EffectSize, EvidenceLevel, Paper, PaperOutcome } from './types'
 
 /** `topics` is optional in the data. Everything here works without it. */
 export type LibraryPaper = Paper
@@ -87,6 +87,7 @@ export interface LibraryEntry {
   result: PaperResult
   substance: Substance
   certainty?: Certainty
+  effectSize?: EffectSize
   outcomes?: PaperOutcome[]
   finding: string
   /** The finding in plain words, for a list. */
@@ -113,6 +114,7 @@ export function toLibraryEntry(paper: Paper): LibraryEntry {
     result: resultOf(paper, tags, subject),
     substance: substanceOf(paper),
     certainty: paper.certainty,
+    effectSize: paper.effectSize,
     outcomes: paper.outcomes,
     finding: text,
     line: paper.plain ?? text,

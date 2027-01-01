@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import ResultMark from '@/components/research/ResultMark'
-import { RESULT_LABEL, RESULT_VERB } from '@/lib/paperResult'
+import { widthOf } from '@/components/strains/nameSize'
+import { RESULT_VERB, resultLabel } from '@/lib/paperResult'
 import { SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
 import { createCrowd, RING } from './crowdCanvas'
 import { huddle } from './huddle'
-import { GROUPS, type Trial } from './trials'
+import { GROUPS, isTiny, type Trial } from './trials'
 import styles from './Crowd.module.scss'
 
 interface Props {
@@ -51,6 +52,7 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
   const { spots, width, height } = huddle(trial.groups)
   const singled = told && trial.marked > 0
   const triangles = trial.result !== 'safety' ? [] : singled ? spots.slice(0, trial.marked) : spots
+  const tiny = !told && isTiny(trial)
   const plain = dots(spots.slice(triangles.length))
   return (
     <svg
@@ -58,7 +60,7 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
       style={{ '--w': round(width) } as CSSProperties}
       aria-hidden="true"
     >
-      <path className={styles.dots} d={plain} data-small={singled || undefined} />
+      <path className={styles.dots} d={plain} data-small={singled || undefined} data-tiny={tiny || undefined} />
       {(trial.result === 'null' || trial.result === 'mixed') && <path className={styles.holes} d={plain} />}
       {trial.result === 'mixed' && <path className={styles.halves} d={spots.map(([x, y]) => `M${round(x)} ${round(y - 0.42)}a.42.42 0 0 1 0 .84z`).join('')} />}
       <path
@@ -78,7 +80,7 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
   const [step, setStep] = useState(0)
   const told = featured.flatMap((id) => trials.find((trial) => trial.id === id) ?? [])
   const widest = Math.max(...told.map(({ groups }) => huddle(groups).width))
-  const total = trials.reduce((sum, { people }) => sum + people, 0)
+  const number = trials.reduce((sum, { people }) => sum + people, 0).toLocaleString('en')
 
   useEffect(() => {
     const root = section.current
@@ -167,8 +169,8 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
       <div className={styles.opening}>
         <h2 id="crowd-title">What happened when people took part</h2>
         <p className={styles.lead}>Every mark is one person from the {trials.length} human trials in our library.</p>
-        <p className={styles.number} data-box="number">
-          {total.toLocaleString('en')}
+        <p className={styles.number} data-box="number" style={{ '--em': round(widthOf(number) * 1.04) } as CSSProperties}>
+          {number}
         </p>
       </div>
 
@@ -199,7 +201,7 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
                   <p className={styles.tags}>
                     <span className={styles.tag}>
                       <ResultMark result={trial.result} size={18} />
-                      {RESULT_LABEL[trial.result]}
+                      {resultLabel(trial)}
                     </span>{' '}
                     <span className={styles.substance}>
                       <SubstanceMark substance={trial.substance} />
@@ -256,6 +258,7 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
                             </span>
                             <strong>{trial.topic}</strong>
                             <span>{trial.people} people</span>
+                            {isTiny(trial) && <em>very small effect</em>}
                           </Link>
                         </li>
                       ))}
@@ -275,7 +278,7 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
               </li>
             ))}
           </ul>
-          <p>Marks show a whole trial’s result, not each person’s. Effects can be good or bad.</p>
+          <p>Marks show a whole trial’s result, not each person’s. Effects can be good or bad. Tiny marks mean a very small one.</p>
         </div>
       </div>
 

@@ -1,6 +1,5 @@
-import type { Subject } from '@/lib/paperFilters'
 import { AROMA_FAMILIES, type AromaFamily } from './aromaFamilies'
-import { type Finding, humanReach, type HumanReach } from './findings'
+import type { HumanReach } from './findings'
 
 export type Evidence = 'all' | HumanReach
 
@@ -37,19 +36,3 @@ export interface Filterable {
 
 export const matches = (row: Filterable, { aroma, evidence }: IndexFilters): boolean =>
   (!aroma || row.families.includes(aroma)) && (evidence === 'all' || row.human === evidence)
-
-const REACH: Record<Subject, string> = {
-  people: 'Studied in people',
-  animals: 'Tested in animals, not in people',
-  cells: 'Tested in cells only',
-  reviews: 'Covered by reviews only',
-  chemistry: 'Measured in plants only',
-}
-
-/** How far research has come, in a few words. */
-export function reach(findings: Finding[]): string {
-  const human = humanReach(findings)
-  if (human !== 'none') return human === 'alone' ? REACH.people : 'In people only as part of a mixture'
-  const closest = (['animals', 'cells', 'reviews', 'chemistry'] as const).find((s) => findings.some((f) => f.subject === s))
-  return closest ? REACH[closest] : 'No findings yet'
-}

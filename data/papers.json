@@ -669,13 +669,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39167421/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In 125 people with insomnia, 300 mg CBD plus 8 mg terpenes raised the share of sleep spent in slow-wave plus REM sleep by 1.3 percentage points versus placebo (95% CI 0.1-2.5, P = .03).",
-    "limitations": "Very small effect, measured by a wrist device, with no change in total sleep time. The two arms were the CBD-terpene mix and placebo, so nothing can be credited to the terpenes. Funded by Defined Research, Inc.; several authors hold equity in it.",
+    "finding": "In 125 people with insomnia, 300 mg CBD plus 8 mg terpenes raised the share of sleep spent in slow-wave plus REM sleep by 1.3 percentage points versus placebo (95% CI 0.1-2.5, P = .03). Total sleep time did not change.",
+    "limitations": "Very small effect, measured by a wrist device. The two arms were the CBD-terpene mix and placebo, so nothing can be credited to the terpenes. Funded by Defined Research, Inc.; several authors hold equity in it.",
     "verification": "abstract",
     "topics": [
       "sleep"
     ],
-    "plain": "CBD with a few terpenes gave people with insomnia slightly more deep and dream sleep than placebo."
+    "plain": "CBD with a few terpenes gave people with insomnia very slightly more deep and dream sleep than placebo. They did not sleep longer.",
+    "effectSize": "very-small"
   },
   {
     "id": "smith-2022-phytochemical-diversity",
@@ -1591,7 +1592,7 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "Non-inhaled medical cannabis or cannabinoids gave a small to very small improvement in chronic pain, physical function and sleep. The certainty of the evidence was moderate to high. The review covers 32 trials with 5,174 adults in all.",
-    "limitations": "More dizziness (9 percentage points more than placebo, and 28 in trials of 3 months or longer). Slightly more short-term cognitive problems, vomiting and drowsiness. Says little about smoked or vaporized flower.",
+    "limitations": "More dizziness: 9 percentage points more than with placebo in trials shorter than 3 months, and 28 in trials of 3 months or longer. Slightly more short-term cognitive problems, vomiting and drowsiness. Says little about smoked or vaporized flower.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
@@ -1605,7 +1606,8 @@
         "result": "effect",
         "about": "sleep",
         "participants": null,
-        "certainty": "high"
+        "certainty": "high",
+        "effectSize": "small"
       },
       {
         "topic": "memory",
@@ -1626,10 +1628,12 @@
         "result": "effect",
         "about": "chronic pain",
         "participants": null,
-        "certainty": "moderate"
+        "certainty": "moderate",
+        "effectSize": "small"
       }
     ],
-    "plain": "Cannabis medicines that are not inhaled eased chronic pain a little, and sleep improved a little too."
+    "plain": "Cannabis medicines that are not inhaled eased chronic pain a little, and sleep improved a little too.",
+    "effectSize": "small"
   },
   {
     "id": "ates-2026-cochrane-neuropathic",
@@ -1643,7 +1647,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. There was no clear evidence that THC-rich, CBD-rich or balanced medicines halve long-term nerve pain. THC-rich medicines caused more nervous-system side effects. The review covers 21 trials with 2,187 adults in all.",
+    "finding": "NULL RESULT. There was no clear evidence that THC-rich, CBD-rich or balanced medicines halve long-term nerve pain. THC-rich medicines may increase side effects of the nervous system, with low certainty. The review covers 21 trials with 2,187 adults in all.",
     "limitations": "The results on halving pain rest on 534 people for THC-rich medicines, 746 for balanced ones and 208 for CBD-rich ones. Mostly low or very low certainty, and trials lasted 2 to 26 weeks. Balanced THC and CBD medicines may slightly raise the share of people with 30% pain relief, but the authors judged the gain too small to matter.",
     "verification": "abstract",
     "topics": [
@@ -1796,9 +1800,11 @@
         "result": "effect",
         "about": "sleep in people with chronic pain",
         "participants": null,
-        "certainty": "moderate"
+        "certainty": "moderate",
+        "effectSize": "small"
       }
-    ]
+    ],
+    "effectSize": "small"
   },
   {
     "id": "wilson-2026-mental-health",
@@ -1812,7 +1818,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. A review of 54 trials with 2,477 people, all conditions together. Cannabinoids showed no significant benefit for anxiety, PTSD, psychotic disorders, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-certainty evidence of benefit for insomnia, cannabis use disorder, tics and autism. No trial on depression was found.",
+    "finding": "NULL RESULT. A review of 54 trials with 2,477 people, all conditions together. Cannabinoids showed no significant benefit for anxiety, PTSD, psychotic disorders, anorexia or opioid use disorder. They increased craving in people with cocaine use disorder. There was low-certainty evidence of benefit for insomnia, tics and autism, and for cannabis use disorder when CBD and THC were given together. No trial on depression was found.",
     "limitations": "44% of the trials had a high risk of bias. There was too little data to pool results for OCD, ADHD, bipolar disorder or tobacco use, so it cannot say whether cannabinoids help there. Side effects were more common than with placebo, though serious ones were not.",
     "verification": "abstract",
     "topics": [
@@ -2380,9 +2386,18 @@
     "limitations": "Observational and mostly cross-sectional, so cause is not proven. The abstract does not say how many studies stand behind each figure.",
     "verification": "abstract",
     "topics": [
+      "heart",
       "cannabis-harms"
     ],
-    "plain": "Cannabis use went with a higher risk of sudden heart trouble, stroke and death from heart disease."
+    "plain": "Cannabis use went with a higher risk of sudden heart trouble, stroke and death from heart disease.",
+    "outcomes": [
+      {
+        "topic": "heart",
+        "result": "safety",
+        "about": "heart disease and stroke",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "nachnani-2024-interactions",
@@ -2670,7 +2685,7 @@
     "terpenes": [
       "geraniol"
     ],
-    "finding": "In 56 people with irritable bowel syndrome, 52.0% (13 of 25) responded to four weeks of a geraniol supplement, against 16.7% (4 of 24) on placebo. Inflammatory markers in the blood did not differ.",
+    "finding": "In 56 people with irritable bowel syndrome, 52.0% (13 of 25) responded to four weeks of capsules with ginger powder and some geraniol, against 16.7% (4 of 24) on placebo. Inflammatory markers in the blood did not differ.",
     "limitations": "Stopped early: 90 people were planned. The capsules were mostly ginger powder (360 mg, with 75 mg geraniol) and the placebo was corn starch, so geraniol cannot take all the credit. By subtype, the gain was significant only in mixed IBS. Registered after the fact. Funded by the maker, which two of the authors founded. Not cannabis.",
     "verification": "full-text",
     "topics": [
@@ -2685,7 +2700,7 @@
         "participants": null
       }
     ],
-    "plain": "Half of people with irritable bowel syndrome felt better on a geraniol supplement, against one in six on placebo."
+    "plain": "Half of people with irritable bowel syndrome felt better on capsules of ginger with some geraniol, against one in six on placebo."
   },
   {
     "id": "schwarz-2025-terpene-blends",
@@ -2767,7 +2782,7 @@
       "eucalyptol"
     ],
     "finding": "In a trial of 242 people with COPD, 28.2% of those taking 600 mg of eucalyptol a day over six winter months had flare-ups (31 of 110), against 45.5% on placebo (50 of 110). That is an average of 0.4 against 0.9 flare-ups per person.",
-    "limitations": "Taken on top of normal treatment. Lung function and overall quality of life did not differ significantly. 22 people were left out of the analysis after randomization. Funded by a drug company, Cassella-med. Not cannabis.",
+    "limitations": "Taken on top of normal treatment. The abstract says that lung function, breathlessness and quality of life improved when counted together. In the results, lung function and overall quality of life did not differ significantly on their own. 22 people were left out of the analysis after randomization. Funded by a drug company, Cassella-med. Not cannabis.",
     "verification": "full-text",
     "topics": [
       "inflammation"
@@ -3347,5 +3362,357 @@
     ],
     "plain": "In one woman, CBD went with a lower level of the active form of tamoxifen, a breast cancer medicine.",
     "design": "case-report"
+  },
+  {
+    "id": "theerasuwipakorn-2023-heart",
+    "title": "Cannabis and adverse cardiovascular events: A systematic review and meta-analysis of observational studies",
+    "authors": "Theerasuwipakorn N, Prechawat S, Chokesuwattanaskul R, Siranart N, Marsukjai A, Thumtecho S, Rungpradubvong V",
+    "year": 2023,
+    "journal": "Toxicology Reports",
+    "doi": "10.1016/j.toxrep.2023.04.011",
+    "pmid": "37168078",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37168078/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. Cannabis use was not clearly linked with heart attack (odds 1.29, range 0.80 to 2.08), stroke (1.35, range 0.74 to 2.47) or heart and vessel trouble overall (1.47, range 0.98 to 2.20). The review covers 20 studies in all.",
+    "limitations": "The ranges are wide, so the result does not rule out a higher risk. The studies only observed people and differ a lot, and the authors ask for caution.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "This review found no clear link between cannabis and heart attack or stroke. Its ranges are too wide to rule one out.",
+    "outcomes": [
+      {
+        "topic": "heart",
+        "result": "null",
+        "about": "heart attack and stroke",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "keyhani-2025-veterans-heart",
+    "title": "Association of Smoking Cannabis With Cardiovascular Events Among Veterans With Coronary Artery Disease",
+    "authors": "Keyhani S, Cohen BE, Vali M, Hoggatt KJ, Bravata DM, Austin PC, Lum E, Hasin D, Grunfeld C, Shlipak MG",
+    "year": 2025,
+    "journal": "Circulation",
+    "doi": "10.1161/CIRCULATIONAHA.124.073193",
+    "pmid": "40686207",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40686207/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 4,285 older veterans with heart disease were followed for 3.3 years on average. Those who had smoked cannabis in the past 30 days did not have clearly more heart attacks, strokes or deaths from heart disease (hazard ratio 0.87, range 0.61 to 1.24). Nor did those who used it in any form.",
+    "limitations": "They were 66 to 68 years old and only 2% were women. They reported their own use, once. The range is wide, so a modest higher risk is possible.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "Older veterans with heart disease who smoked cannabis did not clearly have more heart attacks or strokes than those who did not."
+  },
+  {
+    "id": "reis-2017-cardia-heart",
+    "title": "Cumulative Lifetime Marijuana Use and Incident Cardiovascular Disease in Middle Age: The Coronary Artery Risk Development in Young Adults (CARDIA) Study",
+    "authors": "Reis JP, Auer R, Bancks MP, Goff DC, Lewis CE, Pletcher MJ, Rana JS, Shikany JM, Sidney S",
+    "year": 2017,
+    "journal": "American Journal of Public Health",
+    "doi": "10.2105/AJPH.2017.303654",
+    "pmid": "28207342",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28207342/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 5,113 young adults were followed for more than 25 years, and 84% of them reported having used cannabis. Neither recent use nor use over a lifetime was linked with heart disease, stroke or death from them by middle age.",
+    "limitations": "There were 215 such events in all, so a small difference could be missed. People were 18 to 30 at the start, in 1985 and 1986, so it says little about older age. They reported their own use every 2 to 5 years.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "Over more than 25 years, young adults who used cannabis did not get more heart disease or strokes by middle age."
+  },
+  {
+    "id": "jeffers-2024-heart-survey",
+    "title": "Association of Cannabis Use With Cardiovascular Outcomes Among US Adults",
+    "authors": "Jeffers AM, Glantz S, Byers AL, Keyhani S",
+    "year": 2024,
+    "journal": "Journal of the American Heart Association",
+    "doi": "10.1161/JAHA.123.030178",
+    "pmid": "38415581",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38415581/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In a survey of 434,104 US adults, daily cannabis use went with higher odds of having had a heart attack (1.25) or a stroke (1.42). More days of use went with higher odds. Among people who never smoked tobacco the odds were higher too, 1.49 and 2.16.",
+    "limitations": "People were asked once, so it cannot tell which came first. People reported their own use and their own illness. It shows a link, not a cause.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "In a large US survey, people who used cannabis daily were more likely to report a past heart attack or stroke, also if they never smoked tobacco."
+  },
+  {
+    "id": "mittleman-2001-heart-attack-trigger",
+    "title": "Triggering myocardial infarction by marijuana",
+    "authors": "Mittleman MA, Lewis RA, Maclure M, Sherwood JB, Muller JE",
+    "year": 2001,
+    "journal": "Circulation",
+    "doi": "10.1161/01.cir.103.23.2805",
+    "pmid": "11401936",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11401936/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 3,882 people were interviewed about four days after a heart attack. In the hour after smoking cannabis, the risk of a heart attack was 4.8 times as high as at other times (range 2.4 to 9.5). It fell quickly after that.",
+    "limitations": "The figure rests on 9 people who had smoked within that hour. The authors call cannabis a rare trigger. People had to remember what they did before the heart attack.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "In the hour after smoking cannabis, the risk of a heart attack was several times as high. That rests on only 9 people."
+  },
+  {
+    "id": "teraoka-2024-heart-rhythm",
+    "title": "Cannabis use and incident atrial fibrillation in a longitudinal cohort",
+    "authors": "Teraoka JT, Tang JJ, Delling FN, Vittinghoff E, Marcus GM",
+    "year": 2024,
+    "journal": "Heart Rhythm",
+    "doi": "10.1016/j.hrthm.2023.12.008",
+    "pmid": "38142832",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38142832/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. Among 150,554 people followed for about 6 years, those who had ever used cannabis did not get atrial fibrillation, an irregular heartbeat, more often than those who never had. For frequent users the hazard ratio was 1.03 (range 0.81 to 1.32).",
+    "limitations": "Frequent use meant more than 100 times in a life, not use today. The study could not tell smoking from other ways of use. People were 63 years old on average.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "In a large group followed for six years, people who had used cannabis did not get an irregular heartbeat more often."
+  },
+  {
+    "id": "lin-2022-heart-rhythm",
+    "title": "Cannabis, cocaine, methamphetamine, and opiates increase the risk of incident atrial fibrillation",
+    "authors": "Lin AL, Nah G, Tang JJ, Vittinghoff E, Dewland TA, Marcus GM",
+    "year": 2022,
+    "journal": "European Heart Journal",
+    "doi": "10.1093/eurheartj/ehac558",
+    "pmid": "36257330",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36257330/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the hospital records of 23,561,884 Californians, people with a record of cannabis use were more likely to develop atrial fibrillation, an irregular heartbeat (hazard ratio 1.35, range 1.30 to 1.40).",
+    "limitations": "Cannabis use was known only where a hospital had noted it, for 132,834 people, who may have been less healthy than most users. It shows a link, not a cause.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "plain": "In Californian hospital records, people noted as cannabis users more often developed an irregular heartbeat."
+  },
+  {
+    "id": "dujic-2024-cbd-blood-pressure",
+    "title": "Chronic Effects of Oral Cannabidiol Delivery on 24-h Ambulatory Blood Pressure in Patients with Hypertension (HYPER-H21-4): A Randomized, Placebo-Controlled, and Crossover Study",
+    "authors": "Dujic G, Kumric M, Vrdoljak J, Dujic Z, Bozic J",
+    "year": 2024,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2022.0320",
+    "pmid": "37093160",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37093160/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 70 people with high blood pressure, CBD lowered blood pressure over 24 hours by about 5 mmHg for the upper value and 2 mmHg for the lower after two and a half weeks. Raising the amount up to week five did not lower it further. The stiffness of the arteries did not change.",
+    "limitations": "Mild to moderate high blood pressure only. Five weeks cannot show whether heart attacks or strokes become rarer. There were no serious side effects. It tested CBD, not cannabis with THC.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-medicine"
+    ],
+    "plain": "CBD lowered high blood pressure a little over five weeks. That does not show that it prevents heart attacks."
+  },
+  {
+    "id": "jadoon-2017-cbd-blood-pressure",
+    "title": "A single dose of cannabidiol reduces blood pressure in healthy volunteers in a randomized crossover study",
+    "authors": "Jadoon KA, Tan GD, O'Sullivan SE",
+    "year": 2017,
+    "journal": "JCI Insight",
+    "doi": "10.1172/jci.insight.93760",
+    "pmid": "28614793",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28614793/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 9 healthy men, one dose of CBD lowered resting blood pressure by 6 mmHg and raised the heart rate, compared with placebo. Blood pressure also rose less under stress.",
+    "limitations": "Very small, one dose, healthy men only. The authors say the changes should be considered for people who take CBD.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-medicine"
+    ],
+    "plain": "One dose of CBD lowered blood pressure and raised the heart rate in nine healthy men."
+  },
+  {
+    "id": "salcedo-2026-cbd-citalopram",
+    "title": "Clinical Study to Evaluate Drug Interactions of Cannabidiol with Citalopram and Morphine in Healthy Adults",
+    "authors": "Salcedo P, Volpe DA, Chaturbedi A, Shah A, Krishna A, Hyland PL, Vegesna G, Hsiao CH, De Palma R, Fein M, Rouse R, Florian J",
+    "year": 2026,
+    "journal": "Clinical Pharmacology and Therapeutics",
+    "doi": "10.1002/cpt.70219",
+    "pmid": "41622700",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41622700/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In 20 healthy adults, 12 days of CBD raised the amount of citalopram, an antidepressant, that the body was exposed to by 43%. In another 20 adults, CBD hardly changed morphine.",
+    "limitations": "Open-label and without a placebo group. Healthy people got single doses of citalopram, so it says nothing about symptoms or side effects in people who take it daily. The CBD amounts were typical of unregulated CBD products. It did not test THC.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "CBD raised the amount of the antidepressant citalopram in the blood of healthy adults. Morphine hardly changed.",
+    "design": "given",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "citalopram",
+        "participants": 20
+      }
+    ]
+  },
+  {
+    "id": "anderson-2021-cbd-citalopram",
+    "title": "Citalopram and Cannabidiol: In Vitro and In Vivo Evidence of Pharmacokinetic Interactions Relevant to the Treatment of Anxiety Disorders in Young People",
+    "authors": "Anderson LL, Doohan PT, Oldfield L, Kevin RC, Arnold JC, Berger M, Amminger GP, McGregor IS",
+    "year": 2021,
+    "journal": "Journal of Clinical Psychopharmacology",
+    "doi": "10.1097/JCP.0000000000001427",
+    "pmid": "34121064",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34121064/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In 6 people taking citalopram or escitalopram for anxiety, adding CBD raised citalopram in the blood. In lab tests, CBD hardly changed how sertraline, fluoxetine and mirtazapine are broken down.",
+    "limitations": "Six people. It was uncertain whether side effects also increased. The tests of the other three antidepressants were done in the lab, not in people. The authors ask doctors to watch for side effects.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In six people on citalopram or escitalopram, adding CBD raised the antidepressant in their blood.",
+    "design": "given"
+  },
+  {
+    "id": "vaughn-2021-antidepressants-thc",
+    "title": "The Impact of Marijuana on Antidepressant Treatment in Adolescents: Clinical and Pharmacologic Considerations",
+    "authors": "Vaughn SE, Strawn JR, Poweleit EA, Sarangdhar M, Ramsey LB",
+    "year": 2021,
+    "journal": "Journal of Personalized Medicine",
+    "doi": "10.3390/jpm11070615",
+    "pmid": "34209709",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34209709/",
+    "evidenceLevel": "review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. Computer models predict that CBD, THC or both raise the levels of the antidepressants sertraline, citalopram and escitalopram in teenagers. In reports of side effects, CBD together with antidepressants of the citalopram kind went with more cough, diarrhoea, dizziness and tiredness.",
+    "limitations": "Models, not measurements in people. Reports of side effects are sent in by choice and cannot show a cause. The abstract does not say how many reports there were.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-harms"
+    ],
+    "plain": "Computer models predict that THC and CBD raise the levels of common antidepressants in teenagers. Nobody measured it here.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "antidepressants",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "bertrand-2018-breast-milk",
+    "title": "Marijuana Use by Breastfeeding Mothers and Cannabinoid Concentrations in Breast Milk",
+    "authors": "Bertrand KA, Hanan NJ, Honerkamp-Smith G, Best BM, Chambers CD",
+    "year": 2018,
+    "journal": "Pediatrics",
+    "doi": "10.1542/peds.2018-1076",
+    "pmid": "30150212",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30150212/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. THC was found in 63% of 54 samples of breast milk from 50 women who used cannabis, up to about 6 days after they last used it.",
+    "limitations": "The women gave milk to a research bank and reported their own use. It measured the milk, not how much a baby took in or what it did to the baby.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "plain": "THC was still in the breast milk of many women who used cannabis, up to about six days later.",
+    "outcomes": [
+      {
+        "topic": "pregnancy",
+        "result": "safety",
+        "about": "breast milk",
+        "participants": 50
+      }
+    ]
+  },
+  {
+    "id": "baker-2018-breast-milk",
+    "title": "Transfer of Inhaled Cannabis Into Human Breast Milk",
+    "authors": "Baker T, Datta P, Rewers-Felkins K, Thompson H, Kallem RR, Hale TW",
+    "year": 2018,
+    "journal": "Obstetrics & Gynecology",
+    "doi": "10.1097/AOG.0000000000002575",
+    "pmid": "29630019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29630019/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. After 8 mothers smoked a measured amount of cannabis, THC passed into their breast milk at low levels. The authors estimate that a fully breastfed baby would take in 2.5% of the mother’s dose on average.",
+    "limitations": "Eight women, followed for four hours. The long-term effect of THC on a developing brain is unclear, the authors write, and they advise mothers to be cautious.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "plain": "After eight mothers smoked cannabis, a little THC passed into their breast milk. What that does to a baby is unclear.",
+    "design": "given",
+    "outcomes": [
+      {
+        "topic": "pregnancy",
+        "result": "safety",
+        "about": "breast milk",
+        "participants": 8
+      }
+    ]
+  },
+  {
+    "id": "nidey-2026-breastfed-development",
+    "title": "Breastfeeding and Developmental Outcomes in Infants with Prenatal Cannabis Exposure: A Retrospective Cohort Study",
+    "authors": "Nidey N, McAllister JM, Terplan M, Kair LR",
+    "year": 2026,
+    "journal": "Breastfeeding Medicine",
+    "doi": "10.1177/15568253251409805",
+    "pmid": "41460678",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41460678/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. Among 1,520 babies whose mothers tested positive for cannabis at birth, developmental delay was not clearly more or less common in those who were breastfed, once tobacco and early birth were allowed for.",
+    "limitations": "All of these babies had been exposed before birth, so it cannot show that cannabis in milk is harmless. The abstract does not say whether the mothers went on using cannabis while breastfeeding. Delays were taken from billing codes.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "plain": "Babies exposed to cannabis before birth did not clearly develop differently when they were breastfed.",
+    "outcomes": [
+      {
+        "topic": "pregnancy",
+        "result": "null",
+        "about": "breastfeeding and development",
+        "participants": 1520
+      }
+    ]
   }
 ]

@@ -94,7 +94,8 @@
   margin: 0;
   padding: 0.04em 0 0.12em;
   font-family: var(--font-display), serif;
-  font-size: min(41vw, 50svh);
+  // As wide as the page allows, whatever the number grows to.
+  font-size: min(calc((100vw - 2 * var(--gutter)) / var(--em)), 50svh);
   font-weight: 900;
   font-variation-settings: 'SOFT' 100;
   letter-spacing: -0.04em;
@@ -442,6 +443,10 @@
   &[data-small] {
     stroke-width: 0.55;
   }
+
+  &[data-tiny] {
+    stroke-width: 0.44;
+  }
 }
 
 .holes {
@@ -539,7 +544,7 @@
 
   li {
     width: min-content;
-    min-width: max(calc((var(--w) + 2.3) * var(--unit)), 4.1rem);
+    min-width: max(calc((var(--w) + 2.3) * var(--unit)), 3.6rem);
     font-size: 0.8125rem;
     line-height: 1.2;
 
@@ -574,9 +579,14 @@
     white-space: nowrap;
   }
 
+  em {
+    display: block;
+    font-style: normal;
+  }
+
   // Room for longer names where a row has only one or two trials.
   @include four {
-    &[data-result='effect'] div:not([data-substance='terpene']) > ul > li {
+    &[data-result='effect'] ul:not(:has(> :nth-child(3))) > li {
       min-width: 8rem;
     }
   }
@@ -606,7 +616,7 @@
 .kinds {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem 0.6rem;
+  gap: 0.7rem 0.3rem;
 
   @include from($bp-md) {
     gap: 1rem 0.75rem;

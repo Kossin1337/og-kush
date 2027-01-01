@@ -32,11 +32,10 @@ export interface Circle {
   r: number
 }
 export type Head = Study & Circle
-/** Studies with the same verdict on the same side. Their name stands below them. */
+/** Studies with the same verdict on the same side, or all sheets of a side. Their name stands below them. */
 export interface Group {
   side: Side
-  result: PaperResult
-  count: number
+  result: PaperResult | 'sheets'
   x: number
   left: number
   right: number
@@ -64,6 +63,12 @@ export const inOrder = <T extends Pick<Study, 'side' | 'result' | 'count' | 'she
       Number(a.sheets) - Number(b.sheets) ||
       b.count - a.count,
   )
+
+/** Sheets of one side that a page tells in a list. A single one stands alone, like any other study. */
+export const listed = <T extends Pick<Study, 'sheets'>>(studies: T[]): T[] => {
+  const sheets = studies.filter((study) => study.sheets)
+  return sheets.length > 1 ? sheets : []
+}
 
 type Cluster = Circle[]
 
@@ -119,13 +124,19 @@ export function buildWorld(studies: Study[], still = false): World {
   const radius = ({ count, sheets }: Study) => bloomRadius(count) * (sheets ? sheet : 1)
   const largest = Math.max(...studies.map(radius))
   const sides = SIDES.map((side) => {
-    const clusters = ORDER.map((result) => studies.filter((study) => study.side === side && study.result === result))
+    const own = studies.filter((study) => study.side === side)
+    // Sheets lie together, so the camera can come close enough to read them while the page lists them.
+    const loose = still ? [] : listed(own)
+    const clusters = [...ORDER.map((result) => own.filter((study) => study.result === result && !loose.includes(study))), loose]
       .filter((members) => members.length > 0)
       .map((members) => {
-        const moves = pack(
-          members.map((member) => [{ x: 0, y: 0, r: radius(member) }]),
-          largest * 0.05,
-        )
+        const moves =
+          members === loose
+            ? rows(members.map(radius))
+            : pack(
+                members.map((member) => [{ x: 0, y: 0, r: radius(member) }]),
+                largest * 0.05,
+              )
         return centred(members.map((member, index): Head => ({ ...member, ...moves[index]!, r: radius(member) })))
       })
     return moved(clusters, pack(clusters, largest * 0.3))
@@ -138,11 +149,20 @@ export function buildWorld(studies: Study[], still = false): World {
     groups: placed.map((members) => {
       const box = boxOf(members)
       const { side, result } = members[0]!
-      return { side, result, count: members.length, x: (box.left + box.right) / 2, ...box }
+      return { side, result: !still && listed(members).length === members.length ? 'sheets' : result, x: (box.left + box.right) / 2, ...box }
     }),
     box: boxOf(heads),
     sheet,
   }
+}
+
+/** In rows, like cards on a table, in the order the page lists them. */
+function rows(radii: number[]): { x: number; y: number }[] {
+  const across = Math.ceil(Math.sqrt(radii.length))
+  const widest = Math.max(...radii)
+  // The circle around a single sheet is much larger than the sheet.
+  const cell = widest * (widest > SHEET * 1.5 ? 2 : 1.5)
+  return radii.map((_, index) => ({ x: (index % across) * cell, y: Math.floor(index / across) * cell }))
 }
 
 const centred = (heads: Head[]): Head[] => {

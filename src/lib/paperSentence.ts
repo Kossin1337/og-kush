@@ -20,7 +20,7 @@ const KIND: Partial<Record<Subject, string>> = { reviews: 'other review', chemis
 const GIVEN: Record<Substance, string> = {
   cannabis: ' that tested cannabis or cannabinoids',
   both: ' that tested terpenes with cannabinoids',
-  terpene: ' that tested a terpene without cannabis',
+  terpene: ' that tested a terpene, plant oil or mixture without cannabis',
 }
 
 const isType = (type: string): type is EvidenceLevel => type in TYPE

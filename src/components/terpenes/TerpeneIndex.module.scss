@@ -194,8 +194,19 @@
 .found {
   display: grid;
   gap: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 600;
+  line-height: 1.35;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  p {
+    max-width: 24em;
+    text-wrap: pretty;
+  }
 }
 
 @media (max-width: 47.99rem) {
@@ -231,10 +242,16 @@
   }
 
   .wide {
-    flex-basis: 50%;
+    // Broad and narrow by turns, so the wall has a rhythm. A filtered one still fills its rows.
+    flex-basis: 42%;
+
+    &:nth-child(4n + 1),
+    &:nth-child(4n) {
+      flex-basis: 58%;
+    }
 
     .inside {
-      grid-template: 'name name' auto 'found drawing' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+      grid-template: 'name name' auto 'drawing drawing' 1fr 'found found' auto / minmax(0, 1fr) minmax(0, 1fr);
       gap: 1rem 2.5rem;
       padding: 2rem var(--gutter) 2.25rem;
     }
@@ -255,13 +272,14 @@
       --unit: 2.15rem;
 
       grid-area: drawing;
-      min-height: 17rem;
+      min-height: 15rem;
       place-items: center end;
     }
 
     .found {
       grid-area: found;
-      align-self: end;
+      font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+      line-height: 1.25;
     }
   }
 }

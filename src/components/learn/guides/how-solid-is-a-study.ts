@@ -36,7 +36,7 @@ export const howSolidIsAStudy: Guide = {
           pull: [0, 1],
           items: [
             {
-              text: 'A sleep trial gave 125 people CBD plus terpenes, or placebo. Nobody got CBD alone, so the small gain cannot be credited to the terpenes.',
+              text: 'A sleep trial gave 125 people CBD plus terpenes, or placebo. Nobody got CBD alone, so the gain, which was very small, cannot be credited to the terpenes.',
               cites: ['wang-2025-cbd-terpenes-sleep'],
             },
           ],

@@ -18,6 +18,12 @@
       "bay",
       "thyme"
     ],
+    "short": {
+      "text": "Ten men made more mistakes in a driving simulator after a capsule of it.",
+      "paperIds": [
+        "johnson-2023-myrcene-driving"
+      ]
+    },
     "evidence": [
       {
         "claim": "Sedation in people is unproven: a 2021 review found only two human studies, both of inhaled plant oils with less than 25% myrcene.",
@@ -124,6 +130,12 @@
     "alsoFoundIn": [
       "citrus peel"
     ],
+    "short": {
+      "text": "With it, twelve people felt less anxious and paranoid from THC, but only by one measure.",
+      "paperIds": [
+        "spindle-2024-limonene-thc"
+      ]
+    },
     "evidence": [
       {
         "claim": "In healthy adults, 15 mg vaporized d-limonene lowered 'anxious' and 'paranoid' ratings after 30 mg THC. Only 12 people got this dose, always in their last session, and a standard anxiety scale showed no significant change.",
@@ -238,6 +250,12 @@
       "oregano",
       "copaiba balsam"
     ],
+    "short": {
+      "text": "It barely changed a score for food addiction in 52 women.",
+      "paperIds": [
+        "alizadeh-2022-bcp-food-addiction"
+      ]
+    },
     "evidence": [
       {
         "claim": "Bound and activated the CB2 receptor in one lab's tests; later labs found weak or negligible binding.",
@@ -332,6 +350,12 @@
       "bay laurel",
       "sweet basil"
     ],
+    "short": {
+      "text": "Lavender oil, which contains it, eased anxiety in trials run by the oil’s maker.",
+      "paperIds": [
+        "dold-2023-silexan-meta"
+      ]
+    },
     "evidence": [
       {
         "claim": "Oral lavender oil (Silexan, about 37% linalool) reduced anxiety versus placebo in five pooled trials, all run by its maker. This is not evidence for linalool alone or for cannabis.",
@@ -438,6 +462,12 @@
       "spruce trees",
       "sage"
     ],
+    "short": {
+      "text": "It did not protect people’s memory from THC.",
+      "paperIds": [
+        "pinene-thc-2025-memory"
+      ]
+    },
     "evidence": [
       {
         "claim": "Did not protect memory from THC in a randomized study of healthy adults.",
@@ -560,6 +590,13 @@
       "sage",
       "rosemary"
     ],
+    "short": {
+      "text": "High injected doses eased pain in mice for a short time.",
+      "paperIds": [
+        "lavigne-2021-cannabimimetic",
+        "schwarz-2024-terpenes-pain"
+      ]
+    },
     "evidence": [
       {
         "claim": "Produced cannabinoid-like behaviour and brief pain relief in mice at high injected doses.",
@@ -621,6 +658,12 @@
       "sage",
       "ginseng"
     ],
+    "short": {
+      "text": "It reduced swelling in mice and rats.",
+      "paperIds": [
+        "fernandes-2007-humulene"
+      ]
+    },
     "evidence": [
       {
         "claim": "A review of 340 articles found no clinical studies in people.",
@@ -700,6 +743,12 @@
       "apples",
       "lilac"
     ],
+    "short": {
+      "text": "Mice that breathed it grew calmer and sleepier.",
+      "paperIds": [
+        "ito-2013-terpinolene"
+      ]
+    },
     "evidence": [
       {
         "claim": "Had a sedative effect in mice when inhaled. Our search found no human studies.",
@@ -760,6 +809,12 @@
       "mint",
       "many flowers"
     ],
+    "short": {
+      "text": "It held back a parasite in the lab.",
+      "paperIds": [
+        "sousa-2023-ocimene"
+      ]
+    },
     "evidence": [
       {
         "claim": "Inhibited Leishmania parasites in laboratory culture. Our search found no human studies.",
@@ -825,6 +880,12 @@
     "alsoFoundIn": [
       "German chamomile"
     ],
+    "short": {
+      "text": "It calms inflammation in cells and animals.",
+      "paperIds": [
+        "eddin-2022-bisabolol-review"
+      ]
+    },
     "evidence": [
       {
         "claim": "Anti-inflammatory effects are reported in cell and animal studies. The few human trials in this review used creams, sprays or a mouthwash with other ingredients, so they do not show what bisabolol does alone.",
@@ -869,6 +930,12 @@
     ],
     "boilingPointC": null,
     "alsoFoundIn": [],
+    "short": {
+      "text": "It calmed mice without making them clumsy.",
+      "paperIds": [
+        "goel-2016-nerolidol"
+      ]
+    },
     "evidence": [
       {
         "claim": "Reduced anxiety-like behaviour in mice without affecting coordination. Our search found no human studies.",
@@ -918,6 +985,12 @@
       "guaiacum",
       "cypress pine"
     ],
+    "short": {
+      "text": "It killed lung cancer cells in a dish. That is far from a treatment.",
+      "paperIds": [
+        "yang-2016-guaiol-lung-cells"
+      ]
+    },
     "evidence": [
       {
         "claim": "Triggered death of lung cancer cells in culture and slowed implanted tumours in mice. High concentrations were needed in the cells. This is not evidence of an effect in people.",
@@ -968,6 +1041,12 @@
       "geranium",
       "lemon"
     ],
+    "short": {
+      "text": "Capsules of ginger with some geraniol eased irritable bowel more than placebo.",
+      "paperIds": [
+        "ricci-2022-geraniol-ibs"
+      ]
+    },
     "evidence": [
       {
         "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to capsules of geraniol with ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. The maker paid for the trial. This is not evidence for geraniol alone.",
@@ -1037,6 +1116,13 @@
       "rosemary",
       "sage"
     ],
+    "short": {
+      "text": "On top of normal treatment, it helped people with two lung diseases.",
+      "paperIds": [
+        "worth-2009-cineole-copd",
+        "juergens-2003-cineole-asthma"
+      ]
+    },
     "evidence": [
       {
         "claim": "Taken on top of normal treatment, 600 mg a day meant fewer flare-ups in people with COPD, and lower steroid doses in 32 people with severe asthma. These trials did not involve cannabis.",
@@ -1092,6 +1178,12 @@
       "camphor tree",
       "Blumea balsamifera"
     ],
+    "short": {
+      "text": "Rubbed on the skin, it eased pain after surgery more than placebo.",
+      "paperIds": [
+        "wang-2017-borneol-analgesia"
+      ]
+    },
     "evidence": [
       {
         "claim": "On the skin, it relieved pain after surgery better than placebo in 122 patients. This is not evidence for inhaled borneol.",
@@ -1138,6 +1230,12 @@
       "citronella",
       "neroli"
     ],
+    "short": {
+      "text": "A medicine of six terpenes, this one among them, helped people pass stones.",
+      "paperIds": [
+        "chua-2013-terpene-stones"
+      ]
+    },
     "evidence": [
       {
         "claim": "A medicine that mixes camphene with five other terpenes helped more ureter stones pass than placebo or control, but was not clearly different from the usual drugs. This is not evidence for camphene alone or for cannabis.",
@@ -1189,6 +1287,12 @@
       "hops",
       "chamomile"
     ],
+    "short": {
+      "text": "It made human immune cells react less in the lab.",
+      "paperIds": [
+        "schepetkin-2022-farnesene-neutrophils"
+      ]
+    },
     "evidence": [
       {
         "claim": "In the lab, farnesene made human immune cells react and move less when they were stimulated. The study used a mix of farnesene forms. This is not evidence of an effect in people.",

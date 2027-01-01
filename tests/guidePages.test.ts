@@ -3,7 +3,7 @@ import { pretendTrials, stackTrials } from '@/components/learn/chance'
 import { guides } from '@/components/learn/guides'
 import { sentencesOf } from '@/components/learn/types'
 import { ENTOURAGE_TESTS } from '@/components/learn/figureData'
-import { arrangeBlooms, arrangeYears, bloomRadius, FIELD, nextSpot, seedAt, spotAt } from '@/components/research/bloom'
+import { arrangeBlooms, arrangeRow, arrangeYears, bloomRadius, FIELD, nextSpot, ROW, seedAt, spotAt } from '@/components/research/bloom'
 import { checkedText } from '@/components/research/CheckBadge'
 import { contrast, fieldOf } from '@/components/terpenes/ink'
 import { papers } from '@/lib/data'
@@ -78,6 +78,23 @@ describe('marks of the research chart', () => {
     expect(spots.size).toBe(130)
     expect(inside(spots)).toBe(true)
     expect(closest(spots)).toBeGreaterThan(scale * 0.5)
+  })
+
+  it('stand in one row in a low window, each with room for its name', () => {
+    const heaps = [
+      { key: 'people', name: 'People', ids: ids('p', 90) },
+      { key: 'reviews', name: 'Other reviews', ids: ids('r', 6) },
+      { key: 'animals', name: 'Animals', ids: ids('a', 21) },
+      { key: 'cells', name: 'Cells', ids: ids('c', 11) },
+      { key: 'chemistry', name: 'Chemistry', ids: ids('m', 40) },
+    ]
+    const { spots, labels, scale } = arrangeRow(heaps)
+    expect([...spots.values()].every(([x, y]) => x >= 0 && x <= ROW.width && y >= 0 && y <= ROW.height)).toBe(true)
+    expect(closest(spots)).toBeGreaterThan(scale * 0.5)
+    expect(new Set(labels.map(({ y }) => y)).size).toBe(1)
+    labels.slice(1).forEach(({ x }, index) =>
+      expect(x - labels[index]!.x).toBeGreaterThan(((heaps[index]!.name.length + heaps[index + 1]!.name.length) * 0.74) / 2 + 2),
+    )
   })
 
   it('stand in the column of their year', () => {

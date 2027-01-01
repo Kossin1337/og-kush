@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AROMA_FAMILIES, familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, leadFinding, humanReach } from '@/components/terpenes/findings'
+import { findingsFor, humanReach } from '@/components/terpenes/findings'
+import { subjectOf } from '@/lib/paperFilters'
 import { filtersToQuery, matches, parseFilters } from '@/components/terpenes/indexFilters'
 import { contrast, inkOn } from '@/components/terpenes/ink'
 import { leadsIn, occurrence } from '@/components/terpenes/occurrence'
@@ -165,12 +166,33 @@ describe('findings', () => {
     expect(new Set(findings.map((f) => f.text)).size).toBe(findings.length)
     const lastHuman = findings.map((f) => f.subject).lastIndexOf('people')
     expect(findings.slice(0, lastHuman + 1).every((f) => f.subject === 'people')).toBe(true)
-    if (humanReach(findings) !== 'none') expect(leadFinding(findings)?.subject).toBe('people')
     // Markers are for labels, never for readers.
     expect(findings.filter((f) => /^(safety signal|null result|safety\b|supports entourage)/i.test(f.text))).toEqual([])
     for (const claim of terpene.evidence.filter((e) => /^safety signal/i.test(e.claim))) {
       expect(findings.some((f) => f.outcome === 'safety' && claim.claim.toLowerCase().endsWith(f.text.slice(-40).toLowerCase()))).toBe(true)
     }
+  })
+})
+
+describe('the one sentence in the list', () => {
+  const told = terpenes.flatMap((terpene) =>
+    terpene.short ? [{ id: terpene.id, ...terpene.short, findings: findingsFor(terpene, papers) }] : [],
+  )
+  it('is there for every terpene we hold a study of', () => {
+    expect(terpenes.filter(({ short, evidence }) => Boolean(short) !== evidence.length > 0).map(({ id }) => id)).toEqual([])
+  })
+  it('is short, and rests on papers that the terpene page shows', () => {
+    expect(told.filter(({ text }) => text.length > 90).map(({ text }) => text)).toEqual([])
+    const shown = (findings: ReturnType<typeof findingsFor>) => findings.flatMap(({ papers: cited }) => cited.map(({ id }) => id))
+    expect(told.filter(({ paperIds, findings }) => paperIds.length === 0 || paperIds.some((id) => !shown(findings).includes(id))).map(({ id }) => id)).toEqual([])
+  })
+  it('tells of people where there are any, and names animals and cells where there are none', () => {
+    const wrong = told.filter(({ text, paperIds, findings }) =>
+      humanReach(findings) === 'none'
+        ? !/\b(mice|rats|animals|cells|lab|dish)\b/i.test(text)
+        : paperIds.some((id) => subjectOf(papers.find((paper) => paper.id === id)!) !== 'people'),
+    )
+    expect(wrong.map(({ id }) => id)).toEqual([])
   })
 })
 

@@ -24,6 +24,7 @@ const ROUTES = [
   '/research/about/sleep',
   '/research/about/driving',
   '/research/about/pregnancy',
+  '/research/about/heart',
   '/learn',
   '/learn/entourage-effect',
   '/strains/granddaddy-purple',

@@ -1,7 +1,7 @@
 import { parseFinding, subjectOf } from '@/lib/paperFilters'
 import { type PaperResult, resultOf } from '@/lib/paperResult'
 import { type Substance, SUBSTANCES, substanceOf } from '@/lib/paperSubstance'
-import type { Paper } from '@/lib/types'
+import type { EffectSize, Paper } from '@/lib/types'
 
 export interface Trial {
   id: string
@@ -15,6 +15,8 @@ export interface Trial {
   /** People who are marked on their own, because the source counts them. */
   marked: number
   result: PaperResult
+  /** Set when the authors or the numbers call the effect small. */
+  effectSize?: EffectSize
   substance: Substance
   finding: string
   /** The weightiest limitation in plain words, or else the first. The study's own page has them all. */
@@ -32,14 +34,16 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['CBD', 'placebo'], marked: 8 },
   'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
   'gilman-2022-card-trial': { topic: 'Getting a medical card', people: [186] },
-  'grimison-2024-cinv': { topic: 'THC and CBD in chemotherapy', people: [147] },
+  'grimison-2024-cinv': { topic: 'THC and CBD for nausea', people: [147] },
   'wang-2025-cbd-terpenes-sleep': { topic: 'CBD with terpenes for sleep', people: [125] },
   'wang-2017-borneol-analgesia': { topic: 'Borneol after surgery', people: [122] },
   'devinsky-2017-dravet': { topic: 'CBD in Dravet syndrome', people: [120] },
   'bonn-miller-2021-ptsd': { topic: 'Cannabis and PTSD', people: [80] },
   'shim-2019-bcp-hpylori': { topic: 'Caryophyllene and stomach bacteria', people: [66] },
-  'ricci-2022-geraniol-ibs': { topic: 'Geraniol in irritable bowel', people: [56] },
+  'ricci-2022-geraniol-ibs': { topic: 'Ginger capsules in irritable bowel', people: [56] },
   'alizadeh-2022-bcp-food-addiction': { topic: 'Caryophyllene and food addiction', people: [52] },
+  'dujic-2024-cbd-blood-pressure': { topic: 'CBD and high blood pressure', people: [70] },
+  'jadoon-2017-cbd-blood-pressure': { topic: 'CBD in healthy men', people: [9] },
   'juergens-2003-cineole-asthma': { topic: 'Eucalyptol in asthma', people: [32] },
   'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [30] },
   'arkell-2020-driving': { topic: 'THC and a real car', people: [26] },
@@ -69,9 +73,13 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
         took: took ?? [],
         marked: marked ?? 0,
         result: resultOf(paper, tags, subjectOf(paper)),
+        effectSize: paper.effectSize,
         finding: text,
         substance: substanceOf(paper),
         limit: limit ?? firstSentence(paper.limitations ?? ''),
       }
     })
     .sort((a, b) => groupOf(a) - groupOf(b) || SUBSTANCES.indexOf(a.substance) - SUBSTANCES.indexOf(b.substance) || b.people - a.people)
+
+/** An effect so small that its people are drawn small as well. */
+export const isTiny = ({ result, effectSize }: Trial): boolean => result === 'effect' && effectSize === 'very-small'

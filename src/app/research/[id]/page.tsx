@@ -14,7 +14,7 @@ import { guidesCiting } from '@/components/learn/guides'
 import { sentencesOf } from '@/components/learn/types'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
 import { parseFinding, type Subject, subjectOf, toLibraryEntry, topicLabel } from '@/lib/paperFilters'
-import { isFaint, RESULT_LABEL, verdictLabel } from '@/lib/paperResult'
+import { isFaint, resultLabel, verdictLabel } from '@/lib/paperResult'
 import { SUBSTANCE_LABEL } from '@/lib/paperSubstance'
 import { topicHref, TOPIC_PAGES } from '@/lib/topicPages'
 import type { Paper } from '@/lib/types'
@@ -303,7 +303,7 @@ export default async function PaperPage({ params }: Props) {
                       <Link href={`/research/${other.id}`}>{other.title}</Link>
                     </h3>
                     <p>
-                      <strong>{RESULT_LABEL[entry.result]}.</strong> {EVIDENCE_LABEL[other.evidenceLevel]}
+                      <strong>{resultLabel(entry)}.</strong> {EVIDENCE_LABEL[other.evidenceLevel]}
                       {isReview(other) && entry.subject === 'people' && ' of studies in people'}
                       {other.year && `, ${other.year}`}. {reason}.
                     </p>
