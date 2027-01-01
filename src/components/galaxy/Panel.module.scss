@@ -9,6 +9,8 @@
   max-height: 45%;
   overflow: hidden;
   border-radius: 1.75rem 1.75rem 0 0;
+  --ring: #{$leaf};
+
   background: $trichome;
   color: $leaf;
   box-shadow: 0 0 4rem rgba($leaf, 0.3);

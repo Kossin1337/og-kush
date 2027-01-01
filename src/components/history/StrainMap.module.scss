@@ -12,10 +12,6 @@
   height: 100svh;
   min-height: 34rem;
   overflow: hidden;
-
-  :focus-visible {
-    outline-color: $glow;
-  }
 }
 
 /* The map has the whole window. Everything else lies on it. */
@@ -128,6 +124,8 @@
 
 /* The story scrolls inside; the two links under it are always in view. */
 .card {
+  --ring: #{$leaf};
+
   position: absolute;
   right: 0.5rem;
   bottom: 0.5rem;

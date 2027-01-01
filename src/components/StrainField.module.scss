@@ -34,7 +34,7 @@
   scroll-margin-top: 5.25rem;
 
   &:focus-within {
-    outline: 3px solid $leaf;
+    outline: 3px solid var(--ring, #{$leaf});
     outline-offset: 2px;
   }
 

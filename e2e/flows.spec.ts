@@ -139,3 +139,18 @@ test('the header leaves while reading and comes back when scrolling up', async (
     await expect(header).toBeInViewport({ timeout: 1000 })
   }).toPass()
 })
+
+test('the focus ring is light on dark pages and dark on light ones', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard')
+  for (const [route, ring] of [
+    ['/strains/galaxy', 'rgb(196, 255, 120)'],
+    ['/history/map', 'rgb(196, 255, 120)'],
+    ['/learn/entourage-effect', 'rgb(196, 255, 120)'],
+    ['/research', 'rgb(6, 48, 26)'],
+  ] as const) {
+    await page.goto(route)
+    await page.getByRole('navigation').getByRole('link', { name: 'Strains', exact: true }).first().focus()
+    await page.keyboard.press('Tab')
+    await expect(page.locator(':focus')).toHaveCSS('outline-color', ring)
+  }
+})

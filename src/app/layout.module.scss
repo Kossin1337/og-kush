@@ -10,6 +10,9 @@
     z-index: 10;
     padding: 0.5rem 1rem;
     background: $trichome;
+    // Inside its own light ground, so it shows on dark pages too.
+    outline-color: $leaf;
+    outline-offset: -5px;
   }
 }
 

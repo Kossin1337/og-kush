@@ -534,6 +534,8 @@ $night: #03180d;
 }
 
 .list {
+  --ring: #{$leaf};
+
   outline: none;
   background: $trichome;
   color: $leaf;

@@ -68,6 +68,8 @@ $column: 47rem;
 
 // The header sits over the dark opening of one guide.
 :global(body):has(.stage[data-tone='leaf']) > :global(header) {
+  --ring: #{$glow};
+
   > a,
   > nav:not(:global(#mobile-menu)) {
     color: $trichome;
