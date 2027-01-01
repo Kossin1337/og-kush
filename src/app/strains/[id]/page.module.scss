@@ -10,8 +10,11 @@
 $big: clamp(2.75rem, 6vw, 5.5rem);
 
 // As large as the name allows: two even lines on a phone, one line across the page otherwise.
+// A low window, such as a small laptop: everything in the hero draws in, so the facts stay above the fold.
+$low: '(min-width: #{$bp-lg}) and (max-height: 50rem)';
+
 $name-phone: min(8.5rem, (100cqi - 2 * var(--gutter)) / var(--two));
-$name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
+$name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(--one));
 
 .hero {
   @include stage(38%, 56%, 75% 85%);
@@ -57,6 +60,13 @@ $name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
       grid-column: 1 / -1;
     }
   }
+
+  @media #{$low} {
+    --name-height: 24svh;
+
+    min-height: max(100svh, 38rem);
+    padding-top: 4.5rem;
+  }
 }
 
 // The bloom fills three quarters of its box. The box moves up by the rest, so petals only touch the feet of the letters.
@@ -101,6 +111,12 @@ $name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
     align-self: center;
     padding: 1.5rem var(--gutter) 2rem 0;
   }
+
+  @media #{$low} {
+    --row: 2.75rem;
+
+    padding-block: 0.5rem 1rem;
+  }
 }
 
 .evidence {
@@ -142,6 +158,19 @@ $name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
 
   p + span {
     margin-top: 0.6rem;
+  }
+
+  @media #{$low} {
+    margin-bottom: 0.75rem;
+    padding-block: 0.7rem 0.8rem;
+
+    strong {
+      font-size: 2.4rem;
+    }
+
+    p + span {
+      margin-top: 0.4rem;
+    }
   }
 }
 

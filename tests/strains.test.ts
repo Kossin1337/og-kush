@@ -21,6 +21,8 @@ import {
   parseFilters,
   matchedNickname,
   rowToCard,
+  groupOrders,
+  isChecked,
   shareOf,
   shelvesOf,
   smellCounts,
@@ -277,7 +279,7 @@ describe('strain list', () => {
     }
     expect(parseFilters(new URLSearchParams(filtersToQuery(filters)))).toEqual(filters)
     expect(filtersToQuery(NO_FILTERS)).toBe('')
-    expect(parseFilters(new URLSearchParams('sort=nonsense&view=x'))).toEqual(NO_FILTERS)
+    expect(parseFilters(new URLSearchParams('sort=nonsense&view=x&source=x'))).toEqual(NO_FILTERS)
   })
   it('offers only choices that match something', () => {
     const all = strains.map((entry) => toRow(entry, terpenes))
@@ -423,6 +425,27 @@ describe('facts in words', () => {
       const text = `${notes} ${storyOf(id)?.story}`
       if (/\d parts? (CBD|THC)|THC:CBD|CBD:THC/.test(text)) expect(REPORTED_RATIOS, id).toHaveProperty(id)
     }
+  })
+  it('puts strains with one order together and loses none', () => {
+    const rows = strains.map((strain) => toRow(strain, terpenes))
+    const shelf = rows.filter(({ kind }) => kind === 'ranking')
+    const { groups, alone } = groupOrders(shelf, rows, true)
+    expect(groups.flatMap((group) => group.rows).length + alone.length).toBe(shelf.length)
+    expect(groups[0]!.rows.map(({ id }) => id)).toEqual(expect.arrayContaining(['acdc', 'harlequin', 'ak-47', 'cheese']))
+    for (const { rows: same, total } of groups) {
+      expect(new Set(same.map((row) => row.terpenes.map(({ id }) => id).join())).size).toBe(1)
+      expect(total).toBe(same.length)
+    }
+    // A filter may hide some of them. The group still says how many there are.
+    const some = groupOrders(shelf.filter(({ id }) => ['acdc', 'cheese'].includes(id)), rows)
+    expect(some.groups[0]).toMatchObject({ total: groups[0]!.total })
+  })
+  it('can leave out strains whose source was not opened', () => {
+    const rows = strains.map((strain) => toRow(strain, terpenes))
+    const found = filterRows(rows, { ...NO_FILTERS, source: 'checked' })
+    expect(found.length).toBeGreaterThan(0)
+    expect(found.length).toBeLessThan(rows.length)
+    expect(found.every(isChecked)).toBe(true)
   })
   it('keeps strains with an order only on a shelf of their own and loses none', () => {
     const rows = strains.map((strain) => toRow(strain, terpenes))

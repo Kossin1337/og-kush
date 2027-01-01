@@ -43,7 +43,8 @@
   // The number is as big as the share it states.
   b {
     font-family: var(--font-display), serif;
-    font-size: calc(1.4rem + 4.4rem * var(--share, 0.6));
+    // In a low window the stage sets a row height the number has to fit.
+    font-size: min(calc(1.4rem + 4.4rem * var(--share, 0.6)), var(--row, 100rem));
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
     font-variant-numeric: tabular-nums;

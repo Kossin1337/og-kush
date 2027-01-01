@@ -62,5 +62,6 @@ export function findingOf(strains: Led[]): Finding | null {
           }),
         ),
       )}.`
-  return { headline, detail: [own.length > 0 ? `${capital(listed.format(own))} there.` : '', lead].filter(Boolean).join(' ') }
+  // The place comes first, because "only A has limonene" alone would read as if B had none at all.
+  return { headline, detail: [own.length > 0 ? `In the top three, ${listed.format(own)}.` : '', lead].filter(Boolean).join(' ') }
 }

@@ -137,6 +137,11 @@ export default async function StrainPage({ params }: Props) {
   const shared = similar.length > 0 ? [] : sharedTop(strain, strains)
   const { terpenes: segments } = toRow(strain, terpenes)
   const title = fitName(strain.name)
+  // An order without amounts always makes the same bloom, which the bloom's own labels say.
+  const orderOf = (entry: Strain) => (entry.terpeneProfile ? '' : (entry.dominantTerpenes ?? []).join())
+  const twins = strains
+    .filter((entry) => data?.ranked && entry.id !== id && orderOf(entry) === orderOf(strain))
+    .map((entry) => shortName(entry.name))
   const leading = new Map(strains.map((entry) => [entry.id, terpeneWeights(entry)?.weights[0]?.id ?? ''] as const))
   const mainWeight = data?.weights.slice(0, 3).map(({ weight }) => weight) ?? []
   const profilePapers = papers.filter((paper) => profile?.sourceIds.includes(paper.id))
@@ -195,7 +200,7 @@ export default async function StrainPage({ params }: Props) {
           </span>
         ))}
       </h1>
-      {data && <HeroBloom id={id} name={strain.name} data={data} listed={segments} className={styles.bloom} />}
+      {data && <HeroBloom id={id} name={strain.name} data={data} listed={segments} twins={twins} className={styles.bloom} />}
       <div className={styles.legend}>
         {aliases.length > 0 && <p>Also called {listed.format(aliases)}.</p>}
         {ratio && (

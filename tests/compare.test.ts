@@ -18,7 +18,7 @@ describe('findings', () => {
     ])!
     expect(found.headline).toBe('Both hold caryophyllene and myrcene in their top three.')
     expect(found.detail).toBe(
-      'Only Purple has ocimene and only Diesel has limonene there. Caryophyllene leads in Purple and limonene in Diesel.',
+      'In the top three, only Purple has ocimene and only Diesel has limonene. Caryophyllene leads in Purple and limonene in Diesel.',
     )
   })
   it('does not call a terpene missing when a source names fewer than three', () => {

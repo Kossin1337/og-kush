@@ -23,6 +23,8 @@ interface Note {
   cells: number[]
 }
 
+const listFormat = new Intl.ListFormat('en-GB')
+
 /** TerpeneForm shows this many gland radii across its box, from this many away. */
 const FORM_SPAN = 3.78
 const FORM_DISTANCE = 8.526
@@ -61,12 +63,15 @@ export default function HeroBloom({
   name,
   data,
   listed,
+  twins = [],
   className = '',
 }: {
   id: string
   name: string
   data: TerpeneWeights
   listed: Listed[]
+  /** Strains whose source gives the same order, so that their blooms look the same. */
+  twins?: string[]
   className?: string
 }) {
   const petals = usePetals()
@@ -247,6 +252,13 @@ export default function HeroBloom({
             ))}
             <li className={styles.gland}>
               <span>The round middle stands for one resin gland of the plant, far enlarged.</span>
+              {twins.length > 0 && (
+                <span>
+                  {' '}
+                  {twins.length > 3 ? `${twins.slice(0, 2).join(', ')} and ${twins.length - 2} more strains` : listFormat.format(twins)}{' '}
+                  {twins.length > 1 ? 'have' : 'has'} the same order, and so the same bloom.
+                </span>
+              )}
             </li>
           </ol>
         </>

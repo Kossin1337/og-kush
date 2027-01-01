@@ -34,6 +34,9 @@ const OTHERS = 'others'
 /** Part of the way by which the last petal follows the first. */
 const STAGGER = 0.45
 
+/** Pixels the drawing reaches up past the blooms, so that no petal is cut off in flight. Same as in the styles. */
+const HEADROOM = 112
+
 const listed = new Intl.ListFormat('en-GB')
 
 interface RestRow {
@@ -85,6 +88,8 @@ function swayAt(seconds: number): number {
   return t < SWAY.merge ? ease(t / SWAY.merge) : 1 - ease(Math.max(0, t - SWAY.merge - SWAY.joined) / SWAY.merge)
 }
 
+const nearest = (together: number) => (together < 50 ? 0 : 100)
+
 /**
  * The slider that puts two blooms into one. It shows by itself what it does: once, or to and fro until the visitor
  * touches it, a bloom or a field.
@@ -108,7 +113,7 @@ function Together({
   const [auto, setAuto] = useState(0)
   const [chosen, setChosen] = useState<number | null>(null)
   // Without motion the opening pair stands still where there is most to see.
-  const together = chosen ?? (ready && reduceMotion && sway ? 100 : auto)
+  const together = chosen ?? (ready && reduceMotion && sway ? 100 : sway && paused ? nearest(auto) : auto)
 
   useEffect(() => onMove(together), [together, onMove])
 
@@ -132,12 +137,15 @@ function Together({
       if (at.closest('[data-pause]')) return
       // A finger that only scrolls past is not a touch of the blooms. Its tap arrives as a click.
       if (event instanceof PointerEvent && event.type === 'pointerdown' && event.pointerType !== 'mouse' && at !== field.current) return
-      setChosen(now)
+      // The slider may stand anywhere. Otherwise the petals finish their way, so none hang in the air.
+      setChosen(at === field.current ? now : nearest(now))
     }
     const touches = ['pointerdown', 'click', 'focusin']
     touches.forEach((type) => stage?.addEventListener(type, stop))
     return () => {
       cancelAnimationFrame(frame)
+      // After a pause it goes on from the end the petals went to.
+      if (sway) seconds.current = nearest(now) === 0 ? 0 : SWAY.apart + SWAY.merge
       touches.forEach((type) => stage?.removeEventListener(type, stop))
     }
   }, [plays, sway])
@@ -279,7 +287,7 @@ export default function CompareStage({
         const origin = page.getBoundingClientRect()
         const boxOf = (element: Element): Box => {
           const { left, top, width, height } = element.getBoundingClientRect()
-          return { x: left - origin.left, y: origin.top - top, width, height }
+          return { x: left - origin.left, y: origin.top - top - HEADROOM, width, height }
         }
         seats = [...page.querySelectorAll('[data-seat]')].map(boxOf)
         const [a, b] = [seats[0], seats[1]]
@@ -297,7 +305,7 @@ export default function CompareStage({
         bars = new Map(
           [...page.querySelectorAll<HTMLElement>('[data-rest]')].map((element) => [element.dataset.rest!, boxOf(element)]),
         )
-        size = { width: origin.width, height: origin.height }
+        size = { width: origin.width, height: origin.height + HEADROOM }
         stage.resize(size.width, size.height)
         wake()
       }
@@ -366,7 +374,7 @@ export default function CompareStage({
               to.scale.setScalar(0.001)
             }
             if (t <= 0) target = from
-            else if (t < 1) target = between(from, to, t, flight, Math.min(120, size.width * 0.1), now)
+            else if (t < 1) target = between(from, to, t, flight, Math.min(120, size.width * 0.1, middle.height * 0.24), now)
             stage.place(petal, target, way.kind === 'joint' ? 1 + 0.18 * t : 1)
           })
           const t = smooth(shift)

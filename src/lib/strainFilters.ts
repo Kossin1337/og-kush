@@ -2,7 +2,7 @@ import { type Potency, potencyOf, testedText } from './potency'
 import { normalise, searchStrains, soundsLike } from './search'
 import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
-import { type Evidence, evidenceOf } from './strainEvidence'
+import { type Evidence, evidenceOf, UNCHECKED } from './strainEvidence'
 import type { Strain, Terpene } from './types'
 
 export type DataKind = 'measured' | 'ranking' | 'none'
@@ -76,6 +76,8 @@ export interface StrainFilters {
   type: string
   /** "thc" for strains with a THC figure, "cbd" for those with more than a trace of CBD. */
   potency: string
+  /** "checked" leaves out strains whose source we have not opened yet. */
+  source: string
   sort: Sort
   view: View
 }
@@ -88,6 +90,7 @@ export const NO_FILTERS: StrainFilters = {
   kind: '',
   type: '',
   potency: '',
+  source: '',
   sort: SORTS[0],
   view: VIEWS[0],
 }
@@ -100,6 +103,7 @@ export function parseFilters(params: { get(key: string): string | null }): Strai
     if (value === null) continue
     if (key === 'sort') filters.sort = SORTS.find((sort) => sort === value) ?? NO_FILTERS.sort
     else if (key === 'view') filters.view = VIEWS.find((view) => view === value) ?? NO_FILTERS.view
+    else if (key === 'source') filters.source = value === 'checked' ? value : ''
     else filters[key] = value
   }
   return filters
@@ -144,10 +148,13 @@ const matchesPotency = (row: StrainRow, wanted: string): boolean => {
   return wanted === 'thc' && thc !== null
 }
 
+/** Somebody of us opened the source of its terpenes. */
+export const isChecked = (row: StrainRow): boolean => row.evidence.every(({ text }) => text !== UNCHECKED)
+
 const byName = (a: StrainRow, b: StrainRow) => a.name.localeCompare(b.name, 'en')
 
 export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow[] {
-  const { q, lead, has, aroma, kind, type, potency, sort } = filters
+  const { q, lead, has, aroma, kind, type, potency, source, sort } = filters
   const found = searchStrains(rows, q).filter(
     (row) =>
       (!lead || row.terpenes[0]?.id === lead) &&
@@ -155,7 +162,8 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
       (!aroma || matchesAroma(row, aroma)) &&
       (!kind || row.kind === kind) &&
       (!type || (row.type ?? 'none') === type) &&
-      (!potency || matchesPotency(row, potency)),
+      (!potency || matchesPotency(row, potency)) &&
+      (source !== 'checked' || isChecked(row)),
   )
   // A search by name keeps its own order: names that start with the query first.
   if (sort === NO_FILTERS.sort && q.trim()) return found
@@ -199,6 +207,29 @@ export function shelvesOf(rows: StrainRow[], searching = false): Shelf[] {
   ]
   if (searching && rows[0] && rows[0].kind !== 'measured') shelves.reverse()
   return shelves.filter((shelf) => shelf.rows.length > 0)
+}
+
+/** Strains whose sources name the same terpenes in the same order. They get the same bloom, so they stand together. */
+export interface OrderGroup {
+  key: string
+  rows: StrainRow[]
+  /** How many strains have this order, also those a filter hides. */
+  total: number
+}
+
+const orderOf = (row: StrainRow) => row.terpenes.map(({ id }) => id).join()
+
+/** Groups of at least two, and the rows whose order nobody shares. Keeps the order of `shown`, or the largest first. */
+export function groupOrders(shown: StrainRow[], all: StrainRow[], largestFirst = false): { groups: OrderGroup[]; alone: StrainRow[] } {
+  const totals = new Map<string, number>()
+  for (const row of all) if (row.kind === 'ranking') totals.set(orderOf(row), (totals.get(orderOf(row)) ?? 0) + 1)
+  const found = new Map<string, StrainRow[]>()
+  for (const row of shown) found.set(orderOf(row), [...(found.get(orderOf(row)) ?? []), row])
+  const groups = [...found]
+    .filter(([, rows]) => rows.length > 1)
+    .map(([key, rows]) => ({ key, rows, total: totals.get(key) ?? rows.length }))
+  if (largestFirst) groups.sort((a, b) => b.rows.length - a.rows.length)
+  return { groups, alone: [...found.values()].filter((rows) => rows.length === 1).flat() }
 }
 
 const CARD_TERPENES = 3

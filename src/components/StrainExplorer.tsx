@@ -9,6 +9,8 @@ import {
   filterOptions,
   filterRows,
   filtersToQuery,
+  groupOrders,
+  isChecked,
   leadCounts,
   matchedNickname,
   matchesTerpene,
@@ -21,13 +23,16 @@ import {
   TOP,
   type DataKind,
   type Option,
+  type OrderGroup,
   type Shelf,
   type Sort,
   type StrainFilters,
   type StrainRow,
   type View,
 } from '@/lib/strainFilters'
+import { type Evidence, UNCHECKED } from '@/lib/strainEvidence'
 import { percentText } from '@/lib/strainTerpenes'
+import { terpeneColor } from '@/lib/terpeneColors'
 import { terpeneField } from './strains/field'
 import EvidenceChips from './strains/EvidenceChips'
 import { MAX_PICKS, pickStore } from './strains/picks'
@@ -55,7 +60,7 @@ const SHELF: Record<Shelf['kind'], { title: string; text: string }> = {
   measured: { title: 'Measured in a lab', text: 'We know how much of each terpene there is.' },
   order: {
     title: 'We know the order, not the amounts',
-    text: 'The sources name these terpenes from most to least and give no numbers.',
+    text: 'The sources name their terpenes from most to least and give no numbers. The same order makes the same bloom.',
   },
 }
 
@@ -135,6 +140,37 @@ function PotencyText({ row, only }: { row: StrainRow; only: 'thc' | 'cbd' }) {
   )
 }
 
+/** Said once per shelf, not on every card. The strain's own page always says it. */
+const withoutStatus = (evidence: Evidence[]) => evidence.filter(({ text }) => text !== UNCHECKED)
+
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const inWords = (count: number) => WORDS[count] ?? String(count)
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+const SMELLS_IN_GROUP = 3
+const smellsOf = ({ described }: StrainRow, wanted: string) =>
+  described.includes(wanted) ? [wanted, ...described.filter((word) => word !== wanted).slice(0, SMELLS_IN_GROUP - 1)] : described.slice(0, SMELLS_IN_GROUP)
+
+/** How many sources of a shelf nobody opened yet, and a switch that leaves those strains out. */
+function Status({ rows, only, onChange }: { rows: StrainRow[]; only: boolean; onChange: (source: string) => void }) {
+  const open = rows.filter((row) => !isChecked(row)).length
+  if (!only && open === 0) return null
+  return (
+    <p>
+      {only
+        ? 'Only strains whose source we have checked.'
+        : open === rows.length
+          ? 'Not yet checked at the source.'
+          : `${open} of them ${open === 1 ? 'is' : 'are'} not yet checked at the source.`}{' '}
+      {(only || open < rows.length) && (
+        <button type="button" onClick={() => onChange(only ? '' : 'checked')}>
+          {only ? 'Show all' : open === 1 ? 'Hide it' : 'Hide those'}
+        </button>
+      )}
+    </p>
+  )
+}
+
 function Bloom({ id, className, size = 440 }: { id: string; className?: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
   return <img className={className} src={`/blooms/${id}.webp`} alt="" width={size} height={size} />
@@ -179,6 +215,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     () => new Map(rows.map((row) => [row.id, rowToCard(row, filters.has, filters.aroma)])),
     [rows, filters.has, filters.aroma],
   )
+  const notes = useMemo(() => new Map(rows.map((row) => [row.id, withoutStatus(row.evidence)])), [rows])
   const leads = useMemo(() => leadCounts(rows), [rows])
   const smells = useMemo(() => smellCounts(rows).slice(0, SMELLS_SHOWN), [rows])
   // Counts on the controls answer "how many would I see", given every other filter.
@@ -200,7 +237,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     { value: 'thc', label: 'Highest THC figure' },
     { value: 'cbd', label: 'Highest CBD figure' },
   ]
-  const active = (['lead', 'has', 'aroma', 'kind', 'type', 'potency'] as const).filter((key) => filters[key]).length
+  const active = (['lead', 'has', 'aroma', 'kind', 'type', 'potency', 'source'] as const).filter((key) => filters[key]).length
   const anyFilter = active > 0 || Boolean(filters.q.trim())
   const clear = () => setFilters((current) => ({ ...NO_FILTERS, sort: current.sort, view: current.view }))
 
@@ -210,6 +247,9 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   }
 
   const byPotency = filters.sort === 'thc' || filters.sort === 'cbd' ? filters.sort : null
+  const figures = byPotency !== null || filters.potency !== ''
+  // Strains with one order stand together, unless the visitor asked for a list by name, match or THC.
+  const byOrder = !filters.q.trim() && !byPotency && filters.sort !== 'name'
   const withFigure = rows.filter(({ potency }) => potency.length > 0).length
   const withSmell = rows.filter(({ described }) => described.length > 0).length
 
@@ -252,15 +292,61 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               mark={filters.has}
               lazy={index >= eager}
               nickname={matchedNickname(row, filters.q)}
-              potency={row.potency}
+              potency={figures ? row.potency : undefined}
               tested={row.tested}
-              evidence={row.evidence}
+              evidence={notes.get(row.id)}
             />
             {pick(row, styles.add)}
           </motion.li>
         ))}
       </AnimatePresence>
     </ul>
+  )
+
+  const orders = ({ groups, alone }: { groups: OrderGroup[]; alone: StrainRow[] }) => (
+    <>
+      <ul className={styles.orders}>
+        {groups.map(({ key, rows: [first, ...others], total }) => {
+          const members = [first!, ...others]
+          return (
+            <li key={key} className={styles.order} data-large={members.length > 4 ? '' : undefined}>
+              <Bloom id={first!.id} />
+              <div>
+                <h3>
+                  {members.length === total
+                    ? `These ${inWords(total)} share one order`
+                    : `${capital(inWords(members.length))} of the ${inWords(total)} strains with this order`}
+                </h3>
+                <ol>
+                  {first!.terpenes.map(({ id, name }) => (
+                    <li key={id}>
+                      <i style={{ color: terpeneColor(id) }} /> {name}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <ul>
+                {members.map((row) => (
+                  <li key={row.id}>
+                    <div>
+                      <Link href={`/strains/${row.id}`}>{row.name}</Link>
+                      <span>{row.described.length > 0 ? smellsOf(row, filters.aroma).join(', ') : 'no smell on record'}</span>
+                    </div>
+                    {pick(row, styles.add)}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )
+        })}
+      </ul>
+      {alone.length > 0 && (
+        <>
+          {groups.length > 0 && <h3 className={styles.alone}>An order of their own</h3>}
+          {grid(alone, 0)}
+        </>
+      )}
+    </>
   )
 
   const table = (shown: StrainRow[]) => (
@@ -293,7 +379,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               <TerpeneBar segments={row.terpenes} focus={filters.has} />
               <span className={styles.lead}>
                 {byPotency ? <PotencyText row={row} only={byPotency} /> : <Lead row={row} focus={filters.has} />}
-                <EvidenceChips evidence={row.evidence} />
+                <EvidenceChips evidence={notes.get(row.id)!} />
               </span>
               <span className={styles.type}>{row.type ?? 'unlabelled'}</span>
               {pick(row, styles.pick)}
@@ -494,7 +580,10 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         {visible.length === 0 ? (
           <div className={styles.empty}>
             <h2>Nothing here matches all of that</h2>
-            <p>We only list strains with a source, so the gap may be in our data.</p>
+            <p>
+              We only list strains with a source, so the gap may be in our data. With the numbers from a lab label you can{' '}
+              <Link href="/strains/yours">draw the bloom of your own jar</Link>.
+            </p>
             <button type="button" onClick={clear}>
               Show all {rows.length} strains
             </button>
@@ -507,8 +596,18 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                 <p>
                   {shown.length} {shown.length === 1 ? 'strain' : 'strains'}. {SHELF[kind].text}
                 </p>
+                <Status rows={shown} only={filters.source === 'checked'} onChange={(source) => set({ source })} />
+                {kind === 'measured' && (
+                  <p>
+                    A lab label on your jar? <Link href="/strains/yours">Draw its bloom</Link>
+                  </p>
+                )}
               </div>
-              {filters.view === 'grid' ? grid(shown, place === 0 ? EAGER : 0) : table(shown)}
+              {filters.view === 'list'
+                ? table(shown)
+                : kind === 'order' && byOrder
+                  ? orders(groupOrders(shown, rows, filters.sort === 'samples'))
+                  : grid(shown, place === 0 ? EAGER : 0)}
             </section>
           ))
         )}

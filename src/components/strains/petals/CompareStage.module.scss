@@ -9,7 +9,25 @@
 
 $below-md: $bp-md - 0.01rem;
 
+// A low window, such as a small laptop.
+$low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
+
+// From here the leftovers stand beside the joined bloom. Narrower, they follow below it, as on a phone.
+$beside: 60rem;
+
 .root {
+  // What the window has left for the blooms, so that the score, the slider and the next field stay above the fold.
+  --left: max(15rem, 100svh - 27rem);
+  --seat-height: min(46vw, 40rem, var(--left));
+
+  @media #{$low} {
+    --left: max(20.5rem, 100svh - 24.4rem);
+  }
+
+  &[data-count='3'] {
+    --seat-height: min(34vw, 33rem, max(15rem, 100svh - 20rem));
+  }
+
   position: relative;
   margin: 0 calc(-1 * var(--gutter));
   padding: 0 var(--gutter);
@@ -35,7 +53,7 @@ $below-md: $bp-md - 0.01rem;
 
   @include from($bp-md) {
     --side: min(86vw, 76rem);
-    --y: calc(min(46vw, 40rem, 62svh) / 2 - 2rem);
+    --y: calc(var(--seat-height) / 2 - 2rem);
   }
 
   [data-count='2'] > & {
@@ -52,7 +70,7 @@ $below-md: $bp-md - 0.01rem;
 .layer {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  inset: -112px 0 0; // HEADROOM of CompareStage.tsx
   pointer-events: none;
 
   canvas {
@@ -94,7 +112,7 @@ $below-md: $bp-md - 0.01rem;
   height: 54vw;
 
   @include from($bp-md) {
-    height: min(46vw, 40rem, 62svh);
+    height: var(--seat-height);
     margin: -2rem 0 -2.75rem;
   }
 
@@ -102,7 +120,7 @@ $below-md: $bp-md - 0.01rem;
     height: 33vw;
 
     @include from($bp-md) {
-      height: min(34vw, 33rem);
+      height: var(--seat-height);
     }
   }
 }
@@ -262,6 +280,10 @@ $below-md: $bp-md - 0.01rem;
     gap: 1rem 0.75rem;
     margin-top: 1rem;
 
+    @media #{$low} {
+      margin-top: 0.5rem;
+    }
+
     p {
       grid-column: auto;
       margin-right: 2rem;
@@ -297,9 +319,15 @@ $below-md: $bp-md - 0.01rem;
     min-width: 0.75rem;
     height: 1.75rem;
     margin-top: 0.2rem;
+
+    // Below the blooms the list is always in view, so an empty place shows while its petals are away.
+    @media (max-width: #{$beside - 0.01rem}) {
+      border-radius: 0.5rem;
+      background: rgba($leaf, 0.14);
+    }
   }
 
-  @include from($bp-md) {
+  @include from($beside) {
     position: absolute;
     top: 9%;
     width: 24%;
@@ -319,10 +347,36 @@ $below-md: $bp-md - 0.01rem;
     li {
       min-height: 3rem;
     }
+
+    // The blooms are lower here, so the list takes two columns to end above the name field.
+    @media (max-height: 56rem) {
+      top: 4%;
+      width: 33%;
+      font-size: 0.95rem;
+
+      h2 {
+        margin-bottom: 0.3rem;
+        font-size: 1.2rem;
+      }
+
+      ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem 1rem;
+      }
+
+      li {
+        min-height: 0;
+      }
+
+      i {
+        height: 1.2rem;
+        margin-top: 0.1rem;
+      }
+    }
   }
 }
 
-@media (max-width: $below-md) {
+@media (max-width: #{$beside - 0.01rem}) {
   .root:has(.rest) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

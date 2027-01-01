@@ -1,6 +1,8 @@
 @use '../../styles/tokens' as *;
 
 $label: 14rem;
+// A low window, such as a small laptop.
+$low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
 
 @mixin display {
   font-family: var(--font-display), serif;
@@ -30,6 +32,10 @@ $label: 14rem;
     padding-bottom: 2.5rem;
     background: linear-gradient(90deg, var(--light));
   }
+
+  @media #{$low} {
+    padding-top: 4.6rem;
+  }
 }
 
 .example {
@@ -38,7 +44,10 @@ $label: 14rem;
   line-height: 1.4;
 }
 
+// Words stay on top of petals in flight.
 .head {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: 0.5rem 3rem;
   align-items: end;
@@ -109,6 +118,10 @@ $label: 14rem;
     --field-height: 3.25rem;
     --field-size: 1rem;
   }
+
+  @media #{$low} {
+    --field-height: 3.25rem;
+  }
 }
 
 .send {
@@ -128,6 +141,14 @@ $label: 14rem;
     --field-size: 1.1rem;
 
     width: min(100%, 18rem);
+
+    @media #{$low} {
+      --field-height: 2.75rem;
+    }
+  }
+
+  @media #{$low} {
+    margin-top: 0.5rem;
   }
 }
 

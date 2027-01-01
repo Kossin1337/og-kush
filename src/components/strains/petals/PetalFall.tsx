@@ -55,9 +55,15 @@ const MAX_TILT = 0.55
 const AFTER_ARRIVAL = 900
 /** Part of the window drawn above and below it, so quick scrolling never uncovers an edge. */
 const MARGIN = 0.18
-/** A bar starts to fill when it is this far down the window, and is full this much further up. */
-const START = 0.97
-const TRAVEL = 0.36
+/**
+ * A bar calls its petals when it has come this far up the window, and lets them go again below the second line. A fall
+ * runs by the clock from there to its end, whichever way, so petals never rest in the air over words.
+ */
+const CALL = 0.84
+const LET_GO = 0.95
+/** Seconds of one fall, and how far the bar above has to be before the next one starts. */
+const FALL = 1.5
+const NEXT = 0.14
 /** Part of the fall by which the last petal of a bar follows the first. */
 const STAGGER = 0.5
 
@@ -66,6 +72,8 @@ interface Target {
   box: Box
   /** Petals that belong here, in the order in which they land. */
   members: number[]
+  /** Whether its petals belong in the bar now. */
+  called: boolean
   progress: number
 }
 
@@ -118,8 +126,8 @@ function createLoop(yaw: number) {
 }
 
 /**
- * Holds a strain's bloom and the chart of what the lab measured. While the page scrolls, every petal leaves the bloom and
- * lands in the bar of its terpene, so the chart is made of the same petals. Mark the place of the bloom with
+ * Holds a strain's bloom and the chart of what the lab measured. When a bar comes into view, its petals leave the bloom and
+ * land in it, so the chart is made of the same petals. Mark the place of the bloom with
  * `data-petals-from` and each bar with `data-petals-to="terpene-id"`. Both are ordinary elements: without motion or
  * WebGL the bars are simply there.
  */
@@ -210,12 +218,13 @@ export default function PetalFall({
         }
         const place = page.querySelector('[data-petals-from]')
         if (place) bloom = boxOf(place)
-        const before = new Map(targets.map(({ element, progress }) => [element, progress]))
+        const before = new Map(targets.map((target) => [target.element, target]))
         targets = [...page.querySelectorAll<HTMLElement>('[data-petals-to]')].map((element) => ({
           element,
           box: boxOf(element),
           members: cells.flatMap(({ id: terpene }, index) => (terpene === element.dataset.petalsTo ? [index] : [])),
-          progress: before.get(element) ?? 0,
+          called: before.get(element)?.called ?? false,
+          progress: before.get(element)?.progress ?? 0,
         }))
         const height = Math.min(origin.height, Math.ceil(window.innerHeight * (1 + 2 * MARGIN)))
         size = { width: origin.width, height, page: origin.height }
@@ -227,7 +236,8 @@ export default function PetalFall({
 
       const draw = (time: number) => {
         frame = 0
-        const dt = last ? Math.min(0.05, (time - last) / 1000) : 0.016
+        const passed = last ? (time - last) / 1000 : 0.016
+        const dt = Math.min(0.05, passed)
         last = time
         const top = -page.getBoundingClientRect().top
         const room = window.innerHeight
@@ -264,10 +274,15 @@ export default function PetalFall({
         }
         for (const [terpene, value] of shown) shown.set(terpene, towards(value, !focus || focus === terpene ? 1 : 0))
 
-        for (const target of targets) {
+        for (const [place, target] of targets.entries()) {
           const y = -target.box.y - top
-          const aim = Math.min(1, Math.max(0, (START * room - y) / (TRAVEL * room)))
-          const next = towards(target.progress, aim)
+          if (y < CALL * room) target.called = true
+          else if (y > LET_GO * room) target.called = false
+          const above = targets[place - 1]
+          const waits = target.called && target.progress === 0 && above && above.progress < NEXT
+          const step = waits ? 0 : Math.min(0.1, passed) / FALL
+          const next = target.called ? Math.min(1, target.progress + step) : Math.max(0, target.progress - step)
+          if (next !== (target.called ? 1 : 0)) moving = true
           const changed = next !== target.progress || fresh
           target.progress = next
           const { members, box } = target
