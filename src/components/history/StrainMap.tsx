@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { shortName, splitStory } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
 import { terpeneColor } from '@/lib/terpeneColors'
@@ -62,23 +62,6 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
     setLeftAt(selectedId)
     years.go()
   }
-  // Once, when the map is first seen and nobody has touched it.
-  const map = useRef<HTMLDivElement>(null)
-  const begin = useEffectEvent(() => {
-    if (inYears && !still && !years.live) years.restart()
-  })
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return
-        observer.disconnect()
-        begin()
-      },
-      { threshold: 0.5 },
-    )
-    if (map.current) observer.observe(map.current)
-    return () => observer.disconnect()
-  }, [])
   const choose = (id: string) => {
     setLeftAt(null)
     setFinding(false)
@@ -96,7 +79,7 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   return (
     <>
       <div className={styles.atlas} data-night="">
-        <div className={styles.map} ref={map}>
+        <div className={styles.map}>
           <AtlasMap
             lineage={lineage}
             points={points}
