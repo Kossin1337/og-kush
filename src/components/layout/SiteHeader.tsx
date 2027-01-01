@@ -81,7 +81,7 @@ export default function SiteHeader() {
             </li>
           ))}
           {TOOLS.map(({ href, label }) => (
-            <li key={href} className={styles.tool}>
+            <li key={href}>
               <Link href={href} aria-current={current(href)}>
                 {label}
               </Link>

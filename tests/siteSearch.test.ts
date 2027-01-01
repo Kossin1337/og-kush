@@ -21,7 +21,8 @@ describe('searchSite', () => {
   it('needs every word, in any order, and ignores spacing', () => {
     expect(titles('2024 spindle')).toEqual(['Limonene and THC anxiety'])
     expect(titles('ogkush')).toEqual(['OG Kush'])
-    expect(titles('spindle kush')).toEqual([])
+    // Nothing has both words, so what has one of them is better than nothing.
+    expect(titles('spindle kush')).toEqual(['OG Kush', 'Limonene and THC anxiety'])
   })
   it('finds words in longer texts only where they begin, and puts papers last', () => {
     const all = [entry('Paper', 'Sleep trial', 'indicate lavender'), entry('Terpene', 'Linalool', 'floral lavender')]
@@ -31,6 +32,13 @@ describe('searchSite', () => {
   it('prefers the terpene that smells of it most', () => {
     const all = [entry('Terpene', 'Farnesene', 'woody citrus'), entry('Terpene', 'Limonene', 'citrus orange')]
     expect(searchSite(all, 'citrus').map(({ title }) => title)).toEqual(['Limonene', 'Farnesene'])
+  })
+  it('listens to a question, and settles for one of its words when it must', () => {
+    const all = [entry('Page', 'Cannabis and sleep', 'research'), entry('Paper', 'CBD trial', 'cbd insomnia'), entry('Strain', 'OG Kush')]
+    const found = (query: string) => searchSite(all, query).map(({ title }) => title)
+    expect(found('does weed help sleep')).toEqual(['Cannabis and sleep', 'CBD trial'])
+    expect(found('CBD oil')).toEqual(['CBD trial'])
+    expect(found('hangover')).toEqual([])
   })
   it('returns nothing for an empty query', () => {
     expect(titles('  ')).toEqual([])

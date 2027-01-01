@@ -8,4 +8,4 @@ const HEADER = 72
 
 /** Height of the bud's box in CSS pixels, and its middle as a share of the stage height from the top. */
 export const budBox = (width: number, height: number): { height: number; center: number } =>
-  width < height ? { height: Math.min(height * 0.5, width * 1.08), center: 0.535 } : { height: height * 0.88 - HEADER, center: 0.44 + HEADER / 2 / height }
+  width < height ? { height: Math.min(height * 0.5, width * 1.08), center: 0.5 } : { height: height * 0.88 - HEADER, center: 0.44 + HEADER / 2 / height }

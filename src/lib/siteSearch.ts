@@ -1,5 +1,6 @@
 import { mentions, normaliseText } from './paperFilters'
 import { normalise, soundsLike } from './search'
+import { tellingWords } from './stopWords'
 
 export type SearchKind = 'Strain' | 'Terpene' | 'Paper' | 'History' | 'Page'
 
@@ -46,29 +47,63 @@ function textOf(entry: SearchEntry): string {
   return text
 }
 
-/** Every word of the query must appear; title matches beat the rest, and among them names that start with the query. */
-export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
-  const words = query.split(/\s+/).map(normalise).filter(Boolean)
-  const whole = words.join('')
-  const asked = normaliseText(query).split(' ').filter(Boolean)
-  if (!whole) return []
-  const scored = entries.flatMap((entry) => {
-    const title = normalise(entry.title)
-    const name = names(entry).map(normalise).join(' ')
-    // Names match anywhere, so "ogkush" works. Longer texts only match where a word begins, so "cat" does not find "indicate".
-    const rest = split(entry.keywords)
-    const direct = words.every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))
-    const meant = (entry.kind === 'Paper' || entry.kind === 'Page') && asked.length > 0 && asked.every((word) => mentions(textOf(entry), word))
-    if (!direct && !meant) return []
-    const begins = title.startsWith(whole) || split(entry.title).some((word) => word.startsWith(whole))
-    const score = title === whole ? 0 : begins ? 1 : title.includes(whole) ? 2 : 3
-    // Limonene smells of citrus before anything else, farnesene a little: the earlier the word, the better the match.
-    const depth = score === 3 && entry.kind === 'Terpene' ? Math.max(0, rest.findIndex((known) => known.startsWith(whole))) / 100 : 0
-    const knownAs = score === 3 ? entry.aliases?.find((alias) => normalise(alias).includes(whole)) : undefined
-    return [{ hit: { ...entry, knownAs }, score: (knownAs ? 2 : score + depth) + (title === whole ? 0 : (BEHIND[entry.kind] ?? 0)) }]
+/** One entry against the words: how good a match it is, lower is better, or nothing. */
+function scoreOf(entry: SearchEntry, words: string[], whole: string): { score: number; knownAs?: string } | null {
+  const title = normalise(entry.title)
+  const name = names(entry).map(normalise).join(' ')
+  // Names match anywhere, so "ogkush" works. Longer texts only match where a word begins, so "cat" does not find "indicate".
+  const rest = split(entry.keywords)
+  const direct = words.map(normalise).every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))
+  const meant = (entry.kind === 'Paper' || entry.kind === 'Page') && words.every((word) => mentions(textOf(entry), word))
+  if (!direct && !meant) return null
+  const begins = title.startsWith(whole) || split(entry.title).some((word) => word.startsWith(whole))
+  const score = title === whole ? 0 : begins ? 1 : title.includes(whole) ? 2 : 3
+  // Limonene smells of citrus before anything else, farnesene a little: the earlier the word, the better the match.
+  const depth = score === 3 && entry.kind === 'Terpene' ? Math.max(0, rest.findIndex((known) => known.startsWith(whole))) / 100 : 0
+  const knownAs = score === 3 ? entry.aliases?.find((alias) => normalise(alias).includes(whole)) : undefined
+  return { score: (knownAs ? 2 : score + depth) + (title === whole ? 0 : (BEHIND[entry.kind] ?? 0)), knownAs }
+}
+
+interface Scored {
+  hit: SearchHit
+  score: number
+}
+
+function matching(entries: SearchEntry[], words: string[]): Scored[] {
+  const whole = words.map(normalise).join('')
+  return entries.flatMap((entry) => {
+    const found = scoreOf(entry, words, whole)
+    return found ? [{ hit: { ...entry, knownAs: found.knownAs }, score: found.score }] : []
   })
-  const close = scored.length > 0 ? [] : entries.filter((entry) => [...names(entry), ...(entry.kind === 'Terpene' ? split(entry.keywords) : [])].some((part) => soundsLike(query, part)))
-  return [...scored, ...close.map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 9 }))]
+}
+
+/**
+ * Every word must appear; title matches beat the rest, and among them names that start with the query. When that finds
+ * nothing, it listens to the question ("does weed help sleep"), then forgives spelling, then settles for one of the words.
+ */
+export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
+  const words = normaliseText(query).split(' ').filter(Boolean)
+  if (words.length === 0) return []
+  const telling = tellingWords(words)
+  let scored = matching(entries, words)
+  if (scored.length === 0 && telling.length < words.length) scored = matching(entries, telling)
+  if (scored.length === 0) {
+    const asked = telling.join(' ')
+    scored = entries
+      .filter((entry) => [...names(entry), ...(entry.kind === 'Terpene' ? split(entry.keywords) : [])].some((part) => soundsLike(asked, part)))
+      .map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 9 }))
+  }
+  if (scored.length === 0 && telling.length > 1) {
+    const best = new Map<string, Scored>()
+    telling.filter((word) => word.length > 2).forEach((word, index) =>
+      matching(entries, [word]).forEach(({ hit, score }) => {
+        const known = best.get(hit.href)
+        if (!known || score + index < known.score) best.set(hit.href, { hit, score: score + index })
+      }),
+    )
+    scored = [...best.values()]
+  }
+  return scored
     .sort(
       (a, b) =>
         a.score - b.score ||

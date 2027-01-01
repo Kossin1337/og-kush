@@ -1,0 +1,14 @@
+/** Words of a question that say nothing about what is being looked for on a site about cannabis. */
+const EMPTY = new Set(
+  (
+    'a an and are about as at be best better by can could do does did for from get good bad give has have help helps helping how i if in into is it its ' +
+    'make makes me my of on or should some than that the their there this to too use used using was what when which who why will with work works would you your ' +
+    'oil oils weed cannabis marijuana ganja pot strain strains people study studies research effect effects'
+  ).split(' '),
+)
+
+/** The words that carry the question. All of them when nothing else is left, so "cannabis" can still be searched. */
+export function tellingWords(words: string[]): string[] {
+  const telling = words.filter((word) => !EMPTY.has(word))
+  return telling.length > 0 ? telling : words
+}

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useId, useState, type FormEvent } from 'react'
 import { searchStrains, type SearchableStrain } from '@/lib/search'
+import { tellingWords } from '@/lib/stopWords'
 import { searchSite } from '@/lib/siteSearch'
 import { terpeneField } from './strains/field'
 import { useSearchIndex } from './search/useSearchIndex'
@@ -21,6 +22,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page') && !(close && named.length > 0)).slice(0, 3)
   const papers = hits.filter(({ kind, close }) => kind === 'Paper' && !close).length
   const matches = named.slice(0, others.length + Math.sign(papers) > 1 ? 3 : 4)
+  const about = tellingWords(asked.toLowerCase().replace(/[?!.,]+/g, ' ').split(/\s+/).filter(Boolean)).join(' ')
   const papersHref = `/research?q=${encodeURIComponent(asked)}`
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -45,7 +47,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
           type="search"
           name="q"
           autoComplete="off"
-          placeholder="Blue Dream, citrus, sleep"
+          placeholder="Blue Dream, sleep"
           onFocus={load}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -55,7 +57,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
       <div aria-live="polite" className={styles.results}>
         {asked && entries && matches.length + others.length + papers === 0 && (
           <p className={styles.empty}>
-            Nothing found for &ldquo;{query}&rdquo;. <Link href="/strains">See all strains</Link>
+            Nothing found for &ldquo;{query}&rdquo;. Look through <Link href="/research#topics">the questions we cover</Link> or <Link href="/strains">all strains</Link>.
           </p>
         )}
         {matches.length + others.length + papers > 0 && (
@@ -81,7 +83,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
               <li>
                 <Link href={papersHref}>
                   <i data-count>{papers}</i>
-                  {papers === 1 ? 'Paper that mentions' : 'Papers that mention'} &ldquo;{asked}&rdquo;
+                  {papers === 1 ? 'Paper that mentions' : 'Papers that mention'} &ldquo;{about}&rdquo;
                 </Link>
               </li>
             )}

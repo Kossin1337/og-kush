@@ -156,6 +156,11 @@ export default function SiteSearch() {
               All {papers.total} papers that match
             </Link>
           )}
+          {entries && hasQuery && results.length === 0 && (
+            <Link className={styles.more} href="/research#topics" onClick={() => dialog.current?.close()}>
+              See the questions we cover
+            </Link>
+          )}
           <p role="status" className={styles.status}>
             {failed && 'Search could not load. Check your connection, then open search again.'}
             {!failed && !entries && hasQuery && 'Loading'}

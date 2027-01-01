@@ -112,6 +112,15 @@
     bottom: auto;
   }
 
+  // The bud needs the room on a phone, and the methods page says this at length.
+  > p span {
+    display: none;
+
+    @include from($bp-lg) {
+      display: inline;
+    }
+  }
+
   > p {
     max-width: 34ch;
     margin: 0;

@@ -92,7 +92,9 @@ export default function Hero({ strains, smells, example }: HeroProps) {
         </motion.div>
 
         <motion.div className={styles.finder} style={{ opacity: at(finder, 1), visibility: at(finderOff, 'visible') }}>
-          <p>Strains, terpenes and the medical studies behind them. Every claim names its source and says how well we checked it.</p>
+          <p>
+            Strains, terpenes and the medical studies behind them. <span>Every claim names its source and says how well we checked it.</span>
+          </p>
           <StrainSearch strains={strains} />
           <ul className={styles.smells} aria-label="Find strains by smell">
             {smells.map((smell) => (

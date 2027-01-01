@@ -1,4 +1,5 @@
 import { type PaperResult, RESULT_LABEL, resultOf, RESULTS } from './paperResult'
+import { tellingWords } from './stopWords'
 import type { EvidenceLevel, Paper } from './types'
 
 /** `topics` is optional in the data. Everything here works without it. */
@@ -256,7 +257,7 @@ export function mentions(text: string, word: string): boolean {
 
 /** Every word must appear somewhere in the entry. The last word may be unfinished, so parts of words match. */
 export function matchesQuery(entry: LibraryEntry, query: string): boolean {
-  const words = normaliseText(query).split(' ').filter(Boolean)
+  const words = tellingWords(normaliseText(query).split(' ').filter(Boolean))
   if (words.length === 0) return true
   const text = normaliseText(
     [
