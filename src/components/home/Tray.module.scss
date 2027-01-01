@@ -1,0 +1,259 @@
+@use '../../styles/tokens' as *;
+@use './wide' as *;
+
+/* The light in the room takes on the colour of the terpene that leads in the strain in hand. */
+.tray {
+  --size: min(78vw, 46svh);
+  --from: calc(50vw - var(--size) / 2 - 4vw);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: clamp(3.5rem, 8svh, 6rem);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--lead) 20%, $trichome);
+  transition: background 0.8s;
+
+  @include wide {
+    --size: min(46vw, 66svh, 42rem);
+    --from: clamp(0rem, 5vw, 8rem);
+    min-height: min(100svh, 72rem);
+  }
+
+  header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding: 0 var(--gutter);
+
+    h2 {
+      margin: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Behind the blooms, as large as the page allows. */
+.name {
+  --fit: calc((100vw - 2 * var(--gutter)) / var(--two));
+  position: absolute;
+  inset: clamp(7.5rem, 17svh, 11rem) 0 auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display), serif;
+  font-size: min(var(--fit), 21svh);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+  white-space: nowrap;
+
+  span {
+    display: block;
+  }
+
+  b {
+    display: inline-block;
+    font-weight: inherit;
+    transform-origin: 0 100%;
+    animation: rise 0.7s $ease backwards;
+    animation-delay: calc(var(--i) * 18ms);
+  }
+
+  &[data-still] b {
+    animation: none;
+  }
+
+  @include wide {
+    --fit: calc((100vw - 2 * var(--gutter)) / var(--one));
+    font-size: min(var(--fit), 34svh);
+
+    span {
+      display: inline;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(9deg) scale(0.9);
+  }
+}
+
+.row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  margin: 0;
+  padding: 11svh calc(100vw - var(--from) - var(--size)) 1rem var(--from);
+  overflow: auto hidden;
+  list-style: none;
+  cursor: grab;
+  scroll-padding-left: var(--from);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  user-select: none;
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
+
+  li {
+    position: relative;
+    flex: none;
+    width: var(--size);
+    scroll-snap-align: start;
+  }
+
+  a {
+    display: block;
+    border-radius: 50%;
+    will-change: transform;
+
+    &:focus-visible {
+      outline-width: 4px;
+      outline-offset: -1rem;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1.5rem 1.25rem rgba($leaf, 0.3));
+    transition: transform 0.6s $ease;
+  }
+
+  a:hover img {
+    transform: scale(1.05) rotate(-5deg);
+  }
+
+  @include wide {
+    padding-top: 14svh;
+  }
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.label {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 var(--gutter) clamp(2rem, 6svh, 4rem);
+
+  p {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  i {
+    width: 1rem;
+    height: 1rem;
+    border: 0.25rem solid var(--c);
+    border-radius: 50%;
+    background: var(--c);
+
+    &[data-ring] {
+      background: none;
+    }
+  }
+
+  // Under the line of waiting blooms, where the floor is free.
+  @include wide {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46vw;
+    padding-left: 0;
+    pointer-events: none;
+  }
+}
+
+.facts {
+  min-height: 7.5rem;
+
+  @include wide {
+    min-height: 0;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+
+  pointer-events: auto;
+
+  a {
+    @include pill;
+  }
+
+  button {
+    display: grid;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $leaf;
+    color: $trichome;
+    cursor: pointer;
+    place-items: center;
+    transition: opacity 0.2s;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  svg {
+    width: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+  }
+}

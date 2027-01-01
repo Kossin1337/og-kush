@@ -1,0 +1,113 @@
+@use '../../styles/tokens' as *;
+
+/* The page ends under the lamp it began with. */
+.heap {
+  position: relative;
+  padding-top: clamp(4rem, 12svh, 8rem);
+  overflow: hidden;
+  @include stage(50%, 62%, 75% 80%);
+}
+
+.title {
+  --fit: calc((100vw - 2 * var(--gutter)) / var(--em));
+  max-width: none;
+  height: clamp(4.5rem, 15vw, 15rem);
+  margin: 0;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display), serif;
+  font-size: min(var(--fit), clamp(4rem, 14vw, 14rem));
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem var(--gutter) 0;
+
+  p {
+    width: 100%;
+    margin: 0 1rem 0 0;
+    font-size: 1.15rem;
+
+    @include from($bp-md) {
+      width: auto;
+    }
+  }
+
+  a,
+  button {
+    @include pill;
+  }
+
+  a,
+  .shake {
+    background: $glow;
+    color: $leaf;
+  }
+}
+
+.floor {
+  position: relative;
+  height: 46rem;
+  overflow: hidden;
+  cursor: grab;
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
+
+  // The pile may reach up behind the words while it falls.
+  margin-top: -6rem;
+
+  @include from($bp-md) {
+    height: clamp(26rem, 70svh, 44rem);
+  }
+
+  a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    visibility: hidden;
+    user-select: none;
+    will-change: transform;
+  }
+
+  &[data-ready] a {
+    visibility: visible;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: scale 0.35s $ease;
+  }
+
+  a:hover {
+    z-index: 2;
+  }
+
+  a:hover img {
+    scale: 1.14;
+  }
+}

@@ -1,0 +1,82 @@
+@use '../../styles/tokens' as *;
+
+.questions {
+  background: $leaf;
+  color: $glow;
+  padding: clamp(5rem, 14svh, 9rem) var(--gutter);
+
+  // The questions themselves are the heading you see.
+  h2 {
+    margin: 0 0 1.25rem;
+    color: $limegreen;
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display), serif;
+    font-size: clamp(2.5rem, 6.9vw, 8.25rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    list-style: none;
+  }
+
+  li {
+    display: inline;
+
+    // Every other question is thin, so it is plain where one stops and the next begins.
+    &:nth-child(even) {
+      font-weight: 300;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    // A marker pen: drawn over the question from its first word to its last.
+    background: linear-gradient($glow, $glow) 0 50% / 0 100% no-repeat;
+    box-decoration-break: slice;
+    transition:
+      background-size 0.55s $ease,
+      color 0.3s;
+  }
+
+  // While one question is pointed at, the others step back. They stay readable.
+  ul:has(a:hover) a:not(:hover) {
+    color: rgba($glow, 0.62);
+  }
+
+  a:hover,
+  a:focus-visible {
+    background-size: 100% 100%;
+    color: $leaf;
+    outline: none;
+  }
+}
+
+.pair {
+  white-space: nowrap;
+}
+
+.pair i {
+  display: inline-flex;
+  height: 0.84em;
+  vertical-align: -0.1em;
+
+  > * {
+    width: auto;
+    height: 100%;
+    transition: transform 0.6s $ease;
+  }
+
+  img + img {
+    margin-left: -0.22em;
+  }
+
+  a:hover & > * {
+    transform: scale(1.18) rotate(-8deg);
+  }
+}

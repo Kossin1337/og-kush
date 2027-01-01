@@ -1,0 +1,252 @@
+@use '../../styles/tokens' as *;
+
+.panel {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 45%;
+  overflow: hidden;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: $trichome;
+  box-shadow: 0 0 4rem rgba($leaf, 0.3);
+  animation: up 0.6s $ease;
+
+  @include from($bp-md) {
+    inset: 5rem 1.5rem auto auto;
+    width: 23rem;
+    max-height: calc(100% - 6.5rem);
+    border-radius: 1.75rem;
+    animation-name: in;
+  }
+
+  h2 {
+    margin: 0 3rem 0.5rem 0;
+    font-size: clamp(2.1rem, 3vw, 2.75rem);
+    line-height: 0.95;
+    outline: none;
+    overflow-wrap: break-word;
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 1.5rem var(--gutter) 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  @include from($bp-md) {
+    padding: 1.75rem 1.75rem 1rem;
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes in {
+  from {
+    transform: translateX(120%) rotate(4deg);
+  }
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $mist;
+  cursor: pointer;
+
+  svg {
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    background: $glow;
+  }
+}
+
+.smell {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Bars start from the largest share, so the order reads at once and the number says how much. */
+.terpenes {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.1rem 0 0.55rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0.4rem;
+      border-radius: 1rem;
+      background: $mist;
+    }
+
+    &::after {
+      width: calc(var(--share) * 100%);
+      background: var(--color);
+      transform-origin: left;
+      animation: grow 0.8s 0.25s $ease backwards;
+    }
+  }
+
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // An order has no amounts, so it gets rings like its bloom and no bars.
+  &[data-kind='ranking'] li {
+    justify-content: flex-start;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.1rem 0;
+
+    &::after {
+      display: none;
+    }
+
+    &::before {
+      position: static;
+      flex: none;
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 0.28rem solid var(--color);
+      border-radius: 50%;
+      background: none;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.note {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.near {
+  margin: 0 -0.6rem;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.1rem 0.6rem;
+    border: 0;
+    border-radius: 1rem;
+    background: none;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: $mist;
+    }
+  }
+
+  img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  b {
+    margin-left: auto;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem var(--gutter) 1rem;
+
+  @include from($bp-md) {
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+
+  a,
+  button {
+    @include pill;
+
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 0.9rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  svg {
+    width: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  button {
+    gap: 0.5rem;
+    background: $mist;
+    color: $leaf;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      background: $glow;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+  }
+}

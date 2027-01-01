@@ -1,0 +1,80 @@
+@use '../../../styles/tokens' as *;
+
+.list {
+  padding: 6.5rem var(--gutter) 5rem;
+
+  h2 {
+    max-width: 14ch;
+
+    @media (max-width: 47.99rem) {
+      clear: both;
+      padding-top: 0.5rem;
+    }
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  > p {
+    max-width: 62ch;
+    margin: 0;
+  }
+}
+
+.region {
+  margin-top: 3.5rem;
+
+  h3 {
+    padding-left: 0.9rem;
+    border-left: 0.6rem solid;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  }
+
+  small {
+    font-size: 0.6em;
+    font-weight: 600;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.5rem 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  img {
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-display), serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  li p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+}

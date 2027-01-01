@@ -1,0 +1,84 @@
+@use '../../styles/tokens' as *;
+
+.teaser {
+  background: radial-gradient(60% 80% at 62% 50%, #0d4a22, #06301a 72%);
+  color: $trichome;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+    align-items: center;
+    min-height: min(100svh, 62vw);
+  }
+}
+
+/* The edges of the picture dissolve into the dark ground it lies on. */
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto -4%;
+  mask:
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+  transition: transform 1.2s $ease;
+
+  .teaser:hover & {
+    transform: scale(1.035) rotate(-0.6deg);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @include from($bp-lg) {
+    order: 1;
+    justify-self: end;
+    width: 104%;
+    max-width: none;
+    margin: -2% 0 -2% -4%;
+  }
+}
+
+.words {
+  position: relative;
+  padding: 0 var(--gutter) 4rem;
+
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  p {
+    max-width: 24ch;
+    margin: 0 0 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  a {
+    @include pill($glow, $leaf);
+
+    // The whole picture opens the galaxy.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  @include from($bp-lg) {
+    padding: 5rem 0 5rem var(--gutter);
+    z-index: 1;
+
+    h2 {
+      width: max-content;
+      max-width: 5.6ch;
+    }
+  }
+}

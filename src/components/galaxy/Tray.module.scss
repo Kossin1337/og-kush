@@ -1,0 +1,84 @@
+@use '../../styles/tokens' as *;
+
+.tray {
+  position: absolute;
+  z-index: 3;
+  top: 4.75rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 99rem;
+  background: $leaf;
+  color: $trichome;
+  transform: translateX(-50%);
+  animation: drop 0.5s $ease;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    color: $glow;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba($trichome, 0.14);
+    }
+  }
+
+  svg {
+    width: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  a,
+  button {
+    &:focus-visible {
+      outline-color: $limegreen;
+    }
+  }
+}
+
+.blooms {
+  display: flex;
+
+  img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: $mist;
+
+    & + img {
+      margin-left: -0.8rem;
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translate(-50%, -200%);
+  }
+}

@@ -1,0 +1,548 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  position: relative;
+}
+
+// One screen without scrolling, so the wheel and the finger belong to the galaxy.
+.live {
+  height: 100dvh;
+  min-height: 30rem;
+  overflow: hidden;
+}
+
+// The list ends this page. The site footer comes back when there is no picture and the page scrolls.
+:global(body):has(.live) > footer {
+  display: none;
+}
+
+.stage {
+  @include stage(50%, 50%, 60% 74%);
+  position: relative;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  .live & {
+    height: 100%;
+  }
+
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0.4rem;
+    border: 3px solid $leaf;
+    border-radius: 1.25rem;
+    pointer-events: none;
+  }
+}
+
+.host {
+  position: absolute;
+  inset: 0;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No drawing: the picture, then the words, then the list, as an ordinary page. */
+.root[data-phase='plain'] {
+  .stage {
+    height: auto;
+    min-height: 0;
+    padding-top: 4.5rem;
+  }
+
+  .scrim {
+    display: none;
+  }
+
+  .picture {
+    position: static;
+    height: auto;
+  }
+
+  .head {
+    position: relative;
+    inset: auto;
+    padding: 3rem var(--gutter) 0;
+
+    h1 {
+      max-width: none;
+      font-size: clamp(3rem, 8vw, 7.5rem);
+    }
+
+    p {
+      max-width: 40ch;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Keeps the links of the site readable when dark names or the shade pass under them. */
+.scrim {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(
+    rgba($limegreen, 0.92) 40%,
+    rgba($limegreen, 0.7) 58%,
+    rgba($limegreen, 0.25) 80%,
+    rgba($limegreen, 0)
+  );
+  pointer-events: none;
+  transition: opacity 1.2s;
+
+  [data-phase='waiting'] & {
+    opacity: 0;
+  }
+}
+
+/* The name of the strain under the pointer, large, over blooms that have stepped back. */
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  width: max-content;
+  max-width: 92vw;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity 0.16s;
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  span {
+    padding: 0.25rem 0.9rem;
+    border-radius: 99rem;
+    background: $leaf;
+    color: $trichome;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+.chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  background: $trichome;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+
+  // Without a score there is nothing to print on a line until the strain is open.
+  &[data-rough] {
+    visibility: hidden;
+
+    [data-open] & {
+      visibility: visible;
+    }
+  }
+
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  // On a phone there is no room for two lines, and the panel has the details.
+  @media (max-width: 47.99rem) {
+    font-size: 0.875rem;
+
+    span {
+      font-size: inherit;
+    }
+
+    [data-open] & {
+      display: flex;
+      gap: 0.35rem;
+
+      &[data-rough] b,
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  [data-open] & {
+    @include from($bp-md) {
+      padding: 0.3rem 0.85rem 0.4rem;
+
+      b {
+        font-family: var(--font-display), serif;
+        font-size: 1.35rem;
+        font-weight: 900;
+        font-variation-settings: 'SOFT' 100;
+        line-height: 1.05;
+      }
+    }
+  }
+}
+
+.root[data-list] :is(.head, .legend, .find, .tools) {
+  visibility: hidden;
+}
+
+// Everything around the space stays away until the blooms have flown out, and steps back when one is open.
+.head,
+.legend,
+.find,
+.tools {
+  transition:
+    opacity 0.5s,
+    transform 0.9s $ease,
+    visibility 0.5s;
+
+  [data-phase='waiting'] & {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.find,
+.tools {
+  [data-phase='waiting'] & {
+    transform: translateY(3rem);
+  }
+}
+
+.head {
+  position: absolute;
+  z-index: 1;
+  top: 4.5rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  pointer-events: none;
+  // Without scripts the words still arrive.
+  animation: arrive 0s 5s forwards;
+
+  .live & {
+    animation: none;
+  }
+
+  [data-phase='waiting'] & {
+    transform: translateX(-2rem);
+  }
+
+  // Blooms pass here once the view has left home.
+  [data-away] &,
+  [data-open] & {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.5rem, 6.4vw, 7rem);
+    line-height: 0.86;
+  }
+
+  p {
+    max-width: 40ch;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  @include from($bp-lg) {
+    top: 6.25rem;
+    right: auto;
+
+    h1 {
+      max-width: 5ch;
+      margin-bottom: 1.1rem;
+    }
+
+    p {
+      max-width: 25ch;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.head .hint {
+  margin-top: 0.5rem;
+  font-weight: 400;
+
+  span:last-child {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    span {
+      display: none;
+
+      &:last-child {
+        display: inline;
+      }
+    }
+  }
+}
+
+@keyframes arrive {
+  to {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.legend {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 5.5rem;
+  left: 0;
+  display: flex;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.25rem var(--gutter);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+
+  [data-phase='plain'] & {
+    display: none;
+  }
+
+  [data-open] & {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  li {
+    flex: none;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 0.42rem;
+    border: 0;
+    border-radius: 1rem;
+    background: none;
+    color: $leaf;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    [data-away] & {
+      background: rgba($trichome, 0.9);
+    }
+
+    &:hover {
+      background: $trichome;
+    }
+
+    &[aria-pressed='true'] {
+      outline: 3px solid $leaf;
+      outline-offset: 2px;
+    }
+  }
+
+  i {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+  }
+
+  small {
+    font-size: inherit;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @include from($bp-md) {
+    bottom: 5.75rem;
+  }
+
+  // Centred while they fit, from the left when they have to scroll.
+  li:first-child {
+    margin-left: auto;
+  }
+
+  li:last-child {
+    margin-right: auto;
+  }
+}
+
+.find {
+  position: absolute;
+  z-index: 3;
+  bottom: 1.25rem;
+  left: var(--gutter);
+  width: calc(100% - 2 * var(--gutter) - 9.75rem);
+
+  [data-phase='plain'] & {
+    display: none;
+  }
+
+  @include from($bp-md) {
+    bottom: 2rem;
+    left: 50%;
+    width: 18rem;
+    margin-left: -9rem;
+  }
+
+  @include from($bp-lg) {
+    width: 24rem;
+    margin-left: -12rem;
+  }
+}
+
+.tools {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: 1.25rem;
+  display: flex;
+  gap: 0.4rem;
+
+  [data-phase='plain'] & {
+    display: none;
+  }
+
+  [data-open] & {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  @include from($bp-md) {
+    bottom: 2rem;
+  }
+}
+
+.round,
+.listButton {
+  @include pill($glow, $leaf);
+
+  transition: background 0.2s;
+
+  &:hover {
+    background: $trichome;
+  }
+}
+
+.round {
+  justify-content: center;
+  width: 3rem;
+  padding: 0;
+
+  svg {
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  // Two fingers do this on a phone.
+  @media (max-width: 47.99rem) {
+    display: none;
+  }
+}
+
+.find {
+  @media (max-width: 47.99rem) {
+    width: calc(100% - 2 * var(--gutter) - 5rem);
+  }
+}
+
+.list {
+  outline: none;
+
+  .live & {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: $trichome;
+  }
+
+  [data-list] & {
+    display: block;
+    animation: rise 0.45s $ease;
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.back {
+  @include pill;
+
+  position: sticky;
+  top: 5rem;
+  z-index: 1;
+  display: none;
+  float: right;
+  margin: 5rem var(--gutter) 0 0;
+
+  .live & {
+    display: inline-flex;
+  }
+}

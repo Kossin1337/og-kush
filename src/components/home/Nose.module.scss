@@ -1,0 +1,317 @@
+@use '../../styles/tokens' as *;
+@use '../terpenes/lit' as *;
+
+.nose {
+  position: relative;
+  color: var(--ink);
+  background: var(--field);
+  transition:
+    color 0.35s,
+    background 0.6s;
+}
+
+/* Stays in the window while the words pass over it. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+}
+
+.flood {
+  // On a phone the words need the whole width, so the lamp hangs low, over the blooms.
+  @include lit(100%, 86%, 120% 78%);
+  position: absolute;
+  inset: 0;
+  animation: flood 1.1s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+
+  &[data-first] {
+    animation: none;
+  }
+
+  @include from($bp-md) {
+    @include lit(72%, 42%, 55% 75%);
+  }
+}
+
+@keyframes flood {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+
+  to {
+    clip-path: circle(135vmax at var(--x) var(--y));
+  }
+}
+
+/* Lighter than the field under dark words and darker under light ones, so the words always win. */
+.molecule {
+  position: absolute;
+  inset: -4svh -24vw auto auto;
+  width: 130vw;
+  color: color-mix(in oklab, var(--field) 52%, #fff);
+
+  [data-tone='light'] > & {
+    color: color-mix(in oklab, var(--field) 74%, #000);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 92svh;
+  }
+
+  path {
+    stroke-dasharray: 4;
+    animation: draw 1.1s 0.25s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+
+    @for $i from 1 through 16 {
+      &:nth-of-type(#{$i}) {
+        animation-delay: #{0.2 + $i * 0.05}s;
+      }
+    }
+  }
+
+  [data-first] > & path {
+    animation: none;
+  }
+
+  @include from($bp-md) {
+    inset: 0 -6vw auto auto;
+    width: 78vw;
+
+    svg {
+      height: 100svh;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 4;
+  }
+}
+
+.blooms {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+
+  li {
+    // Size, then distance from the right and from the bottom edge.
+    --s: 42vw;
+    --r: -4vw;
+    --b: 1rem;
+    position: absolute;
+    right: var(--r);
+    bottom: var(--b);
+    width: var(--s);
+    opacity: 0;
+    transform: translate(60%, 40%) scale(0.3) rotate(60deg);
+    transition:
+      transform 0.4s ease-in,
+      opacity 0.3s;
+
+    &:nth-child(2) {
+      --s: 30vw;
+      --r: -9vw;
+      --b: 44vw;
+    }
+
+    // The words need the left side.
+    &:nth-child(n + 3) {
+      display: none;
+    }
+
+    @include from($bp-md) {
+      --s: min(27vw, 48svh);
+      --r: 1vw;
+      --b: 3svh;
+
+      &:nth-child(2) {
+        --s: min(17vw, 30svh);
+        --r: 28vw;
+        --b: 2svh;
+      }
+
+      &:nth-child(3) {
+        display: block;
+        --s: min(14.5vw, 26svh);
+        --r: 3vw;
+        --b: 54svh;
+      }
+
+      &:nth-child(4) {
+        display: block;
+        --s: min(11vw, 20svh);
+        --r: 22vw;
+        --b: 44svh;
+      }
+    }
+  }
+
+  &[data-on] {
+    visibility: visible;
+    transition: none;
+
+    li {
+      opacity: 1;
+      transform: none;
+      transition:
+        transform 0.9s $ease calc(0.15s + var(--i) * 0.09s),
+        opacity 0.2s calc(0.15s + var(--i) * 0.09s);
+    }
+  }
+
+  a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1rem 1rem rgba($leaf, 0.35));
+    transition: transform 0.6s $ease;
+  }
+
+  a:hover img {
+    transform: scale(1.08) rotate(-8deg);
+  }
+
+  span {
+    position: absolute;
+    right: 7vw;
+    bottom: 6%;
+    padding: 0.25rem 0.8rem;
+    border-radius: 99rem;
+    background: $trichome;
+    color: $leaf;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+
+    @include from($bp-md) {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+    }
+  }
+
+  // Three names do not fit side by side on a phone. The large one keeps its label.
+  li + li span {
+    display: none;
+
+    @include from($bp-md) {
+      display: block;
+    }
+  }
+}
+
+.front {
+  position: relative;
+  padding: clamp(4rem, 12svh, 8rem) var(--gutter) 46svh;
+  pointer-events: none;
+
+  a {
+    pointer-events: auto;
+  }
+
+  h2 {
+    max-width: 8ch;
+    margin: 0 0 24svh;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  @include from($bp-md) {
+    padding-bottom: 34svh;
+  }
+}
+
+.words {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.1em 0;
+  }
+
+  a {
+    font-family: var(--font-display), serif;
+    font-size: min(22vw, 16rem);
+    font-weight: 200;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    text-decoration: none;
+    transition: font-weight 0.45s $ease;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  // The smell gets stronger.
+  [data-on] a {
+    font-weight: 900;
+  }
+
+  // Always there, so a word that lights up moves nothing.
+  p {
+    display: flex;
+    flex-direction: column;
+    height: 3em;
+    margin: 0.3rem 0 0 0.25rem;
+    opacity: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    transition: opacity 0.3s;
+  }
+
+  [data-on] p {
+    opacity: 1;
+  }
+
+  @include from($bp-md) {
+    a {
+      font-size: min(15.5vw, 16rem);
+    }
+
+    p {
+      flex-direction: row;
+      gap: 1rem;
+      height: 1.6em;
+      margin-top: 1rem;
+      font-size: 1.35rem;
+    }
+  }
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.all {
+  @include pill(var(--ink), var(--field));
+  margin-top: 3rem;
+}

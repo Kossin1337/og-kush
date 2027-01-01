@@ -1,0 +1,81 @@
+@use '../../styles/tokens' as *;
+
+.form {
+  position: relative;
+
+  label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 1.15rem;
+    width: 1.15rem;
+    fill: none;
+    stroke: $leaf;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 1.25rem 0 2.9rem;
+    border: 0;
+    border-radius: 99rem;
+    background: $trichome;
+    box-shadow: 0 1rem 2.5rem rgba($leaf, 0.24);
+
+    &::placeholder {
+      color: rgba($leaf, 0.72);
+    }
+  }
+
+  ul,
+  .none:not(:empty) {
+    position: absolute;
+    inset: auto 0 calc(100% + 0.5rem);
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+    background: $trichome;
+    box-shadow: 0 1rem 2.5rem rgba($leaf, 0.24);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3.25rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      background: $mist;
+    }
+  }
+
+  img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.none {
+  margin: 0;
+
+  &:not(:empty) {
+    padding: 0.9rem 1.25rem;
+  }
+}

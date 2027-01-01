@@ -1,0 +1,169 @@
+@use '../../styles/tokens' as *;
+@use './wide' as *;
+
+.planet {
+  position: relative;
+  height: 560svh;
+  background: $leaf;
+  color: $mist;
+
+  // The title scrolls up off the first view of the planet. The count then takes its place.
+  > h2 {
+    position: relative;
+    z-index: 2;
+    max-width: 12ch;
+    height: 0;
+    margin: 0;
+    padding: clamp(3rem, 9svh, 7rem) var(--gutter) 0;
+    color: $trichome;
+    font-size: clamp(3.25rem, min(10vw, 17svh), 10rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  &[data-still] {
+    height: auto;
+
+    > h2 {
+      height: auto;
+    }
+  }
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Behind the planet, so the flowers grow up in front of the number. */
+.count {
+  position: absolute;
+  inset: 7svh auto auto var(--gutter);
+  margin: 0;
+  color: $limegreen;
+  font-family: var(--font-display), serif;
+  font-size: min(52vw, 32svh);
+  font-variant-numeric: lining-nums;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+
+  @include wide {
+    inset: 9svh auto auto calc(var(--gutter) - 0.04em);
+    font-size: min(36vw, 62svh);
+  }
+}
+
+.count,
+.chapters,
+.more {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.5s,
+    transform 0.8s $ease;
+
+  [data-begun] > & {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: absolute;
+    inset: 35svh var(--gutter) auto;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  [data-on] {
+    opacity: 1;
+    transition-delay: 0.15s;
+  }
+
+  h3 {
+    margin: 0 0 0.3em;
+    color: $trichome;
+    font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+  }
+
+  p {
+    max-width: 30ch;
+    margin: 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    line-height: 1.4;
+  }
+
+  @include wide {
+    li {
+      inset: 9svh var(--gutter) auto auto;
+      width: 31vw;
+    }
+
+    // The planet has moved to the right by then, so the last words stand under the number.
+    li:last-child {
+      inset: auto auto 8.5rem var(--gutter);
+      width: 36vw;
+    }
+  }
+}
+
+.more {
+  @include pill($trichome, $leaf);
+  position: absolute;
+  bottom: 2rem;
+  left: var(--gutter);
+}
+
+/* Without motion: the finished planet, and under it every chapter at once. */
+.planet[data-still] {
+  .stage {
+    position: relative;
+    height: auto;
+    padding-bottom: 5rem;
+  }
+
+  canvas {
+    position: relative;
+    display: block;
+    height: 100svh;
+  }
+
+  .chapters {
+    display: grid;
+    gap: 2.5rem 3rem;
+    padding: 0 var(--gutter);
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li,
+    li:last-child {
+      position: static;
+      width: auto;
+      opacity: 1;
+    }
+  }
+
+  .more {
+    position: relative;
+    bottom: auto;
+    margin-top: 3rem;
+  }
+}

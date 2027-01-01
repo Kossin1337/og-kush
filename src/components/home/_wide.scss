@@ -1,0 +1,8 @@
+@use '../../styles/tokens' as *;
+
+/* A wide window. Tablets held upright get the phone's composition, only larger. */
+@mixin wide {
+  @media (min-width: $bp-md) and (min-aspect-ratio: 1/1) {
+    @content;
+  }
+}

@@ -1,0 +1,67 @@
+import { parseFinding, subjectOf } from '@/lib/paperFilters'
+import { type PaperResult, resultOf } from '@/lib/paperResult'
+import type { Paper } from '@/lib/types'
+
+export interface Trial {
+  id: string
+  /** What was tested, for whom. */
+  topic: string
+  people: number
+  /** One number per group the source counts apart, otherwise the whole trial. */
+  groups: number[]
+  /** People who are marked on their own, because the source counts them. */
+  marked: number
+  result: PaperResult
+  finding: string
+  limits: string
+}
+
+/**
+ * How many people each human trial reports. Every number here stands in that paper's `finding` in data/papers.json,
+ * which tests/home.test.ts checks. Two numbers are two groups.
+ */
+export const PEOPLE: Record<string, { topic: string; people: number[]; marked?: number }> = {
+  'worth-2009-cineole-copd': { topic: 'Eucalyptol in lung disease', people: [242] },
+  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], marked: 8 },
+  'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
+  'gilman-2022-card-trial': { topic: 'Getting a medical card', people: [186] },
+  'grimison-2024-cinv': { topic: 'THC and CBD in chemotherapy', people: [147] },
+  'wang-2025-cbd-terpenes-sleep': { topic: 'CBD with terpenes for sleep', people: [125] },
+  'wang-2017-borneol-analgesia': { topic: 'Borneol after surgery', people: [122] },
+  'devinsky-2017-dravet': { topic: 'CBD in Dravet syndrome', people: [120] },
+  'bonn-miller-2021-ptsd': { topic: 'Cannabis and PTSD', people: [80] },
+  'shim-2019-bcp-hpylori': { topic: 'Caryophyllene and stomach bacteria', people: [66] },
+  'ricci-2022-geraniol-ibs': { topic: 'Geraniol in irritable bowel', people: [56] },
+  'alizadeh-2022-bcp-food-addiction': { topic: 'Caryophyllene and food addiction', people: [52] },
+  'juergens-2003-cineole-asthma': { topic: 'Eucalyptol in asthma', people: [32] },
+  'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [30] },
+  'arkell-2020-driving': { topic: 'THC and a real car', people: [26] },
+  'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20] },
+  'suraev-2026-thc-cbd-sleep': { topic: 'THC and CBD for insomnia', people: [20] },
+  'pinene-thc-2025-memory': { topic: 'Pinene and memory', people: [19] },
+  'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10] },
+}
+
+/** The order of the overview: what a reader could miss comes before what worked. */
+export const GROUPS = ['null', 'mixed', 'safety', 'effect'] as const satisfies PaperResult[]
+const groupOf = ({ result }: { result: PaperResult }) => GROUPS.findIndex((group) => group === result)
+
+/** Every human trial in the library, grouped by result, the largest first. */
+export const humanTrials = (papers: Paper[]): Trial[] =>
+  papers
+    .filter(({ id, evidenceLevel }) => evidenceLevel === 'rct' && PEOPLE[id])
+    .map((paper) => {
+      const { topic, people, marked } = PEOPLE[paper.id]!
+      const { text, tags } = parseFinding(paper.finding)
+      return {
+        id: paper.id,
+        topic,
+        groups: people,
+        people: people.reduce((sum, group) => sum + group, 0),
+        marked: marked ?? 0,
+        result: resultOf(paper, tags, subjectOf(paper)),
+        finding: text,
+        limits: paper.limitations ?? '',
+      }
+    })
+    .sort((a, b) => groupOf(a) - groupOf(b) || b.people - a.people)
