@@ -208,7 +208,7 @@ $column: 47rem;
   }
 }
 
-.mark svg {
+.mark :is(img, svg) {
   display: block;
   width: 100%;
   height: auto;
@@ -338,7 +338,13 @@ $column: 47rem;
 
   li {
     display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     gap: 1.1rem;
     align-items: start;
 

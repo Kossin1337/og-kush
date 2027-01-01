@@ -12,7 +12,7 @@ import { inOrder, ORDER, type Side, sideOf, SIDES } from '@/components/research/
 import { pubmedUrl, shortCite } from '@/components/research/paperInfo'
 import ResultMark from '@/components/research/ResultMark'
 import { VERIFICATION_NOTE } from '@/components/research/studyTypes'
-import SubjectMark from '@/components/research/SubjectMark'
+import { paperFigure } from '@/components/research/crowds'
 import Asked from '@/components/search/Asked'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
@@ -436,7 +436,8 @@ export default async function TopicRoute({ params }: Props) {
                 <ul>
                   {studies.map((study) => (
                     <li key={study.id}>
-                      <SubjectMark subject={study.subject} size={56} />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                      <img src={`/figures/${paperFigure(getPaper(study.id)).file}.webp`} alt="" width={900} height={900} loading="lazy" />
                       <div>
                         <Verdict study={study} />
                         <Finding text={study.text} />

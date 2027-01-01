@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CitationBox from '@/components/research/CitationBox'
+import { isWide, paperFigure } from '@/components/research/crowds'
 import FindingTags from '@/components/research/FindingTags'
 import MentionText from '@/components/research/MentionText'
 import { authorNames, citation, doiUrl, paperJsonLd, pubmedUrl, relatedPapers } from '@/components/research/paperInfo'
 import ResultMark from '@/components/research/ResultMark'
 import { glossaryFor, studyTypeOf, VERIFICATION_NOTE } from '@/components/research/studyTypes'
 import StudyScale from '@/components/research/StudyScale'
-import SubjectMark from '@/components/research/SubjectMark'
 import { litProps } from '@/components/terpenes/lit'
 import { guidesCiting } from '@/components/learn/guides'
 import { sentencesOf } from '@/components/learn/types'
@@ -58,6 +58,7 @@ export default async function PaperPage({ params }: Props) {
   const entry = toLibraryEntry(paper)
   const { subject, result } = entry
   const type = studyTypeOf(paper)
+  const figure = paperFigure(paper)
   const checked = VERIFICATION_NOTE[paper.verification]
   const { names, more } = authorNames(paper.authors)
   const words = glossaryFor(`${text} ${paper.limitations ?? ''}`)
@@ -79,8 +80,10 @@ export default async function PaperPage({ params }: Props) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: paperJsonLd(paper) }} />
       <header className={styles.stage} data-arrive="field">
-        <span className={styles.who} aria-hidden="true">
-          <SubjectMark subject={subject} size={600} />
+        <span className={styles.who} data-wide={isWide(figure) ? '' : undefined} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+          <img src={`/figures/${figure.file}.webp`} alt="" width={900} height={900} />
+          {figure.caption && <span>{figure.caption}</span>}
         </span>
         <div className={styles.top}>
           <Link href="/research">All papers</Link>

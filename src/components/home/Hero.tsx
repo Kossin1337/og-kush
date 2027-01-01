@@ -105,7 +105,11 @@ export default function Hero({ strains, smells, example }: HeroProps) {
           <ul className={styles.smells} aria-label="Find strains by smell">
             {smells.map((smell) => (
               <li key={smell}>
-                <Link href={`/strains?aroma=${encodeURIComponent(smell)}`}>{smell.charAt(0).toUpperCase() + smell.slice(1)}</Link>
+                <Link href={`/strains?aroma=${encodeURIComponent(smell)}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                  <img src={`/smells/${smell}.webp`} alt="" width={200} height={200} />
+                  {smell.charAt(0).toUpperCase() + smell.slice(1)}
+                </Link>
               </li>
             ))}
           </ul>

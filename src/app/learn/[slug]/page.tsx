@@ -11,7 +11,7 @@ import Statements, { StatementText } from '@/components/learn/Statements'
 import { type Block, type FigureId, sentencesOf, type Statement } from '@/components/learn/types'
 import CheckBadge from '@/components/research/CheckBadge'
 import { shortCite } from '@/components/research/paperInfo'
-import SubjectMark from '@/components/research/SubjectMark'
+import { paperFigure } from '@/components/research/crowds'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import { sortEntries, subjectOf, toLibraryEntry } from '@/lib/paperFilters'
 
@@ -88,7 +88,8 @@ function GuideBlock({ block }: { block: Exclude<Block, { type: 'figure' }> }) {
             <li key={index}>
               {isSourced(item) && (
                 <span className={styles.mark}>
-                  <SubjectMark subject={subjectOf(getPaper(item.cites[0]))} size={48} />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                  <img src={`/figures/${paperFigure(getPaper(item.cites[0])).file}.webp`} alt="" width={900} height={900} loading="lazy" />
                 </span>
               )}
               {isSourced(item) ? (
@@ -193,7 +194,8 @@ export default async function GuidePage({ params }: Props) {
           {sorted.map((paper) => (
             <li key={paper.id}>
               <span>
-                <SubjectMark subject={subjectOf(paper)} size={36} />
+                {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                  <img src={`/figures/${paperFigure(paper).file}.webp`} alt="" width={900} height={900} loading="lazy" />
               </span>
               <p>
                 <Link href={`/research/${paper.id}`}>{paper.title}</Link>

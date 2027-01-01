@@ -30,13 +30,22 @@
 }
 
 .who {
-  color: #cdebbd;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  font-weight: 650;
+  text-align: center;
   pointer-events: none;
 
-  svg {
+  img {
     display: block;
-    width: 6.5rem;
+    width: min(48vw, 13rem);
     height: auto;
+  }
+
+  &[data-wide] img {
+    margin-block: -8% -11%;
   }
 
   @include from($bp-md) {
@@ -45,8 +54,8 @@
     right: var(--gutter);
     transform: translateY(-50%);
 
-    svg {
-      width: min(27vw, 30rem);
+    img {
+      width: min(33vw, 56svh);
     }
   }
 }
@@ -135,7 +144,7 @@
 
   // Leaves room for the picture of who was studied.
   @include from($bp-md) {
-    max-width: 63%;
+    max-width: 60%;
   }
 }
 

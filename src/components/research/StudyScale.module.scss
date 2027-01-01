@@ -21,10 +21,10 @@
     line-height: 1.15;
     text-align: center;
 
-    svg {
-      width: clamp(1.75rem, 6vw, 5.5rem);
+    img {
+      width: clamp(2.75rem, 9vw, 8rem);
       height: auto;
-      opacity: 0.45;
+      opacity: 0.5;
     }
 
     &[aria-current] {
@@ -32,9 +32,8 @@
       font-size: clamp(0.95rem, 2vw, 1.6rem);
       font-weight: 700;
 
-      svg {
-        width: clamp(6rem, 24vw, 22rem);
-        color: #1fa12f;
+      img {
+        width: clamp(6rem, 24vw, 20rem);
         opacity: 1;
       }
     }

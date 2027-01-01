@@ -1,10 +1,10 @@
 /** Runs in the page that figures.mjs opens: toy people, animals, cells and papers for the evidence on the terpene pages. */
 import {
-  CircleGeometry, Color, CylinderGeometry, DoubleSide, Euler, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  NeutralToneMapping, PerspectiveCamera, Quaternion, Scene, type BufferGeometry, Vector3, WebGLRenderer, CanvasTexture, Box3,
+  CircleGeometry, Color, CylinderGeometry, DoubleSide, Euler, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  NeutralToneMapping, PerspectiveCamera, Quaternion, Scene, type BufferGeometry, Vector2, Vector3, WebGLRenderer, CanvasTexture, Box3,
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { CROWDS, crowdTone, figureFor, markedIn } from '@/components/terpenes/crowds'
+import { type Figure, figureFor, paperFigure, SUBJECT_FIGURE } from '@/components/research/crowds'
 import { findingsFor } from '@/components/terpenes/findings'
 import { papers, terpenes } from '@/lib/data'
 import type { LibraryPaper } from '@/lib/paperFilters'
@@ -60,59 +60,48 @@ function person(eyes: boolean): BufferGeometry {
   return body
 }
 
-interface Wanted {
-  file: string
-  paper: string
-  terpene: string
-  tone: 'light' | 'dark'
-  n: number
-}
-const crowds = terpenes.flatMap(({ id }) =>
-  findingsFor(terpenes.find((terpene) => terpene.id === id)!, papers as LibraryPaper[])
-    .filter(({ subject, papers: own }) => subject === 'people' && own[0] && CROWDS[own[0].id])
-    .map((finding): Wanted => ({
-      file: figureFor(finding, id).file!,
-      paper: finding.papers[0]!.id,
-      terpene: id,
-      n: CROWDS[finding.papers[0]!.id]!.n ?? 1,
-      tone: crowdTone(id, finding.outcome === 'untested' ? 'measured' : finding.outcome),
-    })),
-)
+/** Every crowd the site shows, once. */
+const library = papers as LibraryPaper[]
+const shown: Figure[] = [
+  ...terpenes.flatMap((terpene) => findingsFor(terpene, library).map((finding) => figureFor(finding, terpene.id))),
+  ...library.map(paperFigure),
+]
+const crowds = [...new Map(shown.flatMap(({ file, people }) => (file && people ? [[file, { file, ...people }] as const] : []))).values()]
+if (!crowds.some(({ file }) => file === SUBJECT_FIGURE.people)) crowds.push({ file: SUBJECT_FIGURE.people, figures: 1, marked: 0, tone: 'dark' })
+
+const COLOURS = { light: ['#f2f8ea', '#06361c'], dark: ['#0e6a3a', '#fbfff4'], pale: ['#0e6a3a', '#ff5a24'] }
 
 /** Everybody who took part, standing in a circle that grows from its middle. */
-function crowd({ paper, terpene, tone }: Wanted, size: number): string {
-  const entry = CROWDS[paper]!
-  const one = { ...entry, n: entry.n ?? 1 }
-  const marked = markedIn(entry, terpene)
-  const colours = tone === 'light' ? ['#f2f8ea', '#06361c'] : ['#0e6a3a', '#fbfff4']
+function crowd({ figures: n, marked, tone }: (typeof crowds)[number], size: number): string {
+  const colours = COLOURS[tone]
   const group = new Group()
-  const people = new InstancedMesh(person(one.n < 400), skin, one.n)
-  const shadows = new InstancedMesh(flat, shade, one.n)
+  const people = new InstancedMesh(person(n < 400), skin, n)
+  const shadows = new InstancedMesh(flat, shade, n)
   // The marked ones stand spread out among the others, as they would.
-  const places = Array.from({ length: one.n }, (_, i) => i)
-  const random = createRng(one.n)
+  const places = Array.from({ length: n }, (_, i) => i)
+  const random = createRng(n)
   for (let i = places.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
     ;[places[i], places[j]] = [places[j]!, places[i]!]
   }
   const chosen = new Set(places.slice(0, marked))
   const [matrix, turn] = [new Matrix4(), new Quaternion()]
-  const gap = one.n > 400 ? 0.37 : 0.43
-  for (let i = 0; i < one.n; i++) {
-    const r = gap * Math.sqrt(i + (one.n < 4 ? 0.35 : 0.5)) * (one.n < 60 ? 1.12 : 1)
+  const gap = n > 400 ? 0.37 : 0.43
+  for (let i = 0; i < n; i++) {
+    const r = gap * Math.sqrt(i + (n < 4 ? 0.35 : 0.5)) * (n < 60 ? 1.12 : 1)
     const a = i * 2.399963 + 0.6
     const noise = Math.sin(i * 12.9898) * 43758.5453
     const wobble = noise - Math.floor(noise)
     // Steps out of the pattern, so that a large crowd looks like one.
-    const stray = one.n > 60 ? 0.13 : 0.05
+    const stray = n > 400 ? 0.3 : n > 60 ? 0.15 : 0.05
     const at = new Vector3(Math.cos(a) * r + (random() - 0.5) * 2 * stray, 0, Math.sin(a) * r + (random() - 0.5) * 2 * stray)
-    const height = (0.9 + wobble * 0.2) * (one.small ? 0.8 : 1)
+    const height = (0.9 + wobble * 0.2) * (1)
     people.setMatrixAt(i, matrix.compose(at, turn.setFromEuler(new Euler(0, (wobble - 0.5) * 0.9, 0)), new Vector3(1, height, 1).multiplyScalar(0.98)))
     people.setColorAt(i, new Color(colours[chosen.has(i) ? 1 : 0]).multiplyScalar(1 - 0.12 * random()))
     shadows.setMatrixAt(i, matrix.compose(at.setY(0.004), turn.identity(), new Vector3(0.38, 1, 0.38)))
   }
   group.add(shadows, people)
-  const high = one.n > 400 ? 1.05 : one.n > 60 ? 0.72 : 0.42
+  const high = n > 400 ? 1.05 : n > 60 ? 0.72 : 0.42
   return shoot(group, size, [0, high, 1])
 }
 
@@ -212,6 +201,25 @@ function pile(): Kit {
   return kit
 }
 
+/** A lab flask with something green in it. */
+function flask(): Kit {
+  const kit = new Kit()
+  const glass = (p: Vector3) => (p.y < 0.62 ? mix('#1f9e3a', '#7be04a', smooth(0, 0.62, p.y)) : p.y < 0.655 ? mix('#c9ff8a', '#c9ff8a', 0) : mix('#d8eef0', '#f7fdff', smooth(0.62, 1.6, p.y)))
+  const outline: [number, number][] = [[0, 0], [0.7, 0.005], [0.8, 0.06], [0.79, 0.14], [0.24, 1.18], [0.215, 1.3], [0.215, 1.62], [0.27, 1.66], [0.27, 1.71], [0.2, 1.72], [0.17, 1.6]]
+  const curve = spun(outline, 96)
+  curve.dispose()
+  // Many rings, so that the line of the liquid is sharp.
+  const fine: [number, number][] = []
+  for (let i = 1; i < outline.length; i++) for (let k = 0; k < 14; k++) fine.push([outline[i - 1]![0] + ((outline[i]![0] - outline[i - 1]![0]) * k) / 14, outline[i - 1]![1] + ((outline[i]![1] - outline[i - 1]![1]) * k) / 14])
+  kit.add(new LatheGeometry(fine.map(([r, y]) => new Vector2(r, y)), 96), glass)
+  for (const [x, y, r] of [[0.1, 0.25, 0.05], [-0.16, 0.38, 0.035], [0.22, 0.45, 0.028], [-0.02, 0.5, 0.04]] as Triple[]) {
+    const front = 0.79 - ((y - 0.14) / 1.04) * 0.55
+    kit.add(ball(16, 12), '#d6ffae', { at: [x, y, Math.sqrt(front * front - x * x) - r * 0.3], scale: r })
+  }
+  for (let i = 0; i < 4; i++) kit.add(new RoundedBoxGeometry(i % 2 ? 0.1 : 0.17, 0.018, 0.02, 2, 0.008), '#ffffff', { at: [-0.3 + (i % 2 ? -0.035 : 0), 0.28 + i * 0.12, Math.sqrt(Math.max(0, (0.79 - ((0.14 + i * 0.12) / 1.04) * 0.55) ** 2 - 0.09)) + 0.004], turn: [-0.35, -0.45, 0] })
+  return kit
+}
+
 function thing(kit: Kit, size: number, from: Triple, wide: number, turn = 0): string {
   const body = kit.done()
   body.computeBoundingBox()
@@ -231,6 +239,7 @@ const figures = {
     mouse: (size: number) => animals(['mouse'], size),
     rat: (size: number) => animals(['rat'], size),
     'mouse-rat': (size: number) => animals(['mouse', 'rat'], size),
+    flask: (size: number) => thing(flask(), size, [0, 0.32, 1], 0.95),
     dish: (size: number) => thing(dish(), size, [0, 1.15, 1], 1.12),
     papers: (size: number) => thing(pile(), size, [0.15, 1.5, 1], 1.0, 0.42),
   } as Record<string, (size: number) => string>,

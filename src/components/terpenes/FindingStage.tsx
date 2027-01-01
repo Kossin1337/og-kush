@@ -1,11 +1,11 @@
 'use client'
 
 import { type ReactNode, useRef } from 'react'
+import type { Figure } from '@/components/research/crowds'
 import ResultMark from '@/components/research/ResultMark'
 import { useCrossing } from '@/components/research/useCrossing'
 import { type Subject } from '@/lib/paperFilters'
 import type { PaperResult } from '@/lib/paperResult'
-import type { Figure } from './crowds'
 import styles from './FindingStage.module.scss'
 
 export interface StageFinding {

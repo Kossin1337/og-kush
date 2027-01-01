@@ -616,7 +616,7 @@
     letter-spacing: -0.02em;
   }
 
-  [data-side='terpene'] :is(h3, li > svg) {
+  [data-side='terpene'] h3 {
     color: #5423b8;
   }
 
@@ -638,11 +638,11 @@
     gap: 0.25rem 1.25rem;
     align-items: start;
 
-    > svg {
+    > img {
       grid-row: span 2;
-      width: 3rem;
+      width: clamp(4.5rem, 8vw, 7.5rem);
       height: auto;
-      color: #0f7a22;
+      margin-top: -0.5rem;
     }
 
     p {

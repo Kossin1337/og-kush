@@ -164,22 +164,34 @@
 
   a {
     display: flex;
+    gap: 0.3rem;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0 1.1rem;
+    padding: 0 0.9rem 0 0.45rem;
     border-radius: 99rem;
     background: $glow;
     font-weight: 600;
     text-decoration: none;
     transition: background 0.2s;
 
+    img {
+      width: 1.75rem;
+      height: 1.75rem;
+      filter: drop-shadow(0 1px 1.5px rgba($leaf, 0.45));
+      transition: transform 0.35s $ease;
+    }
+
     &:hover {
       background: $trichome;
+
+      img {
+        transform: scale(1.22) rotate(-8deg);
+      }
     }
   }
 
   // One row on phones.
-  li:nth-child(n + 5) {
+  li:nth-child(n + 4) {
     display: none;
 
     @include from($bp-md) {
