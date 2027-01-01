@@ -178,6 +178,7 @@ export default function CompareStage({
   sway = false,
   lights,
   picker,
+  more,
 }: {
   columns: CompareColumn[]
   slots: number
@@ -188,6 +189,8 @@ export default function CompareStage({
   /** One colour of light per seat. */
   lights: string[]
   picker: (slot: number) => ReactNode
+  /** A field for one more strain, in the same row as the slider. */
+  more?: ReactNode
 }) {
   const root = useRef<HTMLDivElement>(null)
   const layer = useRef<HTMLDivElement>(null)
@@ -541,11 +544,13 @@ export default function CompareStage({
             />
           )}
           {pause}
+          {more}
         </div>
       )}
       {rest(0)}
       {rest(1)}
       {score === null && pause}
+      {score === null && more}
       <div ref={layer} className={styles.layer} aria-hidden="true" />
     </div>
   )

@@ -1,0 +1,301 @@
+@use '../../../styles/tokens' as *;
+
+@mixin display {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.02em;
+}
+
+// On a phone the verdict stands beside its disc, and the words below have the full width.
+@mixin beside {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+
+  > :first-child {
+    grid-row: 1 / span 2;
+    margin-bottom: 0.6rem;
+  }
+
+  @media (max-width: ($bp-md - 0.01rem)) {
+    > div {
+      display: contents;
+
+      > :not(.verdict, .size) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .verdict {
+      align-self: end;
+
+      &:not(:has(+ .size)) {
+        grid-row: 1 / span 2;
+        align-self: center;
+      }
+    }
+  }
+
+  @include from($bp-md) {
+    gap: 1.1rem;
+    align-items: start;
+
+    > :first-child {
+      grid-row: auto;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.research {
+  padding: 5.5rem var(--gutter) 6rem;
+  background: $mist;
+  scroll-margin-top: 2rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+
+  p {
+    max-width: 58ch;
+    font-size: 1.15rem;
+
+    + p {
+      margin-top: 0.75rem;
+    }
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1.1fr 1fr;
+    margin-bottom: 4.5rem;
+  }
+}
+
+// One terpene: its name on the left, its studies as equally large discs beside it.
+.band {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin-bottom: 1rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-radius: 1.75rem;
+  background: $trichome;
+
+  h3 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.9rem, 2.4vw, 2.3rem);
+    line-height: 1;
+  }
+
+  > header {
+    p + p {
+      margin-top: 0.5rem;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+  }
+
+  > ul {
+    display: grid;
+    gap: 2rem 2.5rem;
+  }
+
+  li {
+    @include beside;
+  }
+
+  @include from($bp-md) {
+    padding: 2.25rem 2.25rem 2.5rem;
+
+    > ul {
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+
+      &[data-count='3'] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      // Two and two, or all in one line. Never three and a lonely one.
+      &[data-count='4'] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @include from(84rem) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 2rem 1.75rem;
+        }
+      }
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+
+    // A single study has room for its words beside the disc.
+    > [data-count='1'] {
+      grid-template-columns: minmax(0, 1fr);
+
+      li {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      p:not(.papers, .mixture) {
+        max-width: 46ch;
+        font-size: 1.25rem;
+      }
+
+      .verdict {
+        font-size: 1.9rem;
+      }
+    }
+
+    .disc,
+    .empty {
+      width: 11rem;
+    }
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
+
+.disc,
+.empty {
+  display: block;
+  flex: none;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+// Nobody tested it: the place for the seeds stays empty.
+.empty {
+  border: 4px dashed rgba($leaf, 0.55);
+}
+
+.seeds {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+
+  svg {
+    width: 46%;
+    height: auto;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &[data-drawn]:has(canvas) svg {
+    visibility: hidden;
+  }
+}
+
+.research .verdict {
+  @include display;
+
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 1.4rem;
+  line-height: 1.1;
+
+  svg {
+    flex: none;
+  }
+}
+
+.research .size {
+  margin: 0.25rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.verdict + p:not(.size) {
+  margin-top: 0.5rem;
+}
+
+.research .mixture {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+.research .papers {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+
+  > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+}
+
+// The same size of words as for people, because a warning must not be smaller than a promise.
+.warnings {
+  margin-top: 3.5rem;
+
+  h3 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.9rem, 2.7vw, 2.6rem);
+  }
+
+  ul {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+  }
+
+  li {
+    @include beside;
+  }
+
+  .disc {
+    display: grid;
+    place-items: center;
+  }
+}

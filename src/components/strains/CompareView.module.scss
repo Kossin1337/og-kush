@@ -29,7 +29,7 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
   position: relative;
   isolation: isolate;
   background: linear-gradient(104deg, var(--light));
-  padding: 5.5rem var(--gutter) 2rem;
+  padding: 5.25rem var(--gutter) 2rem;
   overflow: hidden;
 
   // On a phone the lights lean, so they do not read as upright stripes.
@@ -43,55 +43,85 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
   }
 }
 
-.example {
-  margin: 0.6rem 0 0;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 // Words stay on top of petals in flight.
 .head {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 0.5rem 3rem;
-  align-items: end;
+  gap: 0.35rem 3rem;
 
   h1 {
     margin: 0;
     font-size: clamp(2.9rem, 7.4vw, 7rem);
   }
 
-  // The finding is what the page is about, so the title makes room for it.
-  &:has(.finding) h1 {
-    font-size: clamp(1.9rem, 4vw, 3.75rem);
-  }
-
-  @include from($bp-lg) {
-    grid-template-columns: 1fr auto;
-
-    &:has(.finding) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-      align-items: start;
-    }
-  }
-}
-
-.finding {
   p {
+    max-width: none;
     margin: 0;
     font-weight: 600;
     line-height: 1.4;
   }
 
-  p:first-child {
-    @include display;
+  // The note stands beside the details, so it costs the blooms no height.
+  @include from($bp-md) {
+    &:has(.example) {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.35rem 1.5rem;
 
-    margin-bottom: 0.35em;
-    font-size: clamp(1.5rem, 3vw, 2.9rem);
-    line-height: 1.05;
-    text-wrap: balance;
+      h1 {
+        grid-column: 1 / -1;
+      }
+    }
   }
+
+  // The one headline: what these strains have in common. The menu already says which page this is.
+  .finding {
+    font-size: clamp(1.9rem, 3.3vw, 3.75rem);
+    line-height: 1.03;
+    text-wrap: balance;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+// On a phone the blooms follow the headline at once, and the details come after them.
+@media (max-width: ($bp-md - 0.01rem)) {
+  .intro:has(.finding) {
+    display: flex;
+    flex-direction: column;
+
+    .head {
+      display: contents;
+    }
+
+    h1,
+    .example {
+      position: relative;
+      z-index: 2;
+    }
+
+    .example {
+      margin: 0.6rem 0 0;
+      font-weight: 600;
+    }
+
+    .head > p:not(.example) {
+      order: 1;
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+// The visitor's own strains are on their way, so the example does not show itself first.
+.page[data-leaving] .intro > * {
+  visibility: hidden;
 }
 
 .hint {
@@ -102,7 +132,7 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
 
   &:not(.head > *) {
     max-width: none;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     text-align: center;
   }
 
@@ -147,13 +177,9 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
 
     width: min(100%, 18rem);
 
-    @media #{$low} {
-      --field-height: 2.75rem;
+    @media (max-width: ($bp-md - 0.01rem)) {
+      width: 100%;
     }
-  }
-
-  @media #{$low} {
-    margin-top: 0.5rem;
   }
 }
 

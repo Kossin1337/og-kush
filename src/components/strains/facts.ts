@@ -18,15 +18,6 @@ export const HISTORY_SUPPORT: Record<Confidence, string> = {
   disputed: 'Sources disagree about this history.',
 }
 
-const IN_PEOPLE: EvidenceLevel[] = ['systematic-review', 'rct', 'observational']
-
-/** Whether we list a study in people: of the terpene itself, only of a mixture that holds it, or none. */
-export function testedInPeople({ evidence }: Pick<Terpene, 'evidence'>): 'itself' | 'mixture' | 'none' {
-  const found = evidence.filter(({ evidenceLevel }) => IN_PEOPLE.includes(evidenceLevel))
-  if (found.length === 0) return 'none'
-  return found.every(({ mixture }) => mixture) ? 'mixture' : 'itself'
-}
-
 /** Research notes say how we read a source. Visitors want to know what the source gives. */
 const REWORDED: [RegExp, string][] = [
   [/ \(no amounts or sample count seen\)/, ', which gives no amounts or sample count'],

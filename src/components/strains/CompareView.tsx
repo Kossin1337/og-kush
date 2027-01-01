@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, useTransition, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type ReactNode } from 'react'
 import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
 import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText, UNKNOWN_PINENE } from '@/lib/strainTerpenes'
@@ -13,6 +13,7 @@ import StrainField from '../StrainField'
 import TerpeneBar from '../TerpeneBar'
 import CompareStage from './petals/CompareStage'
 import EvidenceChips from './EvidenceChips'
+import { pickStore } from './picks'
 import { useKeptFocus } from './useKeptFocus'
 import { type Light, lightOf, litStage } from './light'
 import styles from './CompareView.module.scss'
@@ -28,6 +29,8 @@ const MAX = 3
 const EASE = [0.2, 0.8, 0.2, 1] as const
 const SLOT = ['First strain', 'Second strain', 'Third strain']
 const ORDINAL = ['1st', '2nd', '3rd']
+
+const hrefOf = (ids: string[]) => `/compare?${ids.map((id, index) => `${'abc'[index]}=${id}`).join('&')}`
 
 /** An empty seat waits in the site's own light. */
 const LIME: Light = { glow: '#c4ff78', shade: '#32cd32' }
@@ -154,6 +157,13 @@ export default function CompareView({
   })
 
   const ids = columns.map(({ id }) => id)
+  // Somebody who already picked strains in the list wants to see those, not our example.
+  const kept = useSyncExternalStore(pickStore.subscribe, pickStore.read, pickStore.readOnServer)
+  const picks = example && !pending ? kept.filter((id) => options.some((option) => option.id === id)) : []
+  const own = picks.length > 0 ? hrefOf(picks) : null
+  useEffect(() => {
+    if (own) router.replace(own, { scroll: false })
+  }, [own, router])
   // Two measured strains are put together on the stage, which also says how much they overlap.
   const joined = pairs.length === 1 && pairs[0]!.result.score !== null ? pairs[0] : undefined
   const slots = Math.max(2, columns.length)
@@ -169,8 +179,10 @@ export default function CompareView({
     const next = [...ids]
     if (id) next[slot] = id
     else next.splice(slot, 1)
-    const query = [...new Set(next.filter(Boolean))].map((value, index) => `${'abc'[index]}=${value}`).join('&')
-    startTransition(() => router.push(query ? `/compare?${query}` : '/compare', { scroll: false }))
+    const wanted = [...new Set(next.filter(Boolean))]
+    startTransition(() => router.push(wanted.length > 0 ? hrefOf(wanted) : '/compare', { scroll: false }))
+    // The list keeps the same choice, so an emptied comparison stays empty.
+    pickStore.write(wanted)
   }
 
   const picker = (slot: number, empty: string) => {
@@ -264,20 +276,24 @@ export default function CompareView({
       className={styles.page}
       style={{ '--columns': slots } as CSSProperties}
       data-pending={pending ? '' : undefined}
+      data-leaving={own ? '' : undefined}
     >
       <header className={styles.intro} style={{ '--light': lit } as CSSProperties}>
         <div className={styles.head}>
-          <div>
-            <h1>Compare strains</h1>
-            {example && <p className={styles.example}>An example. Change either side.</p>}
-          </div>
           {finding ? (
-            <div className={styles.finding} aria-live="polite">
-              <p>{finding.headline}</p>
+            <>
+              <h1 className={styles.finding} aria-live="polite">
+                <span>Compare strains: </span>
+                {finding.headline}
+              </h1>
+              {example && <p className={styles.example}>An example. Change either side.</p>}
               {finding.detail && <p>{finding.detail}</p>}
-            </div>
+            </>
           ) : (
-            hint
+            <>
+              <h1>Compare strains</h1>
+              {hint}
+            </>
           )}
         </div>
         {/* Without JavaScript the fields are plain selects, and this form loads the page with what was picked. */}
@@ -289,8 +305,8 @@ export default function CompareView({
             sway={example}
             lights={lights.map(({ glow }) => glow)}
             picker={(slot) => picker(slot, 'Choose one')}
+            more={columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
           />
-          {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
           {finding && hint}
           <noscript>
             <button type="submit" className={styles.send}>

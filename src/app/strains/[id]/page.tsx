@@ -7,12 +7,14 @@ import SourceList, { VERIFICATION_LABEL } from '@/components/SourceList'
 import CompareWith from '@/components/strains/CompareWith'
 import FamilyTree from '@/components/strains/FamilyTree'
 import EvidenceChips from '@/components/strains/EvidenceChips'
-import { distinctCaveats, HISTORY_SUPPORT, otherNames, shortName, testedInPeople } from '@/components/strains/facts'
+import { distinctCaveats, HISTORY_SUPPORT, otherNames, shortName } from '@/components/strains/facts'
 import { terpeneField } from '@/components/strains/field'
 import { fitName, widthOf } from '@/components/strains/nameSize'
 import HeroBloom from '@/components/strains/petals/HeroBloom'
 import HeroShares from '@/components/strains/petals/HeroShares'
 import PetalFall from '@/components/strains/petals/PetalFall'
+import StrainResearch from '@/components/strains/research/StrainResearch'
+import { researchFor } from '@/components/strains/research/studies'
 import { sharedTop } from '@/components/strains/shared'
 import StrainCard from '@/components/strains/StrainCard'
 import { MeasuredAmounts, RankedOrder } from '@/components/strains/TerpeneAmounts'
@@ -130,6 +132,7 @@ export default async function StrainPage({ params }: Props) {
   const measured = measurement(strain)
   const profile = strain.terpeneProfile
   const main = data?.weights.slice(0, 3).map((weight) => weight.id) ?? []
+  const research = researchFor(main)
   const node = lineage.nodes.find((entry) => entry.id === id)
   const parents = parentsOf(lineage, id)
   const hasFamily = parents.length + childrenOf(lineage, id).length > 0
@@ -435,7 +438,6 @@ export default async function StrainPage({ params }: Props) {
           <ul>
             {main.map((terpeneId, index) => {
               const terpene = terpenes.find((t) => t.id === terpeneId)
-              const people = terpene && testedInPeople(terpene)
               return (
                 <li
                   key={terpeneId}
@@ -459,20 +461,7 @@ export default async function StrainPage({ params }: Props) {
                     )}
                   </h3>
                   {terpene && terpene.alsoFoundIn.length > 0 && <p>Also in {terpene.alsoFoundIn.join(', ')}.</p>}
-                  {terpene ? (
-                    <p>
-                      {people === 'none' ? (
-                        'We have no study of it in people.'
-                      ) : (
-                        <>
-                          {people === 'mixture' && 'Studied in people only as part of a mixture. '}
-                          <Link href={`/terpenes/${terpeneId}`} aria-label={`What was tested in people: ${terpene.name}`}>
-                            What was tested in people
-                          </Link>
-                        </>
-                      )}
-                    </p>
-                  ) : (
+                  {!terpene && (
                     <p>
                       The source does not say if this is <Link href="/terpenes/alpha-pinene">alpha-pinene</Link> or{' '}
                       <Link href="/terpenes/beta-pinene">beta-pinene</Link>. The words are the ones both share.
@@ -484,6 +473,8 @@ export default async function StrainPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      {research.bands.length > 0 && <StrainResearch name={name} bands={research.bands} warnings={research.warnings} />}
 
       <section className={styles.history}>
         <h2>Where it comes from</h2>
@@ -574,6 +565,15 @@ export default async function StrainPage({ params }: Props) {
           </Drawer>
           <Drawer title="Smell" count={smellSources.length}>
             <SourceList sources={smellSources} />
+          </Drawer>
+          <Drawer title="Research on its main terpenes" count={research.papers.length}>
+            <ul>
+              {research.papers.map((paper) => (
+                <li key={paper.id}>
+                  <Link href={`/research/${paper.id}`}>{paper.title}</Link> ({VERIFICATION_LABEL[paper.verification]})
+                </li>
+              ))}
+            </ul>
           </Drawer>
           <Drawer title="THC and CBD" count={cannabinoidSources.length}>
             <SourceList sources={cannabinoidSources} />

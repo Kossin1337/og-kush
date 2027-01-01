@@ -16,16 +16,21 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
 $beside: 60rem;
 
 .root {
-  // What the window has left for the blooms, so that the score, the slider and the next field stay above the fold.
-  --left: max(15rem, 100svh - 27rem);
-  --seat-height: min(46vw, 40rem, var(--left));
+  // The blooms take everything the window has left after the headline and the one row of controls below them.
+  --left: max(20.5rem, 100svh - 18.25rem);
+  --seat-height: min(46vw, 48rem, var(--left));
 
   @media #{$low} {
-    --left: max(20.5rem, 100svh - 24.4rem);
+    --left: max(20.5rem, 100svh - 17rem);
+  }
+
+  // Narrower, the field for a third strain needs a row of its own.
+  @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+    --left: max(20.5rem, 100svh - 22rem);
   }
 
   &[data-count='3'] {
-    --seat-height: min(34vw, 33rem, max(15rem, 100svh - 20rem));
+    --seat-height: min(34vw, 38rem, max(15rem, 100svh - 15.5rem));
   }
 
   position: relative;
@@ -199,7 +204,7 @@ $beside: 60rem;
   align-items: center;
   margin-top: 1.5rem;
 
-  p {
+  > p {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -221,7 +226,7 @@ $beside: 60rem;
     line-height: 0.85;
   }
 
-  label {
+  > label {
     display: grid;
     gap: 0.4rem;
     font-weight: 600;
@@ -232,7 +237,7 @@ $beside: 60rem;
   }
 
   // The track fills up as the blooms come together.
-  input {
+  input[type='range'] {
     width: 100%;
     height: 3.25rem;
     margin: 0;
@@ -264,7 +269,7 @@ $beside: 60rem;
 
   grid-template-columns: minmax(0, 1fr) auto;
 
-  p {
+  > p {
     grid-column: 1 / -1;
   }
 
@@ -273,6 +278,10 @@ $beside: 60rem;
     align-self: end;
     width: 3.25rem;
     min-height: 3.25rem;
+  }
+
+  > :last-child:not(.pause, label) {
+    grid-column: 1 / -1;
   }
 
   @include from($bp-md) {
@@ -284,9 +293,20 @@ $beside: 60rem;
       margin-top: 0.5rem;
     }
 
-    p {
+    > p {
       grid-column: auto;
       margin-right: 2rem;
+    }
+  }
+
+  // Score, slider and the next strain in one line.
+  @include from($bp-lg) {
+    grid-template-columns: auto minmax(0, 1fr) auto 15rem;
+
+    > :last-child:not(.pause, label) {
+      grid-column: 4;
+      align-self: end;
+      margin: 0 0 0 0.75rem;
     }
   }
 }
@@ -349,7 +369,7 @@ $beside: 60rem;
     }
 
     // The blooms are lower here, so the list takes two columns to end above the name field.
-    @media (max-height: 56rem) {
+    @media (max-height: 45rem) {
       top: 4%;
       width: 33%;
       font-size: 0.95rem;

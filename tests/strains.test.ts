@@ -1,5 +1,6 @@
 import { buildComparison } from '@/app/compare/model'
-import { distinctCaveats, otherNames, shortName, testedInPeople } from '@/components/strains/facts'
+import { distinctCaveats, otherNames, shortName } from '@/components/strains/facts'
+import { MORE_COUNTS, researchFor } from '@/components/strains/research/studies'
 import { sharedTop } from '@/components/strains/shared'
 import { buildGalaxy } from '@/lib/galaxy'
 import { evidenceOf, UNCHECKED } from '@/lib/strainEvidence'
@@ -9,7 +10,7 @@ import { buildTerpeneCells, CELLS, isSesquiterpene } from '@/components/three/te
 import { OTHER_TESTS, REPORTED_RATIOS } from '@/lib/otherTests'
 import { acidOnly, potencyNotes, potencyOf, repeatsTests, testedText, testLines } from '@/lib/potency'
 import { describe, expect, it } from 'vitest'
-import { lineage, strains, terpenes } from '@/lib/data'
+import { lineage, papers, strains, terpenes } from '@/lib/data'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
 import { toCard } from '@/lib/strainCards'
 import {
@@ -330,10 +331,6 @@ describe('facts in words', () => {
     expect(shortName('MAC (Miracle Alien Cookies)')).toBe('MAC')
     expect(shortName('Sour Diesel')).toBe('Sour Diesel')
   })
-  it('says whether a terpene was studied in people, alone or in a mixture', () => {
-    const by = (id: string) => testedInPeople(terpenes.find((terpene) => terpene.id === id)!)
-    expect([by('limonene'), by('camphene'), by('humulene')]).toEqual(['itself', 'mixture', 'none'])
-  })
   it('never tells visitors what we did or did not see in a source', () => {
     for (const { notes } of strains) {
       for (const sentence of distinctCaveats(caveats(notes))) expect(sentence).not.toMatch(/\bseen\b|could not see|could read/)
@@ -504,5 +501,46 @@ describe('petals', () => {
         expect(Math.abs(joint.cells.length / CELLS - pair.result.score)).toBeLessThan(0.05)
         expect(joint.ways[0]).toHaveLength(left!.length)
       }
+  })
+})
+
+describe('research on the main terpenes of a strain', () => {
+  const all = terpenes.map(({ id }) => researchFor([id]))
+  it('takes every number of people from the paper itself', () => {
+    const wrong = Object.entries(MORE_COUNTS).filter(([id, count]) => {
+      const entry = JSON.stringify(papers.find((paper) => paper.id === id) ?? '').replace(/(\d),(\d)/g, '$1$2')
+      return !new RegExp(`\\b${count}\\b`).test(entry)
+    })
+    expect(wrong).toEqual([])
+  })
+  it('shows a null result and a safety finding in people like any other', () => {
+    const verdicts = (id: string) => researchFor([id]).bands[0]!.people.map(({ outcome }) => outcome)
+    expect(verdicts('beta-caryophyllene')).toContain('null')
+    expect(verdicts('myrcene')).toContain('safety')
+    expect(verdicts('alpha-pinene')).toEqual(expect.arrayContaining(['null', 'safety', 'effect']))
+  })
+  it('keeps safety findings from animals and the lab, once each', () => {
+    const { warnings } = researchFor(['myrcene', 'limonene'])
+    const ids = warnings.flatMap((warning) => warning.papers.map(({ id }) => id))
+    expect(ids).toContain('ntp-2010-myrcene-tr557')
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+  it('says so where nobody tested people', () => {
+    const [band] = researchFor(['terpinolene']).bands
+    expect([band!.reach, band!.people.length]).toEqual(['none', 0])
+    expect(band!.closest?.papers.length).toBeGreaterThan(0)
+    expect(researchFor(['humulene']).bands[0]!.people[0]!.verdict).toBe('Not tested in people')
+  })
+  it('shows both forms where a source only says pinene', () => {
+    expect(researchFor(['pinene']).bands[0]!.links.map(({ id }) => id)).toEqual(['alpha-pinene', 'beta-pinene'])
+  })
+  it('names every paper it shows for the list of sources, and never a strain', () => {
+    for (const { bands, warnings, papers: cited } of all) {
+      const known = new Set(cited.map(({ id }) => id))
+      const studies = [...bands.flatMap(({ people }) => people), ...warnings]
+      expect(studies.flatMap((study) => study.papers).filter(({ id }) => !known.has(id))).toEqual([])
+      const names = studies.flatMap(({ text }) => strains.filter(({ name }) => name.length > 4 && text.includes(name)).map(({ name }) => name))
+      expect(names).toEqual([])
+    }
   })
 })
