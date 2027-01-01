@@ -14,6 +14,21 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'CBD and kinds of epilepsy',
+    before: 'The page rested on one trial in Dravet syndrome and said that we do not know whether CBD helps in other kinds of epilepsy.',
+    after: 'It now holds five placebo-controlled trials in Dravet syndrome, Lennox-Gastaut syndrome and tuberous sclerosis. In all five seizures fell more with CBD than with placebo.',
+    paperIds: ['devinsky-2018-lennox-gastaut', 'thiele-2018-lennox-gastaut', 'miller-2020-dravet', 'thiele-2021-tuberous-sclerosis'],
+    link: { href: '/research/about/epilepsy', label: 'Cannabis and epilepsy' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'Sleep in people with chronic pain',
+    before: 'Gave only one figure of the review: 8 percentage points more slept noticeably better.',
+    after: 'Also gives the second: 19 points more had noticeably less disturbed sleep, if their pain was not from cancer. In cancer pain the gain was very small.',
+    paperIds: ['aminilari-2022-sleep'],
+  },
+  {
+    date: '2027-01-01',
     what: 'Trials called observational studies',
     before: 'Nine trials in which people were given something, but nobody served as a control, were labelled “Observational study”. So were smell and skin tests and two case reports.',
     after: 'They now have types of their own: “Trial without a control group”, “Smell or skin test in people” and “Case report”. No finding changed.',

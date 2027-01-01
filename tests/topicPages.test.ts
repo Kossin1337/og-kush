@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { papers } from '@/lib/data'
 import { LOOK } from '@/components/research/about/look'
+import { WHO } from '@/components/research/about/who'
 import { subjectOf } from '@/lib/paperFilters'
 import { substanceOf } from '@/lib/paperSubstance'
 import { ADDED_UP, isCited, TOOK_PART, TOPIC_PAGES } from '@/lib/topicPages'
@@ -38,7 +39,9 @@ describe.each(TOPIC_PAGES.map((page) => [page.slug, page] as const))('topic %s',
     expect(wrong).toEqual([])
   })
   it('has no numbers in notes without a source', () => {
-    expect([...page.answer, ...page.gaps].flatMap((line) => (!isCited(line) && /\d/.test(line.note) ? line.note : []))).toEqual([])
+    expect([...page.answer, ...page.gaps].flatMap((line) => (!isCited(line) && /\d/.test(line.note) ? line.note : []))).toEqual(
+      [],
+    )
   })
   it('gives no advice, no dose to take and no strain', () => {
     const text = [...studies.map((study) => study.text), ...cited.map((line) => line.text)].join(' ')
@@ -53,14 +56,35 @@ describe('participants', () => {
   it('has a number for every study in people it can, and only for those', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
-    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['morrison-2019-cbd-epilepsy-medicines', 'leung-2020-cud', 'braun-2024-asco-guideline', 'vaughn-2021-antidepressants-thc'])
+    expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
+      'morrison-2019-cbd-epilepsy-medicines',
+      'leung-2020-cud',
+      'braun-2024-asco-guideline',
+      'vaughn-2021-antidepressants-thc',
+    ])
+  })
+  it('says in whom for every one of them, with numbers from the entry', () => {
+    const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
+    expect([...used].filter((id) => !WHO[id])).toEqual([])
+    expect(Object.keys(WHO).filter((id) => !used.has(id))).toEqual([])
+    const wrong = Object.entries(WHO).flatMap(([id, text]) =>
+      digits(text)
+        .filter((number) => !new Set(digits(entryText(id))).has(number))
+        .map((number) => `${id}: ${number}`),
+    )
+    expect(wrong).toEqual([])
   })
   it('takes them from the entry', () => {
     const wrong = Object.entries(TOOK_PART).flatMap(([id, { count }]) => {
       const text = entryText(id)
-      const have = new Set([...digits(text), ...Object.entries(WORDS).flatMap(([word, number]) => (text.toLowerCase().includes(word) ? number : []))])
+      const have = new Set([
+        ...digits(text),
+        ...Object.entries(WORDS).flatMap(([word, number]) => (text.toLowerCase().includes(word) ? number : [])),
+      ])
       const parts = ADDED_UP[id] ?? [count]
-      return parts.reduce((sum, part) => sum + part, 0) === count && parts.every((part) => have.has(String(part))) ? [] : [`${id}: ${count}`]
+      return parts.reduce((sum, part) => sum + part, 0) === count && parts.every((part) => have.has(String(part)))
+        ? []
+        : [`${id}: ${count}`]
     })
     expect(wrong).toEqual([])
   })

@@ -49,66 +49,46 @@ export const ROAD_TEXT: { at: number; text: string; paperId: string }[] = [
   { at: 7, text: 'The model: almost all are back. An average, not a safe limit.', paperId: 'mccartney-2021-impairment' },
 ]
 
-/* ---------- Sleep: dials ---------- */
+/* ---------- Sleep: people out of a hundred, and minutes of one night. Never on the same scale. ---------- */
 
-export interface Dial {
-  /** What the whole disc stands for. */
-  whole: number
-  part: number
-  /** In the disc. */
-  figure: string
-  unit: string
-  text: string
-  paperId: string
-  result: PaperResult
-}
-export const DIALS: Dial[] = [
+export const NOTICED: { paperId: string; range: number; unit: string; text: string; result: PaperResult }[] = [
   {
-    whole: 60,
-    part: 34,
-    figure: '34',
-    unit: 'minutes less dream sleep',
-    text: 'After one dose of THC with CBD, in 20 people with insomnia. The disc is an hour.',
-    paperId: 'suraev-2026-thc-cbd-sleep',
-    result: 'mixed',
-  },
-  {
-    whole: 60,
-    part: 25,
-    figure: '25',
-    unit: 'minutes less sleep',
-    text: 'The same night and the same people. A borderline result.',
-    paperId: 'suraev-2026-thc-cbd-sleep',
-    result: 'mixed',
-  },
-  {
-    whole: 100,
-    part: 8,
-    figure: '8',
-    unit: 'more in 100 slept noticeably better',
-    text: 'In pooled trials of people with chronic pain. The disc is a hundred people.',
     paperId: 'aminilari-2022-sleep',
+    range: 0,
+    unit: 'more in 100 slept noticeably better',
+    text: 'People with chronic pain, from cancer or another cause.',
     result: 'effect',
   },
   {
-    whole: 100,
-    part: 29,
-    figure: '29',
-    unit: 'more in 100 felt dizzy',
-    text: 'In the same review, in trials of 3 months or longer.',
     paperId: 'aminilari-2022-sleep',
+    range: 1,
+    unit: 'more in 100 had noticeably less disturbed sleep',
+    text: 'Only people whose chronic pain was not from cancer. In cancer pain this gain was very small.',
+    result: 'effect',
+  },
+  {
+    paperId: 'aminilari-2022-sleep',
+    range: 2,
+    unit: 'more in 100 felt dizzy',
+    text: 'In trials of 3 months or longer.',
     result: 'safety',
   },
-  {
-    whole: 100,
-    part: 1.3,
-    figure: '1.3%',
-    unit: 'more deep and dream sleep',
-    text: 'With CBD and terpenes, in 125 people with insomnia. The disc is all the time they slept, which did not get longer.',
-    paperId: 'wang-2025-cbd-terpenes-sleep',
-    result: 'effect',
-  },
 ]
+export const MINUTES = {
+  paperId: 'suraev-2026-thc-cbd-sleep',
+  text: 'One night after one dose of THC with CBD, in 20 people with insomnia.',
+  rows: [
+    { minutes: 34, unit: 'minutes less dream sleep' },
+    { minutes: 25, unit: 'minutes less sleep, a borderline result' },
+  ],
+}
+/** In percentage points of the time people slept. */
+export const NIGHT = {
+  paperId: 'wang-2025-cbd-terpenes-sleep',
+  points: 1.3,
+  unit: 'percentage points more deep and dream sleep',
+  text: 'With CBD and terpenes, in 125 people with insomnia. The bar is all the time they slept, which did not get longer.',
+}
 
 /* ---------- The heart: sizes of risk. The figures are `ranges` in the data, picked by paper and position. ---------- */
 
@@ -162,7 +142,19 @@ export const CAPSULE = {
   ] satisfies { name: string; placebo: number; given: number; result: PaperResult }[],
 }
 
-/* ---------- Epilepsy: seizures a month ---------- */
+/* ---------- Pregnancy: odds, harms first. The figures are `ranges` in the data. ---------- */
+
+export const BIRTH: { paperId: string; rows: { range: number; name: string; studies: number; faint?: true }[] } = {
+  paperId: 'lo-2025-pregnancy',
+  rows: [
+    { range: 0, name: 'Low birth weight', studies: 20 },
+    { range: 1, name: 'Small babies', studies: 12 },
+    { range: 2, name: 'Early birth', studies: 20 },
+    { range: 3, name: 'Death around birth', studies: 6, faint: true },
+  ],
+}
+
+/* ---------- Epilepsy: the days of a month, then how many fewer in each trial ---------- */
 
 export const SEIZURES = {
   paperId: 'devinsky-2017-dravet',
@@ -171,6 +163,13 @@ export const SEIZURES = {
     { name: 'With placebo', before: 14.9, during: 14.1 },
   ],
 }
+/** Percent fewer seizures than before the trial. Two figures with CBD are two doses, the lower one first. */
+export const FEWER: { name: string; paperId: string; cbd: [number] | [number, number]; placebo: number }[] = [
+  { name: 'Dravet syndrome', paperId: 'miller-2020-dravet', cbd: [48.7, 45.7], placebo: 26.9 },
+  { name: 'Lennox-Gastaut syndrome', paperId: 'devinsky-2018-lennox-gastaut', cbd: [37.2, 41.9], placebo: 17.2 },
+  { name: 'Lennox-Gastaut, second trial', paperId: 'thiele-2018-lennox-gastaut', cbd: [43.9], placebo: 21.8 },
+  { name: 'Tuberous sclerosis', paperId: 'thiele-2021-tuberous-sclerosis', cbd: [48.6, 47.5], placebo: 26.5 },
+]
 
 /* ---------- Psychosis: odds ---------- */
 
@@ -181,20 +180,29 @@ export const ODDS = { paperId: 'di-forti-2019-psychosis', names: ['Daily use', '
 export const SHARES = {
   paperId: 'leung-2020-cud',
   groups: [
-    { range: 0, who: 'people who use cannabis', what: 'meet the criteria for a cannabis use disorder' },
-    { range: 1, who: 'people who use cannabis', what: 'meet those for dependence' },
-    { range: 2, who: 'young people who use it weekly or daily', what: 'become dependent' },
+    { range: 0, what: 'have a cannabis use disorder', who: 'People who use cannabis.' },
+    { range: 1, what: 'are dependent', who: 'People who use cannabis.' },
+    { range: 2, what: 'become dependent', who: 'Young people who use it weekly or daily.' },
   ],
 }
 
 /* ---------- Other medicines ---------- */
 
+/** How many times as much was in the blood, by one study. `range` is the place of its range in the data, if the abstract has one. */
+export interface Bar {
+  times: number
+  who: string
+  paperId: string
+  range?: number
+  /** Few people and nobody to compare them with. */
+  unsure?: true
+}
 export interface MedicineGroup {
   name: string
   medicines: {
     name: string
     text: string
-    /** How many times as much was in the blood. */ times?: number[]
+    bars?: Bar[]
     paperIds: [string, ...string[]]
     result: PaperResult
   }[]
@@ -206,22 +214,47 @@ export const KNOWN: MedicineGroup[] = [
       {
         name: 'clobazam',
         text: 'CBD raised its active breakdown product to between 2.6 and 6 times the amount, in three studies.',
-        times: [2.6, 3.4, 6],
+        bars: [
+          {
+            times: 2.6,
+            who: '20 people with epilepsy, compared with placebo',
+            paperId: 'vanlandingham-2020-cbd-clobazam',
+            range: 0,
+          },
+          {
+            times: 3.4,
+            who: 'Healthy adults, no placebo. The abstract gives no range',
+            paperId: 'morrison-2019-cbd-epilepsy-medicines',
+          },
+          {
+            times: 6,
+            who: '13 children with epilepsy, nobody to compare them with. The figure is very uncertain',
+            paperId: 'geffrey-2015-clobazam-children',
+            range: 0,
+            unsure: true,
+          },
+        ],
         paperIds: ['vanlandingham-2020-cbd-clobazam', 'morrison-2019-cbd-epilepsy-medicines', 'geffrey-2015-clobazam-children'],
         result: 'safety',
       },
       {
         name: 'stiripentol',
         text: 'CBD raised it 1.6-fold in healthy adults.',
-        times: [1.6],
+        bars: [
+          {
+            times: 1.6,
+            who: 'Healthy adults, no placebo. The abstract gives no range',
+            paperId: 'morrison-2019-cbd-epilepsy-medicines',
+          },
+        ],
         paperIds: ['morrison-2019-cbd-epilepsy-medicines'],
         result: 'safety',
       },
       {
         name: 'valproate',
-        text: 'Case reports name it. CBD did not change its level in a way that matters for patients.',
-        paperIds: ['nachnani-2024-interactions', 'morrison-2019-cbd-epilepsy-medicines'],
-        result: 'mixed',
+        text: 'CBD did not change its level in a way that matters for patients. But in one trial, all 16 children on CBD whose liver values rose also took valproate. Case reports name it too.',
+        paperIds: ['miller-2020-dravet', 'morrison-2019-cbd-epilepsy-medicines', 'nachnani-2024-interactions'],
+        result: 'safety',
       },
     ],
   },
@@ -242,7 +275,7 @@ export const KNOWN: MedicineGroup[] = [
       {
         name: 'citalopram',
         text: 'After 12 days of CBD, 20 healthy adults were exposed to 43% more of it.',
-        times: [1.43],
+        bars: [{ times: 1.43, who: '20 healthy adults, no placebo', paperId: 'salcedo-2026-cbd-citalopram', range: 0 }],
         paperIds: ['salcedo-2026-cbd-citalopram'],
         result: 'safety',
       },

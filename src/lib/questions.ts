@@ -20,7 +20,7 @@ const TOPICS: [slug: string, asks: RegExp][] = [
   ['psychosis', /\b(psycho(sis|ses|tic)|schizo\w*|hallucinat\w*|delusion\w*)\b/],
   ['dependence', /\b(addict\w*|dependen\w*|withdraw\w*|quit(ting)?|hooked|tolerance|use disorder|stop (using|smoking))\b/],
   ['teenagers', /\b(teen\w*|adolescen\w*|young|youth|kids?|child(ren)?|under 18|growing brain)\b/],
-  ['epilepsy', /\b(epilep\w*|epidiolex|epidyolex|clobazam|lennox|seizures?|dravet|convuls\w*)\b/],
+  ['epilepsy', /\b(epilep\w*|epidiolex|epidyolex|clobazam|lennox|tuberous|seizures?|dravet|convuls\w*)\b/],
   ['cancer', /\b(cancers?|tumou?rs?|leuka?emia|glioblastoma|lymphoma|melanoma)\b/],
   ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|(feel\w*|felt|get\w*|got|being|makes? (me|you)) sick|queasy|chemo\w*|motion sick\w*)\b/],
   ['depression', /\b(depress\w*|low mood|sad(ness)?)\b/],

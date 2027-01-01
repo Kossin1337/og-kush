@@ -2,15 +2,33 @@ import type { ReactNode } from 'react'
 import Cite, { getPaper } from '@/components/learn/Cite'
 import ResultMark from '@/components/research/ResultMark'
 import { papers } from '@/lib/data'
-import { CAPSULE, DIALS, HEART, KNOWN, MISSING, MODEL, ODDS, ROAD, ROAD_TEXT, SEIZURES, SHARES } from './data'
+import {
+  type Bar,
+  BIRTH,
+  CAPSULE,
+  FEWER,
+  HEART,
+  KNOWN,
+  MINUTES,
+  MISSING,
+  MODEL,
+  NIGHT,
+  NOTICED,
+  ODDS,
+  ROAD,
+  ROAD_TEXT,
+  SEIZURES,
+  SHARES,
+} from './data'
 import styles from './Exhibits.module.scss'
 
-/** The papers behind a drawing, and who has a stake in them. */
-function From({ ids }: { ids: readonly string[] }) {
+/** The papers behind a drawing, and who has a stake in them. `cited` means that the drawing names them itself. */
+function From({ ids, cited }: { ids: readonly string[]; cited?: boolean }) {
   const ties = ids.flatMap((id) => getPaper(id).interests ?? [])
+  if (cited && ties.length === 0) return null
   return (
     <div className={styles.from}>
-      <Cite ids={ids} />
+      {!cited && <Cite ids={ids} />}
       {ties.length > 0 && <p>{ties.join(' ')}</p>}
     </div>
   )
@@ -88,48 +106,157 @@ function slice(share: number) {
   return `M0 0V-50A50 50 0 ${share > 0.5 ? 1 : 0} 1 ${(50 * Math.sin(angle)).toFixed(2)} ${(-50 * Math.cos(angle)).toFixed(2)}Z`
 }
 
-/** Moons: the lit part is what changed. */
-function Dials() {
+/** People out of a hundred as discs, minutes as bars of an hour, and a share of the night as a strip. */
+function Night() {
+  const ranges = getPaper(NOTICED[0]!.paperId).ranges!
   return (
-    <figure className={`${styles.exhibit} ${styles.dials}`}>
-      <Head title="How much is a little?">Each slice is drawn to size. Nothing here is a promise for a night of yours.</Head>
-      <ul>
-        {DIALS.map(({ whole, part, figure, unit, text, paperId, result }) => (
-          <li key={unit} data-result={result}>
-            <svg viewBox="-51 -51 102 102" aria-hidden="true">
-              <circle r="50" />
-              <path d={slice(part / whole)} />
-            </svg>
-            <div>
+    <figure className={`${styles.exhibit} ${styles.night}`}>
+      <Head title="How much is a little?">
+        A disc is a hundred people. It is full up to the lower end of the range the authors give, and striped up to the higher
+        one. The white line is their best figure. Nothing here is a promise for a night of yours.
+      </Head>
+      <div className={styles.noticed}>
+        <ul>
+          {NOTICED.map(({ range, unit, text, result }) => {
+            const { value, low, high } = ranges[range]!
+            return (
+              <li key={unit} data-result={result}>
+                <svg viewBox="-51 -51 102 102" aria-hidden="true">
+                  <defs>
+                    <pattern
+                      id={`stripe-${range}`}
+                      width="5"
+                      height="5"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(45)"
+                    >
+                      <rect width="2.2" height="5" />
+                    </pattern>
+                  </defs>
+                  <circle r="50" />
+                  <path d={slice(high / 100)} fill={`url(#stripe-${range})`} />
+                  <path d={slice(low / 100)} data-full="" />
+                  <line y1="-4" y2="-50" transform={`rotate(${value * 3.6})`} />
+                </svg>
+                <div>
+                  <h3>
+                    <b>{value}</b> {unit}
+                  </h3>
+                  <p>
+                    {text} The range is {low} to {high}.
+                  </p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        <From ids={[NOTICED[0]!.paperId]} />
+      </div>
+      <div className={styles.minutes}>
+        <section>
+          <p>{MINUTES.text} Each bar is an hour.</p>
+          {MINUTES.rows.map(({ minutes, unit }) => (
+            <div key={unit}>
               <h3>
-                <b>{figure}</b> {unit}
+                <b>{minutes}</b> {unit}
               </h3>
-              <p>{text}</p>
-              <From ids={[paperId]} />
+              <i style={vars({ '--part': minutes / 60 })} aria-hidden="true" />
             </div>
-          </li>
-        ))}
-      </ul>
+          ))}
+          <From ids={[MINUTES.paperId]} />
+        </section>
+        <section data-result="effect">
+          <p>{NIGHT.text}</p>
+          <h3>
+            <b>{NIGHT.points}</b> {NIGHT.unit}
+          </h3>
+          <i style={vars({ '--part': NIGHT.points / 100 })} aria-hidden="true" />
+          <From ids={[NIGHT.paperId]} />
+        </section>
+      </div>
     </figure>
   )
 }
 
-/** Where a ratio stands between 0.5 and 10, in percent of the width. */
-const SCALE = [0.5, 10] as const
-const along = (ratio: number) => (Math.log(ratio / SCALE[0]) / Math.log(SCALE[1] / SCALE[0])) * 100
+/** Where a ratio stands between the two ends of a scale, in percent of the width. */
+type Scale = readonly [number, number]
+const SCALE: Scale = [0.5, 10]
+const along = (ratio: number, [from, to]: Scale = SCALE) => (Math.log(ratio / from) / Math.log(to / from)) * 100
 
 /** Two decimals, as in the abstracts, but 4.8 stays 4.8. */
 const shown = (ratio: number) => (ratio < 4 && ratio !== 2.4 ? ratio.toFixed(2) : String(ratio))
+
+/** What the marks of a range mean, drawn with the marks themselves. */
+function Key({ faint }: { faint?: string }) {
+  return (
+    <ul className={styles.key}>
+      <li>
+        <i data-line="" /> No difference
+      </li>
+      <li>
+        <i data-dot="" /> Best figure
+      </li>
+      <li>
+        <i data-bar="" /> Range the authors give
+      </li>
+      {faint && (
+        <li>
+          <i data-faint="" /> {faint}
+        </li>
+      )}
+    </ul>
+  )
+}
+
+/** What goes with cannabis in pregnancy. The harms have the whole width, so nothing else can look larger. */
+function Births() {
+  const ranges = getPaper(BIRTH.paperId).ranges!
+  const scale: Scale = [0.92, 2.3]
+  return (
+    <figure className={`${styles.exhibit} ${styles.births}`}>
+      <Head title="Higher odds, four times over">
+        The odds after cannabis use in pregnancy, compared with pregnancies without it. Tobacco was allowed for. These are links,
+        not proven causes.
+      </Head>
+      <Key faint="Low certainty, the authors say" />
+      <div className={styles.ticks} aria-hidden="true">
+        {[1, 1.5, 2].map((tick) => (
+          <span key={tick} style={vars({ '--x': along(tick, scale) })}>
+            {tick === 1 ? 'Same odds' : `${tick} times`}
+          </span>
+        ))}
+      </div>
+      <ul>
+        {BIRTH.rows.map(({ range, name, studies, faint }) => {
+          const { value, low, high } = ranges[range]!
+          return (
+            <li key={name} data-faint={faint}>
+              <h3>{name}</h3>
+              <p>
+                <b>{shown(value)}</b> times the odds, somewhere from {shown(low)} to {shown(high)}. {studies} studies.
+              </p>
+              <div className={styles.beam} style={vars({ '--one': along(1, scale) })} aria-hidden="true">
+                <i style={vars({ '--x': along(low, scale), '--w': along(high, scale) - along(low, scale) })} />
+                <i data-dot="" style={vars({ '--x': along(value, scale) })} />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <From ids={[BIRTH.paperId]} />
+    </figure>
+  )
+}
 
 /** Every range the library holds on the heart, on one scale. */
 function Ranges() {
   return (
     <figure className={`${styles.exhibit} ${styles.ranges}`}>
       <Head title="How much higher, and how sure?">
-        At the line, people who use cannabis fare like those who do not. Each bar is the range the authors give, and the dot is
-        their best figure. Orange bars stay clear of the line. Pale ones touch it, so there may be no difference. These are links,
-        not causes.
+        People who use cannabis, compared with those who do not. Orange bars stay clear of the line. Pale ones touch it, so there
+        may be no difference. These are links, not causes.
       </Head>
+      <Key faint="No clear difference" />
       <div className={styles.scale} aria-hidden="true">
         {[0.5, 1, 2, 5, 10].map((tick) => (
           <span key={tick} style={vars({ '--x': along(tick) })}>
@@ -200,8 +327,8 @@ function Versus() {
   return (
     <figure className={`${styles.exhibit} ${styles.versus}`}>
       <Head title="Two groups, counted in hundreds">
-        147 people still got sick from chemotherapy despite standard drugs. Chance gave some of them placebo on top, the others a capsule with
-        THC and CBD. Each seed is one in a hundred people of its group.
+        147 people still got sick from chemotherapy despite standard drugs. Chance gave some of them placebo on top, the others a
+        capsule with THC and CBD. Each seed is one in a hundred people of its group.
       </Head>
       <div className={styles.halves}>
         <p>Placebo</p>
@@ -226,45 +353,94 @@ function Versus() {
   )
 }
 
-/** A month as a line with one spike per seizure. The last one is as high as its fraction. */
-function spikes(count: number) {
+/** Four weeks. A filled day had a seizure, and the last one is filled by its fraction. */
+function Days({ count }: { count: number }) {
   const whole = Math.ceil(count)
-  const step = 300 / (whole + 1)
-  const marks = Array.from({ length: whole }, (_, index) => {
-    const x = step * (index + 1)
-    const high = 40 * Math.min(1, count - index)
-    return `H${(x - 5).toFixed(1)}l2.5 ${(high * 0.3).toFixed(1)}L${(x + 0.5).toFixed(1)} ${(50 - high).toFixed(1)}L${(x + 3).toFixed(1)} ${(50 + high * 0.45).toFixed(1)}L${(x + 5).toFixed(1)} 50`
-  })
-  return `M0 50${marks.join('')}H300`
+  const marks = new Map(
+    Array.from({ length: whole }, (_, index) => [Math.floor(((index + 0.5) * 28) / whole), Math.min(1, count - index)]),
+  )
+  return (
+    <svg className={styles.days} viewBox="0 0 70 40" aria-hidden="true">
+      {Array.from({ length: 28 }, (_, day) => {
+        const part = marks.get(day) ?? 0
+        const [x, y] = [(day % 7) * 10 + 0.6, Math.floor(day / 7) * 10 + 0.6]
+        return (
+          <g key={day}>
+            <rect x={x} y={y} width="8.8" height="8.8" rx="2.2" />
+            {part === 1 && <path d={`M${x + 4.4} ${y + 1.2}a3.2 3.2 0 1 0 .01 0`} />}
+            {part > 0 && part < 1 && <path d={`M${x + 1.2} ${y + 4.4}a3.2 3.2 0 0 0 6.4 0z`} />}
+          </g>
+        )
+      })}
+    </svg>
+  )
 }
 
-/** A month before and a month during the trial, seizure by seizure. */
-function Spikes() {
+/** A month before and a month during one trial, day by day, then the drop in every other trial. */
+function Calendars() {
   return (
-    <figure className={`${styles.exhibit} ${styles.spikes}`}>
-      <Head title="One month, one line">
-        Every spike is a convulsive seizure. Each line shows the median: half of the children and young adults had more, half had
-        fewer. We know only how many there were, so we spread them evenly.
+    <figure className={`${styles.exhibit} ${styles.calendars}`}>
+      <Head title="Days with a seizure">
+        A month of four weeks. Each dot is one convulsive seizure, at the median: half of the children and young adults had more,
+        half had fewer. We know how many there were but not on which days, so we spread them evenly.
       </Head>
-      {SEIZURES.groups.map(({ name, before, during }, index) => (
-        <section key={name} data-given={index === 0 || undefined}>
-          <h3>{name}</h3>
-          {[
-            ['before the trial', before],
-            ['during it', during],
-          ].map(([when, count]) => (
-            <div key={when}>
-              <svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
-                <path d={spikes(Number(count))} vectorEffect="non-scaling-stroke" />
-              </svg>
-              <p>
-                <b>{count}</b> a month {when}
-              </p>
-            </div>
-          ))}
-        </section>
-      ))}
+      <div className={styles.months}>
+        {SEIZURES.groups.map(({ name, before, during }, index) => (
+          <section key={name} data-given={index === 0 || undefined}>
+            <h3>{name}</h3>
+            {[
+              ['before the trial', before],
+              ['during it', during],
+            ].map(([when, count]) => (
+              <div key={when}>
+                <Days count={Number(count)} />
+                <p>
+                  <b>{count}</b> a month {when}
+                </p>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
       <From ids={[SEIZURES.paperId]} />
+      <div className={styles.fewer}>
+        <h3>How far seizures fell in the other trials</h3>
+        <p>
+          In percent, compared with before the trial. They fell with placebo too, so compare each green column with the white one
+          beside it.
+        </p>
+        <ul className={styles.key}>
+          <li>
+            <i data-cbd="" /> CBD, two doses where a trial had two, the lower one first
+          </li>
+          <li>
+            <i data-placebo="" /> Placebo
+          </li>
+        </ul>
+        <ol>
+          {FEWER.map(({ name, paperId, cbd, placebo }) => (
+            <li key={paperId}>
+              <h4>{name}</h4>
+              <div>
+                {[...cbd, placebo].map((share, index) => (
+                  <p key={index} data-cbd={index < cbd.length ? '' : undefined} style={vars({ '--fall': share })}>
+                    <i aria-hidden="true" />
+                    <span className={styles.spoken}>{index < cbd.length ? 'With CBD' : 'With placebo'}: </span>
+                    <b>{share}</b>
+                    <span className={styles.spoken}>% fewer</span>
+                  </p>
+                ))}
+              </div>
+              <Cite ids={[paperId]} />
+            </li>
+          ))}
+        </ol>
+        <p className={styles.note}>
+          Not the same seizures everywhere: convulsive ones in Dravet syndrome, drop seizures in Lennox-Gastaut syndrome. GW, the
+          maker of the medicine, paid for the two Lennox-Gastaut trials. In each of the other two, three authors worked at GW
+          Research and Greenwich Biosciences.
+        </p>
+      </div>
     </figure>
   )
 }
@@ -306,7 +482,7 @@ function Pillars() {
   )
 }
 
-/** Out of a hundred: filled is the lower end of the range, striped goes up to the higher one. */
+/** Out of a hundred: three fields with the same seeds on the same line, so they can be compared by eye. */
 function Shares() {
   const ranges = getPaper(SHARES.paperId).ranges!
   return (
@@ -320,11 +496,11 @@ function Shares() {
           return (
             <li key={range}>
               <Field filled={low} unsure={high} />
+              <h3>
+                <b>{value}</b> {what}
+              </h3>
               <p>
-                <b>{value}</b> in 100 {who} {what}.{' '}
-                <small>
-                  It could be {low} to {high}.
-                </small>
+                {who} It could be {low} to {high}.
               </p>
             </li>
           )
@@ -335,36 +511,66 @@ function Shares() {
   )
 }
 
+/** The largest amount on the scale of the bars. */
+const MOST = 7.1
+
+/** One bar per study, pale between the ends of its range. */
+function Amount({ times, who, paperId, range, unsure }: Bar) {
+  const ends = range === undefined ? undefined : getPaper(paperId).ranges![range]!
+  return (
+    <li data-unsure={unsure}>
+      <p>
+        {who}. <Cite ids={[paperId]} />
+      </p>
+      <div
+        data-open={ends ? undefined : ''}
+        style={vars({ '--times': times / MOST, '--low': (ends?.low ?? times) / MOST, '--high': (ends?.high ?? times) / MOST })}
+      >
+        <i aria-hidden="true" />
+        <i data-range="" aria-hidden="true" />
+        <i data-dot="" aria-hidden="true" />
+      </div>
+      <strong>
+        {times} times
+        {ends && (
+          <small>
+            {' '}
+            from {ends.low} to {ends.high}
+          </small>
+        )}
+      </strong>
+    </li>
+  )
+}
+
 /** Medicine by medicine: what is known, then what is not. */
 function Medicines() {
   return (
     <figure className={`${styles.exhibit} ${styles.medicines}`}>
       <Head title="Medicine by medicine">
-        The short bar is the usual amount in the blood. The long one is the amount once people also took CBD, where somebody
-        measured it.
+        Where somebody measured it, a dot shows how much was in the blood once people also took CBD. The white line is the usual
+        amount. A bar is full up to the least the authors expect and striped up to the most. A thin line means that we know no
+        range.
       </Head>
       {KNOWN.map(({ name, medicines }) => (
         <section key={name}>
           <h3>{name}</h3>
           <ul>
-            {medicines.map(({ name: medicine, text, times, paperIds, result }) => (
+            {medicines.map(({ name: medicine, text, bars, paperIds, result }) => (
               <li key={medicine} data-result={result}>
                 <h4>
                   <ResultMark result={result} size={26} /> {medicine}
                 </h4>
                 <div>
                   <p>{text}</p>
-                  {times && (
-                    <div className={styles.amounts} aria-hidden="true">
-                      <i style={vars({ '--times': 1 })} />
-                      {times.map((many) => (
-                        <i key={many} data-with="" style={vars({ '--times': many })}>
-                          {many}×
-                        </i>
+                  {bars && (
+                    <ul className={styles.amounts}>
+                      {bars.map((bar) => (
+                        <Amount key={bar.paperId} {...bar} />
                       ))}
-                    </div>
+                    </ul>
                   )}
-                  <From ids={paperIds} />
+                  <From ids={paperIds} cited={bars && paperIds.every((id) => bars.some((bar) => bar.paperId === id))} />
                 </div>
               </li>
             ))}
@@ -390,10 +596,11 @@ function Medicines() {
 /** Topics whose data is best seen in a drawing of its own. `beside` stands next to the opening, `below` crosses the page under it. */
 export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside' | 'below' }> = {
   driving: { Drawing: Road, place: 'beside' },
-  sleep: { Drawing: Dials, place: 'below' },
+  sleep: { Drawing: Night, place: 'below' },
   heart: { Drawing: Ranges, place: 'below' },
   nausea: { Drawing: Versus, place: 'below' },
-  epilepsy: { Drawing: Spikes, place: 'below' },
+  epilepsy: { Drawing: Calendars, place: 'below' },
+  pregnancy: { Drawing: Births, place: 'below' },
   psychosis: { Drawing: Pillars, place: 'beside' },
   dependence: { Drawing: Shares, place: 'below' },
   'other-medicines': { Drawing: Medicines, place: 'below' },

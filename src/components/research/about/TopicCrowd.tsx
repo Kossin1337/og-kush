@@ -26,8 +26,7 @@ interface Props {
   opening: ReactNode
   /**
    * An element with `data-step="<study id>"` brings the camera to that study, several ids to all of them together,
-   * `data-step="cannabis"` or "terpene" to that side, and `data-step="all"` shows every study. With `data-only`, one of
-   * them is lit. Steps may lie inside each other.
+   * `data-step="cannabis"` or "terpene" to that side, and `data-step="all"` shows every study. Steps may lie inside each other.
    */
   children: ReactNode
 }
@@ -79,7 +78,6 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
       const one = world.heads.filter(({ id, side }) => wanted.includes(id) || side === step)
       return new Set(one.length > 0 ? one : world.heads)
     })
-    const only = steps.map(({ dataset }) => dataset.only)
     const whole = focus.map((set) => set.size === world.heads.length)
     painter.paint(coloursOf(root.current!))
 
@@ -134,7 +132,7 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
     const rest = (step: number): Shown => ({
       view: views[step]!,
       // The others stay as a glow. In the quiet picture that is how one sees who is meant.
-      lit: world.heads.map((head) => (!focus[step]!.has(head) ? 0.17 : !only[step] || head.id === only[step] ? 1 : 0.38)),
+      lit: world.heads.map((head) => (focus[step]!.has(head) ? 1 : 0.17)),
       names: whole[step] && step > 0 ? 1 : 0,
     })
 

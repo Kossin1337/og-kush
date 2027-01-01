@@ -55,12 +55,12 @@ These trials mostly used measured medicines, not dispensary flower. No result ca
 
 | Use | Evidence level | What it shows |
 |---|---|---|
-| Certain rare epilepsies | Strong for purified CBD | Convulsive seizures roughly halved in Dravet syndrome (`devinsky-2017-dravet`); an umbrella review agrees (`solmi-2023-umbrella`) |
+| Certain rare epilepsies | Strong for purified CBD | Seizures fell more than with placebo in Dravet syndrome (`devinsky-2017-dravet`, `miller-2020-dravet`), Lennox-Gastaut syndrome (`devinsky-2018-lennox-gastaut`, `thiele-2018-lennox-gastaut`) and tuberous sclerosis (`thiele-2021-tuberous-sclerosis`). They fell by 17% to 27% with placebo too in the last four. GW, the maker, paid for three of the trials, and three authors of each of the other two worked at GW companies. An umbrella review agrees (`solmi-2023-umbrella`) |
 | Spasticity in multiple sclerosis | Moderate, short term | Nabiximols probably helps (`filippini-2022-cochrane-ms`) |
 | Nausea from chemotherapy | Low to moderate | Better than placebo in old trials, but more people quit because of side effects (`smith-2015-cochrane-cinv`). As an add-on in a modern trial, no vomiting and no rescue medicine in 24% vs 8% (`grimison-2024-cinv`) |
 | Chronic pain | Moderate to high that the effect is small | Small to very small benefit, with more dizziness (`wang-2021-chronic-pain`) |
 | Nerve pain | Low or very low | No clear evidence of major relief (`ates-2026-cochrane-neuropathic`) |
-| Sleep | Mixed | Small benefit in people with chronic pain (`aminilari-2022-sleep`). CBD did not beat placebo on insomnia severity (`narayan-2024-cbd-insomnia`). One THC and CBD dose shortened sleep and left people slightly sleepier the next day (`suraev-2026-thc-cbd-sleep`) |
+| Sleep | Mixed | Small benefit in people with chronic pain: 8 percentage points more slept noticeably better, and where the pain was not from cancer, 19 more had noticeably less disturbed sleep (`aminilari-2022-sleep`). CBD did not beat placebo on insomnia severity (`narayan-2024-cbd-insomnia`). One THC and CBD dose shortened sleep and left people slightly sleepier the next day (`suraev-2026-thc-cbd-sleep`) |
 | Anxiety, PTSD | Conflicting or null | No significant benefit in the largest review (`wilson-2026-mental-health`) or a PTSD trial (`bonn-miller-2021-ptsd`). The largest review also found more craving in people with cocaine use disorder. A smaller CBD review was positive (`han-2024-cbd-anxiety`) |
 
 ## Harms: give them equal space

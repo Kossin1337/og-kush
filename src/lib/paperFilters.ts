@@ -216,7 +216,7 @@ export const normaliseText = (text: string): string =>
     .trim()
 
 /** What someone typed. "MS" is the illness, unless it is the lab method GC-MS. */
-export const queryText = (query: string): string => normaliseText(query).replace(/(?<!\b[gl]c )\bms\b/g, 'sclerosis')
+export const queryText = (query: string): string => normaliseText(query).replace(/(?<!\b[gl]c )\bms\b/g, 'multiple sclerosis')
 
 /** Words people use for the same thing. A search for one finds all of its group. */
 const SAME: string[][] = [

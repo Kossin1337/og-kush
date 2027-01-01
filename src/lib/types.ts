@@ -73,8 +73,8 @@ export interface Paper {
   interests?: string
   /** Shows that two things occur together and could not show more, so an effect is never named. */
   linkOnly?: true
-  /** Main figures with the range the authors give, copied from the abstract. `times`: risk, odds or hazard ratio. */
-  ranges?: { of: string; unit: 'times' | 'percent'; value: number; low: number; high: number }[]
+  /** Main figures with the range the authors give, copied from the abstract. `times`: risk, odds or hazard ratio, or how many times the amount. `percent`: out of a hundred, or percentage points. The range is the 95% one unless `level` says otherwise. */
+  ranges?: { of: string; unit: 'times' | 'percent'; value: number; low: number; high: number; level?: 90 }[]
   /** A published correction of which we could read only the title. */
   unreadErratum?: { pmid: string; title: string }
   /** A randomized trial in which everyone knew their group. */

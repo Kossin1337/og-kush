@@ -32,6 +32,8 @@ export interface TopicPage {
   lab: TopicStudy[]
   gaps: Line[]
   safety: Cited[]
+  /** What is known here is mostly harm, so that comes first. */
+  harmsFirst?: true
   /** Topics worth reading next. */
   next: string[]
 }
@@ -54,6 +56,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'cogan-2026-entourage-clinical': { count: 32, of: 'reports' },
   'coschi-2025-immunotherapy': { count: 684, of: 'people' },
   'devinsky-2017-dravet': { count: 120, of: 'people' },
+  'devinsky-2018-lennox-gastaut': { count: 225, of: 'people' },
   'di-forti-2019-psychosis': { count: 2138, of: 'people' },
   'dold-2023-silexan-meta': { count: 5, of: 'studies' },
   'donelli-2019-lavender-meta': { count: 1682, of: 'people' },
@@ -83,6 +86,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'mccartney-2021-impairment': { count: 80, of: 'reports' },
   'meier-2012-iq': { count: 1037, of: 'people' },
   'miller-2013-limonene-breast': { count: 43, of: 'people' },
+  'miller-2020-dravet': { count: 198, of: 'people' },
   'mittleman-2001-heart-attack-trigger': { count: 3882, of: 'people' },
   'nachnani-2024-interactions': { count: 889, of: 'people' },
   'narayan-2024-cbd-insomnia': { count: 30, of: 'people' },
@@ -103,6 +107,8 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'suraev-2026-thc-cbd-sleep': { count: 20, of: 'people' },
   'teraoka-2024-heart-rhythm': { count: 150554, of: 'people' },
   'theerasuwipakorn-2023-heart': { count: 20, of: 'studies' },
+  'thiele-2018-lennox-gastaut': { count: 171, of: 'people' },
+  'thiele-2021-tuberous-sclerosis': { count: 224, of: 'people' },
   'twelves-2021-nabiximols-glioblastoma': { count: 21, of: 'people' },
   'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
   'vanlandingham-2020-cbd-clobazam': { count: 20, of: 'people' },
@@ -144,7 +150,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'aminilari-2022-sleep',
-        text: 'Cannabis medicines may improve sleep in people living with chronic pain, but the benefit is likely small. Of the 39 trials in the review, 33 were in people with chronic pain, so it says little about anyone else.',
+        text: 'Cannabis medicines may improve sleep in people living with chronic pain, but the benefit is likely small. 8 percentage points more slept noticeably better than with placebo. In pain that was not from cancer, 19 points more had noticeably less disturbed sleep. 33 of the 39 trials were in people with chronic pain, so it says little about anyone else.',
       },
       {
         id: 'wang-2021-chronic-pain',
@@ -152,7 +158,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'wilson-2026-mental-health',
-        text: 'The evidence of a benefit for insomnia was of low certainty, and 44% of the trials in this review had a high risk of bias.',
+        text: 'Insomnia may improve, but the certainty was low. 44% of the trials in this review had a high risk of bias.',
       },
       {
         id: 'gilman-2022-card-trial',
@@ -214,7 +220,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'filippini-2022-cochrane-ms',
-        text: 'In multiple sclerosis, one small trial tested a cannabis medicine for nerve pain. What it does is uncertain. The review is clearer on stiff muscles, which the mouth spray nabiximols probably eases.',
+        text: 'What a cannabis medicine does to nerve pain in multiple sclerosis is uncertain. One small trial tested it. The review is clearer on stiff muscles, which the mouth spray nabiximols probably eases.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -295,7 +301,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'bonn-miller-2021-ptsd',
-        text: 'Veterans with PTSD smoked cannabis or placebo for three weeks. Every group improved, and no kind of cannabis beat placebo.',
+        text: 'No kind of cannabis beat placebo in veterans with PTSD. They smoked one or the other for three weeks, and every group improved.',
       },
       {
         id: 'gilman-2022-card-trial',
@@ -453,8 +459,12 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'epilepsy',
     answer: [
       {
-        text: 'Purified CBD, a prescription medicine, cut seizures in children and young adults with Dravet syndrome, a rare epilepsy.',
-        cites: ['devinsky-2017-dravet'],
+        text: 'Purified CBD, a prescription medicine, cut seizures more than placebo in Dravet syndrome, Lennox-Gastaut syndrome and tuberous sclerosis. Other medicines had not stopped these seizures.',
+        cites: ['devinsky-2017-dravet', 'miller-2020-dravet', 'devinsky-2018-lennox-gastaut', 'thiele-2018-lennox-gastaut', 'thiele-2021-tuberous-sclerosis'],
+      },
+      {
+        text: 'Seizures became fewer with placebo too, so only part of the drop is the work of the medicine.',
+        cites: ['thiele-2021-tuberous-sclerosis', 'devinsky-2018-lennox-gastaut'],
       },
       { note: 'That says nothing about cannabis flower, or about the CBD sold in shops.' },
     ],
@@ -464,8 +474,24 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'With CBD, the median number of convulsive seizures fell from 12.4 to 5.9 a month. With placebo it went from 14.9 to 14.1.',
       },
       {
+        id: 'devinsky-2018-lennox-gastaut',
+        text: 'With CBD, drop seizures became 41.9% and 37.2% fewer, at two doses. With placebo it was 17.2%. Before the trial the median was 85 drop seizures in 28 days.',
+      },
+      {
+        id: 'thiele-2018-lennox-gastaut',
+        text: 'With CBD, drop seizures became 43.9% fewer, against 21.8% with placebo. 14% stopped CBD because of side effects, and 1% stopped placebo.',
+      },
+      {
+        id: 'miller-2020-dravet',
+        text: 'With CBD, convulsive seizures became 48.7% and 45.7% fewer, at two doses. With placebo it was 26.9%. The higher dose did no better, and liver values rose more often with it.',
+      },
+      {
+        id: 'thiele-2021-tuberous-sclerosis',
+        text: 'With CBD, seizures became 48.6% and 47.5% fewer, at two doses. With placebo it was 26.5%.',
+      },
+      {
         id: 'solmi-2023-umbrella',
-        text: 'A review of many pooled analyses concludes that CBD works for certain epilepsies.',
+        text: 'CBD works for certain epilepsies, a review of many pooled analyses concludes.',
       },
       {
         id: 'nachnani-2024-interactions',
@@ -473,7 +499,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'vanlandingham-2020-cbd-clobazam',
-        text: 'In people with epilepsy who took clobazam, CBD raised the active substance the body makes from it to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
+        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
       },
       {
         id: 'geffrey-2015-clobazam-children',
@@ -485,13 +511,17 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'florian-2025-cbd-liver',
-        text: 'CBD raised liver enzymes in some healthy adults within four weeks, at a lower dose per kilo than the epilepsy trial used.',
+        text: 'CBD raised liver enzymes in some healthy adults within four weeks, at a lower dose per kilo than the epilepsy trials used.',
       },
     ],
     lab: [{ id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' }],
     gaps: [
       { note: 'Whether cannabis flower changes how often people have seizures. Our library holds no trial of it, which does not mean that none exists.' },
-      { note: 'Whether CBD helps with other kinds of epilepsy. The one trial we hold tested a single rare kind.' },
+      { note: 'Whether CBD helps with other kinds of epilepsy. The trials we hold tested Dravet syndrome, Lennox-Gastaut syndrome and tuberous sclerosis.' },
+      {
+        text: 'What a trial without the maker would find. GW paid for three of these trials, and its staff were among the authors of the other two.',
+        cites: ['devinsky-2017-dravet', 'devinsky-2018-lennox-gastaut', 'thiele-2018-lennox-gastaut', 'miller-2020-dravet', 'thiele-2021-tuberous-sclerosis'],
+      },
       {
         text: 'What is really in the bottle. Of 84 CBD products bought online, only 26 held what the label said, give or take 10%.',
         cites: ['bonn-miller-2017-cbd-labels'],
@@ -503,13 +533,16 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['geffrey-2015-clobazam-children', 'vanlandingham-2020-cbd-clobazam'],
       },
       {
-        text: 'Children and young adults on CBD had more diarrhoea, vomiting, fever, sleepiness and raised liver enzymes, and more of them left the trial. Its abstract does not say how many.',
-        cites: ['devinsky-2017-dravet'],
+        text: 'In one trial of Lennox-Gastaut syndrome, 14% stopped CBD because of side effects, and 1% stopped placebo.',
+        cites: ['thiele-2018-lennox-gastaut'],
       },
-      { text: 'Pooled trials in epilepsy put the odds of diarrhoea with CBD at 2.25 times those without it.', cites: ['solmi-2023-umbrella'] },
       {
-        text: 'In the liver study, 8 of 151 healthy adults on CBD had enzymes above three times the normal limit, and nobody on placebo did.',
-        cites: ['florian-2025-cbd-liver'],
+        text: 'In tuberous sclerosis, 31% and 56% had diarrhoea at two doses of CBD, against 25% with placebo. Liver values rose in 18.9% on CBD and in nobody on placebo.',
+        cites: ['thiele-2021-tuberous-sclerosis'],
+      },
+      {
+        text: 'In one trial of Dravet syndrome, every child on CBD whose liver values rose also took valproate.',
+        cites: ['miller-2020-dravet'],
       },
     ],
     next: ['other-medicines', 'pain'],
@@ -569,6 +602,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'driving',
     name: 'driving',
+    harmsFirst: true,
     answer: [
       { text: 'THC makes people drive worse for hours.', cites: ['marcotte-2022-driving', 'arkell-2020-driving', 'mccartney-2021-impairment'] },
       {
@@ -635,6 +669,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'heart',
     name: 'the heart',
+    harmsFirst: true,
     answer: [
       {
         text: 'A review from 2025 links cannabis use with more sudden heart trouble, such as heart attacks, more strokes, and about twice the risk of dying from heart disease. One from 2023 found no clear link, but could not rule one out.',
@@ -661,7 +696,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'keyhani-2025-veterans-heart',
-        text: 'These veterans already had heart disease. Over 3.3 years, those who smoked cannabis did not clearly have more heart attacks, strokes or deaths. Only 2% were women.',
+        text: 'Veterans with heart disease who smoked cannabis did not clearly have more heart attacks, strokes or deaths over 3.3 years. Only 2% were women.',
       },
       {
         id: 'teraoka-2024-heart-rhythm',
@@ -716,6 +751,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'pregnancy',
     name: 'pregnancy',
+    harmsFirst: true,
     answer: [
       {
         text: 'The evidence supports avoiding cannabis in pregnancy. That is the conclusion of a large review of pooled studies.',
@@ -738,7 +774,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'It rates the links with small babies (1.61) and low birth weight (1.43) as convincing, and says that the evidence supports avoiding cannabis in pregnancy. Neither figure allows for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant.',
+        text: 'The evidence supports avoiding cannabis in pregnancy, this review concludes. It rates the links with small babies (1.61) and low birth weight (1.43) as convincing. Neither figure allows for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant.',
       },
       {
         id: 'bertrand-2018-breast-milk',
@@ -750,7 +786,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'nidey-2026-breastfed-development',
-        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. The abstract does not say whether their mothers went on using cannabis, so this does not show that cannabis in milk is harmless. The authors see it as support for guidance that using cannabis is no reason against breastfeeding.',
+        text: 'This does not show that cannabis in breast milk is harmless. All of these babies had been exposed before birth, and the abstract does not say whether their mothers went on using cannabis. Among them, developmental delay was not clearly more or less common in those who were breastfed. The authors see it as support for guidance that using cannabis is no reason against breastfeeding.',
       },
     ],
     lab: [],
@@ -761,16 +797,12 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'The evidence supports avoiding cannabis in pregnancy, a review of 101 pooled analyses concludes.',
-        cites: ['solmi-2023-umbrella'],
+        text: 'The odds of death around the time of birth were higher (1.29, from 6 studies), with low certainty.',
+        cites: ['lo-2025-pregnancy'],
       },
       {
         text: 'THC passes into breast milk. The authors who measured it after one smoke advise mothers to be cautious.',
         cites: ['baker-2018-breast-milk'],
-      },
-      {
-        text: 'The odds of death around the time of birth were also higher (1.29, from 6 studies), with low certainty.',
-        cites: ['lo-2025-pregnancy'],
       },
     ],
     next: ['nausea', 'dependence'],
@@ -778,6 +810,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'psychosis',
     name: 'psychosis',
+    harmsFirst: true,
     answer: [
       {
         text: 'Daily use goes with about 3 times the odds of a first psychosis, and daily use of strong cannabis with nearly 5 times.',
@@ -792,7 +825,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'di-forti-2019-psychosis',
-        text: 'People with a first psychosis were compared with people without one. The figures allow for tobacco and other drugs, but not for family history.',
+        text: 'Daily use went with about 3 times the odds of a first psychosis, and daily use of strong cannabis with nearly 5 times. People with a first psychosis were compared with others. The figures allow for tobacco and other drugs, but not for family history.',
       },
       { id: 'petrilli-2022-potency', text: 'Stronger cannabis was linked to more psychosis. Links do not prove cause.' },
       {
@@ -823,6 +856,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'dependence',
     name: 'dependence',
+    harmsFirst: true,
     answer: [
       {
         text: 'About 22% of people who use cannabis meet the criteria for a cannabis use disorder. The estimate is uncertain.',
@@ -858,6 +892,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'teenagers',
     name: 'teenagers',
+    harmsFirst: true,
     answer: [
       {
         text: 'Cannabis use in the teenage years goes with more depression and suicidal thoughts in young adulthood.',
@@ -875,7 +910,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'gobbi-2019-adolescent',
-        text: 'The odds were higher for depression (1.37), suicidal thoughts (1.50) and suicide attempts (3.46). Other causes cannot be ruled out.',
+        text: 'The odds were higher for depression as young adults (1.37), suicidal thoughts (1.50) and suicide attempts (3.46). Other causes cannot be ruled out.',
       },
       {
         id: 'meier-2012-iq',
@@ -1074,6 +1109,7 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     slug: 'other-medicines',
     name: 'other medicines',
+    harmsFirst: true,
     answer: [
       {
         text: 'THC, CBD and cannabis can interact with medicines where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus.',
@@ -1111,7 +1147,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'vanlandingham-2020-cbd-clobazam',
-        text: 'In people with epilepsy who took clobazam, CBD raised the active substance the body makes from it to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
+        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
       },
       {
         id: 'geffrey-2015-clobazam-children',
@@ -1120,6 +1156,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       {
         id: 'morrison-2019-cbd-epilepsy-medicines',
         text: 'In healthy adults, CBD raised the active breakdown product of clobazam 3.4-fold and stiripentol 1.6-fold. Valproate did not change in a way that matters for patients, though case reports name it.',
+      },
+      {
+        id: 'miller-2020-dravet',
+        text: 'Liver values rose in 16 children who took CBD, and all of them also took valproate. The abstract does not say how many children took both without that.',
       },
       {
         id: 'parihar-2022-tamoxifen',

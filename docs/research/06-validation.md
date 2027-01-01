@@ -332,3 +332,25 @@ Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they col
 **How types were decided:** each entry marked observational was held against its PubMed abstract. Sixteen stay observational, because researchers only watched or asked.
 
 **How stakes were found:** the conflict statements PubMed carries for the 153 papers with a PubMed number. PubMed cuts some of them short, and older papers often have none.
+
+## Ninth round: more trials on epilepsy, and harms first
+
+**In short:** no number was wrong. One sentence was: the epilepsy page rested on a single trial and said nobody knows whether CBD helps in other kinds. Changed on 1 January 2027, from PubMed abstracts. No full text was read.
+
+| Added | PubMed | In whom | Fewer seizures with CBD | With placebo |
+|---|---|---|---|---|
+| Devinsky 2018 | 29768152 | 225 people, Lennox-Gastaut syndrome | 41.9% and 37.2% | 17.2% |
+| Thiele 2018 | 29395273 | 171 people, Lennox-Gastaut syndrome | 43.9% | 21.8% |
+| Miller 2020 | 32119035 | 198 children, Dravet syndrome | 48.7% and 45.7% | 26.9% |
+| Thiele 2021 | 33346789 | 224 people, tuberous sclerosis | 48.6% and 47.5% | 26.5% |
+
+Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dravet syndrome, so the figures are not one scale. The published correction to Miller 2020 concerns the name of a collaborator.
+
+| What | Before | Now |
+|---|---|---|
+| AminiLari 2022 | Only 8 percentage points, sleep quality | Also 19 points less disturbed sleep, only in chronic pain that is not from cancer |
+| Lo 2025, pregnancy | Ranges not stored | Four ranges stored and drawn first and largest |
+| Nidey 2026, breastfeeding | The largest shape on the page | Last, and begins with what it does not show |
+| CBD and clobazam | Three bars that looked equally sure | Each bar names its study. The one from 13 children is paler and shows its range, 1.9 to 7.1 times. Morrison 2019 gives no range |
+
+**Left out:** Ben-Menachem 2020 (32350749), a trial of CBD with stiripentol or valproate in patients. It is not on any page yet.

@@ -15,7 +15,7 @@ export const LOOK: Record<string, { arrangement: Arrangement | 'own'; night?: bo
   memory: { arrangement: 'right' },
   driving: { arrangement: 'own', night: true },
   heart: { arrangement: 'own', night: true },
-  pregnancy: { arrangement: 'quiet' },
+  pregnancy: { arrangement: 'own' },
   psychosis: { arrangement: 'own', night: true },
   dependence: { arrangement: 'own' },
   teenagers: { arrangement: 'left' },

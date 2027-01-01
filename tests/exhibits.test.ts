@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { CAPSULE, DIALS, HEART, KNOWN, MISSING, MODEL, ODDS, ROAD, ROAD_TEXT, SEIZURES, SHARES } from '@/components/research/about/exhibits/data'
+import {
+  BIRTH,
+  CAPSULE,
+  FEWER,
+  HEART,
+  KNOWN,
+  MINUTES,
+  MISSING,
+  MODEL,
+  NIGHT,
+  NOTICED,
+  ODDS,
+  ROAD,
+  ROAD_TEXT,
+  SEIZURES,
+  SHARES,
+} from '@/components/research/about/exhibits/data'
 import { EXHIBITS } from '@/components/research/about/exhibits'
 import { LOOK } from '@/components/research/about/look'
 import { papers } from '@/lib/data'
@@ -7,8 +23,12 @@ import { topicPage } from '@/lib/topicPages'
 
 const known = new Map(papers.map((paper) => [paper.id, paper]))
 const entry = (...ids: string[]) =>
-  ids.map((id) => `${known.get(id)!.title} ${known.get(id)!.finding} ${known.get(id)!.limitations}`).join(' ').replace(/(\d),(\d)/g, '$1$2')
-const has = (text: string, number: number | string) => new RegExp(`(?<![\\d.])${String(number).replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(text)
+  ids
+    .map((id) => `${known.get(id)!.title} ${known.get(id)!.finding} ${known.get(id)!.limitations}`)
+    .join(' ')
+    .replace(/(\d),(\d)/g, '$1$2')
+const has = (text: string, number: number | string) =>
+  new RegExp(`(?<![\\d.])${String(number).replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(text)
 const digits = (text: string) => text.match(/\d+(?:\.\d+)?/g) ?? []
 
 describe('every number in a drawing stands in the entry it comes from', () => {
@@ -22,16 +42,25 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     expect(ROAD_TEXT.flatMap(({ text }) => digits(text)).filter((number) => !has(all, number))).toEqual([])
   })
   it('sleep', () => {
-    const wrong = DIALS.flatMap(({ part, text, unit, paperId }) =>
-      [String(part), ...digits(`${text} ${unit.replace('100', '')}`)].filter((number) => !has(entry(paperId), number)).map((number) => `${paperId}: ${number}`),
-    )
-    expect(wrong).toEqual([])
+    const held = [
+      ...NOTICED.map(({ paperId, text }) => ({ paperId, numbers: digits(text) })),
+      { paperId: MINUTES.paperId, numbers: [...MINUTES.rows.map(({ minutes }) => String(minutes)), ...digits(MINUTES.text)] },
+      { paperId: NIGHT.paperId, numbers: [String(NIGHT.points), ...digits(NIGHT.text)] },
+    ]
+    expect(held.flatMap(({ paperId, numbers }) => numbers.filter((number) => !has(entry(paperId), number)))).toEqual([])
   })
-  it('the heart, psychosis and dependence take theirs from `ranges`', () => {
+  it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
       ...HEART.flatMap(({ rows }) => rows),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
+      ...BIRTH.rows.map(({ range }) => ({ paperId: BIRTH.paperId, range })),
+      ...NOTICED,
+      ...KNOWN.flatMap(({ medicines }) =>
+        medicines.flatMap(({ bars = [] }) =>
+          bars.flatMap(({ paperId, range }) => (range === undefined ? [] : { paperId, range })),
+        ),
+      ),
     ]
     expect(used.filter(({ paperId, range }) => !known.get(paperId)?.ranges?.[range])).toEqual([])
     const all = papers.flatMap(({ id, ranges = [] }) => ranges.map((range) => ({ id, ...range })))
@@ -39,38 +68,79 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     // Nothing is held and not shown.
     expect(all.length).toBe(used.length)
   })
+  it('pregnancy names the studies behind each figure', () => {
+    const lo = entry(BIRTH.paperId)
+    const ranges = known.get(BIRTH.paperId)!.ranges!
+    expect(
+      BIRTH.rows.filter(({ range, studies }) => !has(lo, ranges[range]!.value) || !lo.includes(`from ${studies} studies`)),
+    ).toEqual([])
+  })
   it('nausea and epilepsy', () => {
     const trial = entry(CAPSULE.paperId)
-    expect(CAPSULE.rows.flatMap(({ placebo, given }) => [placebo, given]).filter((number) => !trial.includes(`${number}%`))).toEqual([])
+    expect(
+      CAPSULE.rows.flatMap(({ placebo, given }) => [placebo, given]).filter((number) => !trial.includes(`${number}%`)),
+    ).toEqual([])
+    const wrong = FEWER.flatMap(({ paperId, cbd, placebo }) =>
+      [...cbd, placebo].filter((share) => !entry(paperId).includes(`${share}%`)).map((share) => `${paperId}: ${share}`),
+    )
+    expect(wrong).toEqual([])
     const dravet = entry(SEIZURES.paperId)
     expect(SEIZURES.groups.flatMap(({ before, during }) => [before, during]).filter((number) => !has(dravet, number))).toEqual([])
   })
   it('other medicines', () => {
-    const words: Record<string, string> = { five: '5' }
-    const wrong = KNOWN.flatMap(({ medicines }) => medicines).flatMap(({ name, text, times = [], paperIds }) => {
-      const source = entry(...paperIds)
-      // An increase of 500% is 6 times the amount, 43% more is 1.43 times.
-      const from = `${source} ${/500%/.test(source) ? '6' : ''} ${/43%/.test(source) ? '1.43' : ''} ${Object.entries(words).map(([word, number]) => (source.includes(word) ? number : '')).join(' ')}`
-      return [...digits(text), ...times.map(String)].filter((number) => !has(from, number)).map((number) => `${name}: ${number}`)
-    })
+    const words: Record<string, string> = { five: '5', thirteen: '13', twenty: '20', six: '6' }
+    const spell = (source: string) =>
+      Object.entries(words)
+        .map(([word, number]) => (source.toLowerCase().includes(word) ? number : ''))
+        .join(' ')
+    // An increase of 500% is 6 times the amount, 43% more is 1.43 times.
+    const from = (...ids: string[]) => {
+      const source = entry(...ids)
+      return `${source} ${/500%/.test(source) ? '6' : ''} ${/43%/.test(source) ? '1.43' : ''} ${spell(source)}`
+    }
+    const all = KNOWN.flatMap(({ medicines }) => medicines)
+    const wrong = [
+      ...all.flatMap(({ name, text, paperIds }) =>
+        digits(text)
+          .filter((number) => !has(from(...paperIds), number))
+          .map((number) => `${name}: ${number}`),
+      ),
+      // Each bar against its own study, and its range against the same figure.
+      ...all.flatMap(({ name, bars = [], paperIds }) =>
+        bars.flatMap(({ times, who, paperId, range }) => [
+          ...[String(times), ...digits(who)]
+            .filter((number) => !has(from(paperId), number))
+            .map((number) => `${name}, ${paperId}: ${number}`),
+          ...(range !== undefined && known.get(paperId)!.ranges![range]!.value !== times
+            ? [`${name}: range of another figure`]
+            : []),
+          ...(paperIds.includes(paperId) ? [] : [`${name}: ${paperId} is not named`]),
+        ]),
+      ),
+    ]
     expect(wrong).toEqual([])
   })
 })
 
 it('names as missing only medicines that no paper is about, and says so where a search finds it', () => {
-  const held = MISSING.flatMap(({ name, words }) => papers.filter((paper) => words.test(`${paper.title} ${paper.finding} ${paper.plain}`)).map(({ id }) => `${name}: ${id}`))
+  const held = MISSING.flatMap(({ name, words }) =>
+    papers.filter((paper) => words.test(`${paper.title} ${paper.finding} ${paper.plain}`)).map(({ id }) => `${name}: ${id}`),
+  )
   expect(held).toEqual([])
-  const gaps = topicPage('other-medicines')!.gaps.map((line) => ('note' in line ? line.note : line.text)).join(' ')
+  const gaps = topicPage('other-medicines')!
+    .gaps.map((line) => ('note' in line ? line.note : line.text))
+    .join(' ')
   expect(MISSING.filter(({ name }) => !gaps.includes(name)).map(({ name }) => name)).toEqual([])
 })
 
 it('shows only papers that the page itself explains', () => {
   const used: Record<string, string[]> = {
     driving: [...ROAD.map(({ paperId }) => paperId), MODEL.paperId],
-    sleep: DIALS.map(({ paperId }) => paperId),
+    sleep: [...NOTICED, MINUTES, NIGHT].map(({ paperId }) => paperId),
+    pregnancy: [BIRTH.paperId],
     heart: HEART.flatMap(({ rows }) => rows.map(({ paperId }) => paperId)),
     nausea: [CAPSULE.paperId],
-    epilepsy: [SEIZURES.paperId],
+    epilepsy: [SEIZURES, ...FEWER].map(({ paperId }) => paperId),
     psychosis: [ODDS.paperId],
     dependence: [SHARES.paperId],
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
@@ -80,5 +150,10 @@ it('shows only papers that the page itself explains', () => {
     expect([slug, ids.filter((id) => !people.includes(id))]).toEqual([slug, []])
   }
   expect(Object.keys(EXHIBITS).sort()).toEqual(Object.keys(used).sort())
-  expect(Object.entries(LOOK).filter(([, { arrangement }]) => arrangement === 'own').map(([slug]) => slug).sort()).toEqual(Object.keys(used).sort())
+  expect(
+    Object.entries(LOOK)
+      .filter(([, { arrangement }]) => arrangement === 'own')
+      .map(([slug]) => slug)
+      .sort(),
+  ).toEqual(Object.keys(used).sort())
 })

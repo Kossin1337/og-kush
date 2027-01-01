@@ -32,13 +32,13 @@ describe('what the search promises', () => {
   it('quotes only words that were found', () => {
     for (const query of ASKED) {
       const { count, words } = papersIn(searchSite(index, query), query)
-      if (count > 0 && words !== 'sclerosis') expect(query.toLowerCase()).toContain(words.split(' ')[0])
+      if (count > 0 && words !== 'multiple sclerosis') expect(query.toLowerCase()).toContain(words.split(' ')[0])
     }
   })
   it('knows MS from the lab method', () => {
     const review = papers.find(({ id }) => id === 'filippini-2022-cochrane-ms')!
     expect(searchSite(index, 'my mum has MS').map(({ title }) => title)).toEqual([expect.stringContaining('multiple sclerosis')])
-    expect(papersIn(searchSite(index, 'my mum has MS'), 'my mum has MS')).toEqual({ count: 1, words: 'sclerosis' })
+    expect(papersIn(searchSite(index, 'my mum has MS'), 'my mum has MS')).toEqual({ count: 1, words: 'multiple sclerosis' })
     expect(library.filter(readSearch('ms', questions, names).matches).map(({ id }) => id)).toEqual([review.id])
     expect(searchSite(index, 'GC-MS').length).toBeGreaterThan(0)
   })

@@ -91,17 +91,15 @@
     --deep-head: #ffb3c4;
   }
 
+  // Warm paper first, then the harms in the dark.
   &[data-topic='pregnancy'] {
     --day: #fdf1e7;
     --day-ink: #4d1804;
     --seed-above: #4d1804;
     --day-cite: #fbd9c4;
-    --deep: #fdf1e7;
-    --deep-ink: #4d1804;
-    --deep-head: #4d1804;
-    --seed-plain: #4d1804;
-    --seed-effect: #1d7a2b;
-    --seed-safety: #c4410f;
+    --deep: #33100a;
+    --deep-ink: #fdf1e7;
+    --deep-head: #ffc3a3;
   }
 
   &[data-topic='psychosis'] {
@@ -287,135 +285,158 @@
   }
 }
 
-/* Every paper, on paper. */
+/* Every paper, one to a row. The ground says what was found, so its height shows how often. */
 .page .papers {
-  --seed-effect: #1d7a2b;
-  --seed-terpene: #6534c9;
-  --seed-safety: #b83a0c;
+  --seed-effect: #17691f;
+  --seed-terpene: #5423b8;
+  --seed-safety: #a8330a;
   --ring: #{$leaf};
+  --cite: #{$trichome};
 
+  padding: 0;
+  background: $trichome;
   color: $leaf;
 
-  > h2 {
-    margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+  > h2,
+  .lead {
+    margin: 0;
+    padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) clamp(1.75rem, 3.5vw, 3rem);
   }
 
   .lead {
-    max-width: 30em;
-    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    max-width: calc(32em + 2 * var(--gutter));
     color: var(--seed-terpene);
-    font-size: clamp(1.3rem, 2vw, 1.9rem);
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
     font-weight: 650;
-    line-height: 1.3;
-  }
-
-  section {
-    display: grid;
-    gap: 1.75rem clamp(2rem, 4vw, 4rem);
-    padding: clamp(2rem, 4vw, 3.5rem) 0;
-
-    @include from($bp-lg) {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    }
-  }
-
-  h3 {
-    display: grid;
-    gap: 1rem;
-    align-self: start;
-    margin: 0;
-    font-size: clamp(1.9rem, 3.1vw, 3rem);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    text-wrap: balance;
-
-    @include from($bp-lg) {
-      position: sticky;
-      top: calc(var(--header-room) + 1.5rem);
-    }
-  }
-
-  [data-result='safety'] h3 svg,
-  .verdict[data-result='safety'] {
-    color: var(--seed-safety);
-  }
-
-  [data-result='effect'] h3 svg,
-  .verdict[data-result='effect'] {
-    color: var(--seed-effect);
-  }
-
-  [data-side='terpene'] :is(h3 svg, .verdict) {
-    color: var(--seed-terpene);
-  }
-
-  ul {
-    display: grid;
-    gap: clamp(2rem, 3.5vw, 3.25rem) clamp(2rem, 4vw, 4rem);
-    align-items: start;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    @include from($bp-lg) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  // One paper alone speaks up.
-  [data-few] ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  h4 {
-    margin: 0 0 0.35rem;
-    font-family: var(--font-display), serif;
-    font-weight: 900;
-    font-variation-settings: 'SOFT' 100;
-    font-variant-numeric: lining-nums;
-    font-size: clamp(1.4rem, 1.9vw, 1.8rem);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .verdict {
-    margin-bottom: 0.4rem;
-    font-size: 1.1rem;
-  }
-
-  .finding {
-    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
-  }
-
-  [data-few] .finding {
-    font-size: clamp(1.25rem, 2vw, 1.9rem);
     line-height: 1.3;
   }
 }
 
-/* A quiet page is read, not flown over. */
-.page[data-arrange='quiet'] {
-  .study,
-  .aside {
-    min-height: 0;
-    padding: clamp(1.75rem, 3.5vw, 3rem) 0;
+.band {
+  padding: clamp(2.25rem, 4vw, 3.75rem) var(--gutter);
+  background: #e9f5df;
+
+  &[data-result='safety'] {
+    background: #ffd8c2;
   }
 
-  .study h3 {
-    font-size: clamp(1.9rem, 3vw, 2.75rem);
+  &[data-result='effect'] {
+    background: #bff29a;
   }
 
-  .finding {
-    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+  &[data-result='mixed'] {
+    background: #f3efc4;
   }
 
-  .people {
-    padding-bottom: clamp(3rem, 6vw, 6rem);
+  &[data-side='terpene'] {
+    background: #e3d8ff;
   }
 
-  h1 span {
-    font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1.4) * 1.95), 9rem);
+  &[data-side='terpene'] + & {
+    background: #d5c6ff;
   }
+
+  h3 {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+    font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+
+    svg {
+      flex: none;
+    }
+  }
+
+  &[data-result='safety'] :is(h3 svg, .verdict) {
+    color: var(--seed-safety);
+  }
+
+  &[data-result='effect'] :is(h3 svg, .verdict) {
+    color: var(--seed-effect);
+  }
+
+  &[data-side='terpene'] :is(h3 svg, .verdict) {
+    color: var(--seed-terpene);
+  }
+
+  > ul {
+    display: grid;
+    gap: clamp(2.25rem, 3.5vw, 3.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul > li {
+    display: grid;
+    gap: 0.75rem clamp(2rem, 4vw, 4.5rem);
+
+    @include from($bp-md) {
+      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    }
+
+    @include from($bp-lg) {
+      grid-template-rows: auto;
+      grid-template-columns: minmax(0, 13fr) minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    > div:first-child {
+      @include from($bp-md) {
+        grid-row: span 2;
+      }
+
+      @include from($bp-lg) {
+        grid-row: auto;
+      }
+    }
+  }
+
+  p {
+    max-width: 40em;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+}
+
+.page .found {
+  max-width: 26em;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+
+.page .whom {
+  max-width: 24em;
+  font-weight: 550;
+  line-height: 1.3;
+
+  b {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+}
+
+.page[data-arrange='quiet'] h1 span {
+  font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1.4) * 1.95), 9rem);
 }
 
 /* People, on the deep ground */
@@ -424,17 +445,14 @@
   --ring: var(--deep-head);
 }
 
-/* Only a study whose people we can draw gets a screen for itself. */
-.intro,
-.aside,
-.same,
-.study {
+.intro {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2.5rem 0;
+  padding: 2.5rem 0 4rem;
 
   @include from($bp-lg) {
+    min-height: 78svh;
     padding: 4rem 0;
   }
 
@@ -452,84 +470,12 @@
   }
 }
 
-.intro,
-.study:not([data-sheets]) {
-  min-height: 56svh;
-
-  @include from($bp-lg) {
-    min-height: 78svh;
-  }
-}
-
-.same {
-  h3 {
-    max-width: 11em;
-    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-    font-size: clamp(2.1rem, 4vw, 3.9rem);
-    letter-spacing: -0.03em;
-    line-height: 0.98;
-  }
-
-  ul {
-    display: grid;
-    gap: clamp(2rem, 3vw, 2.75rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  h4 {
-    margin: 0 0 0.35rem;
-    font-family: var(--font-display), serif;
-    font-size: clamp(1.5rem, 2vw, 1.9rem);
-    font-weight: 900;
-    font-variation-settings: 'SOFT' 100;
-    font-variant-numeric: lining-nums;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .page & .verdict {
-    margin-bottom: 0.4rem;
-    font-size: 1.1rem;
-  }
-
-  .finding {
-    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
-  }
-
-  .page & .source {
-    margin-top: 0.15rem;
-
-    details {
-      flex: 0 1 auto;
-
-      &[open] {
-        flex-basis: 100%;
-      }
-    }
-  }
-}
-
-.aside h2 {
-  max-width: 11em;
-  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
-}
-
-.study h3 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.5rem, 5.2vw, 5rem);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-}
-
 .page .verdict {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.9rem;
-  font-size: 1.25rem;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.25;
 
@@ -538,73 +484,39 @@
   }
 }
 
-.page .people .side[data-side='terpene'] {
-  --seed-effect: var(--seed-terpene);
-
-  h2,
-  .tally h3,
-  .verdict {
-    color: var(--seed-terpene);
-  }
-}
-
-.page .people .verdict[data-result='effect'],
 .tally li[data-result='effect'] svg {
   color: var(--seed-effect);
 }
 
-.page .people .verdict[data-result='safety'],
 .tally li[data-result='safety'] svg {
   color: var(--seed-safety);
 }
 
-.page .given {
-  margin: 0.9rem 0 0;
-  font-weight: 600;
-}
-
-.page .finding {
-  max-width: 30em;
-  margin: 0;
-  font-size: clamp(1.2rem, 1.7vw, 1.9rem);
-  font-weight: 500;
-  line-height: 1.38;
-  text-wrap: pretty;
-}
-
+/* How sure: what kind of study, how we checked it, who has a stake. */
 .page .source {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 1rem;
-  max-width: 36em;
-  margin: 0.75rem 0 0;
   font-size: 1rem;
 
-  a {
+  p {
+    max-width: 30em;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  > a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     font-weight: 650;
   }
 
-  span {
-    line-height: 1.4;
+  p a {
+    display: inline;
+    padding: 0.7rem 0;
   }
 
-  > p {
-    flex: 1 1 100%;
-    margin: 0.25rem 0;
-    line-height: 1.45;
-
-    a {
-      display: inline;
-      padding: 0.7rem 0;
-    }
-  }
-
-  details {
-    flex: 1 1 100%;
+  p + p {
+    margin-top: 0.4rem;
   }
 
   summary {
@@ -620,13 +532,6 @@
     &::-webkit-details-marker {
       display: none;
     }
-  }
-
-  details p {
-    max-width: 34em;
-    margin: 0 0 0.5rem;
-    font-size: 1.0625rem;
-    line-height: 1.45;
   }
 }
 
@@ -677,38 +582,42 @@
   }
 }
 
-/* Animals and cells, calm */
+/* Animals and cells, smaller than people */
 
-.lab {
-  .lead {
-    max-width: 30em;
-    margin: 0 0 clamp(3rem, 6vw, 5.5rem);
-    font-size: clamp(1.2rem, 1.7vw, 1.6rem);
-    line-height: 1.38;
-  }
+.page .lab {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: $trichome;
+  color: $leaf;
 
   h2 {
-    max-width: 14em;
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+  }
+
+  .lead {
+    max-width: 34em;
+    margin: 0 0 clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.4;
   }
 
   section + section {
-    margin-top: clamp(4rem, 7vw, 7rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   h3 {
-    margin: 0 0 clamp(2rem, 4vw, 3.5rem);
-    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
     letter-spacing: -0.02em;
   }
 
-  [data-side='terpene'] h3,
-  [data-side='terpene'] li > svg {
-    color: #6534c9;
+  [data-side='terpene'] :is(h3, li > svg) {
+    color: #5423b8;
   }
 
   ul {
     display: grid;
-    gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
+    gap: 2.25rem clamp(2rem, 5vw, 6rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -721,88 +630,94 @@
   li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(1rem, 2.5vw, 2rem);
+    gap: 0.25rem 1.25rem;
     align-items: start;
 
     > svg {
-      width: clamp(3.25rem, 6vw, 5.5rem);
+      grid-row: span 2;
+      width: 3rem;
       height: auto;
       color: #0f7a22;
     }
+
+    p {
+      margin: 0;
+      line-height: 1.45;
+    }
   }
 
-  .finding {
-    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  .found {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  }
+
+  .source {
+    grid-column: 2;
   }
 }
 
-/* Empty flower heads */
+/* What is missing, as large as what is known */
 
-.gaps {
+.page .gaps {
   --ring: var(--day-ink);
+  --cite: var(--day-cite);
 
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
   background: var(--day);
   color: var(--day-ink);
 
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
   h2 {
-    max-width: 12em;
-    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+    margin: 0;
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
   }
 
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+    display: grid;
+    gap: 1.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
-
-    @include from($bp-lg) {
-      justify-content: space-evenly;
-    }
   }
 
+  // An empty place for each.
   li {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: min(100%, 27rem);
-    aspect-ratio: 1;
-    container-type: inline-size;
-    text-align: center;
+    padding-left: 2.9rem;
 
-    @include from($bp-lg) {
-      width: calc((100% - 2rem) / 3);
-
-      &:nth-child(2) {
-        margin-top: 5rem;
-      }
+    &::before {
+      position: absolute;
+      top: 0.05em;
+      left: 0;
+      width: 1.9rem;
+      height: 1.9rem;
+      border: 3px dashed;
+      border-radius: 50%;
+      content: '';
     }
   }
 
-  li > svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  p {
+    max-width: 34em;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
   }
 
-  li p {
-    position: relative;
-    width: 62%;
-    margin: 0;
-    // Long texts are set smaller, so that no line reaches the seeds.
-    font-size: clamp(0.9375rem, calc(var(--size) * 1cqi), 1.5rem);
-    font-weight: 600;
-    line-height: 1.25;
-    text-wrap: balance;
-    --cite: var(--day-cite);
+  .found {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
   }
 
   .none {
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    font-size: 1.15rem;
+    @include from($bp-lg) {
+      grid-column: 2;
+    }
   }
 }
 

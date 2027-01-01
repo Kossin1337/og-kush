@@ -1800,6 +1800,98 @@
     "outcomes": []
   },
   {
+    "id": "devinsky-2018-lennox-gastaut",
+    "title": "Effect of Cannabidiol on Drop Seizures in the Lennox-Gastaut Syndrome",
+    "authors": "Devinsky O, Patel AD, Cross JH, Villanueva V, Wirrell EC, Privitera M, Greenwood SM, Roberts C, Checketts D, VanLandingham KE, Zuberi SM, GWPCARE3 Study Group",
+    "year": 2018,
+    "journal": "New England Journal of Medicine",
+    "doi": "10.1056/NEJMoa1714631",
+    "pmid": "29768152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29768152/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 225 children and adults with Lennox-Gastaut syndrome, a severe epilepsy, purified CBD added to their other medicines cut drop seizures by a median of 41.9% (20 mg/kg/day) and 37.2% (10 mg/kg/day). With placebo they fell by 17.2%. Before the trial the median was 85 drop seizures in 28 days.",
+    "limitations": "One severe epilepsy and a prescription-grade medicine, for 14 weeks. Sleepiness, less appetite and diarrhoea were the most common side effects, more often at the higher dose. The abstract does not say how common. 7 people on CBD left the trial because of side effects, and 14 (9%) had raised liver values. It does not say how many did with placebo.",
+    "interests": "The maker of the medicine, GW Pharmaceuticals, paid for the trial.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "plain": "Purified CBD cut drop seizures more than placebo in people with Lennox-Gastaut syndrome, a severe epilepsy.",
+    "outcomes": []
+  },
+  {
+    "id": "thiele-2018-lennox-gastaut",
+    "title": "Cannabidiol in patients with seizures associated with Lennox-Gastaut syndrome (GWPCARE4): a randomised, double-blind, placebo-controlled phase 3 trial",
+    "authors": "Thiele EA, Marsh ED, French JA, Mazurkiewicz-Beldzinska M, Benbadis SR, Joshi C, Lyons PD, Taylor A, Roberts C, Sommerville K, GWPCARE4 Study Group",
+    "year": 2018,
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(18)30136-3",
+    "pmid": "29395273",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29395273/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 171 people aged 2 to 55 with Lennox-Gastaut syndrome, a rare and severe epilepsy, purified CBD added to their other medicines cut drop seizures by a median of 43.9%, against 21.8% with placebo. The estimated difference was 17.21 percentage points (range 4.09 to 30.32).",
+    "limitations": "One rare epilepsy and a prescription-grade medicine at a high dose (20 mg/kg/day), for 14 weeks. Side effects came up in 86% with CBD and 69% with placebo, most often diarrhoea, sleepiness, fever, less appetite and vomiting. 14% stopped CBD because of them (12 of 86), and 1% stopped placebo (1 of 85). One person on CBD died, which was judged unrelated to it.",
+    "interests": "The maker of the medicine, GW Pharmaceuticals, paid for the trial.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "plain": "In a second trial, purified CBD cut drop seizures more than placebo in people with Lennox-Gastaut syndrome.",
+    "outcomes": []
+  },
+  {
+    "id": "miller-2020-dravet",
+    "title": "Dose-Ranging Effect of Adjunctive Oral Cannabidiol vs Placebo on Convulsive Seizure Frequency in Dravet Syndrome: A Randomized Clinical Trial",
+    "authors": "Miller I, Scheffer IE, Gunning B, Sanchez-Carpintero R, Gil-Nagel A, Perry MS, Saneto RP, Checketts D, Dunayevich E, Knappertz V, GWPCARE2 Study Group",
+    "year": 2020,
+    "journal": "JAMA Neurology",
+    "doi": "10.1001/jamaneurol.2020.0073",
+    "pmid": "32119035",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32119035/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 198 children aged 2 to 18 with Dravet syndrome, purified CBD added to their other medicines cut convulsive seizures by 48.7% (10 mg/kg/day) and 45.7% (20 mg/kg/day), against 26.9% with placebo. Liver values rose in 16 children on CBD, 3 at the lower dose and 13 at the higher one. All of them also took valproate.",
+    "limitations": "One epilepsy and a prescription-grade medicine, for 14 weeks. Less appetite, diarrhoea, sleepiness, fever and tiredness were the most common side effects. The abstract does not say how common, or whether liver values rose with placebo. 5 children at the higher dose stopped because of side effects.",
+    "interests": "Three of its authors worked at GW Research and Greenwich Biosciences. GW makes the medicine. The abstract does not say who paid for the trial.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "plain": "Purified CBD cut convulsive seizures more than placebo in children with Dravet syndrome, and the lower dose did as well as the higher one.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "valproate and the liver",
+        "participants": 198
+      }
+    ],
+    "checkNote": "In 2020 the journal corrected the name of a collaborator. That does not touch the results."
+  },
+  {
+    "id": "thiele-2021-tuberous-sclerosis",
+    "title": "Add-on Cannabidiol Treatment for Drug-Resistant Seizures in Tuberous Sclerosis Complex: A Placebo-Controlled Randomized Clinical Trial",
+    "authors": "Thiele EA, Bebin EM, Bhathal H, Jansen FE, Kotulska K, Lawson JA, O'Callaghan FJ, Wong M, Sahebkar F, Checketts D, Knappertz V, GWPCARE6 Study Group",
+    "year": 2021,
+    "journal": "JAMA Neurology",
+    "doi": "10.1001/jamaneurol.2020.4607",
+    "pmid": "33346789",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33346789/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 224 people aged 1 to 56 with tuberous sclerosis and epilepsy that other medicines had not stopped, purified CBD cut seizures by 48.6% (25 mg/kg/day) and 47.5% (50 mg/kg/day), against 26.5% with placebo.",
+    "limitations": "One condition and a prescription-grade medicine at high doses, for 16 weeks. 201 of the 224 finished. Diarrhoea came up in 31% and 56% with CBD, against 25% with placebo, and sleepiness in 13% and 26%, against 9%. 18 people stopped CBD because of side effects, and 2 stopped placebo. Liver values rose in 28 people on CBD (18.9%) and in nobody on placebo.",
+    "interests": "Three of its authors worked at GW Research and Greenwich Biosciences. GW makes the medicine. The abstract does not say who paid for the trial.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "plain": "Purified CBD cut seizures more than placebo in people with epilepsy from tuberous sclerosis.",
+    "outcomes": []
+  },
+  {
     "id": "aminilari-2022-sleep",
     "title": "Medical cannabis and cannabinoids for impaired sleep: a systematic review and meta-analysis of randomized clinical trials",
     "authors": "AminiLari M, Wang L, Neumark S, Adli T, Couban RJ, Giangregorio A, Carney CE, Busse JW",
@@ -1811,8 +1903,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "In people living with chronic pain, medical cannabis and cannabinoids may improve sleep, but the benefit is likely small. Against placebo, 8 percentage points more people slept noticeably better. The review covers 39 trials with 5,100 patients in all, and 33 of those trials were in people with chronic pain, from cancer or another cause. In trials of 3 months or longer, dizziness was 29 percentage points more common than with placebo. Sleepiness, dry mouth, tiredness and nausea were 6 to 10 points more common.",
-    "limitations": "The abstract does not say how many people the result on sleep quality rests on. In all but one trial the medicine was taken by mouth. The range for dizziness runs from 16 to 50 points. Not evidence that a particular strain helps sleep, or that cannabis helps people who sleep badly without pain.",
+    "finding": "In people living with chronic pain, medical cannabis and cannabinoids may improve sleep, but the benefit is likely small. Against placebo, 8 percentage points more people slept noticeably better. In chronic pain that was not from cancer, 19 points more had noticeably less disturbed sleep. In cancer pain that gain was very small. The review covers 39 trials with 5,100 patients in all, and 33 of those trials were in people with chronic pain, from cancer or another cause. In trials of 3 months or longer, dizziness was 29 percentage points more common than with placebo. Sleepiness, dry mouth, tiredness and nausea were 6 to 10 points more common.",
+    "limitations": "The abstract does not say how many people the result on sleep quality rests on. In all but one trial the medicine was taken by mouth. The ranges run from 3 to 12 points for sleeping better, from 11 to 28 for less disturbed sleep and from 16 to 50 for dizziness. Not evidence that a particular strain helps sleep, or that cannabis helps people who sleep badly without pain.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
@@ -1830,7 +1922,30 @@
         "effectSize": "small"
       }
     ],
-    "effectSize": "small"
+    "effectSize": "small",
+    "ranges": [
+      {
+        "of": "sleeping noticeably better, with chronic pain",
+        "unit": "percent",
+        "value": 8,
+        "low": 3,
+        "high": 12
+      },
+      {
+        "of": "noticeably less disturbed sleep, with chronic pain that is not from cancer",
+        "unit": "percent",
+        "value": 19,
+        "low": 11,
+        "high": 28
+      },
+      {
+        "of": "dizziness, in trials of 3 months or longer",
+        "unit": "percent",
+        "value": 29,
+        "low": 16,
+        "high": 50
+      }
+    ]
   },
   {
     "id": "wilson-2026-mental-health",
@@ -2438,6 +2553,36 @@
         "participants": null,
         "studies": 20,
         "certainty": "moderate"
+      }
+    ],
+    "ranges": [
+      {
+        "of": "low birth weight",
+        "unit": "times",
+        "value": 1.75,
+        "low": 1.41,
+        "high": 2.18
+      },
+      {
+        "of": "small for the week of birth",
+        "unit": "times",
+        "value": 1.57,
+        "low": 1.36,
+        "high": 1.81
+      },
+      {
+        "of": "preterm birth",
+        "unit": "times",
+        "value": 1.52,
+        "low": 1.26,
+        "high": 1.83
+      },
+      {
+        "of": "death around the time of birth",
+        "unit": "times",
+        "value": 1.29,
+        "low": 1.07,
+        "high": 1.55
       }
     ]
   },
@@ -3752,6 +3897,16 @@
         "about": "citalopram",
         "participants": 20
       }
+    ],
+    "ranges": [
+      {
+        "of": "citalopram",
+        "unit": "times",
+        "value": 1.43,
+        "low": 1.34,
+        "high": 1.52,
+        "level": 90
+      }
     ]
   },
   {
@@ -3898,7 +4053,7 @@
     "evidenceLevel": "uncontrolled",
     "terpenes": [],
     "finding": "SAFETY. In 13 children with epilepsy who took clobazam, adding CBD raised clobazam in the blood by about 60% and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.",
-    "limitations": "Thirteen children and no comparison group, so it cannot show why nine of them had less than half as many seizures. The ranges are wide. Doctors lowered clobazam for 10 of them during the study. The authors say that levels must be monitored.",
+    "limitations": "Thirteen children and no comparison group, so it cannot show why nine of them had less than half as many seizures. The figures differ widely between the children: after 4 weeks the range for the breakdown product ran from 90% to 610% more. Doctors lowered clobazam for 10 of them during the study. The authors say that levels must be monitored.",
     "verification": "abstract",
     "topics": [
       "safety",
@@ -3918,6 +4073,15 @@
         "about": "clobazam",
         "participants": 13
       }
+    ],
+    "ranges": [
+      {
+        "of": "the active breakdown product of clobazam",
+        "unit": "times",
+        "value": 6,
+        "low": 1.9,
+        "high": 7.1
+      }
     ]
   },
   {
@@ -3932,7 +4096,7 @@
     "evidenceLevel": "rct",
     "terpenes": [],
     "finding": "SAFETY. In 20 people with epilepsy who took clobazam, CBD hardly changed clobazam itself, but raised the active substance the body makes from it to 2.6 times the amount. Placebo changed neither.",
-    "limitations": "Twenty people. It measured blood levels first of all, not whether seizures or sleepiness changed. One person had a cluster of seizures and stopped CBD, and one left because of side effects.",
+    "limitations": "Twenty people, and a range from 2.0 to 3.6 times. It measured blood levels first of all, not whether seizures or sleepiness changed. One person had a cluster of seizures and stopped CBD, and one left because of side effects.",
     "interests": "The maker of the CBD medicine sponsored the trial. Four authors worked for it, and three of them own share options.",
     "verification": "abstract",
     "topics": [
@@ -3952,6 +4116,16 @@
         "result": "safety",
         "about": "clobazam",
         "participants": 20
+      }
+    ],
+    "ranges": [
+      {
+        "of": "the active breakdown product of clobazam",
+        "unit": "times",
+        "value": 2.6,
+        "low": 2.0,
+        "high": 3.6,
+        "level": 90
       }
     ]
   },
