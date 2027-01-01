@@ -62,7 +62,7 @@ export interface Frame {
   /** From 0 to 1 for each strain that stands on the planet, and for each link between two of them. */
   grown: ArrayLike<number>
   linked: ArrayLike<number>
-  crosses: { id: string; t: number; alpha: number; meet: Meet; coda: number }[]
+  crosses: { id: string; t: number; alpha: number; meet: Meet }[]
   pins: Pin[]
   /** What the words cover. Labels keep out. */
   words: Rect[]
@@ -246,16 +246,16 @@ export function createPainter({ planted, links }: GlobeData, crosses: Record<str
     }
     ctx.globalAlpha = 1
 
-    for (const { id, t, alpha, meet, coda } of shown) {
+    for (const { id, t, alpha, meet } of shown) {
       if (alpha <= 0.01) continue
       const cross = crosses[id]!
       ctx.save()
       ctx.globalAlpha = alpha
-      drawCross(ctx, cross, t, alpha, meet, coda)
+      drawCross(ctx, cross, t, alpha, meet)
       ctx.restore()
     }
 
-    function drawCross(ctx: Ctx, cross: Cross, t: number, alpha: number, meet: Meet, coda: number) {
+    function drawCross(ctx: Ctx, cross: Cross, t: number, alpha: number, meet: Meet) {
       const { parents } = cross
       const fly = MOMENTS.fly
       const turned = span(t, ...MOMENTS.turn)
@@ -422,24 +422,6 @@ export function createPainter({ planted, links }: GlobeData, crosses: Record<str
           ctx.arc(childFoot.x, childFoot.y, Math.max(5, 8 * unit), 0, Math.PI * 2)
           ctx.fill()
           ctx.stroke()
-        }
-      }
-      // The finale: the bloom throws its petals over the planet.
-      if (coda > 0 && coda < 1) {
-        const colours = [GLOW, PAPER, '#32cd32', INK, ...parents.flatMap(({ lead }) => (lead ? [terpeneColor(lead)] : []))]
-        const q = easeOut(coda)
-        for (let k = 0; k < 130; k++) {
-          const seed = (k * 0.7548777) % 1
-          const at = k * 2.39996
-          const out = meet.size * (0.42 + q * (0.12 + seed * 0.85))
-          const spot = { x: meet.x + Math.cos(at) * out * 1.25, y: meet.y + Math.sin(at) * out + coda * coda * h * 0.22 }
-          const long = (10 + ((k * 7) % 12)) * Math.max(0.7, unit)
-          if (words.some((box) => spot.x > box.x - 12 && spot.x < box.x + box.width + 12 && spot.y > box.y - 12 && spot.y < box.y + box.height + 12)) continue
-          ctx.globalAlpha = alpha * Math.min(1, coda * 12) * (1 - coda ** 4)
-          ctx.fillStyle = colours[k % colours.length]!
-          ctx.beginPath()
-          ctx.ellipse(spot.x, spot.y, long, long * 0.42, at + coda * (4 + seed * 5), 0, Math.PI * 2)
-          ctx.fill()
         }
       }
       ctx.globalAlpha = alpha

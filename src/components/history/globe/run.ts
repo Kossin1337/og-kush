@@ -192,7 +192,7 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
           const meet = meetOf(one, size, words[i]!)!
           // It goes with the planet when the reader scrolls on.
           const drift = (position - i) * height * -0.5
-          shownCrosses.push({ id: one.child, t: clocks[i]!, alpha, meet: { ...meet, y: meet.y + drift }, coda: i === current ? coda : 0 })
+          shownCrosses.push({ id: one.child, t: clocks[i]!, alpha, meet: { ...meet, y: meet.y + drift } })
         }
       } else if (one.kind === 'era') {
         planting[i] = toward(planting[i]!, away < 0.15, 0.8)

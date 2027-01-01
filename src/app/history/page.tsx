@@ -25,7 +25,6 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
   const { strain } = await searchParams
   if (typeof strain === 'string') redirect(strainHref(strain))
 
-  const entries = <Entries lineage={slim} located={points.length} />
   return (
     <>
       <GlobeStory eras={eras} globe={globe} crosses={crosses}>
@@ -34,7 +33,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
         </h1>
         <div>
           <p data-measure="">Each bloom stands where sources say a strain began. Scroll to watch them travel, meet and cross.</p>
-          {entries}
+          <Entries lineage={slim} located={points.length} />
         </div>
       </GlobeStory>
 
@@ -50,13 +49,15 @@ export default async function HistoryPage({ searchParams }: { searchParams: Stra
             </li>
           ))}
         </ul>
-        {entries}
         <div className={styles.fine}>
           <p className={styles.count}>
             For {claims.all.opened} of the {claims.all.total} events, origin stories and family links told here, we opened a source
             and read it. The others are marked. On the globe, a seed without a bloom is a strain we have no terpene data for.
           </p>
           <Meaning of="events" />
+          <p>
+            <Link href="/history/map">See the strains on a map</Link>
+          </p>
           <p>
             <Link href="/history/text">Read every strain’s history as text</Link>
           </p>

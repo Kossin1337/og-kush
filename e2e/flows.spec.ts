@@ -167,3 +167,67 @@ test('the focus ring is light on dark pages and dark on light ones', async ({ pa
     await expect(page.locator(':focus')).toHaveCSS('outline-color', ring)
   }
 })
+
+test('the strain map: the magnifier opens the search with the cursor in it', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'on a large window the field is always there')
+  await page.goto('/history/map')
+  const finder = page.getByRole('button', { name: 'Find a strain' })
+  const field = page.getByRole('combobox', { name: 'Find a strain' })
+  await expect(async () => {
+    await finder.tap()
+    await expect(field).toBeFocused({ timeout: 500 })
+  }).toPass()
+  // Escape belongs to the field: its list first, then the search itself.
+  await page.keyboard.type('og')
+  await page.keyboard.press('Escape')
+  await expect(field).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(field).toBeHidden()
+  await expect(finder).toBeFocused()
+
+  await finder.tap()
+  await page.keyboard.type('haze')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/history\/map\?strain=haze$/)
+  await expect(page.getByRole('heading', { name: 'Haze', exact: true })).toBeVisible()
+})
+
+test('the strain map: Escape closes a strain from anywhere and takes it out of the address', async ({ page, isMobile }) => {
+  const title = page.getByRole('heading', { name: 'Larry OG', exact: true })
+  // Opened by a link: nothing has the focus yet.
+  await page.goto('/history/map?strain=larry-og')
+  await expect(title).toBeVisible()
+  await expect(async () => {
+    await page.keyboard.press('Escape')
+    await expect(title).toBeHidden({ timeout: 500 })
+  }).toPass()
+  await expect(page).toHaveURL(/\/history\/map$/)
+  await page.goBack()
+  await expect(title).toBeVisible()
+  await expect(page).toHaveURL(/strain=larry-og$/)
+
+  // From inside its card, and from the list of a place back to that list.
+  await page.getByRole('button', { name: 'Close', exact: true }).focus()
+  await page.keyboard.press('Escape')
+  await expect(title).toBeHidden()
+  await page.getByRole('button', { name: /^California and around/ }).click()
+  const list = page.getByRole('heading', { name: 'California and around' })
+  if (isMobile) await page.getByRole('button', { name: /^List of/ }).click()
+  await expect(list).toBeVisible()
+  await page.getByRole('button', { name: /^Larry OG/ }).click()
+  await expect(title).toBeVisible()
+  await expect(page).toHaveURL(/strain=larry-og$/)
+  await page.keyboard.press('Escape')
+  await expect(title).toBeHidden()
+  await expect(page).toHaveURL(/\/history\/map$/)
+  if (isMobile) return
+
+  await expect(list).toBeVisible()
+  // In the search Escape closes only the list of names.
+  await page.getByRole('button', { name: /^Larry OG/ }).click()
+  const field = page.getByRole('combobox', { name: 'Find a strain' })
+  await field.fill('haze')
+  await field.press('Escape')
+  await field.press('Escape')
+  await expect(title).toBeVisible()
+})

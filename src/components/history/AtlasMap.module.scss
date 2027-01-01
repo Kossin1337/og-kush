@@ -224,42 +224,42 @@
   }
 }
 
-/* Shown to those who come to the map by keyboard. */
+/* Shown to those who come to the map by keyboard. It stands on the line of controls, where the map has no names:
+   beside the button that finds on a phone, under that line on a tablet, in the place of the headline on a large window. */
 .keys {
   @extend .unseen;
 
   .map:focus-visible ~ & {
-    top: auto;
-    bottom: 11.5rem;
+    top: 8.1rem;
     left: 0.75rem;
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.9rem;
+    display: grid;
+    align-content: center;
     width: max-content;
-    /* Beside the buttons that zoom. */
-    max-width: calc(100% - 9rem);
+    max-width: calc(100% - 5rem);
     height: auto;
-    padding: 0.6rem 1.25rem;
-    border-radius: 1.5rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 1rem;
+    border-radius: 1.4rem;
     background: $trichome;
     color: $leaf;
     clip-path: none;
     pointer-events: none;
-    line-height: 1.35;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-wrap: balance;
 
-    &[data-family] {
-      bottom: calc(50% + 0.5rem);
-      max-width: calc(100% - 1.5rem);
+    @include from($bp-md) {
+      left: var(--gutter);
+      max-width: calc(100% - 2 * var(--gutter));
+      font-size: 1rem;
     }
 
     @include from($bp-lg) {
-      left: var(--gutter);
-
-      &,
-      &[data-family] {
-        bottom: 6.25rem;
-      }
+      top: 4.85rem;
+      left: calc(var(--gutter) + 24rem);
+      max-width: calc(100% - 2 * var(--gutter) - 42rem);
+      font-size: 0.95rem;
     }
   }
 }

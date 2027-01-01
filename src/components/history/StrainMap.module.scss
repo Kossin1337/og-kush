@@ -58,6 +58,11 @@
       line-height: 1;
       pointer-events: none;
     }
+
+    /* Its place goes to the help for the keyboard. */
+    .atlas:has([role='application']:focus-visible) & {
+      opacity: 0;
+    }
   }
 
   nav a {
@@ -382,6 +387,7 @@
 .links {
   display: flex;
   gap: 0.5rem;
+  max-width: none;
   margin: 0;
   padding: 0.6rem 0.75rem 0.75rem;
   background: $trichome;

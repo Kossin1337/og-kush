@@ -130,7 +130,8 @@ const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], 
 /** What an open place has to itself. Its list stands on the right of a large window, its buttons at the foot of a small one. */
 const roomOf = (size: Size): Box => {
   const { width, height } = size
-  if (width < LARGE) return { x: 10, y: width < PHONE ? 178 : TOP, width: width - 20, height: height - (width < PHONE ? 178 : TOP) - 84 }
+  // Above it stands the button that finds, or the help for the keyboard.
+  if (width < LARGE) return { x: 10, y: 178, width: width - 20, height: height - 178 - 84 }
   return { ...openArea(size, true), x: width * 0.04, width: width - 400 - width * 0.08, y: TOP - 8, height: height - TOP - foot(size) + 14 }
 }
 
@@ -171,7 +172,8 @@ const Plant = memo(function Plant({ node, home, x, y, r, state, on, hidden, fres
         aria-current={state === 'selected' || undefined}
         onPointerEnter={() => onPoint(id)}
         onPointerLeave={() => onPoint(null)}
-        onFocus={() => onPoint(id)}
+        // A press brings the focus too, and it would stay after the finger has gone.
+        onFocus={({ currentTarget }) => currentTarget.matches(':focus-visible') && onPoint(id)}
         onBlur={() => onPoint(null)}
         onClick={(event) => {
           if (!plainClick(event)) return
@@ -412,7 +414,8 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       const node = nodeOf.get(id)!
       const name = shortName(node.name)
       const town = inYears || id === selectedId ? townOf(node) : ''
-      return { ...plant, name, town, must, width: Math.max(textWidth(name, NAME_SIZE * 1.12), textWidth(town, PLACE_SIZE)) + 4, height: NAME_SIZE * 1.15 + (town ? PLACE_SIZE * 1.25 : 0) }
+      // The open strain has a wide ring of its own, and one more while it is pointed at.
+      return { ...plant, r: plant.r + (!inYears && id === selectedId ? 6 : 0), name, town, must, width: Math.max(textWidth(name, NAME_SIZE * 1.12), textWidth(town, PLACE_SIZE)) + 4, height: NAME_SIZE * 1.15 + (town ? PLACE_SIZE * 1.25 : 0) }
     }
     const rest = shown
       .map(({ id }) => id)
@@ -613,6 +616,15 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
                 />
               )
             })}
+            {/* Under the names, so that it covers none of them. */}
+            {hovered && shownNow && (
+              <g className={map.anchor} style={{ '--x': `${hovered.x}px`, '--y': `${hovered.y}px` } as CSSProperties}>
+                <g className={styles.name} data-pointed="">
+                  <circle r={hovered.r * view.k + 5} />
+                  <circle r={hovered.r * view.k + 5} />
+                </g>
+              </g>
+            )}
             {tags.map(({ id, name, town, r, side, box }, i) => {
               const spot = garden.get(id)!
               const x = side === 'start' ? box.x : side === 'end' ? box.x + box.width : box.x + box.width / 2
@@ -635,30 +647,26 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
                 </g>
               )
             })}
-            {hovered && shownNow && (
+            {hovered && shownNow && !tagged.has(shownNow) && (
               <g className={map.anchor} style={{ '--x': `${hovered.x}px`, '--y': `${hovered.y}px` } as CSSProperties}>
                 <g className={styles.name} data-pointed="">
-                  <circle r={hovered.r * view.k + 5} />
-                  <circle r={hovered.r * view.k + 5} />
-                  {!tagged.has(shownNow) && (
-                    <g transform={`translate(0 ${-hovered.r * view.k - 15})`}>
-                      <rect
-                        x={hoverSide === 'middle' ? -hoverWidth / 2 : hoverSide === 'start' ? -10 : 10 - hoverWidth}
-                        y={touched === shownNow ? -38 : -20}
-                        width={hoverWidth}
-                        height={touched === shownNow ? 46 : 28}
-                        rx={14}
-                      />
-                      <text y={touched === shownNow ? -18 : 0} textAnchor={hoverSide}>
-                        {nameOf(shownNow)}
+                  <g transform={`translate(0 ${-hovered.r * view.k - 15})`}>
+                    <rect
+                      x={hoverSide === 'middle' ? -hoverWidth / 2 : hoverSide === 'start' ? -10 : 10 - hoverWidth}
+                      y={touched === shownNow ? -38 : -20}
+                      width={hoverWidth}
+                      height={touched === shownNow ? 46 : 28}
+                      rx={14}
+                    />
+                    <text y={touched === shownNow ? -18 : 0} textAnchor={hoverSide}>
+                      {nameOf(shownNow)}
+                    </text>
+                    {touched === shownNow && (
+                      <text y={0} textAnchor={hoverSide} data-place="">
+                        Tap again to open
                       </text>
-                      {touched === shownNow && (
-                        <text y={0} textAnchor={hoverSide} data-place="">
-                          Tap again to open
-                        </text>
-                      )}
-                    </g>
-                  )}
+                    )}
+                  </g>
                 </g>
               </g>
             )}
@@ -681,15 +689,9 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
           </g>
         </svg>
       </div>
-      <p id="map-keys" className={styles.keys} data-family={inYears ? undefined : ''}>
+      <p id="map-keys" className={styles.keys}>
         <span>
-          <b>Arrow keys</b> go from strain to strain.
-        </span>{' '}
-        <span>
-          <b>Enter</b> opens {pointed ? nameOf(pointed) : 'one'}.
-        </span>{' '}
-        <span>
-          <b>Escape</b> goes back.
+          <b>Arrow keys</b> go from strain to strain. <b>Enter</b> opens {pointed ? nameOf(pointed) : 'one'}. <b>Escape</b> goes back.
         </span>{' '}
         <span className={styles.unseen}>Plus and minus zoom, zero shows the whole world. The same strains stand as text on the text page.</span>
       </p>
