@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import Cite, { getPaper } from '@/components/learn/Cite'
 import TopicCrowd from '@/components/research/about/TopicCrowd'
 import TopicWords from '@/components/research/about/TopicWords'
+import { EXHIBITS } from '@/components/research/about/exhibits'
+import FirstTime from '@/components/research/about/FirstTime'
 import { LOOK } from '@/components/research/about/look'
 import { inOrder, ORDER, type Side, sideOf, SIDES } from '@/components/research/about/world'
 import { bloomRadius, seedAt } from '@/components/research/bloom'
@@ -87,15 +89,23 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
                 : 'One study'
               : size!,
     erratum: paper.unreadErratum,
+    interests: paper.interests,
     note: [
       crowded && 'We draw one sheet, because one seed for each of them would make the other studies too small to see.',
       unknown &&
         verdict.about &&
         `We draw one sheet, because we could not find out how many people the result on ${verdict.about} rests on.${took ? ` The whole paper covers ${size}.` : ''}`,
       unknown && !verdict.about && 'We draw one sheet, because we could not find out how many people took part.',
-      people !== undefined && took && took.count !== people && `These are the people behind the result on ${verdict.about}. The whole paper covers ${size}.`,
-      pooled && `Each sheet is one of the ${pooled} studies behind the result on ${verdict.about}, because our entry does not give the number of people.${took ? ` The whole paper covers ${size}.` : ''}`,
-      people === undefined && !pooled && !unknown && 'Each sheet is a whole study, because our entry does not give the number of people.',
+      people !== undefined &&
+        took &&
+        took.count !== people &&
+        `These are the people behind the result on ${verdict.about}. The whole paper covers ${size}.`,
+      pooled &&
+        `Each sheet is one of the ${pooled} studies behind the result on ${verdict.about}, because our entry does not give the number of people.${took ? ` The whole paper covers ${size}.` : ''}`,
+      people === undefined &&
+        !pooled &&
+        !unknown &&
+        'Each sheet is a whole study, because our entry does not give the number of people.',
       entry.result !== verdict.result &&
         `The paper asked other questions too. Across all of them we file it under “${RESULT_LABEL[entry.result]}”.`,
     ].filter((line) => typeof line === 'string'),
@@ -133,15 +143,15 @@ function Alone({ study }: { study: Read }) {
 function Source({ study }: { study: Read }) {
   return (
     <div className={styles.source}>
+      {study.interests && <p>{study.interests}</p>}
       <Link href={`/research/${study.id}`}>{study.cite}</Link>
       <span>
         {study.type}. {study.checked}.
       </span>
       {study.erratum && (
         <p>
-          The journal has published{' '}
-          <a href={pubmedUrl(study.erratum.pmid)}>a correction to this paper</a> that we could not read. Its title is
-          “{study.erratum.title}”.
+          The journal has published <a href={pubmedUrl(study.erratum.pmid)}>a correction to this paper</a> that we could not read.
+          Its title is “{study.erratum.title}”.
         </p>
       )}
       {study.note.length > 0 && (
@@ -172,14 +182,22 @@ const plural = (count: number, one: string, many: string) => `${word(count)} ${c
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** How many average letters wide a word is, so the longest one fills its column without breaking. */
-const wide = (text: string) => [...text].reduce((sum, letter) => sum + (/[mw]/.test(letter) ? 1.55 : /[ilt]/.test(letter) ? 0.72 : 1), 0)
+const wide = (text: string) =>
+  [...text].reduce((sum, letter) => sum + (/[mw]/.test(letter) ? 1.55 : /[dnp]/.test(letter) ? 1.1 : /[ilt]/.test(letter) ? 0.72 : 1), 0)
 
 /** A flower head whose middle is empty: the seeds that would hold an answer are missing. */
-const EMPTY_FROM = 190
+const EMPTY_FROM = 236
 const EMPTY_TO = 330
+/** How large the words in a ring can be, in percent of its width. A cited paper takes the room of a few words. */
+const ringSize = (line: Line) => {
+  const letters = textOf(line).length + (isCited(line) ? line.cites.length * 22 : 0)
+  return Math.min(5.2, Math.round(620 / Math.sqrt(letters)) / 10).toFixed(1)
+}
 const EMPTY = Array.from({ length: EMPTY_TO - EMPTY_FROM }, (_, index) => seedAt(EMPTY_FROM + index))
 const rim = bloomRadius(EMPTY_TO)
-const EMPTY_PATH = EMPTY.map(([x, y]) => `M${(x - 0.33).toFixed(2)} ${y.toFixed(2)}a.33.33 0 1 0 .66 0a.33.33 0 1 0-.66 0`).join('')
+const EMPTY_PATH = EMPTY.map(([x, y]) => `M${(x - 0.33).toFixed(2)} ${y.toFixed(2)}a.33.33 0 1 0 .66 0a.33.33 0 1 0-.66 0`).join(
+  '',
+)
 
 export default async function TopicRoute({ params }: Props) {
   const page = topicPage((await params).topic)
@@ -205,179 +223,283 @@ export default async function TopicRoute({ params }: Props) {
   const verdictsOf = (studies: Read[]) =>
     [...new Set(studies.map(({ result }) => result))].map((result) => {
       const same = studies.filter((study) => study.result === result)
-      return { result, count: same.length, pale: same.filter((study) => study.faint).length, small: same.filter(({ verdict }) => verdict.effectSize).length }
+      return {
+        result,
+        count: same.length,
+        pale: same.filter((study) => study.faint).length,
+        small: same.filter(({ verdict }) => verdict.effectSize).length,
+      }
     })
 
-  return (
-    <article className={styles.page} data-topic={page.slug} data-arrange={arrangement} {...(night && { 'data-night': '' })}>
-      <TopicCrowd
-        arrangement={arrangement}
-        studies={people.map(({ id, result, count, sheets: asSheets, side, faint: pale }) => ({
-          id,
-          result,
-          count,
-          sheets: asSheets,
-          side,
-          faint: pale,
-        }))}
-        opening={
-          <>
-            <Asked href={topicHref(page.slug)} />
-            <h1 style={{ '--longest': longest } as React.CSSProperties}>
-              What do we know about cannabis and <span>{page.name.length < 11 ? page.name.replace(' ', '\u00a0') : page.name}?</span>
-            </h1>
-            <div className={styles.answer}>
-              {page.answer.map((line) => (
-                <p key={textOf(line)}>
-                  {textOf(line)} {isCited(line) && <Cite ids={line.cites} />}
-                </p>
-              ))}
-            </div>
-            <section className={styles.safety} aria-labelledby="safety">
-              <h2 id="safety">Safety</h2>
-              <ul>
-                {page.safety.map((line) => (
-                  <li key={line.text}>
-                    <ResultMark result="safety" size={22} />
-                    <p>
-                      {line.text} <Cite ids={line.cites} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
+  const opening = (
+    <>
+      <Asked href={topicHref(page.slug)} />
+      <h1 style={{ '--longest': longest } as React.CSSProperties}>
+        What do we know about cannabis and <span>{page.name.length < 11 ? page.name.replace(' ', '\u00a0') : page.name}?</span>
+      </h1>
+      <div className={styles.answer}>
+        {page.answer.map((line) => (
+          <p key={textOf(line)}>
+            {textOf(line)} {isCited(line) && <Cite ids={line.cites} />}
+          </p>
+        ))}
+      </div>
+      <section className={styles.safety} aria-labelledby="safety">
+        <h2 id="safety">Safety</h2>
+        <ul>
+          {page.safety.map((line) => (
+            <li key={line.text}>
+              <ResultMark result="safety" size={22} />
               <p>
-                This page reports studies and is not medical advice. Talk to a doctor or pharmacist before you use cannabis for
-                your health, above all if you take other medicines.
+                {line.text} <Cite ids={line.cites} />
               </p>
-            </section>
-            <ul className={styles.split}>
-              <li data-side="cannabis">
-                {papersOn('cannabis') === 0
-                  ? 'No paper in people on cannabis here'
-                  : `${upper(plural(papersOn('cannabis'), 'paper', 'papers'))} in people on cannabis or cannabinoids`}
-              </li>
-              {papersOn('terpene') > 0 && (
-                <li data-side="terpene">
-                  {upper(plural(papersOn('terpene'), 'paper', 'papers'))} on a terpene, plant oil or mixture, with no cannabis
-                </li>
-              )}
-            </ul>
-          </>
-        }
-      >
-        <section className={styles.people}>
-          {!quiet && (
-            <div className={styles.intro} data-step="all">
-              <h2>{counted.length > 0 ? 'Every seed is one person' : 'Every sheet is one study'}</h2>
-              <p>
-                Our library holds {people.length === 1 ? 'one paper' : `${word(people.length)} papers`} in people on this question.
-                {sheets.length > 0 &&
-                  counted.length > 0 &&
-                  (pooled
-                    ? ' A sheet is a whole study, where we cannot draw the people behind a result.'
-                    : ' A sheet is a whole paper, where we cannot draw the people behind a result.')}
-                {counted.length === 0 && ' Our entries do not say how many people took part.'}
-                {faint && ' Faint means that the authors themselves have little certainty in the result.'}
-              </p>
-              <div className={styles.tallies}>
-                {sides.map(({ side, studies }) => (
-                  <div key={side} className={styles.tally} data-side={side}>
-                    {(mixed || side === 'terpene') && <h3>{SIDE_TITLE[side]}</h3>}
-                    <ul>
-                      {verdictsOf(studies).map(({ result, pale, small, count }) => (
-                        <li key={result} data-result={result}>
-                          <ResultMark result={result} faint={pale === count} size={24} />
-                          <span>
-                            <b>{count}</b> {RESULT_VERB[result][count === 1 ? 0 : 1]}
-                            {small > 0 && (small < count ? `, ${word(small)} of them small` : count === 1 ? ', a small one' : ', all small')}
-                            {pale > 0 && (pale === count ? ', with low certainty' : `, ${word(pale)} with low certainty`)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <p>
-                Size is not proof. A large survey can mislead, and a small careful trial can be right.
-                {reviews > 1 && ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
-              </p>
-            </div>
-          )}
+            </li>
+          ))}
+        </ul>
+        <p>
+          This page reports studies and is not medical advice. Talk to a doctor or pharmacist before you use cannabis for your
+          health, above all if you take other medicines.
+        </p>
+      </section>
+      <ul className={styles.split}>
+        <li data-side="cannabis">
+          {papersOn('cannabis') === 0
+            ? 'No paper in people on cannabis here'
+            : `${upper(plural(papersOn('cannabis'), 'paper', 'papers'))} in people on cannabis or cannabinoids`}
+        </li>
+        {papersOn('terpene') > 0 && (
+          <li data-side="terpene">
+            {upper(plural(papersOn('terpene'), 'paper', 'papers'))} on a terpene, plant oil or mixture, with no cannabis
+          </li>
+        )}
+      </ul>
+    </>
+  )
+  const exhibit = EXHIBITS[page.slug]
 
-          {sides.map(({ side, studies }) => {
-            const sheetIds = studies.filter((study) => study.sheets).map(({ id }) => id)
-            return (
-              <div key={side} className={styles.side} data-side={side}>
+  return (
+    <article
+      className={styles.page}
+      data-topic={page.slug}
+      data-arrange={arrangement}
+      data-place={exhibit?.place}
+      {...(night && { 'data-night': '' })}
+    >
+      {exhibit && (
+        <>
+          <div className={styles.front}>
+            <div className={styles.words}>{opening}</div>
+            <exhibit.Drawing />
+          </div>
+          <section className={styles.papers}>
+            <h2>{upper(plural(people.length, 'paper', 'papers'))} in people</h2>
+            {sides.map(({ side, studies }) => (
+              <div key={side} data-side={side}>
                 {side === 'terpene' && (
-                  <div className={styles.aside} data-step={side}>
-                    <h2>{SIDE_TITLE[side]}</h2>
-                    <p>
-                      {upper(plural(studies.length, 'paper', 'papers'))}. Cannabis holds some of these substances too, but nobody here got
-                      cannabis. So {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis does.
-                    </p>
-                  </div>
+                  <p className={styles.lead}>
+                    {upper(plural(studies.length, 'paper', 'papers'))} on a terpene, plant oil or mixture. Nobody here got
+                    cannabis, so {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis does.
+                  </p>
                 )}
-                {ORDER.map((result) => studies.filter((study) => study.result === result)).map((same) => {
-                  if (same.length < 2) return same.map((study) => <Alone key={study.id} study={study} />)
-                  const ids = same.map(({ id }) => id)
-                  // Sheets lie together, away from the people, and are too small to read from there.
-                  const stepOf = ({ sheets: asSheets }: Read) => ids.filter((id) => sheetIds.includes(id) === asSheets).join(' ')
-                  return (
-                    <section key={same[0]!.result} className={styles.same} data-result={same[0]!.result} data-step={stepOf(same[0]!)}>
-                      <h3>{upper(word(same.length))} {FOUND[same[0]!.result]}</h3>
+                {ORDER.map((result) => studies.filter((study) => study.result === result))
+                  .filter((same) => same.length > 0)
+                  .map((same) => (
+                    <section key={same[0]!.result} data-result={same[0]!.result} data-few={same.length < 2 || undefined}>
+                      <h3>
+                        <ResultMark result={same[0]!.result} faint={same.every((study) => study.faint)} size={72} />
+                        {upper(word(same.length))}{' '}
+                        {same.length === 1 && same[0]!.result === 'measured' ? 'measures or describes' : FOUND[same[0]!.result]}
+                      </h3>
                       <ul>
                         {same.map((study) => (
-                          <li key={study.id} data-step={stepOf(study)} data-only={study.id}>
+                          <li key={study.id}>
                             <h4>{study.size}</h4>
-                            {/* The heading says it already, unless there is more to say. */}
                             {verdictLabel(study.verdict) !== RESULT_LABEL[study.result] && <Verdict study={study} />}
                             <p className={styles.finding}>{study.text}</p>
-                            {study.substance === 'both' && <p className={styles.given}>People got terpenes together with cannabinoids.</p>}
-                            <Source study={study} />
+                            {study.substance === 'both' && (
+                              <p className={styles.given}>People got terpenes together with cannabinoids.</p>
+                            )}
+                            <Source
+                              study={{ ...study, note: study.note.filter((line) => !/^(We draw|Each sheet)/.test(line)) }}
+                            />
                           </li>
                         ))}
                       </ul>
                     </section>
-                  )
-                })}
+                  ))}
               </div>
-            )
-          })}
-        </section>
-      </TopicCrowd>
+            ))}
+          </section>
+        </>
+      )}
+      {arrangement !== 'own' && (
+        <TopicCrowd
+          arrangement={arrangement}
+          studies={people.map(({ id, result, count, sheets: asSheets, side, faint: pale }) => ({
+            id,
+            result,
+            count,
+            sheets: asSheets,
+            side,
+            faint: pale,
+          }))}
+          opening={opening}
+        >
+          <section className={styles.people}>
+            {!quiet && (
+              <div className={styles.intro} data-step="all">
+                <FirstTime
+                  path={page.slug}
+                  full={
+                    <>
+                      <h2>{counted.length > 0 ? 'Every seed is one person' : 'Every sheet is one study'}</h2>
+                      <p>
+                        Our library holds {people.length === 1 ? 'one paper' : `${word(people.length)} papers`} in people on this
+                        question.
+                        {sheets.length > 0 &&
+                          counted.length > 0 &&
+                          (pooled
+                            ? ' A sheet is a whole study, where we cannot draw the people behind a result.'
+                            : ' A sheet is a whole paper, where we cannot draw the people behind a result.')}
+                        {counted.length === 0 && ' Our entries do not say how many people took part.'}
+                        {faint && ' Faint means that the authors themselves have little certainty in the result.'}
+                      </p>
+                    </>
+                  }
+                  short={
+                    <>
+                      <h2>{upper(plural(people.length, 'paper', 'papers'))} in people</h2>
+                      <p>
+                        {counted.length > 0 ? 'A seed is a person, a sheet a whole study.' : 'A sheet is a whole study.'} Size is
+                        not proof.
+                        {faint && ' Faint means little certainty.'}
+                      </p>
+                    </>
+                  }
+                />
+                <div className={styles.tallies}>
+                  {sides.map(({ side, studies }) => (
+                    <div key={side} className={styles.tally} data-side={side}>
+                      {(mixed || side === 'terpene') && <h3>{SIDE_TITLE[side]}</h3>}
+                      <ul>
+                        {verdictsOf(studies).map(({ result, pale, small, count }) => (
+                          <li key={result} data-result={result}>
+                            <ResultMark result={result} faint={pale === count} size={24} />
+                            <span>
+                              <b>{count}</b> {RESULT_VERB[result][count === 1 ? 0 : 1]}
+                              {small > 0 &&
+                                (small < count
+                                  ? `, ${word(small)} of them small`
+                                  : count === 1
+                                    ? ', a small one'
+                                    : ', all small')}
+                              {pale > 0 && (pale === count ? ', with low certainty' : `, ${word(pale)} with low certainty`)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <FirstTime
+                  path={page.slug}
+                  full={
+                    <p>
+                      Size is not proof. A large survey can mislead, and a small careful trial can be right.
+                      {reviews > 1 &&
+                        ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
+                    </p>
+                  }
+                  short={null}
+                />
+              </div>
+            )}
+
+            {sides.map(({ side, studies }) => {
+              const sheetIds = studies.filter((study) => study.sheets).map(({ id }) => id)
+              return (
+                <div key={side} className={styles.side} data-side={side}>
+                  {side === 'terpene' && (
+                    <div className={styles.aside} data-step={side}>
+                      <h2>{SIDE_TITLE[side]}</h2>
+                      <p>
+                        {upper(plural(studies.length, 'paper', 'papers'))}. Cannabis holds some of these substances too, but
+                        nobody here got cannabis. So {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis
+                        does.
+                      </p>
+                    </div>
+                  )}
+                  {ORDER.map((result) => studies.filter((study) => study.result === result)).map((same) => {
+                    if (same.length < 2) return same.map((study) => <Alone key={study.id} study={study} />)
+                    const ids = same.map(({ id }) => id)
+                    // Sheets lie together, away from the people, and are too small to read from there.
+                    const stepOf = ({ sheets: asSheets }: Read) =>
+                      ids.filter((id) => sheetIds.includes(id) === asSheets).join(' ')
+                    return (
+                      <section
+                        key={same[0]!.result}
+                        className={styles.same}
+                        data-result={same[0]!.result}
+                        data-step={stepOf(same[0]!)}
+                      >
+                        <h3>
+                          {upper(word(same.length))} {FOUND[same[0]!.result]}
+                        </h3>
+                        <ul>
+                          {same.map((study) => (
+                            <li key={study.id} data-step={stepOf(study)} data-only={study.id}>
+                              <h4>{study.size}</h4>
+                              {/* The heading says it already, unless there is more to say. */}
+                              {verdictLabel(study.verdict) !== RESULT_LABEL[study.result] && <Verdict study={study} />}
+                              <p className={styles.finding}>{study.text}</p>
+                              {study.substance === 'both' && (
+                                <p className={styles.given}>People got terpenes together with cannabinoids.</p>
+                              )}
+                              <Source study={study} />
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )
+                  })}
+                </div>
+              )
+            })}
+          </section>
+        </TopicCrowd>
+      )}
 
       {lab.length > 0 && (
         <section className={styles.lab}>
-            <h2>In animals and cells</h2>
-            <p className={styles.lead}>These show what might be worth testing. They do not show what happens in people.</p>
-            {SIDES.map((side) => ({ side, studies: lab.filter((study) => study.side === side) }))
-              .filter(({ studies }) => studies.length > 0)
-              .map(({ side, studies }) => (
-                <section key={side} data-side={side}>
-                  <h3>{SIDE_TITLE[side]}</h3>
-                  <ul>
-                    {studies.map((study) => (
-                      <li key={study.id}>
-                        <SubjectMark subject={study.subject} size={88} />
-                        <div>
-                          <Verdict study={study} />
-                          <p className={styles.finding}>{study.text}</p>
-                          <Source study={{ ...study, note: [] }} />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+          <h2>In animals and cells</h2>
+          <p className={styles.lead}>These show what might be worth testing. They do not show what happens in people.</p>
+          {SIDES.map((side) => ({ side, studies: lab.filter((study) => study.side === side) }))
+            .filter(({ studies }) => studies.length > 0)
+            .map(({ side, studies }) => (
+              <section key={side} data-side={side}>
+                <h3>{SIDE_TITLE[side]}</h3>
+                <ul>
+                  {studies.map((study) => (
+                    <li key={study.id}>
+                      <SubjectMark subject={study.subject} size={88} />
+                      <div>
+                        <Verdict study={study} />
+                        <p className={styles.finding}>{study.text}</p>
+                        <Source study={{ ...study, note: [] }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
         </section>
       )}
 
       <section className={styles.gaps}>
         <h2>What our library cannot answer</h2>
         <ul>
-          {page.gaps.map((line) => (
-            <li key={textOf(line)}>
+          {page.gaps.filter((line) => isCited(line) || !line.drawn).map((line) => (
+            <li key={textOf(line)} style={{ '--size': ringSize(line) } as React.CSSProperties}>
               <svg viewBox={`${-rim} ${-rim} ${rim * 2} ${rim * 2}`} aria-hidden="true">
                 <path d={EMPTY_PATH} fill="none" stroke="currentColor" strokeWidth="0.15" />
               </svg>
@@ -394,7 +516,8 @@ export default async function TopicRoute({ params }: Props) {
         <h2 id="next-topics">What do we know about…</h2>
         <TopicWords topics={page.next.flatMap((slug) => topicPage(slug) ?? [])} />
         <p>
-          <Link href="/research#topics">All topics and papers</Link> <Link href="/methodology#selection">How we choose and check papers</Link>
+          <Link href="/research#topics">All topics and papers</Link>{' '}
+          <Link href="/methodology#selection">How we choose and check papers</Link>
         </p>
       </nav>
     </article>

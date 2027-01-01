@@ -11,7 +11,8 @@ Every research file in `data/` follows these rules.
    - `search-snippet` - only seen in a search result
    - `dataset` - computed from a downloaded dataset
 4. Medical statements carry an `evidenceLevel`:
-   `systematic-review` | `rct` | `observational` | `animal` | `in-vitro` | `review` | `chemistry`
+   `systematic-review` | `rct` | `observational` | `uncontrolled` | `reaction-test` | `case-report` | `review` | `animal` | `in-vitro` | `chemistry`
+   `observational` only where researchers gave nobody anything. Given something without a control group: `uncontrolled`. A short smell or skin test: `reaction-test`.
    Animal and in-vitro results are never phrased as effects in people.
 5. Vendor and community claims (Leafly, SeedFinder, breeders) are allowed for lineage and history,
    and labelled `sourceType: "community" | "breeder" | "press" | "academic"`. They are never medical evidence.
@@ -55,6 +56,9 @@ A profile needs at least four measured terpenes; fewer count as a ranking.
 - `papers.json`: `effectSize` - optional, `small` | `very-small`, on a paper and on an outcome. Only where the authors, or the numbers beside the whole scale, call the effect small. `resultLabel` and `verdictLabel` then say "Found a very small effect" everywhere.
 - `terpenes.json`: `short` - `{ text, paperIds }`, required when `evidence` is not empty. One plain sentence of 90 characters at most for lists: the finding closest to people. It names the animals or cells where no one was studied.
 - What a paper tested is listed in `src/lib/paperSubstance.ts`: cannabis, both, or no cannabis. The last group holds pure terpenes, plant oils and mixtures, so never call it "terpene alone". A new paper counts as cannabis until it is added there.
-- `papers.json`: `design` - optional, where the study type alone would mislead: `open` (randomized, not blinded), `given` (people were given something, no controlled trial), `case-report`. It picks the standard text on the paper page.
+- `papers.json`: `design` - optional, where the study type alone would mislead: `open` (randomized, not blinded). It picks the standard text on the paper page.
+- `papers.json`: `interests` - optional. Who paid, and which authors could gain, as PubMed or the paper declares it. Shown next to the finding, so it never goes into `limitations`. No field means that we hold no declaration, not that there is none.
+- `papers.json`: `linkOnly` - optional, `true`. What was compared was looked up or guessed, not measured. The verdict then reads "Link only" everywhere.
+- `papers.json`: `ranges` - optional, `[{ of, unit: 'times' | 'percent', value, low, high }]`. Figures with their 95% range, copied from the abstract. The drawings on the topic pages read them from here.
 - `papers.json`: `unreadErratum` - optional, `{ pmid, title }`. A published correction we could not read. Remove it once it has been read and the entry checked against it.
 - `papers.json`: `checkNote` - optional. What we could and could not confirm, shown under "How we checked it". `limitations` are about the study itself.

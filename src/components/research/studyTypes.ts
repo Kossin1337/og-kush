@@ -23,6 +23,21 @@ export const STUDY_TYPES: Record<EvidenceLevel, StudyType> = {
     can: 'Show that two things occur together in real life.',
     cannot: 'Show that one caused the other. Expectations and habits can produce the same pattern.',
   },
+  uncontrolled: {
+    what: 'Everyone got the substance. Nobody got a placebo or nothing, so people are compared with themselves before and after, or at another dose.',
+    can: 'Show what happened in these people, and measure how much of a substance reaches the blood, tissue or milk.',
+    cannot: 'Rule out that time, expectation or chance made the difference.',
+  },
+  'reaction-test': {
+    what: 'People smell something or have it on their skin, and their response is recorded.',
+    can: 'Show how the people tested reacted at that moment.',
+    cannot: 'Show what happens when a product is used for weeks, or speak for people who were not tested.',
+  },
+  'case-report': {
+    what: 'Describes what happened to one person or a few.',
+    can: 'Raise a warning that deserves a proper study.',
+    cannot: 'Show how often it happens, or prove what caused it.',
+  },
   review: {
     what: 'An expert reading of a field. The author decides which papers to include.',
     can: 'Explain an idea and map out what has been studied.',
@@ -51,16 +66,6 @@ export const DESIGN_TYPES: Record<NonNullable<Paper['design']>, StudyType> = {
     what: 'Chance decided who was in which group, but everyone knew their own. Nobody got a placebo.',
     can: 'Show that the groups came to differ because of what they were given.',
     cannot: 'Separate what the substance did from what people expected of it.',
-  },
-  given: {
-    what: 'People were given the substance, or smelled or touched it, and the response was recorded. We do not count it as a randomized trial.',
-    can: 'Show what happened in these people afterwards.',
-    cannot: 'Show as firmly as a randomized trial that the substance was the cause.',
-  },
-  'case-report': {
-    what: 'Describes what happened to one person or a few.',
-    can: 'Raise a warning that deserves a proper study.',
-    cannot: 'Show how often it happens, or prove what caused it.',
   },
 }
 

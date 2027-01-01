@@ -21,7 +21,7 @@ function FindingItem({ finding, id }: { finding: Finding; id: string }) {
   return (
     <li id={id} data-finding className={styles.item}>
       <p className={styles.kind}>
-        <OutcomeTag outcome={finding.outcome} effectSize={finding.effectSize} about={finding.about} />
+        <OutcomeTag {...finding} />
         <strong>{EVIDENCE_LABEL[finding.level]}</strong>
         {finding.mixture && <span>Given as a mixture</span>}
       </p>
@@ -35,6 +35,7 @@ function FindingItem({ finding, id }: { finding: Finding; id: string }) {
               <span>
                 ({[paper.year, paper.verification === 'search-snippet' && VERIFICATION_LABEL[paper.verification]].filter(Boolean).join(', ')})
               </span>
+              {paper.interests && <p>{paper.interests}</p>}
             </li>
           ))}
         </ul>

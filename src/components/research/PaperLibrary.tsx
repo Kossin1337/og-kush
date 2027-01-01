@@ -24,6 +24,7 @@ import {
   TAG_LABEL,
   topicLabel,
 } from '@/lib/paperFilters'
+import { gapIn } from '@/lib/gaps'
 import { isFaint, type PaperResult, RESULT_LABEL, resultLabel, RESULTS, verdictLabel } from '@/lib/paperResult'
 import { resultSentence } from '@/lib/paperSentence'
 import { namesIn, readSearch } from '@/lib/paperSearch'
@@ -186,6 +187,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
   )
   const matching = useMemo(() => new Set(visible.map(({ id }) => id)), [visible])
   // The chart shows where in the library the reader is.
+  const gap = useMemo(() => gapIn(filters.q), [filters.q])
   const here = useCrossing(list, 'li[data-paper]', query, 30)
 
   const typeLabel = (id: string) => types.find((type) => type.id === id)?.label ?? id
@@ -414,6 +416,17 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
           </ul>
         )}
 
+        {gap && (
+          <section className={styles.asked} data-first>
+            <h2>{gap.text}</h2>
+            {gap.instead && !gap.instead.href.startsWith('/research#') && !search.asked.some(({ href }) => href === gap.instead?.href) && (
+              <p>
+                The closest we have: <Link href={gap.instead.href}>{gap.instead.title}</Link>
+              </p>
+            )}
+          </section>
+        )}
+
         {search.asked.map(({ key, heading, href, answer }, index) => {
           const title = `What do we know about cannabis and ${heading.toLowerCase()}?`
           return (
@@ -483,6 +496,11 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
                           </span>
                         </p>
                         {entry.line !== entry.finding && <p>{entry.finding}</p>}
+                        {entry.interests && (
+                          <p>
+                            <strong>Who has a stake:</strong> {entry.interests}
+                          </p>
+                        )}
                         {entry.limitations && (
                           <p>
                             <strong>Keep in mind:</strong> {entry.limitations}

@@ -10,6 +10,8 @@ export interface Cited {
 /** About what our library holds. Never a finding, so it has no numbers. */
 export interface LibraryNote {
   note: string
+  /** The drawing of this topic says it already, with every item on its own. */
+  drawn?: true
 }
 export type Line = Cited | LibraryNote
 
@@ -180,7 +182,10 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Getting a medical cannabis card right away led to more cannabis use disorder within 12 weeks than waiting, 17.1% against 8.6%.',
         cites: ['gilman-2022-card-trial'],
       },
-      { text: 'Side effects in the sleep trials included dizziness, sleepiness and dry mouth.', cites: ['aminilari-2022-sleep'] },
+      {
+        text: 'In sleep trials of 3 months or longer, dizziness was 29 percentage points more common than with placebo. Sleepiness, dry mouth, tiredness and nausea were 6 to 10 points more common.',
+        cites: ['aminilari-2022-sleep'],
+      },
       {
         text: 'After one dose of THC with CBD, people felt slightly sleepier the next day. Tests of alertness and simulated driving did not change.',
         cites: ['suraev-2026-thc-cbd-sleep'],
@@ -229,7 +234,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'ricci-2022-geraniol-ibs',
-        text: 'More people with irritable bowel syndrome responded to capsules of ginger with some geraniol than to placebo. The maker paid, and nobody can say which part worked.',
+        text: 'More people with irritable bowel syndrome responded to capsules of ginger with some geraniol than to placebo. Nobody can say which part worked.',
       },
       {
         id: 'baron-2018-headache-strains',
@@ -322,7 +327,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'dold-2023-silexan-meta',
-        text: 'Lavender oil by mouth helped 52% of patients, against 39% on placebo. All five trials were run by its maker. It is not evidence for linalool alone or for cannabis.',
+        text: 'Lavender oil by mouth helped 52% of patients, against 39% on placebo. It is not evidence for linalool alone or for cannabis.',
       },
     ],
     lab: [
@@ -338,7 +343,11 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'In 324 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect.',
+        text: 'Across 54 trials of cannabinoids for mental health, side effects had 1.75 times the odds they had in the comparison groups, about one more person in every seven. Serious ones were not more common.',
+        cites: ['wilson-2026-mental-health'],
+      },
+      {
+        text: 'In 324 healthy people, one dose of THC caused temporary psychosis-like symptoms with a large average effect. Most of the studies gave it into a vein, which acts more strongly than inhaling.',
         cites: ['hindley-2020-thc-symptoms'],
       },
       {
@@ -379,7 +388,10 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'The same teenage use went with higher odds of suicide attempts. That estimate is very uncertain, with a range from 1.53 to 7.84.',
         cites: ['gobbi-2019-adolescent'],
       },
-      { text: 'Cannabis-based medicines can raise psychological distress.', cites: ['solmi-2023-umbrella'] },
+      {
+        text: 'In pooled trials on many conditions, people who got cannabis medicines had 3.07 times the odds of psychological side effects.',
+        cites: ['solmi-2023-umbrella'],
+      },
     ],
     next: ['anxiety', 'teenagers', 'psychosis'],
   },
@@ -407,11 +419,11 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'wang-2021-chronic-pain',
-        text: 'In trials for chronic pain, vomiting was slightly more common with cannabis medicines than with placebo.',
+        text: 'In trials for chronic pain, vomiting was slightly more common with cannabis medicines than with placebo, by about 3 percentage points.',
       },
       {
         id: 'smith-2015-cochrane-cinv',
-        text: 'More people on chemotherapy had no nausea or vomiting with cannabinoid medicines than with placebo. Against an older anti-sickness drug, 4 trials showed no clear difference. None compared them with modern drugs.',
+        text: 'People on chemotherapy were 2.9 times as likely to have no nausea or vomiting with cannabinoid medicines as with placebo. Against an older anti-sickness drug, 4 trials showed no clear difference. None compared them with modern drugs.',
       },
       {
         id: 'grimison-2024-cinv',
@@ -429,7 +441,10 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       { text: 'With the capsule, more patients were sedated (18% against 7%) and dizzy (10% against 0%).', cites: ['grimison-2024-cinv'] },
-      { text: 'In the older trials, more people quit because of side effects than with placebo, though the certainty is very low.', cites: ['smith-2015-cochrane-cinv'] },
+      {
+        text: 'In the older trials, people were 6.9 times as likely to quit because of side effects as with placebo. That figure is very uncertain, with a range from 1.96 to 24.',
+        cites: ['smith-2015-cochrane-cinv'],
+      },
     ],
     next: ['cancer', 'pregnancy', 'other-medicines'],
   },
@@ -446,7 +461,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'devinsky-2017-dravet',
-        text: 'With CBD, the median number of convulsive seizures fell from 12.4 to 5.9 a month. With placebo it went from 14.9 to 14.1. The manufacturer paid for the trial.',
+        text: 'With CBD, the median number of convulsive seizures fell from 12.4 to 5.9 a month. With placebo it went from 14.9 to 14.1.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -487,7 +502,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'CBD raises the active substance that the body makes from clobazam, another epilepsy medicine. The authors of one study say that its levels must be monitored.',
         cites: ['geffrey-2015-clobazam-children', 'vanlandingham-2020-cbd-clobazam'],
       },
-      { text: 'Children and young adults on CBD had more sleepiness, raised liver enzymes and withdrawals from the trial.', cites: ['devinsky-2017-dravet'] },
+      {
+        text: 'Children and young adults on CBD had more diarrhoea, vomiting, fever, sleepiness and raised liver enzymes, and more of them left the trial. Its abstract does not say how many.',
+        cites: ['devinsky-2017-dravet'],
+      },
+      { text: 'Pooled trials in epilepsy put the odds of diarrhoea with CBD at 2.25 times those without it.', cites: ['solmi-2023-umbrella'] },
       {
         text: 'In the liver study, 8 of 151 healthy adults on CBD had enzymes above three times the normal limit, and nobody on placebo did.',
         cites: ['florian-2025-cbd-liver'],
@@ -699,21 +718,17 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'pregnancy',
     answer: [
       {
-        text: 'Cannabis use in pregnancy goes with higher odds of preterm birth, low birth weight and small babies.',
-        cites: ['lo-2025-pregnancy'],
+        text: 'The evidence supports avoiding cannabis in pregnancy. That is the conclusion of a large review of pooled studies.',
+        cites: ['solmi-2023-umbrella'],
       },
       {
-        text: 'Two large reviews both link it with low birth weight. The one from 2023 rates that evidence as convincing. The one from 2025 allowed for tobacco and still found it, with moderate certainty.',
-        cites: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
+        text: 'Use in pregnancy goes with higher odds of preterm birth, low birth weight and small babies. A review from 2025 allowed for tobacco and still found this, with moderate certainty.',
+        cites: ['lo-2025-pregnancy'],
       },
       { note: 'The studies of pregnancy compared people, they did not test anything on them. So they show a link, not a proven cause.' },
       {
         text: 'THC passes into breast milk, and was found there up to about 6 days after use. What it does to a breastfed baby, the studies we hold do not say.',
         cites: ['bertrand-2018-breast-milk', 'baker-2018-breast-milk'],
-      },
-      {
-        text: 'Researchers weigh that differently. The authors of one study say that using cannabis is no reason against breastfeeding. Those of another advise mothers to be cautious.',
-        cites: ['nidey-2026-breastfed-development', 'baker-2018-breast-milk'],
       },
     ],
     people: [
@@ -735,7 +750,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'nidey-2026-breastfed-development',
-        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. The authors say that this supports current guidance that using cannabis is no reason against breastfeeding. It does not show that cannabis in milk is harmless.',
+        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. The abstract does not say whether their mothers went on using cannabis, so this does not show that cannabis in milk is harmless. The authors see it as support for guidance that using cannabis is no reason against breastfeeding.',
       },
     ],
     lab: [],
@@ -745,6 +760,14 @@ export const TOPIC_PAGES: TopicPage[] = [
       { note: 'Whether any terpene matters. Our library holds no study of terpenes in pregnancy.' },
     ],
     safety: [
+      {
+        text: 'The evidence supports avoiding cannabis in pregnancy, a review of 101 pooled analyses concludes.',
+        cites: ['solmi-2023-umbrella'],
+      },
+      {
+        text: 'THC passes into breast milk. The authors who measured it after one smoke advise mothers to be cautious.',
+        cites: ['baker-2018-breast-milk'],
+      },
       {
         text: 'The odds of death around the time of birth were also higher (1.29, from 6 studies), with low certainty.',
         cites: ['lo-2025-pregnancy'],
@@ -774,7 +797,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'petrilli-2022-potency', text: 'Stronger cannabis was linked to more psychosis. Links do not prove cause.' },
       {
         id: 'hindley-2020-thc-symptoms',
-        text: 'One dose of THC caused temporary psychosis-like symptoms in healthy people. CBD caused none, and did not consistently soften the effects of THC.',
+        text: 'One dose of THC caused temporary psychosis-like symptoms in healthy people. Most of the studies gave it into a vein, which acts more strongly than inhaling. CBD caused none, and did not consistently soften the effects of THC.',
       },
       {
         id: 'solmi-2023-umbrella',
@@ -791,7 +814,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
-        text: 'The symptoms after one dose were short-lived. They are not a diagnosis of psychosis.',
+        text: 'One dose of THC caused psychosis-like symptoms in healthy people, with a large average effect. Most of the studies gave it into a vein. The symptoms were short-lived and are not a diagnosis of psychosis.',
         cites: ['hindley-2020-thc-symptoms'],
       },
     ],
@@ -955,7 +978,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'twelves-2021-nabiximols-glioblastoma',
-        text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it.',
+        text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it. Vomiting, dizziness and tiredness were common, but its abstract does not say how common.',
       },
       {
         id: 'braun-2024-asco-guideline',
@@ -1114,6 +1137,10 @@ export const TOPIC_PAGES: TopicPage[] = [
     lab: [],
     gaps: [
       { text: 'How most common medicines mix with cannabis. What we hold is largely case reports.', cites: ['nachnani-2024-interactions'] },
+      {
+        note: 'Cannabis together with blood pressure pills, diabetes medicines, the contraceptive pill, painkillers such as ibuprofen and paracetamol, sleeping pills, cholesterol medicines, medicines for psychosis, ADHD medicines, lithium, thyroid medicines, antibiotics, allergy pills, HIV medicines or anaesthetics. Our library holds no study of any of these. That does not mean that they are safe together.',
+        drawn: true,
+      },
       { note: 'What THC does to people who take an antidepressant. Our library holds no study that measured it.' },
       { note: 'Whether terpenes interact with medicines.' },
     ],

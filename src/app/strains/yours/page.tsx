@@ -34,7 +34,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 const doubts = LABEL_STUDIES.flatMap(({ id, figure }) => {
   const paper = papers.find((one) => one.id === id)
   if (!paper) return []
-  const { finding, limitations, authors, year } = paper
+  const { finding, interests, authors, year } = paper
+  const limitations = [paper.limitations, interests].filter(Boolean).join(' ')
   return [{ figure, paper: { id, finding, limitations, authors, year } }]
 })
 

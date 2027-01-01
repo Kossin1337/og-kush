@@ -8,8 +8,8 @@ export type Outcome = PaperResult | 'untested'
 
 export const OUTCOME_LABEL: Record<Outcome, string> = { ...RESULT_LABEL, untested: 'No study to report' }
 
-export const outcomeLabel = ({ outcome, effectSize }: { outcome: Outcome; effectSize?: EffectSize }): string =>
-  outcome === 'untested' ? OUTCOME_LABEL.untested : resultLabel({ result: outcome, effectSize })
+export const outcomeLabel = ({ outcome, effectSize, linkOnly }: { outcome: Outcome; effectSize?: EffectSize; linkOnly?: boolean }): string =>
+  outcome === 'untested' ? OUTCOME_LABEL.untested : resultLabel({ result: outcome, effectSize, linkOnly })
 
 export interface Finding {
   text: string
@@ -17,6 +17,8 @@ export interface Finding {
   subject: Subject
   outcome: Outcome
   effectSize?: EffectSize
+  /** The paper saw two things go together and could not show more. */
+  linkOnly?: boolean
   /** The one outcome this verdict is about, when the paper as a whole got another. */
   about?: string
   mixture: boolean
@@ -52,6 +54,7 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
       outcome: outcome === null ? 'untested' : cited.length === 1 && !about ? toLibraryEntry(cited[0]!).result : outcome,
       about,
       effectSize: cited.length === 1 ? cited[0]!.effectSize : undefined,
+      linkOnly: cited.length === 1 ? cited[0]!.linkOnly : undefined,
       mixture: mixture ?? false,
       papers: cited,
     }
@@ -67,6 +70,7 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
         subject,
         outcome: result,
         effectSize: paper.effectSize,
+        linkOnly: paper.linkOnly,
         mixture: false,
         papers: [paper],
       }

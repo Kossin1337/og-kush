@@ -5,6 +5,11 @@ export type EvidenceLevel =
   | 'systematic-review'
   | 'rct'
   | 'observational'
+  /** People were given the substance, and nobody was there to compare them with but themselves. */
+  | 'uncontrolled'
+  /** People smelled something or had it on their skin, and their response was recorded. */
+  | 'reaction-test'
+  | 'case-report'
   | 'animal'
   | 'in-vitro'
   | 'review'
@@ -64,13 +69,16 @@ export interface Paper {
   /** Papers that answer several questions: the verdict on one of them, for that topic's page. */
   outcomes?: PaperOutcome[]
   limitations: string | null
+  /** Who paid, and which authors could gain from the result. Shown next to the finding, wherever there is room for one. */
+  interests?: string
+  /** Shows that two things occur together and could not show more, so an effect is never named. */
+  linkOnly?: true
+  /** Main figures with the range the authors give, copied from the abstract. `times`: risk, odds or hazard ratio. */
+  ranges?: { of: string; unit: 'times' | 'percent'; value: number; low: number; high: number }[]
   /** A published correction of which we could read only the title. */
   unreadErratum?: { pmid: string; title: string }
-  /**
-   * Where the study type alone would mislead: an `open` trial without blinding, `given` when researchers gave people the
-   * substance without a controlled trial, `case-report` for one or a few people.
-   */
-  design?: 'open' | 'given' | 'case-report'
+  /** A randomized trial in which everyone knew their group. */
+  design?: 'open'
   /** What we could and could not confirm. About our reading, where `limitations` are about the study. */
   checkNote?: string
   verification: Verification

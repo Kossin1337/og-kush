@@ -14,6 +14,28 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'Trials called observational studies',
+    before: 'Nine trials in which people were given something, but nobody served as a control, were labelled “Observational study”. So were smell and skin tests and two case reports.',
+    after: 'They now have types of their own: “Trial without a control group”, “Smell or skin test in people” and “Case report”. No finding changed.',
+    paperIds: ['salcedo-2026-cbd-citalopram', 'morrison-2019-cbd-epilepsy-medicines', 'miller-2013-limonene-breast', 'engels-2007-cancer-drugs', 'baker-2018-breast-milk', 'geffrey-2015-clobazam-children'],
+    link: { href: '/learn/how-solid-is-a-study', label: 'How solid is a study?' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'Terpenes and pain in a survey of cannabis users',
+    before: 'Headed “Safety finding: pain and negative effects”.',
+    after: '“Link only”. The authors looked up each product’s terpenes by name on a website. Nothing was tested in a lab.',
+    paperIds: ['okey-2023-indica-sativa-effects'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Who has a stake in a study',
+    before: 'Shares in the maker, fees and company funding stood among the limits on the paper’s own page, or were missing.',
+    after: 'They stand next to the finding wherever a topic, a terpene or the library shows it, as far as PubMed lists them.',
+    paperIds: ['wang-2025-cbd-terpenes-sleep'],
+  },
+  {
+    date: '2027-01-01',
     what: 'Cannabis in pregnancy and low birth weight',
     before: 'Said that two reviews disagree, and that the one from 2023 found no significant link once other factors were allowed for.',
     after: 'Both reviews link the two, and the one from 2023 rates that evidence as convincing. What we had put first was one extra analysis in it. We now name it as that.',

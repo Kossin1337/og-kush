@@ -148,7 +148,7 @@
       {
         "claim": "In 43 women with early breast cancer, limonene taken for two to six weeks built up in breast tissue. There was no placebo group, and no benefit to patients was shown.",
         "outcome": "mixed",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "uncontrolled",
         "paperIds": [
           "miller-2013-limonene-breast"
         ]
@@ -183,7 +183,7 @@
       {
         "claim": "Safety signal: 5.0% of dermatology patients reacted to oxidized limonene in skin patch tests.",
         "outcome": "safety",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "reaction-test",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
         ]
@@ -295,8 +295,8 @@
       },
       {
         "claim": "Regular users reported more pain and negative effects, not fewer, with cannabis products classed as caryophyllene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about the terpene alone.",
-        "outcome": "safety",
-        "about": "pain and negative effects",
+        "outcome": "mixed",
+        "about": "more pain and negative effects",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
@@ -378,7 +378,7 @@
       {
         "claim": "In 24 stressed volunteers, inhaling linalool lowered the stress hormone cortisol, but its two mirror forms had opposite effects on heart rate. The abstract does not mention a placebo group.",
         "outcome": "mixed",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "reaction-test",
         "paperIds": [
           "hoferl-2006-linalool-stress"
         ]
@@ -403,7 +403,7 @@
       {
         "claim": "Safety signal: 5.9% of dermatology patients reacted to oxidized linalool in skin patch tests.",
         "outcome": "safety",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "reaction-test",
         "paperIds": [
           "audrain-2014-oxidized-terpenes-allergy"
         ]
@@ -411,7 +411,7 @@
       {
         "claim": "Safety signal, disputed: three boys developed breast tissue while using products with lavender or tea tree oil. It went away after they stopped. A 2020 review of 11 reported cases found little to no evidence that lavender was the cause.",
         "outcome": "safety",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "case-report",
         "paperIds": [
           "henley-2007-gynecomastia",
           "hawkins-2020-lavender-endocrine"
@@ -481,7 +481,7 @@
         "claim": "When inhaled by volunteers, about 60% was taken up by the body, and irritation rose with the dose.",
         "outcome": "safety",
         "about": "irritation",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "uncontrolled",
         "paperIds": [
           "falk-1990-pinene-uptake"
         ]
@@ -489,7 +489,7 @@
       {
         "claim": "In 13 students, its smell lowered heart rate compared with plain air. Anxiety was not measured.",
         "outcome": "effect",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "reaction-test",
         "paperIds": [
           "ikei-2016-pinene-hrv"
         ]
@@ -537,8 +537,8 @@
       },
       {
         "claim": "Regular users reported fewer negative effects with cannabis products classed as pinene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about pinene alone.",
-        "outcome": "effect",
-        "about": "negative effects",
+        "outcome": "mixed",
+        "about": "fewer negative effects",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
@@ -1070,7 +1070,7 @@
       {
         "claim": "Safety signal: up to 8% of dermatitis patients reacted to oxidized geraniol in skin patch tests.",
         "outcome": "safety",
-        "evidenceLevel": "observational",
+        "evidenceLevel": "reaction-test",
         "paperIds": [
           "hagvall-2018-oxidized-geraniol"
         ]

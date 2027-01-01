@@ -1,0 +1,890 @@
+@use '../../../../styles/tokens' as *;
+
+/* Drawings of one topic each, on the deep ground of its page. Colours are the page's `--seed-…`. */
+.exhibit {
+  --stripe: repeating-linear-gradient(135deg, currentColor 0 3px, transparent 3px 8px);
+  --cite: #{$glow};
+  --ring: var(--deep-head);
+
+  margin: 0;
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  background: var(--deep);
+  color: var(--deep-ink);
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  b {
+    font-family: var(--font-display), serif;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.03em;
+  }
+
+  [data-result='safety'] {
+    --mark: var(--seed-safety);
+  }
+
+  [data-result='effect'] {
+    --mark: var(--seed-effect);
+  }
+
+  [data-result='mixed'],
+  [data-result='null'] {
+    --mark: var(--seed-plain);
+  }
+}
+
+.exhibit .head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--deep-head);
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+    line-height: 0.98;
+  }
+
+  p {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+}
+
+.exhibit .from {
+  display: block;
+  margin-top: 0.75rem;
+
+  p {
+    max-width: 44em;
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Driving ---------- */
+
+.lanes {
+  --hour: 11.5rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem repeat(3, 2.6rem) minmax(0, 1fr);
+  gap: 0.35rem;
+  height: calc(var(--hour) * 7.5 + 7rem);
+
+  @include from($bp-md) {
+    --hour: 9.5rem;
+
+    grid-template-columns: 3.5rem repeat(3, 4.25rem) minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  // Zero hours lies below the painted words.
+  li {
+    position: absolute;
+    top: calc(7rem + var(--at) * var(--hour));
+  }
+}
+
+.hours li {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  font-weight: 900;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.lane {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(#{rgba($trichome, 0.13)}, #{rgba($trichome, 0.07)});
+
+  strong {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 7rem;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+  }
+
+  li {
+    right: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    height: calc(var(--long) * var(--hour) + 2.2rem);
+    margin-top: -1.1rem;
+    border-radius: 1.1rem;
+    color: var(--mark);
+
+    &[data-result='safety'] {
+      background: var(--seed-safety);
+      color: var(--deep);
+    }
+
+    &[data-result='null'] {
+      box-shadow: inset 0 0 0 3px var(--mark);
+    }
+  }
+
+  // Solid until most skills are back, thinning out until almost all are.
+  i {
+    position: absolute;
+    top: 7rem;
+    right: 0;
+    left: 0;
+    height: calc(var(--all) * var(--hour));
+    border-radius: 1.1rem;
+    background: linear-gradient(
+      var(--seed-safety) 20%,
+      color-mix(in srgb, var(--seed-safety) 45%, transparent) calc(100% * var(--most) / var(--all)),
+      color-mix(in srgb, var(--seed-safety) 8%, transparent)
+    );
+  }
+}
+
+.signs li {
+  right: 0;
+  left: calc(2.4rem + 3 * 2.6rem + 4 * 0.35rem + 0.5rem);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transform: translateY(-0.7em);
+  text-wrap: pretty;
+
+  @include from($bp-md) {
+    left: calc(3.5rem + 3 * 4.25rem + 4 * 0.6rem + 1rem);
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  }
+}
+
+/* ---------- Sleep: moons in a row ---------- */
+
+.dials {
+  ul {
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 3rem) clamp(1rem, 2.2vw, 2.25rem);
+
+    @include from(22rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @include from($bp-lg) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    @include from($bp-md) {
+      grid-column: span 2;
+    }
+
+    @include from($bp-lg) {
+      grid-column: auto;
+    }
+  }
+
+  // The minutes of one trial first, then the shares.
+  li:first-child {
+    @include from(22rem) {
+      grid-column: 1 / -1;
+      max-width: 24rem;
+    }
+  }
+
+  li:nth-child(-n + 2) {
+    @include from($bp-md) {
+      grid-column: span 3;
+      max-width: none;
+    }
+
+    @include from($bp-lg) {
+      grid-column: auto;
+    }
+  }
+
+  li > svg {
+    display: block;
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  li > svg circle {
+    fill: #{rgba($trichome, 0.13)};
+  }
+
+  li > svg path {
+    fill: var(--mark);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.85;
+  }
+
+  li p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- The heart ---------- */
+
+.ranges {
+  --names: 0%;
+
+  @include from($bp-lg) {
+    --names: 30%;
+  }
+
+  h3 {
+    margin: clamp(2rem, 4vw, 3.25rem) 0 0.5rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  }
+
+  li {
+    display: grid;
+    gap: 0.25rem;
+    align-items: center;
+    padding: 0.6rem 0;
+
+    @include from($bp-lg) {
+      grid-template-columns: var(--names) minmax(0, 1fr);
+      gap: 0;
+      min-height: 5rem;
+    }
+  }
+}
+
+.scale {
+  position: relative;
+  height: 2.75rem;
+  margin-left: var(--names);
+  font-weight: 650;
+
+  span span {
+    @media (max-width: 47.99rem) {
+      display: none;
+    }
+
+    &[data-short] {
+      display: none;
+
+      @media (max-width: 47.99rem) {
+        display: inline;
+      }
+    }
+  }
+
+  > span {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x) * 1%);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+
+    &:first-child {
+      transform: translate(0, -50%);
+    }
+
+    &:last-child {
+      transform: translate(-100%, -50%);
+    }
+  }
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  padding-right: 1.5rem;
+
+  p {
+    margin: 0;
+    font-weight: 550;
+    line-height: 1.3;
+  }
+}
+
+.track {
+  position: relative;
+  height: 3.5rem;
+  color: #{rgba($trichome, 0.5)};
+
+  [data-clear] & {
+    color: var(--seed-safety);
+  }
+
+  // The line of no difference.
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    @include from($bp-lg) {
+      top: -0.8rem;
+      bottom: -0.8rem;
+    }
+
+    left: calc(var(--one) * 1% - 1px);
+    width: 2px;
+    background: var(--deep-head);
+    content: '';
+  }
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x) * 1%);
+    width: max(0.9rem, calc(var(--w) * 1%));
+    height: 1.9rem;
+    margin-top: -0.95rem;
+    border-radius: 99rem;
+    background: currentColor;
+  }
+
+  i[data-dot] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: -0.55rem 0 0 -0.55rem;
+    background: var(--deep);
+    box-shadow: 0 0 0 3px $trichome;
+  }
+
+  span {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x) * 1% + 0.9rem);
+    color: var(--deep-ink);
+    white-space: nowrap;
+    transform: translateY(-50%);
+
+    &[data-before] {
+      // On a phone it stands on the line, so it brings its own ground.
+      padding: 0.25rem 0.4rem;
+      background: var(--deep);
+      transform: translate(calc(-100% - 1.4rem), -50%);
+    }
+  }
+
+  b {
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    line-height: 1;
+  }
+
+  small {
+    font-size: 1rem;
+
+    // On a phone the range goes under its figure.
+    @media (max-width: 47.99rem) {
+      display: block;
+      line-height: 1;
+    }
+  }
+}
+
+.note {
+  max-width: 46em;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  line-height: 1.45;
+}
+
+/* ---------- Nausea ---------- */
+
+.versus {
+  // The right half of the page is the capsule's.
+  background: linear-gradient(90deg, var(--deep) 50%, color-mix(in srgb, var(--deep) 78%, #{$limegreen}) 50%);
+
+  @media (max-width: 67.99rem) {
+    padding-top: 0;
+    padding-bottom: 0;
+
+    .head,
+    .from {
+      max-width: none;
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 3rem var(--gutter);
+      background: var(--deep);
+    }
+
+    .head {
+      margin-bottom: 2rem;
+    }
+  }
+
+  @include from($bp-lg) {
+    .head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 calc(2 * var(--gutter));
+      align-items: end;
+      max-width: none;
+    }
+  }
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 calc(2 * var(--gutter));
+
+  > p {
+    margin: 0 0 1rem;
+    color: var(--deep-head);
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.4rem, 3.2vw, 3rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0 0 1.25rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 99rem;
+    background: var(--mark);
+    color: var(--deep);
+    font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  div {
+    display: grid;
+    gap: 0.75rem;
+
+    @include from($bp-md) {
+      grid-template-columns: clamp(7rem, 15vw, 16rem) minmax(0, 26rem);
+      gap: 1.5rem;
+      align-items: end;
+    }
+  }
+
+  b {
+    font-size: clamp(3.5rem, 11vw, 11rem);
+    line-height: 0.8;
+  }
+}
+
+.field {
+  display: block;
+  width: 100%;
+
+  circle {
+    fill: #{rgba($trichome, 0.18)};
+  }
+
+  [data-on] {
+    fill: var(--mark, var(--seed-safety));
+  }
+
+  [data-on='unsure'] {
+    fill: none;
+    stroke: var(--mark, var(--seed-safety));
+    stroke-width: 1.6;
+  }
+}
+
+/* ---------- Epilepsy ---------- */
+
+.spikes {
+  section {
+    display: grid;
+    gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
+    color: #{rgba($trichome, 0.75)};
+
+    @include from($bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &[data-given] {
+      color: var(--seed-effect);
+    }
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--deep-ink);
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+
+  section svg {
+    display: block;
+    width: 100%;
+    height: clamp(8rem, 17vw, 16rem);
+  }
+
+  section path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+  }
+
+  section p {
+    margin: 0;
+    color: var(--deep-ink);
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  }
+
+  b {
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- Psychosis ---------- */
+
+.pillars {
+  ol {
+    --unit: clamp(4.2rem, 9.5svh, 7.5rem);
+    --round: clamp(1rem, 3vw, 2.5rem);
+
+    display: grid;
+    grid-template-columns: 0.6fr 1fr 1fr;
+    gap: clamp(0.6rem, 1.5vw, 1.5rem);
+  }
+
+  // The names hang below one common ground line.
+  li {
+    display: grid;
+    grid-template-rows: calc(6.3 * var(--unit)) auto;
+    align-items: end;
+    color: var(--seed-safety);
+
+    &:first-child {
+      color: var(--deep-head);
+    }
+  }
+
+  li > div {
+    position: relative;
+    height: calc(var(--high) * var(--unit));
+  }
+
+  i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(var(--low) * var(--unit));
+    background: currentColor;
+  }
+
+  // From the lower end to the higher one, with an edge at the best figure.
+  i:last-child {
+    bottom: calc(var(--low) * var(--unit));
+    height: calc((var(--high) - var(--low)) * var(--unit));
+    border-radius: var(--round) var(--round) 0 0;
+    background: var(--stripe);
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: calc((var(--value) - var(--low)) * var(--unit) - 3px);
+      left: 0;
+      height: 6px;
+      background: currentColor;
+      content: '';
+    }
+  }
+
+  li:first-child i:first-child {
+    border-radius: var(--round) var(--round) 0 0;
+  }
+
+  li:first-child i:last-child {
+    display: none;
+  }
+
+  li p {
+    align-self: start;
+    margin: 1rem 0 0;
+    color: var(--deep-ink);
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: clamp(2.5rem, 6.5vw, 6rem);
+    line-height: 0.85;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+}
+
+/* ---------- Dependence ---------- */
+
+.shares {
+  ul {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 3rem);
+
+    @include from(26rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include from($bp-lg) {
+      grid-template-columns: 1fr 1fr 1.7fr;
+      align-items: end;
+    }
+  }
+
+  // Young people last, and largest: theirs is the highest share.
+  li:last-child {
+    @include from(26rem) {
+      grid-column: 1 / -1;
+    }
+
+    @include from($bp-lg) {
+      grid-column: auto;
+    }
+  }
+
+  li p {
+    margin: 1rem 0 0;
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.35;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.9;
+  }
+
+  small {
+    font-size: inherit;
+  }
+}
+
+/* ---------- Other medicines ---------- */
+
+.medicines {
+  section {
+    display: grid;
+    gap: 0.75rem 3rem;
+    padding: clamp(1.75rem, 3.5vw, 3.25rem) 0;
+
+    @include from($bp-lg) {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--deep-head);
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  }
+
+  section > ul {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  h4 {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.9rem, 4.6vw, 4.25rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.035em;
+    line-height: 1;
+
+    svg {
+      flex: none;
+      color: var(--mark);
+    }
+  }
+
+  section p {
+    max-width: 36em;
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
+    line-height: 1.4;
+  }
+}
+
+.amounts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0 0.25rem;
+
+  i {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: calc(var(--times) / 6 * 100%);
+    min-height: 1.1rem;
+    padding-right: 0.7rem;
+    border-radius: 0 99rem 99rem 0;
+    background: var(--deep-ink);
+    color: var(--deep);
+    font-style: normal;
+    font-weight: 750;
+    line-height: 1;
+  }
+
+  i[data-with] {
+    min-height: 2rem;
+    background: var(--mark);
+  }
+}
+
+// What is missing is as large as what is known, as an outline.
+.medicines .missing {
+  --ring: #{$leaf};
+
+  margin: clamp(1.5rem, 3vw, 3rem) calc(-1 * var(--gutter)) calc(-1 * clamp(4rem, 8vw, 7rem));
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
+  background: var(--day-cite);
+  color: $leaf;
+
+  h3 {
+    color: $leaf;
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+    line-height: 0.98;
+  }
+
+  ul {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  li {
+    padding: 0.5rem 1.4rem 0.6rem;
+    border: 3px dashed #{rgba($leaf, 0.75)};
+    border-radius: 2.6rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.25rem, 2.9vw, 2.6rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+}
+
+/* ---------- The one movement: what a drawing is about grows from its zero ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    // Uncovered from the left and whole once it is in view: a gap would read as a day without seizures.
+    .spikes section svg {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 110%;
+    }
+
+    .amounts i,
+    .track i:not([data-dot]) {
+      transform-origin: 0 50%;
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .track i:not([data-dot]) {
+      transform-origin: 50% 50%;
+    }
+
+    .lane [data-result='safety'],
+    .lane i {
+      transform-origin: 50% 0;
+      animation: fall linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes widen {
+  from {
+    transform: scaleX(0.05);
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: scaleY(0.2);
+  }
+}

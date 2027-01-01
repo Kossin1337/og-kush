@@ -60,6 +60,9 @@ export const SUBJECT_NOTE: Record<Subject, string> = {
 const SUBJECT_BY_LEVEL: Record<EvidenceLevel, Subject> = {
   rct: 'people',
   observational: 'people',
+  uncontrolled: 'people',
+  'reaction-test': 'people',
+  'case-report': 'people',
   'systematic-review': 'reviews',
   review: 'reviews',
   animal: 'animals',
@@ -88,11 +91,13 @@ export interface LibraryEntry {
   substance: Substance
   certainty?: Certainty
   effectSize?: EffectSize
+  linkOnly?: boolean
   outcomes?: PaperOutcome[]
   finding: string
   /** The finding in plain words, for a list. */
   line: string
   limitations: string | null
+  interests?: string
 }
 
 const authorText = (authors: Paper['authors']) => (Array.isArray(authors) ? authors.join(', ') : authors)
@@ -115,10 +120,12 @@ export function toLibraryEntry(paper: Paper): LibraryEntry {
     substance: substanceOf(paper),
     certainty: paper.certainty,
     effectSize: paper.effectSize,
+    linkOnly: paper.linkOnly,
     outcomes: paper.outcomes,
     finding: text,
     line: paper.plain ?? text,
     limitations: paper.limitations,
+    interests: paper.interests,
   }
 }
 
@@ -259,7 +266,7 @@ function stemOf(word: string): string {
 export function searchTerms(word: string): string[] {
   const stem = stemOf(word)
   // An unfinished word counts once it is long enough to be meant: "paranoi", "seizu".
-  const means = (known: string) => known === word || stemOf(known) === stem || (word.length >= 5 && known.startsWith(word))
+  const means = (known: string) => [word, word.replace(/s$/, '')].includes(known) || stemOf(known) === stem || (word.length >= 5 && known.startsWith(word))
   const same = SAME.filter((group) => group.some(means)).flat()
   return [...new Set([word, stem, ...same, ...same.map(stemOf)])]
 }
@@ -290,6 +297,7 @@ export function matchesQuery(entry: LibraryEntry, query: string): boolean {
       entry.finding,
       entry.line,
       entry.limitations,
+      entry.interests,
       entry.authors,
       entry.journal,
       entry.year,
@@ -318,10 +326,13 @@ const LEVEL_RANK: Record<EvidenceLevel, number> = {
   'systematic-review': 0,
   rct: 1,
   observational: 2,
-  review: 3,
-  animal: 4,
-  'in-vitro': 5,
-  chemistry: 6,
+  uncontrolled: 3,
+  'reaction-test': 4,
+  'case-report': 5,
+  review: 6,
+  animal: 7,
+  'in-vitro': 8,
+  chemistry: 9,
 }
 
 const newestFirst = (a: LibraryEntry, b: LibraryEntry) =>

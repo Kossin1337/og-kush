@@ -312,3 +312,23 @@ Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they col
 **Kept after the check, because the headline of the source says it:** Wilson 2026 and Han 2024 on anxiety, Gobbi 2019 on anxiety (1.18, 0.84 to 1.67), Meier 2012 and Jackson 2016 on test scores, Zhang 2015 on lung cancer, Engels 2007 on cancer drugs.
 
 **Added from their PubMed abstracts:** Geffrey 2015 (26114620), VanLandingham 2020 (32652616) and Morrison 2019 (30791225) on CBD and clobazam. All three agree that CBD strongly raises the active breakdown product. They differ on clobazam itself: about 60% higher in 13 children, hardly changed in the other two. **Left out:** two computer models (31657863, 31519475).
+
+## Eighth round: types, sizes and stakes
+
+**In short:** no number was wrong. Labels and order were. Changed on 1 January 2027.
+
+| What | Before | Now |
+|---|---|---|
+| Nine trials without a control group | "Observational study" | "Trial without a control group": Miller 2013, Falk-Filipsson 1993, Falk 1990, Engels 2007, Salcedo 2026, Anderson 2021, Baker 2018, Geffrey 2015, Morrison 2019 |
+| Six smell or skin tests | "Observational study" | "Smell or skin test in people": Audrain 2014, Hagvall 2018, Gilbert 2018, Plumb 2022, Ikei 2016, Höferl 2006 |
+| Henley 2007, Parihar 2022 | "Observational study" | "Case report" |
+| Pregnancy | Began with single risks | Begins with the conclusion of Solmi 2023, also in the safety box |
+| Nidey 2026 | In the summary | Further down, with its limit: the abstract does not say whether the mothers went on using cannabis |
+| Sleep, safety | "More dizziness" | 29 percentage points more in trials of 3 months or longer (AminiLari 2022) |
+| Hindley 2020 | "One dose of THC" | Most studies gave it into a vein |
+| Okey 2023 | "Safety finding" | "Link only": terpenes were looked up on a website by product name |
+| Money and shares | Among the limits | A field of its own, shown next to the finding |
+
+**How types were decided:** each entry marked observational was held against its PubMed abstract. Sixteen stay observational, because researchers only watched or asked.
+
+**How stakes were found:** the conflict statements PubMed carries for the 153 papers with a PubMed number. PubMed cuts some of them short, and older papers often have none.

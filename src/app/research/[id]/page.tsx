@@ -116,9 +116,10 @@ export default async function PaperPage({ params }: Props) {
 
       <section className={styles.limits}>
         <h2>What it cannot tell you</h2>
-        {paper.limitations ? (
+        {paper.limitations || paper.interests ? (
           <ul>
-            {sentencesOf(paper.limitations).map((sentence) => (
+            {paper.interests && <li>{paper.interests}</li>}
+            {sentencesOf(paper.limitations ?? '').map((sentence) => (
               <li key={sentence}>
                 <MentionText text={sentence} ownId={paper.id} />
               </li>

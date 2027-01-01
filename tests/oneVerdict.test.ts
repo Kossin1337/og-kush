@@ -33,7 +33,8 @@ describe('one paper, one verdict', () => {
   it('names an outcome only where the verdict differs', () => {
     const needless = terpenes.flatMap(({ id, evidence }) =>
       evidence
-        .filter(({ outcome, about, paperIds }) => about && paperIds.every((paperId) => resultOfId.get(paperId) === outcome))
+        // A paper that shows links only has one verdict for many links, so each claim says which it is about.
+        .filter(({ outcome, about, paperIds }) => about && !paperIds.some((paperId) => library.find(({ id }) => id === paperId)?.linkOnly) && paperIds.every((paperId) => resultOfId.get(paperId) === outcome))
         .map(({ claim }) => `${id}: ${claim}`),
     )
     expect(needless).toEqual([])

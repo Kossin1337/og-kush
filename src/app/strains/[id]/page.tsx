@@ -151,7 +151,7 @@ export default async function StrainPage({ params }: Props) {
   // What was noted about this strain comes before what the study says about all of its strains.
   const open = distinctCaveats([
     ...caveats(strain.notes).filter((sentence) => !repeatsTests(id, sentence)),
-    ...profilePapers.flatMap((paper) => paper.limitations ?? []),
+    ...profilePapers.flatMap(({ limitations, interests }) => [limitations ?? [], interests ?? []].flat()),
   ])
   const profileSources = (profile?.sources ?? []).filter(
     ({ url, title }) => !profilePapers.some((paper) => paper.url === url || paper.title === title),

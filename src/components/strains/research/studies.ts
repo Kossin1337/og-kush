@@ -85,8 +85,8 @@ function sizeOf(cited: Paper[]): Pick<Study, 'count' | 'of' | 'size'> {
 }
 
 function toStudy(finding: Finding, index: number): Study {
-  const { text, outcome, effectSize, about, mixture, subject, papers: cited } = finding
-  const label = outcomeLabel({ outcome, effectSize })
+  const { text, outcome, effectSize, linkOnly, about, mixture, subject, papers: cited } = finding
+  const label = outcomeLabel({ outcome, effectSize, linkOnly })
   return {
     key: `${index}-${cited.map(({ id }) => id).join()}`,
     text,

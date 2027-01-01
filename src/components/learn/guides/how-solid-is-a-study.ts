@@ -39,6 +39,10 @@ export const howSolidIsAStudy: Guide = {
               text: 'A sleep trial gave 125 people CBD plus terpenes, or placebo. Nobody got CBD alone, so the gain, which was very small, cannot be credited to the terpenes.',
               cites: ['wang-2025-cbd-terpenes-sleep'],
             },
+            {
+              text: 'Some trials have no control group at all. 43 women took limonene before breast surgery and nobody got a placebo, so a change in them may have had other causes.',
+              cites: ['miller-2013-limonene-breast'],
+            },
           ],
         },
       ],

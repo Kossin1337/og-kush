@@ -21,8 +21,8 @@ export const RESULT_LABEL: Record<PaperResult, string> = {
 const SMALL: Record<EffectSize, string> = { small: 'Found a small effect', 'very-small': 'Found a very small effect' }
 
 /** The verdict in words. An effect that its authors call small is called small wherever it is named. */
-export const resultLabel = ({ result, effectSize }: { result: PaperResult; effectSize?: EffectSize }): string =>
-  result === 'effect' && effectSize ? SMALL[effectSize] : RESULT_LABEL[result]
+export const resultLabel = ({ result, effectSize, linkOnly }: { result: PaperResult; effectSize?: EffectSize; linkOnly?: boolean }): string =>
+  linkOnly ? 'Link only' : result === 'effect' && effectSize ? SMALL[effectSize] : RESULT_LABEL[result]
 
 /** For sentences: "3 papers on sleep found no clear effect". */
 export const RESULT_VERB: Record<PaperResult, [one: string, many: string]> = {
@@ -105,6 +105,8 @@ export interface Verdict {
   about?: string
   certainty?: Certainty
   effectSize?: EffectSize
+  /** The study saw two things go together and could not show more. */
+  linkOnly?: boolean
   /** For one outcome: how many people it is about, null when unknown. */
   participants?: number | null
   /** For one outcome of a review: how many studies were pooled for it. */
@@ -116,7 +118,7 @@ export interface Verdict {
  * questions. Their `outcomes` in the data name the topic page, the outcome, and how many people it is about.
  */
 export function verdictOn(
-  { result, certainty, effectSize, outcomes }: { result: PaperResult; certainty?: Certainty; effectSize?: EffectSize; outcomes?: PaperOutcome[] },
+  { result, certainty, effectSize, linkOnly, outcomes }: Pick<Verdict, 'result' | 'certainty' | 'effectSize' | 'linkOnly'> & { outcomes?: PaperOutcome[] },
   topic: string,
 ): Verdict {
   const own = outcomes?.find((outcome) => outcome.topic === topic)
@@ -129,7 +131,7 @@ export function verdictOn(
         participants: own.participants,
         studies: own.studies,
       }
-    : { result, certainty, effectSize }
+    : { result, certainty, effectSize, linkOnly }
 }
 
 /** Low certainty must look faint wherever a result is drawn. */

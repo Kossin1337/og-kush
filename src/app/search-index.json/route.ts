@@ -50,7 +50,7 @@ export function GET() {
       kind: 'Paper' as const,
       title: p.title,
       href: `/research/${p.id}`,
-      keywords: [p.authors, p.journal, p.year, p.terpenes, p.topics, p.finding, p.limitations].flat().filter(Boolean).join(' '),
+      keywords: [p.authors, p.journal, p.year, p.terpenes, p.topics, p.finding, p.limitations, p.interests].flat().filter(Boolean).join(' '),
     })),
   ]
   return Response.json(entries)

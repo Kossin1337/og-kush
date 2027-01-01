@@ -39,6 +39,6 @@ export function readSearch(query: string, questions: Question[], names: Set<stri
     matches: (entry) =>
       matchesQuery(entry, query) ||
       (filed.has(entry.id) &&
-        named.every((word) => mentions(normaliseText([entry.title, entry.finding, entry.limitations, entry.authors, entry.year, ...entry.terpenes].join(' ')), word))),
+        named.every((word) => mentions(normaliseText([entry.title, entry.finding, entry.limitations, entry.interests, entry.authors, entry.year, ...entry.terpenes].join(' ')), word))),
   }
 }

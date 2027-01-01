@@ -2,7 +2,7 @@
 
 /* One band under the other across the whole page. The further from people, the less light and the smaller the name. */
 .ladder {
-  --bands: 7;
+  --bands: 10;
 
   margin: 0 calc(-1 * var(--gutter)) -5rem;
   padding: 0;

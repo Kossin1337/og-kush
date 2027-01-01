@@ -36,7 +36,7 @@ export const entourageEffect: Guide = {
           pull: [0, 1],
           items: [
             {
-              text: 'The idea is often stretched to CBD softening THC. Pooled studies of healthy people found no consistent evidence for that, and adding CBD did not protect drivers in an on-road test.',
+              text: 'The idea is often stretched to CBD softening THC. Pooled studies of healthy people found no consistent evidence for that, though most of them gave THC into a vein. Adding CBD did not protect drivers in an on-road test.',
               cites: ['hindley-2020-thc-symptoms', 'arkell-2020-driving'],
             },
           ],

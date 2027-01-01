@@ -140,6 +140,8 @@ export default function TopicCrowd({ studies, arrangement, opening, children }: 
 
     const frame = (now: number) => {
       request = 0
+      // The page may be gone already while its last picture was still asked for.
+      if (!dark.current || !names.current) return
       began ||= now
       const next = stepAt()
       if (!shown || still.matches) {
