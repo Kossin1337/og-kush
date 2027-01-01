@@ -46,6 +46,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Hindu Kush",
+          "url": "https://www.leafly.com/strains/hindu-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Landrace Strains: The Founding Mothers of Modern Cannabis",
           "url": "https://sensiseeds.com/en/blog/landrace-strains",
           "sourceType": "breeder",
@@ -67,7 +73,8 @@
           "title": "McPartland and Small 2020: A classification of endangered high-THC cannabis domesticates and their wild relatives",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148385",
           "sourceType": "academic",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -87,6 +94,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Mazar-i-Sharif",
+          "url": "https://www.leafly.com/strains/mazar-i-sharif",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Mazar-i-Sharif (The Real Seed Company)",
           "url": "https://seedfinder.eu/en/strain-info/mazar-i-sharif/the-real-seed-company",
           "sourceType": "community",
@@ -96,7 +109,8 @@
           "title": "McPartland and Small 2020: A classification of endangered high-THC cannabis domesticates and their wild relatives",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148385",
           "sourceType": "academic",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -188,9 +202,21 @@
       },
       "era": "1970s",
       "breeder": null,
-      "story": "Tall narrow-leaved cannabis attributed to Oaxaca, sought after in the 1970s. The history comes from seed companies and dispensaries, not archives.",
+      "story": "Tall narrow-leaved cannabis attributed to Oaxaca. Breeders sought it out: Sensi Seeds crossed a sativa from Oaxaca into its Mexican Sativa, and DJ Short names Highland Oaxaca Gold among the plants he began with. Its older history comes from seed companies and dispensaries, not archives.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: 5 cannabis strains with a Mexican heritage",
+          "url": "https://www.leafly.com/news/strains-products/6-cannabis-strains-with-mexican-heritage",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Searching for the origin of Blue Dream",
+          "url": "https://www.leafly.com/news/lifestyle/origin-blue-dream-marijua-strain-santa-cruz",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "AllBud: Oaxaca Marijuana Strain",
           "url": "https://www.allbud.com/marijuana-strains/sativa/oaxaca",
@@ -221,6 +247,19 @@
       "story": "Stands for Mexican plants whose region was never recorded. Many old pedigrees say only 'Mexican'.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Mexican",
+          "url": "https://www.leafly.com/strains/mexican",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: 5 cannabis strains with a Mexican heritage",
+          "url": "https://www.leafly.com/news/strains-products/6-cannabis-strains-with-mexican-heritage",
+          "sourceType": "press",
+          "verification": "full-text",
+          "states": false
+        },
         {
           "title": "Verilife: Mexican landrace strains",
           "url": "https://www.verilife.com/learn/mexican-landrace-strains",
@@ -302,7 +341,8 @@
           "title": "Leafly News: Haze marijuana family strains appreciation",
           "url": "https://www.leafly.com/news/strains-products/haze-marijuana-family-strains-appreciation",
           "sourceType": "press",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Weedmaps strain page: Punto Rojo",
@@ -352,6 +392,12 @@
       "story": "Catch-all for old Brazilian lines such as Manga Rosa, usually traced to the northeast. It matters here as the reported mother of White Widow, a link that even its supporters call unproven. Enslaved Africans in Brazil already used cannabis, and Rio de Janeiro banned it from the city in 1830.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Wikipedia: White widow",
+          "url": "https://en.wikipedia.org/wiki/White_widow_(Cannabis)",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Brazilian",
           "url": "https://weedmaps.com/strains/brazilian",
@@ -409,7 +455,8 @@
           "title": "Ndlangamandla et al. 2024: Finally Freed, Cannabis in South Africa (review)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11478489",
           "sourceType": "academic",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -540,6 +587,18 @@
       "story": "Himalayan plants behind the hand-rolled 'temple balls' sold in Kathmandu's licensed shops on Freak Street, until the trade was outlawed in the 1970s.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Cannabis in Nepal - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_Nepal",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Legal cannabis in Nepal? It could happen",
+          "url": "https://www.leafly.com/news/politics/legal-marijuana-in-nepal-it-could-happen",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Kathmandu Post: The garden of Eden",
           "url": "https://kathmandupost.com/miscellaneous/2018/09/29/the-garden-of-eden",
@@ -984,7 +1043,8 @@
           "title": "Leafly News: Landrace strains with fair-trade seeds from the source",
           "url": "https://www.leafly.com/news/growing/grow-landrace-cannabis-strains-with-fair-trade-seeds-from-the-source",
           "sourceType": "press",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Seed listing: Manipuri landrace",
@@ -1388,9 +1448,15 @@
       },
       "era": "first printed mention 1842",
       "breeder": null,
-      "story": "The Hawaiian word pakalolo was already in print in 1842, in the newspaper Ka Nonanona. Growers say many island lines were lost to the eradication campaign Operation Green Harvest. It also stands for the unnamed 'Hawaiian' plants in some pedigrees.",
+      "story": "Hawaiians named their plants after the places that grew them, such as Kona Gold, and families handed the seed down. Growers say many island lines were lost to the eradication campaign Operation Green Harvest. The Hawaiian word pakalolo is reported in print as early as 1842, in the newspaper Ka Nonanona. In some pedigrees 'Hawaiian' stands for plants without any other name.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: Hawaiian shores to California beaches, surf culture and cannabis",
+          "url": "https://www.leafly.com/news/lifestyle/hawaii-to-california-surf-culture-and-cannabis",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Leaf Magazines: Cannthropology, Pakalolo in the Pacific",
           "url": "https://leafmagazines.com/learn/history/cannthropology-pakalolo-in-the-pacific/",
@@ -1519,7 +1585,8 @@
           "title": "McPartland and Small 2020: A classification of endangered high-THC cannabis domesticates and their wild relatives",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148385",
           "sourceType": "academic",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -1582,6 +1649,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Afghan Kush",
+          "url": "https://www.leafly.com/strains/afghan-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Afghan Kush",
           "url": "https://weedmaps.com/strains/afghan-kush",
           "sourceType": "community",
@@ -1603,7 +1676,8 @@
           "title": "McPartland and Small 2020: A classification of endangered high-THC cannabis domesticates and their wild relatives",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148385",
           "sourceType": "academic",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -1876,6 +1950,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Jack Herer",
+          "url": "https://www.leafly.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Cannabis Strain Focus: Jack Herer from Sensi Seeds",
           "url": "https://sensiseeds.com/en/blog/20-years-jack-herer",
           "sourceType": "breeder",
@@ -1897,7 +1977,8 @@
           "title": "Sensi Seeds - Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Sensi_Seeds",
           "sourceType": "community",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -2328,6 +2409,12 @@
       "story": "An accident: a Chem's Sister plant turned hermaphrodite and pollinated Sour Dubb, and a seedling was later crossed with Chocolate Diesel. Renamed GG4 or Original Glue after a 2017 trademark suit by the glue company.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: Tips for growing Original Glue cannabis",
+          "url": "https://www.leafly.com/news/growing/how-to-grow-gg4-marijuana",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Leafly strain page: Original Glue (GG4)",
           "url": "https://www.leafly.com/strains/original-glue",
@@ -3688,6 +3775,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: How to grow NYC Diesel",
+          "url": "https://www.leafly.com/news/growing/how-to-grow-nyc-diesel-marijuana",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Leafly strain page: NYC Diesel",
           "url": "https://www.leafly.com/strains/nyc-diesel",
           "sourceType": "community",
@@ -4038,9 +4131,21 @@
       },
       "era": null,
       "breeder": "Unnamed Connecticut grower; spread by Kyle Kushman",
-      "story": "Kyle Kushman made it famous but says he only received the clone from a grower in Connecticut. Strawberry Fields x Haze is the usual pedigree and has never been confirmed.",
+      "story": "Kyle Kushman made it famous. A Leafly growing guide calls him its creator, but he says he only received the clone from a grower in Connecticut. Strawberry Fields x Haze is the usual pedigree and has never been confirmed.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly News: Tips for growing Strawberry Cough cannabis",
+          "url": "https://www.leafly.com/news/growing/how-to-grow-strawberry-cough-marijuana",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Why Kyle Kushman swears by veganic cannabis grow methods",
+          "url": "https://www.leafly.com/news/industry/kyle-kushman-veganic-cannabis-growing-interview",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Leafly strain page: Strawberry Cough",
           "url": "https://www.leafly.com/strains/strawberry-cough",
@@ -4346,6 +4451,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: Popular Canadian cannabis strains",
+          "url": "https://www.leafly.com/news/canada/cannabis-strains-with-canadian-roots",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Leafly strain page: Pink Kush",
           "url": "https://www.leafly.com/strains/pink-kush",
           "sourceType": "community",
@@ -4408,9 +4519,15 @@
       "origin": null,
       "era": "2001",
       "breeder": "Greg 'Chemdog' Krzanowski",
-      "story": "Sprouted in 2001 from seed kept back from the original 1991 batch, ten years after Chemdog itself. It is the Chem parent of GMO Cookies.",
+      "story": "A later plant from the Chemdog circle: three came first, and Chem #4 and Chem D followed. It is reported to have sprouted in 2001, from seed kept back since 1991. It is the Chem parent of GMO Cookies.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: The story of DogDaze, the Chemdog strain that never was",
+          "url": "https://www.leafly.com/news/strains-products/story-of-dogdaze-chemdog-strain-that-never-was",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps News: Chemdog and 7 strains that come from it",
           "url": "https://weedmaps.com/news/2021/01/chemdog-and-7-strains-that-come-from-it/",
@@ -4613,6 +4730,18 @@
       "story": "Began with growers in Indiana, who passed it to two Dutch companies in 1993. Serious Seeds and T.H.Seeds have each sold a version since. The parents were never recorded.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: Tips for growing Bubble Gum cannabis",
+          "url": "https://www.leafly.com/news/growing/how-to-grow-bubble-gum-marijuana",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly strain page: Bubble Gum",
+          "url": "https://www.leafly.com/strains/bubble-gum",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Serious Seeds: Bubble Gum (breeder listing)",
           "url": "https://www.seriousseeds.com/cannabis-seeds/bubble-gum?page=1",
@@ -5628,6 +5757,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: Top 12 OG Kush weed strains of all time",
+          "url": "https://www.leafly.com/news/strains-products/top-og-kush-strains-all-time",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "GreenState: Godfather OG strain review",
           "url": "https://www.greenstate.com/curated/godfather-og-strain-review/",
           "sourceType": "press",
@@ -6069,6 +6204,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly News: Connect to cannabis history with three legacy strains from Paradise Seeds",
+          "url": "https://www.leafly.com/news/strains-products/connect-to-cannabis-history-with-three-legacy-strains-from-paradise-seeds",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Cannigma: Sensi Star",
           "url": "https://cannigma.com/strains/sensi-star/",
           "sourceType": "community",
@@ -6231,6 +6372,19 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Wikipedia: Cannabis strain",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_strain",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Cannabis in the Netherlands - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_the_Netherlands",
+          "sourceType": "community",
+          "verification": "full-text",
+          "states": false
+        },
+        {
           "title": "Bedrocan: Cannabis flowers (producer page)",
           "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
           "sourceType": "breeder",
@@ -6279,6 +6433,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "van de Donk 2019: pharmaceutical-grade cannabis in patients with fibromyalgia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30585986/",
+          "sourceType": "academic",
+          "verification": "abstract"
+        },
+        {
           "title": "Bedrocan: Cannabis flowers (producer page)",
           "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
           "sourceType": "breeder",
@@ -6320,6 +6480,19 @@
       "story": "Pharmacy cultivar 'Rensina', rich in CBD with under 1% THC. The parents are not published.",
       "confidence": "documented",
       "sources": [
+        {
+          "title": "Cannabis in the Netherlands - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannabis_in_the_Netherlands",
+          "sourceType": "community",
+          "verification": "full-text",
+          "states": false
+        },
+        {
+          "title": "van de Donk 2019: pharmaceutical-grade cannabis in patients with fibromyalgia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30585986/",
+          "sourceType": "academic",
+          "verification": "abstract"
+        },
         {
           "title": "Bedrocan: Cannabis flowers (producer page)",
           "url": "https://bedrocan.com/cannabis-products/cannabis-flowers/",
@@ -6365,13 +6538,19 @@
       "origin": null,
       "era": null,
       "breeder": "Unknown; Jordan of the Islands often credited",
-      "story": "A Pacific Northwest and British Columbia favourite. Leafly says it came from Amsterdam, as the name suggests; others credit Canadian growers. Northern Lights x Haze is the usual pedigree, with Skunk #1 added by some, and several breeders are credited.",
+      "story": "A Pacific Northwest and British Columbia favourite. Leafly contradicts itself: its strain page says Amsterdam, as the name suggests, and its growing guide says British Columbia. Northern Lights x Haze is the usual pedigree, with Skunk #1 added by some, and several breeders are credited.",
       "confidence": "disputed",
       "sources": [
         {
           "title": "Leafly strain page: Dutch Treat",
           "url": "https://www.leafly.com/strains/dutch-treat",
           "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Tips for growing Dutch Treat cannabis",
+          "url": "https://www.leafly.com/news/growing/how-to-grow-dutch-treat-marijuana",
+          "sourceType": "press",
           "verification": "full-text"
         },
         {
@@ -6652,6 +6831,19 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: New Blueberry weed strains are about to make a wave",
+          "url": "https://www.leafly.com/news/strains-products/blueberry-weed-strain-trend",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Searching for the origin of Blue Dream",
+          "url": "https://www.leafly.com/news/lifestyle/origin-blue-dream-marijua-strain-santa-cruz",
+          "sourceType": "press",
+          "verification": "full-text",
+          "states": false
+        },
+        {
           "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
           "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
           "sourceType": "press",
@@ -6836,6 +7028,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: What is skunk weed and where did it originate?",
+          "url": "https://www.leafly.com/news/cannabis-101/what-is-skunk-cannabis",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Jack Herer (Sensi Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/jack-herer/sensi-seeds",
           "sourceType": "community",
@@ -6854,6 +7052,13 @@
       "child": "chemdog",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Chem 91",
+          "url": "https://www.leafly.com/strains/chemdawg-91",
+          "sourceType": "community",
+          "verification": "full-text",
+          "states": false
+        },
         {
           "title": "Weedmaps strain page: Chemdog",
           "url": "https://weedmaps.com/strains/chemdog",
@@ -7000,6 +7205,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: Sour Diesel, December 2022 HighLight",
+          "url": "https://www.leafly.com/news/strains-products/sour-diesel-strain-december-2022-highlight",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Newsweed: Origins of Diesel variants",
           "url": "https://www.newsweed.fr/en/origins-diesel-variants/",
           "sourceType": "press",
@@ -7012,6 +7223,12 @@
       "child": "bubba-kush",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Bubba Kush",
+          "url": "https://www.leafly.com/strains/bubba-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Leafly News: Bubba Kush strain anniversary",
           "url": "https://www.leafly.com/news/strains-products/bubba-kush-strain-anniversary-shopping",
@@ -7171,6 +7388,12 @@
       "child": "blue-dream",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly News: Searching for the origin of Blue Dream",
+          "url": "https://www.leafly.com/news/lifestyle/origin-blue-dream-marijua-strain-santa-cruz",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Cannigma: Blue Dream strain",
           "url": "https://cannigma.com/?p=17131",
@@ -8008,6 +8231,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: Pleased as Purple Punch, a Purps family genealogy",
+          "url": "https://www.leafly.com/news/strains-products/purple-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Leafly News (history of the Purples)",
           "url": "https://www.leafly.ca/wp-home/?p=166872",
           "sourceType": "press",
@@ -8299,6 +8528,18 @@
       "child": "cherry-pie",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: F1 Durb",
+          "url": "https://www.leafly.com/strains/f1-durb",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: Just desserts, the Cookies and Cakes family genealogy",
+          "url": "https://www.leafly.com/news/strains-products/cookies-cakes-marijuana-family-strains-appreciation",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Cherry Pie",
           "url": "https://weedmaps.com/strains/cherry-pie",
@@ -8777,6 +9018,19 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: SFV OG Kush",
+          "url": "https://www.leafly.com/strains/sfv-og-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly News: New Strains Alert, Tahoe OG Kush and others",
+          "url": "https://www.leafly.com/news/strains-products/new-strains-alert-lapd-orange-haze-tahoe-og-kush-and-tres-dawg",
+          "sourceType": "press",
+          "verification": "full-text",
+          "states": false
+        },
+        {
           "title": "SeedFinder: Tahoe OG Kush genealogy (The Cali Connection)",
           "url": "https://seedfinder.eu/de/strain-info/tahoe-og-kush/the-cali-connection/genealogy",
           "sourceType": "community",
@@ -9004,6 +9258,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly News: Top 12 OG Kush weed strains of all time",
+          "url": "https://www.leafly.com/news/strains-products/top-og-kush-strains-all-time",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Fire OG genealogy (The Cali Connection)",
           "url": "https://seedfinder.eu/en/strain-info/fire-og/the-cali-connection/genealogy",
           "sourceType": "community",
@@ -9179,6 +9439,12 @@
       "child": "chem-d",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: The story of DogDaze, the Chemdog strain that never was",
+          "url": "https://www.leafly.com/news/strains-products/story-of-dogdaze-chemdog-strain-that-never-was",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps News: Chemdog and 7 strains that come from it",
           "url": "https://weedmaps.com/news/2021/01/chemdog-and-7-strains-that-come-from-it/",
@@ -9444,6 +9710,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: BOG Bubble",
+          "url": "https://www.leafly.com/strains/bog-bubble",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Sour Bubble",
           "url": "https://weedmaps.com/strains/sour-bubble",
           "sourceType": "community",
@@ -9459,7 +9731,8 @@
           "title": "Leafly: Sour Bubble",
           "url": "https://www.leafly.com/strains/sour-bubble",
           "sourceType": "press",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -9942,7 +10215,8 @@
           "title": "Leafly strain page: Starfighter",
           "url": "https://www.leafly.com/strains/starfighter",
           "sourceType": "community",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Leafly strain page: Lemon Alien Dawg",
@@ -10055,7 +10329,8 @@
           "title": "Leafly strain page: SinMint Cookies",
           "url": "https://www.leafly.com/strains/sinmint-cookies",
           "sourceType": "community",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Leafly strain page: Blue Power",
@@ -10250,7 +10525,8 @@
           "title": "Leafly strain page: Gary Payton",
           "url": "https://www.leafly.com/strains/gary-payton",
           "sourceType": "community",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Leafly strain page: Snowman",
@@ -10687,6 +10963,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly News: Top 12 OG Kush weed strains of all time",
+          "url": "https://www.leafly.com/news/strains-products/top-og-kush-strains-all-time",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "GreenState: Godfather OG strain review",
           "url": "https://www.greenstate.com/curated/godfather-og-strain-review/",
           "sourceType": "press",
@@ -10896,6 +11178,12 @@
       "child": "black-lime",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Black Lime",
+          "url": "https://www.leafly.com/strains/black-lime-special-reserve",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Black Lime (Aficionado Seed Collection)",
           "url": "https://seedfinder.eu/en/strain-info/black-lime/aficionado-seed-collection",
@@ -11477,10 +11765,17 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Chocolate Diesel",
+          "url": "https://www.leafly.com/strains/chocolate-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Leafly strain page: Chocolate Thai",
           "url": "https://www.leafly.com/strains/chocolate-thai",
           "sourceType": "community",
-          "verification": "full-text"
+          "verification": "full-text",
+          "states": false
         },
         {
           "title": "Weedmaps strain page: Chocolate Thai",
@@ -11539,6 +11834,12 @@
       "child": "do-si-dos",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly News: The Leafly Strain of the Year 2021 was Dosidos",
+          "url": "https://www.leafly.com/news/strains-products/dosidos-2021-leafly-strain-of-the-year",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: OG Kush Breath",
           "url": "https://weedmaps.com/strains/og-kush-breath-ogkb",
@@ -11628,6 +11929,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly News: GMO Cookies, August 2022 HighLight",
+          "url": "https://www.leafly.com/news/strains-products/gmo-cookies-august-2022-highlight",
+          "sourceType": "press",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps News: Chemdog and 7 strains that come from it",
           "url": "https://weedmaps.com/news/2021/01/chemdog-and-7-strains-that-come-from-it/",
           "sourceType": "press",
@@ -11691,6 +11998,19 @@
       "child": "golden-goat",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Golden Goat",
+          "url": "https://www.leafly.com/strains/golden-goat",
+          "sourceType": "community",
+          "verification": "full-text",
+          "states": false
+        },
+        {
+          "title": "Leafly strain page: Island Sweet Skunk",
+          "url": "https://www.leafly.com/strains/island-sweet-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Island Sweet Skunk",
           "url": "https://weedmaps.com/strains/island-sweet-skunk",

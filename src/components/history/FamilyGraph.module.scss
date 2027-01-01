@@ -66,6 +66,11 @@
   &[data-confidence='documented']:not([data-state='other']) {
     stroke-width: 4;
   }
+
+  /* No source opened yet. */
+  &[data-faint] {
+    opacity: 0.55;
+  }
 }
 
 .note {

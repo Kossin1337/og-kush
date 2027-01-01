@@ -14,10 +14,12 @@ interface Props {
   tone?: 'lead' | 'web' | 'night'
   /** Seconds before the line starts to grow, or null to show it whole. */
   delay: number | null
+  /** No source for it has been opened yet. */
+  faint?: boolean
 }
 
 /** One parent-to-offspring line on a map. It grows from the parent, with a seed at its tip; disputed links are dashed. */
-export default function Route({ from, to, confidence, tone = 'lead', delay }: Props) {
+export default function Route({ from, to, confidence, tone = 'lead', delay, faint }: Props) {
   const drawn = useMotionValue(delay === null ? 1 : 0)
   const curve = arc(from, to)
   const d = useTransform(drawn, (t) => arcPath(curve, t))
@@ -34,7 +36,7 @@ export default function Route({ from, to, confidence, tone = 'lead', delay }: Pr
   }, [delay, drawn, tone])
 
   return (
-    <g className={tone === 'web' ? styles.web : styles.route} data-tone={tone} data-disputed={confidence === 'disputed' || undefined}>
+    <g className={tone === 'web' ? styles.web : styles.route} data-tone={tone} data-disputed={confidence === 'disputed' || undefined} data-faint={faint || undefined}>
       {tone !== 'web' && <motion.path className={styles.casing} d={d} />}
       <motion.path className={styles.line} d={d} />
       {delay !== null && (

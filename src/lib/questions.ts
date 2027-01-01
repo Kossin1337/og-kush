@@ -1,4 +1,5 @@
 import { normaliseText } from './paperFilters'
+import { asksForSmell, comparesSmell, smellHref, smellsNamed } from './smells'
 import type { SearchEntry, SearchHit } from './siteSearch'
 
 /**
@@ -40,72 +41,6 @@ const GUIDES: [slug: string, asks: RegExp][] = [
 
 const PARENTS = /\b(parents?|lineage|genetics?|family|offspring|cross(ed|es)?|descend\w*|ancest\w*|bred|breeder|made from|children of)\b/
 const ORIGIN = /\b(come from|comes from|came from|from where|origins?|originate\w*|born|began|begin|invented|history)\b/
-
-/** Everyday words for the smells on our strains. One word can stand for several: petrol is described as diesel, fuel and gassy. */
-export const SMELLS: [asks: RegExp, smells: string[]][] = [
-  [/\b(petrol|gasoline|gas station)\b/, ['diesel', 'fuel', 'gassy']],
-  [/\bdiesel\w*\b/, ['diesel']],
-  [/\bfuel\w*\b/, ['fuel']],
-  [/\b(gas|gassy)\b/, ['gassy', 'diesel', 'fuel']],
-  [/\boranges?\b/, ['orange', 'mandarin', 'tangerine']],
-  [/\bmandarins?\b/, ['mandarin']],
-  [/\btangerines?\b/, ['tangerine']],
-  [/\blemon(s|y)?\b/, ['lemon']],
-  [/\b(citrus\w*|limes?|limey|grapefruits?)\b/, ['citrus']],
-  [/\b(pines?|piney|forests?|christmas trees?|fir trees?|spruce)\b/, ['pine']],
-  [/\bpepper(s|y)?\b/, ['peppery', 'spicy']],
-  [/\bspic(e|es|ed|y)\b/, ['spicy']],
-  [/\b(flowers|flowery|floral)\b/, ['floral']],
-  [/\b(mint|minty|peppermint|menthol)\b/, ['mint']],
-  [/\b(coffee|espresso)\b/, ['coffee']],
-  [/\b(choc\w*|cocoa|cacao)\b/, ['chocolate']],
-  [/\bvanilla\b/, ['vanilla']],
-  [/\b(toffee|caramel)\b/, ['toffee']],
-  [/\b(candy|candies|sweets|bubble ?gum)\b/, ['candy', 'sweet']],
-  [/\b(sweet|sugar\w*)\b/, ['sweet']],
-  [/\bcream\w*\b/, ['creamy']],
-  [/\bchees[ey]\w*\b/, ['cheese']],
-  [/\bskunk\w*\b/, ['skunky']],
-  [/\b(pungent|stinky|stinking)\b/, ['pungent', 'skunky']],
-  [/\bstrawberr\w*\b/, ['strawberry', 'berry']],
-  [/\b(berry|berries|blueberr\w*|raspberr\w*|blackberr\w*)\b/, ['berry']],
-  [/\bgrapes?\b/, ['grape']],
-  [/\bcherr(y|ies)\b/, ['cherry']],
-  [/\bmango(s|es)?\b/, ['mango']],
-  [/\bpineapples?\b/, ['pineapple']],
-  [/\btropical\b/, ['tropical']],
-  [/\bfruit\w*\b/, ['fruity']],
-  [/\b(earth\w*|soil|dirt)\b/, ['earthy']],
-  [/\bwood(s|y)?\b/, ['woody']],
-  [/\bsandalwood\b/, ['sandalwood']],
-  [/\bherb(s|al)?\b/, ['herbal']],
-  [/\bmusk\w*\b/, ['musky']],
-  [/\bhash\w*\b/, ['hashy']],
-  [/\bsour\b/, ['sour']],
-  [/\bnut(s|ty)\b/, ['nutty']],
-  [/\bchestnuts?\b/, ['chestnut']],
-]
-
-const SMELLING = /\b(smell\w*|aromas?|aromatic|scent\w*|stinks?|tast(e|es|ing)|flavou?r\w*|odou?rs?|reek\w*)\b/
-/** "Smells like blueberry" asks for the smell, "smell of Blueberry" may well mean the strain. */
-const SMELLS_LIKE = /\b(smell|scent|stink|tast|flavou?r|reek)\w* (\w+ )?(like|similar to)\b/
-
-/** The smells a text names, in the words our strains are described with. */
-export function smellsNamed(query: string): string[] {
-  const text = normaliseText(query)
-  return [...new Set(SMELLS.flatMap(([asks, smells]) => (asks.test(text) ? smells : [])))]
-}
-
-/** Whether someone asks about smell at all, and so means "pine" as a smell. */
-export const asksForSmell = (query: string): boolean => SMELLING.test(normaliseText(query))
-
-/** The question without the words that only say it is about a smell: "strong smell of roses" leaves "roses". */
-export const withoutSmellTalk = (words: string[]): string[] => {
-  const left = words.filter((word) => !SMELLING.test(word) && !/^(like|strong|strongly|similar|really|very|bit|little|something)$/.test(word))
-  return left.length > 0 ? left : words
-}
-
-export const smellHref = (smell: string) => `/strains?aroma=${encodeURIComponent(smell)}`
 
 const asked = (rules: [string, RegExp][], query: string): string[] => {
   const text = normaliseText(query)
@@ -164,7 +99,7 @@ export function understand(entries: SearchEntry[], query: string): SearchHit[] {
   const origin = first && ORIGIN.test(text) ? [page(`Where ${nameOf(first)} began`, `/history/map?strain=${idOf(first)}`)] : []
 
   const smells = asksForSmell(query) ? smellsNamed(query).flatMap((smell) => at(smellHref(smell))) : []
-  const [smellsFirst, smellsAfter] = SMELLS_LIKE.test(text) ? [smells, []] : [[], smells]
+  const [smellsFirst, smellsAfter] = comparesSmell(query) ? [smells, []] : [[], smells]
 
   const hits: SearchHit[] = [...topics, ...smellsFirst, ...compared, ...family, ...strains, ...smellsAfter, ...origin, ...terpenes, ...guides]
   return hits.filter(({ href }, index) => hits.findIndex((hit) => hit.href === href) === index)

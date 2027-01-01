@@ -1,5 +1,5 @@
 import timelineJson from '@data/timeline.json'
-import { checkOf } from '@/components/history/check'
+import { checkOf, countClaims } from '@/components/history/check'
 import { DEFAULT_STRAIN, type SlimLineage, type SlimProfile } from '@/components/history/slim'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { erasByStrain, groupEras, type TimelineEvent } from '@/lib/eras'
@@ -13,6 +13,15 @@ import { detailOf } from './detail'
 
 const timeline = timelineJson as unknown as TimelineEvent[]
 export const eras = groupEras(timeline)
+
+/** How many claims rest on a source that we opened: what the pages say about themselves. */
+export const claims = {
+  events: countClaims(timeline),
+  strains: countClaims(lineage.nodes),
+  links: countClaims(lineage.edges),
+  all: countClaims([...timeline, ...lineage.nodes, ...lineage.edges]),
+}
+
 const eraOf = erasByStrain(lineage.nodes, eras)
 const strainOf = new Map(strains.map((strain) => [strain.id, strain]))
 

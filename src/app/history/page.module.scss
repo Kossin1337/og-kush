@@ -60,6 +60,14 @@
   }
 }
 
+/* A line of its own above the links. */
+.count {
+  flex-basis: 100%;
+  max-width: none;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .fine {
   display: flex;
   flex-wrap: wrap;

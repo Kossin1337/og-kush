@@ -9,12 +9,17 @@
 
 $big: clamp(2.75rem, 6vw, 5.5rem);
 
-// As large as the name allows: two even lines on a phone, one line across the page otherwise.
 // A low window, such as a small laptop: everything in the hero draws in, so the facts stay above the fold.
 $low: '(min-width: #{$bp-lg}) and (max-height: 50rem)';
 
+// As large as the name allows: two even lines on a phone, one line across the page otherwise.
 $name-phone: min(8.5rem, (100cqi - 2 * var(--gutter)) / var(--two));
 $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(--one));
+
+// Going back with the keyboard, the focus stops below the header.
+:root:has(.hero) main :is(a, button, input, summary) {
+  scroll-margin-top: 6rem;
+}
 
 .hero {
   @include stage(38%, 56%, 75% 85%);
@@ -99,12 +104,46 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
   z-index: 2;
   padding: 1rem var(--gutter) 0;
 
-  > p {
+  > p,
+  > .inside > p {
     max-width: 32ch;
     margin: 0 0 0.6rem;
     font-size: 1.15rem;
     font-weight: 600;
     line-height: 1.4;
+  }
+
+  // Terpenes on the left, THC or a ratio on the right, so both are on the first screen of a tablet.
+  @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: start;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > .inside {
+      grid-row-end: span 3;
+    }
+
+    > :is(.ratio, .potency) {
+      grid-row: 1 / span 4;
+      grid-column: 2;
+      margin: 0;
+    }
+
+    &:has(> .ratio):has(> .potency) {
+      > .ratio {
+        grid-row: 1 / span 2;
+        margin-bottom: 1rem;
+      }
+
+      > .potency {
+        grid-row: 3 / span 2;
+      }
+    }
   }
 
   @include from($bp-lg) {
@@ -119,12 +158,30 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
   }
 }
 
+// A large screen has room for facts that hold their own beside the name.
+@include from(106rem) {
+  .legend {
+    > p,
+    > .inside > p {
+      font-size: 1.35rem;
+    }
+
+    > :is(.ratio, .potency) {
+      max-width: 32rem;
+    }
+
+    .potency strong {
+      font-size: 2.5rem;
+    }
+  }
+}
+
 .evidence {
   margin-bottom: 0.9rem;
   font-size: 1rem;
 }
 
-.legend > .care {
+.legend > .inside > .care {
   margin: -0.3rem 0 0.9rem;
   font-size: 1rem;
   font-weight: 400;
@@ -306,6 +363,7 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
     > p {
       margin: 0.6rem 0 0;
       line-height: 1.4;
+      text-wrap: pretty;
     }
   }
 
@@ -405,6 +463,24 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
   .facts {
     display: grid;
     gap: 0.9rem;
+  }
+
+  // Full width under the chart on a tablet, so the facts stand in a row instead of a thin column.
+  @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+    .facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .caveats {
+      columns: 2;
+      column-gap: 2rem;
+
+      li {
+        margin: 0 0 0.7rem;
+        break-inside: avoid;
+      }
+    }
   }
 
   @include from($bp-lg) {

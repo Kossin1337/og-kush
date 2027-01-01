@@ -265,7 +265,13 @@ export default function HeroBloom({
       )}
 
       <div className={styles.controls}>
-        <button type="button" aria-expanded={reading} aria-controls="bloom-notes" onClick={read}>
+        <button
+          type="button"
+          aria-expanded={reading}
+          aria-controls="bloom-notes"
+          onClick={read}
+          onKeyDown={(event) => event.key === 'Escape' && reading && read()}
+        >
           {reading ? 'Close the labels' : 'How to read the bloom'}
         </button>
         {live && !reading && (

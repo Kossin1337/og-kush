@@ -1,6 +1,8 @@
+import timeline from '@data/timeline.json'
 import { describe, expect, it } from 'vitest'
-import { checkOf, checkText } from '@/components/history/check'
+import { checkOf, checkText, countClaims, countExcerpts, splitSources } from '@/components/history/check'
 import { lineage } from '@/lib/data'
+import type { Source } from '@/lib/types'
 import { firstYear, yearSteps } from '@/lib/years'
 
 describe('the years on the map', () => {
@@ -33,8 +35,38 @@ describe('how well a claim was checked', () => {
 
   it('counts the opened sources and never rounds up', () => {
     expect(checkText([source('full-text')])).toBe('Source opened')
-    expect(checkText([source('full-text'), source('full-text')])).toBe('All sources opened')
-    expect(checkText([source('full-text'), source('search-snippet'), source('abstract')])).toBe('1 of 3 sources opened')
+    expect(checkText([source('full-text'), source('full-text')])).toBe('2 sources opened')
+    expect(checkText([source('full-text'), source('search-snippet'), source('abstract')])).toBe('Source opened')
     expect(checkText([source('search-snippet'), source('search-snippet')])).toBe('Seen only in search excerpts')
+  })
+
+  it('lists every source, and calls excerpts extra only beside an opened one', () => {
+    const [opened, excerpt] = [source('full-text'), source('search-snippet')]
+    expect(splitSources([excerpt, opened])).toEqual({ proof: [opened], further: [excerpt], read: [] })
+    expect(splitSources([excerpt, excerpt])).toEqual({ proof: [excerpt, excerpt], further: [], read: [] })
+  })
+
+  it('never counts a page that we read but that does not say it', () => {
+    const [aside, excerpt] = [{ ...source('full-text'), states: false }, source('search-snippet')]
+    expect(checkOf([aside, excerpt])).toBe('excerpt')
+    expect(checkText([aside, source('full-text')])).toBe('Source opened')
+    expect(splitSources([aside, excerpt])).toEqual({ proof: [excerpt], further: [], read: [aside] })
+    expect(countClaims([{ sources: [aside, excerpt] }])).toMatchObject({ opened: 0, excerpt: 1 })
+  })
+
+  it('has a source for every claim that says it', () => {
+    const claims = [...lineage.nodes, ...lineage.edges, ...(timeline as unknown as { sources: Source[] }[])]
+    expect(claims.filter(({ sources }) => checkOf(sources) === null)).toEqual([])
+  })
+
+  it('tells extra reading from excerpts that carry a claim alone', () => {
+    const page = (url: string, verification: 'full-text' | 'search-snippet') => ({ url, verification })
+    const claims = [{ sources: [page('a', 'full-text'), page('b', 'search-snippet'), page('c', 'search-snippet')] }, { sources: [page('c', 'search-snippet')] }, { sources: [page('a', 'search-snippet')] }]
+    expect(countExcerpts(claims)).toEqual({ beside: 1, alone: 1 })
+  })
+
+  it('counts each claim once, at its best source', () => {
+    const count = countClaims([{ sources: [source('search-snippet'), source('full-text')] }, { sources: [source('abstract')] }, { sources: [source('search-snippet')] }, { sources: [] }])
+    expect(count).toEqual({ total: 4, opened: 1, abstract: 1, excerpt: 2 })
   })
 })

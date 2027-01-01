@@ -4,6 +4,7 @@ import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
 import { type Evidence, evidenceOf, UNCHECKED } from './strainEvidence'
 import type { Strain, Terpene } from './types'
+import { smellGroups } from './smells'
 
 export type DataKind = 'measured' | 'ranking' | 'none'
 
@@ -153,9 +154,61 @@ export const isChecked = (row: StrainRow): boolean => row.evidence.every(({ text
 
 const byName = (a: StrainRow, b: StrainRow) => a.name.localeCompare(b.name, 'en')
 
+/** What a query asks for when it is about a smell. */
+export interface AskedSmell {
+  /** Words our sources use for it. */
+  words: string[]
+  /** "sweet and earthy", ready for "described as …". */
+  text: string
+  /** Strains with such a smell, before any other filter. */
+  ids: Set<string>
+}
+
+const oneOf = new Intl.ListFormat('en-GB', { type: 'disjunction' })
+const allOf = new Intl.ListFormat('en-GB')
+
+/** Reads smells in "weed that smells like oranges" or just "petrol". Null without one, or when the question says "not". */
+export function askedSmell(rows: StrainRow[], query: string): AskedSmell | null {
+  const known = new Set(rows.flatMap(({ described }) => described))
+  const asked = smellGroups(query)
+    .map((words) => words.filter((word) => known.has(word)))
+    .filter((words) => words.length > 0)
+  if (asked.length === 0) return null
+  const has = (row: StrainRow) => (words: string[]) => words.some((word) => row.described.includes(word))
+  const every = rows.filter((row) => asked.every(has(row)))
+  const found = every.length > 0 ? every : rows.filter((row) => asked.some(has(row)))
+  const words = [...new Set(asked.flat())]
+  return {
+    words,
+    text: every.length > 0 ? allOf.format(asked.map((group) => oneOf.format(group))) : oneOf.format(words),
+    ids: new Set(found.map(({ id }) => id)),
+  }
+}
+
+const separate = (text: string) => ` ${text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join(' ')} `
+
+/** Whether a name is part of the query or the query part of a name, letter by letter. */
+const isNamed = ({ name, aliases }: StrainRow, query: string): boolean =>
+  [name, ...aliases].some(
+    (label) =>
+      normalise(label).includes(normalise(query)) || (normalise(label).length > 2 && separate(query).includes(separate(label))),
+  )
+
+/** Names first. A smell counts when no name fits as typed, and a slip of the pen only when it is no smell either. */
+function answer(rows: StrainRow[], query: string): { rows: StrainRow[]; smell: AskedSmell | null } {
+  const named = searchStrains(rows, query)
+  if (!query.trim() || named.some((row) => isNamed(row, query))) return { rows: named, smell: null }
+  const smell = askedSmell(rows, query)
+  return smell ? { rows: rows.filter(({ id }) => smell.ids.has(id)), smell } : { rows: named, smell: null }
+}
+
+/** The smell a query was read as, when it was not a name. */
+export const smellInsteadOfName = (rows: StrainRow[], query: string) => answer(rows, query).smell
+
 export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow[] {
   const { q, lead, has, aroma, kind, type, potency, source, sort } = filters
-  const found = searchStrains(rows, q).filter(
+  const { rows: answers, smell } = answer(rows, q)
+  const found = answers.filter(
     (row) =>
       (!lead || row.terpenes[0]?.id === lead) &&
       (!has || row.terpenes.some(({ id }) => matchesTerpene(id, has))) &&
@@ -166,7 +219,7 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
       (source !== 'checked' || isChecked(row)),
   )
   // A search by name keeps its own order: names that start with the query first.
-  if (sort === NO_FILTERS.sort && q.trim()) return found
+  if (sort === NO_FILTERS.sort && q.trim() && !smell) return found
 
   const leads = leadCounts(rows).map(({ id }) => id)
   const place = (row: StrainRow) => {

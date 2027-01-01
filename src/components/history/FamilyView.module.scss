@@ -72,6 +72,17 @@ $down: $ember;
   }
 }
 
+/* A relative whose link has no opened source yet stands back: a thinner name and a softer ring. */
+.view [data-faint] {
+  strong {
+    font-weight: 500;
+  }
+
+  .bloom {
+    opacity: 0.8;
+  }
+}
+
 /* Blooms of a new family open one after the other. Only the inside moves, so the flight of the picked bloom is not disturbed. */
 .open {
   display: block;
@@ -235,6 +246,10 @@ $down: $ember;
 
   [data-confidence='disputed'] {
     stroke-dasharray: 8 7;
+  }
+
+  [data-faint] {
+    opacity: 0.5;
   }
 }
 

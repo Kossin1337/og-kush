@@ -3,9 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Fragment, memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ANY_PINENE,
+  askedSmell,
   filterOptions,
   filterRows,
   filtersToQuery,
@@ -20,6 +21,7 @@ import {
   shareOf,
   shelvesOf,
   smellCounts,
+  smellInsteadOfName,
   TOP,
   type DataKind,
   type Option,
@@ -37,6 +39,7 @@ import { terpeneField } from './strains/field'
 import EvidenceChips from './strains/EvidenceChips'
 import { MAX_PICKS, pickStore } from './strains/picks'
 import StrainCard from './strains/StrainCard'
+import { useKeptFocus } from './strains/useKeptFocus'
 import TerpeneBar from './TerpeneBar'
 import styles from './StrainExplorer.module.scss'
 
@@ -44,8 +47,8 @@ import styles from './StrainExplorer.module.scss'
 const Card = memo(StrainCard)
 
 const SMELLS_SHOWN = 12
-/** Terpenes that lead this few strains keep their own width, so they never fill a line by themselves. */
-const ALONE = 2
+/** Terpenes that lead this few strains share one tile, so a single strain never looks as weighty as fifty. */
+const FEW = 2
 const EASE = [0.2, 0.8, 0.2, 1] as const
 /** Cards on the first screen, whose pictures should not wait. */
 const EAGER = 10
@@ -112,6 +115,52 @@ function Choice({
         )}
       </select>
     </label>
+  )
+}
+
+/** A menu behind words of our own, so it can stand in a sentence or look like the tile beside it. */
+function Menu({
+  label,
+  value,
+  any,
+  options,
+  onChange,
+  children,
+  ...rest
+}: {
+  label: string
+  value: string
+  /** Text of the empty choice. */
+  any: string
+  options: Option[]
+  onChange: (value: string) => void
+  children: React.ReactNode
+} & Omit<React.ComponentProps<'span'>, 'onChange'>) {
+  const groups = [...new Set(options.map(({ group }) => group))]
+  const items = (wanted: string | undefined) =>
+    options
+      .filter(({ group }) => group === wanted)
+      .map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))
+  return (
+    <span {...rest}>
+      <span aria-hidden="true">{children}</span>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="">{any}</option>
+        {groups.map((group) =>
+          group ? (
+            <optgroup key={group} label={group}>
+              {items(group)}
+            </optgroup>
+          ) : (
+            items(group)
+          ),
+        )}
+      </select>
+    </span>
   )
 }
 
@@ -183,6 +232,13 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   const [open, setOpen] = useState(false)
   const picked = useSyncExternalStore(pickStore.subscribe, pickStore.read, pickStore.readOnServer)
   const results = useRef<HTMLDivElement>(null)
+  const page = useRef<HTMLDivElement>(null)
+  // On with the next strain in the tray, or with the smell just chosen, or else with the list.
+  useKeptFocus(page, ({ element }, root) => {
+    const inTray = element.getAttribute('aria-label')?.startsWith('Remove')
+    const after = inTray ? '[data-tray] ul button' : '[data-understood] select'
+    return root.querySelector<HTMLElement>(after) ?? results.current
+  })
 
   // The address follows the filters. Links and the back button work the other way round.
   const written = useRef(params.toString())
@@ -216,8 +272,34 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     [rows, filters.has, filters.aroma],
   )
   const notes = useMemo(() => new Map(rows.map((row) => [row.id, withoutStatus(row.evidence)])), [rows])
-  const leads = useMemo(() => leadCounts(rows), [rows])
-  const smells = useMemo(() => smellCounts(rows).slice(0, SMELLS_SHOWN), [rows])
+  const [leads, rareLeads] = useMemo(() => {
+    const all = leadCounts(rows)
+    return [all.filter(({ count }) => count > FEW), all.filter(({ count }) => count <= FEW)]
+  }, [rows])
+  const rareLead = rareLeads.find(({ id }) => id === filters.lead)
+  const ofStrain = filters.aroma && !filters.aroma.startsWith('terpene-') ? filters.aroma : ''
+  const smells = useMemo(() => {
+    const words = smellCounts(rows).map(({ word }) => word)
+    const common = words.slice(0, SMELLS_SHOWN)
+    // A link may ask for a rare smell, which then needs a button to switch it off.
+    return ofStrain && words.includes(ofStrain) && !common.includes(ofStrain) ? [ofStrain, ...common.slice(0, -1)] : common
+  }, [rows, ofStrain])
+  const strip = useRef<HTMLDivElement>(null)
+  // On a phone the smells are one line to swipe. The chosen one has to be in view.
+  useEffect(() => {
+    const line = strip.current
+    const chosen = line?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!line || !chosen) return
+    const [from, to] = [line.getBoundingClientRect(), chosen.getBoundingClientRect()]
+    if (to.right > from.right - 24 || to.left < from.left) line.scrollLeft += to.left - from.left - (from.width - to.width) / 2
+  }, [ofStrain])
+  const smell = useMemo(() => smellInsteadOfName(rows, filters.q), [rows, filters.q])
+  const alsoSmell = useMemo(() => (smell ? null : askedSmell(rows, filters.q)), [rows, filters.q, smell])
+  // Strains with the smell asked for, before the other filters.
+  const smelling = useMemo(
+    () => (filters.aroma || smell ? filterRows(rows, { ...NO_FILTERS, aroma: filters.aroma, q: filters.q }).length : 0),
+    [rows, filters.aroma, filters.q, smell],
+  )
   // Counts on the controls answer "how many would I see", given every other filter.
   const reachable = useMemo(
     () => new Map(leadCounts(filterRows(rows, { ...filters, lead: '' })).map(({ id, count }) => [id, count])),
@@ -391,12 +473,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   )
 
   return (
-    <>
-      <section className={styles.stage} data-searching={filters.q.trim() ? '' : undefined}>
+    <div ref={page} className={styles.page}>
+      <section className={styles.stage} data-searching={filters.q.trim() ? '' : undefined} data-smell={filters.aroma ? '' : undefined}>
         <div className={styles.ask}>
           <h1>Strains</h1>
           <form className={styles.search} action="/strains" role="search" onSubmit={(event) => event.preventDefault()}>
-            <label htmlFor="strain-q">Name or nickname</label>
+            <label htmlFor="strain-q">Name, nickname or smell</label>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="6" />
               <path d="m13 13 5 5" />
@@ -406,15 +488,15 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               type="search"
               name="q"
               autoComplete="off"
-              placeholder="Name or nickname"
+              placeholder="Name or smell"
               value={filters.q}
               onChange={(event) => set({ q: event.target.value })}
             />
           </form>
           <fieldset className={styles.smells} data-used={filters.aroma ? '' : undefined}>
             <legend>Smells like</legend>
-            <div>
-              {smells.map(({ word }) => (
+            <div ref={strip}>
+              {smells.map((word) => (
                 <button
                   key={word}
                   type="button"
@@ -479,21 +561,25 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                 aria-pressed={filters.lead === id}
                 data-empty={reachable.has(id) ? undefined : ''}
                 data-dim={filters.lead && filters.lead !== id ? '' : undefined}
-                style={{ ...terpeneField(id), flexGrow: count > ALONE ? count : 0 }}
+                style={{ ...terpeneField(id), flexGrow: count }}
                 onClick={() => set({ lead: filters.lead === id ? '' : id })}
               >
-                <span>
-                  {/* A name of two words stands on two lines, so the smallest group needs no line of its own. */}
-                  {name.split(' ').map((word, place) => (
-                    <Fragment key={word}>
-                      {place > 0 && <br />}
-                      {word}{' '}
-                    </Fragment>
-                  ))}
-                </span>{' '}
-                <small>{reachable.get(id) ?? 0}</small>
+                <span>{name}</span> <small>{reachable.get(id) ?? 0}</small>
               </button>
             ))}
+            <Menu
+              className={styles.rare}
+              label="Another main terpene"
+              any="Any"
+              value={rareLead?.id ?? ''}
+              options={rareLeads.map(({ id, name }) => ({ value: id, label: `${name} (${reachable.get(id) ?? 0})` }))}
+              onChange={(lead) => set({ lead })}
+              data-on={rareLead ? '' : undefined}
+              style={rareLead && terpeneField(rareLead.id)}
+            >
+              {rareLead?.name ?? 'Another one'}{' '}
+              <small>{(rareLead ? [rareLead] : rareLeads).reduce((sum, { id }) => sum + (reachable.get(id) ?? 0), 0)}</small>
+            </Menu>
           </div>
         </fieldset>
       </section>
@@ -558,17 +644,58 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         </div>
       </div>
 
-      <div ref={results} className={styles.results} data-searching={filters.q.trim() ? '' : undefined}>
+      <div ref={results} tabIndex={-1} className={styles.results} data-searching={filters.q.trim() ? '' : undefined}>
         {filters.type && (
           <p className={styles.note}>
             Indica, sativa and hybrid are shop labels. They do not predict which terpenes are inside.{' '}
             <a href="#shop-labels">What studies found</a>
           </p>
         )}
-        {filters.aroma && !filters.aroma.startsWith('terpene-') && (
-          <p className={styles.note}>
-            We have a sourced smell for {withSmell} of {rows.length} strains. The other {rows.length - withSmell} cannot
-            show up here.
+        {(filters.aroma || smell) && visible.length > 0 && (
+          <div className={styles.understood} data-understood>
+            <p>
+              {visible.length < smelling ? `${visible.length} of ${smelling}` : smelling} {smelling === 1 ? 'strain' : 'strains'}{' '}
+              {filters.aroma.startsWith('terpene-') ? 'with a main terpene that smells' : 'described as'}{' '}
+              {filters.aroma ? (
+                <Menu
+                  className={styles.word}
+                  label="Change the smell"
+                  any="Any smell"
+                  value={filters.aroma}
+                  options={options.aroma}
+                  onChange={(aroma) => set({ aroma })}
+                >
+                  {filters.aroma.replace('terpene-', '')}
+                </Menu>
+              ) : (
+                smell?.text
+              )}
+            </p>
+            {smell && (
+              <div>
+                <span>No strain is called “{filters.q.trim()}”, so we read it as a smell.</span>
+                {smell.words.length > 1 &&
+                  smell.words.map((aroma) => (
+                    <button key={aroma} type="button" onClick={() => set({ q: '', aroma })}>
+                      Only {aroma}
+                    </button>
+                  ))}
+                <button type="button" onClick={clear}>
+                  Show all {rows.length}
+                </button>
+              </div>
+            )}
+            {!filters.aroma.startsWith('terpene-') && (
+              <small>For {rows.length - withSmell} other strains we have no source for the smell.</small>
+            )}
+          </div>
+        )}
+        {alsoSmell && visible.length > 0 && (
+          <p className={styles.alsoSmell}>
+            These have it in the name. Looking for the smell?
+            <button type="button" onClick={() => set({ q: '', aroma: alsoSmell.words[0] })}>
+              Strains described as {alsoSmell.words[0]}
+            </button>
           </p>
         )}
         {(filters.potency || byPotency) && (
@@ -597,7 +724,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                   {shown.length} {shown.length === 1 ? 'strain' : 'strains'}. {SHELF[kind].text}
                 </p>
                 <Status rows={shown} only={filters.source === 'checked'} onChange={(source) => set({ source })} />
-                {kind === 'measured' && (
+                {kind === 'measured' && !anyFilter && (
                   <p>
                     A lab label on your jar? <Link href="/strains/yours">Draw its bloom</Link>
                   </p>
@@ -617,6 +744,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         {pickedRows.length > 0 && (
           <motion.div
             className={styles.tray}
+            data-tray
             role="region"
             aria-label="Strains to compare"
             initial={reduceMotion ? false : { y: '140%' }}
@@ -658,6 +786,6 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   )
 }

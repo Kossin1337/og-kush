@@ -134,6 +134,10 @@
   [data-confidence='disputed'] small {
     border-left-style: dashed;
   }
+
+  [data-faint] small {
+    border-left-color: rgba($leaf, 0.4);
+  }
 }
 
 .show {

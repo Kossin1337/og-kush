@@ -3,7 +3,6 @@
 import { animate, AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import SourceList from '@/components/SourceList'
 import type { TimelineEra, TimelineEvent } from '@/lib/eras'
 import { shortName } from '@/lib/genealogy'
 import { growSprouts, textWidth, type Box, type MapPoint, type Sprout } from '@/lib/spread'
@@ -19,6 +18,7 @@ import map from './Map.module.scss'
 import MapTag, { tagSize } from './MapTag'
 import Route from './Route'
 import type { SlimLineage } from './slim'
+import Sources from './Sources'
 import { useSize } from './useSize'
 import { strainHref } from './strainHref'
 import { useStill } from './useStill'
@@ -282,10 +282,10 @@ export default function Journey({ eras, lineage, points, places, region, childre
       )}
       <details className={styles.sources}>
         <summary>
-          {CONFIDENCE_LABEL[item.confidence]}, {item.sources.length} {item.sources.length === 1 ? 'source' : 'sources'} <Checked sources={item.sources} />
+          {CONFIDENCE_LABEL[item.confidence]}, <Checked sources={item.sources} lower />
         </summary>
         <p>{EVENTS[item.confidence]}</p>
-        <SourceList sources={item.sources} />
+        <Sources sources={item.sources} />
       </details>
     </li>
   )
@@ -318,7 +318,7 @@ export default function Journey({ eras, lineage, points, places, region, childre
             <AnimatePresence>
               {routes.map(({ edge, key, from, to }, i) => (
                 <motion.g key={`${active}:${key}`} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                  <Route from={from} to={to} confidence={edge.confidence} delay={reduceMotion ? null : 0.6 + (i % 16) * 0.09} />
+                  <Route from={from} to={to} confidence={edge.confidence} faint={edge.check === 'excerpt'} delay={reduceMotion ? null : 0.6 + (i % 16) * 0.09} />
                 </motion.g>
               ))}
             </AnimatePresence>

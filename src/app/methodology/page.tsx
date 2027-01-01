@@ -1,6 +1,7 @@
 import timeline from '@data/timeline.json'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { countClaims, countExcerpts } from '@/components/history/check'
 import { getPaper } from '@/components/learn/Cite'
 import { shortCite } from '@/components/research/paperInfo'
 import { type Correction, CORRECTIONS, EXCERPT_CHECK, PUBMED_CHECK } from '@/components/research/corrections'
@@ -20,30 +21,22 @@ export const metadata: Metadata = {
 
 type Checked = { verification: Verification }
 
-/** Each page once, at the furthest level we reached with it. */
-function distinct(sources: Source[]): Checked[] {
-  const best = new Map<string, Checked>()
-  for (const { url, verification } of sources) {
-    const known = best.get(url)
-    if (!known || VERIFICATION_ORDER.indexOf(verification) < VERIFICATION_ORDER.indexOf(known.verification)) {
-      best.set(url, { verification })
-    }
-  }
-  return [...best.values()]
-}
+/** Everything the history pages claim: events, origin stories and family links. */
+const CLAIMS = [...(timeline as unknown as { sources: Source[] }[]), ...lineage.nodes, ...lineage.edges]
+const HISTORY = countClaims(CLAIMS)
+const EXCERPTS = countExcerpts(CLAIMS)
 
-const HISTORY = distinct(
-  [...(timeline as unknown as { sources: Source[] }[]), ...lineage.nodes, ...lineage.edges].flatMap(
-    ({ sources }) => sources,
-  ),
-)
+const countBy = (items: Checked[]) => (level: Verification) => items.filter(({ verification }) => verification === level).length
 
-const RECORDS: { label: string; items: Checked[] }[] = [
-  { label: 'Papers', items: papers },
-  { label: 'Strain profiles with amounts', items: strains.flatMap(({ terpeneProfile }) => terpeneProfile ?? []) },
-  { label: 'Sources for strain rankings', items: strains.flatMap(({ dominantSources }) => dominantSources ?? []) },
-  { label: 'Sources for terpene facts', items: terpenes.flatMap(({ sources }) => sources) },
-  { label: 'Sources for history and family trees', items: HISTORY },
+const RECORDS: { label: string; count: (level: Verification) => number }[] = [
+  { label: 'Papers', count: countBy(papers) },
+  { label: 'Strain profiles with amounts', count: countBy(strains.flatMap(({ terpeneProfile }) => terpeneProfile ?? [])) },
+  { label: 'Sources for strain rankings', count: countBy(strains.flatMap(({ dominantSources }) => dominantSources ?? [])) },
+  { label: 'Sources for terpene facts', count: countBy(terpenes.flatMap(({ sources }) => sources)) },
+  {
+    label: 'History: events, origin stories and family links',
+    count: (level) => ({ 'full-text': HISTORY.opened, dataset: 0, abstract: HISTORY.abstract, 'search-snippet': HISTORY.excerpt })[level],
+  },
 ]
 
 const LEVEL: Record<Verification, string> = {
@@ -102,14 +95,13 @@ function CorrectionList({ items }: { items: Correction[] }) {
 }
 
 export default function MethodologyPage() {
-  const count = (level: Verification, items: Checked[]) =>
-    items.filter(({ verification }) => verification === level).length
-  const opened = count('full-text', papers)
-  const excerptOnly = count('search-snippet', papers)
+  const count = countBy(papers)
+  const opened = count('full-text')
+  const excerptOnly = count('search-snippet')
   const entries = papers.map(toLibraryEntry)
   const found = (result: 'null' | 'safety') => entries.filter((entry) => entry.result === result).length
   const people = entries.filter(({ subject }) => subject === 'people').length
-  const abstracts = count('abstract', papers)
+  const abstracts = count('abstract')
   const profiles = strains.flatMap(({ terpeneProfile }) => terpeneProfile ?? [])
   const documented = lineage.edges.filter(({ confidence }) => confidence === 'documented').length
 
@@ -167,8 +159,8 @@ export default function MethodologyPage() {
           </p>
         </div>
         <ul className={styles.records}>
-          {RECORDS.map(({ label, items }) => {
-            const levels = VERIFICATION_ORDER.map((level) => ({ level, total: count(level, items) }))
+          {RECORDS.map(({ label, count: of }) => {
+            const levels = VERIFICATION_ORDER.map((level) => ({ level, total: of(level) }))
             return (
               <li key={label}>
                 <h3>{label}</h3>
@@ -197,8 +189,12 @@ export default function MethodologyPage() {
         <p className={styles.small}>
           “Opened and checked” means that we opened the source itself and checked the tables or passages we cite, not
           every page. For a Leafly or Wikipedia page, that confirms what the page says, not that it is true. Counted from
-          our data when this page was built. History sources are counted once each. Other sources are counted each time we
-          use them.
+          our data when this page was built. A source is counted each time we use it.
+        </p>
+        <p className={styles.small}>
+          For history we count claims, not pages: {number(HISTORY.opened)} of {number(HISTORY.total)} have at least one source
+          that we opened and that says so itself. Another {number(EXCERPTS.beside)} pages stand beside them as further reading. We have
+          seen those only in search excerpts.
         </p>
         <p className={styles.small}>
           How a terpene smells, when it boils and where else it is found comes mostly from supplier and reference pages. We

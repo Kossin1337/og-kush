@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import Family from '@/components/history/Family'
 import { lineage, strains } from '@/lib/data'
 import { layoutGenealogy, shortName } from '@/lib/genealogy'
-import { chosenStrain, profiles, slim, terpeneNames, type StrainQuery } from '../data'
+import { chosenStrain, claims, profiles, slim, terpeneNames, type StrainQuery } from '../data'
 
 const layout = layoutGenealogy(lineage)
 
-const opened = slim.edges.filter(({ check }) => check === 'opened').length
+const { links } = claims
 
 type Props = { searchParams: StrainQuery }
 
@@ -29,8 +29,8 @@ export default async function FamilyPage({ searchParams }: Props) {
         <h1>Who came from whom</h1>
         <p>
           Pick a bloom to move through the tree. Much of this history was passed on by word of mouth, so each link says how
-          well it is supported. For {opened} of the {slim.edges.length} links we opened a source and read it. The others are
-          marked, because we have only seen them in search excerpts.
+          well it is supported. For {links.opened} of the {links.total} links we opened a source and read it. The others are
+          fainter and marked, because we have only seen them in search excerpts.
         </p>
       </div>
     </Family>

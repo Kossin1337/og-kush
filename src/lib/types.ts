@@ -18,6 +18,8 @@ export interface Source {
   url: string
   sourceType: SourceType
   verification: Verification
+  /** False when we read the page and it is related, but does not say the claim itself. Such a page never counts as proof. */
+  states?: false
 }
 
 export type Certainty = 'high' | 'moderate' | 'low' | 'very-low'

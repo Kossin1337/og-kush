@@ -73,6 +73,7 @@ export default function Family({ lineage, firstDetail, layout, profiles, terpene
             <li data-line="documented">Documented</li>
             <li data-line="widely-reported">Widely reported</li>
             <li data-line="disputed">Disputed</li>
+            <li data-line="faint">No source opened yet</li>
             <li data-mark="landrace">Landrace</li>
             <li data-mark="hollow">Hollow: its origin is disputed</li>
           </ul>

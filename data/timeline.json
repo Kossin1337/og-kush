@@ -155,6 +155,12 @@
     "confidence": "widely-reported",
     "sources": [
       {
+        "title": "Cannabis in Mexico - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabis_in_Mexico",
+        "sourceType": "community",
+        "verification": "full-text"
+      },
+      {
         "title": "Home Grown: Marijuana and the Origins of Mexico's War on Drugs (UNC Press)",
         "url": "https://uncpress.org/book/9781469613727/home-grown",
         "sourceType": "academic",
@@ -360,6 +366,12 @@
     ],
     "confidence": "documented",
     "sources": [
+      {
+        "title": "Leafly News: Dustup over NIDA-grown cannabis leads Johns Hopkins to drop PTSD study",
+        "url": "https://www.leafly.com/news/science-tech/dustup-nida-grown-ditch-weed-leads-johns-hopkins-ditch-ptsd-study",
+        "sourceType": "press",
+        "verification": "full-text"
+      },
       {
         "title": "Federally Funded Marijuana Turns 50 (University of Mississippi)",
         "url": "https://olemiss.edu/news/pre-2020/marijuana-project-turns-50/index.html",

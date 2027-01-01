@@ -113,10 +113,14 @@
     font-size: clamp(1.8rem, 3vw, 2.75rem);
   }
 
-  > p,
+  p,
   dl,
   dd {
     margin: 0;
+  }
+
+  p + p {
+    margin-top: 1rem;
   }
 
   dl {
@@ -342,6 +346,17 @@
         text-decoration-thickness: 3px;
       }
     }
+  }
+}
+
+/* No source opened yet. */
+[data-faint] .story {
+  h4 {
+    font-weight: 500;
+  }
+
+  > p {
+    color: rgba($leaf, 0.72);
   }
 }
 

@@ -1,6 +1,6 @@
 import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
-import { smellHref } from '@/lib/questions'
+import { smellHref } from '@/lib/smells'
 import { TOPIC_PAGES, topicHref } from '@/lib/topicPages'
 import type { SearchEntry } from '@/lib/siteSearch'
 

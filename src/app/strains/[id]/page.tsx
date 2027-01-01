@@ -216,7 +216,7 @@ export default async function StrainPage({ params }: Props) {
           </div>
         )}
         {data && (
-          <>
+          <div className={styles.inside}>
             <p>
               {measured
                 ? averaged
@@ -241,7 +241,7 @@ export default async function StrainPage({ params }: Props) {
                 hasPage: terpenes.some((terpene) => terpene.id === segment.id),
               }))}
             />
-          </>
+          </div>
         )}
         {potency.length + acids.length > 0 && (
           <details className={styles.potency}>

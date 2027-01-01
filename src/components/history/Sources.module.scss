@@ -1,0 +1,21 @@
+/* Extra reading beside an opened source: smaller and lighter, but all there. */
+.further {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+
+  p {
+    margin: 0 0 0.25rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+}

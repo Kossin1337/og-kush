@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState, useTransition, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, useTransition, type CSSProperties, type ReactNode } from 'react'
 import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
 import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText, UNKNOWN_PINENE } from '@/lib/strainTerpenes'
@@ -13,6 +13,7 @@ import StrainField from '../StrainField'
 import TerpeneBar from '../TerpeneBar'
 import CompareStage from './petals/CompareStage'
 import EvidenceChips from './EvidenceChips'
+import { useKeptFocus } from './useKeptFocus'
 import { type Light, lightOf, litStage } from './light'
 import styles from './CompareView.module.scss'
 
@@ -144,6 +145,14 @@ export default function CompareView({
   const [pending, startTransition] = useTransition()
   const [wanted, setWanted] = useState<Scale>('share')
 
+  const page = useRef<HTMLDivElement>(null)
+  // A strain came or went: on in the same field.
+  useKeptFocus(page, ({ field }, root) => {
+    const fields = [...root.querySelectorAll<HTMLElement>('[data-field]')]
+    const same = fields.find((one) => one.querySelector('label')?.textContent === field)
+    return (same ?? fields[0])?.querySelector<HTMLElement>('input[role=combobox]')
+  })
+
   const ids = columns.map(({ id }) => id)
   // Two measured strains are put together on the stage, which also says how much they overlap.
   const joined = pairs.length === 1 && pairs[0]!.result.score !== null ? pairs[0] : undefined
@@ -251,6 +260,7 @@ export default function CompareView({
 
   return (
     <div
+      ref={page}
       className={styles.page}
       style={{ '--columns': slots } as CSSProperties}
       data-pending={pending ? '' : undefined}

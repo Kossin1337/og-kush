@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GET } from '@/app/search-index.json/route'
-import { SMELLS, smellsNamed, topicsAsked } from '@/lib/questions'
+import { topicsAsked } from '@/lib/questions'
+import { SMELLS, smellsNamed } from '@/lib/smells'
 import { searchStrains } from '@/lib/search'
 import { searchSite, type SearchEntry } from '@/lib/siteSearch'
 import { strains } from '@/lib/data'

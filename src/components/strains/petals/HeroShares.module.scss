@@ -1,6 +1,12 @@
 @use '../../../styles/tokens' as *;
 
 .shares {
+  --scale: 1;
+
+  @media (min-width: 106rem) and (min-height: 50rem) {
+    --scale: 1.3;
+  }
+
   // The widest number sets the column, so the colours always stand in one line.
   ol {
     display: grid;
@@ -33,6 +39,10 @@
     @include from($bp-md) {
       font-size: 1.25rem;
     }
+
+    @media (min-width: 106rem) and (min-height: 50rem) {
+      font-size: 1.5rem;
+    }
   }
 
   li > a:hover span {
@@ -44,13 +54,12 @@
   b {
     font-family: var(--font-display), serif;
     // In a low window the stage sets a row height the number has to fit.
-    font-size: min(calc(1.4rem + 4.4rem * var(--share, 0.6)), var(--row, 100rem));
+    font-size: min(calc(var(--scale) * (1.4rem + 4.4rem * var(--share, 0.6))), var(--row, 100rem));
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
     line-height: 0.95;
-
   }
 
   // The stage is green too, so a swatch needs an edge of its own.

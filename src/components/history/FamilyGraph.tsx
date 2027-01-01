@@ -111,6 +111,8 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
       flyTo({ ...view, x: view.x + size.width / 2 - x, y: view.y + size.height / 2 - y })
   }
 
+  /** Links without an opened source. */
+  const faint = useMemo(() => new Set(lineage.edges.filter(({ check }) => check === 'excerpt').map(({ parent, child }) => `${parent}>${child}`)), [lineage])
   const order = { other: 0, descendant: 1, ancestor: 1, path: 1 }
   const edges = layout.edges
     .map((edge) => ({ ...edge, state: edgeState(edge.parent, edge.child) as keyof typeof order }))
@@ -136,6 +138,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                   d={d}
                   data-state={state}
                   data-confidence={confidence}
+                  data-faint={faint.has(`${parent}>${child}`) || undefined}
                   style={{ '--step': Math.max(distanceOf(parent), distanceOf(child)) } as CSSProperties}
                 />
               ))}

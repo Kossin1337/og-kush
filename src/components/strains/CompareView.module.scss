@@ -16,6 +16,11 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
   transition: opacity 0.2s;
 }
 
+// Going back with the keyboard, the focus stops below the header and the names of the table.
+.page :is(a, button, input, summary) {
+  scroll-margin-top: 10rem;
+}
+
 .page[data-pending] :is(.body, .background) {
   opacity: 0.65;
 }

@@ -7,13 +7,13 @@ import { CONFIDENCE_LABEL, LINK_MEANING } from '@/components/history/confidence'
 import Folds from '@/components/history/Folds'
 import HistoryNav from '@/components/history/HistoryNav'
 import PrintButton from '@/components/history/PrintButton'
-import SourceList from '@/components/SourceList'
+import Sources from '@/components/history/Sources'
 import { lineage } from '@/lib/data'
 import type { TimelineEvent } from '@/lib/eras'
 import { plainName, shortName } from '@/lib/genealogy'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
 import type { Confidence, LineageNode } from '@/lib/types'
-import { eras, slim } from '../data'
+import { claims, eras, slim } from '../data'
 import styles from './page.module.scss'
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ function Links({ title, items }: { title: string; items: Relative[] }) {
 
 function Event({ event }: { event: TimelineEvent }) {
   return (
-    <li id={event.id} className={styles.entry}>
+    <li id={event.id} className={styles.entry} data-faint={checkOf(event.sources) === 'excerpt' || undefined}>
       <div className={styles.margin}>
         <p className={styles.year}>{event.yearLabel}</p>
         {event.place && <p>{withoutPin(event.place.name)}</p>}
@@ -76,7 +76,7 @@ function Event({ event }: { event: TimelineEvent }) {
         <p>
           {CONFIDENCE_LABEL[event.confidence]} <Checked sources={event.sources} />
         </p>
-        <SourceList sources={event.sources} />
+        <Sources sources={event.sources} />
       </div>
     </li>
   )
@@ -85,7 +85,7 @@ function Event({ event }: { event: TimelineEvent }) {
 function Strain({ node }: { node: LineageNode }) {
   const slimNode = slimOf.get(node.id)!
   return (
-    <li id={node.id} className={styles.entry}>
+    <li id={node.id} className={styles.entry} data-faint={checkOf(node.sources) === 'excerpt' || undefined}>
       <div className={styles.margin}>
         {slimNode.lead && <Bloom strain={slimNode} width={256} className={styles.bloom} />}
         <p>{[node.origin?.place && withoutPin(node.origin.place), node.origin?.country].filter(Boolean).join(', ') || 'Place unknown'}</p>
@@ -105,7 +105,7 @@ function Strain({ node }: { node: LineageNode }) {
         <p>
           Origin story {said(node.confidence)} <Checked sources={node.sources} />
         </p>
-        <SourceList sources={node.sources} />
+        <Sources sources={node.sources} />
       </div>
     </li>
   )
@@ -146,7 +146,14 @@ export default function HistoryTextPage() {
 
       <section className={styles.words} aria-labelledby="words">
         <h2 id="words">What the labels mean</h2>
-        <p>{LINK_MEANING}</p>
+        <div>
+          <p>
+            We opened a source and checked it for {claims.events.opened} of the {claims.events.total} events, {claims.strains.opened} of
+            the {claims.strains.total} origin stories and {claims.links.opened} of the {claims.links.total} family links. The others are
+            marked, and their stories are set in lighter type.
+          </p>
+          <p>{LINK_MEANING}</p>
+        </div>
         <dl>
           {(Object.keys(CHECK_MEANING) as Check[]).map((check) => (
             <div key={check}>

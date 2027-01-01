@@ -8,17 +8,19 @@ export const VERIFICATION_LABEL: Record<Verification, string> = {
   dataset: 'computed from dataset',
 }
 
+const statusOf = ({ verification, states }: Source) => (states === false ? 'related, but does not say this itself' : VERIFICATION_LABEL[verification])
+
 export default function SourceList({ sources }: { sources: Source[] }) {
   if (sources.length === 0) return null
-  const statuses = new Set(sources.map(({ verification }) => verification))
+  const statuses = new Set(sources.map(statusOf))
   // One status for the whole list is said once, below it.
-  const shared = sources.length > 1 && statuses.size === 1 ? sources[0]!.verification : null
+  const shared = sources.length > 1 && statuses.size === 1 ? statusOf(sources[0]!) : null
   const list = (
     <ul className={page.sources}>
       {sources.map((source) => (
         <li key={source.url}>
           <a href={source.url}>{source.title}</a> ({source.sourceType}
-          {!shared && `, ${VERIFICATION_LABEL[source.verification]}`})
+          {!shared && `, ${statusOf(source)}`})
         </li>
       ))}
     </ul>
@@ -27,7 +29,7 @@ export default function SourceList({ sources }: { sources: Source[] }) {
   return (
     <>
       {list}
-      <p className={page.sourceStatus}>All {VERIFICATION_LABEL[shared]}.</p>
+      <p className={page.sourceStatus}>All {shared}.</p>
     </>
   )
 }

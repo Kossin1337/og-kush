@@ -63,7 +63,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
       const at = k === next.k ? next : zoomAt(next, k / next.k, size.width / 2, size.height / 2)
       const axis = (offset: number, start: number, room: number, origin: number, length: number) => {
         const edge = offset + origin * k - start
-        const kept = length <= room ? Math.min(room - length, Math.max(0, edge)) : Math.min(slack, Math.max(room - length - slack, edge))
+        const kept = length <= room ? Math.min(room - length, Math.max(SLACK - slack, edge)) : Math.min(slack, Math.max(room - length - slack, edge))
         return kept + start - origin * k
       }
       return {

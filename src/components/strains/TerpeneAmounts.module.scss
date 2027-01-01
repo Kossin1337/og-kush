@@ -199,14 +199,14 @@
 // Order only: rings, as in the bloom, with the place in the source's ranking inside.
 .order {
   display: grid;
-  gap: 1rem;
+  gap: 1rem 2rem;
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
   counter-reset: place;
 
   @include from($bp-md) {
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 
   li {

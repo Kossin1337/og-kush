@@ -21,7 +21,7 @@ Every research file in `data/` follows these rules.
 - `data/terpenes.json` - `[{ id, name, class, formula, smiles, aroma[], boilingPointC, alsoFoundIn[], evidence: [{ claim, evidenceLevel, paperIds[] }], sources[] }]`
 - `data/strains.json` - `[{ id, name, aliases[], type, terpeneProfile: { unit, n, method, values: { terpeneId: number }, sourceIds[], verification } | null, cannabinoids | null, notes }]`
 - `data/lineage.json` - `{ nodes: [{ id, name, kind: "landrace"|"cultivar", origin: { place, country, lat, lon } | null, era, breeder, story, confidence: "documented"|"widely-reported"|"disputed", sources[] }], edges: [{ parent, child, confidence, sources[] }] }`
-- `sources[]` entries - `{ title, url, sourceType, verification }`
+- `sources[]` entries - `{ title, url, sourceType, verification, states? }`. `states: false` marks a page we read that is related but does not say the claim itself; it never counts as an opened source
 
 IDs are kebab-case and shared across files (`og-kush`, `beta-caryophyllene`).
 

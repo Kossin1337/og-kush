@@ -25,6 +25,7 @@ import {
   isChecked,
   shareOf,
   shelvesOf,
+  smellInsteadOfName,
   smellCounts,
   SORTS,
   toRow,
@@ -242,6 +243,20 @@ describe('strain list', () => {
     expect(ids({ has: 'limonene' })).toEqual(['amber', 'blue', 'dune'])
     expect(ids({ has: 'any-pinene' })).toEqual(['cloud', 'dune'])
     expect(ids({ has: 'alpha-pinene' })).toEqual([])
+  })
+  it('reads a question about a smell, but never instead of a name', () => {
+    const rows = strains.map((strain) => toRow(strain, terpenes))
+    const search = (q: string) => filterRows(rows, { ...NO_FILTERS, q })
+    for (const q of ['oranges', 'weed that smells like oranges']) {
+      expect(smellInsteadOfName(rows, q)?.words).toEqual(['orange', 'mandarin', 'tangerine'])
+      expect(search(q).length).toBeGreaterThan(0)
+      expect(search(q).every(({ described }) => ['orange', 'mandarin', 'tangerine'].some((w) => described.includes(w)))).toBe(true)
+    }
+    expect(smellInsteadOfName(rows, 'strong smell of petrol')?.words).toContain('diesel')
+    expect(search('sweet and earthy').every(({ described }) => described.includes('sweet') && described.includes('earthy'))).toBe(true)
+    // Names, misspelt names and a "no" are not smells.
+    for (const q of ['diesel', 'og kusj', 'no citrus', '']) expect(smellInsteadOfName(rows, q)).toBeNull()
+    expect(search('diesel').map(({ id }) => id)).toContain('sour-diesel')
   })
   it('keeps the smell of a strain apart from the smell of its terpenes', () => {
     expect(ids({ aroma: 'fuel' })).toEqual(['cloud'])

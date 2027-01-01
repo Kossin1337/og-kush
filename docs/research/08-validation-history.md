@@ -1,6 +1,81 @@
 # Independent fact-check of history and lineage
 
-**In short:** the timeline and the family tree hold up well. A third round on 1 January 2027 opened Leafly's strain pages, and four of five links in the family tree now rest on a page that was read. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+**In short:** the timeline and the family tree hold up well. 427 of 497 claims rest on an opened page that says so itself, 14 on an abstract and 56 only on search excerpts. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+
+## Round 5: does the page itself say it?
+
+1 January 2027. Until now some pages counted as an opened source although they only named the strain, or told a neighbouring story. New rule: a source counts as opened for a claim only if the page itself states it. For a link that is this parent of this child, for an event or a strain the main point of its story. Any other page we read stays in the list with `"states": false`, is shown as "related, but it does not say this itself", and is never counted.
+
+| | Total | Source opened, before | Source opened, now | Abstract at best, now | Search excerpts only, now |
+|---|---|---|---|---|---|
+| Events | 40 | 31 | 31 | 9 | 0 |
+| Strains and landraces | 187 | 169 | 164 | 5 | 18 |
+| Links | 270 | 233 | 232 | 0 | 38 |
+| Together | 497 | 433 | 427 | 14 | 56 |
+
+**What was read again.** The saved copies of the pages, and eleven more Leafly pages.
+
+- Rounds 3 and 4: every link, every strain and every event. For strain pages we read the description and the family list, for articles the passages about the strain.
+- Rounds 1 and 2: a script picked the sentences closest to each claim, and we judged those. That is a lighter check. Of the papers on PubMed Central we looked again only at McPartland and Small 2020 and the South African review.
+
+**No longer counted as opened, and nothing better found (6):**
+
+| Claim | What the page says |
+|---|---|
+| Chemdog from Thai | Leafly's page is about Chem 91: "some speculate it descends from a Thai landrace". It does not say so of Chemdog itself |
+| Durban Poison | The review calls it a known South African strain. Nothing on Ed Rosenthal or Mel Frank, who are the story |
+| Colombian (unspecified) | The Haze article only names Colombian plants as one part of Haze |
+| Manipuri | The article describes the Indian Landrace Exchange, but never Manipur |
+| Bedrolite | Wikipedia's page on the Netherlands does not name it. An abstract does |
+| Iranian | McPartland and Small do not discuss the genetic studies. Two abstracts do |
+
+**Wrong source, right one found:**
+
+| Claim | Did not say it | Says it |
+|---|---|---|
+| SFV OG to Tahoe OG | Article on a different plant, Tahoe OG x SFV OG | [SFV OG Kush](https://www.leafly.com/strains/sfv-og-kush): child of SFV OG, parent of Tahoe OG |
+| Oaxacan to Blueberry | Article that names Oaxaca Gold for the whole "Blue Family" | [Leafly](https://www.leafly.com/news/strains-products/blueberry-weed-strain-trend): through Purple Thai, "a Chocolate Thai x Oaxacan Gold" |
+| Bubblegum to Sour Bubble | Sour Bubble page, which names only BOG Bubble | [BOG Bubble](https://www.leafly.com/strains/bog-bubble): child of Bubble Gum, parent of Sour Bubble |
+| Chocolate Thai to Chocolate Diesel | Chocolate Thai page | [Chocolate Diesel](https://www.leafly.com/strains/chocolate-diesel) |
+| Bedrocan | Wikipedia on the Netherlands | [Wikipedia, Cannabis strain](https://en.wikipedia.org/wiki/Cannabis_strain): a Dutch medical variety, introduced in 2003 |
+| Jack Herer | Wikipedia on Sensi Seeds, which never names it | [Jack Herer](https://www.leafly.com/strains/jack-herer): the usual pedigree. That Sensi Seeds never published the recipe rests on excerpts |
+| Hindu Kush, Mazar-i-Sharif, Afghan Kush | McPartland and Small 2020, on the plant type | Leafly's page of each |
+
+NYC Diesel, GG4, Pink Kush, Strawberry Cough, Mexican, Brazilian, Bubba Kush from OG Kush and Cherry Pie from Durban Poison held only in part. They got a second opened page that covers the missing point. For Strawberry Cough this turned up a contradiction, now in the story: Leafly's growing guide calls Kyle Kushman its creator, while Kushman is reported to have only received the clone from a grower in Connecticut.
+
+**Links through a plant in between.** We found twelve links that skip a generation, because the plant in between has no entry here. They count only where one page shows both steps: Golden Goat (Island Sweet Skunk), Gary Payton (Snowman), SinMint Cookies (Blue Power), Starfighter (Lemon Alien Dawg), Tahoe OG (SFV OG Kush), Sour Bubble (BOG Bubble), Super Boof (Black Cherry Punch), Blueberry from Oaxacan (Purple Thai), Cherry Pie from Durban Poison (F1 Durb), RS-11 (Pink Guava) and both parents of Cereal Milk (Y Life). To count only direct parents, take these twelve off.
+
+**Looked doubtful, holds:** Mendocino Purps from Purple Kush. The timeline of Leafly's [purple family article](https://www.leafly.com/news/strains-products/purple-marijuana-family-strains-appreciation) says: "Purple Kush begets Mendocino Purps, which begets Granddaddy Purple."
+
+**Loose, but left as opened:** Jack Herer from Skunk #1 (Leafly says Dutch growers bred "these seeds", meaning Skunk #1, into Jack Herer and others) and Black Lime from Chemdog (the page says "Chemdawg Special Reserve"). Burmese, Aceh and Vietnamese rest on pages about growing in that region, not on a named variety.
+
+## Round 4: another look for the rest
+
+1 January 2027. For the 52 links, 26 strains and 2 events without an opened source we read more Leafly articles and, one page at a time, Wikipedia pages and PubMed abstracts. Other hosts could not be opened.
+
+| | Total | Source opened, before | Source opened, now | Abstract at best, now | Search excerpts only, before | Search excerpts only, now |
+|---|---|---|---|---|---|---|
+| Events | 40 | 29 | 31 | 9 | 2 | 0 |
+| Strains and landraces | 187 | 159 | 169 | 3 | 26 | 15 |
+| Links | 270 | 218 | 233 | 0 | 52 | 37 |
+
+After this round 433 of 497 claims counted as having an opened source, 12 an abstract, and 52 only search excerpts. Round 5 corrects these numbers.
+
+**What the new pages cover, and what not.** They name the same cross or the main point of a story, not every detail:
+
+- Nepalese: licensed shops and Freak Street until the 1970s, yes; the word "temple balls", no.
+- Bedrocan, Bedrolite, Bediol: a Dutch medical variety since 2003, or their THC and CBD; cultivar names, launch years and the Jack Herer background still rest on excerpts. Nothing found supports the years of Bedrobinol and Bedica, so they stay open.
+- Mississippi: the farm has worked for the government "since the 1960s"; the year 1968 is from an excerpt. New Spain: hemp in the 16th century, yes; Quadrado, no.
+- Chem D: a later plant than the first three, yes; the year 2001, no. Sensi Star: a prize winner that helped Paradise Seeds grow, yes; its ancestry, no.
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| Oaxacan | "Sought after in the 1970s" | Sensi Seeds and DJ Short both used Oaxacan plants | [Leafly](https://www.leafly.com/news/strains-products/6-cannabis-strains-with-mexican-heritage), [Leafly](https://www.leafly.com/news/lifestyle/origin-blue-dream-marijua-strain-santa-cruz) |
+| Hawaiian | Opened with the 1842 newspaper | Opens with plants named after the places that grew them; 1842 is "reported" | [Leafly](https://www.leafly.com/news/lifestyle/hawaii-to-california-surf-culture-and-cannabis) |
+| Chem D | "Sprouted in 2001" | Later than the first three; 2001 is "reported" | [Leafly](https://www.leafly.com/news/strains-products/story-of-dogdaze-chemdog-strain-that-never-was) |
+| Dutch Treat | "Leafly says it came from Amsterdam" | Leafly contradicts itself: Amsterdam on one page, British Columbia on another | [Leafly](https://www.leafly.com/news/growing/how-to-grow-dutch-treat-marijuana) |
+
+Leafly also gives NYC Diesel as Afghani x Mexican and Amnesia Haze without any Thai parent, so those disputed links stay open.
 
 ## Round 3: the links of the best-known strains
 
@@ -108,9 +183,9 @@ Dates were also corrected for GSC, Blue Dream, Mimosa, Ice Cream Cake, the hippi
 
 ## Could not be confirmed (left as they were)
 
-- **No readable source yet (26 entries, 52 links):** among them Valley Fire, Mama Thai, Terple, Pure Guava, Miami White Kush, Purple Cream, Laotian, Manga Rosa, Chem D, Godfather and the five Bedrocan products. Of the 18 entries missed in round 1, ten now have at least one page read. For Vietnamese, Burmese, Aceh, Kandahar and Afghan Kush it covers the country or plant type, not the named variety.
+- **No readable source that says it yet (18 entries, 38 links):** Durban Poison, Colombian (unspecified), Manipuri, Laotian, Manga Rosa, Michoacán, Miami White Kush, Purple Cream, Valley Fire, Mama Thai, Terple, CBD Skunk Haze, Quadra, Gabriola, Island Honey, Pure Guava, Bedrobinol and Bedica. Most of them rest on SeedFinder, Weedmaps, JointCommerce and AllBud pages. For Vietnamese, Burmese, Aceh and Kandahar the pages read cover the region or plant type, not the named variety.
 - **Nine older `documented` links:** they rest on Sensi Seeds, Brothers Grimm and Bedrocan pages that could not be opened. Leafly gives the same parents for all but Bedrocan.
-- **Two events:** New Spain and the Mississippi farm rest on search excerpts alone. The Lalibela pipe paper itself was not read either.
+- **The Lalibela pipe paper** itself was not read.
 - **Thin details:** Critical Mass's late-1990s date, Cereal Milk's 2019 date (one source), the failed Soviet eradication in the Chu Valley, and Michoacán being "virtually extinct" (one newspaper line). RS-11 is given by some as Pink Guava x OZ Kush.
 - **Cookies' founding year:** the company says 2010, two listings say 2012; the event says "around 2010".
 - **Ganja reaching Jamaica in 1845:** proof is thin, and the label says so.

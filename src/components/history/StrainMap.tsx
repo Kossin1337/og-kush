@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import SourceList from '@/components/SourceList'
 import { shortName, splitStory } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
 import { terpeneColor } from '@/lib/terpeneColors'
@@ -14,6 +13,7 @@ import { CONFIDENCE_LABEL } from './confidence'
 import HistoryNav from './HistoryNav'
 import Meaning from './Meaning'
 import type { SlimLineage, StrainDetail } from './slim'
+import Sources from './Sources'
 import styles from './StrainMap.module.scss'
 import StrainPicker from './StrainPicker'
 import { useDetail } from './useDetail'
@@ -182,10 +182,8 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
                 </dl>
                 {typeof detail !== 'string' && detail.sources.length > 0 && (
                   <details key={`${selectedId}-sources`}>
-                    <summary>
-                      {detail.sources.length} {detail.sources.length === 1 ? 'source' : 'sources'}
-                    </summary>
-                    <SourceList sources={detail.sources} />
+                    <summary>Read the sources</summary>
+                    <Sources sources={detail.sources} />
                   </details>
                 )}
               </div>
@@ -203,7 +201,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
         <ul className={styles.keys}>
           <li data-mark="light">A light is the home of a strain, and its bloom stands beside it. It opens in the earliest year its sources give (“by 2016” counts as 2016); strains without a date come last.</li>
           <li data-mark="ancestor">A ring marks an ancestor of the strain you picked.</li>
-          <li data-mark="line">A line runs from parent to offspring. Dashed means disputed.</li>
+          <li data-mark="line">A line runs from parent to offspring. Dashed means disputed, and faint that we have not opened a source for it yet.</li>
           <li data-mark="bare">A plain light has no bloom, because we have no terpene data for that strain.</li>
         </ul>
         <p>To zoom, use the buttons, pinch, or hold Ctrl or Cmd while you scroll.</p>

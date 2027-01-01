@@ -16,6 +16,15 @@
   letter-spacing: -0.015em;
 }
 
+// Going back with the keyboard, the focus stops below the header and the toolbar, and above the tray.
+.page :is(a, button, input, select) {
+  scroll-margin-top: 9.5rem;
+}
+
+.page:has(.tray) :is(a, button, input, select) {
+  scroll-margin-bottom: 7rem;
+}
+
 .stage {
   @include stage(62%, 36%, 78% 100%);
   display: grid;
@@ -68,6 +77,13 @@
 // While a name is typed, its answers matter more than other ways in. Those step aside, and the field stays where it is.
 .stage[data-searching] :is(.smells, .kinds, .leads):not([data-used]) {
   display: none;
+}
+
+// On one column the answer to a smell would start below the first screen. The smells themselves stay, to change it.
+@media (max-width: ($bp-lg - 0.01rem)) {
+  .stage[data-smell] :is(.kinds, .leads):not([data-used]) {
+    display: none;
+  }
 }
 
 .ask {
@@ -303,6 +319,27 @@
     }
   }
 
+  .rare {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: 3.25rem;
+    border-radius: 1.1rem;
+    background: $trichome;
+    font-weight: 600;
+    white-space: nowrap;
+
+    > span {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0 2.3rem 0 1rem;
+    }
+
+    &::after {
+      right: 1rem;
+    }
+  }
+
   // Not the button itself: its words must stay readable.
   [data-dim]:not(:hover),
   [data-empty] {
@@ -318,6 +355,47 @@
   span {
     line-height: 1.1;
     text-align: left;
+  }
+}
+
+/* Our words with a menu on top of them. */
+.rare,
+.word {
+  position: relative;
+
+  select {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: max(100%, 2.75rem);
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid;
+    border-width: 0 2.5px 2.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 3px $leaf;
+  }
+
+  &:focus-within {
+    outline: 3px solid $leaf;
+    outline-offset: 3px;
   }
 }
 
@@ -593,12 +671,80 @@
 
 .results {
   scroll-margin-top: 4rem;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
 }
 
 .note {
   max-width: none;
   margin: 0;
   padding: 0.5rem var(--gutter) 1rem;
+}
+
+/* What a question about a smell was read as, how many strains that is, and a way to change it. */
+.understood {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem var(--gutter) 1.25rem;
+
+  > p {
+    @include word;
+
+    max-width: 26ch;
+    margin: 0;
+    font-size: clamp(1.9rem, 4vw, 3.4rem);
+    line-height: 1.15;
+  }
+
+  .word {
+    display: inline-block;
+    padding: 0 1.5em 0.06em 0.45em;
+    border-radius: 99rem;
+    background: $limegreen;
+
+    &::after {
+      right: 0.6em;
+      width: 0.3em;
+      height: 0.3em;
+      border-width: 0 4px 4px 0;
+    }
+  }
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+
+    span {
+      margin-right: 0.5rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  small {
+    font-size: 1rem;
+  }
+}
+
+.understood button,
+.alsoSmell button {
+  @include pill($mist, $leaf);
+
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+}
+
+.alsoSmell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 0.25rem var(--gutter) 0.5rem;
 }
 
 .empty {
@@ -638,8 +784,8 @@
   a,
   button {
     display: inline-block;
-    margin: -0.6rem 0;
-    padding: 0.6rem 0;
+    margin: -0.7rem 0;
+    padding: 0.7rem 0;
     border: 0;
     background: none;
     color: inherit;

@@ -3,7 +3,6 @@
 import { LayoutGroup, motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRef, useState, type CSSProperties } from 'react'
-import SourceList from '@/components/SourceList'
 import { ancestorDistances, descendantDistances, shortName } from '@/lib/genealogy'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
 import Bloom from './Bloom'
@@ -11,6 +10,7 @@ import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import styles from './FamilyView.module.scss'
 import type { SlimEdge, SlimLineage, SlimNode, StrainDetail } from './slim'
+import Sources from './Sources'
 import { strainHref } from './strainHref'
 import { plainClick, showSection } from './useStrain'
 import { useStill } from './useStill'
@@ -69,7 +69,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
   const list = (items: SlimRelative[], className?: string) => (
     <ul className={className} style={{ '--count': items.length } as CSSProperties}>
       {items.map(({ node, edge }, i) => (
-        <li key={node.id} data-new={node.id === came ? undefined : ''}>
+        <li key={node.id} data-new={node.id === came ? undefined : ''} data-faint={edge.check === 'excerpt' || undefined}>
           <a
             href={strainHref(node.id, 'family')}
             onClick={(event) => {
@@ -126,7 +126,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
               <svg key={selected.id} className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ '--count': parents.length } as CSSProperties} aria-hidden="true">
                 {parents.map(({ node, edge }, i) => {
                   const x = ((i + 0.5) / parents.length) * 100
-                  return <path key={node.id} d={`M${x} 0C${x} 60 50 40 50 100`} data-confidence={edge.confidence} />
+                  return <path key={node.id} d={`M${x} 0C${x} 60 50 40 50 100`} data-confidence={edge.confidence} data-faint={edge.check === 'excerpt' || undefined} />
                 })}
               </svg>
             </>
@@ -191,7 +191,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
                       {shortName(edge.parent === node.id ? node.name : selected.name)} to {shortName(edge.parent === node.id ? selected.name : node.name)}
                     </h4>
                     <p>{CONFIDENCE_LABEL[edge.confidence]}</p>
-                    <SourceList sources={detail.links[node.id] ?? []} />
+                    <Sources sources={detail.links[node.id] ?? []} />
                   </li>
                 ))}
               </ul>

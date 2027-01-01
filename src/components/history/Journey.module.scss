@@ -100,7 +100,7 @@
   }
 }
 
-/* The opening is lit from above; the light burns out the top of the map and leaves the south in the dark. */
+/* The opening is lit from above and from the east, so the dark headline is readable to its last letter. The south stays in the dark. */
 .lamp {
   display: none;
 
@@ -108,16 +108,25 @@
     position: absolute;
     inset: 0;
     display: block;
-    background: radial-gradient(
-      78% 92% at 50% -6%,
-      $glow 0%,
-      #9bf05f 22%,
-      #5fdc41 40%,
-      rgba($limegreen, 0.94) 54%,
-      rgba(#22ab31, 0.72) 68%,
-      rgba($canopy, 0.38) 82%,
-      rgba($canopy, 0) 100%
-    );
+    background:
+      radial-gradient(
+        64% 40% at 92% 36%,
+        #7fe850 0%,
+        rgba(#6fe148, 0.94) 34%,
+        rgba(#58d83e, 0.7) 56%,
+        rgba($limegreen, 0.3) 78%,
+        rgba($limegreen, 0) 100%
+      ),
+      radial-gradient(
+        88% 92% at 48% -6%,
+        $glow 0%,
+        #9bf05f 22%,
+        #5fdc41 40%,
+        rgba($limegreen, 0.94) 54%,
+        rgba(#22ab31, 0.72) 68%,
+        rgba($canopy, 0.38) 82%,
+        rgba($canopy, 0) 100%
+      );
 
     /* With reduced motion it is on or off, not fading. */
     &[data-off] {

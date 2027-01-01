@@ -1,8 +1,6 @@
 @use '../../styles/tokens' as *;
 
 $line: 3px;
-$stem: 3.25rem;
-$picture: 5rem;
 
 @mixin name {
   font-family: var(--font-display), serif;
@@ -12,6 +10,19 @@ $picture: 5rem;
 }
 
 .tree {
+  --stem: 3.25rem;
+  --picture: 5rem;
+  --name: 1.45rem;
+  --join: 3rem;
+
+  // Between phone and desk the whole tree fits side by side when it draws in a little.
+  @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+    --stem: 1.75rem;
+    --picture: 3.75rem;
+    --name: 1.25rem;
+    --join: 1.5rem;
+  }
+
   display: grid;
   align-items: center;
   gap: 1.75rem 0;
@@ -37,7 +48,7 @@ $picture: 5rem;
     align-items: center;
     gap: 1rem;
     min-height: 6.25rem;
-    padding: 0.5rem 0 0.5rem $stem;
+    padding: 0.5rem 0 0.5rem var(--stem);
 
     // The link line: solid, thinner when only widely reported, dashed when disputed.
     &::before {
@@ -45,7 +56,7 @@ $picture: 5rem;
       position: absolute;
       top: 50%;
       left: 0;
-      width: $stem;
+      width: var(--stem);
       border-top: 7px solid $leaf;
       transform: translateY(-50%);
     }
@@ -87,7 +98,7 @@ $picture: 5rem;
 
       display: inline-block;
       padding: 0.2rem 0;
-      font-size: 1.45rem;
+      font-size: var(--name);
       line-height: 1.05;
       text-decoration: none;
 
@@ -129,7 +140,7 @@ $picture: 5rem;
   display: grid;
   flex: none;
   place-items: center;
-  width: $picture;
+  width: var(--picture);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 40%, #fff 0%, color-mix(in oklab, var(--lead) 34%, #fff) 90%);
@@ -156,6 +167,10 @@ $picture: 5rem;
 
   .picture {
     width: clamp(11rem, 19vw, 17rem);
+
+    @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.01rem)) {
+      width: 9.5rem;
+    }
   }
 
   strong {
@@ -168,7 +183,7 @@ $picture: 5rem;
 }
 
 .rest {
-  padding: 0.5rem 0 0 $stem;
+  padding: 0.5rem 0 0 var(--stem);
 
   a {
     display: inline-flex;
@@ -178,7 +193,7 @@ $picture: 5rem;
   }
 }
 
-@include from($bp-lg) {
+@include from($bp-md) {
   .tree {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     padding: 2.5rem 0;
@@ -187,7 +202,7 @@ $picture: 5rem;
   // The strain's picture is centred on the lines; its name hangs below without moving it.
   .self {
     position: relative;
-    margin-inline: 3rem;
+    margin-inline: var(--join);
 
     strong {
       position: absolute;
@@ -202,7 +217,7 @@ $picture: 5rem;
     content: '';
     position: absolute;
     top: calc(50% - #{$line * 0.5});
-    width: 3rem;
+    width: var(--join);
     border-top: $line solid $leaf;
   }
 
@@ -239,7 +254,7 @@ $picture: 5rem;
 
     li {
       flex-direction: row-reverse;
-      padding: 0.5rem $stem 0.5rem 0;
+      padding: 0.5rem var(--stem) 0.5rem 0;
 
       &::before {
         right: 0;

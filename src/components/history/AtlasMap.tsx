@@ -53,6 +53,8 @@ const TOP = 46
 const LIFT = { small: 80, large: 150 }
 /** Height of the year and its controls on a tablet, where they stand under each other. */
 const TABLET_YEAR = 275
+/** On a tablet the empty far north gives way, so that South America stands above the year, in px. */
+const ARCTIC = 55
 /** So many strains at once are not a year any more but the whole picture. */
 const MANY = 12
 const PLACE_SIZE = 13.5
@@ -215,7 +217,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
     const area = openArea(size, !scene.startsWith('years '))
     const phone = size.width < PHONE
     const world = fit(WORLD, { ...area, x: area.x + 12, width: area.width - 24 }, 6)
-    if (scene.startsWith('years ')) return follow(size, Number(scene.slice(6)), world)
+    if (scene.startsWith('years ')) return follow(size, Number(scene.slice(6)), { ...world, y: world.y - (!phone && size.width < LARGE ? ARCTIC : 0) })
     const box = boxAround(ancestorsIn(scene).flatMap((id) => pointOf.get(id) ?? []))
     if (!box) return world
     const inset = phone ? 50 : 90
@@ -382,6 +384,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
                 confidence={edge.confidence}
                 tone={inYears ? 'night' : 'lead'}
                 delay={live ? 0 : null}
+                faint={edge.check === 'excerpt'}
               />
             ))}
             {shown.map(({ id, x, y }) => {

@@ -117,6 +117,10 @@
     border-top-style: dashed;
   }
 
+  [data-line='faint']::before {
+    opacity: 0.45;
+  }
+
   [data-mark]::before {
     content: '';
     width: 0.8rem;

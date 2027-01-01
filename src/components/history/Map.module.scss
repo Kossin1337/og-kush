@@ -56,6 +56,11 @@
   }
 }
 
+/* No source for this link has been opened yet. */
+.route[data-faint] {
+  opacity: 0.5;
+}
+
 .seed {
   fill: $trichome;
   transform: scale(var(--inv));

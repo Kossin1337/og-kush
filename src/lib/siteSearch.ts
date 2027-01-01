@@ -1,6 +1,7 @@
 import { mentions, normaliseText } from './paperFilters'
-import { asksForSmell, smellHref, smellsNamed, understand, withoutSmellTalk } from './questions'
+import { understand } from './questions'
 import { normalise, soundsLike } from './search'
+import { asksForSmell, smellHref, smellsNamed, withoutSmellTalk } from './smells'
 import { tellingWords } from './stopWords'
 
 export type SearchKind = 'Strain' | 'Terpene' | 'Paper' | 'History' | 'Page'
