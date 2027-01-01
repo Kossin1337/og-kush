@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { echoOf, remember } from '@/lib/asked'
-import { admission, groupHits, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
+import { admission, groupHits, papersIn, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { fieldOf } from '../terpenes/ink'
 import { useSearchIndex } from './useSearchIndex'
@@ -39,18 +39,18 @@ export default function SiteSearch() {
   const [chosen, setActive] = useState<number | null>(null)
 
   const hasQuery = query.trim() !== ''
-  const { groups, gap } = useMemo(() => {
-    if (!entries) return { groups: [] }
-    if (!hasQuery) return { groups: suggestions(entries) }
+  const { groups, gap, words } = useMemo(() => {
+    if (!entries) return { groups: [], words: '' }
+    if (!hasQuery) return { groups: suggestions(entries), words: '' }
     const hits = searchSite(entries, query)
-    return { groups: groupHits(hits), gap: admission(query, hits) }
+    return { groups: groupHits(hits), gap: admission(query, hits), words: papersIn(hits, query).words }
   }, [entries, query, hasQuery])
   const results = groups.flatMap(({ hits }) => hits)
   // Enter opens the best answer. When the answer is that we have none, it opens nothing until someone chooses.
   const active = chosen ?? (gap ? -1 : 0)
   const papers = groups.find(({ kind }) => kind === 'Paper')
   // The library looks for the words as typed, so a slip is replaced by what it was taken for.
-  const paperQuery = results[0]?.close ? results[0].title : query.trim()
+  const paperQuery = results[0]?.close ? results[0].title : words
 
   const open = () => {
     if (document.querySelector('dialog[open]')) return
@@ -162,7 +162,7 @@ export default function SiteSearch() {
           </div>
           {papers && papers.total > papers.hits.length && (
             <Link className={styles.more} href={`/research?q=${encodeURIComponent(paperQuery)}`} onClick={() => dialog.current?.close()}>
-              All {papers.total} papers that match
+              All {papers.total} papers that mention &ldquo;{paperQuery}&rdquo;
             </Link>
           )}
           {entries && hasQuery && !gap && results.length === 0 && (

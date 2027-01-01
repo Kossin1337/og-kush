@@ -1,4 +1,4 @@
-import { type LibraryEntry, matchesQuery, mentions, normaliseText, type Question } from './paperFilters'
+import { type LibraryEntry, matchesQuery, mentions, normaliseText, queryText, type Question } from './paperFilters'
 import { topicsAsked } from './questions'
 import { tellingWords } from './stopWords'
 
@@ -31,7 +31,7 @@ export const namesIn = (entries: LibraryEntry[]): Set<string> =>
 export function readSearch(query: string, questions: Question[], names: Set<string>): PaperSearch {
   const asked = topicsAsked(query).flatMap((slug) => questions.filter(({ key }) => key === slug))
   const filed = new Set(asked.flatMap(({ ids }) => ids))
-  const words = tellingWords(normaliseText(query).split(' ').filter(Boolean))
+  const words = tellingWords(queryText(query).split(' ').filter(Boolean))
   const named = words.filter((word) => names.has(word) && topicsAsked(word).length === 0)
   return {
     asked,

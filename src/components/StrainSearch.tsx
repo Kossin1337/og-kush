@@ -2,11 +2,10 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useId, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { echoOf, remember } from '@/lib/asked'
 import { searchStrains, type SearchableStrain } from '@/lib/search'
-import { tellingWords } from '@/lib/stopWords'
-import { admission, searchSite } from '@/lib/siteSearch'
+import { admission, papersIn, searchSite } from '@/lib/siteSearch'
 import { terpeneField } from './strains/field'
 import { fetchIndex, useSearchIndex } from './search/useSearchIndex'
 import styles from './StrainSearch.module.scss'
@@ -22,12 +21,18 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   const gap = asked && entries ? admission(asked, hits) : undefined
   const named = asked && !gap ? searchStrains(strains, asked) : []
   const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page' || (kind === 'History' && named.length === 0)) && !(close && named.length > 0)).slice(0, 3)
-  const papers = hits.filter(({ kind, close }) => kind === 'Paper' && !close).length
+  const { count: papers, words: about } = papersIn(hits, asked)
   const matches = named.slice(0, others.length + Math.sign(papers) > 1 ? 3 : 4)
-  const about = tellingWords(asked.toLowerCase().replace(/[?!.,]+/g, ' ').split(/\s+/).filter(Boolean)).join(' ')
   // A question is answered by a page before the strains it names.
   const pageFirst = hits[0]?.kind === 'Page'
-  const papersHref = `/research?q=${encodeURIComponent(asked)}`
+  const papersHref = `/research?q=${encodeURIComponent(about)}`
+
+  // Pressing Search on something we have nothing on: the focus goes to that answer, which also puts a phone's keyboard away.
+  const answer = useRef<HTMLParagraphElement>(null)
+  const [pressed, setPressed] = useState('')
+  useEffect(() => {
+    if (pressed) answer.current?.focus()
+  }, [pressed, gap])
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -38,10 +43,13 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
     const index = entries ?? (typed ? await fetchIndex().catch(() => null) : null)
     const found = typed && index ? searchSite(index, typed) : []
     // The answer is that we have none. It stands above the field, and no page would say it better.
-    if (admission(typed, found)) return setQuery(typed)
+    if (admission(typed, found)) {
+      setQuery(typed)
+      return setPressed(typed)
+    }
     const paper = found[0]?.kind === 'Paper'
     // Someone who types "limonene" wants the terpene, and someone who types "sleep" wants the studies.
-    if (paper && !strain) return router.push(`/research?q=${encodeURIComponent(typed)}`)
+    if (paper && !strain) return router.push(`/research?q=${encodeURIComponent(papersIn(found, typed).words || typed)}`)
     const top = found[0] && !found[0].close && !paper ? found[0].href : undefined
     if (index && top) remember(echoOf(index, typed, top))
     router.push(top ?? (strain ? `/strains/${strain.id}` : (found[0]?.href ?? `/strains?q=${encodeURIComponent(typed)}`)))
@@ -92,12 +100,19 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
           placeholder="Blue Dream, sleep"
           onFocus={load}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            setPressed('')
+          }}
         />
         <button type="submit">Search</button>
       </div>
       <div aria-live="polite" className={styles.results}>
-        {gap && <p className={styles.gap}>{gap.text}</p>}
+        {gap && (
+          <p ref={answer} tabIndex={-1} className={styles.gap}>
+            {gap.text}
+          </p>
+        )}
         {asked && entries && !gap && matches.length + others.length + papers === 0 && (
           <p className={styles.empty}>
             Nothing found for &ldquo;{query}&rdquo;. Look through <Link href="/research#topics">the questions we cover</Link> or <Link href="/strains">all strains</Link>.

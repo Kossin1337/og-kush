@@ -1,4 +1,4 @@
-import { mentions, normaliseText } from './paperFilters'
+import { mentions, normaliseText, queryText } from './paperFilters'
 import { gapIn, type Gap } from './gaps'
 import { topicsMisspelt, understand } from './questions'
 import { normalise, soundsLike } from './search'
@@ -24,6 +24,8 @@ export interface SearchHit extends SearchEntry {
   knownAs?: string
   /** Found only by allowing for spelling slips. */
   close?: true
+  /** The one word of the question that found it, when nothing has all of them. */
+  by?: string
 }
 
 export interface SearchGroup {
@@ -56,7 +58,8 @@ function scoreOf(entry: SearchEntry, words: string[], whole: string): { score: n
   const name = names(entry).map(normalise).join(' ')
   // Names match anywhere, so "ogkush" works. Longer texts only match where a word begins, so "cat" does not find "indicate".
   const rest = split(entry.keywords)
-  const direct = words.map(normalise).every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))
+  // Papers go by the rule of the library alone: inside names, "hot" would also find "psychotic".
+  const direct = entry.kind !== 'Paper' && words.map(normalise).every((word) => name.includes(word) || rest.some((known) => known.startsWith(word)))
   const meant = (entry.kind === 'Paper' || entry.kind === 'Page') && words.every((word) => mentions(textOf(entry), word))
   if (!direct && !meant) return null
   const begins = title.startsWith(whole) || split(entry.title).some((word) => word.startsWith(whole))
@@ -85,7 +88,7 @@ function matching(entries: SearchEntry[], words: string[]): Scored[] {
  * all the words. Only when none of that finds anything it forgives spelling, and then settles for one of the words.
  */
 export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
-  const words = normaliseText(query).split(' ').filter(Boolean)
+  const words = queryText(query).split(' ').filter(Boolean)
   if (words.length === 0) return []
   const telling = asksForSmell(query) ? withoutSmellTalk(tellingWords(words)) : tellingWords(words)
   let meant = understand(entries, query)
@@ -122,13 +125,18 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   }
   if (scored.length === 0 && meant.length === 0 && !gap && telling.length > 1) {
     const best = new Map<string, Scored>()
-    telling.filter((word) => word.length > 2).forEach((word, index) =>
-      matching(entries, [word]).filter(named(word)).forEach(({ hit, score }) => {
-        const known = best.get(hit.href)
-        if (!known || score + index < known.score) best.set(hit.href, { hit, score: score + index })
-      }),
-    )
-    scored = [...best.values()]
+    const papers: Scored[][] = []
+    telling.filter((word) => word.length > 2).forEach((word, index) => {
+      const found = matching(entries, [word]).filter(named(word)).map(({ hit, score }) => ({ hit: { ...hit, by: word }, score: score + index }))
+      papers.push(found.filter(({ hit }) => hit.kind === 'Paper'))
+      for (const one of found.filter(({ hit }) => hit.kind !== 'Paper')) {
+        const known = best.get(one.hit.href)
+        if (!known || one.score < known.score) best.set(one.hit.href, one)
+      }
+    })
+    // Papers go by one word only, the rarest, so that what we promise is what the library then finds.
+    const rarest = papers.filter((found) => found.length > 0).sort((a, b) => a.length - b.length)[0] ?? []
+    scored = [...best.values(), ...rarest]
   }
   let sorted = scored
     .sort(
@@ -146,6 +154,12 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   // The word-by-word match also knows which nickname it was.
   const all = [...whole, ...meant.map((hit) => sorted.find(({ href }) => href === hit.href) ?? hit), ...sorted]
   return all.filter(({ href }, index) => all.findIndex((hit) => hit.href === href) === index)
+}
+
+/** The papers among the hits: how many, and the words that find the same ones in the library. */
+export function papersIn(hits: SearchHit[], query: string): { count: number; words: string } {
+  const found = hits.filter(({ kind, close }) => kind === 'Paper' && !close)
+  return { count: found.length, words: found[0]?.by ?? tellingWords(queryText(query).split(' ').filter(Boolean)).join(' ') }
 }
 
 /** What we have to admit about a question, unless it names something of ours: "chem dog" is a strain. */

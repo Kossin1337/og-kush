@@ -38,8 +38,28 @@ const MEDICINES: [asks: RegExp, name: string][] = [
   [/\b(xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|heparin)\b/, 'this blood thinner'],
 ]
 
+/** Conditions people name, as long as no paper in the library is about them. */
+const CONDITIONS: [asks: RegExp, name: string][] = [
+  [/\b(tinnitus|ringing in my ears?)\b/, 'tinnitus'],
+  [/\brestless legs?\b/, 'restless legs'],
+  [/\b(snor(e|es|ing)|sleep apn(o)?ea|apn(o)?ea)\b/, 'snoring or sleep apnoea'],
+  [/\bkidney (stones?|disease|failure)\b/, 'kidney disease'],
+  [/\b(hair loss|bald\w*|losing (my )?hair)\b/, 'hair loss'],
+  [/\b(menopaus\w*|hot flush\w*|hot flash\w*)\b/, 'the menopause'],
+  [/\bendometriosis\b/, 'endometriosis'],
+  [/\b(crohn\w*|colitis|ibd)\b/, 'inflammatory bowel disease'],
+  [/\bhepatitis\b/, 'hepatitis'],
+  [/\b(herpes|cold sores?)\b/, 'herpes'],
+  [/\bhiccups?\b/, 'hiccups'],
+  [/\bgout\b/, 'gout'],
+  [/\blupus\b/, 'lupus'],
+  [/\blyme\b/, 'Lyme disease'],
+  [/\bacne\b/, 'acne'],
+]
+
 export const GAPS: Gap[] = [
   ...MEDICINES.map(([asks, name]): Gap => ({ asks, text: notWith(name), instead: OTHER_MEDICINES, none: true })),
+  ...CONDITIONS.map(([asks, name]): Gap => ({ asks, text: nothingOn(name), instead: ALL_TOPICS, none: true })),
   {
     asks: /\b(xanax|alprazolam|valium|diazepam|ativan|lorazepam|klonopin|clonazepam|benzos?|benzodiazepines?|ambien|zolpidem|sleeping pills?)\b/,
     text: 'Of calming medicines and sleeping pills, we hold studies in people only on clobazam, with CBD. Ask a doctor or pharmacist about yours.',
@@ -57,8 +77,13 @@ export const GAPS: Gap[] = [
     none: true,
   },
   {
-    asks: /\b(drug (test|screen)\w*|(urine|hair|saliva) test\w*|stays? in (your|my|the) (system|body|blood|urine)|detox)\b/,
+    asks: /\b(drug (test|screen)\w*|(urine|hair|saliva) test\w*|stays? in (your |my |the )?(system|body|blood|urine|hair|saliva)|(fail|pass|clean for)\w* (a|the|my|your) (\w+ )?test|(in|from) (my |your |the )?(urine|pee)|detox)\b/,
     text: 'We have no page on drug tests or on how long cannabis can be found in the body.',
+    instead: { title: 'How long it affects driving', href: '/research/about/driving' },
+  },
+  {
+    asks: /\b(how long\b.*\b(high|stoned|wear off|last)|wears? off|sober up)\b/,
+    text: 'We have no page on how long a high lasts.',
     instead: { title: 'How long it affects driving', href: '/research/about/driving' },
   },
   {
@@ -84,7 +109,7 @@ export const GAPS: Gap[] = [
   { asks: /\btourette\w*\b/, text: nothingOn('Tourette syndrome'), instead: ALL_TOPICS, none: true },
   { asks: /\b(fibromyalg\w*)\b/, text: nothingOn('fibromyalgia'), none: true },
   { asks: /\b(diabet\w*|blood sugar)\b/, text: nothingOn('diabetes'), instead: ALL_TOPICS, none: true },
-  { asks: /\b(weight (loss|gain)|lose weight|diet|munchies)\b/, text: 'We have no page on weight or appetite.', instead: ALL_TOPICS },
+  { asks: /\b(weight (loss|gain)|lose weight|diet|munchies|hungry|hunger|appetite)\b/, text: 'We have no page on weight or appetite.', instead: ALL_TOPICS },
 ]
 
 /** What we have to admit about a question, if anything. */

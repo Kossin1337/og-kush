@@ -71,6 +71,7 @@ test('the hero search admits what we do not hold, and repeats the question on th
   }).toPass()
   await field.press('Enter')
   await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByText(/call a vet/)).toBeFocused()
   await field.fill('does weed help with migraines')
   await field.press('ArrowDown')
   await expect(page.getByRole('search').getByRole('link', { name: 'Cannabis and pain' })).toBeFocused()

@@ -10,7 +10,7 @@ import type { SearchEntry, SearchHit } from './siteSearch'
 
 /** How people ask about each topic page. The first match leads. */
 const TOPICS: [slug: string, asks: RegExp][] = [
-  ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|bab(y|ies)|birth(?! control)\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
+  ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|mothers? milk|bab(y|ies)|birth(?! control)\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
   ['driving', /\b(driv(e|es|er|ers|ing)|drove|cars?|traffic|crash\w*|behind the wheel)\b/],
   [
     'other-medicines',
@@ -22,12 +22,12 @@ const TOPICS: [slug: string, asks: RegExp][] = [
   ['teenagers', /\b(teen\w*|adolescen\w*|young|youth|kids?|child(ren)?|under 18|growing brain)\b/],
   ['epilepsy', /\b(epilep\w*|epidiolex|epidyolex|clobazam|lennox|seizures?|dravet|convuls\w*)\b/],
   ['cancer', /\b(cancers?|tumou?rs?|leuka?emia|glioblastoma|lymphoma|melanoma)\b/],
-  ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|chemo\w*|motion sick\w*)\b/],
+  ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|(feel\w*|felt|get\w*|got|being|makes? (me|you)) sick|queasy|chemo\w*|motion sick\w*)\b/],
   ['depression', /\b(depress\w*|low mood|sad(ness)?)\b/],
   ['anxiety', /\b(anxi\w*|panic|stress(ed)?|nervous\w*|paranoi\w*|ptsd|worr(y|ied|ies)|calm( down)?)\b/],
   ['memory', /\b(memor\w*|forget\w*|concentrat\w*|iq|cognit\w*|think straight)\b/],
   ['inflammation', /\b(inflam\w*|swelling|swollen)\b/],
-  ['pain', /\b(pains?|painful|painkillers?|aches?|aching|migraines?|(head|back)aches?|arthrit\w*|neuropath\w*|fibromyalg\w*)\b/],
+  ['pain', /\b(pains?|painful|hurt(s|ing)?|sore(ness)?|cramps?|sciatica|painkillers?|aches?|aching|migraines?|(head|back)aches?|arthrit\w*|neuropath\w*|fibromyalg\w*)\b/],
   ['sleep', /\b(sleep\w*|asleep|insomnia\w*|nightmares?|dreaming|bedtime)\b/],
 ]
 

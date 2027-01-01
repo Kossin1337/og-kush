@@ -215,6 +215,9 @@ export const normaliseText = (text: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+/** What someone typed. "MS" is the illness, unless it is the lab method GC-MS. */
+export const queryText = (query: string): string => normaliseText(query).replace(/(?<!\b[gl]c )\bms\b/g, 'sclerosis')
+
 /** Words people use for the same thing. A search for one finds all of its group. */
 const SAME: string[][] = [
   ['paranoia', 'paranoid'],
@@ -243,6 +246,8 @@ const SAME: string[][] = [
   ['celexa', 'citalopram'],
   ['prozac', 'fluoxetine'],
   ['coumadin', 'warfarin'],
+  ['dizziness', 'dizzy', 'spinning'],
+  ['autism', 'autistic'],
   ['skunk', 'skunky'],
   ['smell', 'odor', 'odour', 'aroma', 'scent'],
 ]
@@ -289,7 +294,7 @@ export function mentions(text: string, word: string): boolean {
 
 /** Every word must appear somewhere in the entry. The last word may be unfinished, so parts of words match. */
 export function matchesQuery(entry: LibraryEntry, query: string): boolean {
-  const words = tellingWords(normaliseText(query).split(' ').filter(Boolean))
+  const words = tellingWords(queryText(query).split(' ').filter(Boolean))
   if (words.length === 0) return true
   const text = normaliseText(
     [
