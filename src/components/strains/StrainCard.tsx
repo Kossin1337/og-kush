@@ -22,7 +22,7 @@ export default function StrainCard({ strain, lazy = true, badge, mark }: Props) 
     <article className={styles.card} style={{ '--lead': terpeneColor(top[0]?.id ?? '') } as CSSProperties}>
       <span className={styles.art}>
         {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-        <img src={`/blooms/${id}.webp`} alt="" width={440} height={440} loading={lazy ? 'lazy' : 'eager'} />
+        <img data-morph="bloom" src={`/blooms/${id}.webp`} alt="" width={440} height={440} loading={lazy ? 'lazy' : 'eager'} />
         {corner && <span className={badge ? styles.badge : styles.type}>{corner}</span>}
       </span>
       <Link href={`/strains/${id}`} className={styles.name}>

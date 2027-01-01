@@ -2,7 +2,8 @@
 
 import type { MotionValue } from 'framer-motion'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
+import { ageCheck } from '@/lib/ageCheck'
 import styles from './NuggetStage.module.scss'
 
 const HeroNugget = dynamic(() => import('./three/HeroNugget'), { ssr: false })
@@ -16,14 +17,16 @@ interface NuggetStageProps {
 export default function NuggetStage({ className = '', zoom }: NuggetStageProps) {
   const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
+  // On a first visit the bud waits behind the age question and grows once it is answered.
+  const passed = useSyncExternalStore(ageCheck.subscribe, ageCheck.passed, () => true)
   return (
     <div className={`${styles.stage} ${className}`}>
-      {!ready && (
+      {!ready && passed && (
         // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; must not wait for JavaScript
         <img src="/bud.webp" alt="A cannabis bud covered in frosty trichomes" className={styles.poster} fetchPriority="high" />
       )}
       <div className={styles.canvas}>
-        <HeroNugget paused={paused} zoom={zoom} className={styles.fill} onReady={() => setReady(true)} />
+        <HeroNugget paused={paused} zoom={zoom} grown={passed} className={styles.fill} onReady={() => setReady(true)} />
       </div>
       <button
         hidden={!ready}

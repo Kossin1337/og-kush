@@ -67,7 +67,98 @@ select {
   outline-offset: 3px;
 }
 
+/*
+ * Page changes. The old page sinks back while the new one rises over it with round shoulders. A strain's bloom or a
+ * terpene's colour field travels on top from where it was clicked to its place on the new page (see layout/Morph.tsx).
+ */
+[data-arrive='bloom'] {
+  view-transition-name: bloom;
+}
+
+[data-arrive='field'] {
+  view-transition-name: field;
+}
+
+body > header {
+  view-transition-name: site-header;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page) {
+  animation: page-out 0.7s $ease both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 0.7s $ease both;
+}
+
+::view-transition-group(field) {
+  z-index: 1;
+}
+
+::view-transition-group(bloom) {
+  z-index: 2;
+}
+
+::view-transition-old(bloom),
+::view-transition-new(bloom) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  overflow: clip;
+  animation-duration: 0.3s;
+}
+
+::view-transition-group(bloom),
+::view-transition-group(field) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+::view-transition-old(field),
+::view-transition-new(field) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  overflow: clip;
+  animation-duration: 0.25s;
+}
+
+::view-transition-group(site-header) {
+  z-index: 3;
+  animation-duration: 0.3s;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0.4;
+    transform: translateY(-14vh);
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(0 0 0 0 round 3.5rem 3.5rem 0 0);
+    transform: translateY(100vh);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   * {
     transition: none !important;
     animation: none !important;

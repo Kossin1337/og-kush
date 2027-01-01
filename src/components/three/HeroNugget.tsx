@@ -1,13 +1,14 @@
 'use client'
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import type { MotionValue } from 'framer-motion'
+import { animate, type MotionValue, useMotionValue } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import {
   BackSide,
   BoxGeometry,
   type BufferGeometry,
   Color,
+  type DirectionalLight,
   type Group,
   InstancedBufferAttribute,
   InstancedMesh,
@@ -32,8 +33,9 @@ import {
   createTrichomeGeometry,
 } from './nuggetGeometry'
 import { buildNuggetLayout, type InstanceSet } from './nuggetLayout'
+import { type Growth, growing } from './nuggetGrowth'
 import { createCalyxMaterial, createLeafMaterial, createTrichomeMaterial } from './nuggetMaterials'
-import { createSpin, dragSpin, type SpinState, stepSpin } from './spin'
+import { createSpin, dragSpin, type SpinState, startSpin, stepSpin } from './spin'
 import { useInView, useReducedMotion, webglAvailable } from './hooks'
 
 export interface HeroNuggetProps {
@@ -42,6 +44,8 @@ export interface HeroNuggetProps {
   paused?: boolean
   /** 0 shows the whole bud, 1 the frost up close. */
   zoom?: MotionValue<number>
+  /** False keeps the bud a bare stem; turning it true lets it grow. */
+  grown?: boolean
   /** Called once the first frame is on screen, so a still image underneath can be removed. */
   onReady?: () => void
 }
@@ -57,27 +61,28 @@ function instanced(geometry: BufferGeometry, material: Material, set: InstanceSe
   return mesh
 }
 
-function buildMeshes(quality: NuggetQuality): Mesh[] {
+function buildMeshes(quality: NuggetQuality, growth: Growth): Mesh[] {
   const layout = buildNuggetLayout(cfg, quality)
   const shadows = quality.shadowMapSize > 0
 
-  const calyxes = instanced(createCalyxGeometry(cfg.calyx.plumpness), createCalyxMaterial(cfg), layout.calyxes, {
+  const calyxes = instanced(createCalyxGeometry(cfg.calyx.plumpness), createCalyxMaterial(cfg, growth), layout.calyxes, {
     aShade: [layout.calyxes.shade, 2],
     aTint: [layout.calyxes.tint, 2],
   })
-  const leaves = instanced(createLeafGeometry(cfg.leaves), createLeafMaterial(cfg), layout.leaves, {
+  const leaves = instanced(createLeafGeometry(cfg.leaves), createLeafMaterial(cfg, growth), layout.leaves, {
     aShade: [layout.leaves.shade, 2],
     aTint: [layout.leaves.tint, 2],
   })
-  const trichomes = instanced(createTrichomeGeometry(), createTrichomeMaterial(cfg), layout.trichomes, {
+  const trichomes = instanced(createTrichomeGeometry(), createTrichomeMaterial(cfg, growth), layout.trichomes, {
     aShade: [layout.trichomes.shade, 1],
     aTint: [layout.trichomes.tint, 1],
   })
 
-  const core = instanced(new SphereGeometry(1, 12, 8), new MeshStandardMaterial({ color: '#1a2610', roughness: 1, envMapIntensity: 0.2 }), layout.core)
+  const coreMaterial = new MeshStandardMaterial({ color: '#1a2610', roughness: 1, envMapIntensity: 0.2 })
+  const core = instanced(new SphereGeometry(1, 12, 8), growing(coreMaterial, 'core', growth, cfg.shape), layout.core)
 
   const palette = cfg.colors.pistils.map((hex) => new Color(hex))
-  const hair = new MeshStandardMaterial({ roughness: 0.55 })
+  const hair = growing(new MeshStandardMaterial({ roughness: 0.55 }), 'pistil', growth, cfg.shape)
   const meanLength = (cfg.pistils.length[0] + cfg.pistils.length[1]) / 2
   const color = new Color()
   const pistils = layout.pistils.map((set, variant) => {
@@ -203,15 +208,29 @@ interface BudProps {
   quality: NuggetQuality
   spin: RefObject<SpinState>
   autoSpin: number
+  grown: boolean
   onReady?: () => void
 }
 
-function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
+const STEM_END = -cfg.shape.height / 2 - cfg.shape.stemLength
+const GROW_SECONDS = 4.2
+
+function Bud({ quality, spin, autoSpin, grown, onReady }: BudProps) {
   const group = useRef<Group>(null)
+  const light = useRef<DirectionalLight>(null)
+  const growth = useMotionValue(grown ? 1 : 0)
   const get = useThree((s) => s.get)
   const [compiled, setCompiled] = useState(false)
   const invalidate = useThree((s) => s.invalidate)
-  const meshes = useMemo(() => buildMeshes(quality), [quality])
+  const meshes = useMemo(
+    () =>
+      buildMeshes(quality, {
+        get value() {
+          return growth.get()
+        },
+      }),
+    [quality, growth],
+  )
   useEffect(() => () => disposeMeshes(meshes), [meshes])
   useEffect(() => invalidate(), [autoSpin, compiled, invalidate])
 
@@ -234,7 +253,24 @@ function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
     return () => cancelAnimationFrame(frame)
   }, [compiled, onReady])
 
+  useEffect(() => {
+    if (!compiled || !grown || growth.get() === 1) return
+    // Turns as it opens, like a time-lapse, and slows down to its usual spin.
+    startSpin(spin.current, 3.2)
+    const run = animate(growth, 1, {
+      duration: GROW_SECONDS,
+      ease: [0.35, 0.12, 0.45, 0.95],
+      onUpdate: () => invalidate(),
+    })
+    return () => run.stop()
+  }, [compiled, grown, growth, invalidate, spin])
+
   useFrame((_, delta) => {
+    const size = 1 - (1 - growth.get()) ** 3
+    group.current?.scale.set(0.16 + 0.84 * size, 0.1 + 0.9 * size, 0.16 + 0.84 * size)
+    group.current?.position.setY(STEM_END * 0.9 * (1 - size))
+    // Shadows are drawn from full-size parts, so they only come in once the parts have opened.
+    if (light.current) light.current.shadow.intensity = Math.max(0, growth.get() * 2.5 - 1.5)
     const moving = stepSpin(spin.current, Math.min(delta, 0.05), {
       autoSpin,
       inertia: cfg.motion.inertia,
@@ -249,6 +285,7 @@ function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
   return (
     <>
       <directionalLight
+        ref={light}
         color={key.color}
         intensity={key.intensity}
         position={[...key.position]}
@@ -277,7 +314,7 @@ function Bud({ quality, spin, autoSpin, onReady }: BudProps) {
   )
 }
 
-export default function HeroNugget({ className, paused = false, zoom, onReady }: HeroNuggetProps) {
+export default function HeroNugget({ className, paused = false, zoom, grown = true, onReady }: HeroNuggetProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const spin = useRef<SpinState>(createSpin(0.4))
   const redraw = useRef<() => void>(() => {})
@@ -355,7 +392,7 @@ export default function HeroNugget({ className, paused = false, zoom, onReady }:
           <StudioLight />
           <FitCamera zoom={zoom} />
           <AdaptiveResolution maxDpr={quality.maxDpr} />
-          <Bud quality={quality} spin={spin} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} onReady={onReady} />
+          <Bud quality={quality} spin={spin} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} grown={grown || reducedMotion} onReady={onReady} />
         </Canvas>
       )}
     </div>

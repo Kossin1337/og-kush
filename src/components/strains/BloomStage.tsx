@@ -31,7 +31,7 @@ export default function BloomStage({
   }, [])
 
   return (
-    <div ref={box} className={`${styles.stage} ${className}`}>
+    <div ref={box} data-arrive="bloom" className={`${styles.stage} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; must not wait for JavaScript */}
       <img
         src={`/blooms/${id}.webp`}

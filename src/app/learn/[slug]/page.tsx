@@ -128,7 +128,7 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <article>
-      <header className={styles.stage} data-tone={toneOf(guide.slug)}>
+      <header data-arrive="field" className={styles.stage} data-tone={toneOf(guide.slug)}>
         <div>
           <Link href="/learn">All guides</Link>
           <h1>{guide.title}</h1>

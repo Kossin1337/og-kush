@@ -55,6 +55,7 @@ function Tile({ row }: { row: TerpeneRow }) {
   return (
     <motion.li
       id={row.id}
+      data-morph="field"
       layout
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

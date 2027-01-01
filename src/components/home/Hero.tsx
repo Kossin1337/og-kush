@@ -1,8 +1,9 @@
 'use client'
 
-import { motion, type MotionValue, useScroll, useTransform } from 'framer-motion'
+import { motion, type MotionValue, useMotionTemplate, useMotionValue, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
-import { useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { ageCheck } from '@/lib/ageCheck'
 import type { SearchableStrain } from '@/lib/search'
 import type { TerpeneWeights } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
@@ -36,22 +37,45 @@ const useStill = () =>
 export default function Hero({ strains, smells, example }: HeroProps) {
   const section = useRef<HTMLElement>(null)
   const still = useStill()
+  const passed = useSyncExternalStore(ageCheck.subscribe, ageCheck.passed, () => true)
   const { scrollYProgress: scroll } = useScroll({ target: section, offset: ['start start', 'end end'] })
 
-  const zoom = useTransform(scroll, [0.04, 0.5], [0, 1])
+  const zoom = useTransform(scroll, [0.04, 0.5, 0.72], [0, 0.94, 1])
   const left = useTransform(scroll, [0, 0.22], ['0vw', '-115vw'])
   const right = useTransform(scroll, [0, 0.22], ['0vw', '115vw'])
   const finder = useTransform(scroll, [0, 0.1], [1, 0])
   const finderOff = useTransform(scroll, (value) => (value > 0.1 ? 'hidden' : 'visible'))
-  const frost = useTransform(scroll, [0.26, 0.36, 0.52, 0.58], [0, 1, 1, 0])
+  const frost = useTransform(scroll, [0.26, 0.36, 0.49, 0.54], [0, 1, 1, 0])
   const frostY = useTransform(scroll, [0.26, 0.36], [40, 0])
-  const frostOff = useTransform(scroll, (value) => (value > 0.26 && value < 0.58 ? 'visible' : 'hidden'))
-  const bud = useTransform(scroll, [0.54, 0.64], [1, 0])
-  const budOff = useTransform(scroll, (value) => (value > 0.64 ? 'hidden' : 'visible'))
-  const bloom = useTransform(scroll, [0.56, 0.7], [0, 1])
-  const bloomScale = useTransform(scroll, [0.54, 0.76], [0.25, 1])
-  const bloomOff = useTransform(scroll, (value) => (value < 0.56 ? 'hidden' : 'visible'))
-  const legend = useTransform(scroll, [0.7, 0.8], [0, 1])
+  const frostOff = useTransform(scroll, (value) => (value > 0.26 && value < 0.54 ? 'visible' : 'hidden'))
+  const budOff = useTransform(scroll, (value) => (value > 0.78 ? 'hidden' : 'visible'))
+  // One drop of resin swells, holds for a moment, then the view falls into it. The world inside is the next scene.
+  const drop = useTransform(scroll, [0.53, 0.6, 0.65, 0.77], [0, 17, 21, 80])
+  const dropClip = useMotionTemplate`circle(${drop}vmax at 50% 50%)`
+  const dropScale = useTransform(drop, (radius) => radius / 20)
+  const glass = useTransform(scroll, [0.53, 0.55, 0.68, 0.76], [0, 1, 1, 0])
+  // The bloom sits in the middle of the drop and moves to its own place on the page while the drop opens.
+  const bloomBox = useRef<HTMLDivElement>(null)
+  const middle = { x: useMotionValue(0), y: useMotionValue(0) }
+  const settle = useTransform(scroll, [0.66, 0.8], [1, 0], { ease: (t) => t * t * (3 - 2 * t) })
+  const bloomX = useTransform(() => settle.get() * middle.x.get())
+  const bloomY = useTransform(() => settle.get() * middle.y.get())
+  const bloomScale = useTransform(scroll, [0.53, 0.6, 0.65, 0.8], [0.05, 0.4, 0.46, 1])
+  const bloomOff = useTransform(scroll, (value) => (value < 0.53 ? 'hidden' : 'visible'))
+  const legend = useTransform(scroll, [0.76, 0.84], [0, 1])
+
+  const { x: middleX, y: middleY } = middle
+  useEffect(() => {
+    const box = bloomBox.current
+    const stage = box?.parentElement
+    if (!box || !stage) return
+    const observer = new ResizeObserver(() => {
+      middleX.set(stage.clientWidth / 2 - box.offsetLeft - box.offsetWidth / 2)
+      middleY.set(stage.clientHeight / 2 - box.offsetTop - box.offsetHeight / 2)
+    })
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [middleX, middleY])
 
   // Without motion the three scenes simply follow each other, all visible.
   const at = <T extends string | number>(value: MotionValue<T>, resting: T) => (still ? resting : value)
@@ -59,11 +83,11 @@ export default function Hero({ strains, smells, example }: HeroProps) {
   return (
     <section ref={section} className={`${styles.hero} ${still ? styles.still : ''}`}>
       <div className={styles.stage}>
-        <h1 className={styles.title}>
-          <motion.span style={{ x: at(left, '0vw') }}>Know</motion.span> <motion.span style={{ x: at(right, '0vw') }}>weed</motion.span>
+        <h1 className={`${styles.title} ${passed ? '' : styles.waiting}`}>
+          <motion.span style={{ x: at(left, '0vw') }}><b>Know</b></motion.span> <motion.span style={{ x: at(right, '0vw') }}><b>weed</b></motion.span>
         </h1>
 
-        <motion.div className={styles.bud} style={{ opacity: at(bud, 1), visibility: at(budOff, 'visible') }}>
+        <motion.div className={styles.bud} style={{ visibility: at(budOff, 'visible') }}>
           <NuggetStage className={styles.fill} zoom={still ? undefined : zoom} />
         </motion.div>
 
@@ -87,8 +111,8 @@ export default function Hero({ strains, smells, example }: HeroProps) {
           </p>
         </motion.div>
 
-        <motion.div className={styles.reveal} style={{ opacity: at(bloom, 1), visibility: at(bloomOff, 'visible') }}>
-          <motion.div className={styles.bloom} style={{ scale: at(bloomScale, 1) }}>
+        <motion.div className={styles.reveal} style={{ clipPath: at(dropClip, 'none'), visibility: at(bloomOff, 'visible') }}>
+          <motion.div ref={bloomBox} className={styles.bloom} style={{ scale: at(bloomScale, 1), x: at(bloomX, 0), y: at(bloomY, 0) }}>
             <TerpeneStage className={styles.fill} seed={example.id} {...example.data} />
           </motion.div>
           <motion.div className={styles.read} style={{ opacity: at(legend, 1) }}>
@@ -112,6 +136,7 @@ export default function Hero({ strains, smells, example }: HeroProps) {
             </Link>
           </motion.div>
         </motion.div>
+        {!still && <motion.div aria-hidden="true" className={styles.glass} style={{ scale: dropScale, opacity: glass }} />}
       </div>
     </section>
   )

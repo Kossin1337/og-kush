@@ -38,6 +38,20 @@
     letter-spacing: -0.035em;
   }
 
+  // The answer closes the question like an iris, down to the cut end of the stem, where the bud then grows.
+  &.leaving {
+    pointer-events: none;
+    animation: iris 0.75s 0.12s cubic-bezier(0.7, 0, 0.3, 1) both;
+
+    &::backdrop {
+      background: transparent;
+    }
+
+    img {
+      animation: seed 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) both;
+    }
+  }
+
   p {
     max-width: 38ch;
     margin: 1rem 0 0;
@@ -62,5 +76,22 @@
       background: $leaf;
       color: $trichome;
     }
+  }
+}
+
+@keyframes iris {
+  from {
+    clip-path: circle(120vmax at 50% 79%);
+  }
+
+  to {
+    clip-path: circle(0 at 50% 79%);
+  }
+}
+
+@keyframes seed {
+  to {
+    transform: scale(0.02) rotate(40deg);
+    transform-origin: 50% 96%;
   }
 }

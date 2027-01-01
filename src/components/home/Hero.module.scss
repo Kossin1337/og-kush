@@ -41,6 +41,25 @@
     width: fit-content;
   }
 
+  // On a first visit the words rise from behind the edge of their own line once the age question is answered.
+  b {
+    display: block;
+    font-weight: inherit;
+    transition:
+      transform 1.3s 0.7s $ease,
+      opacity 0.3s 0.7s;
+  }
+
+  span + span b {
+    transition-delay: 0.85s;
+  }
+
+  &.waiting b {
+    opacity: 0;
+    transform: translateY(70%) rotate(7deg);
+    transform-origin: left bottom;
+  }
+
   // On phones the words stack, and the tip of the bud rises into the second.
   span + span {
     margin: 0 0 0 auto;
@@ -91,7 +110,7 @@
     text-wrap: balance;
 
     // No room for it next to the bud on small phones; screen readers still get it.
-    @media (max-width: 47.99rem) and (max-height: 46rem) {
+    @media (max-width: 67.99rem) and (max-height: 46rem) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -188,6 +207,7 @@
 
 .reveal {
   position: absolute;
+  @include stage(50%, 46%, 58% 66%);
   inset: 0;
   z-index: 1;
   // On phones the bloom takes whatever height the words leave.
@@ -206,6 +226,25 @@
     gap: 2rem;
     padding: 3svh var(--gutter) 3svh 0;
   }
+}
+
+/* The skin of the drop: bright rim, light gathered at the far side, one hard glint. Drawn at 20vmax and scaled. */
+.glass {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 40vmax;
+  height: 40vmax;
+  margin: -20vmax;
+  border-radius: 50%;
+  background:
+    radial-gradient(13% 8% at 31% 20%, #fff 0 45%, transparent 100%),
+    radial-gradient(5% 4% at 21% 33%, #fff 0 40%, transparent 100%),
+    radial-gradient(62% 46% at 66% 86%, rgba($trichome, 0.75), transparent 72%),
+    radial-gradient(closest-side, transparent 72%, rgba($trichome, 0.28) 88%, rgba($trichome, 0.85) 98%);
+  box-shadow: 0 0 5vmax rgba($leaf, 0.45);
+  pointer-events: none;
 }
 
 .bloom {

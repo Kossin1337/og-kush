@@ -1,5 +1,6 @@
 import { Color, DoubleSide, MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three'
 import type { NuggetConfig } from './nuggetConfig'
+import { type Growth, sproutCall, sproutHead } from './nuggetGrowth'
 
 /** Smooth 3D noise and a hashed dot pattern, both in object space so they turn with the bud. */
 const NOISE = /* glsl */ `
@@ -18,7 +19,7 @@ float nDots(vec3 p, float radius){
 }
 `
 
-type Uniforms = Record<string, { value: number | Color }>
+type Uniforms = Record<string, { value: number | Color } | Growth>
 
 interface Patch {
   uniforms: Uniforms
@@ -53,9 +54,10 @@ const SKIN_VERTEX_HEAD = /* glsl */ `
 attribute vec2 aShade; attribute vec2 aTint;
 varying vec2 vShade; varying vec2 vTint; varying vec2 vUvw; varying vec3 vObj;
 `
-const SKIN_VERTEX_BODY = /* glsl */ `
+const skinVertexBody = (part: 'calyx' | 'leaf') => /* glsl */ `
 vShade = aShade; vTint = aTint; vUvw = uv;
 vObj = (instanceMatrix * vec4(transformed, 1.)).xyz;
+transformed *= ${sproutCall(part)};
 `
 const SKIN_FRAGMENT_HEAD = /* glsl */ `
 varying vec2 vShade; varying vec2 vTint; varying vec2 vUvw; varying vec3 vObj;
@@ -75,8 +77,9 @@ float frost = uFrostAmount * (dots * .8 + smoothstep(.4, .75, dust) * .42) * (.3
 frost = max(frost, uEdgeFrost * edge * (.5 + .5 * dust) * shade);
 `
 
-function skinUniforms(cfg: NuggetConfig, deep: string, mid: string, fresh: string, purple: string): Uniforms {
+function skinUniforms(cfg: NuggetConfig, growth: Growth, deep: string, mid: string, fresh: string, purple: string): Uniforms {
   return {
+    uGrow: growth,
     uDeep: { value: new Color(deep) },
     uMid: { value: new Color(mid) },
     uFresh: { value: new Color(fresh) },
@@ -88,12 +91,12 @@ function skinUniforms(cfg: NuggetConfig, deep: string, mid: string, fresh: strin
   }
 }
 
-export function createCalyxMaterial(cfg: NuggetConfig): MeshStandardMaterial {
+export function createCalyxMaterial(cfg: NuggetConfig, growth: Growth): MeshStandardMaterial {
   const c = cfg.colors
   return patch(new MeshStandardMaterial({ roughness: cfg.surface.roughness }), 'nugget-calyx', {
-    uniforms: skinUniforms(cfg, c.deep, c.mid, c.fresh, c.purple),
-    vertexHead: SKIN_VERTEX_HEAD,
-    vertexBody: SKIN_VERTEX_BODY,
+    uniforms: skinUniforms(cfg, growth, c.deep, c.mid, c.fresh, c.purple),
+    vertexHead: SKIN_VERTEX_HEAD + sproutHead(cfg.shape),
+    vertexBody: skinVertexBody('calyx'),
     fragmentHead: SKIN_FRAGMENT_HEAD,
     color: /* glsl */ `
       float along = vUvw.y;
@@ -118,12 +121,12 @@ export function createCalyxMaterial(cfg: NuggetConfig): MeshStandardMaterial {
   })
 }
 
-export function createLeafMaterial(cfg: NuggetConfig): MeshStandardMaterial {
+export function createLeafMaterial(cfg: NuggetConfig, growth: Growth): MeshStandardMaterial {
   const c = cfg.colors
   return patch(new MeshStandardMaterial({ roughness: cfg.surface.roughness, side: DoubleSide }), 'nugget-leaf', {
-    uniforms: skinUniforms(cfg, c.leaf, c.leaf, c.fresh, c.leafPurple),
-    vertexHead: SKIN_VERTEX_HEAD,
-    vertexBody: SKIN_VERTEX_BODY,
+    uniforms: skinUniforms(cfg, growth, c.leaf, c.leaf, c.fresh, c.leafPurple),
+    vertexHead: SKIN_VERTEX_HEAD + sproutHead(cfg.shape),
+    vertexBody: skinVertexBody('leaf'),
     fragmentHead: SKIN_FRAGMENT_HEAD,
     color: /* glsl */ `
       float along = vUvw.y;
@@ -146,10 +149,11 @@ export function createLeafMaterial(cfg: NuggetConfig): MeshStandardMaterial {
   })
 }
 
-export function createTrichomeMaterial(cfg: NuggetConfig): MeshStandardMaterial {
+export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth): MeshStandardMaterial {
   const c = cfg.colors
   return patch(new MeshStandardMaterial({ roughness: 0.1, metalness: 0, alphaToCoverage: true }), 'nugget-trichome', {
     uniforms: {
+      uGrow: growth,
       uClear: { value: new Color(c.trichome) },
       uAmber: { value: new Color(c.trichomeAmber) },
       uBody: { value: new Color(c.fresh) },
@@ -158,18 +162,21 @@ export function createTrichomeMaterial(cfg: NuggetConfig): MeshStandardMaterial 
     vertexHead: /* glsl */ `
       attribute float aShade; attribute float aTint;
       varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT; varying vec2 vCorner;
+      ${sproutHead(cfg.shape)}
     `,
     vertexBody: /* glsl */ `
+      float grown = ${sproutCall('trichome')};
       vShadeT = aShade; vTintT = aTint; vHead = uv.y; vUpT = uv.x;
       vCorner = uv.y > .5 ? position.xz * 1.15 : vec2(0.);
       if (uv.y > .5) {
         float ratio = length(instanceMatrix[0].xyz) / length(instanceMatrix[1].xyz);
         transformed = vec3(0., 1. + ratio * .6, 0.);
       }
+      transformed *= grown;
     `,
     vertexView: /* glsl */ `
       if (uv.y > .5) {
-        float headRadius = length((modelViewMatrix * vec4(instanceMatrix[0].xyz, 0.)).xyz);
+        float headRadius = length((modelViewMatrix * vec4(instanceMatrix[0].xyz, 0.)).xyz) * grown;
         mvPosition.xy += vCorner * headRadius;
         gl_Position = projectionMatrix * mvPosition;
       }

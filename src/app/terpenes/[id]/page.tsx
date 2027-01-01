@@ -88,7 +88,7 @@ export default async function TerpenePage({ params }: Props) {
 
   return (
     <article className={styles.page} style={stage.style}>
-      <header className={styles.stage} {...stage}>
+      <header className={styles.stage} {...stage} data-arrive="field">
         <nav className={styles.steps} aria-label="Terpenes">
           <Link href="/terpenes">All terpenes</Link>
           <Link href={`/terpenes/${previous.id}`} {...litProps(previous.id)}>

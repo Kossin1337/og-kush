@@ -11,7 +11,7 @@ export default function GuidePanel({ guide, wide = false }: { guide: Guide; wide
   const cited = citedIds(guide).map(getPaper)
   const people = cited.filter((paper) => subjectOf(paper) === 'people').length
   return (
-    <li className={styles.panel} data-tone={toneOf(guide.slug)} data-wide={wide || undefined}>
+    <li data-morph="field" className={styles.panel} data-tone={toneOf(guide.slug)} data-wide={wide || undefined}>
       <div className={styles.words}>
         <h2>
           <Link href={`/learn/${guide.slug}`}>{guide.question}</Link>

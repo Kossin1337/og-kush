@@ -1,26 +1,33 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ageCheck } from '@/lib/ageCheck'
 import styles from './AgeGate.module.scss'
-
-const KEY = 'age-confirmed'
 
 /** Overlay on the same URL. Remembers only a yes on this device; no birth date is asked for or stored. */
 export default function AgeGate() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [refused, setRefused] = useState(false)
+  const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    if (localStorage.getItem(KEY) !== 'yes' && !dialog.current?.open) dialog.current?.showModal()
+    if (!ageCheck.passed() && !dialog.current?.open) dialog.current?.showModal()
   }, [])
 
   const confirm = () => {
-    localStorage.setItem(KEY, 'yes')
-    dialog.current?.close()
+    ageCheck.pass()
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) dialog.current?.close()
+    else setLeaving(true)
   }
 
   return (
-    <dialog ref={dialog} className={styles.gate} aria-labelledby="age-title" onCancel={(event) => event.preventDefault()}>
+    <dialog
+      ref={dialog}
+      className={`${styles.gate} ${leaving ? styles.leaving : ''}`}
+      aria-labelledby="age-title"
+      onCancel={(event) => event.preventDefault()}
+      onAnimationEnd={(event) => event.target === event.currentTarget && leaving && dialog.current?.close()}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element -- the same still the home page preloads */}
       <img src="/bud.webp" alt="" />
       <h2 id="age-title">{refused ? 'This site is for adults' : 'Are you an adult?'}</h2>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Fraunces, Instrument_Sans } from 'next/font/google'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import Morph from '@/components/layout/Morph'
 import AgeGate from '@/components/AgeGate'
 import SiteHeader from '@/components/layout/SiteHeader'
 import { SITE_URL } from '@/lib/site'
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             OG Kush
           </span>
         </footer>
+        <Morph />
         <AgeGate />
       </body>
     </html>

@@ -31,6 +31,11 @@ export function dragSpin(s: SpinState, dYaw: number, dPitch: number, dt: number,
   s.pitchSpeed = clamp(s.pitchSpeed * 0.5 + (dPitch / t) * 0.5, MAX_SPEED)
 }
 
+/** Sets it turning at `speed` radians per second. It slows down to its usual spin by itself. */
+export function startSpin(s: SpinState, speed: number): void {
+  s.yawSpeed = speed
+}
+
 /** Advances time. Returns true while the object is still moving. */
 export function stepSpin(s: SpinState, dt: number, o: SpinOptions): boolean {
   if (s.dragging) {
