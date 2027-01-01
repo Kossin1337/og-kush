@@ -171,8 +171,7 @@ export function figureFor(
 export function paperFigure(paper: LibraryPaper): Figure {
   const crowd = CROWDS[paper.id]
   if (crowd) return crowdFigure(crowd, 'pale', typeof crowd.share === 'object' ? Object.keys(crowd.share)[0] : undefined)
-  const subject = subjectOf(paper)
-  if (subject === 'people') return { file: 'people-1-dark', caption: '' }
+  const subject = paper.evidenceLevel.endsWith('review') ? 'reviews' : subjectOf(paper)
   return subject === 'chemistry' ? { file: 'flask', caption: '' } : thingFigure(subject, `${paper.plain} ${paper.finding}`, [paper])
 }
 
@@ -187,3 +186,5 @@ export const SUBJECT_FIGURE: Record<Subject, string> = {
   cells: 'dish',
   chemistry: 'flask',
 }
+/** The same on dark ground, where a green person would sink. */
+export const onDark = (subject: Subject): string => (subject === 'people' ? 'people-1-light' : SUBJECT_FIGURE[subject])

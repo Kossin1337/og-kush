@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CROWDS, figureFor, markedIn, paperFigure, SUBJECT_FIGURE } from '@/components/research/crowds'
+import { CROWDS, figureFor, markedIn, onDark, paperFigure, SUBJECT_FIGURE } from '@/components/research/crowds'
 import { findingsFor } from '@/components/terpenes/findings'
 import { papers, terpenes } from '@/lib/data'
 import { type LibraryPaper, subjectOf } from '@/lib/paperFilters'
@@ -33,7 +33,7 @@ describe('figures beside the evidence', () => {
       const { file } = paperFigure(paper)
       expect(existsSync(`public/figures/${file}.webp`), `${paper.id}: ${file}`).toBe(true)
     }
-    for (const file of Object.values(SUBJECT_FIGURE)) expect(existsSync(`public/figures/${file}.webp`), file).toBe(true)
+    for (const file of [...Object.values(SUBJECT_FIGURE), onDark('people')]) expect(existsSync(`public/figures/${file}.webp`), file).toBe(true)
   })
   it('only counts people that the entry of the paper counts', () => {
     for (const [id, crowd] of Object.entries(CROWDS)) {
