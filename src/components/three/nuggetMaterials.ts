@@ -1,4 +1,4 @@
-import { Color, DoubleSide, MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three'
+import { Color, DoubleSide, MeshStandardMaterial, type Vector3, type WebGLProgramParametersWithUniforms } from 'three'
 import type { NuggetConfig } from './nuggetConfig'
 import { type Growth, sproutCall, sproutHead } from './nuggetGrowth'
 
@@ -19,7 +19,7 @@ float nDots(vec3 p, float radius){
 }
 `
 
-type Uniforms = Record<string, { value: number | Color } | Growth>
+type Uniforms = Record<string, { value: number | Color | Vector3 } | Growth>
 
 interface Patch {
   uniforms: Uniforms
@@ -149,11 +149,12 @@ export function createLeafMaterial(cfg: NuggetConfig, growth: Growth): MeshStand
   })
 }
 
-export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth): MeshStandardMaterial {
+export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth, glint: { value: Vector3 }): MeshStandardMaterial {
   const c = cfg.colors
   return patch(new MeshStandardMaterial({ roughness: 0.1, metalness: 0, alphaToCoverage: true }), 'nugget-trichome', {
     uniforms: {
       uGrow: growth,
+      uGlint: glint,
       uClear: { value: new Color(c.trichome) },
       uAmber: { value: new Color(c.trichomeAmber) },
       uBody: { value: new Color(c.fresh) },
@@ -183,7 +184,7 @@ export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth): MeshS
     `,
     fragmentHead: /* glsl */ `
       varying float vShadeT; varying float vTintT; varying float vHead; varying float vUpT; varying vec2 vCorner;
-      uniform vec3 uClear, uAmber, uBody; uniform float uAmberShare;
+      uniform vec3 uClear, uAmber, uBody; uniform float uAmberShare; uniform vec3 uGlint;
     `,
     color: /* glsl */ `
       if (vHead > .5) {
@@ -201,8 +202,11 @@ export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth): MeshS
     `,
     finish: /* glsl */ `
       // The key light collects at the far side of a clear drop and leaves a small hard glint on the near side.
-      outgoingLight += glass * vHead * (pow(1. - facing, 2.) * .4 + smoothstep(.55, 1., dot(normal, normalize(vec3(.5, -.65, .45)))) * .35);
-      outgoingLight += vHead * smoothstep(.93, .97, dot(normal, normalize(vec3(-.42, .5, .75))));
+      outgoingLight += glass * vHead * (pow(1. - facing, 2.) * .4 + smoothstep(.55, 1., dot(normal, normalize(vec3(-uGlint.xy, .45)))) * .35);
+      outgoingLight += vHead * smoothstep(.93, .97, dot(normal, normalize(uGlint + vec3(0., 0., .75))));
+      // A few heads catch the lamp fully, others as it moves.
+      vec3 lean = vec3(fract(vTintT * 91.7), fract(vTintT * 47.3), 0.) * 2. - vec3(1., 1., 0.);
+      outgoingLight += glass * vHead * smoothstep(.9, 1., 1. - distance(lean.xy, uGlint.xy * 1.2)) * 3.5;
       outgoingLight *= mix(.15, 1., vShadeT);
     `,
   })

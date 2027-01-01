@@ -96,6 +96,16 @@
   gap: 0.85rem;
   justify-items: center;
   text-align: center;
+  // Its box is as wide as the page; the bud and its button underneath stay within reach.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  > p {
+    pointer-events: none;
+  }
 
   .still & {
     top: calc(100svh - 14rem);
