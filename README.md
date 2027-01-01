@@ -35,6 +35,7 @@ yarn build && yarn e2e   # browser and accessibility tests, desktop and phone
 | `docs/research/DATA-CONTRACT.md` | The rules each data file must follow |
 | `docs/research/` | Research notes, and the fact-checks with source links |
 | `docs/BUILD-GUIDE.md` | Design, wording and medical rules |
+| `scripts/blooms/` | Draws the pictures in `public/` from the 3D scenes: strain blooms, the bud and the galaxy |
 | `scripts/molecules/` | Builds `data/molecules.json` from the terpenes' chemical structures |
 
 ## Changing the data
@@ -43,4 +44,14 @@ yarn build && yarn e2e   # browser and accessibility tests, desktop and phone
 2. Set `verification` honestly: `search-snippet` until someone has opened the source.
 3. Never turn a terpene profile into an expected effect.
 4. If you add a terpene, rerun `scripts/molecules/build.py`.
-5. Run `yarn test`. It rejects entries that break the contract.
+5. If a strain's terpenes change, redraw its pictures with `yarn dev` running:
+
+   ```bash
+   node scripts/blooms/render.mjs http://localhost:3000 og-kush   # leave out the id to draw all
+   node scripts/blooms/atlas.mjs http://localhost:3000
+   node scripts/blooms/galaxy-still.mjs http://localhost:3000
+   ```
+
+   Then delete `.next/cache/images` and `.next/dev/cache/images`, which keep old versions.
+6. A new human trial also needs its head count in `src/components/home/trials.ts`.
+7. Run `yarn test`. It rejects entries that break the contract.

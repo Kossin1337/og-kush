@@ -41,3 +41,11 @@ Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice
 - Stay inside the files you own. Need a change elsewhere? Say so in your report.
 - One dev server runs at http://localhost:3111 for everyone. Do not start another, do not run `next build`, do not commit.
 - JSON files: write to a temp file and move it into place so nobody reads half a file.
+
+## Moving between pages
+
+`template.tsx` files mount a new page on every change, and `PageShift` slides it over the old one. To let something fly
+from one page into the next, give the clicked element `data-morph="<name>"` and its counterpart
+`data-arrive="<name>"`. The names in use are `bloom` (a strain) and `field` (a coloured panel). Styles are under
+"Page changes" in `globals.scss`. The header comes back on scrolling up, so anything sticky uses
+`top: var(--header-room)`.
