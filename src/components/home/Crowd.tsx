@@ -226,48 +226,49 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
         </div>
       </div>
 
-      {/* All at once: one field per result, with cannabis above and terpenes on their own below. */}
+      {/* All at once: a band for each result, all trials drawn to the same scale. */}
       <div className={styles.overview}>
         {GROUPS.map((result) => {
           const group = trials.filter((trial) => trial.result === result)
-          const kinds = SUBSTANCES.map((substance) => ({ substance, kind: group.filter((trial) => trial.substance === substance) })).filter(({ kind }) => kind.length > 0)
           return (
             <div key={result} className={styles.group} data-result={result}>
-              <h3>
-                <b>{group.length}</b> {RESULT_VERB[result][group.length === 1 ? 0 : 1]}
-              </h3>
-              <p className={styles.counts} aria-hidden="true">
-                {kinds.map(({ substance, kind }) => (
-                  <span key={substance}>
-                    <SubstanceMark substance={substance} />
-                    {SUBSTANCE_SHORT[substance]}: {kind.length}
+              <div>
+                <h3>
+                  <b>{group.length}</b> {RESULT_VERB[result][group.length === 1 ? 0 : 1]}
+                </h3>
+                <p className={styles.counts}>
+                  {SUBSTANCES.map((substance) => ({ substance, count: group.filter((trial) => trial.substance === substance).length })).map(
+                    ({ substance, count }) =>
+                      count > 0 && (
+                        <span key={substance}>
+                          <SubstanceMark substance={substance} />
+                          {SUBSTANCE_SHORT[substance]}: {count}
+                        </span>
+                      ),
+                  )}
+                </p>
+              </div>
+              <ul>
+                {group.map((trial) => (
+                  <li key={trial.id} style={{ '--w': round(huddle(trial.groups).width), '--h': round(huddle(trial.groups).height) } as CSSProperties}>
+                    <Link href={`/research/${trial.id}`} aria-label={`${trial.topic}, ${trial.people} people${isTiny(trial) ? ', very small effect' : ''}`} title={trial.topic}>
+                      <span className={styles.small} data-box="all" data-ring={trial.substance !== 'cannabis' || undefined}>
+                        <People trial={trial} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {/* The links above have the same names. */}
+              <p className={styles.names} aria-hidden="true">
+                {group.map((trial, index) => (
+                  <span key={trial.id}>
+                    <b>{trial.topic}</b> ({trial.people}
+                    {index === 0 && ' people'}
+                    {isTiny(trial) && ', very small effect'}){index < group.length - 1 ? ', ' : ''}
                   </span>
                 ))}
               </p>
-              <div className={styles.kinds}>
-                {kinds.map(({ substance, kind }) => (
-                  <div key={substance} data-substance={substance}>
-                    <h4>
-                      <SubstanceMark substance={substance} />
-                      {SUBSTANCE_SHORT[substance]}: {kind.length}
-                    </h4>
-                    <ul>
-                      {kind.map((trial) => (
-                        <li key={trial.id} style={{ '--w': round(huddle(trial.groups).width), '--h': round(huddle(trial.groups).height) } as CSSProperties}>
-                          <Link href={`/research/${trial.id}`}>
-                            <span className={styles.small} data-box="all" data-ring={substance !== 'cannabis' || undefined}>
-                              <People trial={trial} />
-                            </span>
-                            <strong>{trial.topic}</strong>
-                            <span>{trial.people} people</span>
-                            {isTiny(trial) && <em>very small effect</em>}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
             </div>
           )
         })}

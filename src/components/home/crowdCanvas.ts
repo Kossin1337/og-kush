@@ -195,7 +195,9 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     if (next !== scene) {
       before = first ? next : scene
       scene = next
-      began = first ? -1e6 : now
+      // Nothing to watch for someone who jumped past all of it.
+      const { top, bottom } = boxes.track.getBoundingClientRect()
+      began = first || bottom < height * 0.5 || top > height * 0.5 ? -1e6 : now
       boxes.scenes.forEach((element, at) => {
         element.toggleAttribute('data-on', at === scene)
         element.toggleAttribute('data-was', at === before && before !== scene)

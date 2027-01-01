@@ -9,7 +9,8 @@
 }
 
 .title {
-  --fit: calc((100vw - 2 * var(--gutter)) / var(--em));
+  // The letters are cut a little wider in small sizes.
+  --fit: calc((100vw - 2 * var(--gutter)) / var(--em) / 1.13);
   max-width: none;
   height: clamp(4.5rem, 15vw, 15rem);
   margin: 0;
@@ -75,19 +76,15 @@
 
 .floor {
   position: relative;
-  height: 35rem;
-  overflow: hidden;
+  height: 32.5rem;
   cursor: grab;
 
   &[data-dragging] {
     cursor: grabbing;
   }
 
-  // The pile may reach up behind the words while it falls.
-  margin-top: -6rem;
-
   @include from($bp-md) {
-    height: clamp(24rem, 54svh, 40rem);
+    height: clamp(20rem, 46svh, 36rem);
   }
 
   .tag {
@@ -115,6 +112,14 @@
     visibility: hidden;
     user-select: none;
     will-change: transform;
+  }
+
+  // The smallest ones are still wide enough for a finger.
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
   }
 
   &[data-ready] a {

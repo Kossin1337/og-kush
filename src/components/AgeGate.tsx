@@ -7,12 +7,19 @@ import styles from './AgeGate.module.scss'
 /** Overlay on the same URL. Remembers only a yes on this device; no birth date is asked for or stored. */
 export default function AgeGate() {
   const dialog = useRef<HTMLDialogElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
   const [refused, setRefused] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
     if (!ageCheck.passed() && !dialog.current?.open) dialog.current?.showModal()
   }, [])
+
+  // The buttons change with the answer, so the focus goes to the new text, which also gets it read out.
+  const answer = (no: boolean) => {
+    setRefused(no)
+    title.current?.focus()
+  }
 
   const confirm = () => {
     ageCheck.pass()
@@ -29,18 +36,23 @@ export default function AgeGate() {
       onAnimationEnd={(event) => event.target === event.currentTarget && leaving && dialog.current?.close()}
     >
       <div className={styles.bud} />
-      <h2 id="age-title">{refused ? 'This site is for adults' : 'Are you an adult?'}</h2>
+      <h2 ref={title} id="age-title" tabIndex={-1}>{refused ? 'This site is for adults' : 'Are you an adult?'}</h2>
       <p>
         {refused
           ? 'Come back when you have reached the legal age where you live.'
           : 'This site is about cannabis. You need to be 18, or older where your local law says so.'}
       </p>
-      {!refused && (
+      {refused ? (
+        // Leads back to the question, not past it.
+        <button type="button" className={styles.again} onClick={() => answer(false)}>
+          I pressed No by mistake
+        </button>
+      ) : (
         <div className={styles.actions}>
           <button type="button" onClick={confirm}>
             Yes, I am
           </button>
-          <button type="button" onClick={() => setRefused(true)}>
+          <button type="button" onClick={() => answer(true)}>
             No
           </button>
         </div>

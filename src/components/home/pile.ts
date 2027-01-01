@@ -1,4 +1,4 @@
-/** Round things in a box that is open at the top. Plain position-based physics: move, then push apart, a few times a frame. */
+/** Round things in a box, which they enter through its sides. Plain position-based physics: move, then push apart, a few times a frame. */
 export interface Ball {
   x: number
   y: number
@@ -7,6 +7,8 @@ export interface Ball {
   py: number
   r: number
   turn: number
+  /** Still on its way in through a side: 1 from the left, -1 from the right. */
+  entering?: 1 | -1
 }
 
 const GRAVITY = 1500
@@ -14,6 +16,8 @@ const STEP = 1 / 120
 const ROUNDS = 5
 /** A bloom is soft: it may sink a little into its neighbour. */
 const SOFT = 0.94
+/** Slowest way in through a side, in pixels a step, whatever is in the way. */
+const INWARD = 1.4
 
 export function stepPile(balls: Ball[], width: number, height: number, held: Ball | null) {
   for (const ball of balls) {
@@ -62,8 +66,15 @@ export function stepPile(balls: Ball[], width: number, height: number, held: Bal
     }
     for (const ball of balls) {
       if (ball === held) continue
-      if (ball.x < ball.r) ball.x = ball.r
-      if (ball.x > width - ball.r) ball.x = width - ball.r
+      if (ball.entering) {
+        if (round === 0) ball.x = ball.entering === 1 ? Math.max(ball.x, ball.px + INWARD) : Math.min(ball.x, ball.px - INWARD)
+        if (ball.x >= ball.r && ball.x <= width - ball.r) ball.entering = undefined
+      } else {
+        if (ball.x < ball.r) ball.x = ball.r
+        if (ball.x > width - ball.r) ball.x = width - ball.r
+      }
+      // The words stand above the box, so nothing leaves it there.
+      if (ball.y < ball.r) ball.y = ball.py = ball.r
       if (ball.y > height - ball.r) {
         ball.y = height - ball.r
         // Rubs on the floor.

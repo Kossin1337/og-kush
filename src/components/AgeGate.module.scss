@@ -42,6 +42,7 @@
     margin: 0;
     font-size: clamp(3rem, 9vw, 7.5rem);
     letter-spacing: -0.035em;
+    outline: none;
   }
 
   // The answer closes the question like an iris, down to the cut end of the stem, where the bud then grows.
@@ -83,6 +84,24 @@
       background: $leaf;
       color: $trichome;
     }
+  }
+}
+
+.again {
+  min-height: 3.4rem;
+  margin-top: 1.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
   }
 }
 

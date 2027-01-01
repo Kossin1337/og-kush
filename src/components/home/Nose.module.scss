@@ -24,6 +24,8 @@
 
 .nose {
   position: relative;
+  // The bar waits below the lower edge until it is needed, and must not show over the next section.
+  overflow: clip;
   color: var(--ink);
   background: var(--field);
   transition:

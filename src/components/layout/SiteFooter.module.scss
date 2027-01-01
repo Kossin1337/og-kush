@@ -1,0 +1,216 @@
+@use '../../styles/tokens' as *;
+
+.footer {
+  overflow: hidden;
+  padding-top: 5rem;
+  background: $leaf;
+  color: $mist;
+
+  &[data-low] {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.3rem 0;
+    line-height: 1.15;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $glow;
+    }
+  }
+
+  a:focus-visible {
+    outline-color: $limegreen;
+  }
+}
+
+.columns {
+  display: grid;
+  // Wide enough for the longest link on one line, also on small phones.
+  grid-template-columns: 1fr auto;
+  gap: 2.5rem clamp(1rem, 8vw, 9rem);
+  padding: 0 var(--gutter);
+
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    color: $limegreen;
+    font-size: 1.35rem;
+  }
+
+  // Links side by side instead of one below the other.
+  [data-low] > & {
+    grid-template-columns: 1fr;
+    gap: 1rem clamp(2rem, 4vw, 7rem);
+
+    @include from($bp-lg) {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+    }
+
+    h2 {
+      margin: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.35rem;
+    }
+
+    a {
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.about {
+  grid-column: 1 / -1;
+
+  @include from($bp-md) {
+    grid-column: auto;
+  }
+
+  // The note on health comes last, beside the strains.
+  [data-low] & {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}
+
+.tagline {
+  max-width: 15ch;
+  margin: 0 0 1.5rem;
+  color: $trichome;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.notice {
+  max-width: 44ch;
+  margin: 0;
+
+  [data-low] & {
+    max-width: 72ch;
+    font-size: 1rem;
+  }
+}
+
+.end {
+  // Keeps the name's negative margin inside, so the strains lie on the edge of the page.
+  display: flow-root;
+  position: relative;
+  view-timeline: --ground block;
+}
+
+/* The name closes the page, rising out of the bottom edge. */
+.wordmark {
+  --size: 25.5vw;
+  display: block;
+  margin: 3rem 0 -0.24em;
+  color: $limegreen;
+  font-family: var(--font-display), serif;
+  font-size: var(--size);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-align: center;
+  white-space: pre;
+  pointer-events: none;
+
+  [data-low] & {
+    --size: min(12.5vw, 13rem);
+    margin-top: 1.75rem;
+    padding-left: var(--gutter);
+    text-align: left;
+  }
+
+  // Each letter grows out of the ground as the page ends.
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      > span {
+        display: inline-block;
+        animation: sprout linear both;
+        animation-timeline: --ground;
+
+        @for $i from 1 through 7 {
+          &:nth-child(#{$i}) {
+            animation-range: entry #{$i * 4%} entry #{34% + $i * 5%};
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes sprout {
+  from {
+    transform: translateY(85%) rotate(5deg);
+  }
+}
+
+.bloom {
+  --d: clamp(2.75rem, 6.4vw, 6.5rem);
+  position: absolute;
+  right: calc(var(--gutter) + var(--x) * var(--d));
+  bottom: calc(var(--y) * var(--d));
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  rotate: var(--turn);
+
+  // Next to the name there is room for three and two on top.
+  &:nth-of-type(n + 6) {
+    @media (max-width: 47.99rem) {
+      display: none;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: translate 0.35s $ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover img {
+      translate: 0 -14%;
+    }
+
+    // They roll in from the right while the page ends.
+    @supports (animation-timeline: view()) {
+      animation: roll linear both;
+      animation-timeline: --ground;
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+
+@keyframes roll {
+  from {
+    translate: calc((var(--x) + 2) * 3 * var(--d) + 20vw) 0;
+    rotate: calc(var(--turn) + 1turn);
+  }
+}

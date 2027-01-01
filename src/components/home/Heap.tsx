@@ -16,6 +16,8 @@ interface Props {
 const STEP = 1 / 120
 /** How long a strain that is picked up for the reader stays in the air, in seconds. */
 const AIRBORNE = 2.4
+/** How long it takes until all of them have come in, in seconds. */
+const POUR = 2.2
 
 /** The last thing on the page: every strain poured out on the floor. Point at one for its name, throw it, or open it. */
 export default function Heap({ strains }: Props) {
@@ -40,26 +42,52 @@ export default function Heap({ strains }: Props) {
     let quiet = 0
     let held: { ball: Ball; x: number; y: number; dx: number; dy: number; moved: number; until?: number } | null = null
     let shown = false
+    /** Seconds since the first one came in. They come in order. */
+    let poured = 0
+    let inside = 0
 
     const size = () => {
       width = box.clientWidth
       height = box.clientHeight
       // Covers the same part of the floor on every screen, but never too small for a finger.
-      return Math.max(23, Math.min(58, Math.sqrt((width * height * 0.5) / (items.length * Math.PI))))
+      return Math.max(20.4, Math.min(58, Math.sqrt((width * height * 0.5) / (items.length * Math.PI))))
     }
-    const pour = () => {
+    const noiseOf = (index: number) => (index * 0.618034) % 1
+    /** Stacked on the floor. */
+    const stack = () => {
       const r = size()
       const across = Math.max(1, Math.floor(width / (r * 2.3)))
       balls = items.map((_, index) => {
-        const noise = (index * 0.618034) % 1
+        const noise = noiseOf(index)
         const x = ((index % across) + 0.5 + (noise - 0.5) * 0.5) * (width / across)
-        const y = -r * 2 - Math.floor(index / across) * r * 2.5 - noise * r * 2
-        return { x, y, px: x - (noise - 0.5) * 2, py: y, r: r * (0.86 + noise * 0.28), turn: (noise - 0.5) * 2 }
+        const y = height - r - Math.floor(index / across) * r * 2
+        return { x, y, px: x, py: y, r: r * (0.86 + noise * 0.28), turn: (noise - 0.5) * 2 }
       })
+      inside = balls.length
+      for (let i = 0; i < 900; i++) stepPile(balls, width, height, null)
+      fit()
+    }
+    /** Ready to be thrown in from both sides, below the words. The later, the higher, so that the pile does not stop them. */
+    const wait = () => {
+      const r = size()
+      balls = items.map((_, index) => {
+        const noise = noiseOf(index)
+        const own = r * (0.86 + noise * 0.28)
+        const entering = index % 2 ? -1 : 1
+        const x = entering === 1 ? -own * 1.1 : width + own * 1.1
+        const y = own + noiseOf(index * 3 + 1) * (1 - index / items.length) * (height * 0.6 - own)
+        // As far as the middle in the time it takes to fall.
+        const speed = (0.12 + noiseOf(index * 7 + 2) * 0.95) * width * 0.9 * STEP
+        return { x, y, px: x - entering * speed, py: y, r: own, turn: (noise - 0.5) * 2, entering }
+      })
+      inside = 0
+      poured = 0
+      fit()
+    }
+    const fit = () =>
       items.forEach((item, index) => {
         item.style.width = item.style.height = `${balls[index]!.r * 2.16}px`
       })
-    }
     const paint = () => {
       items.forEach((item, index) => {
         const { x, y, r, turn } = balls[index]!
@@ -76,15 +104,16 @@ export default function Heap({ strains }: Props) {
       const half = label.offsetWidth / 2 + 8
       label.style.transform = `translate3d(${Math.min(width - half, Math.max(half, ball.x))}px, ${ball.y + ball.r * 1.2}px, 0) translateX(-50%)`
     }
-    const settle = () => {
-      for (let i = 0; i < 900; i++) stepPile(balls, width, height, null)
-      paint()
-    }
 
     const tick = (now: number) => {
       frame = 0
       let passed = Math.min(0.04, (now - last) / 1000)
       last = now
+      if (inside < balls.length) {
+        poured += passed
+        inside = Math.min(balls.length, Math.ceil((poured / POUR) * balls.length))
+      }
+      const active = inside < balls.length ? balls.slice(0, inside) : balls
       while (passed > 0) {
         if (held?.until && now > held.until) {
           held = null
@@ -95,13 +124,13 @@ export default function Heap({ strains }: Props) {
           ball.px = ball.x
           ball.py = ball.y
           ball.x += (held.x - held.dx - ball.x) * 0.25
-          ball.y += (Math.min(height - ball.r, held.y - held.dy) - ball.y) * 0.25
+          ball.y += (Math.max(ball.r, Math.min(height - ball.r, held.y - held.dy)) - ball.y) * 0.25
         }
-        stepPile(balls, width, height, held?.ball ?? null)
+        stepPile(active, width, height, held?.ball ?? null)
         passed -= STEP
       }
       paint()
-      quiet = unrest(balls) < 0.16 ? quiet + 1 : 0
+      quiet = inside === balls.length && unrest(balls) < 0.16 ? quiet + 1 : 0
       // Once everything lies still, one goes up by itself, to show what the title means.
       if (quiet >= 20 && visible && !shown) {
         shown = true
@@ -121,8 +150,7 @@ export default function Heap({ strains }: Props) {
       held = {
         ball,
         x: ball.x,
-        // Below the buttons, which the floor reaches up behind.
-        y: Math.max(108 + ball.r, ball.y - Math.max(90, height * 0.28)),
+        y: Math.max(ball.r, ball.y - Math.max(90, height * 0.28)),
         dx: 0,
         dy: 0,
         moved: 0,
@@ -136,17 +164,16 @@ export default function Heap({ strains }: Props) {
       ask()
     }
 
-    pour()
+    if (still) stack()
+    else wait()
+    paint()
     box.dataset.ready = ''
-    if (still) {
-      settle()
-    } else paint()
 
     pile.current = {
       lift,
       shake: (force) => {
         if (still) return
-        balls.forEach((ball, index) => {
+        balls.slice(0, inside).forEach((ball, index) => {
           const noise = (index * 0.618034) % 1
           ball.py = ball.y + (5 + noise * 5) * force
           ball.px = ball.x + (noise - 0.5) * 9 * force
@@ -194,8 +221,9 @@ export default function Heap({ strains }: Props) {
     }
     const sized = new ResizeObserver(() => {
       if (box.clientWidth === width && box.clientHeight === height) return
-      pour()
-      settle()
+      // Turned or resized: whatever was under way, they lie on the new floor.
+      stack()
+      paint()
     })
     sized.observe(box)
     box.addEventListener('pointerdown', grab)

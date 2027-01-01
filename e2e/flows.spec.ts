@@ -13,6 +13,18 @@ plain('the age check blocks the page until confirmed, then stays away', async ({
   await expect(page.locator('dialog[open]')).toHaveCount(0)
 })
 
+plain('a No by mistake leads back to the question, not past it', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'No', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'This site is for adults' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Yes, I am' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'I pressed No by mistake' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Are you an adult?' })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Yes, I am' }).click()
+  await expect(dialog).toBeHidden()
+})
+
 test('site search finds a strain by alias or loose spelling, by keyboard alone', async ({ page }) => {
   await page.goto('/methodology')
   const box = page.getByRole('combobox')
