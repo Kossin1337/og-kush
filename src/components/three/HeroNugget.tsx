@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { animate, type MotionValue, useMotionValue } from 'framer-motion'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 import {
   BackSide,
   BoxGeometry,
@@ -38,7 +38,8 @@ import { buildNuggetLayout, type InstanceSet } from './nuggetLayout'
 import { type Growth, growing } from './nuggetGrowth'
 import { createCalyxMaterial, createLeafMaterial, createTrichomeMaterial } from './nuggetMaterials'
 import { createSpin, dragSpin, type SpinState, startSpin, stepSpin, stopSpin } from './spin'
-import { drawnByProcessor, useInView, useReducedMotion, webglAvailable } from './hooks'
+import { drawnByProcessor, subscribeWebgl, useInView, useReducedMotion, webglAvailable } from './hooks'
+import { startRenderer } from './startRenderer'
 
 export interface HeroNuggetProps {
   className?: string
@@ -162,6 +163,8 @@ const HOPELESS = 0.12
 const LOWEST_DPR = 0.75
 /** Milliseconds the page has to itself before the 3D starts. */
 const START_AFTER = 300
+
+const startNugget = startRenderer(NeutralToneMapping, { alpha: true, antialias: true, powerPreference: 'high-performance' })
 
 /**
  * Lowers the resolution one step at a time when the GPU cannot keep up. Never raises it again, so it cannot flicker.
@@ -386,6 +389,7 @@ export default function HeroNugget({ className, paused = false, hidden = false, 
     if (visible) redraw.current()
   }, [visible])
   const [quality, setQuality] = useState<NuggetQuality | null>(null)
+  const drawable = useSyncExternalStore(subscribeWebgl, webglAvailable, () => false)
 
   // Starting 3D can hold up a slow device for seconds. Someone who is typing or has the menu open goes first.
   useEffect(() => {
@@ -393,7 +397,7 @@ export default function HeroNugget({ className, paused = false, hidden = false, 
       if (document.activeElement?.matches('input, textarea') || document.querySelector('header[data-open]')) return
       clearInterval(timer)
       const width = wrapper.current?.clientWidth ?? 0
-      if (webglAvailable()) setQuality(width < cfg.reducedBelowWidth ? cfg.quality.reduced : cfg.quality.full)
+      setQuality(width < cfg.reducedBelowWidth ? cfg.quality.reduced : cfg.quality.full)
     }
     const timer = window.setInterval(start, START_AFTER)
     return () => clearInterval(timer)
@@ -463,19 +467,18 @@ export default function HeroNugget({ className, paused = false, hidden = false, 
       // pan-y keeps vertical page scrolling on touch screens.
       style={{ touchAction: 'pan-y', cursor: 'grab', userSelect: 'none' }}
     >
-      {quality && (
+      {quality && drawable && (
         <Canvas
           frameloop={visible ? 'demand' : 'never'}
           dpr={[1, quality.maxDpr]}
           shadows={quality.shadowMapSize > 0 ? { type: PCFShadowMap } : false}
           camera={{ fov: cfg.camera.fov, position: [0, 0, 9] }}
-          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+          gl={startNugget}
           style={{ pointerEvents: 'none' }}
           onCreated={(state) => {
             // Reading shader logs waits for the compiler.
             state.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'
             state.gl.setClearColor(0x000000, 0)
-            state.gl.toneMapping = NeutralToneMapping
             state.gl.toneMappingExposure = cfg.light.exposure
             redraw.current = () => state.invalidate()
             if (drawnByProcessor(state.gl)) rest()

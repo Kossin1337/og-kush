@@ -4,14 +4,13 @@ import dynamic from 'next/dynamic'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { elementColor } from '@/components/molecule/colors'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
-import { useInView, useReducedMotion, webglAvailable } from '@/components/three/hooks'
+import { subscribeWebgl, useInView, useReducedMotion, webglAvailable } from '@/components/three/hooks'
 import { elementName, elementsOf, viewSize } from '@/lib/moleculeGeometry'
 import type { Molecule } from '@/lib/molecules'
 import styles from './MoleculeHero.module.scss'
 
 const MoleculeScene = dynamic(() => import('@/components/molecule/MoleculeScene'), { ssr: false })
 
-const never = () => () => {}
 
 interface Props {
   molecule: Molecule
@@ -26,7 +25,7 @@ interface Props {
 export default function MoleculeHero({ molecule, name, color }: Props) {
   const stage = useRef<HTMLDivElement>(null)
   const visible = useInView(stage)
-  const supported = useSyncExternalStore(never, webglAvailable, () => false)
+  const supported = useSyncExternalStore(subscribeWebgl, webglAvailable, () => false)
   const still = useReducedMotion()
   const [ready, setReady] = useState(false)
   const [flat, setFlat] = useState(false)

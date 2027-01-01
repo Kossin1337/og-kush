@@ -18,11 +18,13 @@ import {
   Vector3,
 } from 'three'
 import { useReducedMotion } from '@/components/three/hooks'
+import { startRenderer } from '@/components/three/startRenderer'
 import { createSticks, flatPosition, mixVec, solidPosition, viewSize } from '@/lib/moleculeGeometry'
 import type { Molecule } from '@/lib/molecules'
 import { elementColor } from './colors'
 
 const FOV = 20
+const startMolecule = startRenderer(NeutralToneMapping, { alpha: true, antialias: true })
 /** Radians per second. */
 const SPIN = 0.32
 const DRAG = 0.009
@@ -337,7 +339,7 @@ export default function MoleculeScene({ molecule, color, flat, hydrogens, paused
         shadows="percentage"
         dpr={[1, 2]}
         camera={{ fov: FOV, position: [0, 0, 30] }}
-        gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
+        gl={startMolecule}
         onCreated={(state) => {
           refresh.current = state.invalidate
         }}

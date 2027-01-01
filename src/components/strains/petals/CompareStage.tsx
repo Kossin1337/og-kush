@@ -12,7 +12,7 @@ import {
 } from 'react'
 import type { CompareColumn, ComparePair } from '@/app/compare/model'
 import { percentText } from '@/lib/strainTerpenes'
-import { useReducedMotion, webglAvailable } from '../../three/hooks'
+import { subscribeWebgl, useReducedMotion, webglAvailable, webglRefused } from '../../three/hooks'
 import { hashString } from '../../three/random'
 import { createSpin, dragSpin, stepSpin } from '../../three/spin'
 import { buildTerpeneCells, describeTerpenes, type TerpeneCell } from '../../three/terpeneMapping'
@@ -21,7 +21,6 @@ import { type Joint, joinBlooms } from './joint'
 import type { Box, Pose } from './pose'
 import styles from './CompareStage.module.scss'
 
-const never = () => () => {}
 
 const SPIN = 0.25
 /** Seconds they coast after a flick, and how briefly once they were told to stop. */
@@ -195,7 +194,7 @@ export default function CompareStage({
   const root = useRef<HTMLDivElement>(null)
   const layer = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
-  const canDraw = useSyncExternalStore(never, webglAvailable, () => true)
+  const canDraw = useSyncExternalStore(subscribeWebgl, webglAvailable, () => true)
   const [drawn, setDrawn] = useState(false)
   const [paused, setPaused] = useState(false)
   const live = useRef({ aim: 0, still: true, jump: true, wake: () => {} })
@@ -252,6 +251,7 @@ export default function CompareStage({
       } catch {
         // No WebGL: the pictures stay, and so do the words.
         canvas.remove()
+        webglRefused()
         return
       }
       stop = () => {
