@@ -1,3 +1,4 @@
+import { plainName } from '@/lib/genealogy'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -305,7 +306,7 @@ export default async function StrainPage({ params }: Props) {
                           // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
                           <img src={`/blooms/${parent.id}.webp`} alt="" width={56} height={56} />
                         )}
-                        {parent.name}
+                        {plainName(parent.name)}
                       </Link>
                       {edge.confidence === 'disputed' && ' (disputed)'}
                     </li>

@@ -24,11 +24,17 @@
     background: $limegreen;
   }
 
-  img {
+  .bud {
     flex: 0 1 auto;
     min-height: 0;
     height: 50svh;
+    aspect-ratio: 654 / 860;
     margin-bottom: -3svh;
+  }
+
+  // Set here, so that nobody downloads the picture for a question they have answered.
+  &[open] .bud {
+    background: url('/bud.webp') center / contain no-repeat;
   }
 
   h2 {
@@ -47,7 +53,7 @@
       background: transparent;
     }
 
-    img {
+    .bud {
       animation: seed 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) both;
     }
   }
@@ -55,6 +61,7 @@
   p {
     max-width: 38ch;
     margin: 1rem 0 0;
+    text-wrap: balance;
     font-size: 1.15rem;
     font-weight: 600;
   }

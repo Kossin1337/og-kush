@@ -1,3 +1,4 @@
+import { plainName } from '@/lib/genealogy'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
@@ -60,14 +61,14 @@ export default function FamilyTree({ lineage, node, name, leading }: Props) {
         {picture(relative)}
         <div>
           <Link href={leading.has(relative.id) ? `/strains/${relative.id}` : `/history/map?strain=${relative.id}`}>
-            {relative.name}
+            {plainName(relative.name)}
           </Link>
           <p>
             {CONFIDENCE[edge.confidence]}
             {grandparents.length > 0 &&
               `, from ${listed.format(
                 grandparents.map(({ node: g, edge: e }) =>
-                  e.confidence === 'disputed' ? `${g.name} (disputed)` : g.name,
+                  e.confidence === 'disputed' ? `${plainName(g.name)} (disputed)` : plainName(g.name),
                 ),
               )}`}
           </p>

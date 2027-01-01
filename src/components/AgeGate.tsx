@@ -28,8 +28,7 @@ export default function AgeGate() {
       onCancel={(event) => event.preventDefault()}
       onAnimationEnd={(event) => event.target === event.currentTarget && leaving && dialog.current?.close()}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- the same still the home page preloads */}
-      <img src="/bud.webp" alt="" />
+      <div className={styles.bud} />
       <h2 id="age-title">{refused ? 'This site is for adults' : 'Are you an adult?'}</h2>
       <p>
         {refused

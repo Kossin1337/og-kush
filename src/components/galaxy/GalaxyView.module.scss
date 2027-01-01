@@ -233,7 +233,7 @@
   visibility: hidden;
 }
 
-// Everything around the space stays away until the blooms have flown out, and steps back when one is open.
+// The heading is there from the start. The controls wait until the blooms have flown out. All of it steps back when one is open.
 .head,
 .legend,
 .find,
@@ -242,7 +242,11 @@
     opacity 0.5s,
     transform 0.9s $ease,
     visibility 0.5s;
+}
 
+.legend,
+.find,
+.tools {
   [data-phase='waiting'] & {
     visibility: hidden;
     opacity: 0;
@@ -263,16 +267,6 @@
   left: var(--gutter);
   right: var(--gutter);
   pointer-events: none;
-  // Without scripts the words still arrive.
-  animation: arrive 0s 5s forwards;
-
-  .live & {
-    animation: none;
-  }
-
-  [data-phase='waiting'] & {
-    transform: translateX(-2rem);
-  }
 
   // Blooms pass here once the view has left home.
   [data-away] &,
@@ -327,14 +321,6 @@
         display: inline;
       }
     }
-  }
-}
-
-@keyframes arrive {
-  to {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
   }
 }
 
