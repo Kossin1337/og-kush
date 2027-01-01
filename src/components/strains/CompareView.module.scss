@@ -486,7 +486,7 @@ $label: 14rem;
 
 .body thead th {
   position: sticky;
-  top: 0;
+  top: var(--header-room);
   z-index: 2;
   background: $trichome;
   line-height: 1.2;
@@ -658,7 +658,7 @@ $label: 14rem;
 
     thead {
       position: sticky;
-      top: 0;
+      top: var(--header-room);
       z-index: 2;
       background: $trichome;
 

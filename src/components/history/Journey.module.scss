@@ -170,7 +170,7 @@
 
 .when {
   position: absolute;
-  top: 0.9rem;
+  top: calc(0.9rem + var(--header-room));
   left: var(--gutter);
   width: calc(100vw - 2 * var(--gutter));
   max-width: none;
@@ -184,11 +184,12 @@
   line-height: 0.92;
   text-shadow: 0 0 1.5rem $leaf;
   text-wrap: balance;
+  transition: top 0.3s $ease;
 
   @include from($bp-md) {
     --room: calc(100vw - min(44vw, 40rem) - 5rem);
 
-    top: 1.75rem;
+    top: calc(1.75rem + var(--header-room) * 0.8);
     left: calc(min(44vw, 40rem) + 1.5rem);
     width: var(--room);
     font-size: min(9.5rem, calc(var(--room) / var(--letters) / 0.66));

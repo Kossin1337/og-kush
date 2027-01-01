@@ -77,31 +77,95 @@
   }
 }
 
+/* Five fields that share the whole window, each with its word as large as it goes. */
 .sheet {
-  position: absolute;
-  inset: 100% 0 auto;
-  padding: 1rem var(--gutter) 2rem;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background: $leaf;
-  color: $trichome;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  li {
+    display: flex;
+    flex: 1;
+
+    // Room for the header, which stays on top.
+    &:first-child {
+      flex: 1.55;
+    }
+  }
 
   a {
-    display: block;
-    padding: 0.5rem 0;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 850;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 0 var(--gutter) 0.55rem;
+    overflow: hidden;
+    color: inherit;
+    font-family: var(--font-display), serif;
+    font-size: min(19.5vw, 12.5dvh);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.045em;
+    line-height: 0.8;
     text-decoration: none;
 
-    &[aria-current] {
-      color: $limegreen;
+    &[aria-current] span {
+      text-decoration: underline;
+      text-decoration-thickness: 0.07em;
+      text-underline-offset: 0.1em;
     }
 
     &:focus-visible {
-      outline-color: $limegreen;
+      outline-color: currentColor;
+      outline-offset: -5px;
     }
+  }
+
+  span {
+    animation: word-up 0.7s calc(0.1s + var(--i) * 0.055s) $ease backwards;
   }
 
   @include from($bp-md) {
     display: none;
+  }
+}
+
+.header[data-open] {
+  color: $trichome;
+}
+
+/* Back from above the window, as a bar of its own. */
+.header[data-floating]:not([data-open]) {
+  position: fixed;
+  inset: 0.75rem max(0.75rem, calc(var(--gutter) - 1.5rem)) auto;
+  z-index: 40;
+  padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+  border-radius: 99rem;
+  background: rgba($trichome, 0.94);
+  box-shadow: 0 0.75rem 2.5rem rgba($leaf, 0.28);
+  color: $leaf;
+  animation: bar-in 0.45s $ease;
+}
+
+.header[data-open][data-floating] {
+  position: fixed;
+  z-index: 40;
+}
+
+@keyframes bar-in {
+  from {
+    transform: translateY(-150%);
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
   }
 }

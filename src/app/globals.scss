@@ -2,6 +2,12 @@
 
 :root {
   --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* Space the returning header takes at the top. Bars that stick there move down by it. */
+  --header-room: 0rem;
+}
+
+body:has(> header[data-floating]) {
+  --header-room: 4.6rem;
 }
 
 *,

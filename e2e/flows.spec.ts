@@ -78,3 +78,16 @@ test('the key facts are in the HTML without JavaScript', async ({ request }) => 
   const terpene = await (await request.get('/terpenes/limonene')).text()
   expect(terpene).toMatch(/12 people/)
 })
+
+test('the header leaves while reading and comes back when scrolling up', async ({ page }) => {
+  await page.goto('/methodology')
+  const header = page.locator('body > header')
+  await page.mouse.move(200, 300)
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 2600))
+    await page.waitForTimeout(100)
+    await expect(header).not.toBeInViewport({ timeout: 500 })
+    await page.evaluate(() => window.scrollTo(0, 2300))
+    await expect(header).toBeInViewport({ timeout: 1000 })
+  }).toPass()
+})

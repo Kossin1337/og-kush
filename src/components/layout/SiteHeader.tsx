@@ -1,18 +1,21 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { fieldOf } from '../terpenes/ink'
+import { terpeneColor } from '@/lib/terpeneColors'
 import SiteSearch from '../search/SiteSearch'
 import styles from './SiteHeader.module.scss'
 
+/** Each part of the site has a terpene's colour in the phone menu. */
 const NAV = [
-  { href: '/strains', label: 'Strains' },
-  { href: '/terpenes', label: 'Terpenes' },
-  { href: '/history', label: 'History' },
-  { href: '/research', label: 'Research' },
-  { href: '/learn', label: 'Guides' },
+  { href: '/strains', label: 'Strains', field: fieldOf(terpeneColor('myrcene')) },
+  { href: '/terpenes', label: 'Terpenes', field: fieldOf(terpeneColor('limonene')) },
+  { href: '/history', label: 'History', field: fieldOf(terpeneColor('beta-caryophyllene')) },
+  { href: '/research', label: 'Research', field: fieldOf(terpeneColor('linalool')) },
+  { href: '/learn', label: 'Guides', field: fieldOf(terpeneColor('terpinolene')) },
 ]
 
 export default function SiteHeader() {
@@ -22,25 +25,60 @@ export default function SiteHeader() {
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname
 
-  const links = NAV.map(({ href, label }) => (
-    <li key={href}>
-      <Link href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>
-        {label}
-      </Link>
-    </li>
-  ))
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  // Further down a page the header comes back as soon as the visitor scrolls up.
+  const [floating, setFloating] = useState(false)
+  const turn = useRef({ at: 0, up: false })
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const last = scrollY.getPrevious() ?? 0
+    const up = y < last
+    if (up !== turn.current.up) turn.current = { at: last, up }
+    if (y < 90) setFloating(false)
+    else if (up && turn.current.at - y > 60 && y > window.innerHeight * 0.6) setFloating(true)
+    else if (!up && y - turn.current.at > 12) setFloating(false)
+  })
+
+  useEffect(() => {
+    if (!open) return
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [open])
+
+  const current = (href: string) => (pathname.startsWith(href) ? 'page' : undefined)
 
   return (
-    <header className={styles.header} onKeyDown={(event) => event.key === 'Escape' && setOpenOn(null)}>
+    <header
+      className={styles.header}
+      data-floating={floating || undefined}
+      data-open={open || undefined}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return
+        setOpenOn(null)
+        menuButton.current?.focus()
+      }}
+    >
       <Link href="/" className={styles.brand}>
         OG Kush
       </Link>
       <nav aria-label="Main" className={styles.wide}>
-        <ul>{links}</ul>
+        <ul>
+          {NAV.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} aria-current={current(href)}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
       <div className={styles.actions}>
         <SiteSearch />
         <button
+          ref={menuButton}
           type="button"
           className={styles.menuButton}
           aria-expanded={open}
@@ -56,12 +94,20 @@ export default function SiteHeader() {
             id="mobile-menu"
             aria-label="Main"
             className={styles.sheet}
-            initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={reduceMotion ? undefined : { clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+            initial={reduceMotion ? false : { clipPath: 'circle(0vmax at calc(100% - 3.5rem) 2.4rem)' }}
+            animate={{ clipPath: 'circle(150vmax at calc(100% - 3.5rem) 2.4rem)' }}
+            exit={reduceMotion ? undefined : { clipPath: 'circle(0vmax at calc(100% - 3.5rem) 2.4rem)' }}
+            transition={{ duration: 0.55, ease: [0.5, 0, 0.1, 1] }}
           >
-            <ul>{links}</ul>
+            <ul>
+              {NAV.map(({ href, label, field }, i) => (
+                <li key={href} style={{ background: field.background, color: field.ink, '--i': i } as CSSProperties}>
+                  <Link href={href} aria-current={current(href)}>
+                    <span>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </motion.nav>
         )}
       </AnimatePresence>
