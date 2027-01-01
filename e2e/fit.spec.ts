@@ -49,6 +49,19 @@ test('a phone folds the long shelf of strains and opens it where it stopped', as
   expect(await page.evaluate(() => document.activeElement?.closest('li') !== null)).toBe(true)
 })
 
+for (const width of [1100, 1280, 1440]) {
+  test(`the search on the law map keeps its width beside an open country at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/laws?place=de')
+    await expect(page.getByRole('complementary', { name: 'Germany' })).toBeVisible()
+    const field = (await page.getByRole('combobox', { name: 'Find a country or a US state' }).boundingBox())!
+    expect(field.width).toBeGreaterThan(250)
+    const zoom = (await page.getByRole('button', { name: 'World' }).boundingBox())!
+    const modes = (await page.getByRole('button', { name: 'Year by year' }).boundingBox())!
+    expect(modes.x + modes.width < zoom.x - 80 || modes.y > zoom.y + zoom.height).toBe(true)
+  })
+}
+
 const SMELLS = 'ul[aria-label="Find strains by smell"]'
 for (const width of [1100, 1180, 1290, 1340, 1440]) {
   test(`the first words of the home page clear the smells at ${width}`, async ({ page }) => {

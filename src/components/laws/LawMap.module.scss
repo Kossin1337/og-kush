@@ -220,10 +220,13 @@ $tray: #0b1730;
 
   @include from($bp-lg) {
     width: 41rem;
-    transition: width 0.5s $ease;
 
+    // Beside an open country there is room for one of them.
     [data-open] & {
-      width: min(41rem, calc(100% - 46rem));
+      @media (max-width: 91.99rem) {
+        grid-template-columns: 1fr;
+        width: 20rem;
+      }
     }
   }
 }
