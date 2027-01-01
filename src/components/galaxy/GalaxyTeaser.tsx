@@ -21,7 +21,7 @@ export default function GalaxyTeaser({ strains = 112 }: { strains?: number }) {
         />
       </picture>
       <div className={styles.words}>
-        <h2 id="galaxy-teaser">Fly through all {strains} strains</h2>
+        <h2 id="galaxy-teaser">Fly through all {strains} terpene profiles</h2>
         <p>The closer two blooms stand, the more alike their terpenes are.</p>
         <Link href="/strains/galaxy">Open the galaxy</Link>
       </div>

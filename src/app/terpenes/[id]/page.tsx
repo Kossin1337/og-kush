@@ -148,7 +148,7 @@ export default async function TerpenePage({ params }: Props) {
           {listed > 0 && (
             <p>
               {top > 0 && `The large number is ${lower} as a share of all terpenes the lab reported in that flower. `}
-              Our data reports it in {listed} of {strains.length} strains,{' '}
+              Our data reports it in {listed} of the {strains.length} strains with a terpene profile,{' '}
               {leads > 0 ? `and as the largest terpene in ${leads}` : 'but never as the largest terpene'}. That says
               nothing about how a strain will feel.
             </p>

@@ -16,7 +16,8 @@ export const firstYear = (era: string | null): number | null => {
 export function yearSteps(nodes: { id: string; era: string | null }[]): YearStep[] {
   const byYear = new Map<number | null, string[]>()
   for (const { id, era } of nodes) {
-    const year = firstYear(era)
+    // "Legal until 1987" tells when something ended. Nobody began in that year.
+    const year = /\buntil\b/i.test(era ?? '') ? null : firstYear(era)
     byYear.set(year, [...(byYear.get(year) ?? []), id])
   }
   return [...byYear].map(([year, ids]) => ({ year, ids })).sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
@@ -60,4 +61,31 @@ export function crowds(homes: { id: string; x: number; y: number }[], near: numb
     if (group.length > 1) groups.push(group.map(({ id }) => id))
   }
   return groups
+}
+
+/**
+ * For a window that shows only a part of the world: strains of one year that lie too far apart for one picture come one
+ * group after the other, each step with the same year. `fits` says whether homes fit in the picture together.
+ */
+export function splitSteps<Home extends { id: string; x: number; y: number }>(steps: YearStep[], homes: Map<string, Home>, fits: (homes: Home[]) => boolean): YearStep[] {
+  return steps.flatMap(({ year, ids }) => {
+    const open = new Set(ids.flatMap((id) => homes.get(id) ?? []))
+    const groups: YearStep[] = []
+    const away = (a: Home, b: Home) => Math.hypot(a.x - b.x, a.y - b.y)
+    let seed = [...open][0]
+    while (seed) {
+      const from: Home = seed
+      const group: Home[] = []
+      for (const home of [...open].sort((a, b) => away(a, from) - away(b, from)))
+        if (group.length === 0 || fits([...group, home])) {
+          group.push(home)
+          open.delete(home)
+        }
+      // In the order of the data, as before.
+      groups.push({ year, ids: ids.filter((id) => group.some((home) => home.id === id)) })
+      // On to the nearest of the others, so that the picture travels as little as it can.
+      seed = [...open].sort((a, b) => away(a, from) - away(b, from))[0]
+    }
+    return groups
+  })
 }

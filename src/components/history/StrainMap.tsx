@@ -1,24 +1,25 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { shortName, splitStory } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
 import { terpeneColor } from '@/lib/terpeneColors'
-import { yearSteps } from '@/lib/years'
-import AtlasMap from './AtlasMap'
+import { splitSteps, yearSteps } from '@/lib/years'
+import AtlasMap, { fitsYears } from './AtlasMap'
 import Bloom from './Bloom'
 import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import HistoryNav from './HistoryNav'
 import Meaning from './Meaning'
-import { placesOf, type Place } from './places'
+import { placesOf, splitPin, type Place } from './places'
 import type { SlimLineage, StrainDetail } from './slim'
 import Sources from './Sources'
 import styles from './StrainMap.module.scss'
 import StrainPicker from './StrainPicker'
 import { useDetail } from './useDetail'
 import { strainHref } from './strainHref'
+import { useSize } from './useSize'
 import { useStill } from './useStill'
 import { useStrain } from './useStrain'
 import Years from './Years'
@@ -48,14 +49,17 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   /** On a small window the list of the place opens from a button. */
   const [listed, setListed] = useState(false)
   const [marked, setMarked] = useState<string | null>(null)
-  const { steps, allowed, offMap } = useMemo(() => {
+  const { dated, allowed, offMap } = useMemo(() => {
     const located = new Set(points.map(({ id }) => id))
     return {
-      steps: yearSteps(lineage.nodes.filter(({ id }) => located.has(id))),
+      dated: yearSteps(lineage.nodes.filter(({ id }) => located.has(id))),
       allowed: new Set(lineage.nodes.map(({ id }) => id)),
       offMap: lineage.nodes.filter(({ id }) => !located.has(id)),
     }
   }, [lineage, points])
+  const atlas = useRef<HTMLDivElement>(null)
+  const size = useSize(atlas)
+  const steps = useMemo(() => (size ? splitSteps(dated, new Map(points.map((point) => [point.id, point])), fitsYears(size)) : dated), [dated, points, size])
   const detail = useDetail(selectedId, firstDetail)
   const years = useYears(steps)
 
@@ -92,11 +96,13 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   const selected = lineage.nodes.find(({ id }) => id === selectedId)
   if (!selected) return null
 
+  const home = splitPin(selected.place ?? '')
   const [opening, rest] = typeof detail === 'string' ? ['', ''] : splitStory(detail.story ?? '')
 
   return (
     <>
       <div
+        ref={atlas}
         className={styles.atlas}
         data-night=""
         onKeyDown={(event) => {
@@ -124,7 +130,7 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
             selectedId={selectedId}
             onSelect={choose}
             allowed={allowed}
-            years={inYears ? { steps, step: years.step, live: years.live } : null}
+            years={inYears ? { steps, step: years.step, live: years.live, onArrive: years.arrive } : null}
             places={places}
             place={place}
             onPlace={openPlace}
@@ -162,7 +168,13 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
                 )}
                 <dl>
                   <dt>Place</dt>
-                  <dd>{[selected.place, selected.country].filter(Boolean).join(', ') || 'Not known, so it is not on the map'}</dd>
+                  <dd>{[home.place, selected.country].filter(Boolean).join(', ') || 'Not known, so it is not on the map'}</dd>
+                  {home.pin && (
+                    <>
+                      <dt>Pin on the map</dt>
+                      <dd>{home.pin}</dd>
+                    </>
+                  )}
                   <dt>Date</dt>
                   <dd>{selected.era ?? 'Unknown'}</dd>
                   {typeof detail !== 'string' && detail.breeder && (
@@ -235,7 +247,7 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
       <section className={styles.below} aria-labelledby="reading-title">
         <h2 id="reading-title">How to read the map</h2>
         <ul className={styles.keys}>
-          <li data-mark="light">A light is the home of a strain, and its bloom stands beside it. It opens in the earliest year its sources give (“by 2016” counts as 2016); strains without a date come last.</li>
+          <li data-mark="light">A light is the home of a strain, and its bloom stands beside it. It opens in the earliest year its sources give (“by 2016” counts as 2016); strains whose beginning has no date come last.</li>
           <li data-mark="ancestor">A ring marks an ancestor of the strain you picked.</li>
           <li data-mark="line">A line runs from parent to offspring. Dashed means disputed, and faint that we have not opened a source for it yet.</li>
           <li data-mark="bare">A plain light has no bloom, because we have no terpene data for that strain.</li>

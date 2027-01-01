@@ -18,7 +18,9 @@ export default async function StrainMapPage({ searchParams }: Props) {
   const { firstDetail } = await chosenStrain(searchParams)
   return (
     <StrainMap lineage={slim} firstDetail={firstDetail} points={points}>
-      <h1>{points.length} strains with a known home</h1>
+      <h1>
+        {points.length} of {slim.nodes.length} names have a known home
+      </h1>
     </StrainMap>
   )
 }

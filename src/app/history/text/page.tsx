@@ -1,16 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import Bloom from '@/components/history/Bloom'
 import { CHECK_LABEL, CHECK_MEANING, checkOf, type Check } from '@/components/history/check'
 import Checked from '@/components/history/Checked'
 import { CONFIDENCE_LABEL, LINK_MEANING } from '@/components/history/confidence'
 import Folds from '@/components/history/Folds'
 import HistoryNav from '@/components/history/HistoryNav'
+import { splitPin } from '@/components/history/places'
 import PrintButton from '@/components/history/PrintButton'
 import Sources from '@/components/history/Sources'
-import { lineage } from '@/lib/data'
+import { strainHref } from '@/components/history/strainHref'
+import TextFinder from '@/components/history/TextFinder'
+import { lineage, strains } from '@/lib/data'
 import type { TimelineEvent } from '@/lib/eras'
 import { plainName, shortName } from '@/lib/genealogy'
+import { findable } from '@/lib/textFind'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
 import type { Confidence, LineageNode } from '@/lib/types'
 import { claims, eras, slim } from '../data'
@@ -23,7 +28,8 @@ export const metadata: Metadata = {
 
 const said = (confidence: Confidence) => CONFIDENCE_LABEL[confidence].toLowerCase()
 /** Some places say where the pin on the map stands. There is no map here. */
-const withoutPin = (place: string) => place.replace(/;? ?\bpin(: [^);]*| only)/, '').replace(/\s*\(\)/, '')
+const withoutPin = (place: string) => splitPin(place).place.replace(/; pin only|\s*\(pin only\)/, '')
+const aliasesOf = new Map(strains.map(({ id, aliases }) => [id, aliases]))
 const slimOf = new Map(slim.nodes.map((node) => [node.id, node]))
 const events = eras.reduce((sum, era) => sum + era.events.length, 0)
 
@@ -61,52 +67,82 @@ function Links({ title, items }: { title: string; items: Relative[] }) {
   )
 }
 
-function Event({ event }: { event: TimelineEvent }) {
+interface RowProps {
+  title: string
+  place: string
+  date: string
+  children?: ReactNode
+}
+
+/** One line of the book. It opens under itself. */
+function Row({ title, place, date, children }: RowProps) {
   return (
-    <li id={event.id} className={styles.entry} data-faint={checkOf(event.sources) === 'excerpt' || undefined}>
-      <div className={styles.margin}>
-        <p className={styles.year}>{event.yearLabel}</p>
-        {event.place && <p>{withoutPin(event.place.name)}</p>}
-      </div>
-      <div className={styles.story}>
-        <h4>{event.title}</h4>
-        <p>{event.text}</p>
-      </div>
-      <div className={styles.proof}>
-        <p>
-          {CONFIDENCE_LABEL[event.confidence]} <Checked sources={event.sources} />
-        </p>
-        <Sources sources={event.sources} />
-      </div>
+    <summary>
+      {children}
+      <h4>{title}</h4>
+      <span className={styles.facts}>
+        <span>{place}</span> <span>{date}</span>
+      </span>
+    </summary>
+  )
+}
+
+function Event({ event }: { event: TimelineEvent }) {
+  const place = event.place ? withoutPin(event.place.name) : ''
+  return (
+    <li id={event.id} className={styles.entry} data-find={findable(event.title, place, event.yearLabel)} data-faint={checkOf(event.sources) === 'excerpt' || undefined}>
+      <details data-entry="" suppressHydrationWarning>
+        <Row title={event.title} place={place} date={event.yearLabel} />
+        <div className={styles.body}>
+          <div className={styles.story}>
+            <p>{event.text}</p>
+          </div>
+          <div className={styles.proof}>
+            <p>
+              {CONFIDENCE_LABEL[event.confidence]} <Checked sources={event.sources} />
+            </p>
+            <Sources sources={event.sources} />
+          </div>
+        </div>
+      </details>
     </li>
   )
 }
 
 function Strain({ node }: { node: LineageNode }) {
   const slimNode = slimOf.get(node.id)!
+  const name = plainName(node.name)
+  const place = [node.origin?.place && withoutPin(node.origin.place), node.origin?.country].filter(Boolean).join(', ')
   return (
-    <li id={node.id} className={styles.entry} data-faint={checkOf(node.sources) === 'excerpt' || undefined}>
-      <div className={styles.margin}>
-        {slimNode.lead && <Bloom strain={slimNode} width={256} className={styles.bloom} />}
-        <p>{[node.origin?.place && withoutPin(node.origin.place), node.origin?.country].filter(Boolean).join(', ') || 'Place unknown'}</p>
-        <p>{node.era ?? 'Date unknown'}</p>
-      </div>
-      <div className={styles.story}>
-        <h4>{slimNode.lead ? <Link href={`/strains/${node.id}`}>{plainName(node.name)}</Link> : plainName(node.name)}</h4>
-        {node.story && <p>{node.story}</p>}
-        <p>
-          {node.kind === 'landrace' ? 'A landrace. ' : ''}
-          {node.breeder && `Breeder: ${node.breeder}.`}
-        </p>
-        <Links title="Parents" items={parentsOf(lineage, node.id)} />
-        <Links title="Offspring" items={childrenOf(lineage, node.id)} />
-      </div>
-      <div className={styles.proof}>
-        <p>
-          Origin story {said(node.confidence)} <Checked sources={node.sources} />
-        </p>
-        <Sources sources={node.sources} />
-      </div>
+    <li id={node.id} className={styles.entry} data-find={findable(name, ...(aliasesOf.get(node.id) ?? []), place, node.era)} data-faint={checkOf(node.sources) === 'excerpt' || undefined}>
+      <details data-entry="" suppressHydrationWarning>
+        <Row title={name} place={place || 'Place unknown'} date={node.era ?? 'Date unknown'}>
+          <Bloom strain={slimNode} width={64} className={styles.bloom} />
+        </Row>
+        <div className={styles.body}>
+          <div className={styles.story}>
+            {node.story && <p>{node.story}</p>}
+            {(node.kind === 'landrace' || node.breeder) && (
+              <p>
+                {node.kind === 'landrace' ? 'A landrace. ' : ''}
+                {node.breeder && `Breeder: ${node.breeder}.`}
+              </p>
+            )}
+            <Links title="Parents" items={parentsOf(lineage, node.id)} />
+            <Links title="Offspring" items={childrenOf(lineage, node.id)} />
+            <p className={styles.ways}>
+              <Link href={strainHref(node.id, 'family')}>Its family</Link>
+              {slimNode.lead && <Link href={`/strains/${node.id}`}>Its terpenes</Link>}
+            </p>
+          </div>
+          <div className={styles.proof}>
+            <p>
+              Origin story {said(node.confidence)} <Checked sources={node.sources} />
+            </p>
+            <Sources sources={node.sources} />
+          </div>
+        </div>
+      </details>
     </li>
   )
 }
@@ -121,16 +157,21 @@ export default function HistoryTextPage() {
           <h1>Strain history in writing</h1>
           <div className={styles.about}>
             <p>
-              {events} events, {lineage.nodes.length} strains and {lineage.edges.length} family links on one page, each with its
-              sources. Made to be read, searched and printed.
+              {events} events, {lineage.nodes.length} names and {lineage.edges.length} family links on one page, each with its
+              sources. Press a line to read it. Printed, all of it is open.
             </p>
             <PrintButton className={styles.print} />
           </div>
         </div>
       </header>
 
-      <nav className={styles.index} aria-label="On this page">
+      <TextFinder />
+
+      <nav className={styles.index} data-aside="" aria-label="On this page">
         <ul>
+          <li className={styles.up}>
+            <a href="#find">Find</a>
+          </li>
           <li>
             <a href="#timeline">Timeline</a>
           </li>
@@ -144,7 +185,7 @@ export default function HistoryTextPage() {
         </ul>
       </nav>
 
-      <section className={styles.words} aria-labelledby="words">
+      <section className={styles.words} data-aside="" aria-labelledby="words">
         <h2 id="words">What the labels mean</h2>
         <div>
           <p>
@@ -164,8 +205,17 @@ export default function HistoryTextPage() {
         </dl>
       </section>
 
-      <section id="timeline" className={styles.part} aria-labelledby="timeline-title">
+      <section id="timeline" className={styles.part} data-part="" aria-labelledby="timeline-title">
         <h2 id="timeline-title">Timeline</h2>
+        <nav className={styles.eras} data-aside="" aria-label="Eras">
+          <ul>
+            {eras.map((era) => (
+              <li key={era.id}>
+                <a href={`#${era.id}-title`}>{era.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         {eras.map((era) => (
           <section key={era.id} className={styles.chapter} aria-labelledby={`${era.id}-title`}>
             <details data-fold="" open suppressHydrationWarning>
@@ -183,7 +233,7 @@ export default function HistoryTextPage() {
         ))}
       </section>
 
-      <section className={styles.part} aria-labelledby="strains-title">
+      <section className={styles.part} data-part="" aria-labelledby="strains-title">
         <h2 id="strains-title">Strains from A to Z</h2>
         {[...letters].map(([letter, nodes]) => (
           <section key={letter} id={`letter-${letter}`} className={styles.chapter} aria-labelledby={`title-${letter}`}>

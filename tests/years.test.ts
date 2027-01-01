@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { checkOf, checkText, countClaims, countExcerpts, splitSources } from '@/components/history/check'
 import { lineage } from '@/lib/data'
 import type { Source } from '@/lib/types'
-import { crowds, firstYear, STRETCHES, stretchOf, timeLine, yearSteps } from '@/lib/years'
+import { crowds, firstYear, STRETCHES, stretchOf, timeLine, splitSteps, yearSteps } from '@/lib/years'
 
 describe('the years on the map', () => {
   it('takes the earliest year a source gives', () => {
@@ -82,5 +82,27 @@ describe('how well a claim was checked', () => {
   it('counts each claim once, at its best source', () => {
     const count = countClaims([{ sources: [source('search-snippet'), source('full-text')] }, { sources: [source('abstract')] }, { sources: [source('search-snippet')] }, { sources: [] }])
     expect(count).toEqual({ total: 4, opened: 1, abstract: 1, excerpt: 2 })
+  })
+})
+
+describe('the years on a window that shows a part of the world', () => {
+  const homes = new Map([['thai', 700], ['nepal', 650], ['mexico', 100], ['maui', 0]].map(([id, x]) => [id as string, { id: id as string, x: x as number, y: 0 }]))
+  const fits = (group: { x: number }[]) => Math.max(...group.map(({ x }) => x)) - Math.min(...group.map(({ x }) => x)) <= 80
+
+  it('shows strains that lie too far apart one group after the other, each of them once and in the same year', () => {
+    const steps = splitSteps([{ year: 1960, ids: ['thai', 'mexico', 'nepal', 'maui'] }, { year: 1970, ids: ['mexico'] }], homes, fits)
+    expect(steps).toEqual([
+      { year: 1960, ids: ['thai', 'nepal'] },
+      { year: 1960, ids: ['mexico'] },
+      { year: 1960, ids: ['maui'] },
+      { year: 1970, ids: ['mexico'] },
+    ])
+  })
+
+  it('does not let a strain begin in the year something ended', () => {
+    expect(yearSteps([{ id: 'a', era: 'legal crop until 1987' }, { id: 'b', era: 'by 2016' }])).toEqual([
+      { year: 2016, ids: ['b'] },
+      { year: null, ids: ['a'] },
+    ])
   })
 })

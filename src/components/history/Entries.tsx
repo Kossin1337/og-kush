@@ -29,14 +29,14 @@ export default function Entries({ lineage, located }: Props) {
         <Link href="/history/map">
           {faces(MAP_FACES)}
           <strong>Strain map</strong>
-          <span>See where {located} strains come from</span>
+          <span>See where {located} of {lineage.nodes.length} names come from</span>
         </Link>
       </li>
       <li>
         <Link href="/history/family">
           {faces(TREE_FACES)}
           <strong>Family tree</strong>
-          <span>Find the parents and offspring of {lineage.nodes.length} strains</span>
+          <span>Find the parents and offspring of all {lineage.nodes.length} names</span>
         </Link>
       </li>
     </ul>

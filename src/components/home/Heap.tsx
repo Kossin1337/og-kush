@@ -220,9 +220,26 @@ export default function Heap({ strains }: Props) {
       setTimeout(() => delete box.dataset.dragging, 0)
     }
     const sized = new ResizeObserver(() => {
+      // Hidden while the next page comes in: there is no floor to lie on, and working that out would hold up the next page.
+      if (box.clientWidth === 0 || box.clientHeight === 0) return
       if (box.clientWidth === width && box.clientHeight === height) return
-      // Turned or resized: whatever was under way, they lie on the new floor.
-      stack()
+      held = null
+      if (still) stack()
+      else if (inside < balls.length) wait()
+      else {
+        // Turned or resized: they keep their places as far as the new floor allows, and settle before the reader's eyes.
+        const [across, down] = [box.clientWidth / width, box.clientHeight / height]
+        const r = size()
+        balls.forEach((ball, index) => {
+          ball.x *= across
+          ball.y *= down
+          ball.px = ball.x
+          ball.py = ball.y
+          ball.r = r * (0.86 + noiseOf(index) * 0.28)
+        })
+        fit()
+        if (visible) wake()
+      }
       paint()
     })
     sized.observe(box)

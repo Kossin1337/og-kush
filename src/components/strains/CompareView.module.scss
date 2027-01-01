@@ -194,115 +194,40 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
   }
 }
 
+// Three pairs in words: the number leads, and the names say whose it is.
 .pairs {
   display: grid;
-  gap: 1.25rem;
-  margin: 0;
+  gap: 2rem 3rem;
+  margin: 0 0 5rem;
   padding: 0;
   list-style: none;
 
-  li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: space-between;
-    gap: 1.5rem 4rem;
-    padding: 1.75rem;
-    border-radius: 1.75rem;
-    background: $mist;
-
-    p {
-      margin: 0;
-    }
-
-    > div {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-    }
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  @include from($bp-lg) {
-    &[data-count='3'] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    &[data-count='1'] li {
-      align-items: center;
-      padding: 2.25rem 2.5rem;
-    }
-
-    &[data-count='1'] {
-      --bar-height: 4.25rem;
-    }
-
-  }
-}
-
-// What the two have in common comes first, the overlap second.
-.found {
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
 
   h3 {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 1.25rem;
   }
 
   p {
+    margin: 0.5rem 0 0;
     line-height: 1.4;
   }
 
   strong {
     @include display;
 
-    font-size: 1.6rem;
-    line-height: 1;
+    display: block;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    line-height: 0.95;
   }
 }
 
-.profile {
-  --bar-height: inherit;
-
-  display: grid;
-  gap: 0.35rem;
-
-  > span {
-    font-weight: 600;
-  }
-
-  > div {
-    min-height: 1.25rem;
-  }
-}
-
-.pairs {
-  --bar-height: 2.75rem;
-}
-
-.profiles {
-  margin-bottom: 5rem;
-}
-
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.4rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  i {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-  }
+.gap {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
 }
 
 .scale {

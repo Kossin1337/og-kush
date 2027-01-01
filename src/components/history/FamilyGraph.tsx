@@ -21,7 +21,12 @@ interface Props {
 
 const PAD = 40
 const ASSUMED: Size = { width: 1440, height: 700 }
-const READABLE = 0.8
+/** Letters of the family never get smaller than this, in px. */
+const LEAST = 11.5
+const LETTERS = 13.5
+/** Smaller than this only the family has names: the others are the crowd it stands in. */
+const CROWD = 0.62
+const larger = (k: number) => Math.min(2.2, Math.max(1, LEAST / LETTERS / k))
 
 /** Every strain and cross in one drawing. Ancestors sit to the left, descendants to the right. */
 export default function FamilyGraph({ lineage, layout, selectedId, onSelect, path }: Props) {
@@ -35,35 +40,30 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
 
   const content = { width: layout.width + PAD * 2, height: layout.height + PAD }
 
-  const frame = (ids: Iterable<string>, centre: string, size: Size): View => {
+  /** All of the family, as large as the frame allows. */
+  const frame = (ids: Iterable<string>, size: Size): View => {
     const nodes = [...ids].flatMap((id) => nodeOf.get(id) ?? [])
-    const corners = nodes.flatMap(({ x, y, width }) => [
-      { x: x + PAD, y: y - 14 },
-      { x: x + PAD + width, y: y + 14 },
-    ])
-    const inner = { x: 50, y: 40, width: size.width - 100, height: size.height - 120 }
-    const family = boxAround(corners) ?? { x: 0, y: 0, ...content }
-    const whole = fit(family, inner, 1.15)
-    const node = nodeOf.get(centre)
-    if (whole.k >= READABLE || !node) return whole
-    // Too big to read in one view: keep the letters readable, stay near the strain itself and fill the frame with its family.
-    const k = READABLE
-    const place = (start: number, length: number, middle: number, from: number, room: number) =>
-      length * k <= room
-        ? from + (room - length * k) / 2 - start * k
-        : Math.min(from - start * k, Math.max(from + room - (start + length) * k, from + room / 2 - middle * k))
-    return {
-      k,
-      x: place(family.x, family.width, node.x + PAD + node.width / 2, inner.x, inner.width),
-      y: place(family.y, family.height, node.y, inner.y, inner.height),
+    const inner = { x: 28, y: 44, width: size.width - 56, height: size.height - 84 }
+    let view = { k: 1.15, x: 0, y: 0 }
+    // The smaller the drawing, the larger the names stand in it, and the names must fit as well.
+    for (let i = 0; i < 4; i++) {
+      const wide = larger(view.k)
+      const family = boxAround(
+        nodes.flatMap(({ x, y, width }) => [
+          { x: x + PAD - 10, y: y - 14 },
+          { x: x + PAD + width * wide, y: y + 14 },
+        ]),
+      )
+      view = fit(family ?? { x: 0, y: 0, ...content }, inner, 1.15)
     }
+    return view
   }
   const wanted = path ? onPath : [selectedId, ...up.keys(), ...down.keys()]
   const { box, size, view, flyTo, zoomBy, showAll, touchAction, handlers } = useViewport({
     content: { x: 0, y: 0, ...content },
     maxK: 2.5,
     assumed: ASSUMED,
-    home: (current) => frame(wanted, selectedId, current),
+    home: (current) => frame(wanted, current),
   })
 
   const key = `${selectedId}|${[...(path ?? [])].join()}`
@@ -71,7 +71,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
   useEffect(() => {
     if (framed.current === key) return
     framed.current = key
-    flyTo(frame(wanted, selectedId, size))
+    flyTo(frame(wanted, size))
   })
 
   const stateOf = (id: string) => {
@@ -85,6 +85,24 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
     if ((child === selectedId || up.has(child)) && up.has(parent)) return 'ancestor'
     return (parent === selectedId || down.has(parent)) && down.has(child) ? 'descendant' : 'other'
   }
+
+  /** The names there is room for, the nearest relatives first. The others show when they are pointed at. */
+  const k = Math.round(view.k * 50) / 50
+  const wide = larger(k)
+  const named = useMemo(() => {
+    const family = layout.nodes.filter(({ id }) => (path ? onPath.has(id) : id === selectedId || up.has(id) || down.has(id)))
+    const near = (id: string) => (id === selectedId ? 0 : (up.get(id) ?? down.get(id) ?? 1))
+    const line = LETTERS * wide * 1.02
+    const taken: { x: number; right: number; y: number }[] = []
+    const names = new Set<string>()
+    for (const { id, x, y, width } of family.toSorted((a, b) => near(a.id) - near(b.id))) {
+      const right = x + width * wide
+      if (taken.some((one) => Math.abs(one.y - y) < line && one.x < right && one.right > x)) continue
+      taken.push({ x, right, y })
+      names.add(id)
+    }
+    return names
+  }, [layout, path, onPath, selectedId, up, down, wide])
 
   // One tab stop; arrow keys walk the tree.
   const stop = cursor && nodeOf.has(cursor) ? cursor : selectedId
@@ -162,6 +180,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                     className={styles.node}
                     href={strainHref(node.id, 'family')}
                     data-state={state}
+                    data-quiet={(state === 'other' ? k < CROWD : !named.has(node.id)) || undefined}
                     data-kind={detail?.kind}
                     data-confidence={detail?.confidence}
                     style={{ '--step': distanceOf(node.id) } as CSSProperties}
@@ -175,7 +194,12 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                       onSelect(node.id)
                     }}
                   >
-                    <rect x={node.x} y={node.y - 12} width={node.width} height={24} rx={12} />
+                    <g transform={state === 'other' ? undefined : `translate(${node.x + 4} ${node.y}) scale(${wide}) translate(${-node.x - 4} ${-node.y})`}>
+                      <rect x={node.x} y={node.y - 12} width={node.width} height={24} rx={12} />
+                      <text x={node.x + (bloom ? 22 : 18)} y={node.y} dy="0.35em">
+                        {node.label}
+                      </text>
+                    </g>
                     {bloom ? (
                       <>
                         <circle className={styles.disc} cx={node.x + 4} cy={node.y} r={13} />
@@ -186,9 +210,6 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
                     ) : (
                       <circle className={styles.mark} cx={node.x + 9} cy={node.y} r={3.5} />
                     )}
-                    <text x={node.x + (bloom ? 22 : 18)} y={node.y} dy="0.35em">
-                      {node.label}
-                    </text>
                   </a>
                 )
               })}
@@ -196,7 +217,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
           </g>
         </svg>
       </div>
-      <ZoomButtons below all="Whole tree" onZoom={zoomBy} onAll={showAll} />
+      <ZoomButtons below all={`All ${layout.nodes.length}`} onZoom={zoomBy} onAll={showAll} />
     </div>
   )
 }

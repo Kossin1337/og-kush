@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { chosen } = await chosenStrain(searchParams)
   return {
     title: chosen ? `${shortName(chosen.name)} family tree` : 'Strain family tree',
-    description: `The parents and offspring of ${slim.nodes.length} cannabis strains in one family tree, with a source for every link.`,
+    description: `The parents and offspring of ${slim.nodes.length} cannabis strain names in one family tree, with a source for every link.`,
     alternates: { canonical: '/history/family' },
     // A shared family shows its strain's poster.
     ...(chosen && strains.some(({ id }) => id === chosen.id) && { openGraph: { images: `/strains/${chosen.id}/opengraph-image` } }),

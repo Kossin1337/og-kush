@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Closest from '@/components/layout/Closest'
 import { strains, terpenes } from '@/lib/data'
 import page from '@/styles/page.module.scss'
 import styles from './not-found.module.scss'
@@ -12,6 +13,7 @@ export default function TerpeneNotFound() {
       <header className={page.intro}>
         <h1>No such terpene page</h1>
         <p>Either the address is wrong or we have not covered this terpene yet.</p>
+        <Closest className={styles.closest} />
       </header>
       <div className={page.body}>
         {forms.length === 2 && unnamed.length > 0 && (

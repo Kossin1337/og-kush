@@ -4,6 +4,7 @@ import StrainExplorer from '@/components/StrainExplorer'
 import LabelNote from '@/components/strains/LabelNote'
 import NameNote from '@/components/strains/NameNote'
 import { strains, terpenes } from '@/lib/data'
+import { STRAIN_COUNTS, STRAIN_COUNTS_TEXT } from '@/lib/strainCounts'
 import { toRow } from '@/lib/strainFilters'
 import styles from './page.module.scss'
 
@@ -28,6 +29,10 @@ export default async function StrainsPage({ searchParams }: Props) {
           from one grower to the next. If your jar has a lab label, <Link href="/strains/yours">draw the bloom of your own</Link>.
         </p>
         <LabelNote />
+        <p>
+          {STRAIN_COUNTS_TEXT} The other {STRAIN_COUNTS.names - STRAIN_COUNTS.profiles} names stand in the{' '}
+          <Link href="/history/family">family tree</Link>.
+        </p>
       </aside>
     </>
   )

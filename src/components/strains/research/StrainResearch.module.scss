@@ -291,6 +291,22 @@
   }
 }
 
+// Part of the link, but only the name is underlined.
+.research small {
+  font-size: 0.9em;
+  font-weight: 400;
+  white-space: pre;
+}
+
+.research :has(> small) {
+  text-decoration: none;
+
+  > span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
 // One quiet line: how much was taken up is no result for or against anything.
 .research .measured {
   grid-column: 1 / -1;

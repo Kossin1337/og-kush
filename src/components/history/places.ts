@@ -92,3 +92,9 @@ export function nameLines(name: string, width: number, letters: number): string[
   const splits = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])
   return splits.reduce((best, one) => (Math.max(...one.map(({ length }) => length)) < Math.max(...best.map(({ length }) => length)) ? one : best))
 }
+
+/** Some places say in brackets where their pin stands. That is a second fact, and it gets its own line. */
+export function splitPin(place: string): { place: string; pin: string | null } {
+  const pin = /\s*\(pin: ([^)]*)\)/.exec(place)
+  return pin ? { place: place.replace(pin[0], ''), pin: pin[1]! } : { place, pin: null }
+}

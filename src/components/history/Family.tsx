@@ -65,7 +65,7 @@ export default function Family({ lineage, firstDetail, layout, profiles, terpene
         </div>
         <section id="family-tree" className={styles.tree} aria-labelledby="tree-title">
           <h2 id="tree-title">
-            {shortName(selected.name)} among all {lineage.nodes.length} strains
+            {shortName(selected.name)} among all {lineage.nodes.length} names
           </h2>
           <ul className={styles.legend}>
             <li data-mark="ancestor">Ancestors</li>

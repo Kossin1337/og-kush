@@ -27,6 +27,8 @@ interface Props {
   smells: Smell[]
   /** How many strains have amounts, a number of samples and a recorded smell, and so can appear here. */
   compared: number
+  /** All strains with a lab profile, of which those are a part. */
+  measured: number
 }
 
 const samplesOf = ({ samples }: NoseStrain) => (samples === 1 ? '1 sample' : `${samples} samples`)
@@ -38,7 +40,7 @@ const list = new Intl.ListFormat('en-GB')
  * its terpene, draws the molecule behind the words and calls up the strains that hold most of it. Then all their other
  * petals turn pale. scripts/blooms/glow.mjs makes the pictures, turned so that the lit part is about as large as the share.
  */
-export default function Nose({ smells, compared }: Props) {
+export default function Nose({ smells, compared, measured }: Props) {
   const stage = useRef<HTMLDivElement>(null)
   const words = useRef<HTMLUListElement>(null)
   const current = useRef(0)
@@ -179,7 +181,7 @@ export default function Nose({ smells, compared }: Props) {
           See all the terpenes
         </Link>
         <p className={styles.compared}>
-          We compared the {compared} strains for which we know amounts in the flower, the number of samples and the smell.
+          Of the {measured} strains measured in a lab, we compared the {compared} for which we know the amounts in the flower, the number of samples and the smell.
         </p>
       </div>
 

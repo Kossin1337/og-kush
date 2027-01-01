@@ -164,7 +164,7 @@ export default function Amounts(props: AmountsProps) {
             value=""
             onChange={(event) => event.target.value && start(event.target.value)}
           >
-            <option value="">All {strains.length} tested strains</option>
+            <option value="">All {strains.length} strains measured in flower</option>
             {[...strains]
               .sort((a, b) => a.name.localeCompare(b.name, 'en'))
               .map(({ id, name }) => (

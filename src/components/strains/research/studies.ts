@@ -25,6 +25,8 @@ export interface StudyPaper {
   id: string
   cite: string
   type: string
+  /** Someone behind it stood to gain. The page of the paper says who. */
+  ties: boolean
 }
 
 export interface Study {
@@ -68,7 +70,7 @@ export interface Warning extends Study {
 
 export const PINENE_FORMS = ['alpha-pinene', 'beta-pinene']
 
-const toPaper = (paper: Paper): StudyPaper => ({ id: paper.id, cite: shortCite(paper), type: EVIDENCE_LABEL[paper.evidenceLevel] })
+const toPaper = (paper: Paper): StudyPaper => ({ id: paper.id, cite: shortCite(paper), type: EVIDENCE_LABEL[paper.evidenceLevel], ties: Boolean(paper.interests) })
 const countOf = ({ id }: Paper) => TOOK_PART[id] ?? (MORE_COUNTS[id] ? { count: MORE_COUNTS[id], of: 'people' as const } : undefined)
 
 /** Trials cited together add up. Otherwise a review may hold the same people as a report beside it, so the larger counts. */

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Closest from '@/components/layout/Closest'
 import styles from './not-found.module.scss'
 
 export default function NotFound() {
@@ -8,6 +9,7 @@ export default function NotFound() {
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
       <img src="/bud.webp" alt="" loading="lazy" />
       <h1>Nothing grows here</h1>
+      <Closest className={styles.closest} />
       <p>This page does not exist. The strain or paper may have been renamed, so try the search at the top.</p>
       <Link href="/strains">Browse all strains</Link>
     </div>

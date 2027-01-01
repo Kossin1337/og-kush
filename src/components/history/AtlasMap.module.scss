@@ -209,7 +209,7 @@
   }
 
   [data-live] & {
-    animation: name 0.45s calc(0.45s + min(var(--turn, 0), 8) * 0.1s) $ease backwards;
+    animation: name 0.4s calc(0.25s + min(var(--turn, 0), 8) * 0.07s) $ease backwards;
   }
 
   [data-live] &[data-pointed] {
@@ -221,6 +221,46 @@
 .routes {
   [data-placed] > * > & {
     opacity: 0.3;
+  }
+}
+
+/* Shown to those who come to the map by keyboard. */
+.keys {
+  @extend .unseen;
+
+  .map:focus-visible ~ & {
+    top: auto;
+    bottom: 11.5rem;
+    left: 0.75rem;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    width: max-content;
+    /* Beside the buttons that zoom. */
+    max-width: calc(100% - 9rem);
+    height: auto;
+    padding: 0.6rem 1.25rem;
+    border-radius: 1.5rem;
+    background: $trichome;
+    color: $leaf;
+    clip-path: none;
+    pointer-events: none;
+    line-height: 1.35;
+
+    &[data-family] {
+      bottom: calc(50% + 0.5rem);
+      max-width: calc(100% - 1.5rem);
+    }
+
+    @include from($bp-lg) {
+      left: var(--gutter);
+
+      &,
+      &[data-family] {
+        bottom: 6.25rem;
+      }
+    }
   }
 }
 

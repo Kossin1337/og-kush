@@ -121,6 +121,15 @@
     opacity: 0.55;
   }
 
+  /* No room for this name. It shows when it is pointed at. */
+  &[data-quiet]:not(:hover, :focus-visible) text {
+    opacity: 0;
+  }
+
+  &[data-quiet]:is(:hover, :focus-visible) rect {
+    fill: $leaf;
+  }
+
   &:hover {
     opacity: 1;
 
@@ -132,6 +141,14 @@
   &:focus-visible rect {
     stroke: $trichome;
     stroke-width: 2.5;
+  }
+
+  /* The names of the family stand in front of its lines. */
+  &:not([data-state='other'], [data-state='selected']) text {
+    stroke: $leaf;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   &[data-state='ancestor'],

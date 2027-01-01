@@ -164,11 +164,11 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     ink = inkSpots(boxes.number, people.length)
     unit = Math.min(
       ...boxes.steps.map((box, step) => {
-        const { groups, substance } = trials[featured[step]!]!
+        const { took, substance } = trials[featured[step]!]!
         const { width: across, height: tall } = huddles[featured[step]!]!
         const ring = substance === 'cannabis' ? 0 : RING.gap * 2 + RING.stroke
-        // Two groups have their names below them.
-        return Math.min(box.clientWidth / (across + ring), (box.clientHeight - (groups.length > 1 ? 64 : 0)) / (tall + ring))
+        // What they took stands below them.
+        return Math.min(box.clientWidth / (across + ring), (box.clientHeight - (took.length > 0 ? 64 : 0)) / ((ring > 0 ? Math.max(tall, across) : tall) + ring))
       }),
     )
     boxes.steps.forEach((box) => box.style.setProperty('--person', `${unit}px`))

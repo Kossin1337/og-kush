@@ -18,6 +18,7 @@ interface Props {
   papers: number
   /** The pages that answer one question each. */
   topics: { href: string; name: string }[]
+  guides: number
 }
 
 /** The same condition as the `pinned` mixin. Otherwise the trials simply follow each other, as drawings. */
@@ -73,7 +74,7 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
 }
 
 /** Everyone who took part in the human trials, one mark each: first as a number, then trial by trial, then all at once. */
-export default function Crowd({ trials, featured, papers, topics }: Props) {
+export default function Crowd({ trials, featured, papers, topics, guides }: Props) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -173,13 +174,17 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
           {/* The canvas sets data-on and data-was on the scenes, in step with its own clock. */}
           <div className={styles.opening} data-scene data-on>
             <h2 id="crowd-title">What happened when people took part</h2>
-            <p className={styles.lead}>Every mark is one person from the {trials.length} human trials in our library.</p>
+            <p className={styles.lead}>
+              Every mark is one person from the {trials.length} human trials in our library. Its shape is the result of the whole trial, not of that
+              person.
+            </p>
             <p className={styles.number} data-box="number" style={{ '--em': round(widthOf(number) * 1.04) } as CSSProperties}>
               {number}
             </p>
           </div>
           {told.map((trial, index) => {
-            const { centres, height } = huddle(trial.groups)
+            const { centres, width, height } = huddle(trial.groups)
+            const ring = trial.substance === 'cannabis' ? 0 : RING.gap * 2 + RING.stroke
             return (
               <article key={trial.id} className={styles.step} data-result={trial.result} data-place={PLACES[index]} data-scene>
                 <div
@@ -187,12 +192,12 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
                   data-box="step"
                   data-trial={trials.indexOf(trial)}
                   data-place={PLACES[index]}
-                  style={{ '--widest': widest, '--h': round(height) } as CSSProperties}
+                  style={{ '--widest': widest, '--h': round(ring > 0 ? Math.max(width, height) + ring : height) } as CSSProperties}
                 >
                   <People trial={trial} told />
                   {trial.took.map((took, group) => (
-                    <p key={took} style={{ '--x': round(centres[group]!) } as CSSProperties}>
-                      {trial.groups[group]} took {took}
+                    <p key={took} data-alone={trial.took.length === 1 || undefined} style={{ '--x': trial.took.length > 1 ? round(centres[group]!) : 0 } as CSSProperties}>
+                      {took}
                     </p>
                   ))}
                 </div>
@@ -218,6 +223,7 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
                   </p>
                   <Link href={`/research/${trial.id}`} onFocus={(event) => event.currentTarget.matches(':focus-visible') && show(index)}>
                     Open the study
+                    {trial.ties && <small>, financial ties</small>}
                   </Link>
                 </div>
               </article>
@@ -281,16 +287,16 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
               </li>
             ))}
           </ul>
-          <p>Marks show a whole trial’s result, not each person’s. Effects can be good or bad. Tiny marks mean a very small one.</p>
+          <p>Two crowds close together are two groups of one trial. Effects can be good or bad. Tiny marks mean a very small one.</p>
         </div>
       </div>
 
       <div className={styles.topics}>
         <header>
           <h3>What do we know about…</h3>
-          <Link className={styles.all} href="/research">
-            Browse all {papers} papers
-          </Link>
+          <p className={styles.all}>
+            <Link href="/learn">New to this? Read the {guides} guides</Link> <Link href="/research">Browse all {papers} papers</Link>
+          </p>
         </header>
         <ul>
           {topics.map(({ href, name }) => (

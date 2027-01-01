@@ -8,13 +8,19 @@ import styles from './StrainResearch.module.scss'
 const listed = new Intl.ListFormat('en-GB')
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
+/** A maker that paid, a patent, an employer: the page of the paper says which. */
+const Cite = ({ paper: { id, cite, ties } }: { paper: StudyPaper }) => (
+  <Link href={`/research/${id}`}>
+    <span>{cite}</span>
+    {ties && <small>, financial ties</small>}
+  </Link>
+)
+
 function Papers({ papers }: { papers: StudyPaper[] }) {
   return (
     <p className={styles.papers}>
-      {papers.map(({ id, cite }) => (
-        <Link key={id} href={`/research/${id}`}>
-          {cite}
-        </Link>
+      {papers.map((paper) => (
+        <Cite key={paper.id} paper={paper} />
       ))}
     </p>
   )
@@ -106,9 +112,7 @@ function Terpene({ band }: { band: Band }) {
         <p key={key} className={styles.measured}>
           Also measured in people: {text.charAt(0).toLowerCase() + text.slice(1)}{' '}
           {papers.map((paper) => (
-            <Link key={paper.id} href={`/research/${paper.id}`}>
-              {paper.cite}
-            </Link>
+            <Cite key={paper.id} paper={paper} />
           ))}
         </p>
       ))}

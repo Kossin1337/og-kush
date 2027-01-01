@@ -331,6 +331,15 @@
     font-weight: 600;
     white-space: nowrap;
     transform: translateX(-50%);
+
+    &[data-alone] {
+      width: max-content;
+      max-width: min(96cqw, 34ch);
+      line-height: 1.25;
+      text-align: center;
+      text-wrap: balance;
+      white-space: normal;
+    }
   }
 
   @include from($bp-md) {
@@ -343,10 +352,10 @@
 
   @include upright {
     --one: min((100vw - 2 * var(--gutter)) / var(--widest), 1.9svh);
-    height: calc((var(--h) + 2.4) * var(--one) + var(--names, 0px));
+    height: calc((var(--h) + 0.4) * var(--one) + var(--names, 0px));
 
     &:has(p) {
-      --names: 4rem;
+      --names: 5rem;
     }
 
     [data-place='middle'] > & {
@@ -445,6 +454,13 @@
     color: inherit;
     font-size: 1.15rem;
     font-weight: 600;
+
+    small {
+      font-size: 0.9em;
+      font-weight: 400;
+      white-space: pre;
+    }
+
   }
 }
 
@@ -463,12 +479,12 @@
   }
 
   .step .body .finding {
-    max-width: 34ch;
+    max-width: 39ch;
     font-size: min(3.3vw, 2.4svh);
   }
 
   .step .body p {
-    max-width: 42ch;
+    max-width: 48ch;
     font-size: min(2.5vw, 1.8svh);
   }
 
@@ -794,6 +810,21 @@
   }
 
   .all {
-    @include pill;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.75rem;
+    margin: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+
+    a:last-child {
+      @include pill;
+    }
   }
 }

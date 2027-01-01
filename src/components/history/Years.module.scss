@@ -86,6 +86,15 @@
     color: $glow;
   }
 
+  b {
+    font-weight: inherit;
+    animation: said 0.25s $ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
   /* Every strain is out. On a large window the heading above says it. */
   &:only-child {
     @include from($bp-lg) {
@@ -112,6 +121,12 @@
     span {
       display: none;
     }
+  }
+}
+
+@keyframes said {
+  from {
+    opacity: 0;
   }
 }
 

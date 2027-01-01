@@ -5,12 +5,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type ReactNode } from 'react'
 import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
-import type { Segment } from '@/lib/strainFilters'
 import { amountFormat, percentText, UNKNOWN_PINENE } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { byScore, type StrainChoice } from '@/lib/strainChoices'
 import StrainField from '../StrainField'
-import TerpeneBar from '../TerpeneBar'
 import CompareStage from './petals/CompareStage'
 import EvidenceChips from './EvidenceChips'
 import { pickStore } from './picks'
@@ -53,75 +51,33 @@ const NO_SCORE = {
     'The two labs tested for different terpenes, and what they share covers too little of a profile.',
 }
 
-/** What a profile looks like as one bar. Every bar lists the terpenes in the same order, so they can be read together. */
-const segmentsOf = (rows: CompareModel['rows'], column: number): Segment[] => {
-  const listed = rows.flatMap(({ id, name, cells }): (Segment & { place: number })[] => {
-    const cell = cells[column]
-    if (cell?.kind === 'amount') return [{ id, name, share: cell.reading.share, place: 0 }]
-    return cell?.kind === 'ranked' ? [{ id, name, share: null, place: cell.place }] : []
-  })
-  return listed.sort((a, b) => a.place - b.place)
-}
+const gapText = ({ name, shares: [left, right] }: NonNullable<ComparePair['widest']>) =>
+  `The widest gap is ${name.toLowerCase()}, ${percentText(left)} against ${percentText(right)}.`
 
-/** The profiles of each pair above each other, their overlap as a number, and why some pairs have no number. */
-function Pairs({
-  pairs,
-  columns,
-  rows,
-  scored,
-}: {
-  pairs: ComparePair[]
-  columns: CompareColumn[]
-  rows: CompareModel['rows']
-  /** The number already stands on the stage. */
-  scored: boolean
-}) {
-  const shown = rows.filter(({ cells }) => cells.some(({ kind }) => kind === 'amount' || kind === 'ranked'))
+/** Three strains make three pairs. The stage cannot put them together, so each pair gets its number and its finding in words. */
+function Pairs({ pairs }: { pairs: ComparePair[] }) {
   return (
-    <div className={styles.profiles}>
-      <h2>Side by side</h2>
-      <ul className={styles.pairs} aria-live="polite" data-count={pairs.length} data-scored={scored ? '' : undefined}>
+    <>
+      <h2>Two at a time</h2>
+      <ul className={styles.pairs} aria-live="polite">
         {pairs.map(({ names, finding, result, widest }) => (
           <li key={names.join()}>
-            {pairs.length > 1 && (
-              <div className={styles.found}>
-                <h3>{names.join(' and ')}</h3>
-                {finding && <p>{finding.headline}</p>}
-                {result.score !== null && (
-                  <p>
-                    <strong>{percentText(result.score)}</strong> of the two profiles is the same.
-                  </p>
-                )}
-              </div>
-            )}
-            <div>
-              {names.map((name) => {
-                const column = columns.findIndex((entry) => entry.name === name)
-                return (
-                  <div key={name} className={styles.profile}>
-                    <span>{name}</span>
-                    <TerpeneBar segments={segmentsOf(rows, column)} />
-                  </div>
-                )
-              })}
-              <p>
-                {result.score === null
-                  ? `There is no overlap score. ${NO_SCORE[result.reason]}`
-                  : widest &&
-                    `The widest gap is ${widest.name.toLowerCase()}, ${percentText(widest.shares[0])} against ${percentText(widest.shares[1])}.`}
-              </p>
-            </div>
+            <h3>{names.join(' and ')}</h3>
+            <p>
+              {result.score === null ? (
+                `No overlap score. ${NO_SCORE[result.reason]}`
+              ) : (
+                <>
+                  <strong>{percentText(result.score)}</strong> of the two profiles is the same.
+                </>
+              )}
+            </p>
+            {finding && <p>{finding.headline}</p>}
+            {widest && <p>{gapText(widest)}</p>}
           </li>
         ))}
       </ul>
-      <ul className={styles.key} aria-label="Colours in the bars">
-        {shown.map(({ id, name }) => (
-          <li key={id}>
-            <i style={{ background: terpeneColor(id) }} /> {name}
-          </li>
-        ))}
-      </ul>
-    </div>
+    </>
   )
 }
 
@@ -331,9 +287,10 @@ export default function CompareView({
       {columns.length > 0 && (
         <>
           <section className={styles.body}>
-            {pairs.length > 0 && <Pairs pairs={pairs} columns={columns} rows={rows} scored={joined !== undefined} />}
+            {pairs.length > 1 && <Pairs pairs={pairs} />}
 
             <h2>Terpene by terpene</h2>
+            {joined?.widest && <p className={styles.gap}>{gapText(joined.widest)}</p>}
 
             {measured > 0 && (
               <fieldset className={styles.scale}>

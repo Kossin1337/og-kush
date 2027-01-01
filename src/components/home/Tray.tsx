@@ -12,6 +12,8 @@ import styles from './Tray.module.scss'
 interface Props {
   strains: StrainCardData[]
   total: number
+  /** What our numbers of strains count. Said here, where the first of them appears. */
+  counts: string
 }
 
 const useBrowserLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -31,7 +33,7 @@ const sentence = ({ type, aromas }: StrainCardData) =>
  * Specimens in a line. The nearest one is in hand, the rest wait behind it, and they roll forward as the row scrolls.
  * It is an ordinary scrolling list underneath: swipe, wheel, drag, Tab and the two buttons all move the same thing.
  */
-export default function Tray({ strains, total }: Props) {
+export default function Tray({ strains, total, counts }: Props) {
   const row = useRef<HTMLUListElement>(null)
   const glide = useRef<AnimationPlaybackControls | null>(null)
   const drag = useRef<{ x: number; at: number; moved: number; speed: number; time: number } | null>(null)
@@ -160,7 +162,9 @@ export default function Tray({ strains, total }: Props) {
     <section className={styles.tray} aria-labelledby="tray-title" style={{ '--lead': terpeneColor(strain.top[0]?.id ?? ''), '--shortest': shortest } as CSSProperties}>
       <header>
         <h2 id="tray-title">Names you know</h2>
-        <Link href="/strains">All {total} strains</Link>
+        <p>
+          {counts} <Link href="/strains">See the {total}</Link>
+        </p>
       </header>
 
       <p key={strain.id} className={styles.name} aria-hidden="true" style={{ '--one': one, '--two': two } as CSSProperties} data-still={still || undefined}>

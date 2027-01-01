@@ -13,11 +13,27 @@ describe('people in the trials on the home page', () => {
     expect(Object.keys(PEOPLE).sort()).toEqual(ids.sort())
   })
 
-  it.each(Object.entries(PEOPLE))('%s: numbers stand in the finding', (id, { people, marked }) => {
-    const { finding } = papers.find((paper) => paper.id === id)!
-    for (const number of marked ? [...people, marked] : people) {
-      expect(finding).toMatch(new RegExp(`\\b(${number}|${WORDS[number] ?? number})\\b`))
-    }
+  it.each(Object.entries(PEOPLE))('%s: numbers stand in the entry', (id, { people, took, marked }) => {
+    const { finding, limitations } = papers.find((paper) => paper.id === id)!
+    const stands = (number: number) => new RegExp(`\\b(${number}|${WORDS[number] ?? number})\\b`).test(`${finding} ${limitations}`)
+    const total = people.reduce((sum, group) => sum + group, 0)
+    // "15 people per group" stands for both groups.
+    expect(people.every(stands) && (people.length === 1 || stands(total) || people[0] !== people[1])).toBe(true)
+    if (marked) expect(stands(marked)).toBe(true)
+    if (took) expect([1, people.length]).toContain(took.length)
+  })
+
+  it('says under a trial only what its entry says people took', () => {
+    const entry = (id: string) => papers.find((paper) => paper.id === id)!
+    expect(entry('thiele-2018-lennox-gastaut').limitations).toMatch(/Side effects came up in 86% with CBD and 69% with placebo.*12 of 86.*1 of 85/)
+    expect(entry('bonn-miller-2021-ptsd').limitations).toMatch(/About 20 people per group/)
+    expect(entry('bonn-miller-2021-ptsd').finding).toMatch(/one of three kinds of cannabis or placebo/)
+    expect(entry('spindle-2024-limonene-thc').limitations).toMatch(/Only 12 people got the 15 mg dose/)
+    expect(entry('johnson-2023-myrcene-driving').finding).toMatch(/In 10 men, a 15 mg oral capsule of pure beta-myrcene/)
+  })
+
+  it('marks every trial that someone stood to gain from', () => {
+    for (const { id, ties } of humanTrials(papers)) expect(ties).toBe(Boolean(papers.find((paper) => paper.id === id)!.interests))
   })
 
   it('says in plain words what the entry of the myrcene trial says', () => {

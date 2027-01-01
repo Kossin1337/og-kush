@@ -4,16 +4,17 @@ import Crowd from '@/components/home/Crowd'
 import Heap from '@/components/home/Heap'
 import Hero from '@/components/home/Hero'
 import Nose, { type Smell } from '@/components/home/Nose'
-import Questions from '@/components/home/Questions'
 import Tray from '@/components/home/Tray'
 import { noseData } from '@/components/home/noseData'
 import { humanTrials } from '@/components/home/trials'
 import { planetData } from '@/components/home/planetData'
 import Planet from '@/components/home/Planet'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
+import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 import { toCard } from '@/lib/strainCards'
 import { moleculeFor } from '@/lib/molecules'
+import { STRAIN_COUNTS, STRAIN_COUNTS_TEXT } from '@/lib/strainCounts'
 import { terpeneWeights } from '@/lib/strainTerpenes'
 
 const EXAMPLE = 'og-kush'
@@ -32,7 +33,7 @@ const smells: Smell[] = nose.smells.flatMap((smell) => {
   return molecule ? [{ ...smell, sketch: <MoleculeSketch molecule={molecule} /> }] : []
 })
 /** One of each kind of result, told one by one. */
-const TOLD = ['devinsky-2017-dravet', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc', 'johnson-2023-myrcene-driving']
+const TOLD = ['thiele-2018-lennox-gastaut', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc', 'johnson-2023-myrcene-driving']
 const trials = humanTrials(papers)
 
 export default function Home() {
@@ -53,17 +54,15 @@ export default function Home() {
         example={{ id: example.id, name: example.name, data, legend }}
       />
 
-      <Tray total={strains.length} strains={FAMOUS.flatMap((id) => cards.find((card) => card.id === id) ?? [])} />
+      <Tray counts={STRAIN_COUNTS_TEXT} total={STRAIN_COUNTS.profiles} strains={FAMOUS.flatMap((id) => cards.find((card) => card.id === id) ?? [])} />
 
       <GalaxyTeaser />
 
-      <Nose smells={smells} compared={nose.compared} />
+      <Nose smells={smells} compared={nose.compared} measured={STRAIN_COUNTS.measured} />
 
-      <Planet data={planet} profiles={strains.length} />
+      <Planet data={planet} profiles={STRAIN_COUNTS.profiles} />
 
-      <Crowd trials={trials} featured={TOLD} papers={papers.length} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} />
-
-      <Questions />
+      <Crowd trials={trials} featured={TOLD} papers={papers.length} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} guides={guides.length} />
 
       <Heap strains={strains.map(({ id, name }) => ({ id, name }))} />
     </>

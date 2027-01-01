@@ -10,7 +10,7 @@ export interface Trial {
   people: number
   /** One number per group the source counts apart, otherwise the whole trial. */
   groups: number[]
-  /** What each of the groups took, if there are several. */
+  /** What people took, as far as the entry says: one line under each group, or one under the whole trial. */
   took: string[]
   /** People who are marked on their own, because the source counts them. */
   marked: number
@@ -21,17 +21,20 @@ export interface Trial {
   finding: string
   /** The weightiest limitation in plain words, or else the first. The study's own page has them all. */
   limit: string
+  /** Someone behind it stood to gain. The study's own page says who. */
+  ties: boolean
 }
 
 const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
 
 /**
- * How many people each human trial reports. Every number here stands in that paper's `finding` in data/papers.json,
- * which tests/home.test.ts checks. Two numbers are two groups.
+ * How many people each human trial reports. Every number here stands in that paper's `finding` or `limitations` in
+ * data/papers.json, which tests/home.test.ts checks. Two numbers are two groups, and are only split where the entry
+ * gives their sizes. Where some people left before the count, the groups do not add up, so the trial stays whole.
  */
-export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number; limit?: string }> = {
+export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number; limit?: string; upTo?: string }> = {
   'worth-2009-cineole-copd': { topic: 'Eucalyptol in lung disease', people: [242] },
-  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['CBD', 'placebo'], marked: 8 },
+  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['151 took CBD', '50 took placebo'], marked: 8 },
   'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
   'gilman-2022-card-trial': { topic: 'Getting a medical card', people: [186] },
   'grimison-2024-cinv': { topic: 'THC and CBD for nausea', people: [147] },
@@ -41,22 +44,29 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'devinsky-2018-lennox-gastaut': { topic: 'CBD in Lennox-Gastaut, two doses', people: [225] },
   'thiele-2021-tuberous-sclerosis': { topic: 'CBD in tuberous sclerosis', people: [224] },
   'miller-2020-dravet': { topic: 'CBD in Dravet syndrome, two doses', people: [198] },
-  'thiele-2018-lennox-gastaut': { topic: 'CBD in Lennox-Gastaut syndrome', people: [171] },
-  'bonn-miller-2021-ptsd': { topic: 'Cannabis and PTSD', people: [80] },
+  'thiele-2018-lennox-gastaut': {
+    topic: 'CBD in Lennox-Gastaut syndrome',
+    people: [86, 85],
+    took: ['86 took CBD', '85 took placebo'],
+    limit: 'One rare epilepsy and a high dose. Side effects came up in 86% with CBD and 69% with placebo.',
+    // The rest gives the same difference once more, with its range.
+    upTo: 'with placebo.',
+  },
+  'bonn-miller-2021-ptsd': { topic: 'Cannabis and PTSD', people: [80], took: ['Four groups of about 20 people'] },
   'shim-2019-bcp-hpylori': { topic: 'Caryophyllene and stomach bacteria', people: [66] },
   'ricci-2022-geraniol-ibs': { topic: 'Ginger capsules in irritable bowel', people: [56] },
   'alizadeh-2022-bcp-food-addiction': { topic: 'Caryophyllene and food addiction', people: [52] },
   'dujic-2024-cbd-blood-pressure': { topic: 'CBD and high blood pressure', people: [70] },
   'jadoon-2017-cbd-blood-pressure': { topic: 'CBD in healthy men', people: [9] },
   'juergens-2003-cineole-asthma': { topic: 'Eucalyptol in asthma', people: [32] },
-  'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [30] },
+  'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [15, 15] },
   'arkell-2020-driving': { topic: 'THC and a real car', people: [26] },
-  'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20] },
+  'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20], took: ['12 of them got the 15 mg dose, 8 did not'] },
   'twelves-2021-nabiximols-glioblastoma': { topic: 'THC and CBD in brain cancer', people: [21] },
   'suraev-2026-thc-cbd-sleep': { topic: 'THC and CBD for insomnia', people: [20] },
   'vanlandingham-2020-cbd-clobazam': { topic: 'CBD with the medicine clobazam', people: [20] },
   'pinene-thc-2025-memory': { topic: 'Pinene and memory', people: [19] },
-  'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10], limit: 'Only 10 men, too few to be sure.' },
+  'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10], took: ['All 10 took myrcene'], limit: 'Only 10 men, too few to be sure.' },
 }
 
 /** The order of the overview: what a reader could miss comes before what worked. */
@@ -68,7 +78,7 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
   papers
     .filter(({ id, evidenceLevel }) => evidenceLevel === 'rct' && PEOPLE[id])
     .map((paper) => {
-      const { topic, people, took, marked, limit } = PEOPLE[paper.id]!
+      const { topic, people, took, marked, limit, upTo } = PEOPLE[paper.id]!
       const { text, tags } = parseFinding(paper.finding)
       return {
         id: paper.id,
@@ -79,8 +89,9 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
         marked: marked ?? 0,
         result: resultOf(paper, tags, subjectOf(paper)),
         effectSize: paper.effectSize,
-        finding: text,
+        finding: upTo ? text.slice(0, text.indexOf(upTo) + upTo.length) : text,
         substance: substanceOf(paper),
+        ties: Boolean(paper.interests),
         limit: limit ?? firstSentence(paper.limitations ?? ''),
       }
     })

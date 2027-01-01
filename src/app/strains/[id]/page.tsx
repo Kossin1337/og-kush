@@ -502,7 +502,7 @@ export default async function StrainPage({ params }: Props) {
           <>
             <FamilyTree lineage={lineage} node={node} name={name} leading={leading} />
             <Link className={styles.button} href={`/history/${onMap ? 'map' : 'family'}?strain=${id}`}>
-              {onMap ? `See ${name} on the history map` : `See ${name} in the whole family tree`}
+              {onMap ? 'See it on the history map' : 'See it in the whole family tree'}
             </Link>
           </>
         )}

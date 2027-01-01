@@ -37,11 +37,14 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   /** Touch: one finger scrolls the page until the reader has started using the drawing. */
   const [engaged, setEngaged] = useState(false)
   const [framed, setFramed] = useState(scene)
+  /** The scene the camera has come to rest on. */
+  const [arrived, setArrived] = useState<Scene | null | undefined>(scene)
   const view = moved ?? home(size, framed as Scene)
   // Hold the picture where it is until the flight to the new scene begins.
   if (framed !== scene) {
     setFramed(scene)
     setMoved(view)
+    setArrived(null)
   }
   const live = useRef(view)
   const running = useRef<{ stop: () => void } | null>(null)
@@ -88,10 +91,13 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   )
 
   const flyTo = useCallback(
-    (next: View) => {
+    (next: View, onEnd?: () => void) => {
       running.current?.stop()
       const to = hold(next)
-      if (reduceMotion) return setMoved(to)
+      if (reduceMotion) {
+        setMoved(to)
+        return onEnd?.()
+      }
       const { length, at } = flight(live.current, to, size)
       running.current = animate(0, 1, {
         duration: flightTime(length) * 0.8,
@@ -100,6 +106,9 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
           live.current = at(t)
           setMoved(live.current)
         },
+        onComplete: onEnd,
+        // Also when the reader takes the map over on the way.
+        onStop: onEnd,
       })
     },
     [hold, reduceMotion, size],
@@ -109,9 +118,10 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   useEffect(() => {
     if (flownTo.current === scene) return
     flownTo.current = scene
-    if (follow && byHand.current) return
+    const land = () => setArrived(flownTo.current === scene ? scene : null)
+    if (follow && byHand.current) return land()
     byHand.current = false
-    flyTo(home(size, scene as Scene))
+    flyTo(home(size, scene as Scene), land)
   })
 
   /** Flies to a part of the drawing that the reader asked for, and tells where the flight ends. */
@@ -223,6 +233,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
     size,
     ready: measured !== null,
     view,
+    arrived: arrived === scene,
     minK,
     flyTo,
     show,

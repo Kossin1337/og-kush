@@ -261,6 +261,22 @@ export default async function TopicRoute({ params }: Props) {
         }
       })
 
+  const exhibit = EXHIBITS[page.slug]
+  const split = (
+    <ul className={styles.split}>
+      <li data-side="cannabis">
+        {papersOn('cannabis') === 0
+          ? 'No paper in people on cannabis here'
+          : `${upper(plural(papersOn('cannabis'), 'paper', 'papers'))} in people on cannabis or cannabinoids`}
+      </li>
+      {papersOn('terpene') > 0 && (
+        <li data-side="terpene">
+          {upper(plural(papersOn('terpene'), 'paper', 'papers'))} on a terpene, plant oil or mixture, with no cannabis
+        </li>
+      )}
+    </ul>
+  )
+
   const opening = (
     <>
       <Asked href={topicHref(page.slug)} />
@@ -274,6 +290,7 @@ export default async function TopicRoute({ params }: Props) {
           </p>
         ))}
       </div>
+      {exhibit && split}
       <section className={styles.safety} aria-labelledby="safety">
         <h2 id="safety">Safety</h2>
         <ul>
@@ -291,21 +308,9 @@ export default async function TopicRoute({ params }: Props) {
           health, above all if you take other medicines.
         </p>
       </section>
-      <ul className={styles.split}>
-        <li data-side="cannabis">
-          {papersOn('cannabis') === 0
-            ? 'No paper in people on cannabis here'
-            : `${upper(plural(papersOn('cannabis'), 'paper', 'papers'))} in people on cannabis or cannabinoids`}
-        </li>
-        {papersOn('terpene') > 0 && (
-          <li data-side="terpene">
-            {upper(plural(papersOn('terpene'), 'paper', 'papers'))} on a terpene, plant oil or mixture, with no cannabis
-          </li>
-        )}
-      </ul>
+      {!exhibit && split}
     </>
   )
-  const exhibit = EXHIBITS[page.slug]
 
   return (
     <article

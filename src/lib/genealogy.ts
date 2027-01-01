@@ -125,7 +125,7 @@ interface Slot {
 /** Size of the names in the drawing; the drawing's stylesheet uses the same. */
 export const LABEL_SIZE = 13.5
 const LABEL_PADDING = 26
-const COLUMN_GAP = 64
+const COLUMN_GAP = 52
 const ROW = 27
 const THREAD_ROW = 7
 const SWEEPS = 24

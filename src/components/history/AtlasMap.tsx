@@ -33,6 +33,8 @@ interface Props {
     step: number
     /** Lines and blooms grow, instead of being there. */
     live: boolean
+    /** Called when the strains of a step are lit and in the picture. */
+    onArrive: (step: number) => void
   } | null
   places: Place[]
   /** The place that is open: its strains stand side by side, each with its name. */
@@ -66,6 +68,9 @@ const CARD = 0.5
 /** So many strains at once are not a year any more but the whole picture. */
 const MANY = 12
 const PLACE_SIZE = 13.5
+/** A family that spans the earth would be a thin strip on a phone. From this scale on, its farthest members stay outside. */
+const CLOSE = 0.95
+const WHOLE = 'all of '
 
 const between = (low: number, value: number, high: number) => Math.min(high, Math.max(low, value))
 
@@ -77,6 +82,18 @@ const openArea = (size: Size, card: boolean): Box => {
   if (!card) return { x: 0, y: 78, width, height: height - 78 - foot(size) * (width < LARGE ? 0.5 : 0.6) }
   if (width < LARGE) return { x: 0, y: TOP - 20, width, height: height * CARD - TOP + 10 }
   return { x: 0, y: TOP - 20, width: width - 380 - Math.min(64, width * 0.04), height: height - TOP + 20 - foot(size) }
+}
+
+/** The world, as large as the open part of the window allows. */
+const worldIn = (area: Box) => fit(WORLD, { ...area, x: area.x + 12, width: area.width - 24 }, 6)
+/** The scale of the years: close enough to tell blooms apart. */
+const closeUp = (size: Size) => Math.max(worldIn(openArea(size, false)).k, isTall(size) ? size.height / WORLD.height : Math.min(size.width / 690, size.height / 300))
+
+/** Whether homes fit in the picture together while the years run. An upright window shows only a part of the world. */
+export const fitsYears = (size: Size) => (homes: { x: number; y: number }[]) => {
+  if (!isTall(size)) return true
+  const [stage, k, box] = [stageOf(size), closeUp(size), boxAround(homes)!]
+  return box.width * k <= stage.right - stage.left && box.height * k <= stage.bottom - stage.top
 }
 
 /** The big year of large screens: its height, and where it ends. */
@@ -203,7 +220,10 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   }, [allowed, crossings, family, nodeOf, points, selectedId])
 
   /** What the map is about: one strain's family, or the whole world through the years. On a phone the camera follows them. */
-  const scene = !years ? selectedId : place ? `place ${place.name}` : `years ${years.step}`
+  const [widened, setWidened] = useState<string | null>(null)
+  /** On a phone, after the reader has asked for the ancestors beyond the edge. */
+  const whole = widened === selectedId
+  const scene = !years ? (whole ? `${WHOLE}${selectedId}` : selectedId) : place ? `place ${place.name}` : `years ${years.step}`
   /**
    * The camera of the years. It is close enough to tell blooms apart, rests while the new strains are in sight, and
    * otherwise moves just as far as it has to. The finished picture is the whole world, on a phone the busy half of it.
@@ -211,7 +231,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   const follow = (size: Size, step: number, world: View): View => {
     const all = steps ?? []
     const upright = isTall(size)
-    const k = Math.max(world.k, upright ? size.height / WORLD.height : Math.min(size.width / 690, size.height / 300))
+    const k = closeUp(size)
     const stage = stageOf(size)
     const [wide, tall] = [(stage.right - stage.left) / k, (stage.bottom - stage.top) / k]
     const around = (ids: string[]) => boxAround(ids.flatMap((id) => pointOf.get(id) ?? []))
@@ -226,7 +246,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
     // Of all homes so far. They stay in the picture and right of the year, unless something new starts far from them.
     let [north, west] = [Infinity, Infinity]
     for (const { ids } of all.slice(0, step + 1)) {
-      if (ids.length >= MANY) break
+      if (!upright && ids.length >= MANY) break
       const family = around([...ids, ...crossings.filter(({ child }) => ids.includes(child)).map(({ parent }) => parent)])
       const box = fits(family) ? family : fits(around(ids)) ? around(ids) : around(ids.slice(0, 1))
       if (!box) continue
@@ -242,20 +262,34 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
     return at ? { k, ...at } : world
   }
   const spread = useMemo(() => place && ((size: Size) => spreadOut(points.filter(({ id }) => place.ids.includes(id)), roomOf(size), MAX_ZOOM)), [place, points])
+  const frameFamily = (size: Size, ids: string[]): View | null => {
+    const area = openArea(size, true)
+    const phone = size.width < PHONE
+    const box = boxAround(ids.flatMap((id) => pointOf.get(id) ?? []))
+    const inset = size.width < LARGE ? 46 : 90
+    // Names stand beside the blooms.
+    const side = phone ? 62 : 130
+    return box && fit(box, { x: area.x + side, y: area.y + inset, width: area.width - side * 2, height: Math.max(40, area.height - inset * 2 - 20) }, phone ? 2.4 : 3.2)
+  }
+  /** On a phone: the strain, and of its ancestors those next to it, as far as the picture stays a picture. */
+  const closeFamily = (size: Size, scene: string): string[] => {
+    const all = ancestorsIn(scene)
+    if (size.width >= PHONE) return all
+    const from = pointOf.get(scene)
+    const away = (id: string) => Math.hypot(pointOf.get(id)!.x - (from?.x ?? 0), pointOf.get(id)!.y - (from?.y ?? 0))
+    return all
+      .toSorted((a, b) => (from ? away(a) - away(b) : 0))
+      .reduce<string[]>((kept, id) => (kept.length === 0 || frameFamily(size, [...kept, id])!.k >= CLOSE ? [...kept, id] : kept), [])
+  }
   const frame = (size: Size, scene: string): View => {
     if (spread && scene.startsWith('place ')) return spread(size).view
     const area = openArea(size, !scene.startsWith('years '))
     const phone = size.width < PHONE
-    const world = fit(WORLD, { ...area, x: area.x + 12, width: area.width - 24 }, 6)
+    const world = worldIn(area)
     if (scene.startsWith('years ')) return follow(size, Number(scene.slice(6)), world)
-    const box = boxAround(ancestorsIn(scene).flatMap((id) => pointOf.get(id) ?? []))
-    if (!box) return world
-    const inset = size.width < LARGE ? 46 : 90
-    // Names stand beside the blooms.
-    const side = phone ? 62 : 130
-    return fit(box, { x: area.x + side, y: area.y + inset, width: area.width - side * 2, height: Math.max(40, area.height - inset * 2 - 20) }, phone ? 2.4 : 3.2)
+    return frameFamily(size, scene.startsWith(WHOLE) ? ancestorsIn(scene.slice(WHOLE.length)) : closeFamily(size, scene)) ?? world
   }
-  const { box, size, ready, view, show, zoomBy, showAll, touchAction, handlers } = useViewport({
+  const { box, size, ready, view, arrived, show, zoomBy, showAll, touchAction, handlers } = useViewport({
     content: WORLD,
     maxK: MAX_ZOOM,
     assumed: ASSUMED,
@@ -270,6 +304,8 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   const phone = size.width < PHONE
   const target = frame(size, scene)
   const opened = useMemo(() => (inYears && spread ? spread(size) : null), [inYears, spread, size])
+  /** The part of the family the picture opens on. */
+  const inFrame = useMemo(() => new Set(inYears ? [] : whole ? family : closeFamily(size, selectedId)), [inYears, size, selectedId, whole, family]) // eslint-disable-line react-hooks/exhaustive-deps -- the rest comes from the same points
   /** Where everything stands, for the scale this scene is meant to be seen at. Blooms grow with the land. */
   const garden = useMemo(() => {
     const count = shown.length
@@ -296,7 +332,8 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       const area = openArea(size, true)
       const edge = { x: area.x + 8, y: area.y + 8, width: area.width - 16, height: area.height - 16 }
       settle(plantOut(plants.filter(({ id }) => !family.has(id)), { gap: 1 / k }))
-      settle(plantOut(plants.filter(({ id }) => family.has(id)), { ...room, ...(phone && { walls: [] }), frame: toMap(edge) }))
+      settle(plantOut(plants.filter(({ id }) => family.has(id) && !inFrame.has(id)), { gap: 1 / k }))
+      settle(plantOut(plants.filter(({ id }) => inFrame.has(id)), { ...room, ...(phone && { walls: [] }), frame: toMap(edge) }))
     } else {
       // What has its home in the picture stands clear of the year and of the eras above, and the newest get more room.
       // What has its home outside stays there, and deep behind the year it waits until the camera moves on.
@@ -308,7 +345,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
         return !hidden.has(id)
       }
       const blooming = plants.filter(({ id }) => lit.has(id)).map((plant) => (fresh.includes(plant.id) ? { ...plant, r: plant.r * NEW } : plant))
-      settle(plantOut(blooming.filter(inSight), { ...room, frame: toMap({ x: -400, y: TOP, width: size.width + 800, height: size.height - TOP - 6 }) }))
+      settle(plantOut(blooming.filter(inSight), { ...room, frame: toMap({ x: 16, y: TOP, width: size.width - 32, height: size.height - TOP - 6 }) }))
       const away = blooming.filter((plant) => !inSight(plant))
       const radiusOf = new Map(away.map(({ id, y, r }) => [id, { r, above: y * k + target.y <= 0, below: y * k + target.y >= size.height }]))
       plantOut(away, { gap: 1 / k }).forEach(({ x, y }, id) => {
@@ -318,7 +355,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       })
     }
     return new Map(plants.map(({ id, r }) => [id, { ...spots.get(id)!, r, hidden: hidden.has(id) }]))
-  }, [opened, shown, lit, fresh, family, selectedId, inYears, nodeOf, phone, size, target.k, target.x, target.y])
+  }, [opened, shown, lit, fresh, family, inFrame, selectedId, inYears, nodeOf, phone, size, target.k, target.x, target.y])
 
   /** The scale names are laid out for. It follows the zoom in a few steps, so that names rest while the map moves. */
   const zoomed = Math.round(Math.log(view.k / target.k) * 2.5) / 2.5
@@ -342,14 +379,26 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
           })
         : []
   }, [finished, measured, place, zoomed, places, garden, target.k, target.x, target.y, size])
+  /** Members of the family beyond the edge of a phone: on which side, how many, and where that is said. */
+  const beyond = (view: View) =>
+    (['left', 'right'] as const).flatMap((side) => {
+      if (inYears || !measured || !phone) return []
+      const heights = [...family].flatMap((id) => {
+        const { x, y } = garden.get(id)!
+        const left = x * view.k + view.x
+        return (side === 'left' ? left < 0 : left > size.width) ? [y * view.k + view.y] : []
+      })
+      const free = openArea(size, true)
+      return heights.length === 0 ? [] : [{ side, count: heights.length, top: between(TOP + 30, heights.reduce((a, b) => a + b, 0) / heights.length - 22, free.y + free.height - 50) }]
+    })
   const tags = useMemo(() => {
     // An open place writes its names itself.
     if (opened) return []
     const all = steps !== undefined && step >= steps.length
-    const wanted = inYears ? (all ? [] : fresh) : [...family]
+    const wanted = inYears ? (all ? [] : fresh) : [...family].filter((id) => zoomed !== 0 || inFrame.has(id))
     // On a phone a large family has no room for every name: the strain and its parents come first, a tap tells the others.
     const close = new Set([selectedId, ...lineage.edges.filter(({ child }) => child === selectedId).map(({ parent }) => parent)])
-    const must = !inYears ? (phone && family.size > 6 ? wanted.filter((id) => close.has(id)) : wanted) : wanted.length <= (phone ? 4 : 9) || zoomed > 0 ? wanted : []
+    const must = !inYears ? (phone && wanted.length > 6 ? wanted.filter((id) => close.has(id)) : wanted) : wanted.length <= (phone ? 4 : 9) || zoomed > 0 ? wanted : []
     const big = new Set(inYears ? fresh : [])
     const plants = shown.flatMap(({ id }) => {
       const spot = garden.get(id)!
@@ -367,7 +416,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
     }
     const rest = shown
       .map(({ id }) => id)
-      .filter((id) => !must.includes(id) && (zoomed > 0 || family.has(id) || (inYears && (all || fresh.includes(id)))))
+      .filter((id) => !must.includes(id) && (zoomed > 0 || (family.has(id) && (zoomed !== 0 || inFrame.has(id))) || (inYears && (all || fresh.includes(id)))))
       .sort((a, b) => (linksOf.get(b) ?? 0) - (linksOf.get(a) ?? 0))
     const requests = [...must.toSorted((a, b) => Number(b === selectedId) - Number(a === selectedId)).flatMap((id) => ask(id, true)), ...rest.flatMap((id) => ask(id, false))]
     // Only the resting scale has edges: a visitor who zooms in moves about.
@@ -378,6 +427,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       // The buttons above the line of the years, and the round one that opens the search.
       ...(phone ? [{ x: size.width - 70 - target.x, y: 110 - target.y, width: 70, height: 70 }] : []),
       ...(inYears && size.width < LARGE ? [{ x: size.width - 90 - target.x, y: size.height - 340 - target.y, width: 90, height: 170 }] : []),
+      ...beyond(target).map(({ side, top }) => ({ x: (side === 'left' ? 0 : size.width - 160) - target.x, y: top - 4 - target.y, width: 160, height: 52 })),
       ...signs.map(({ x, y, top }) => {
         const right = x * scale + target.x > size.width
         // A place beyond the edge is written there.
@@ -393,7 +443,7 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
       return { id, name, town, r, side, box: { ...box, x: box.x - x, y: box.y - y } }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- as above: the place of the view does not matter while it flies
-  }, [garden, signs, shown, lit, fresh, family, lineage, inYears, steps, step, nodeOf, linksOf, selectedId, phone, size.width, size.height, scale, zoomed, scene, opened])
+  }, [garden, signs, shown, lit, fresh, family, inFrame, lineage, inYears, steps, step, nodeOf, linksOf, selectedId, phone, size.width, size.height, scale, zoomed, scene, opened])
   const tagged = new Set(opened?.letters ? opened.spots.keys() : tags.map(({ id }) => id))
 
   const routes = (inYears ? crossings : lineage.edges).flatMap((edge) => {
@@ -440,20 +490,20 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   const onKeyDown = (event: KeyboardEvent) => {
     const plain = event.target === event.currentTarget && !event.altKey && !event.ctrlKey && !event.metaKey
     const direction = ARROWS[event.key]
-    if (!plain || event.shiftKey || !(direction || event.key === 'Enter' || event.key === ' ' || (event.key === 'Escape' && pointed))) {
+    if (!plain || event.shiftKey || !(direction || event.key === 'Enter' || event.key === ' ' || (event.key === 'Escape' && pointed && inYears && !place))) {
       if (event.key === '0') onWorld()
       return handlers.onKeyDown(event)
     }
     event.preventDefault()
     if (event.key === 'Escape') return setPointed(null)
-    if (!direction) {
-      if (pointed) onSelect(pointed)
+    if (!direction && pointed) {
+      onSelect(pointed)
       return setPointed(null)
     }
     const standing = [...garden].flatMap(([id, { x, y }]) => ((inYears && !lit.has(id)) || (opened && !opened.spots.has(id)) ? [] : [{ id, x, y }]))
     const middle = { x: (size.width / 2 - view.x) / view.k, y: (size.height / 2 - view.y) / view.k }
     const from = pointed ?? (inYears ? null : selectedId)
-    const next = from
+    const next = direction && from
       ? plantTowards(standing, garden.get(from) ?? middle, direction)
       : standing.reduce<(typeof standing)[number] | null>((best, one) => (!best || Math.hypot(one.x - middle.x, one.y - middle.y) < Math.hypot(best.x - middle.x, best.y - middle.y) ? one : best), null)?.id
     if (!next) return
@@ -473,12 +523,32 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
   const hoverSide = hoverAt < 80 ? 'start' : hoverAt > size.width - 80 ? 'end' : 'middle'
   // The button that changed the picture may be gone with it: then the keyboard goes on from the map.
   const before = useRef(scene)
+  const pressed = useRef<EventTarget | null>(null)
+  useEffect(() => {
+    const note = ({ target }: FocusEvent) => {
+      pressed.current = target
+    }
+    document.addEventListener('focusin', note)
+    return () => document.removeEventListener('focusin', note)
+  }, [])
   useEffect(() => {
     if (before.current === scene) return
     before.current = scene
-    if (document.activeElement === document.body) box.current?.focus({ preventScroll: true })
+    if (pressed.current instanceof Element && !pressed.current.isConnected) box.current?.focus({ preventScroll: true })
   }, [box, scene])
   const live = (years?.live ?? false) && !still
+  // The year may name its strains when the camera has come to rest and their blooms have opened.
+  const onArrive = years?.onArrive
+  const started = useRef(0)
+  useEffect(() => {
+    started.current = performance.now()
+  }, [scene])
+  useEffect(() => {
+    if (!onArrive || !arrived) return
+    const open = live ? 650 + Math.min(fresh.length - 1, 8) * 100 : 0
+    const timer = setTimeout(() => onArrive(step), Math.max(0, started.current + open - performance.now()))
+    return () => clearTimeout(timer)
+  }, [onArrive, arrived, live, fresh, step])
   /** Nothing hides once the reader has moved the map. */
   const resting = zoomed === 0 && Math.hypot(view.x - target.x, view.y - target.y) < 80
 
@@ -611,8 +681,17 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
           </g>
         </svg>
       </div>
-      <p id="map-keys" className={styles.unseen}>
-        Arrow keys go from strain to strain. Enter opens one, Escape goes back. Plus and minus zoom, zero shows the whole world. The same strains stand as text on the text page.
+      <p id="map-keys" className={styles.keys} data-family={inYears ? undefined : ''}>
+        <span>
+          <b>Arrow keys</b> go from strain to strain.
+        </span>{' '}
+        <span>
+          <b>Enter</b> opens {pointed ? nameOf(pointed) : 'one'}.
+        </span>{' '}
+        <span>
+          <b>Escape</b> goes back.
+        </span>{' '}
+        <span className={styles.unseen}>Plus and minus zoom, zero shows the whole world. The same strains stand as text on the text page.</span>
       </p>
       <p className={styles.unseen} aria-live="polite">
         {pointed && [nameOf(pointed), townOf(nodeOf.get(pointed)!)].filter(Boolean).join(', ')}
@@ -644,6 +723,17 @@ export default function AtlasMap({ lineage, points, selectedId, onSelect, allowe
           </button>
         )
       })}
+      {beyond(view).map(({ side, count, top }) => (
+        <button key={side} type="button" className={styles.sign} data-side={side} style={{ [side]: 0, top }} onClick={() => setWidened(selectedId)}>
+          <span>
+            {count} {count === 1 ? 'ancestor' : 'ancestors'}
+          </span>
+          <span className={styles.unseen}> further {side === 'left' ? 'west' : 'east'}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" style={{ rotate: side === 'left' ? '180deg' : undefined }}>
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      ))}
       {!(place && inYears) && (
         <ZoomButtons
           all={

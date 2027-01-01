@@ -111,7 +111,7 @@ export function nameTags(tags: NameTag[], plants: Plant[], { frame, walls = [], 
         let cost = step * 6 + Math.abs(s) * 8
         for (const other of squares) {
           const covered = overlap(box, other.box)
-          if (covered > 0) cost += covered * (named.has(other.id) ? 12 : must ? 1 : Infinity)
+          if (covered > 0) cost += covered * (!must ? Infinity : named.has(other.id) ? 12 : 1)
         }
         if (cost < (best?.cost ?? Infinity)) best = { box, cost }
       }

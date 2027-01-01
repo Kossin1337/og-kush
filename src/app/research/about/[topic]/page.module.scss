@@ -242,7 +242,12 @@
 
 .words {
   min-width: 0;
-  padding: 7.5rem var(--gutter) 3rem;
+  // On a phone the warning ends right where the drawing begins.
+  padding: 7.5rem var(--gutter) 0;
+
+  @include from($bp-lg) {
+    padding-bottom: 3rem;
+  }
 }
 
 .page[data-place='beside'] .front {

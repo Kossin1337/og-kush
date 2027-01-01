@@ -16,7 +16,7 @@ export default function TextTree({ lineage }: { lineage: SlimLineage }) {
     <section className={styles.text} aria-labelledby="text-title">
       <h2 id="text-title">The same tree as text</h2>
       <p>
-        {lineage.nodes.length} strains and {lineage.edges.length} links.{' '}
+        {lineage.nodes.length} names and {lineage.edges.length} links.{' '}
         <Link href="/history/text">Read the full version with stories and sources</Link>
       </p>
       {GROUPS.map(({ kind, title }) => {

@@ -26,7 +26,41 @@
     font-size: 1.15rem;
   }
 
-  a {
+  > a {
     @include pill;
+  }
+}
+
+// The names it may have been, as large as a name deserves. Room for one line is kept, so they push nothing around.
+.closest {
+  min-height: 7rem;
+
+  p {
+    margin: 1.9rem 0 0;
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.7rem, 3.4vw, 2.75rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
   }
 }

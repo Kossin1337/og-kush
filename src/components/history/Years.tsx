@@ -29,7 +29,7 @@ function Count({ year }: { year: number }) {
     last.current = year
     if (still || from === year || !text.current) return
     const run = animate(from, year, {
-      duration: 0.4,
+      duration: 0.6,
       ease: 'easeOut',
       onUpdate: (value) => {
         if (text.current) text.current.textContent = String(Math.round(value))
@@ -42,7 +42,7 @@ function Count({ year }: { year: number }) {
 
 /** The years of the map on one line: play, and a slider whose stretches are the eras. Above it the year, and who starts in it. */
 export default function Years({ years, steps, nameOf, away, onPlay }: Props) {
-  const { step, end, running, now, play, pause, go } = years
+  const { step, end, running, now, arrived, play, pause, go } = years
   /** The map shows everyone. */
   const whole = away || step >= end
   /** Beside a strain's card there is no room for the word. */
@@ -89,9 +89,10 @@ export default function Years({ years, steps, nameOf, away, onPlay }: Props) {
               {now.year === null ? 'No date' : <Count year={now.year} />}
             </p>
           )}
-          <p className={styles.names}>
+          {/* No name before its bloom is open in the picture. */}
+          <p className={styles.names} data-waiting={!arrived || undefined}>
             {now && now.year !== null && <span>{STRETCHES[stretch]!.name}</span>}
-            {now ? said : `${steps.reduce((sum, { ids }) => sum + ids.length, 0)} strains with a known home. Pick one.`}
+            {now ? arrived && <b key={step}>{said}</b> : `${steps.reduce((sum, { ids }) => sum + ids.length, 0)} names have a known home. Pick one.`}
           </p>
         </div>
       )}

@@ -729,7 +729,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
               <div className={styles.shelfHead}>
                 <h2>{SHELF[kind].title}</h2>
                 <p>
-                  {shown.length} {shown.length === 1 ? 'strain' : 'strains'}. {SHELF[kind].text}
+                  {shown.length} of {rows.length} strains. {SHELF[kind].text}
                 </p>
                 <Status rows={shown} only={filters.source === 'checked'} onChange={(source) => set({ source })} />
                 {kind === 'measured' && !anyFilter && (
