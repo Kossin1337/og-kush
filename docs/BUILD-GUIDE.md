@@ -47,6 +47,10 @@ Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice
 - A colour never stands alone: its words are next to it. Colours and words live in `src/lib/laws.ts` only.
 - "We found no amount" is not "no fine". Null stays visible as unknown.
 - Borders follow the maps of the United Nations. Disputed areas are hatched, and no page takes a side.
+- From far away the United States are one country: the first click opens federal law, the states come once it is open.
+- Small islands and city states have a finer coast of their own (`public/laws/small.json`). Where the source is damaged, `borders.mjs` repairs it, and what cannot be drawn honestly stays a dot.
+- Opening a place is one step in the browser's history. Back, Escape and the close button all lead to the whole map.
+- On windows that are taller than wide the words of `/chemistry` stand under the molecules, and the title has the first screen for itself.
 
 ## Code
 - Next.js App Router, React 19, strict TypeScript, SCSS modules with `@use '../styles/tokens' as *`. framer-motion, three/r3f.

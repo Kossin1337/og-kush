@@ -391,11 +391,18 @@ export default function CompareView({
                       <th scope="row" role="rowheader">
                         {fact}
                       </th>
-                      {columns.map(({ id, facts }) => (
-                        <td key={id} role="cell">
-                          {facts[fact] || <span className={styles.missing}>None listed</span>}
+                      {columns.length > 1 && columns.every(({ facts }) => facts[fact] === columns[0]!.facts[fact]) ? (
+                        // Said once. What differs is what the eye should find.
+                        <td role="cell" colSpan={columns.length} aria-colspan={columns.length}>
+                          <b>{columns.length === 2 ? 'Both:' : 'All three:'}</b> {columns[0]!.facts[fact]}
                         </td>
-                      ))}
+                      ) : (
+                        columns.map(({ id, facts }) => (
+                          <td key={id} role="cell">
+                            {facts[fact] || <span className={styles.missing}>None listed</span>}
+                          </td>
+                        ))
+                      )}
                     </tr>
                   ))}
               </tbody>

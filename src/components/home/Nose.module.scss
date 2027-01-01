@@ -409,8 +409,9 @@
     max-width: 47vw;
   }
 
+  // Ends before the blooms on the right.
   @include wide {
-    max-width: none;
+    max-width: 54vw;
     font-size: clamp(1.05rem, 1.35vw, 1.4rem);
   }
 }

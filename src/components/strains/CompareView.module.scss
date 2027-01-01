@@ -530,6 +530,10 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
       grid-column: 1 / -1;
       width: auto;
     }
+
+    td[colspan] {
+      grid-column: 1 / -1;
+    }
   }
 
   .background thead {

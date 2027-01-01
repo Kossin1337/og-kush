@@ -1019,11 +1019,11 @@
    "status": "fine",
    "medical": "limited",
    "since": 2003,
-   "summary": "Still an offence. An adult with up to 3 g or one plant, and no trouble caused, usually gets a short police report and a fine of up to 200 EUR.",
+   "summary": "Still an offence. Since September 2026 an adult with up to 3 g or one plant, and no aggravating facts, faces a fine of 250 EUR the first time and no prison.",
    "limit": "Up to 3 g or one plant, for adults",
-   "fine": "First time: up to 200 EUR. Repeat within a year: up to 400 EUR, then up to 800 EUR",
-   "jail": "None for a first or second case with a small amount. A third case within a year: 8 days to 1 month",
-   "jailMonths": 1,
+   "fine": "First time: 200 EUR, which is 250 EUR with the legal surcharge. Repeat within a year: up to 400 EUR (500 EUR), then up to 800 EUR (1,000 EUR)",
+   "jail": "None for up to 3 g or one plant without aggravating facts. With them, for example in a school or in a prison: 6 months to 3 years",
+   "jailMonths": 0,
    "supply": "Dealing brings prison.",
    "deathPenalty": false,
    "grow": "One plant counts as personal use and is handled like 3 g. It is not legal.",
@@ -1068,6 +1068,36 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Calls up to 3 g or one plant decriminalised since 2003. Medical: Sativex only."
+    },
+    {
+     "title": "Drug defence, law firm Turk, Charleroi",
+     "url": "https://www.avocat-turk.be/defense-stupefiants.php",
+     "verification": "search-snippet",
+     "says": "Possession for own use without aggravating facts is level 1, where prison does not exist as a main penalty. 200 EUR, which is 250 EUR with the surcharge."
+    },
+    {
+     "title": "Drug possession in Belgium, Peter Freund law firm",
+     "url": "https://www.peterfreundlaw.be/en/drug-possession-belgium/",
+     "verification": "search-snippet",
+     "says": "At most 3 g or one plant for an adult is level 1. Possession in a public place, a school or a prison is level 2, with 6 months to 3 years."
+    },
+    {
+     "title": "Bill 56K1163, Belgian Chamber, February 2026",
+     "url": "https://www.dekamer.be/FLWB/PDF/56/1163/56K1163005.pdf",
+     "verification": "search-snippet",
+     "says": "Fits the drug law of 1921 to the new Penal Code: 200 EUR for a first offence, then at most 400 and 800 EUR."
+    },
+    {
+     "title": "Reform of the Penal Code, Belgian justice ministry",
+     "url": "https://www.justice.belgium.be/en/node/6451",
+     "verification": "search-snippet",
+     "says": "The new Penal Code entered into force on 1 September 2026."
+    },
+    {
+     "title": "Level 1 penalty, Penal Code 2026",
+     "url": "https://hetstrafwetboek.be/fr/niveau/1",
+     "verification": "search-snippet",
+     "says": "Level 1 means a fine and no prison."
     }
    ],
    "confidence": "high"
@@ -2484,7 +2514,7 @@
    "jailMonths": 0,
    "supply": "Selling and growing without a permit: 8 to 15 years in prison.",
    "deathPenalty": false,
-   "grow": "Illegal without a permit; a bill on growing at home was still pending.",
+   "grow": "Illegal without a permit. A committee of parliament rejected a bill on growing at home.",
    "medicalNote": "Medical cannabis is legal since March 2022 (Law 10113).",
    "notes": [
     "Police often take the cannabis away, also when there is no criminal case.",
@@ -2520,6 +2550,18 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Costa_Rica",
      "verification": "full-text",
      "says": "The law is vague on small amounts; police confiscate; medical use signed into law in March 2022."
+    },
+    {
+     "title": "Majority report against bill 24.176, Costa Rican parliament",
+     "url": "https://d1qqtien6gys07.cloudfront.net/wp-content/uploads/2026/03/Dictamen_24176DICTAMEN-NEGATIVO-MAYORIA.pdf",
+     "verification": "search-snippet",
+     "says": "Negative majority report of the legal affairs committee."
+    },
+    {
+     "title": "Deputies reject bill on growing cannabis at home, El Observador",
+     "url": "https://observador.cr/diputados-rechazan-proyecto-que-buscaba-permitir-el-autocultivo-de-cannabis/",
+     "verification": "search-snippet",
+     "says": "The committee rejected the bill, so it will be archived."
     }
    ],
    "confidence": "medium"
@@ -2741,7 +2783,7 @@
    "since": 2026,
    "summary": "Legal from the age of 21 since 1 January 2026: 25 g outside, 100 g of dried bud at home and 3 plants. Selling is still a crime.",
    "limit": "25 g outside the home, 100 g of dried bud at home, 3 plants. From age 21",
-   "fine": "Above the limit up to 50 g outside, 200 g at home or 5 plants: a fine. Sources differ on the maximum, 15,000 CZK or 50,000 CZK",
+   "fine": "Above the limit up to 50 g outside, 200 g at home or 5 plants: a fine of up to 50,000 CZK",
    "jail": "None within the limit. More than 50 g outside, 200 g at home or 5 plants is a crime",
    "jailMonths": 0,
    "supply": "Selling and giving it away for money stay a crime. There are no legal shops.",
@@ -2750,7 +2792,7 @@
    "medicalNote": "Medical cannabis has been legal on prescription since 2013.",
    "notes": [
     "The criminal code was changed by Act 270/2025.",
-    "Before 2026 small amounts were an offence with a fine, not a crime."
+    "People under 21 have no legal amount. For them up to 200 g at home, 50 g outside or 5 plants is an offence with a fine."
    ],
    "law": "Criminal Code (Act 40/2009) as changed by Act 270/2025",
    "official": {
@@ -2794,6 +2836,18 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Since 1 January 2026 legal from the age of 21: 100 g at home, 25 g in public, 3 plants. Before that decriminalised since 2010. Medical use since 2013."
+    },
+    {
+     "title": "Report on illegal drugs in Czechia 2026, Czech health ministry",
+     "url": "https://mzd.gov.cz/wp-content/uploads/2026/12/Zprava-o-nelegalnich-drogach-v-CR-2026_web261215.pdf",
+     "verification": "search-snippet",
+     "says": "These offences can be fined up to 50,000 CZK."
+    },
+    {
+     "title": "Report on illegal drugs in Czechia 2025, national monitoring centre",
+     "url": "https://www.drogy-info.cz/data/obj_files/35828/1409/Zpr%C3%A1va%20o%20neleg%C3%A1ln%C3%ADch%20drog%C3%A1ch%202025_rev%2020260611.pdf",
+     "verification": "search-snippet",
+     "says": "The maximum fine for drug offences by private persons rose from 15,000 to 50,000 CZK. Lists the offences for people under 21 and from 21."
     }
    ],
    "confidence": "high"
@@ -3585,7 +3639,7 @@
    "medicalNote": "Possible only with a special permit.",
    "notes": [
     "Charges can be dropped in minor cases.",
-    "Parliament has dealt with a citizens' initiative to legalise cannabis. The law has not changed."
+    "Parliament rejected a citizens' initiative to legalise cannabis on 18 February 2026."
    ],
    "law": "Criminal Code, chapter 50",
    "official": {
@@ -3623,6 +3677,18 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Finland",
      "verification": "full-text",
      "says": "Police issue summary fines for most personal use offences. Aggravated offences always go to court."
+    },
+    {
+     "title": "Minutes of the plenary session of 18 February 2026, Finnish parliament",
+     "url": "https://www.eduskunta.fi/pdf/PTK+9/2026+3+vp?lang=fi",
+     "verification": "search-snippet",
+     "says": "Parliament followed the committee and rejected the initiative KAA 2/2024, 144 to 18."
+    },
+    {
+     "title": "Finnish parliament voted against legalising cannabis, ERR",
+     "url": "https://www.err.ee/1609945175/soome-parlament-haaletas-kanepi-legaliseerimise-vastu",
+     "verification": "search-snippet",
+     "says": "Reports the vote against the initiative, with 18 in favour."
     }
    ],
    "confidence": "high"
@@ -4123,7 +4189,8 @@
    "grow": "Growing only for yourself falls under the same rule, up to 5 months.",
    "medicalNote": "Legal on prescription since 2017. Products reached pharmacies in 2024.",
    "notes": [
-    "Such a sentence does not appear in ordinary copies of the criminal record."
+    "Such a sentence does not appear in ordinary copies of the criminal record.",
+    "Since spring 2026 shops may not sell dried hemp flower to consumers, whatever its THC content. Some reports say that buying and using it is banned too."
    ],
    "law": "Law 4139/2013, article 29",
    "official": {
@@ -4149,6 +4216,18 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Greece",
      "verification": "full-text",
      "says": "Medical use legal since 2017, prescriptions available from 2024."
+    },
+    {
+     "title": "Greece bans retail sale of dried cannabis flowers, To Vima",
+     "url": "https://www.tovima.com/society/greece-bans-retail-sale-of-dried-cannabis-flowers/",
+     "verification": "search-snippet",
+     "says": "The medicines authority announced the ban on retail sale."
+    },
+    {
+     "title": "Greece bans cannabis flower products, Greek Reporter, May 2026",
+     "url": "https://greekreporter.com/2026/05/24/greece-bans-cannabis-flower-products-nationwide-retail-crackdown/",
+     "verification": "search-snippet",
+     "says": "Nationwide ban on flower products in shops."
     }
    ],
    "confidence": "high"
@@ -5190,7 +5269,7 @@
    "grow": "Forbidden. Growing for private use is a crime.",
    "medicalNote": "Patients can get cannabis with a licence or a doctor's prescription, mostly through the health funds since a reform in 2024.",
    "notes": [
-    "The rule does not cover minors, soldiers, police officers and soldiers who serve as prison guards.",
+    "The rule does not cover soldiers, police officers and soldiers who serve as prison guards. Minors were left out at first. According to one report they now get only a fine too.",
     "From 2019 to 2022 only the first two offences were settled with a fine. The government page still shows those older amounts of 1,000 and 2,000 shekels.",
     "We found no official statement on tourists. The United States warns its travellers of severe penalties for drugs in Israel."
    ],
@@ -5248,6 +5327,12 @@
      "url": "https://travel.state.gov/en/international-travel/travel-advisories/israel.html",
      "verification": "search-snippet",
      "says": "Warns of severe penalties for possession, use or trafficking of illegal drugs."
+    },
+    {
+     "title": "Cannabis rules for minors, Mako (Hebrew)",
+     "url": "https://www.mako.co.il/cannabis-news/Article-dc05a97d0095681026.htm",
+     "verification": "search-snippet",
+     "says": "Justice Minister Levin did not extend the exception, so the fine system also covers people under 18."
     }
    ],
    "confidence": "medium"
@@ -5680,17 +5765,17 @@
    "status": "fine",
    "medical": "illegal",
    "since": null,
-   "summary": "Illegal. After a 2022 change, possession for yourself is reported to bring up to 5 years in prison or a fine. Other recent reports still name 10 years.",
+   "summary": "Illegal. Since a change in 2022, having cannabis only for yourself brings up to 5 years in prison or a fine of up to 100,000 shillings.",
    "limit": null,
-   "fine": "Up to 100,000 shillings, according to one secondary source",
-   "jail": "Up to 5 years according to two sources. Others say 10 years",
+   "fine": "Up to 100,000 shillings, instead of prison",
+   "jail": "Up to 5 years if it was only for yourself",
    "jailMonths": 60,
    "supply": null,
    "deathPenalty": false,
    "grow": null,
    "medicalNote": "Medical use is not allowed.",
    "notes": [
-    "Sources disagree about the maximum. We could not read the changed article itself.",
+    "Some news reports still name 10 years. That was the maximum before the change of March 2022.",
     "In July 2026 the High Court refused an exemption for Rastafarians, but called for a national debate on cannabis policy.",
     "The person must convince the court that the cannabis was only for their own use."
    ],
@@ -5742,9 +5827,15 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "The table lists recreational and medical use as illegal."
+    },
+    {
+     "title": "Kenya denies Rastafarians the right to smoke weed, CTV News, 2026",
+     "url": "https://www.ctvnews.ca/world/article/kenya-denies-rastafarians-the-right-to-smoke-weed/",
+     "verification": "search-snippet",
+     "says": "One of several reports of July 2026 on the court case. The search summary says that one of them names 10 years under the law of 1994, but not which one."
     }
    ],
-   "confidence": "low"
+   "confidence": "medium"
   },
   {
    "id": "ki",
@@ -8959,7 +9050,8 @@
    "grow": "Growing is a crime, also for yourself: up to 3 months in prison or a fine.",
    "medicalNote": "Legal on prescription since 2018.",
    "notes": [
-    "Since October 2023 having more than ten days of supply can still count as own use if it is proven."
+    "Since October 2023 having more than ten days of supply can still count as own use if it is proven.",
+    "In 2026 the parliament of Madeira proposed to bring back fixed amounts. We found no final vote on it."
    ],
    "law": "Law 30/2000 and Law 55/2023",
    "official": {
@@ -8997,6 +9089,18 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Portugal",
      "verification": "full-text",
      "says": "Medical use legal since 2018. Growing at home is against the law."
+    },
+    {
+     "title": "Official journal of Madeira, 19 February 2026",
+     "url": "https://joram.madeira.gov.pt/joram/Iserie/Ano%20de%202026/ISerie-030-2026-02-19.pdf",
+     "verification": "search-snippet",
+     "says": "Proposal to change Decree-Law 15/93 and Law 30/2000, to restore objective criteria between use and trafficking."
+    },
+    {
+     "title": "Opinion of the Portuguese bar association",
+     "url": "https://portal.oa.pt/wp-content/uploads/oa-pareceres/b44da4c6948154e502af.pdf",
+     "verification": "search-snippet",
+     "says": "Opinion on bill 57/XVII, the proposal from Madeira."
     }
    ],
    "confidence": "high"
@@ -10562,7 +10666,7 @@
    "grow": "Forbidden without a licence. Foreign investors got the first permits to grow for export in August 2025.",
    "medicalNote": "Registered Ayurveda doctors can get cannabis to make traditional medicines.",
    "notes": [
-    "The law allows the death penalty for some other drugs. The source we used does not list cannabis among them.",
+    "The law allows the death penalty for some other drugs. Reports name heroin, cocaine, morphine, opium and methamphetamine, not cannabis.",
     "The penalties come from one secondary source. We could not read the penalty table in the law."
    ],
    "law": "Poisons, Opium and Dangerous Drugs Ordinance, amended by Act 41 of 2022",
@@ -10607,6 +10711,18 @@
      "url": "https://en.wikipedia.org/wiki/Capital_punishment_for_drug_trafficking",
      "verification": "full-text",
      "says": "Sri Lanka is listed among the countries with the death penalty for drug offences."
+    },
+    {
+     "title": "Death penalty for high seas drug crimes, Daily Mirror, 2026",
+     "url": "https://www.dailymirror.lk/breaking-news/Death-penalty-life-imprisonment-introduced-for-high-seas-drug-crimes/108-334990",
+     "verification": "search-snippet",
+     "says": "Names heroin, cocaine, morphine and opium."
+    },
+    {
+     "title": "Methamphetamine included in proposed drug law amendment, Sri Lanka Mirror",
+     "url": "https://srilankamirror.com/news/methamphetamine-included-in-proposed-drug-law-amendment/",
+     "verification": "search-snippet",
+     "says": "Section 54A names heroin, cocaine, morphine and opium, methamphetamine is added."
     }
    ],
    "confidence": "medium"
@@ -11162,15 +11278,15 @@
    "summary": "Not legal for fun any more. Since 26 June 2025 cannabis flower is sold only with a Thai medical prescription. Smoking in public and sale without a licence can bring prison or a fine.",
    "limit": "With a prescription: at most the amount for 30 days",
    "fine": "Up to 20,000 baht for breaking the rules on the controlled herb. Up to 25,000 baht for smoking in public",
-   "jail": "Up to 1 year for breaking the rules on the controlled herb. Up to 3 months for smoking in public. Whether simple possession is punished is disputed",
-   "jailMonths": 12,
+   "jail": "Up to 1 year for selling against the rules on the controlled herb. Up to 3 months for smoking in public. We found no official penalty for simple possession",
+   "jailMonths": null,
    "supply": "Sale without a licence or a prescription: up to 1 year in prison or 20,000 baht, or both. Online sale, vending machines and advertising are forbidden.",
    "deathPenalty": false,
    "grow": null,
    "medicalNote": "Allowed with a prescription from a Thai doctor or another approved practitioner, for at most 30 days.",
    "notes": [
     "The tourism authority says use for fun, possession or purchase without a prescription is illegal. Guides name up to 3 months or 25,000 baht, or up to 1 year or 20,000 baht, and we could not confirm either in the law.",
-    "Extracts with more than 0.2 percent THC are still narcotics, with heavier penalties. Taking cannabis out of the country can bring up to 10 years.",
+    "Extracts with more than 0.2 percent THC are still narcotics, with heavier penalties. Bringing cannabis into or out of the country can mean up to 10 years in prison, a fine of up to 500,000 baht, or both.",
     "The cabinet approved a stricter law for medical use only on 22 September 2026. It had not passed parliament."
    ],
    "law": "Notification of the Ministry of Public Health on controlled herbs (cannabis) 2025, under the Protection and Promotion of Traditional Thai Medicine Wisdom Act 1999",
@@ -11227,6 +11343,30 @@
      "url": "https://silklegal.com/thailands-cabinet-approves-a-medical-only-cannabis-control-bill/",
      "verification": "search-snippet",
      "says": "Approved on 22 September 2026. Users without permission would face fines only. Not law yet."
+    },
+    {
+     "title": "Alert of 8 July 2026, US embassy in Thailand",
+     "url": "https://th.usembassy.gov/alert-u-s-embassy-july-8-2026-thailand-customs-policy-update/",
+     "verification": "search-snippet",
+     "says": "From 17 June 2026 importing or exporting cannabis can bring up to 10 years, up to 500,000 baht, or both."
+    },
+    {
+     "title": "Cannabis mistake at the airport, Fox News",
+     "url": "https://www.foxnews.com/travel/cannabis-mistake-airport-could-bring-10-years-prison-15000-fine",
+     "verification": "search-snippet",
+     "says": "Same penalties, citing the embassy."
+    },
+    {
+     "title": "Cannabis buds remain prescription-only, The Nation Thailand",
+     "url": "https://www.nationthailand.com/news/general/40068540",
+     "verification": "search-snippet",
+     "says": "Illegal sale, processing or export: up to 1 year, up to 20,000 baht, or both."
+    },
+    {
+     "title": "Cannabis laws in Thailand, visit-thailand.org",
+     "url": "https://www.visit-thailand.org/health-and-safety/cannabis-laws-in-thailand",
+     "verification": "search-snippet",
+     "says": "Found no official statement with a penalty for a tourist who has flower without a prescription."
     }
    ],
    "confidence": "low"
