@@ -119,8 +119,8 @@
     line-height: 1.35;
     text-wrap: balance;
 
-    // No room for it next to the bud on small phones; screen readers still get it.
-    @media (max-width: 67.99rem) and (max-height: 46rem) {
+    // No room for it next to the bud on small phones and sideways tablets; screen readers still get it.
+    @media (max-width: 67.99rem) and (max-height: 46rem), (max-width: 67.99rem) and (orientation: landscape) {
       position: absolute;
       width: 1px;
       height: 1px;
