@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, useId, useMemo, useRef, useState } from 'react'
 import { type LibraryEntry, type Sort, SUBJECT_LABEL, SUBJECTS } from '@/lib/paperFilters'
-import { type PaperResult, RESULT_LABEL, RESULTS } from '@/lib/paperResult'
+import { isFaint, type PaperResult, RESULT_LABEL, RESULTS, verdictLabel } from '@/lib/paperResult'
 import { type Arrangement, arrangeBlooms, arrangeYears, FIELD, nextSpot, spotAt } from './bloom'
 import styles from './EvidenceField.module.scss'
-import ResultMark, { RESULT_SHAPE } from './ResultMark'
+import ResultMark, { FAINT_SHAPE, RESULT_SHAPE } from './ResultMark'
 import SubjectMark from './SubjectMark'
 
 interface Props {
@@ -137,12 +137,14 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
                 aria-label={`${entry.title}${entry.year ? `, ${entry.year}` : ''}. ${RESULT_LABEL[entry.result]}.`}
                 className={styles.mark}
                 data-off={!on || undefined}
+                data-result={entry.result}
+                data-given={entry.substance}
                 style={{
                   ...at(layout.spots.get(entry.id) ?? [0, 0], layout.scale * (on ? 1 : 0.28)),
                   transitionDelay: `${(index * 7) % 260}ms`,
                 }}
               >
-                {RESULT_SHAPE[entry.result]}
+                {(isFaint(entry) ? FAINT_SHAPE : RESULT_SHAPE)[entry.result]}
               </g>
             )
           })}
@@ -189,10 +191,10 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
             style={{ ...place(spot[0], spot[1]), '--shift': `${(-spot[0] / FIELD.width) * 100}%` } as CSSProperties}
           >
             <p>
-              <ResultMark result={shown.result} size={14} /> {RESULT_LABEL[shown.result]}
+              <ResultMark result={shown.result} faint={isFaint(shown)} size={14} /> {verdictLabel(shown)}
               {shown.year && `, ${shown.year}`}
             </p>
-            <p>{shown.finding}</p>
+            <p>{shown.line}</p>
             {picked?.tap && (
               // The pointer is down on the chart when the card appears, so the press must not blur it first.
               <Link href={`/research/${shown.id}`} tabIndex={-1} onPointerDown={(event) => event.preventDefault()}>
@@ -208,7 +210,7 @@ export default function EvidenceField({ entries, matching, sort, active, onPick,
 
 const SHORT: Record<PaperResult, string> = {
   safety: 'Safety',
-  null: 'No effect',
+  null: 'No clear effect',
   mixed: 'Mixed',
   effect: 'An effect',
   measured: 'Measured',

@@ -1,0 +1,29 @@
+@use '../../styles/tokens' as *;
+
+/* Each part of the history section has its own light. Limegreen stays the accent in all of them. */
+
+// The strain map: the earth at night.
+$ocean: #04150f;
+$land: #124e2d;
+
+@mixin night {
+  background: radial-gradient(90% 75% at 50% 62%, #0b3a2a 0%, #072519 45%, $ocean 100%) $ocean;
+  color: $mist;
+}
+
+// The family tree: a canopy lit from above, and roots that go into the dark earth ($leaf).
+$ember: #ff8a4f; // descendants: $pistil lifted so that it reads on $leaf
+
+/// Limegreen falling from the crown, with spots of sun that came through the leaves. Everything in it is at least as
+/// light as the edge of `stage`, so $leaf text can stand anywhere on it.
+@mixin canopy {
+  background:
+    radial-gradient(9rem 6rem at 88% 34%, rgba($glow, 0.55), transparent),
+    radial-gradient(14rem 8rem at 66% 52%, rgba($glow, 0.5), transparent),
+    radial-gradient(85% 95% at 58% -12%, #efffcf 0%, $glow 26%, #82ec4c 55%, $limegreen 100%) $limegreen;
+
+  // On phones the sun stands left, so that the glowing search button does not melt into it.
+  @media (width < $bp-md) {
+    background: radial-gradient(110% 75% at 0% 52%, #efffcf 0%, $glow 24%, #82ec4c 52%, $limegreen 100%) $limegreen;
+  }
+}

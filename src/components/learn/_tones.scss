@@ -15,8 +15,8 @@
     @include stage(55%, 60%, 90% 95%);
   }
 
-  &[data-tone='lemon'] {
-    background: radial-gradient(70% 80% at 65% 55%, #fdf3d0 0%, #f7d766 45%, #f2c31b 85%) #f2c31b;
+  &[data-tone='glow'] {
+    background: radial-gradient(70% 80% at 65% 55%, #{$trichome} 0%, #e2ffbd 45%, #{$glow} 90%) #{$glow};
   }
 
   &[data-tone='mist'] {

@@ -1,4 +1,5 @@
 import type { FindingTag, Subject } from './paperFilters'
+import type { Certainty, PaperOutcome } from './types'
 
 /**
  * What a paper reports, in one word. `effect` says only that something changed, which is not the same as a benefit:
@@ -11,16 +12,16 @@ export const RESULTS: PaperResult[] = ['safety', 'null', 'mixed', 'effect', 'mea
 
 export const RESULT_LABEL: Record<PaperResult, string> = {
   safety: 'Safety finding',
-  null: 'No effect found',
+  null: 'No clear effect',
   mixed: 'Mixed result',
   effect: 'Found an effect',
   measured: 'Measured or described',
 }
 
-/** For sentences: "3 papers on sleep found no effect". */
+/** For sentences: "3 papers on sleep found no clear effect". */
 export const RESULT_VERB: Record<PaperResult, [one: string, many: string]> = {
   safety: ['is about safety', 'are about safety'],
-  null: ['found no effect', 'found no effect'],
+  null: ['found no clear effect', 'found no clear effect'],
   mixed: ['had a mixed result', 'had mixed results'],
   effect: ['found an effect', 'found an effect'],
   measured: ['measures or describes', 'measure or describe'],
@@ -48,6 +49,8 @@ const READ_AS: Record<string, PaperResult> = {
   'alizadeh-2022-bcp-food-addiction': 'mixed',
   'spindle-2024-limonene-thc': 'mixed',
   'miller-2013-limonene-breast': 'mixed',
+  // Survival differed, tumour growth did not, and the trial was built to test safety.
+  'twelves-2021-nabiximols-glioblastoma': 'mixed',
   'donelli-2019-lavender-meta': 'mixed',
   // Better in one way, worse or unchanged in another.
   'do-vale-2002-myrcene': 'mixed',
@@ -92,64 +95,35 @@ export const READ_IDS = Object.keys(READ_AS)
 export interface Verdict {
   result: PaperResult
   about?: string
+  certainty?: Certainty
+  /** For one outcome: how many people it is about, null when unknown. */
+  participants?: number | null
 }
 
 /**
- * A paper has one verdict, and every page shows that one. Here are the only exceptions: big papers that answer several
- * questions, by topic page. Each names the outcome, and the page then shows the verdict on the whole paper as well.
+ * A paper has one verdict, and every page shows that one. The only exceptions are big papers that answer several
+ * questions. Their `outcomes` in the data name the topic page, the outcome, and how many people it is about.
  */
-const ON_TOPIC: Record<string, Record<string, Verdict>> = {
-  'wilson-2026-mental-health': {
-    sleep: { result: 'effect', about: 'insomnia, with low certainty' },
-    dependence: { result: 'mixed', about: 'addictions' },
-  },
-  'gilman-2022-card-trial': {
-    sleep: { result: 'effect', about: 'insomnia' },
-    pain: { result: 'null', about: 'pain' },
-    anxiety: { result: 'null', about: 'anxiety' },
-    depression: { result: 'null', about: 'depression' },
-  },
-  'petrilli-2022-potency': {
-    anxiety: { result: 'mixed', about: 'anxiety' },
-    depression: { result: 'mixed', about: 'depression' },
-  },
-  'gobbi-2019-adolescent': { anxiety: { result: 'null', about: 'a link with anxiety' } },
-  'solmi-2023-umbrella': {
-    epilepsy: { result: 'effect', about: 'certain epilepsies' },
-    driving: { result: 'safety', about: 'driving' },
-    pregnancy: { result: 'safety', about: 'pregnancy' },
-    psychosis: { result: 'safety', about: 'people prone to mental illness' },
-    teenagers: { result: 'safety', about: 'adolescence' },
-  },
-  'suraev-2026-thc-cbd-sleep': {
-    driving: { result: 'null', about: 'simulated driving the next day' },
-    memory: { result: 'null', about: 'thinking the next day' },
-  },
-  'wang-2021-chronic-pain': {
-    memory: { result: 'safety', about: 'thinking' },
-    nausea: { result: 'safety', about: 'vomiting' },
-  },
-  'shim-2019-bcp-hpylori': {
-    nausea: { result: 'mixed', about: 'nausea' },
-    pain: { result: 'mixed', about: 'stomach pain' },
-    inflammation: { result: 'mixed', about: 'one marker in the blood' },
-  },
-  'ricci-2022-geraniol-ibs': { inflammation: { result: 'null', about: 'markers in the blood' } },
-  'devinsky-2017-dravet': { 'other-medicines': { result: 'safety', about: 'side effects' } },
-  'cogan-2026-entourage-clinical': { 'other-medicines': { result: 'safety', about: 'CBD with THC' } },
-  'do-vale-2002-myrcene': {
-    sleep: { result: 'effect', about: 'sleep under a barbiturate' },
-    anxiety: { result: 'null', about: 'anxiety' },
-  },
+export function verdictOn(
+  { result, certainty, outcomes }: { result: PaperResult; certainty?: Certainty; outcomes?: PaperOutcome[] },
+  topic: string,
+): Verdict {
+  const own = outcomes?.find((outcome) => outcome.topic === topic)
+  return own ? { result: own.result, about: own.about, certainty: own.certainty, participants: own.participants } : { result, certainty }
 }
 
-/** The verdict of a paper on a topic page: its own, unless it is listed above with the outcome it is about. */
-export const verdictOn = ({ id, result }: { id: string; result: PaperResult }, topic: string): Verdict =>
-  ON_TOPIC[id]?.[topic] ?? { result }
+/** Low certainty must look faint wherever a result is drawn. */
+export const isFaint = ({ certainty }: { certainty?: Certainty }): boolean => certainty === 'low' || certainty === 'very-low'
 
-export const TOPIC_VERDICTS = Object.entries(ON_TOPIC).flatMap(([id, topics]) =>
-  Object.entries(topics).map(([topic, verdict]) => ({ id, topic, ...verdict })),
-)
+export const CERTAINTY_LABEL: Record<Certainty, string> = {
+  high: 'high certainty',
+  moderate: 'moderate certainty',
+  low: 'low certainty',
+  'very-low': 'very low certainty',
+}
 
-/** "Found an effect", or "Found an effect: insomnia" when the verdict is about one outcome. */
-export const verdictLabel = ({ result, about }: Verdict): string => (about ? `${RESULT_LABEL[result]}: ${about}` : RESULT_LABEL[result])
+/** "Found an effect", or "Found an effect: insomnia, low certainty" when it is about one outcome and hardly sure. */
+export const verdictLabel = (verdict: Verdict): string => {
+  const label = verdict.about ? `${RESULT_LABEL[verdict.result]}: ${verdict.about}` : RESULT_LABEL[verdict.result]
+  return verdict.certainty && isFaint(verdict) ? `${label}, ${CERTAINTY_LABEL[verdict.certainty]}` : label
+}

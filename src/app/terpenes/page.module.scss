@@ -4,30 +4,35 @@
   position: relative;
   display: grid;
   gap: 1.5rem;
-  padding: 7rem var(--gutter) 2.5rem;
+  // On phones the molecule stands above the words.
+  padding: calc(4.5rem + 54vw) var(--gutter) 2.5rem;
+
+  @include from($bp-md) {
+    padding-top: 7rem;
+  }
 
   h1 {
-    max-width: 9ch;
+    max-width: 8ch;
     margin: 0;
     font-size: clamp(3.4rem, 10.5vw, 10rem);
     line-height: 0.88;
+    text-wrap: wrap;
   }
 
   svg {
-    // Drawn in light on the lit stage, behind the words.
+    // Lit from within, beside the words.
     position: absolute;
-    top: 50%;
+    top: 5rem;
     right: 2%;
-    width: 47vw;
-    color: $trichome;
-    opacity: 0.45;
-    transform: translateY(-42%) rotate(9deg);
+    width: 58vw;
+    color: #7dff6b;
+    transform: rotate(9deg);
     pointer-events: none;
 
-    // Beside the words there is room for it alone, so it can shine.
-    @include from($bp-lg) {
+    @include from($bp-md) {
+      top: 50%;
       width: min(42vw, 44rem);
-      opacity: 0.95;
+      transform: translateY(-42%) rotate(9deg);
     }
   }
 
@@ -39,6 +44,11 @@
 
   p {
     max-width: 46ch;
+
+    @include from($bp-md) {
+      max-width: min(46ch, 48vw);
+    }
+
     margin: 0;
     font-size: 1.2rem;
     font-weight: 500;

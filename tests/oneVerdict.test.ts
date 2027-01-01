@@ -5,7 +5,7 @@ import GuidePicture from '@/components/learn/GuidePicture'
 import { findingsFor } from '@/components/terpenes/findings'
 import { papers, terpenes } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { TOPIC_VERDICTS, verdictOn } from '@/lib/paperResult'
+import { isFaint, verdictLabel, verdictOn } from '@/lib/paperResult'
 import { countResults } from '@/lib/paperSentence'
 import { TOPIC_PAGES } from '@/lib/topicPages'
 import { createElement } from 'react'
@@ -64,12 +64,31 @@ describe('one paper, one verdict', () => {
   })
 
   it('on topic pages: every exception is used, and differs from the paper or narrows it to one outcome', () => {
-    for (const { id, topic, result, about } of TOPIC_VERDICTS) {
+    for (const { id, topic, result, about } of library.flatMap(({ id, outcomes = [] }) => outcomes.map((outcome) => ({ id, ...outcome })))) {
       const page = TOPIC_PAGES.find(({ slug }) => slug === topic)
       expect([id, topic, [...(page?.people ?? []), ...(page?.lab ?? [])].some((study) => study.id === id)]).toEqual([id, topic, true])
       expect(about, `${id} on ${topic}`).toBeTruthy()
-      expect(verdictOn({ id, result: resultOfId.get(id)! }, topic).result).toBe(result)
+      expect(verdictOn(library.find((entry) => entry.id === id)!, topic).result).toBe(result)
     }
+  })
+})
+
+describe('certainty', () => {
+  const wilson = library.find(({ id }) => id === 'wilson-2026-mental-health')!
+  it('is said, and looks faint, where the authors are hardly sure', () => {
+    const sleep = verdictOn(wilson, 'sleep')
+    expect(isFaint(sleep)).toBe(true)
+    expect(verdictLabel(sleep)).toBe('Found an effect: insomnia, low certainty')
+    expect(verdictLabel(wilson)).toBe('No clear effect, low certainty')
+  })
+  it('never lends the people of a whole paper to one outcome', () => {
+    expect(verdictOn(wilson, 'sleep').participants).toBeNull()
+  })
+  it('takes the people of an outcome from the entry', () => {
+    const wrong = papers.flatMap(({ id, finding, limitations, outcomes = [] }) =>
+      outcomes.filter(({ participants }) => participants !== null && !`${finding} ${limitations}`.match(new RegExp(`\\b${participants}\\b`))).map(({ topic }) => `${id}: ${topic}`),
+    )
+    expect(wrong).toEqual([])
   })
 })
 

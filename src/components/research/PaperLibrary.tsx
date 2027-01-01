@@ -5,12 +5,15 @@ import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import {
   filtersToQuery,
+  groupByQuestion,
   groupEntries,
+  type EntryGroup,
   type LibraryEntry,
   matchesFilters,
   NO_FILTERS,
   type PaperFilters,
   parseFilters,
+  type Question,
   type Sort,
   SORT_LABEL,
   sortEntries,
@@ -21,10 +24,12 @@ import {
   TAG_LABEL,
   topicLabel,
 } from '@/lib/paperFilters'
-import { type PaperResult, RESULT_LABEL, RESULTS } from '@/lib/paperResult'
+import { isFaint, type PaperResult, RESULT_LABEL, RESULTS, verdictLabel } from '@/lib/paperResult'
 import { resultSentence } from '@/lib/paperSentence'
+import { type Substance, SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES } from '@/lib/paperSubstance'
+import { bloomRadius, seedAt } from './bloom'
 import EvidenceField from './EvidenceField'
-import ResultMark from './ResultMark'
+import ResultMark, { FAINT_SHAPE, RESULT_SHAPE } from './ResultMark'
 import SubjectMark from './SubjectMark'
 import styles from './PaperLibrary.module.scss'
 import { useCrossing } from './useCrossing'
@@ -42,22 +47,22 @@ interface Props {
   terpenes: Choice[]
   /** Stands under the sentence, for example how the papers were checked. */
   children: ReactNode
-  /** Ways in by question, above the papers until a filter is set. */
-  topics?: ReactNode
+  /** What the papers are filed under until a filter is set. */
+  questions: Question[]
 }
 
-/** Long groups start short. Every entry stays in the HTML, so search engines and no-script readers get all of it. */
-const FIRST = 8
+/** A filtered list this short opens all its groups at once. */
+const SHORT_LIST = 40
 
-const QUESTIONS: { sort: Sort; also?: Sort; label: string; rest?: string }[] = [
-  { sort: 'evidence', also: 'title', label: 'Who', rest: ' was studied' },
+const ORDERS: { sort: Sort; also?: Sort; label: string; rest?: string }[] = [
+  { sort: 'evidence', also: 'question', label: 'Who', rest: ' was studied' },
   { sort: 'found', label: 'What', rest: ' was found' },
   { sort: 'newest', also: 'oldest', label: 'When' },
 ]
 
 const KEY_LABEL: Record<PaperResult, string> = {
   safety: 'Safety',
-  null: 'No effect',
+  null: 'No clear effect',
   mixed: 'Mixed',
   effect: 'An effect',
   measured: 'Measured',
@@ -65,10 +70,29 @@ const KEY_LABEL: Record<PaperResult, string> = {
 
 const RESULT_NOTE: Record<PaperResult, string> = {
   safety: 'Harm, or a sign of it. These count as much as any good news.',
-  null: 'Someone looked for an effect and did not see one.',
+  null: 'Someone looked for an effect and did not clearly see one. Small studies can miss it.',
   mixed: 'Better on one measure and not on another, or studies that disagree.',
   effect: 'Something changed. In a dish or a mouse, that is not a benefit for people.',
   measured: 'These describe plants, products, smells or uptake. They test no effect.',
+}
+
+/** The papers of a group as a small flower head, one seed each. Violet: a terpene alone. */
+function Bloom({ entries }: { entries: LibraryEntry[] }) {
+  const size = bloomRadius(entries.length)
+  return (
+    <svg
+      viewBox={`${-size} ${-size} ${size * 2} ${size * 2}`}
+      style={{ width: `${Math.min(size * 0.55, 2.3)}em` }}
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      {entries.map((entry, index) => (
+        <g key={entry.id} data-result={entry.result} data-given={entry.substance} transform={`translate(${seedAt(index).join(' ')})`}>
+          {(isFaint(entry) ? FAINT_SHAPE : RESULT_SHAPE)[entry.result]}
+        </g>
+      ))}
+    </svg>
+  )
 }
 
 function Select({
@@ -101,11 +125,10 @@ function Select({
   )
 }
 
-export default function PaperLibrary({ entries, types, terpenes, children, topics }: Props) {
+export default function PaperLibrary({ entries, types, terpenes, children, questions }: Props) {
   const router = useRouter()
   const [query, setQuery] = useUrlQuery()
   const [open, setOpen] = useState(false)
-  const [expanded, setExpanded] = useState<string[]>([])
   const list = useRef<HTMLDivElement>(null)
   const filters = useMemo(() => parseFilters(new URLSearchParams(query)), [query])
 
@@ -124,6 +147,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
     }
   }
   const toggleSubject = (who: Subject) => update({ who: filters.who === who ? '' : who })
+  const toggleGiven = (given: Substance) => update({ given: filters.given === given ? '' : given })
   const toggleFound = (result: PaperResult) =>
     update({ found: filters.found.includes(result) ? filters.found.filter((item) => item !== result) : [...filters.found, result] })
 
@@ -152,9 +176,8 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
 
   const visible = useMemo(() => entries.filter((entry) => matchesFilters(entry, filters)), [entries, filters])
   const matching = useMemo(() => new Set(visible.map(({ id }) => id)), [visible])
-  const groups = groupEntries(sortEntries(visible, filters.sort), filters.sort)
   // The chart shows where in the library the reader is.
-  const here = useCrossing(list, 'li[data-paper]', `${query} ${expanded.length}`, 30)
+  const here = useCrossing(list, 'li[data-paper]', query, 30)
 
   const typeLabel = (id: string) => types.find((type) => type.id === id)?.label ?? id
   const terpeneLabel = (id: string) => terpenes.find((terpene) => terpene.id === id)?.label ?? id.replace(/-/g, ' ')
@@ -163,6 +186,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
   const active: { key: string; label: string; clear: Partial<PaperFilters> }[] = [
     ...(filters.q.trim() ? [{ key: 'q', label: `“${filters.q.trim()}”`, clear: { q: '' } }] : []),
     ...(filters.who ? [{ key: 'who', label: SUBJECT_LABEL[filters.who], clear: { who: '' as const } }] : []),
+    ...(filters.given ? [{ key: 'given', label: SUBSTANCE_LABEL[filters.given], clear: { given: '' as const } }] : []),
     ...(filters.type ? [{ key: 'type', label: typeLabel(filters.type), clear: { type: '' } }] : []),
     ...(filters.terpene ? [{ key: 'terpene', label: terpeneLabel(filters.terpene), clear: { terpene: '' } }] : []),
     ...(filters.topic ? [{ key: 'topic', label: topicLabel(filters.topic), clear: { topic: '' } }] : []),
@@ -173,13 +197,19 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
       clear: { found: filters.found.filter((item) => item !== result) },
     })),
   ]
+  const sorted = sortEntries(visible, filters.sort)
+  const byQuestion = filters.sort === 'question' && active.length === 0
+  const groups: (EntryGroup & { href?: string })[] = byQuestion ? groupByQuestion(sorted, questions) : groupEntries(sorted, filters.sort)
+  const allOpen = active.length > 0 && visible.length <= SHORT_LIST
   const inPanel = active.filter(({ key }) => ['type', 'terpene', 'topic', 'since'].includes(key)).length
 
   return (
     <div className={styles.library} data-filtered={active.length > 0 || undefined}>
       <div className={styles.desk}>
         <header className={styles.intro}>
-          <h1 data-length={sentence.length < 32 ? 'short' : sentence.length < 56 ? 'medium' : 'long'}>{sentence}</h1>
+          <h1 data-length={sentence.length < 32 ? 'short' : sentence.length < 56 ? 'medium' : 'long'}>
+            <span>{/^\d+/.test(sentence) && <mark>{parseInt(sentence, 10)}</mark>}{sentence.replace(/^\d+/, '')}</span>
+          </h1>
           <p className={styles.spoken} role="status">
             {sentence}
           </p>
@@ -251,8 +281,18 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
             />
           </div>
 
+          <fieldset className={styles.given}>
+            <legend className={styles.spoken}>What was tested</legend>
+            {SUBSTANCES.map((given) => (
+              <label key={given} title={SUBSTANCE_LABEL[given]}>
+                <input type="checkbox" name="given" value={given} checked={filters.given === given} onChange={() => toggleGiven(given)} />
+                <i data-given={given} aria-hidden="true" />
+                {SUBSTANCE_SHORT[given]}
+              </label>
+            ))}
+          </fieldset>
           <fieldset className={styles.results}>
-            <legend className={styles.spoken}>Show only these papers</legend>
+            <legend className={styles.spoken}>Who was studied and what was found</legend>
             <label>
               <input
                 type="checkbox"
@@ -286,7 +326,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
         <div className={styles.chart}>
           <fieldset className={styles.questions}>
             <legend className={styles.spoken}>Sort the papers by</legend>
-            {QUESTIONS.map(({ sort, also, label, rest }) => (
+            {ORDERS.map(({ sort, also, label, rest }) => (
               <label key={sort}>
                 <input
                   type="radio"
@@ -319,7 +359,6 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
       </div>
 
       <div className={styles.body} id="papers" ref={list}>
-        {active.length === 0 && topics}
         {active.length > 0 && (
           <ul className={styles.active} aria-label="Filters in use">
             {active.map(({ key, label, clear }) => (
@@ -355,62 +394,68 @@ export default function PaperLibrary({ entries, types, terpenes, children, topic
           </div>
         )}
 
-        {groups.map((group) => {
-          // A leftover of one or two papers is not worth a button.
-          const folded = groups.length > 1 && group.entries.length > FIRST + 2 && !expanded.includes(group.key)
-          return (
-            <section key={group.key} className={styles.group}>
-              <header>
-                <h2>
-                  {group.subject && <SubjectMark subject={group.subject} size={40} />}
-                  {group.result && <ResultMark result={group.result} size={34} />}
-                  {group.heading}
-                  <span>{group.entries.length}</span>
-                </h2>
-                {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
-                {group.result && <p>{RESULT_NOTE[group.result]}</p>}
-              </header>
+        <div id="topics" className={styles.groups}>
+          {visible.length > 0 && (
+            <p className={styles.legend}>
+              {byQuestion && 'What do we know about cannabis and sleep, pain or driving? Open a question to see its papers. '}
+              Each seed is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene or plant oil without cannabis.
+            </p>
+          )}
+          {groups.map((group, index) => (
+            <details key={`${group.key} ${query}`} className={styles.group} open={allOpen || index === 0}>
+              <summary>
+                <h2>{group.heading}</h2>
+                <Bloom entries={group.entries} />
+                <span className={styles.count}>
+                  {group.entries.length}
+                  <span className={styles.spoken}> {group.entries.length === 1 ? 'paper' : 'papers'}</span>
+                </span>
+              </summary>
+              {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
+              {group.result && <p>{RESULT_NOTE[group.result]}</p>}
+              {group.href && (
+                <Link className={styles.answer} href={group.href}>
+                  Read what we know about {group.heading.toLowerCase()}
+                </Link>
+              )}
               <ul>
-                {group.entries.map((entry, index) => (
-                  <li
-                    key={entry.id}
-                    id={entry.id}
-                    data-paper
-                    data-morph="field"
-                    hidden={folded && index >= FIRST}
-                    data-result={entry.result}
-                  >
-                    <span className={styles.shape}>
-                      <ResultMark result={entry.result} size={56} />
-                    </span>
-                    <p className={styles.meta}>
-                      <strong>{RESULT_LABEL[entry.result]}</strong>{' '}
-                      <span>
-                        {typeLabel(entry.level)}
-                        {entry.tags.includes('entourage') && `, ${TAG_LABEL.entourage.toLowerCase()}`}
-                      </span>
-                    </p>
-                    <p className={styles.finding}>{entry.finding}</p>
-                    {entry.limitations && (
-                      <p className={styles.limits}>
-                        <strong>Keep in mind:</strong> {entry.limitations}
-                      </p>
-                    )}
-                    <h3>
-                      <Link href={`/research/${entry.id}`}>{entry.title}</Link>{' '}
-                      <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
-                    </h3>
+                {group.entries.map((entry) => (
+                  <li key={entry.id} data-paper={entry.id} data-result={entry.result} data-given={entry.substance}>
+                    <details>
+                      <summary>
+                        <span className={styles.shape}>
+                          <ResultMark result={entry.result} faint={isFaint(entry)} size={24} />
+                          <span className={styles.spoken}>{RESULT_LABEL[entry.result]}. </span>
+                        </span>
+                        <span className={styles.line}>{entry.line}</span>
+                        <span className={styles.year}>{entry.year}</span>
+                      </summary>
+                      <div className={styles.full}>
+                        <p className={styles.meta}>
+                          <strong>{verdictLabel(entry)}</strong>{' '}
+                          <span>
+                            {typeLabel(entry.level)}. {SUBSTANCE_LABEL[entry.substance]}
+                            {entry.tags.includes('entourage') && `. ${TAG_LABEL.entourage}`}.
+                          </span>
+                        </p>
+                        {entry.line !== entry.finding && <p>{entry.finding}</p>}
+                        {entry.limitations && (
+                          <p>
+                            <strong>Keep in mind:</strong> {entry.limitations}
+                          </p>
+                        )}
+                        <h3>
+                          <Link href={`/research/${entry.id}`}>{entry.title}</Link>{' '}
+                          <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
+                        </h3>
+                      </div>
+                    </details>
                   </li>
                 ))}
               </ul>
-              {folded && (
-                <button type="button" className={styles.expand} onClick={() => setExpanded([...expanded, group.key])}>
-                  Show all {group.entries.length} papers
-                </button>
-              )}
-            </section>
-          )
-        })}
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   )

@@ -48,4 +48,9 @@ A profile needs at least four measured terpenes; fewer count as a ranking.
 - `terpenes.json`, each `evidence` entry: `mixture: true` (when people or animals got a mix, not the terpene alone), `outcome` - `effect` (the studied effect was seen) | `null` as text (tested and not found) |
   `mixed` (studies or measures disagree, or borderline) | `safety` (a harm or risk). `measured` (described, no effect tested). JSON `null` (no value) means nothing was tested, only that evidence is missing.
 - A paper's own verdict comes from `src/lib/paperResult.ts` alone. A claim whose `outcome` differs from it must say in `about` which outcome it means ("pain"). Tests check this.
+- `papers.json`: `plain` - required. The finding in everyday words, 200 characters at most, no number that the entry does not hold, no benefit the verdict does not carry. Lists and page openings show it, `finding` follows below.
+- `papers.json`: `certainty` - optional, `high` | `moderate` | `low` | `very-low`, only as the authors rated their main result. `low` and `very-low` are drawn faint everywhere.
+- `papers.json`: `outcomes[]` - optional, `{ topic, result, about, participants, certainty? }`, when a paper's verdict on one topic differs from its verdict as a whole.
+  `participants` counts the people of that outcome only; `null` when the paper does not say, and then a sheet is drawn instead of people.
+- Whether a paper tested cannabis, a terpene alone or both is listed in `src/lib/paperSubstance.ts`. A new paper counts as cannabis until it is added there.
 - `papers.json`: `checkNote` - optional. What we could and could not confirm, shown under "How we checked it". `limitations` are about the study itself.

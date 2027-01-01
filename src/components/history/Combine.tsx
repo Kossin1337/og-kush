@@ -9,6 +9,8 @@ import { BASIS_LABEL } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import Bloom from './Bloom'
 import styles from './Combine.module.scss'
+import Checked from './Checked'
+import type { Check } from './check'
 import { CONFIDENCE_LABEL } from './confidence'
 import type { SlimLineage, SlimNode, SlimProfile } from './slim'
 import { useStill } from './useStill'
@@ -23,6 +25,15 @@ interface Props {
 /** Shown when the picked strain has no pair of parents with blooms. Measured, like both its parents. */
 const EXAMPLE = 'gelato'
 const ROWS = 7
+
+/** The breeders' own notation: parent × parent → offspring. Drawn, because the display type has no arrow. */
+function Sign({ of }: { of: 'cross' | 'arrow' }) {
+  return (
+    <svg className={styles.sign} data-of={of} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={of === 'cross' ? 'M7 7l10 10M17 7L7 17' : 'M5 12h13M12.5 6.5L18 12l-5.5 5.5'} />
+    </svg>
+  )
+}
 
 export default function Combine({ lineage, selectedId, profiles, terpeneNames }: Props) {
   const still = useStill()
@@ -45,9 +56,9 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
   if (!child) return null
 
   const parents = parentsOf(lineage, childId)
-  const members: { node: SlimNode; note: string }[] = [
-    ...parents.map(({ node, edge }) => ({ node, note: CONFIDENCE_LABEL[edge.confidence] })),
-    { node: child, note: '' },
+  const members: { node: SlimNode; note: string; check: Check | null }[] = [
+    ...parents.map(({ node, edge }) => ({ node, note: CONFIDENCE_LABEL[edge.confidence], check: edge.check })),
+    { node: child, note: '', check: null },
   ]
   const unmeasured = members.filter(({ node }) => !profiles[node.id]).map(({ node }) => shortName(node.name))
   const share = (id: string, terpene: string) => profiles[id]?.shares.find((item) => item.id === terpene)?.share ?? null
@@ -80,17 +91,17 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
         ))}
       </div>
 
-      <div className={styles.sum} style={{ '--count': members.length, '--parts': rows.length > 0 ? 5 : 3 } as CSSProperties} aria-live="polite">
-        {members.map(({ node, note }, i) => {
+      <div className={styles.cross} style={{ '--count': members.length, '--parts': rows.length > 0 ? 5 : 3 } as CSSProperties} aria-live="polite">
+        {members.map(({ node, note, check }, i) => {
           const isChild = i === members.length - 1
           const profile = profiles[node.id]
           return (
               <article
                 key={`${childId}-${node.id}`}
                 data-child={isChild || undefined}
-                data-sign={isChild ? '=' : i > 0 ? '+' : undefined}
-                style={{ '--lead': terpeneColor(node.lead ?? '') } as CSSProperties}
+                                style={{ '--lead': terpeneColor(node.lead ?? '') } as CSSProperties}
               >
+                {i > 0 && <Sign of={isChild ? 'arrow' : 'cross'} />}
                 <motion.div
                   className={styles.art}
                   initial={still ? false : isChild ? { scale: 0.2, rotate: -50 } : { x: -40 }}
@@ -101,7 +112,10 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
                   <Bloom strain={node} width="full" />
                 </motion.div>
                 <h3>{node.lead ? <Link href={`/strains/${node.id}`}>{shortName(node.name)}</Link> : shortName(node.name)}</h3>
-                <p>{isChild ? 'The cross' : `Parent, ${note.toLowerCase()}`}</p>
+                <p>
+                  {isChild ? 'The cross' : `Parent, ${note.toLowerCase()}`}
+                  {!isChild && <Checked check={check} />}
+                </p>
                 {rows.length > 0 && profile && (
                   <>
                     <ul>
@@ -129,8 +143,8 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
 
       <div className={styles.notes}>
         <p>
-          <strong>This is not a sum.</strong> A cross does not add up the terpenes of its parents. Each plant makes its own mix
-          with its own <Link href="/research/booth-2017-terpene-synthases">terpene genes</Link>, and plants sold under one name can{' '}
+          <strong>Breeders write a cross with a ×.</strong> It does not mean that the terpenes of the parents add up. Each plant
+          makes its own mix with its own <Link href="/research/booth-2017-terpene-synthases">terpene genes</Link>, and plants sold under one name can{' '}
           <Link href="/research/booth-2020-terpene-variation">differ widely</Link>. The samples here were tested as these strains;
           they are not known to be the parent plants.
         </p>

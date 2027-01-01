@@ -46,7 +46,7 @@ describe('resultSentence', () => {
     expect(say({ sort: 'newest' })).toMatch(/^N of our \d+ papers studied people$/)
   })
   it('says what was asked for and what came out', () => {
-    expect(say({ topic: 'sleep', found: ['null'] })).toMatch(/^(N|No) papers? on sleep found no effect$/)
+    expect(say({ topic: 'sleep', found: ['null'] })).toMatch(/^(N|No) papers? on sleep found no clear effect$/)
     expect(say({ q: 'rats' })).toBe('N papers mention “rats”')
     expect(say({ q: 'rats', found: ['safety'] })).toBe('N papers with “rats” are about safety')
     expect(say({ terpene: 'limonene', who: 'animals' })).toBe('N papers on limonene in animals')
@@ -58,7 +58,7 @@ describe('resultSentence', () => {
     const filters = { ...NO_FILTERS, terpene: 'camphene', who: 'people' as const }
     expect(resultSentence([entry('chua-2013-terpene-stones')], filters)).toBe('1 paper on camphene in people')
     expect(resultSentence([entry('chua-2013-terpene-stones')], { ...filters, who: '', found: ['safety', 'null'] })).toBe(
-      '1 paper on camphene is about safety or found no effect',
+      '1 paper on camphene is about safety or found no clear effect',
     )
   })
 })

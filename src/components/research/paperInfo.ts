@@ -77,13 +77,24 @@ export interface Mention {
   paperId?: string
 }
 
-/** Finds "Finlay 2020" style mentions. Names shared by two papers are left as plain text. */
-export function splitMentions(text: string, papers: Paper[], ownId?: string): Mention[] {
+const NAMES = new WeakMap<Paper[], Map<string, string | null>>()
+
+/** Paper ids by short name, null when two papers share it. Built once per list, because every pair of papers asks. */
+function namesOf(papers: Paper[]): Map<string, string | null> {
+  const known = NAMES.get(papers)
+  if (known) return known
   const byName = new Map<string, string | null>()
   for (const paper of papers) {
     const key = shortCite(paper)
     byName.set(key, byName.has(key) ? null : paper.id)
   }
+  NAMES.set(papers, byName)
+  return byName
+}
+
+/** Finds "Finlay 2020" style mentions. Names shared by two papers are left as plain text. */
+export function splitMentions(text: string, papers: Paper[], ownId?: string): Mention[] {
+  const byName = namesOf(papers)
   const parts: Mention[] = []
   let end = 0
   for (const match of text.matchAll(/\p{Lu}[\p{L}'’-]+ \d{4}\b/gu)) {

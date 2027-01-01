@@ -1,4 +1,5 @@
 import type { PaperResult } from '@/lib/paperResult'
+import type { Substance } from '@/lib/paperSubstance'
 import { bloomRadius } from '../bloom'
 
 /**
@@ -15,7 +16,15 @@ export interface Study {
   count: number
   /** Each mark is a study, not a person. */
   sheets: boolean
+  side: Side
+  /** Low certainty: the seeds are drawn faint. */
+  faint: boolean
 }
+
+/** What people were given. Terpenes tested with cannabinoids stand with cannabis, a terpene or plant oil alone stands apart. */
+export type Side = 'cannabis' | 'terpene'
+export const SIDES: Side[] = ['cannabis', 'terpene']
+export const sideOf = (substance: Substance): Side => (substance === 'terpene' ? 'terpene' : 'cannabis')
 
 export interface Circle {
   x: number
@@ -23,8 +32,9 @@ export interface Circle {
   r: number
 }
 export type Head = Study & Circle
-/** Studies with the same verdict. Their name stands below them. */
+/** Studies with the same verdict on the same side. Their name stands below them. */
 export interface Group {
+  side: Side
   result: PaperResult
   count: number
   x: number
@@ -43,10 +53,14 @@ export interface World {
 /** What one reads first: what was looked for and not found, then doubts, then effects, then harm. */
 export const ORDER: PaperResult[] = ['null', 'mixed', 'effect', 'measured', 'safety']
 
-/** The order in which the studies are told: by verdict, the largest first. */
-export const inOrder = <T extends Pick<Study, 'result' | 'count' | 'sheets'>>(studies: T[]): T[] =>
+/** The order in which the studies are told: cannabis first, then by verdict, the largest first. */
+export const inOrder = <T extends Pick<Study, 'side' | 'result' | 'count' | 'sheets'>>(studies: T[]): T[] =>
   [...studies].sort(
-    (a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result) || Number(a.sheets) - Number(b.sheets) || b.count - a.count,
+    (a, b) =>
+      SIDES.indexOf(a.side) - SIDES.indexOf(b.side) ||
+      ORDER.indexOf(a.result) - ORDER.indexOf(b.result) ||
+      Number(a.sheets) - Number(b.sheets) ||
+      b.count - a.count,
   )
 
 type Cluster = Circle[]
@@ -86,7 +100,7 @@ export function pack(clusters: Cluster[], gap: number): { x: number; y: number }
   return moves
 }
 
-const boxOf = (circles: Circle[]) => ({
+export const boxOf = (circles: Circle[]) => ({
   left: Math.min(...circles.map(({ x, r }) => x - r)),
   top: Math.min(...circles.map(({ y, r }) => y - r)),
   right: Math.max(...circles.map(({ x, r }) => x + r)),
@@ -96,32 +110,55 @@ const boxOf = (circles: Circle[]) => ({
 export function buildWorld(studies: Study[]): World {
   const radius = ({ count, sheets }: Study) => bloomRadius(count) * (sheets ? SHEET : 1)
   const largest = Math.max(...studies.map(radius))
-  const clusters = ORDER.map((result) => studies.filter((study) => study.result === result))
-    .filter((members) => members.length > 0)
-    .map((members) => {
-      const moves = pack(
-        members.map((member) => [{ x: 0, y: 0, r: radius(member) }]),
-        largest * 0.05,
-      )
-      const heads: Head[] = members.map((member, index) => ({ ...member, ...moves[index]!, r: radius(member) }))
-      const box = boxOf(heads)
-      const x = (box.left + box.right) / 2
-      const y = (box.top + box.bottom) / 2
-      return heads.map((head) => ({ ...head, x: head.x - x, y: head.y - y }))
-    })
-  const moves = pack(clusters, largest * 0.3)
-  const placed = clusters.map((heads, index) =>
-    heads.map((head) => ({ ...head, x: head.x + moves[index]!.x, y: head.y + moves[index]!.y })),
-  )
+  const sides = SIDES.map((side) => {
+    const clusters = ORDER.map((result) => studies.filter((study) => study.side === side && study.result === result))
+      .filter((members) => members.length > 0)
+      .map((members) => {
+        const moves = pack(
+          members.map((member) => [{ x: 0, y: 0, r: radius(member) }]),
+          largest * 0.05,
+        )
+        return centred(members.map((member, index): Head => ({ ...member, ...moves[index]!, r: radius(member) })))
+      })
+    return moved(clusters, pack(clusters, largest * 0.3))
+  }).filter((clusters) => clusters.length > 0)
+  // The two sides never mix: a wide gap lies between them, so no one reads a plant oil as cannabis.
+  const placed = moved(sides, beside(sides, largest * 0.9)).flat()
   const heads = placed.flat()
   return {
     heads,
     groups: placed.map((members) => {
       const box = boxOf(members)
-      return { result: members[0]!.result, count: members.length, x: (box.left + box.right) / 2, ...box }
+      const { side, result } = members[0]!
+      return { side, result, count: members.length, x: (box.left + box.right) / 2, ...box }
     }),
     box: boxOf(heads),
   }
+}
+
+const centred = (heads: Head[]): Head[] => {
+  const box = boxOf(heads)
+  return shift(heads, { x: -(box.left + box.right) / 2, y: -(box.top + box.bottom) / 2 })
+}
+const shift = (heads: Head[], by: { x: number; y: number }) => heads.map((head) => ({ ...head, x: head.x + by.x, y: head.y + by.y }))
+
+type Nested = Head[] | Nested[]
+/** Moves each part, however deep its heads lie. */
+function moved<T extends Nested>(parts: T[], moves: { x: number; y: number }[]): T[] {
+  const move = (part: Nested, by: { x: number; y: number }): Nested =>
+    part.map((item) => (Array.isArray(item) ? move(item, by) : { ...item, x: item.x + by.x, y: item.y + by.y })) as Nested
+  return parts.map((part, index) => move(part, moves[index]!) as T)
+}
+
+/** The second side stands below the first, so the picture fits a tall window and words can stand next to it. */
+function beside(sides: Head[][][], gap: number): { x: number; y: number }[] {
+  const boxes = sides.map((side) => boxOf(side.flat()))
+  let y = 0
+  return boxes.map((box) => {
+    const move = { x: -(box.left + box.right) / 2, y: y - box.top }
+    y += box.bottom - box.top + gap
+    return move
+  })
 }
 
 /** Where the camera is: the middle of the picture, and how many seeds fit across its shorter side. */

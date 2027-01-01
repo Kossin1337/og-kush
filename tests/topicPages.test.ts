@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { papers } from '@/lib/data'
+import { LOOK } from '@/components/research/about/look'
 import { subjectOf } from '@/lib/paperFilters'
+import { substanceOf } from '@/lib/paperSubstance'
 import { ADDED_UP, isCited, TOOK_PART, TOPIC_PAGES } from '@/lib/topicPages'
 
 const known = new Map(papers.map((paper) => [paper.id, paper]))
@@ -71,6 +73,22 @@ const LEFT_OUT: Record<string, string> = {
   'lavigne-2021-cannabimimetic': 'the entry does not give pain on its own',
   'andre-2024-entourage-review': 'about the entourage effect, the entry gives no result on pain',
 }
+
+describe('cannabis and terpenes apart', () => {
+  it('has a look for every topic', () => {
+    expect(Object.keys(LOOK).sort()).toEqual(TOPIC_PAGES.map(({ slug }) => slug).sort())
+  })
+  it('says in the answer itself when it leans on a terpene alone', () => {
+    const silent = TOPIC_PAGES.flatMap(({ slug, answer }) =>
+      answer
+        .filter(isCited)
+        .filter(({ cites }) => cites.every((id) => substanceOf({ id }) === 'terpene'))
+        .filter(({ text }) => !/terpene|eucalyptol|lavender|oil/i.test(text))
+        .map(({ text }) => `${slug}: ${text}`),
+    )
+    expect(silent).toEqual([])
+  })
+})
 
 it('leaves out no paper that the library files under the same topic', () => {
   const missing = TOPIC_PAGES.flatMap(({ slug, people, lab }) =>

@@ -6,11 +6,13 @@ interface Props {
   onAll: () => void
   /** Under the drawing instead of on top of it. */
   below?: boolean
+  /** In the right corner of large screens instead of the left. */
+  right?: boolean
 }
 
-export default function ZoomButtons({ all, onZoom, onAll, below }: Props) {
+export default function ZoomButtons({ all, onZoom, onAll, below, right }: Props) {
   return (
-    <div className={below ? styles.below : styles.over}>
+    <div className={below ? styles.below : styles.over} data-right={right || undefined}>
       <button type="button" aria-label="Zoom in" onClick={() => onZoom(1.8)}>
         +
       </button>

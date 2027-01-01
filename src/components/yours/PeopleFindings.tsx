@@ -13,7 +13,7 @@ interface PeopleFindingsProps {
 const REACH = {
   alone: 'At least one study gave people this terpene by itself.',
   mixture: 'People only ever got it inside a mix, such as an oil.',
-  none: 'We hold no study of it in people.',
+  none: 'Our library holds no study of it in people.',
 }
 
 /** The way from each terpene to what studies in people found. Chemistry stays here, findings stay there. */

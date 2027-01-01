@@ -22,9 +22,6 @@ export default function GalaxyPage() {
   const { strains, regions } = galaxy
   return (
     <>
-      <noscript>
-        <style>{PLAIN}</style>
-      </noscript>
       <GalaxyView galaxy={galaxy}>
         <section className={styles.list} aria-labelledby="galaxy-all">
           <h2 id="galaxy-all">All strains by leading terpene</h2>
@@ -75,6 +72,9 @@ export default function GalaxyPage() {
           ))}
         </section>
       </GalaxyView>
+      <noscript>
+        <style>{PLAIN}</style>
+      </noscript>
     </>
   )
 }

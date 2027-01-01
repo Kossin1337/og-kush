@@ -1,5 +1,6 @@
 @use '../../styles/tokens' as *;
 
+/* A page with a light of its own sets --pill and its partners. */
 .nav {
   ul {
     display: flex;
@@ -16,19 +17,20 @@
     min-height: 2.75rem;
     padding: 0 clamp(0.8rem, 3.6vw, 1.15rem);
     border-radius: 99rem;
-    background: $glow;
-    color: $leaf;
+    background: var(--pill, #{$glow});
+    color: var(--pill-ink, #{$leaf});
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
 
     &:hover {
-      background: $trichome;
+      background: var(--pill-hover, #{$trichome});
+      color: var(--pill-hover-ink, #{$leaf});
     }
 
     &[aria-current] {
-      background: $leaf;
-      color: $trichome;
+      background: var(--pill-on, #{$leaf});
+      color: var(--pill-on-ink, #{$trichome});
     }
   }
 }

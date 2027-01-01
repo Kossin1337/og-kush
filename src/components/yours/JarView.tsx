@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { UNKNOWN_PINENE } from '@/lib/strainTerpenes'
 import type { Paper } from '@/lib/types'
 import Amounts from './Amounts'
 import Bloom from './Bloom'
@@ -14,7 +15,7 @@ import {
   type Jar,
   type LabStrain,
   nearest,
-  sharesOf,
+  profileOf,
   toAmount,
   type Unit,
   writeJar,
@@ -24,6 +25,7 @@ import Keep from './Keep'
 import LabelDoubt from './LabelDoubt'
 import NearStrains from './NearStrains'
 import PeopleFindings from './PeopleFindings'
+import { UNLISTED, UNLISTED_NAME } from './profile'
 import styles from './JarView.module.scss'
 
 export interface JarViewProps {
@@ -45,11 +47,12 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
   const [stage, setStage] = useState<BloomStage | null | undefined>(undefined)
   const whole = useRef(true)
 
-  const shares = useMemo(() => sharesOf(jar), [jar])
+  const shares = useMemo(() => profileOf(jar), [jar])
   const near = useMemo(() => nearest(jar, strains), [jar, strains])
   const query = writeJar(jar)
   const nameOf = useCallback(
-    (id: string) => terpenes.find((terpene) => terpene.id === id)?.name ?? 'Pinene (type not stated)',
+    (id: string) =>
+      terpenes.find((terpene) => terpene.id === id)?.name ?? (id === UNLISTED ? UNLISTED_NAME : UNKNOWN_PINENE),
     [terpenes],
   )
 
@@ -116,7 +119,7 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
         ...strain.zero.map((terpene) => [terpene, 0]),
       ]),
     }
-    change({ amounts: inUnit(percent, jar.unit).amounts }, true)
+    change({ amounts: inUnit(percent, jar.unit).amounts, total: null }, true)
   }
 
   const entered = Object.keys(jar.amounts).length
@@ -148,7 +151,8 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
           onName={(name) => change({ name: cleanName(name) })}
           onUnit={(unit: Unit) => setJar((current) => inUnit(current, unit))}
           onAmount={setAmount}
-          onReplace={(amounts, unit) => change({ amounts, unit: unit ?? jar.unit }, true)}
+          onTotal={(total) => change({ total })}
+          onReplace={(amounts, unit, total) => change({ amounts, unit: unit ?? jar.unit, total }, true)}
           onStart={startFrom}
           onFocus={setFocus}
         />
@@ -156,7 +160,13 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
 
       {shares.length > 0 && (
         <>
-          <NearStrains near={near} entered={entered} total={strains.length} nameOf={nameOf} />
+          <NearStrains
+            near={near}
+            listed={shares.find(({ id }) => id === UNLISTED) ? 1 - shares.at(-1)!.share : 1}
+            entered={entered}
+            total={strains.length}
+            nameOf={nameOf}
+          />
           {near.length > 0 && <JarMap near={near} map={map} picture={picture} name={jar.name.trim()} />}
           <PeopleFindings shares={shares} terpenes={terpenes} nameOf={nameOf} />
         </>

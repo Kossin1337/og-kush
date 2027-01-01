@@ -20,6 +20,19 @@ export interface Source {
   verification: Verification
 }
 
+export type Certainty = 'high' | 'moderate' | 'low' | 'very-low'
+
+export interface PaperOutcome {
+  /** Slug of the topic page. */
+  topic: string
+  result: 'safety' | 'null' | 'mixed' | 'effect' | 'measured'
+  /** The outcome in a few words: "insomnia". */
+  about: string
+  /** People in this outcome alone, null when our sources do not say. */
+  participants: number | null
+  certainty?: Certainty
+}
+
 export interface Paper {
   id: string
   title: string
@@ -35,6 +48,12 @@ export interface Paper {
   /** Reviews only: who the collected studies were about. Null when the source does not make it clear. */
   reviewCovers?: 'people' | 'mixed' | 'animals-and-cells' | null
   finding: string
+  /** The finding in everyday words, where `finding` needs technical ones. Says nothing that `finding` does not. */
+  plain?: string
+  /** How sure the authors are of their main result, where they rate it. */
+  certainty?: Certainty
+  /** Papers that answer several questions: the verdict on one of them, for that topic's page. */
+  outcomes?: PaperOutcome[]
   limitations: string | null
   /** What we could and could not confirm. About our reading, where `limitations` are about the study. */
   checkNote?: string

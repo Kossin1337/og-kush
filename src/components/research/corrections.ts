@@ -14,6 +14,28 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'Cannabinoids and sleeplessness',
+    before: 'Drew all 2,477 people of a large review as if they had taken part in its tests of insomnia.',
+    after: 'The review does not say how many did, and its authors have little certainty in the result. We draw one faint sheet.',
+    paperIds: ['wilson-2026-mental-health'],
+    link: { href: '/research/about/sleep', label: 'What we know about sleep' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'Myrcene and speed control',
+    before: 'The entry for this paper said that myrcene worsened speed control in a driving simulator, and did not say how weak that result is.',
+    after: 'The result for speed is borderline. Errors when dividing attention were the clearer finding.',
+    paperIds: ['johnson-2023-myrcene-driving'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Pinene and sleep in mice',
+    before: 'Said that alpha-pinene helped mice sleep longer without dreaming.',
+    after: 'They fell asleep sooner and got more non-REM sleep.',
+    paperIds: ['yang-2016-pinene-sleep'],
+  },
+  {
+    date: '2027-01-01',
     what: 'Limonene and THC in the blood',
     before: 'Said that limonene did not change how much THC reached the blood, as the abstract does.',
     after: 'The results section reports more THC in the blood with 15 mg of limonene. We now state both.',

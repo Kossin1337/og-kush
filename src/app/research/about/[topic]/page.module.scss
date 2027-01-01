@@ -1,8 +1,147 @@
 @use '../../../../styles/tokens' as *;
 
-$safety-on-dark: #ff8a4f;
-
+/*
+ * Each topic has its own two grounds: `--day` for the opening and the gaps, `--deep` for the studies. Cannabis seeds are
+ * light or lime, seeds of a terpene alone are violet, harm is orange, on every ground.
+ */
 .page {
+  --day: linear-gradient(115deg, #{$trichome} 30%, #{$mist});
+  --day-ink: #{$leaf};
+  --day-cite: #{$glow};
+  --deep: #{$leaf};
+  --deep-ink: #{$trichome};
+  --deep-head: #{$limegreen};
+  --seed-above: #{$leaf};
+  --seed-aboveTerpene: #7a4be0;
+  --seed-plain: #{$trichome};
+  --seed-effect: #5ae64f;
+  --seed-terpene: #b99cff;
+  --seed-safety: #ff8a4f;
+
+  &[data-night] {
+    --day-ink: #{$trichome};
+    --seed-above: #{$trichome};
+    --seed-aboveTerpene: #b99cff;
+  }
+
+  // Moonlight.
+  &[data-topic='sleep'] {
+    --day: radial-gradient(58% 72% at 76% 34%, #2b7f80, #0d3f44 52%, #06262c) #06262c;
+    --deep: #06262c;
+    --deep-head: #8fe3d6;
+  }
+
+  // Embers, nearly out.
+  &[data-topic='pain'] {
+    --day: radial-gradient(55% 68% at 76% 52%, #a63a10, #5c1b05 58%, #2c0c02) #2c0c02;
+    --deep: #2c0c02;
+    --deep-head: #ffb48a;
+  }
+
+  // Too bright.
+  &[data-topic='anxiety'] {
+    --day: radial-gradient(46% 60% at 74% 44%, #fffce0, #f4ff8f 70%, #e2f45c) #f4ff8f;
+    --day-cite: #{$trichome};
+    --deep: #1d2a04;
+    --deep-head: #e9ff6b;
+  }
+
+  &[data-topic='depression'] {
+    --day: #2a1c4a;
+    --day-cite: #cfc2ec;
+    --deep: #2a1c4a;
+    --deep-head: #cfc2ec;
+  }
+
+  &[data-topic='nausea'] {
+    --day: linear-gradient(200deg, #cfe39a, #a9c75f) #b8d279;
+    --day-cite: #eef7d2;
+    --seed-aboveTerpene: #5a2bc4;
+    --deep: #1a2407;
+    --deep-head: #c6e37a;
+  }
+
+  // The one topic with a medicine that works: the lamp is on.
+  &[data-topic='epilepsy'] {
+    --day: radial-gradient(62% 78% at 74% 46%, #{$glow} 0%, #82ec4c 30%, #{$limegreen} 62%, #1fae2e 118%) #{$limegreen};
+  }
+
+  // Paper that fades.
+  &[data-topic='memory'] {
+    --day: linear-gradient(75deg, #b9dccb, #e4f2e6 48%, #{$trichome} 78%) #{$trichome};
+    --deep: #0b2c27;
+    --deep-head: #a7e5cd;
+  }
+
+  // Headlights on a wet road.
+  &[data-topic='driving'] {
+    --day: radial-gradient(26% 46% at 14% 62%, #f7ffb04d, transparent), radial-gradient(26% 46% at 40% 62%, #f7ffb04d, transparent),
+      linear-gradient(#0b1a1f, #17333a) #0b1a1f;
+    --deep: #0b1a1f;
+    --deep-head: #eaff9e;
+  }
+
+  &[data-topic='pregnancy'] {
+    --day: #fdf1e7;
+    --day-ink: #4d1804;
+    --seed-above: #4d1804;
+    --day-cite: #fbd9c4;
+    --deep: #fdf1e7;
+    --deep-ink: #4d1804;
+    --deep-head: #4d1804;
+    --seed-plain: #4d1804;
+    --seed-effect: #1d7a2b;
+    --seed-safety: #c4410f;
+  }
+
+  &[data-topic='psychosis'] {
+    --day: radial-gradient(44% 60% at 76% 50%, #1e8a3c, #0b4a20 60%, #042611) #042611;
+    --deep: #042611;
+  }
+
+  &[data-topic='dependence'] {
+    --day: linear-gradient(160deg, #8fd3c6, #c9ece2 70%) #b5e3d8;
+    --day-cite: #{$trichome};
+    --deep: #06302f;
+    --deep-head: #8fe3d6;
+  }
+
+  &[data-topic='teenagers'] {
+    --day: linear-gradient(20deg, #a8f04a, #e4ff7a) #c8f862;
+    --day-cite: #{$trichome};
+    --deep: #15300a;
+    --deep-head: #{$glow};
+  }
+
+  &[data-topic='inflammation'] {
+    --day: radial-gradient(52% 66% at 26% 48%, #ffd6a3, #ff9b63 58%, #ee7440) #ff9b63;
+    --day-ink: #2f0c02;
+    --day-cite: #ffe6d0;
+    --seed-above: #2f0c02;
+    --seed-aboveTerpene: #5a2bc4;
+    --deep: #301005;
+    --deep-head: #ffb48a;
+  }
+
+  &[data-topic='cancer'] {
+    --day: #{$trichome};
+    --day-cite: #{$mist};
+    --deep: #{$trichome};
+    --deep-ink: #{$leaf};
+    --deep-head: #{$leaf};
+    --seed-plain: #{$leaf};
+    --seed-effect: #1d7a2b;
+    --seed-terpene: #7a4be0;
+    --seed-safety: #c4410f;
+  }
+
+  &[data-topic='other-medicines'] {
+    --day: linear-gradient(250deg, #d5f2ea, #{$trichome} 75%) #{$trichome};
+    --day-cite: #c4ecdf;
+    --deep: #083330;
+    --deep-head: #a7e5cd;
+  }
+
   overflow-wrap: break-word;
 
   // Ends of sections, so each ground gets its room.
@@ -29,7 +168,7 @@ $safety-on-dark: #ff8a4f;
   span {
     display: block;
     margin-top: 0.08em;
-    font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1) * 1.95), 13rem);
+    font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1.4) * 1.95), 13rem);
     letter-spacing: -0.045em;
     line-height: 0.92;
   }
@@ -38,7 +177,7 @@ $safety-on-dark: #ff8a4f;
 .answer {
   display: grid;
   gap: 0.9rem;
-  --cite: #{$glow};
+  --cite: var(--day-cite);
 
   p {
     max-width: 30em;
@@ -50,11 +189,77 @@ $safety-on-dark: #ff8a4f;
   }
 }
 
-/* People, on dark */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    // The seed to look for in the picture.
+    &::before {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--seed-above);
+      content: '';
+    }
+
+    &[data-side='terpene']::before {
+      background: var(--seed-aboveTerpene);
+    }
+  }
+}
+
+/* A swinging page is as wide as the window, its words are not. */
+@include from($bp-lg) {
+  .page[data-arrange='swing'] .people [data-step] {
+    width: 42%;
+
+    &[data-turn] {
+      margin-left: 58%;
+    }
+  }
+}
+
+/* A quiet page is read, not flown over. */
+.page[data-arrange='quiet'] {
+  .study,
+  .intro {
+    min-height: 0;
+    padding: clamp(1.75rem, 3.5vw, 3rem) 0;
+  }
+
+  .study h3 {
+    font-size: clamp(1.9rem, 3vw, 2.75rem);
+  }
+
+  .finding {
+    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+  }
+
+  .people {
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  h1 span {
+    font-size: clamp(2.2rem, calc(100cqi / (var(--longest) + 1.4) * 1.95), 9rem);
+  }
+}
+
+/* People, on the deep ground */
 
 .people {
   :focus-visible {
-    outline-color: $limegreen;
+    outline-color: var(--deep-head);
   }
 }
 
@@ -72,7 +277,7 @@ $safety-on-dark: #ff8a4f;
 
   h2 {
     margin-bottom: 1.5rem;
-    color: $limegreen;
+    color: var(--deep-head);
   }
 
   > p {
@@ -106,14 +311,29 @@ $safety-on-dark: #ff8a4f;
   }
 }
 
+.page .people .side[data-side='terpene'] {
+  --seed-effect: var(--seed-terpene);
+
+  h2,
+  .tally h3,
+  .verdict {
+    color: var(--seed-terpene);
+  }
+}
+
 .page .people .verdict[data-result='effect'],
 .tally li[data-result='effect'] svg {
-  color: $limegreen;
+  color: var(--seed-effect);
 }
 
 .page .people .verdict[data-result='safety'],
 .tally li[data-result='safety'] svg {
-  color: $safety-on-dark;
+  color: var(--seed-safety);
+}
+
+.page .given {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
 }
 
 .page .finding {
@@ -142,17 +362,61 @@ $safety-on-dark: #ff8a4f;
   }
 
   span {
-    flex: 1 1 16rem;
     line-height: 1.4;
+  }
+
+  details {
+    flex: 1 1 100%;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 0.3em;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  details p {
+    max-width: 34em;
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
   }
 }
 
 .tally {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0 0 1.75rem;
-  padding: 0;
-  list-style: none;
+  margin-bottom: 1.75rem;
+
+  &[data-side='terpene'] {
+    --seed-effect: var(--seed-terpene);
+
+    h3,
+    li svg {
+      color: var(--seed-terpene);
+    }
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+    letter-spacing: -0.015em;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   li {
     display: flex;
@@ -185,6 +449,21 @@ $safety-on-dark: #ff8a4f;
     max-width: 14em;
   }
 
+  section + section {
+    margin-top: clamp(4rem, 7vw, 7rem);
+  }
+
+  h3 {
+    margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  [data-side='terpene'] h3,
+  [data-side='terpene'] li > svg {
+    color: #6534c9;
+  }
+
   ul {
     display: grid;
     gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
@@ -206,7 +485,7 @@ $safety-on-dark: #ff8a4f;
     > svg {
       width: clamp(3.25rem, 6vw, 5.5rem);
       height: auto;
-      color: $canopy;
+      color: #0f7a22;
     }
   }
 
@@ -218,7 +497,8 @@ $safety-on-dark: #ff8a4f;
 /* Empty flower heads */
 
 .gaps {
-  @include stage(30%, 55%, 75% 95%);
+  background: var(--day);
+  color: var(--day-ink);
 
   h2 {
     max-width: 12em;
@@ -272,7 +552,7 @@ $safety-on-dark: #ff8a4f;
     font-weight: 600;
     line-height: 1.28;
     text-wrap: balance;
-    --cite: #{$glow};
+    --cite: var(--day-cite);
   }
 }
 
@@ -330,6 +610,7 @@ $safety-on-dark: #ff8a4f;
   background: $leaf;
   color: $trichome;
   --head: #{$limegreen};
+  --head-terpene: #b99cff;
 
   :focus-visible {
     outline-color: $limegreen;

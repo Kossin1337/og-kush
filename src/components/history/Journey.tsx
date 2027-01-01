@@ -10,6 +10,7 @@ import { growSprouts, textWidth, type Box, type MapPoint, type Sprout } from '@/
 import { terpeneColor } from '@/lib/terpeneColors'
 import Bloom, { bloomSrc } from './Bloom'
 import { boxAround, fit, flight, flightTime, type Size, type View } from './camera'
+import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import { EVENTS } from './Meaning'
 import { ERA_YEARS, KEY_EVENTS, REGION_EVENT } from './story'
@@ -281,7 +282,7 @@ export default function Journey({ eras, lineage, points, places, region, childre
       )}
       <details className={styles.sources}>
         <summary>
-          {CONFIDENCE_LABEL[item.confidence]}, {item.sources.length} {item.sources.length === 1 ? 'source' : 'sources'}
+          {CONFIDENCE_LABEL[item.confidence]}, {item.sources.length} {item.sources.length === 1 ? 'source' : 'sources'} <Checked sources={item.sources} />
         </summary>
         <p>{EVENTS[item.confidence]}</p>
         <SourceList sources={item.sources} />

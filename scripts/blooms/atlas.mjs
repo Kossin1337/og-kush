@@ -32,17 +32,18 @@ const WORDS = {
   limonene: 'Limonene',
   terpinolene: 'Terpinolene',
   'alpha-pinene': 'Alpha-pinene',
-  pinene: 'Pinene (type not stated)',
+  // The short name the rest of the site uses.
+  pinene: read('src/lib/strainTerpenes.ts')
+    .toString()
+    .match(/UNKNOWN_PINENE = '(.+)'/)[1],
   farnesene: 'Farnesene',
   'selina-3-7-11-diene': 'Selina-3,7(11)-diene',
   bisabolol: 'Bisabolol',
   ocimene: 'Ocimene',
-  'title-left': 'Strain',
-  'title-right': 'galaxy',
 }
 const WORD_SIZE = 132
 /** How far the distance field reaches on either side of an outline, in its own pixels. */
-const REACH = 9
+const REACH = 16
 const WORD_SHEET = 1900
 
 mkdirSync(new URL('public/galaxy/', root), { recursive: true })
@@ -96,7 +97,7 @@ for (const [id, text] of Object.entries(WORDS)) {
       word.id = 'word'
       word.textContent = text
       word.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9999;width:max-content;white-space:pre;
-        padding:${reach + 24}px;background:#fff;box-shadow:0 0 0 9px #fff;color:#000;text-align:left;font:900 ${size}px/0.86 var(--font-display);
+        padding:${reach + 24}px;background:#fff;box-shadow:0 0 0 ${reach}px #fff;color:#000;text-align:left;font:900 ${size}px/0.86 var(--font-display);
         font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-0.03em`
       return document.fonts.ready
     },

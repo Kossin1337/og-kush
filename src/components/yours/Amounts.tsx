@@ -1,20 +1,25 @@
 'use client'
 
 import { useId, useRef, useState } from 'react'
+import { percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import type { JarTerpene } from './data'
 import {
   type Jar,
   type LabStrain,
   NAME_LENGTH,
+  profileOf,
   toAmount,
   totalOf,
+  totalTooSmall,
   UNIT_LABEL,
   UNIT_SPOKEN,
   type Unit,
   UNITS,
+  unlistedOf,
 } from './jar'
 import { readLabel } from './label'
+import { partColor } from './profile'
 import { amountText, withUnit, fromSlide, SLIDE_STEPS, toSlide } from './numbers'
 import styles from './Amounts.module.scss'
 
@@ -27,7 +32,8 @@ interface AmountsProps {
   onName: (name: string) => void
   onUnit: (unit: Unit) => void
   onAmount: (id: string, value: number | null) => void
-  onReplace: (amounts: Record<string, number>, unit: Unit | null) => void
+  onTotal: (total: number | null) => void
+  onReplace: (amounts: Record<string, number>, unit: Unit | null, total: number | null) => void
   onStart: (id: string) => void
   onFocus: (id: string | null) => void
 }
@@ -39,7 +45,8 @@ const EXAMPLE = 'Myrcene 0.52%, Limonene 0.31%, Caryophyllene 0.28%'
 const listed = new Intl.ListFormat('en-GB')
 
 export default function Amounts(props: AmountsProps) {
-  const { jar, terpenes, nameOf, starters, strains, onName, onUnit, onAmount, onReplace, onStart, onFocus } = props
+  const { jar, terpenes, nameOf, starters, strains, onName, onUnit, onAmount, onTotal, onReplace, onStart, onFocus } =
+    props
   const empty = Object.keys(jar.amounts).length === 0
   const [more, setMore] = useState(false)
   const [tool, setTool] = useState<'paste' | 'strain' | null>(null)
@@ -60,14 +67,14 @@ export default function Amounts(props: AmountsProps) {
     setSaid(`These are the amounts of ${name}, from ${from}. Now change them to what your label says.`)
   }
   const paste = (text: string) => {
-    const { amounts, unit, unknown, unsure } = readLabel(text)
+    const { amounts, unit, total, unknown, unsure } = readLabel(text)
     const count = Object.keys(amounts).length
     const skipped = unknown.length > 0 ? ` We have no data on ${listed.format(unknown)}, so that is left out.` : ''
     if (count === 0) {
       setSaid(`We found no terpene with a number in that text.${skipped} Try one per line, like “Myrcene 0.52%”.`)
       return
     }
-    onReplace(amounts, unit)
+    onReplace(amounts, unit, total)
     setTool(null)
     const check =
       unsure.length > 0
@@ -76,7 +83,8 @@ export default function Amounts(props: AmountsProps) {
     const none = Object.keys(amounts).filter((id) => amounts[id] === 0)
     const zero =
       none.length > 0 ? ` The lab found no measurable ${listed.format(none.map(nameOf))}, so that counts as 0.` : ''
-    setSaid(`Found ${count} ${count === 1 ? 'terpene' : 'terpenes'}.${zero}${skipped}${check}`)
+    const sum = total === null ? '' : ` and a total of ${withUnit(total, unit ?? jar.unit)}`
+    setSaid(`Found ${count} ${count === 1 ? 'terpene' : 'terpenes'}${sum}.${zero}${skipped}${check}`)
   }
 
   const starting = empty || tool === 'strain'
@@ -122,7 +130,7 @@ export default function Amounts(props: AmountsProps) {
           <button
             type="button"
             onClick={() => {
-              onReplace({}, null)
+              onReplace({}, null, null)
               setSaid('')
               setTool(null)
             }}
@@ -165,7 +173,7 @@ export default function Amounts(props: AmountsProps) {
       </p>
 
       <fieldset className={styles.units}>
-        <legend>{empty ? 'Or set the amounts yourself' : `${withUnit(totalOf(jar), jar.unit)} in total`}</legend>
+        <legend>{empty ? 'Or set the amounts yourself' : 'Amounts'}</legend>
         {UNITS.map((unit) => (
           <label key={unit}>
             <input type="radio" name="unit" value={unit} checked={jar.unit === unit} onChange={() => onUnit(unit)} />
@@ -175,6 +183,7 @@ export default function Amounts(props: AmountsProps) {
       </fieldset>
 
       <ul className={styles.rows}>
+        {!empty && <TotalRow key={jar.unit} jar={jar} nameOf={nameOf} field={`${field}total`} onTotal={onTotal} />}
         {shown.map((id) => (
           <Row
             key={`${id} ${jar.unit}`}
@@ -234,6 +243,65 @@ function Paste({ onPaste, focused }: { onPaste: (text: string) => void; focused:
         Read it
       </button>
     </div>
+  )
+}
+
+/** The sum on the label. What its terpenes do not add up to stays bare in the bar, like the petals in the bloom. */
+function TotalRow({
+  jar,
+  nameOf,
+  field,
+  onTotal,
+}: {
+  jar: Jar
+  nameOf: (id: string) => string
+  field: string
+  onTotal: (total: number | null) => void
+}) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const missing = unlistedOf(jar)
+  const wrong = draft !== null && draft.trim() !== '' && toAmount(draft, jar.unit) === null
+  return (
+    <li className={styles.total}>
+      <label htmlFor={field}>Total on the label</label>
+      <div className={styles.stack} aria-hidden="true">
+        {profileOf(jar).map(({ id, share }) => (
+          <i
+            key={id}
+            title={`${nameOf(id)} ${percentText(share)}`}
+            style={{ width: `${share * 100}%`, background: partColor(id) }}
+          />
+        ))}
+      </div>
+      <span className={styles.number}>
+        <input
+          id={field}
+          name="total"
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          placeholder={amountText(totalOf(jar))}
+          value={draft ?? (jar.total === null ? '' : amountText(jar.total))}
+          aria-invalid={wrong || undefined}
+          aria-describedby={`${field}note`}
+          onChange={(event) => {
+            const text = event.target.value.slice(0, 8)
+            setDraft(text)
+            const next = toAmount(text, jar.unit)
+            if (next !== null || text.trim() === '') onTotal(next || null)
+          }}
+          onBlur={() => setDraft(null)}
+        />
+        <small aria-hidden="true">{UNIT_LABEL[jar.unit]}</small>
+      </span>
+      <p id={`${field}note`}>
+        {missing > 0
+          ? `${percentText(missing / (jar.total ?? missing))} of this total is not listed by name. Those petals stay bare.`
+          : totalTooSmall(jar)
+            ? `That is less than the ${withUnit(totalOf(jar), jar.unit)} the terpenes add up to, so we use their sum.`
+            : jar.total === null && 'If the label gives a total, type it here to see how much it leaves out.'}
+      </p>
+    </li>
   )
 }
 

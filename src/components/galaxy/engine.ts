@@ -1,7 +1,7 @@
 import { BACK, FRONT, HOME_DISTANCE, type Galaxy } from '@/lib/galaxy'
 import { terpeneColor } from '@/lib/terpeneColors'
 import atlas from './atlas.json'
-import { createBatch, createProgram, fillTexture, loadBitmap, type Batch, type Program } from './gl'
+import { createBatch, createProgram, fillTexture, loadBitmap, paintTexture, type Batch, type Program } from './gl'
 import {
   BLOOM_FRAGMENT,
   BLOOM_VERTEX,
@@ -11,6 +11,7 @@ import {
   LINE_FRAGMENT,
   LINE_STEPS,
   LINE_VERTEX,
+  NEBULA_FRAGMENT,
   WORD_FRAGMENT,
   WORD_VERTEX,
 } from './shaders'
@@ -52,16 +53,23 @@ export interface Engine {
   dispose: () => void
 }
 
-const LEAF = [0.024, 0.188, 0.102] as const
+/** Names and lines are light on the night. */
+const INK = [0.969, 0.988, 0.949] as const
+const GLOW = [0.769, 1, 0.471] as const
 /** The names hang in front of the middle and are gone before the camera reaches them. */
 const WORD_DEPTH = 4
 const WORDS_GONE = 17
 const WORDS_FULL = 26
-const GROUND_DEPTH = -4
+const GROUND_DEPTH = -6
+/** Wisps in front of the blooms' middle, and two layers of far lights: depth and size of a cell, in world units. */
+const WISPS_DEPTH = 5
+const FAR_STARS = { z: -46, cell: 3.1 }
+const NEAR_STARS = { z: -14, cell: 4.3 }
+const NEBULA_SIZE = 1024
 /** World box the colour of the ground is painted on. */
 const FIELD = { x: 36, y: 36 }
 const NEAREST = 4
-const FURTHEST = HOME_DISTANCE * 1.12
+const FURTHEST = HOME_DISTANCE * 1.06
 const MAX_RATIO = 2
 const MAX_PIXELS = 5_500_000
 /** Seconds per frame that count as slow, and how many slow frames in a row lower the resolution. */
@@ -77,7 +85,6 @@ const ENTRY_TIME = 2.9
 const GATHER = 1.15
 const BURST = 1.9
 const STAGGER = 0.75
-const TITLE = { left: 'title-left', right: 'title-right' } as const
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount
@@ -90,13 +97,13 @@ const outBack = (t: number) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2
 const rgb = (hex: string): [number, number, number] =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]
 
-/** Light in a terpene's colour: the same hue, bright enough to lie on the lit green without turning it to mud. */
+/** Light in a terpene's colour: the same hue at full strength, a little paler than the petals. */
 function lightOf(id: string): [number, number, number] {
-  // Myrcene is green itself: its light is the lamp of the site.
-  if (id === 'myrcene') return [0.77, 1, 0.5]
+  // Myrcene leads most strains, and its light is the lime lamp of the site.
+  if (id === 'myrcene') return [0.42, 1, 0.42]
   const color = rgb(terpeneColor(id))
   const top = Math.max(...color)
-  return color.map((value) => mix(value / top, 1, 0.36)) as [number, number, number]
+  return color.map((value) => mix(value / top, 1, 0.14)) as [number, number, number]
 }
 
 interface Resources {
@@ -111,6 +118,7 @@ interface Resources {
   lineBatch: Batch
   empty: WebGLVertexArrayObject
   colors: WebGLTexture
+  nebula: WebGLTexture
   sheet: WebGLTexture
   sharp: WebGLTexture
   wordSheet: WebGLTexture
@@ -129,7 +137,8 @@ export function createEngine(options: EngineOptions): Engine | null {
   const gl = context
   host.prepend(canvas)
 
-  const colors = strains.map(({ region }) => rgb(terpeneColor(regions[region]!.id)))
+  const colors = strains.map(({ region }) => lightOf(regions[region]!.id))
+  const wordLights = regions.map(({ id }) => lightOf(id))
   const cells = strains.map(({ id }) => atlas.blooms.ids.indexOf(id))
 
   // The box around all blooms and names, as seen from home.
@@ -291,10 +300,34 @@ export function createEngine(options: EngineOptions): Engine | null {
 
   const goHome = () => fly({ ...centre, d: HOME_DISTANCE })
 
+  /**
+   * How far the camera may leave the middle. While everything fits into the view it has to stay inside, and from closer
+   * by there is always as much of the galaxy in the view as fits, with a margin that lets the outer blooms come inwards.
+   */
+  const reachOf = (size: number, extent: number, d: number) => {
+    const spare = ((size / focal) * d - extent) / 2
+    return spare > 0 ? Math.min(spare, 1.5) : -spare + Math.min(4, -spare * 0.5)
+  }
+  const bounds = () => ({
+    x: reachOf(usable().w, span.x, aim.d),
+    y: reachOf(usable().h, span.y, aim.d),
+  })
   function hold(): void {
     aim.d = clamp(aim.d, NEAREST, FURTHEST)
-    aim.x = clamp(aim.x, left, right)
-    aim.y = clamp(aim.y, low, high)
+    const { x, y } = bounds()
+    aim.x = clamp(aim.x, centre.x - x, centre.x + x)
+    aim.y = clamp(aim.y, centre.y - y, centre.y + y)
+  }
+  /** A hand can pull the view a little past its end. It gives less and less, and goes back when let go. */
+  function stretch(): void {
+    const { x, y } = bounds()
+    const give = (value: number, limit: number, most: number) => {
+      const over = Math.abs(value) - limit
+      return over <= 0 ? value : Math.sign(value) * (limit + most * (1 - Math.exp(-over / (most * 2.5))))
+    }
+    const most = 2.2 * (aim.d / HOME_DISTANCE)
+    aim.x = centre.x + give(pulled.x - centre.x, x, most)
+    aim.y = centre.y + give(pulled.y - centre.y, y, most)
   }
 
   function zoomAt(factor: number, x: number, y: number): void {
@@ -377,7 +410,7 @@ export function createEngine(options: EngineOptions): Engine | null {
       if (flight.time >= 1) flight = null
     } else {
       if (!drag && (Math.abs(speed.x) > 1 || Math.abs(speed.y) > 1)) {
-        const slow = Math.exp(-3.4 * step)
+        const slow = Math.exp(-9 * step)
         aim.x -= (speed.x * step) / scaleAt(0)
         aim.y += (speed.y * step) / scaleAt(0)
         speed.x *= slow
@@ -391,7 +424,7 @@ export function createEngine(options: EngineOptions): Engine | null {
       camera.d = ease(camera.d, aim.d, rate)
     }
 
-    const gone = Math.hypot(aim.x - centre.x, aim.y - centre.y) > 4 || aim.d < HOME_DISTANCE * 0.86
+    const gone = Math.hypot(aim.x - centre.x, aim.y - centre.y) > 2.6 || aim.d < HOME_DISTANCE * 0.86
     if (settled() && gone !== away) {
       away = gone
       options.onAway(away)
@@ -486,24 +519,35 @@ export function createEngine(options: EngineOptions): Engine | null {
     gl.uniform2f(ground.uniform('uSize'), width, height)
     gl.uniform4f(ground.uniform('uLamp'), lamp.x, lamp.y, lamp.w, lamp.h)
     gl.uniform1f(ground.uniform('uShade'), lamp.shade)
-    gl.uniform1f(ground.uniform('uTint'), bloomed * mix(1, 0.25, lamp.shade))
-    const fieldScale = scaleAt(GROUND_DEPTH)
-    gl.uniform4f(
-      ground.uniform('uField'),
-      toX(-FIELD.x, GROUND_DEPTH),
-      toY(FIELD.y, GROUND_DEPTH),
-      2 * FIELD.x * fieldScale,
-      2 * FIELD.y * fieldScale,
-    )
-    bind(0, resources!.colors, ground, 'uColors')
+    gl.uniform1f(ground.uniform('uTint'), bloomed * mix(1, 0.3, lamp.shade))
+    for (const [name, z] of [
+      ['uField', GROUND_DEPTH],
+      ['uNear', WISPS_DEPTH],
+    ] as const) {
+      // Painted from the bottom up, like everything a program paints.
+      gl.uniform4f(
+        ground.uniform(name),
+        toX(-FIELD.x, z),
+        toY(-FIELD.y, z),
+        2 * FIELD.x * scaleAt(z),
+        -2 * FIELD.y * scaleAt(z),
+      )
+    }
+    for (const [name, { z, cell }] of [
+      ['uFarStars', FAR_STARS],
+      ['uNearStars', NEAR_STARS],
+    ] as const)
+      gl.uniform3f(ground.uniform(name), toX(0, z), toY(0, z), cell * scaleAt(z))
+    gl.uniform1f(ground.uniform('uTime'), still ? 0 : clock)
+    bind(0, resources!.nebula, ground, 'uNebula')
     gl.bindVertexArray(resources!.empty)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
-    // Names of the regions, and the title while the page opens
+    // Names of the regions
     let n = 0
-    const word = (id: string, x: number, y: number, size: number, opacity: number) => {
+    const word = (id: string, x: number, y: number, size: number, opacity: number, light: readonly number[]) => {
       if (opacity < 0.004) return
       const [left, top, w, h] = atlas.words.rects[id as keyof typeof atlas.words.rects].rect as [
         number,
@@ -522,10 +566,12 @@ export function createEngine(options: EngineOptions): Engine | null {
           top / atlas.words.height,
           w / atlas.words.width,
           h / atlas.words.height,
-          ...LEAF,
+          ...INK,
           opacity,
+          ...light,
+          0,
         ],
-        n++ * 12,
+        n++ * 16,
       )
     }
     const wordNear = smooth(WORDS_GONE, WORDS_FULL, camera.d)
@@ -539,26 +585,9 @@ export function createEngine(options: EngineOptions): Engine | null {
         toY(y * k, WORD_DEPTH),
         (size / homeScale) * wordScale,
         wordShown[index]! * bloomed * (index === region ? 1 : wordNear),
+        wordLights[index]!,
       )
     })
-    const gone = smooth(GATHER, GATHER + 0.9, time)
-    if (gone < 1 && !still) {
-      const stacked = width < 768
-      const size = stacked ? Math.min(width * 0.31, height * 0.17) : Math.min(width * 0.138, height * 0.36)
-      const gutter = clamp(width * 0.04, 20, 64)
-      const half = (id: keyof typeof atlas.words.rects) =>
-        ((atlas.words.rects[id].rect[2]! / 2 - atlas.words.reach) / atlas.words.size) * size
-      const away = gone ** 2 * width * 0.5
-      const risen = smooth(0, 1, birth) * (1 - gone)
-      word(TITLE.left, gutter + half(TITLE.left) - away, stacked ? height * 0.17 : height * 0.5, size, risen)
-      word(
-        TITLE.right,
-        width - gutter - half(TITLE.right) + away,
-        stacked ? height * 0.83 : height * 0.5 + size * 0.11,
-        size,
-        risen,
-      )
-    }
     words.use()
     gl.uniform2f(words.uniform('uSize'), width, height)
     bind(0, resources!.wordSheet, words, 'uWords')
@@ -601,7 +630,7 @@ export function createEngine(options: EngineOptions): Engine | null {
     }
     lines.use()
     gl.uniform2f(lines.uniform('uSize'), width, height)
-    gl.uniform3f(lines.uniform('uInk'), ...LEAF)
+    gl.uniform3f(lines.uniform('uInk'), ...GLOW)
     lineBatch.draw(gl.TRIANGLE_STRIP, (LINE_STEPS + 1) * 2, n)
 
     // All blooms at once, far ones first
@@ -630,9 +659,10 @@ export function createEngine(options: EngineOptions): Engine | null {
           Math.floor(cell / columns),
           shown[index]! * (1 - close),
           (1 - shown[index]!) * 1.6 + back * 0.7,
-          0.34 + 0.5 * lift[index]! + (z - BACK) * 0.016,
+          // The nearer and the more pointed at, the brighter. Packed together in the opening they share the light.
+          (0.34 + 0.9 * lift[index]! + clamp((z - BACK) / (FRONT - BACK), 0, 1) * 0.5) * mix(0.45, 1, bloomed),
           index === sharpOf ? sharpShown : 0,
-          back * 0.4 * shown[index]!,
+          back * 0.5 * shown[index]!,
           0,
           ...colors[index]!,
           0,
@@ -667,7 +697,7 @@ export function createEngine(options: EngineOptions): Engine | null {
             v / labelHeight,
             w / labelSize,
             h / labelHeight,
-            ...LEAF,
+            ...INK,
             opacity,
           ],
           n++ * 12,
@@ -739,9 +769,9 @@ export function createEngine(options: EngineOptions): Engine | null {
     pen.scale(ratio, ratio)
     pen.font = `600 15px ${getComputedStyle(host).fontFamily}`
     pen.textBaseline = 'middle'
-    pen.fillStyle = '#06301a'
-    // A rim of light keeps a name readable where it crosses a dark word.
-    pen.strokeStyle = 'rgba(196, 255, 120, 0.85)'
+    pen.fillStyle = '#f7fcf2'
+    // A dark rim keeps a name readable where it crosses a light.
+    pen.strokeStyle = 'rgba(3, 24, 13, 0.8)'
     pen.lineJoin = 'round'
     pen.lineWidth = 5
     let [x, y] = [0, 0]
@@ -810,11 +840,12 @@ export function createEngine(options: EngineOptions): Engine | null {
       labels: createProgram(gl, WORD_VERTEX, LABEL_FRAGMENT),
       lines: createProgram(gl, LINE_VERTEX, LINE_FRAGMENT),
       bloomBatch: createBatch(gl, 4, count),
-      wordBatch: createBatch(gl, 3, regions.length + 2),
+      wordBatch: createBatch(gl, 4, regions.length),
       labelBatch: createBatch(gl, 3, count),
       lineBatch: createBatch(gl, 3, 8),
       empty: gl.createVertexArray(),
       colors: gl.createTexture(),
+      nebula: gl.createTexture(),
       sheet: gl.createTexture(),
       sharp: gl.createTexture(),
       wordSheet: gl.createTexture(),
@@ -824,6 +855,14 @@ export function createEngine(options: EngineOptions): Engine | null {
     fillTexture(gl, mine.sharp, { data: new Uint8Array(4), width: 1, height: 1 })
     fillTexture(gl, mine.labelSheet, { data: new Uint8Array(4), width: 1, height: 1 })
     paintField(mine.colors)
+    const clouds = createProgram(gl, GROUND_VERTEX, NEBULA_FRAGMENT)
+    paintTexture(gl, mine.nebula, NEBULA_SIZE, () => {
+      clouds.use()
+      bind(0, mine.colors, clouds, 'uColors')
+      gl.bindVertexArray(mine.empty)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    })
+    gl.deleteProgram(clouds.handle)
     const [small, large] = atlas.blooms.sheets as [number, number]
     const [sheet, words] = await Promise.all([
       loadBitmap(`/galaxy/blooms-${small}.webp`, abort.signal),
@@ -857,6 +896,8 @@ export function createEngine(options: EngineOptions): Engine | null {
 
   // ---- Input
   let drag: { x: number; y: number; moved: number; time: number } | null = null
+  /** Where the hand has pulled the view, before the ends of the galaxy hold it back. */
+  const pulled = { x: 0, y: 0 }
   const touches = new Map<number, { x: number; y: number }>()
   let pinch = 0
 
@@ -908,8 +949,11 @@ export function createEngine(options: EngineOptions): Engine | null {
     const spot = place(event)
     touches.set(event.pointerId, spot)
     canvas.setPointerCapture(event.pointerId)
+    // The camera finds its place first. A press only hurries the opening on.
+    if (!settled()) return
     flight = null
     Object.assign(aim, camera)
+    Object.assign(pulled, { x: camera.x, y: camera.y })
     Object.assign(speed, { x: 0, y: 0 })
     drag = { ...spot, moved: touches.size > 1 ? 99 : 0, time: event.timeStamp }
     pinch = 0
@@ -951,16 +995,18 @@ export function createEngine(options: EngineOptions): Engine | null {
     if (pointed !== null && event.pointerType === 'touch') setPointed(null)
     const seconds = Math.max(0.008, (event.timeStamp - drag.time) / 1000)
     drag.time = event.timeStamp
-    speed.x = mix(speed.x, clamp(dx / seconds, -2600, 2600), 0.35)
-    speed.y = mix(speed.y, clamp(dy / seconds, -2600, 2600), 0.35)
+    speed.x = mix(speed.x, clamp(dx / seconds, -900, 900), 0.35)
+    speed.y = mix(speed.y, clamp(dy / seconds, -900, 900), 0.35)
     const k = scaleAt(0)
-    aim.x -= dx / k
-    aim.y += dy / k
+    pulled.x -= dx / k
+    pulled.y += dy / k
     if (wide > 0) {
+      Object.assign(aim, pulled)
       zoomAt(wide / pinch, centre.x, centre.y)
+      Object.assign(pulled, { x: aim.x, y: aim.y })
       pinch = wide
     }
-    hold()
+    stretch()
     canvas.style.cursor = 'grabbing'
     wake()
   }
@@ -978,6 +1024,13 @@ export function createEngine(options: EngineOptions): Engine | null {
     canvas.style.cursor = ''
     // A finger that stopped before it lifted does not throw the view.
     if (!held || still || event.timeStamp - held.time > 90) Object.assign(speed, { x: 0, y: 0 })
+    // Nothing stays pulled past the end, and an open strain comes back to its place.
+    if (selected === null) hold()
+    else if (held && held.moved >= 6) {
+      const [x, y] = strains[selected]!.position
+      Object.assign(aim, { x, y })
+      Object.assign(speed, { x: 0, y: 0 })
+    }
     if (held && held.moved < 6 && event.type === 'pointerup' && settled()) {
       const index = strainAt(spot.x, spot.y, event.pointerType === 'touch' ? 24 : 14)
       if (index !== null) options.onSelect(index)

@@ -1,4 +1,5 @@
 import timelineJson from '@data/timeline.json'
+import { checkOf } from '@/components/history/check'
 import { DEFAULT_STRAIN, type SlimLineage, type SlimProfile } from '@/components/history/slim'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { erasByStrain, groupEras, type TimelineEvent } from '@/lib/eras'
@@ -29,7 +30,7 @@ export const slim: SlimLineage = {
     eras: eraOf.get(id) ?? [],
     lead: strainOf.has(id) ? leadOf(strainOf.get(id)!) : null,
   })),
-  edges: lineage.edges.map(({ parent, child, confidence }) => ({ parent, child, confidence })),
+  edges: lineage.edges.map(({ parent, child, confidence, sources }) => ({ parent, child, confidence, check: checkOf(sources) })),
 }
 
 export const profiles: Record<string, SlimProfile> = Object.fromEntries(

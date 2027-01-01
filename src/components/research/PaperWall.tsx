@@ -20,7 +20,12 @@ interface Props {
   steps: { title: string; text: string }[]
 }
 
-const COLUMNS = { wide: 26, narrow: 14 }
+/** As many columns as leave the last row fullest, so no few pages hang below the wall. */
+const columns = (count: number, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, index) => from + index).reduce((best, next) => {
+    const spare = (size: number) => Math.ceil(count / size) * size - count
+    return spare(next) < spare(best) ? next : best
+  })
 
 /** What a page looks like at each step of the work. */
 function stateOf({ verification }: WallPaper, step: number): string {
@@ -37,6 +42,8 @@ function stateOf({ verification }: WallPaper, step: number): string {
  */
 export default function PaperWall({ papers, children, steps }: Props) {
   const root = useRef<HTMLDivElement>(null)
+  const wide = columns(papers.length, 24, 29)
+  const narrow = columns(papers.length, 12, 15)
   const at = useCrossing(root, '[data-step]', '', 50)
   const step = at ? Number(at.replace('wall-', '')) : 0
   // As they came into the library at first, sorted by how far we got at the end.
@@ -64,10 +71,10 @@ export default function PaperWall({ papers, children, steps }: Props) {
           aria-hidden="true"
           style={
             {
-              '--wide': COLUMNS.wide,
-              '--narrow': COLUMNS.narrow,
-              '--rows-wide': Math.ceil(papers.length / COLUMNS.wide),
-              '--rows-narrow': Math.ceil(papers.length / COLUMNS.narrow),
+              '--wide': wide,
+              '--narrow': narrow,
+              '--rows-wide': Math.ceil(papers.length / wide),
+              '--rows-narrow': Math.ceil(papers.length / narrow),
             } as CSSProperties
           }
         >
@@ -79,10 +86,10 @@ export default function PaperWall({ papers, children, steps }: Props) {
                 data-state={stateOf(paper, step)}
                 style={
                   {
-                    '--cw': place % COLUMNS.wide,
-                    '--rw': Math.floor(place / COLUMNS.wide),
-                    '--cn': place % COLUMNS.narrow,
-                    '--rn': Math.floor(place / COLUMNS.narrow),
+                    '--cw': place % wide,
+                    '--rw': Math.floor(place / wide),
+                    '--cn': place % narrow,
+                    '--rn': Math.floor(place / narrow),
                     '--wait': `${(index * 37) % 500}ms`,
                   } as CSSProperties
                 }

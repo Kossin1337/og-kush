@@ -10,8 +10,8 @@ interface Props {
   from: { x: number; y: number }
   to: { x: number; y: number }
   confidence: Confidence
-  /** `web` is the thin net of crosses in the background, `lead` a route the story is about. */
-  tone?: 'lead' | 'web'
+  /** `web` is the thin net of crosses in the background, `lead` a route the story is about, `night` one of many on the dark map. */
+  tone?: 'lead' | 'web' | 'night'
   /** Seconds before the line starts to grow, or null to show it whole. */
   delay: number | null
 }
@@ -34,12 +34,12 @@ export default function Route({ from, to, confidence, tone = 'lead', delay }: Pr
   }, [delay, drawn, tone])
 
   return (
-    <g className={tone === 'web' ? styles.web : styles.route} data-disputed={confidence === 'disputed' || undefined}>
-      {tone === 'lead' && <motion.path className={styles.casing} d={d} />}
+    <g className={tone === 'web' ? styles.web : styles.route} data-tone={tone} data-disputed={confidence === 'disputed' || undefined}>
+      {tone !== 'web' && <motion.path className={styles.casing} d={d} />}
       <motion.path className={styles.line} d={d} />
       {delay !== null && (
         <motion.g transform={tip} style={{ opacity: tipOpacity }}>
-          <circle className={styles.seed} r={tone === 'web' ? 2.5 : 5} />
+          <circle className={styles.seed} r={tone === 'lead' ? 5 : 2.5} />
         </motion.g>
       )}
     </g>

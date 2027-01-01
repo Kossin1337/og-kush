@@ -165,7 +165,7 @@ export const SIGNALS: Signal[] = [
     terpenes: ['myrcene'],
     who: '10 people',
     how: 'One 15 mg capsule, then a driving simulator',
-    seen: 'Worse speed control and more errors on a divided-attention task',
+    seen: 'More errors on a divided-attention task. Speed control was worse too, a borderline result',
     notShown: 'Effects of the amounts in cannabis, or on a real road',
     cites: ['johnson-2023-myrcene-driving'],
   },

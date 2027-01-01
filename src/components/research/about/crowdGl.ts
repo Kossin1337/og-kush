@@ -1,6 +1,11 @@
 import { seedAt } from '../bloom'
 import { ORDER, SHEET, type View, type World } from './world'
 
+type Rgb = [number, number, number]
+/** `plain` for cannabis, `terpene` for a terpene alone, `effect` and `safety` where a result has its own colour. */
+export type Colours = Record<'above' | 'aboveTerpene' | 'plain' | 'effect' | 'terpene' | 'safety', Rgb>
+export const COLOURS = ['above', 'aboveTerpene', 'plain', 'effect', 'terpene', 'safety'] as const
+
 /** Draws all seeds of a world. One draw call, so tens of thousands of people stay smooth. */
 export interface Painter {
   /**
@@ -9,6 +14,8 @@ export interface Painter {
    */
   draw: (view: View, split: number, lit: number[], open: number) => void
   resize: () => void
+  /** Seed colours from the page: on the opening ground, then on the ground below. */
+  paint: (colours: Colours) => void
   dispose: () => void
 }
 
@@ -18,6 +25,7 @@ const VERTEX = `#version 300 es
 layout(location=0) in vec2 corner;
 layout(location=1) in vec2 spot;
 layout(location=2) in vec4 kind; // head, result, sheet, place from the middle outwards
+layout(location=3) in vec2 more; // a terpene alone, faint
 uniform vec3 view; // middle, and pixels per seed
 uniform vec2 canvas;
 uniform vec3 heads[${MAX_HEADS}]; // middle and brightness
@@ -25,6 +33,7 @@ uniform float open;
 out vec2 at;
 out float light;
 flat out vec2 shape;
+flat out vec2 mark;
 flat out float size;
 void main() {
   vec3 head = heads[int(kind.x + .5)];
@@ -37,6 +46,7 @@ void main() {
   float reach = size * .5 + 1.;
   at = corner * reach / (size * .5);
   shape = kind.yz;
+  mark = more;
   gl_Position = vec4((place + corner * reach) / (canvas * .5) * vec2(1., -1.), 0., 1.);
 }`
 
@@ -46,8 +56,10 @@ precision highp float;
 in vec2 at;
 in float light;
 flat in vec2 shape;
+flat in vec2 mark;
 flat in float size;
 uniform float split;
+uniform vec3 colours[6];
 out vec4 color;
 float box(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
@@ -75,8 +87,11 @@ void main() {
   }
   float soft = 1. / size;
   float ink = 1. - smoothstep(-soft, soft, d);
-  vec3 glowing = result == 2 ? vec3(.345, .902, .31) : result == 4 ? vec3(1., .541, .31) : vec3(.969, .988, .949);
-  vec3 tone = gl_FragCoord.y > split ? vec3(.024, .188, .102) : glowing;
+  bool alone = mark.x > .5;
+  vec3 glowing = result == 4 ? colours[5] : alone ? colours[4] : result == 2 ? colours[3] : colours[2];
+  vec3 tone = gl_FragCoord.y > split ? colours[alone ? 1 : 0] : glowing;
+  // Low certainty: an outline around a pale seed.
+  if (mark.y > .5) ink *= size > 5. ? mix(.2, .8, smoothstep(-.13 - soft, -.13 + soft, d)) : .42;
   float a = ink * light;
   color = vec4(tone * a, a);
 }`
@@ -102,14 +117,14 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
   gl.useProgram(program)
 
   const total = world.heads.reduce((sum, { count }) => sum + count, 0)
-  const seeds = new Float32Array(total * 6)
+  const seeds = new Float32Array(total * 8)
   let at = 0
-  world.heads.forEach(({ count, sheets, result }, head) => {
+  world.heads.forEach(({ count, sheets, result, side, faint }, head) => {
     const grow = sheets ? SHEET : 1
     for (let index = 0; index < count; index++) {
       const [x, y] = seedAt(index)
-      seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count)], at)
-      at += 6
+      seeds.set([x * grow, y * grow, head, ORDER.indexOf(result), sheets ? 1 : 0, Math.sqrt(index / count), side === 'terpene' ? 1 : 0, faint ? 1 : 0], at)
+      at += 8
     }
   })
 
@@ -126,9 +141,10 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
   for (const [place, size, offset] of [
     [1, 2, 0],
     [2, 4, 8],
+    [3, 2, 24],
   ] as const) {
     gl.enableVertexAttribArray(place)
-    gl.vertexAttribPointer(place, size, gl.FLOAT, false, 24, offset)
+    gl.vertexAttribPointer(place, size, gl.FLOAT, false, 32, offset)
     gl.vertexAttribDivisor(place, 1)
   }
   gl.enable(gl.BLEND)
@@ -144,6 +160,9 @@ export function createPainter(canvas: HTMLCanvasElement, world: World): Painter 
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio))
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio))
       gl.viewport(0, 0, canvas.width, canvas.height)
+    },
+    paint(colours) {
+      gl.uniform3fv(uniform('colours')!, COLOURS.flatMap((name) => colours[name]))
     },
     draw(camera, split, lit, open) {
       const { width, height } = canvas

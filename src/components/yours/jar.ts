@@ -1,5 +1,6 @@
 import { overlap } from '@/lib/similarity'
 import type { Measurement } from '@/lib/strainTerpenes'
+import { type Part, UNLISTED } from './profile'
 import { TERPENE_COLORS } from '@/lib/terpeneColors'
 
 /**
@@ -9,7 +10,8 @@ import { TERPENE_COLORS } from '@/lib/terpeneColors'
  * Everything that comes from there is checked here before it is shown or drawn.
  *
  * A terpene that is missing was not entered, so nothing is known about it. An amount of 0 means that the lab looked and
- * found none, or too little to count. The comparison treats the two differently, like the one between strains.
+ * found none, or too little to count. `total` is the sum that the label gives for all terpenes, which can be more than the
+ * sum of those it lists. The comparison treats the two differently, like the one between strains.
  */
 export const UNITS = ['percent', 'mgg'] as const
 export type Unit = (typeof UNITS)[number]
@@ -28,9 +30,11 @@ export interface Jar {
   unit: Unit
   /** By terpene id, in `unit`. */
   amounts: Record<string, number>
+  /** What the label gives as the sum of all terpenes, in `unit`. */
+  total: number | null
 }
 
-export const EMPTY_JAR: Jar = { name: '', unit: 'percent', amounts: {} }
+export const EMPTY_JAR: Jar = { name: '', unit: 'percent', amounts: {}, total: null }
 
 export const JAR_TERPENES = Object.keys(TERPENE_COLORS)
 
@@ -70,14 +74,15 @@ export function readJar(query: Query): Jar {
     const value = toAmount(one(id), unit)
     if (value !== null) amounts[id] = value
   }
-  return { name: cleanName(one('name')).trim(), unit, amounts }
+  return { name: cleanName(one('name')).trim(), unit, amounts, total: toAmount(one('total'), unit) || null }
 }
 
-export function writeJar({ name, unit, amounts }: Jar): string {
+export function writeJar({ name, unit, amounts, total }: Jar): string {
   const query = new URLSearchParams()
   if (name.trim()) query.set('name', name.trim())
   const entered = JAR_TERPENES.filter((id) => amounts[id] !== undefined)
-  if (unit !== 'percent' && entered.length > 0) query.set('unit', unit)
+  if (unit !== 'percent' && (entered.length > 0 || total !== null)) query.set('unit', unit)
+  if (total !== null) query.set('total', String(total))
   for (const id of entered) query.set(id, String(amounts[id]))
   return query.toString()
 }
@@ -88,11 +93,14 @@ export function inUnit(jar: Jar, unit: Unit): Jar {
   return {
     ...jar,
     unit,
+    total: jar.total === null ? null : round(jar.total * factor),
     amounts: Object.fromEntries(Object.entries(jar.amounts).map(([id, value]) => [id, round(value * factor)])),
   }
 }
 
-export const totalOf = ({ amounts }: Jar) => round(Object.values(amounts).reduce((sum, value) => sum + value, 0))
+/** The sum of what was entered. */
+export const totalOf = ({ amounts }: Pick<Jar, 'amounts'>) =>
+  round(Object.values(amounts).reduce((sum, value) => sum + value, 0))
 
 /** What was found, largest first, as parts of everything that was entered. */
 export function sharesOf({ amounts }: Jar): { id: string; share: number }[] {
@@ -101,6 +109,27 @@ export function sharesOf({ amounts }: Jar): { id: string; share: number }[] {
   return found
     .map(([id, value]) => ({ id, share: value / total }))
     .sort((a, b) => b.share - a.share || (a.id < b.id ? -1 : 1))
+}
+
+/** Labels round, so a total this close to the sum of its terpenes leaves nothing out. */
+const ROUNDING = 0.015
+
+/** How much of the label's total is on none of the terpenes, in the unit of the jar. */
+export function unlistedOf(jar: Jar): number {
+  const sum = totalOf(jar)
+  return jar.total !== null && jar.total > sum * (1 + ROUNDING) ? round(jar.total - sum) : 0
+}
+
+/** The label contradicts itself, or a number was mistyped. */
+export const totalTooSmall = (jar: Jar) => jar.total !== null && jar.total < totalOf(jar) * (1 - ROUNDING)
+
+/** What was found, largest first, as parts of the label's total, and last what is not listed. */
+export function profileOf(jar: Jar): Part[] {
+  const shares = sharesOf(jar)
+  const missing = unlistedOf(jar)
+  if (missing === 0 || shares.length === 0) return shares
+  const part = totalOf(jar) / (totalOf(jar) + missing)
+  return [...shares.map(({ id, share }) => ({ id, share: share * part })), { id: UNLISTED, share: 1 - part }]
 }
 
 export function jarMeasurement(jar: Jar): Measurement | null {

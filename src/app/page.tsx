@@ -37,6 +37,13 @@ for (const { id, aroma } of terpenes) {
   const word = aroma.find((smell) => ![...words.values()].includes(smell))
   if (word && NOSE.includes(id)) words.set(id, word)
 }
+/** Detector signal and pressed extracts cannot be ranked next to amounts in flower. */
+const complete = (id: string) =>
+  occurrence(id, strains).measured.flatMap(({ strain, share, samples, basis }) =>
+    basis === 'flower' && samples && strain.aromas?.length
+      ? { id: strain.id, name: strain.name, share: Math.round(share * 100), samples, aromas: strain.aromas }
+      : [],
+  )
 const smells: Smell[] = NOSE.flatMap((id) => {
   const terpene = terpenes.find((one) => one.id === id)
   const molecule = moleculeFor(id)
@@ -47,21 +54,13 @@ const smells: Smell[] = NOSE.flatMap((id) => {
     name: terpene.name,
     word,
     also: terpene.alsoFoundIn.slice(0, 2),
-    // Detector signal and pressed extracts cannot be ranked next to amounts in flower.
-    strains: occurrence(id, strains)
-      .measured.filter(({ basis }) => basis === 'flower')
+    strains: complete(id)
       .slice(0, 4)
-      .filter(({ share }, index) => share >= 0.05 || index === 0)
-      .map(({ strain, share, samples }) => ({
-        id: strain.id,
-        name: strain.name,
-        share: Math.round(share * 100),
-        samples,
-        aromas: strain.aromas ?? [],
-      })),
+      .filter(({ share }, index) => share >= 5 || index === 0),
     sketch: <MoleculeSketch molecule={molecule} />,
   }
-})
+}).filter((smell) => smell.strains.length > 0)
+const completeStrains = new Set(NOSE.flatMap((id) => complete(id).map((strain) => strain.id))).size
 /** One of each kind of result, told one by one. */
 const TOLD = ['devinsky-2017-dravet', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc', 'johnson-2023-myrcene-driving']
 const trials = humanTrials(papers)
@@ -88,7 +87,7 @@ export default function Home() {
 
       <GalaxyTeaser />
 
-      <Nose smells={smells} />
+      <Nose smells={smells} complete={completeStrains} example="linalool" />
 
       <Planet data={planet} profiles={strains.length} />
 

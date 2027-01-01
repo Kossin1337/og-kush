@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import SourceList from '@/components/SourceList'
 import { shortName, splitStory } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
 import { terpeneColor } from '@/lib/terpeneColors'
+import { yearSteps } from '@/lib/years'
 import AtlasMap from './AtlasMap'
 import Bloom from './Bloom'
+import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import HistoryNav from './HistoryNav'
 import Meaning from './Meaning'
@@ -16,7 +18,10 @@ import styles from './StrainMap.module.scss'
 import StrainPicker from './StrainPicker'
 import { useDetail } from './useDetail'
 import { strainHref } from './strainHref'
+import { useStill } from './useStill'
 import { useStrain } from './useStrain'
+import Years from './Years'
+import { useYears } from './useYears'
 
 interface Props {
   lineage: SlimLineage
@@ -32,7 +37,12 @@ const UNDATED = 'undated'
 
 export default function StrainMap({ lineage, firstDetail, eras, points, children }: Props) {
   const ids = useMemo(() => lineage.nodes.map(({ id }) => id), [lineage])
-  const [selectedId, select] = useStrain(ids)
+  const [selectedId, select, named] = useStrain(ids)
+  const still = useStill()
+  /** The strain that was open when the years were started. Opening another one ends them, also with the back button. */
+  const [leftAt, setLeftAt] = useState<string | null>(null)
+  /** The map shows the years until a strain is opened. */
+  const inYears = !named || leftAt === selectedId
   const [filter, setFilter] = useState<string | null>(null)
   /** Only these have a pin, so only these are counted. */
   const located = useMemo(() => new Set(points.map(({ id }) => id)), [points])
@@ -41,9 +51,38 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
   const inFilter = (by: string | null) =>
     lineage.nodes.filter(({ eras: own }) => by === null || (by === UNDATED ? own.length === 0 : own.includes(by)))
   const allowed = new Set(inFilter(filter).map(({ id }) => id))
+  const steps = yearSteps(inFilter(filter).filter(({ id }) => located.has(id)))
+  const years = useYears(steps)
+  const lit = new Set(steps.slice(0, years.step + 1).flatMap(({ ids }) => ids))
+
+  const play = (era: string | null) => {
+    setFilter(era)
+    setLeftAt(selectedId)
+    if (still) years.go()
+    else years.restart()
+  }
+  // Once, when the map is first seen and nobody has touched it.
+  const map = useRef<HTMLDivElement>(null)
+  const begin = useEffectEvent(() => {
+    if (inYears && !still && !years.live) years.restart()
+  })
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        observer.disconnect()
+        begin()
+      },
+      { threshold: 0.5 },
+    )
+    if (map.current) observer.observe(map.current)
+    return () => observer.disconnect()
+  }, [])
   const offMap = lineage.nodes.filter(({ id }) => allowed.has(id) && !located.has(id))
   const choose = (id: string) => {
-    if (id !== selectedId) select(id)
+    setLeftAt(null)
+    years.pause()
+    if (!named || id !== selectedId) select(id)
   }
 
   const selected = lineage.nodes.find(({ id }) => id === selectedId)
@@ -58,11 +97,11 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
 
   return (
     <>
-      <div className={styles.atlas}>
+      <div className={styles.atlas} data-night="">
         <HistoryNav current="/history/map" strain={selectedId} />
         <div className={styles.head}>
           {children}
-          <StrainPicker label="Find a strain" page="map" nodes={lineage.nodes} value={selectedId} onChange={choose} />
+          <StrainPicker label="Find a strain" page="map" nodes={lineage.nodes} value={inYears ? null : selectedId} onChange={choose} />
         </div>
         <fieldset className={styles.filters}>
           <legend>Show one era</legend>
@@ -71,7 +110,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
               .filter(({ count }) => count > 0)
               .map(({ id, name, count }) => (
                 <label key={name}>
-                  <input type="radio" name="era" checked={filter === id} onChange={() => setFilter(id)} />
+                  <input type="radio" name="era" checked={filter === id} onChange={() => play(id)} />
                   <span>
                     {name} <b>{count}</b>
                   </span>
@@ -80,10 +119,26 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
           </div>
         </fieldset>
         <div className={styles.split}>
-          <div className={styles.map}>
-            <AtlasMap lineage={lineage} points={points} selectedId={selectedId} onSelect={choose} allowed={allowed} />
+          <div className={styles.map} ref={map} data-years={inYears || undefined}>
+            <AtlasMap
+              lineage={lineage}
+              points={points}
+              selectedId={selectedId}
+              onSelect={choose}
+              allowed={allowed}
+              years={inYears ? { lit, live: years.live } : null}
+            />
           </div>
-          <article className={styles.card} style={{ '--lead': terpeneColor(selected.lead ?? '') } as CSSProperties}>
+          <div className={styles.years}>
+            {inYears ? (
+              <Years years={years} steps={steps} title={filters.find(({ id }) => id === filter)?.name ?? ''} nameOf={(id) => shortName(lineage.nodes.find((node) => node.id === id)!.name)} />
+            ) : (
+              <button type="button" onClick={() => play(filter)}>
+                Play the years
+              </button>
+            )}
+          </div>
+          {!inYears && <article className={styles.card} style={{ '--lead': terpeneColor(selected.lead ?? '') } as CSSProperties}>
             <div className={styles.scroll} tabIndex={0} role="group" aria-label={`About ${shortName(selected.name)}`}>
               {selected.lead && (
                 <div className={styles.art}>
@@ -117,7 +172,10 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
                     </>
                   )}
                   <dt>Origin story</dt>
-                  <dd>{CONFIDENCE_LABEL[selected.confidence]}</dd>
+                  <dd>
+                    {CONFIDENCE_LABEL[selected.confidence]}
+                    {typeof detail !== 'string' && <Checked sources={detail.sources} />}
+                  </dd>
                 </dl>
                 {typeof detail !== 'string' && detail.sources.length > 0 && (
                   <details key={`${selectedId}-sources`}>
@@ -133,15 +191,16 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
               <Link href={strainHref(selectedId, 'family')}>Its family</Link>
               {selected.lead && <Link href={`/strains/${selectedId}`}>Its terpenes</Link>}
             </p>
-          </article>
+          </article>}
         </div>
       </div>
 
       <section className={styles.below} aria-labelledby="reading-title">
         <h2 id="reading-title">How to read the map</h2>
         <ul className={styles.keys}>
+          <li data-mark="light">A light is the home of a strain. It comes on in the earliest year its sources give; strains without a date come last.</li>
           <li data-mark="group">A number is a group of strains. Open it to see them.</li>
-          <li data-mark="ancestor">A green ring marks an ancestor of the strain you picked.</li>
+          <li data-mark="ancestor">A ring marks an ancestor of the strain you picked.</li>
           <li data-mark="line">A line runs from parent to offspring. Dashed means disputed.</li>
         </ul>
         <p>To zoom, use the buttons, pinch, or hold Ctrl or Cmd while you scroll.</p>

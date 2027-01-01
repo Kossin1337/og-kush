@@ -65,7 +65,7 @@
   }
 }
 
-.sum {
+.cross {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
@@ -75,7 +75,7 @@
     gap: 1rem;
   }
 
-  /* Every strain shares the same rows, so names, notes and terpenes line up across the sum. */
+  /* Every strain shares the same rows, so names, notes and terpenes line up across the cross. */
   article {
     position: relative;
     display: grid;
@@ -87,28 +87,6 @@
     border-radius: 1.75rem;
     background: radial-gradient(90% 60% at 50% 22%, #fff 0%, color-mix(in oklab, var(--lead) 24%, #fff) 80%, color-mix(in oklab, var(--lead) 38%, #fff) 130%);
     text-align: center;
-
-    /* The + and = sit on the seam between two panels. */
-    &[data-sign]::before {
-      content: attr(data-sign) / '';
-      position: absolute;
-      top: clamp(4.5rem, 11vw, 11rem);
-      left: -0.5rem;
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      width: clamp(2.75rem, 5vw, 4.5rem);
-      aspect-ratio: 1;
-      padding-bottom: 0.12em;
-      border-radius: 50%;
-      background: $leaf;
-      color: $limegreen;
-      font-family: var(--font-display), serif;
-      font-size: clamp(1.8rem, 3.4vw, 3rem);
-      font-weight: 900;
-      line-height: 1;
-      transform: translateX(-50%);
-    }
   }
 
   article[data-child] {
@@ -117,10 +95,11 @@
     @media (max-width: calc($bp-lg - 0.02rem)) {
       grid-column: 1 / -1;
 
-      &::before {
+      /* The offspring sits under its parents here, so the arrow comes in from above and points down. */
+      .sign {
         top: -0.3rem;
         left: 50%;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%) rotate(90deg);
       }
     }
   }
@@ -142,6 +121,13 @@
 
   p {
     margin: 0 0 1rem;
+  }
+
+  /* How well the link was checked, on a line of its own. */
+  h3 + p > span {
+    display: block;
+    width: fit-content;
+    margin: 0.25rem auto 0;
   }
 
   ul {
@@ -182,6 +168,26 @@
   i > i {
     min-width: 0.3rem;
     transition: width 0.6s $ease;
+  }
+}
+
+/* The × and the arrow sit on the seam between two panels. */
+.sign {
+  position: absolute;
+  top: clamp(4.5rem, 11vw, 11rem);
+  left: -0.5rem;
+  z-index: 1;
+  width: clamp(2.75rem, 5vw, 4.5rem);
+  border-radius: 50%;
+  background: $leaf;
+  transform: translateX(-50%);
+
+  path {
+    fill: none;
+    stroke: $limegreen;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 

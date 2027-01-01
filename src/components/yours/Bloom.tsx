@@ -2,20 +2,22 @@
 
 import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { percentText } from '@/lib/strainTerpenes'
-import { terpeneField } from '../strains/field'
 import { fitName } from '../strains/nameSize'
 import { fitBloom, ROOT, TILT } from '../strains/petals/fit'
 import { useInView, useReducedMotion } from '../three/hooks'
-import { buildTerpeneCells, describeTerpenes } from '../three/terpeneMapping'
+import { describeTerpenes } from '../three/terpeneMapping'
 import { type BloomStage, createBloomStage } from './bloomStage'
 import { drawnBloomSrc } from './drawnBloom'
+import { GLASS, GLASS_BODY, GLASS_MIDDLE, GLASS_ROOM, glassBehind, glassInFront, glassSrc } from './glass'
 import type { Unit } from './jar'
 import { withUnit } from './numbers'
+import { jarCells, type Part, partField, UNLISTED, UNLISTED_NAME } from './profile'
 import styles from './Bloom.module.scss'
 
 interface BloomProps {
   name: string
-  shares: { id: string; share: number }[]
+  /** Largest first, and last the part of the total that is not listed. */
+  shares: Part[]
   nameOf: (id: string) => string
   unit: Unit
   amountOf: (id: string) => number
@@ -41,8 +43,9 @@ interface Handle {
 /** Room between the middles of two labels. */
 const GAP = 50
 const NARROW = 620
+const [BEHIND, IN_FRONT] = [glassSrc(glassBehind()), glassSrc(glassInFront())]
 
-/** The jar's bloom with the name behind it. The labels at its edge can be pulled out and pushed in. */
+/** The jar's bloom in its glass, with the name behind it. The labels at its edge can be pulled out and pushed in. */
 export default function Bloom(props: BloomProps) {
   const { name, shares, nameOf, unit, amountOf, reach, focus, onFocus, onPull, ripple, onStage } = props
   const box = useRef<HTMLDivElement>(null)
@@ -64,16 +67,17 @@ export default function Bloom(props: BloomProps) {
   const still = useReducedMotion()
 
   const key = JSON.stringify(shares)
-  const cells = useMemo(
-    () => buildTerpeneCells((JSON.parse(key) as BloomProps['shares']).map(({ id, share }) => ({ id, weight: share }))),
-    [key],
-  )
+  const cells = useMemo(() => jarCells(JSON.parse(key) as Part[]), [key])
 
-  // ---- Where the bloom stands in its box
+  // ---- Where the jar stands in its box, and the bloom in the jar
   const { width, height } = size
   const narrow = width < NARROW
-  const side = narrow ? Math.min(width * 0.78, height * 0.74) : Math.min(width * 0.74, height * 0.84)
-  const middle = { x: width * (narrow ? 0.5 : 0.52), y: height * (narrow ? 0.68 : 0.59) }
+  const shape = GLASS.height / GLASS.width
+  const wide = narrow ? Math.min(width * 0.7, (height - 146) / shape) : Math.min(width * 0.64, (height * 0.76) / shape)
+  const tall = wide * shape
+  const jar = { left: width * (narrow ? 0.5 : 0.63) - wide / 2, top: height - tall - (narrow ? 14 : height * 0.06) }
+  const side = wide * GLASS_ROOM
+  const middle = { x: jar.left + wide * GLASS_MIDDLE.x, y: jar.top + tall * GLASS_MIDDLE.y }
 
   const handles = useMemo((): Handle[] => {
     if (cells.length === 0 || width === 0) return []
@@ -92,7 +96,7 @@ export default function Bloom(props: BloomProps) {
       const x = Math.min(width - words, Math.max(words, middle.x + sideways * edge))
       return { id, share, side: sideways, x, y: centre - up * Math.cos(TILT) * (ROOT + own[0]!.length) * radius }
     })
-    const shown = all.slice(0, narrow ? 4 : 6)
+    const shown = all.filter(({ id }, index) => id === UNLISTED || index < (narrow ? 4 : 6))
     for (const way of [-1, 1]) {
       const list = shown.filter((handle) => handle.side === way)
       for (let step = 0; step < 30; step++) {
@@ -190,27 +194,59 @@ export default function Bloom(props: BloomProps) {
     }
   }
 
+  const placed = {
+    left: jar.left,
+    top: jar.top,
+    width: wide,
+    height: tall,
+    visibility: width > 0 ? undefined : 'hidden',
+  } as const
   const title = name || 'Your jar'
   const { lines, one, two } = fitName(title)
+  // The lid is not clear, so the name ends before it. One that would become small for that stands in front of the glass.
+  const free = jar.left + wide * 0.06 - Math.min(64, Math.max(20, width * 0.05))
+  const ahead = !narrow && width > 0 && free / two < 84
   return (
     <div
       ref={box}
       className={styles.box}
-      style={{ '--one': one, '--two': two, '--lines': lines.length } as React.CSSProperties}
+      style={
+        {
+          '--one': one,
+          '--two': two,
+          '--lines': lines.length,
+          '--free': !narrow && width > 0 && !ahead ? `${free}px` : undefined,
+        } as React.CSSProperties
+      }
     >
-      <h1 className={styles.title}>
+      <h1 className={styles.title} data-ahead={ahead ? '' : undefined}>
         {lines.map((line, index) => (
           <span key={index}>{line} </span>
         ))}
       </h1>
+      <div className={styles.glass} style={placed} aria-hidden="true">
+        <i
+          style={{
+            left: `${GLASS_BODY.left * 100}%`,
+            top: `${GLASS_BODY.top * 100}%`,
+            width: `${GLASS_BODY.width * 100}%`,
+            height: `${GLASS_BODY.height * 100}%`,
+            borderRadius: wide * GLASS_BODY.round,
+          }}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- a drawing in the code */}
+        <img src={BEHIND} alt="" />
+      </div>
       <div
         ref={host}
         className={styles.bloom}
         role="img"
         aria-label={
           shares.length > 0
-            ? describeTerpenes(shares.map(({ id, share }) => ({ id, weight: share })))
-            : 'A bud without petals'
+            ? describeTerpenes(
+                shares.map(({ id, share }) => ({ id: id === UNLISTED ? 'not listed' : id, weight: share })),
+              )
+            : 'A glass jar with a pale bud'
         }
         onPointerDown={(event) => {
           if (event.button > 0 || plain) return
@@ -235,18 +271,27 @@ export default function Bloom(props: BloomProps) {
           />
         )}
       </div>
+      <div className={styles.glass} style={placed} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a drawing in the code */}
+        <img src={IN_FRONT} alt="" />
+      </div>
       <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element -- drawn for browsers without scripts */}
-        <img
-          className={styles.drawn}
-          src={`/strains/yours/drawn?${shares.map(({ id, share }) => `${id}=${share.toFixed(3)}`).join('&')}`}
-          alt=""
-        />
+        {/* eslint-disable @next/next/no-img-element -- drawn for browsers without scripts */}
+        <div className={styles.drawn}>
+          <img src={BEHIND} alt="" />
+          <img
+            src={`/strains/yours/drawn?${shares.map(({ id, share }) => (id === UNLISTED ? 'total=1' : `${id}=${share.toFixed(3)}`)).join('&')}`}
+            alt=""
+          />
+          <img src={IN_FRONT} alt="" />
+        </div>
+        {/* eslint-enable @next/next/no-img-element */}
       </noscript>
       {/* The sliders do the same for keyboards and screen readers. */}
       <div aria-hidden="true">
         {handles.map(({ id, share, side: way, x, y }) => {
           const own = pull?.id === id
+          const bare = id === UNLISTED
           // While it is held it shows its name, which needs room on that side.
           const words = nameOf(id).length * 8.2 + 96
           const at = own
@@ -258,23 +303,24 @@ export default function Bloom(props: BloomProps) {
               className={styles.handle}
               data-side={way < 0 ? 'left' : 'right'}
               data-held={own ? '' : undefined}
+              data-bare={bare ? '' : undefined}
               data-dim={focus && focus !== id ? '' : undefined}
               style={
                 {
-                  '--field': terpeneField(id).background,
-                  color: terpeneField(id).color,
+                  '--field': partField(id).background,
+                  color: partField(id).color,
                   transform: `translate(${at.x}px, ${at.y}px)`,
                 } as React.CSSProperties
               }
-              onPointerDown={(event) => event.button === 0 && take(event, id)}
+              onPointerDown={(event) => event.button === 0 && !bare && take(event, id)}
               onPointerMove={(event) => held.current && move(event)}
               onPointerUp={release}
               onPointerCancel={release}
-              onPointerEnter={(event) => event.pointerType === 'mouse' && !held.current && onFocus(id)}
+              onPointerEnter={(event) => event.pointerType === 'mouse' && !bare && !held.current && onFocus(id)}
               onPointerLeave={() => !held.current && onFocus(null)}
             >
               <span>
-                <i>{nameOf(id)} </i>
+                <i>{bare ? UNLISTED_NAME : nameOf(id)} </i>
                 <b>{own ? withUnit(amountOf(id), unit) : percentText(share)}</b>
               </span>
             </div>
@@ -283,7 +329,7 @@ export default function Bloom(props: BloomProps) {
       </div>
       {shares.length > 0 && width > 0 && !plain && (
         <p className={styles.hint} aria-hidden="true">
-          Pull a label out for more, push it in for less
+          Drag a label: outwards adds more of that terpene, inwards takes some away
         </p>
       )}
     </div>

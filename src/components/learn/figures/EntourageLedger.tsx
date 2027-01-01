@@ -74,7 +74,7 @@ export default function EntourageLedger({ tests }: { tests: LedgerTest[] }) {
                 <li key={paperId} id={paperId} data-step>
                   <p>
                     {text}
-                    {whole && ` For the paper as a whole we say “${whole}”, because it also tested something else.`}
+                    {whole && ` The same paper also tested other things. In the library we file it under “${whole}”.`}
                   </p>
                   <Link href={`/research/${paperId}`}>
                     <SubjectMark subject={subject} size={18} />

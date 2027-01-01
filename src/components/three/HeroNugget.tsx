@@ -23,6 +23,7 @@ import {
   Scene,
   SphereGeometry,
   Vector3,
+  type WebGLRenderer,
 } from 'three'
 import { aimLamp, createLamp, type Lamp, stepLamp } from './lamp'
 import { budBox, BUD_FRAME } from './budFrame'
@@ -158,6 +159,15 @@ const SMOOTH = 1 / 40
 /** Seconds per frame from which turning by itself costs more than it gives: links would wait for the bud. */
 const HOPELESS = 0.12
 const LOWEST_DPR = 0.75
+/** Milliseconds the page has to itself before the 3D starts. */
+const START_AFTER = 300
+
+/** True when the processor draws instead of a graphics card. Then every turning frame is slow, so there is no need to measure. */
+function drawnByProcessor(gl: WebGLRenderer): boolean {
+  const context = gl.getContext()
+  const info = context.getExtension('WEBGL_debug_renderer_info')
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER)))
+}
 
 /**
  * Lowers the resolution one step at a time when the GPU cannot keep up. Never raises it again, so it cannot flicker.
@@ -173,16 +183,19 @@ function AdaptiveResolution({ maxDpr, onStruggle }: { maxDpr: number; onStruggle
     if (s.gaps === 1) return
     s.frames++
     // The first frames include shader compilation.
-    if (s.frames <= (delta > HOPELESS ? 3 : 10)) return
+    if (s.frames <= (delta > HOPELESS ? 2 : 10)) return
     s.counted++
     s.time += delta
-    if (s.counted < 40 && !(s.time > 1.5 && s.counted >= 4)) return
+    if (s.counted < 40 && !(s.time > 0.8 && s.counted >= 3)) return
     const average = s.time / s.counted
     const dpr = s.dpr || Math.min(window.devicePixelRatio, maxDpr)
-    if (average > SMOOTH && dpr > LOWEST_DPR) {
+    // What a frame would cost at the lowest resolution, if every pixel less made it faster.
+    const atBest = average * Math.min(1, LOWEST_DPR / dpr) ** 2
+    if (atBest > HOPELESS) onStruggle?.()
+    else if (average > SMOOTH && dpr > LOWEST_DPR) {
       s.dpr = average > HOPELESS ? LOWEST_DPR : Math.max(LOWEST_DPR, dpr * 0.75)
       setDpr(s.dpr)
-    } else if (average > HOPELESS) onStruggle?.()
+    }
     s.frames = 0
     s.counted = 0
     s.time = 0
@@ -281,6 +294,11 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
 
   useEffect(() => {
     if (!compiled || !grown || growth.get() === 1) return
+    if (autoSpin === 0) {
+      growth.set(1)
+      invalidate()
+      return
+    }
     // Turns as it opens, like a time-lapse, and slows down to its usual spin.
     startSpin(spin.current, 3.2)
     const run = animate(growth, 1, {
@@ -289,7 +307,7 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
       onUpdate: () => invalidate(),
     })
     return () => run.stop()
-  }, [compiled, grown, growth, invalidate, spin])
+  }, [autoSpin, compiled, grown, growth, invalidate, spin])
 
   useFrame((_, delta) => {
     const size = 1 - (1 - growth.get()) ** 3
@@ -353,9 +371,16 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
   const visible = useInView(wrapper, '80px')
   const [quality, setQuality] = useState<NuggetQuality | null>(null)
 
+  // Starting 3D can hold up a slow device for seconds. Someone who is typing or has the menu open goes first.
   useEffect(() => {
-    const width = wrapper.current?.clientWidth ?? 0
-    if (webglAvailable()) setQuality(width < cfg.reducedBelowWidth ? cfg.quality.reduced : cfg.quality.full)
+    const start = () => {
+      if (document.activeElement?.matches('input, textarea') || document.querySelector('header[data-open]')) return
+      clearInterval(timer)
+      const width = wrapper.current?.clientWidth ?? 0
+      if (webglAvailable()) setQuality(width < cfg.reducedBelowWidth ? cfg.quality.reduced : cfg.quality.full)
+    }
+    const timer = window.setInterval(start, START_AFTER)
+    return () => clearInterval(timer)
   }, [])
 
   // Listens on the window: text and controls lie over the bud and would swallow the pointer.
@@ -436,6 +461,7 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
             state.gl.toneMapping = NeutralToneMapping
             state.gl.toneMappingExposure = cfg.light.exposure
             redraw.current = () => state.invalidate()
+            if (drawnByProcessor(state.gl)) rest()
           }}
         >
           <StudioLight />

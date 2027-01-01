@@ -6,13 +6,14 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition, type CSSProperties, type ReactNode } from 'react'
 import type { CompareColumn, CompareModel, ComparePair, CompareStatus } from '@/app/compare/model'
 import type { Segment } from '@/lib/strainFilters'
-import { amountFormat, percentText } from '@/lib/strainTerpenes'
+import { amountFormat, percentText, UNKNOWN_PINENE } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { byScore, type StrainChoice } from '@/lib/strainChoices'
 import StrainField from '../StrainField'
 import TerpeneBar from '../TerpeneBar'
 import CompareStage from './petals/CompareStage'
 import EvidenceChips from './EvidenceChips'
+import { type Light, lightOf, litStage } from './light'
 import styles from './CompareView.module.scss'
 
 /** Which strains can get a score: those with measured amounts, and those that score with each strain already chosen. */
@@ -27,6 +28,9 @@ const EASE = [0.2, 0.8, 0.2, 1] as const
 const SLOT = ['First strain', 'Second strain', 'Third strain']
 const ORDINAL = ['1st', '2nd', '3rd']
 
+/** An empty seat waits in the site's own light. */
+const LIME: Light = { glow: '#c4ff78', shade: '#32cd32' }
+
 const ordinal = (place: number) => ORDINAL[place - 1] ?? `${place}th`
 
 const NO_VALUE: Record<Exclude<CompareStatus['kind'], 'amount' | 'ranked'>, string> = {
@@ -34,7 +38,7 @@ const NO_VALUE: Record<Exclude<CompareStatus['kind'], 'amount' | 'ranked'>, stri
   absent: 'not found',
   unknown: 'no data',
   'see-forms': 'see alpha and beta',
-  'form-unknown': 'pinene, type not stated',
+  'form-unknown': UNKNOWN_PINENE.toLowerCase(),
 }
 
 const NO_SCORE = {
@@ -122,13 +126,16 @@ export default function CompareView({
   options,
   scores,
   factRows,
+  example = false,
   children,
 }: {
   model: CompareModel
   options: StrainChoice[]
   scores: PartnerScores
   factRows: string[]
-  /** Shown when there is nothing to compare yet. */
+  /** Nobody chose these strains yet. The pair shows what the page does and gives way to any choice. */
+  example?: boolean
+  /** Messages and pairs to try. */
   children?: ReactNode
 }) {
   const { columns, rows, pairs, finding } = model
@@ -141,6 +148,13 @@ export default function CompareView({
   // Two measured strains are put together on the stage, which also says how much they overlap.
   const joined = pairs.length === 1 && pairs[0]!.result.score !== null ? pairs[0] : undefined
   const slots = Math.max(2, columns.length)
+
+  // Each half is lit in the leading terpene of its strain.
+  const lights = Array.from({ length: slots }, (_, slot) => {
+    const lead = columns[slot]?.weights?.weights[0]?.id
+    return lead ? lightOf(lead) : LIME
+  })
+  const lit = litStage(lights.map(({ shade }) => shade))
 
   const choose = (slot: number, id: string) => {
     const next = [...ids]
@@ -241,9 +255,12 @@ export default function CompareView({
       style={{ '--columns': slots } as CSSProperties}
       data-pending={pending ? '' : undefined}
     >
-      <header className={styles.intro}>
+      <header className={styles.intro} style={{ '--light': lit } as CSSProperties}>
         <div className={styles.head}>
-          <h1>Compare strains</h1>
+          <div>
+            <h1>Compare strains</h1>
+            {example && <p className={styles.example}>An example. Change either side.</p>}
+          </div>
           {finding ? (
             <div className={styles.finding} aria-live="polite">
               <p>{finding.headline}</p>
@@ -259,10 +276,12 @@ export default function CompareView({
             columns={columns}
             slots={slots}
             pair={joined}
+            sway={example}
+            lights={lights.map(({ glow }) => glow)}
             picker={(slot) => picker(slot, 'Choose one')}
           />
           {columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
-        {finding && hint}
+          {finding && hint}
           <noscript>
             <button type="submit" className={styles.send}>
               Compare

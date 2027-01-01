@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildComparison, findingFor } from '@/app/compare/model'
+import { buildComparison, EXAMPLE, findingFor } from '@/app/compare/model'
 import { findingOf } from '@/components/strains/finding'
+import { lightOf, litStage, STAGE_INK } from '@/components/strains/light'
+import { contrast } from '@/components/terpenes/ink'
 import { strains } from '@/lib/data'
+import { TERPENE_COLORS } from '@/lib/terpeneColors'
 
 const measured = strains.filter((s) => s.terpeneProfile)
 const ranking = strains.filter((s) => !s.terpeneProfile && s.dominantTerpenes?.length)
@@ -59,5 +62,25 @@ describe('buildComparison', () => {
     const { rows } = buildComparison([withForms.id, withoutForm.id])
     expect(rows.find(({ id }) => id === 'pinene')!.cells[0]).toEqual({ kind: 'see-forms' })
     expect(rows.find(({ id }) => id === 'alpha-pinene')!.cells[1]).toEqual({ kind: 'form-unknown' })
+  })
+})
+
+describe('the stage of the comparison', () => {
+  it('opens on a pair with a score, many samples and two different lights', () => {
+    const { columns, pairs } = buildComparison(EXAMPLE)
+    expect(pairs[0]!.result.score).toBeGreaterThan(0.4)
+    expect(pairs[0]!.result.score).toBeLessThan(0.6)
+    expect(columns[0]!.weights!.weights[0]!.id).not.toBe(columns[1]!.weights!.weights[0]!.id)
+  })
+  it('keeps dark words readable in the light of every terpene', () => {
+    for (const id of Object.keys(TERPENE_COLORS)) {
+      const { shade, glow } = lightOf(id)
+      expect(contrast(shade, STAGE_INK), id).toBeGreaterThanOrEqual(4.9)
+      expect(contrast(glow, STAGE_INK), id).toBeGreaterThan(contrast(shade, STAGE_INK))
+      for (const other of Object.keys(TERPENE_COLORS)) {
+        const stops = litStage([shade, lightOf(other).shade]).match(/#\w{6}/g)!
+        for (const color of stops) expect(contrast(color, STAGE_INK), `${id} and ${other}`).toBeGreaterThanOrEqual(4.85)
+      }
+    }
   })
 })

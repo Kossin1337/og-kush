@@ -92,6 +92,19 @@ export function fillTexture(
   if (mipmaps) gl.generateMipmap(gl.TEXTURE_2D)
 }
 
+/** Runs a program once over a new square texture. */
+export function paintTexture(gl: WebGL2RenderingContext, texture: WebGLTexture, size: number, paint: () => void): void {
+  fillTexture(gl, texture, { data: new Uint8Array(size * size * 4), width: size, height: size })
+  const frame = gl.createFramebuffer()
+  gl.bindFramebuffer(gl.FRAMEBUFFER, frame)
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+  gl.viewport(0, 0, size, size)
+  gl.disable(gl.BLEND)
+  paint()
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+  gl.deleteFramebuffer(frame)
+}
+
 /** Loads and decodes a picture away from the main thread, ready to be uploaded without a pause. */
 export async function loadBitmap(url: string, signal: AbortSignal): Promise<ImageBitmap> {
   const response = await fetch(url, { signal })

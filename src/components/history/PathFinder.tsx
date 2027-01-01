@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { kinship, shortName, type Kinship } from '@/lib/genealogy'
 import type { TreeEdge } from '@/lib/lineage'
 import Bloom from './Bloom'
+import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import styles from './PathFinder.module.scss'
 import type { SlimLineage, SlimNode } from './slim'
@@ -28,7 +29,8 @@ function describe({ meet, fromA, fromB }: Kinship, name: (id: string) => string,
 }
 
 /** Lines run down from the older strain at the top. */
-function Line({ kin, nodeOf, onSelect }: { kin: Kinship; nodeOf: Map<string, SlimNode>; onSelect: (id: string) => void }) {
+function Line({ kin, lineage, nodeOf, onSelect }: { kin: Kinship; lineage: SlimLineage; nodeOf: Map<string, SlimNode>; onSelect: (id: string) => void }) {
+  const checkOn = (link: TreeEdge) => lineage.edges.find(({ parent, child }) => parent === link.parent && child === link.child)?.check ?? null
   const strain = (id: string, className?: string) => {
     const node = nodeOf.get(id)!
     return (
@@ -43,7 +45,9 @@ function Line({ kin, nodeOf, onSelect }: { kin: Kinship; nodeOf: Map<string, Sli
       <ol>
         {[...links].reverse().map((edge) => (
           <li key={edge.child} data-confidence={edge.confidence}>
-            <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
+            <small>
+              {CONFIDENCE_LABEL[edge.confidence]} <Checked check={checkOn(edge)} />
+            </small>
             {strain(edge.child)}
           </li>
         ))}
@@ -112,11 +116,11 @@ export default function PathFinder({ lineage, selectedId, onSelect, onShow }: Pr
       </div>
       {kin && (
         <div className={styles.lines}>
-          <Line kin={kin} nodeOf={nodeOf} onSelect={onSelect} />
+          <Line kin={kin} lineage={lineage} nodeOf={nodeOf} onSelect={onSelect} />
           {firm && (
             <div>
               <h3>Without disputed links</h3>
-              <Line kin={firm} nodeOf={nodeOf} onSelect={onSelect} />
+              <Line kin={firm} lineage={lineage} nodeOf={nodeOf} onSelect={onSelect} />
             </div>
           )}
         </div>

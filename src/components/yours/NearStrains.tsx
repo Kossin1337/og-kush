@@ -10,6 +10,8 @@ const listed = new Intl.ListFormat('en-GB')
 
 interface NearStrainsProps {
   near: Near[]
+  /** How much of the label's total is on terpenes it lists, 0 to 1. */
+  listed: number
   /** How many terpenes were entered, those with a 0 included. */
   entered: number
   /** How many strains have amounts measured in flower. */
@@ -18,7 +20,7 @@ interface NearStrainsProps {
 }
 
 /** The tested strains with the most overlap, each with the common part of both profiles as a bar. */
-export default function NearStrains({ near, entered, total, nameOf }: NearStrainsProps) {
+export default function NearStrains({ near, listed: part, entered, total, nameOf }: NearStrainsProps) {
   const [first, ...rest] = near.slice(0, SHOWN)
   const lower = (id: string) => nameOf(id).toLowerCase()
   if (!first) {
@@ -79,6 +81,8 @@ export default function NearStrains({ near, entered, total, nameOf }: NearStrain
           Overlap is the part of two terpene profiles that is the same. It does not tell you which strain is in your
           jar: one name can test very differently from grower to grower. Only terpenes you entered are compared, with{' '}
           {near.length === total ? `all ${total}` : `${near.length} of ${total}`} strains measured in flower.
+          {part < 1 &&
+            ` They are ${percentText(part)} of the total on your label. Nobody knows what the other ${percentText(1 - part)} would change.`}
         </p>
       </header>
       <div className={styles.first}>{entry(first, true)}</div>

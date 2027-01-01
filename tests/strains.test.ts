@@ -6,9 +6,10 @@ import { evidenceOf, UNCHECKED } from '@/lib/strainEvidence'
 import { joinBlooms } from '@/components/strains/petals/joint'
 import { barPose, createPose } from '@/components/strains/petals/pose'
 import { buildTerpeneCells, CELLS, isSesquiterpene } from '@/components/three/terpeneMapping'
-import { potencyNotes, potencyOf, testedText } from '@/lib/potency'
+import { OTHER_TESTS, REPORTED_RATIOS } from '@/lib/otherTests'
+import { acidOnly, potencyNotes, potencyOf, repeatsTests, testedText, testLines } from '@/lib/potency'
 import { describe, expect, it } from 'vitest'
-import { strains, terpenes } from '@/lib/data'
+import { lineage, strains, terpenes } from '@/lib/data'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
 import { toCard } from '@/lib/strainCards'
 import {
@@ -21,7 +22,9 @@ import {
   matchedNickname,
   rowToCard,
   shareOf,
+  shelvesOf,
   smellCounts,
+  SORTS,
   toRow,
   type StrainFilters,
 } from '@/lib/strainFilters'
@@ -349,18 +352,89 @@ describe('facts in words', () => {
     expect(kept).toHaveLength(3)
   })
   it('never shows a THC figure without saying how much was tested', () => {
-    for (const { cannabinoids } of strains) {
-      if (!cannabinoids) continue
-      expect(testedText(cannabinoids)).toMatch(/tested|not stated/)
-      if (cannabinoids.n === 1) expect(potencyNotes(cannabinoids)[0]).toMatch(/one flower/)
+    for (const strain of strains) {
+      if (!strain.cannabinoids) continue
+      expect(testedText(strain), strain.id).toMatch(/tested|not stated|\d studies/)
+      if (strain.cannabinoids.n === 1 && !/studies/.test(testedText(strain)))
+        expect(potencyNotes(strain)[0], strain.id).toMatch(/one flower/)
     }
     expect(
       potencyOf({
-        thc: { min: 15.71, max: 17.86, unit: '% by weight' },
-        cbd: { min: null, max: 0.04, unit: '% by weight' },
-        sources: [],
+        id: 'nobody',
+        cannabinoids: {
+          thc: { min: 15.71, max: 17.86, unit: '% by weight' },
+          cbd: { min: null, max: 0.04, unit: '% by weight' },
+          sources: [],
+        },
       }).map(({ amount }) => amount),
     ).toEqual(['15.7 to 17.9%', 'up to 0.04%'])
+  })
+  const strainOf = (id: string) => strains.find((strain) => strain.id === id)!
+  it('takes every figure of another study from the notes, and leaves none of them out', () => {
+    for (const [id, tests] of Object.entries(OTHER_TESTS)) {
+      const notes = strainOf(id).notes ?? ''
+      for (const { min, max, counts, url } of tests) {
+        for (const value of [min, max]) {
+          const written = [`${value}`, `${Math.round(value * 10)} mg/g`]
+          expect(written.some((text) => notes.includes(text)), `${id} ${value}`).toBe(true)
+        }
+        if (counts === 'acid') expect(notes, id).toMatch(/THCA/)
+        const paper = /PMC\d+/.exec(notes) && /PMC\d+/.exec(url)?.[0]
+        const own = strainOf(id).terpeneProfile?.sources?.map((source) => source.url) ?? []
+        if (paper && !own.includes(url)) expect(notes, id).toContain(paper)
+      }
+    }
+    for (const { id, notes } of strains)
+      if (/\d(%| mg\/g) (THC|CBD)/.test(notes ?? '')) expect(OTHER_TESTS, id).toHaveProperty(id)
+  })
+  it('puts THC figures in one range only when they count the same thing', () => {
+    expect(potencyOf(strainOf('og-kush'))[0]!.amount).toBe('15.7 to 21.9%')
+    expect(testedText(strainOf('og-kush'))).toBe('5 samples in 2 studies')
+    expect(testLines(strainOf('og-kush')).apart.map(({ amount, why }) => [amount, why])).toEqual([
+      ['8.7% THCA', 'That is the acid alone. Heat can turn it into 7.6% THC at most.'],
+    ])
+    expect(potencyOf(strainOf('durban-poison'))[0]!.amount).toBe('11.5 to 27.1%')
+    expect(testedText(strainOf('green-crack'))).toBe('2 studies')
+    expect(potencyOf(strainOf('white-widow'))[0]!.amount).toBe('15.6%')
+    expect(testLines(strainOf('white-widow')).apart[0]!.amount).toBe('18.7% THC')
+    expect(acidOnly(strainOf('canna-tsu')).map(({ name, amount }) => `${amount} ${name}`)).toEqual(['3.2% THCA', '7.8% CBDA'])
+    for (const strain of strains) {
+      const { inRange, apart } = testLines(strain)
+      const placed = inRange.length + apart.length - (inRange.length > 0 ? 1 : 0)
+      expect(placed, strain.id).toBe(OTHER_TESTS[strain.id]?.length ?? 0)
+    }
+  })
+  it('does not repeat a broken down figure as a note, and keeps notes that say more', () => {
+    expect(repeatsTests('og-kush', 'THC differs between studies: one shop sample held 21.9% (PMC5798829).')).toBe(true)
+    const zager = strainOf('sour-diesel').notes!.split(/(?<=\.) (?=[A-Z])/).find((text) => text.includes('THCA'))!
+    expect(repeatsTests('sour-diesel', zager)).toBe(false)
+  })
+  it('shows a CBD to THC ratio only as its source has it, and shows every one there is', () => {
+    const storyOf = (id: string) => lineage.nodes.find((node) => node.id === id)
+    expect(storyOf('acdc')!.story).toContain(`High Times as about ${REPORTED_RATIOS.acdc!.cbd} parts CBD to 1 part THC`)
+    expect(storyOf('acdc')!.sources.map(({ url }) => url)).toContain(REPORTED_RATIOS.acdc!.url)
+    expect(strainOf('harlequin').notes).toContain(`THC:CBD of 1:${REPORTED_RATIOS.harlequin!.cbd} for one Harlequin`)
+    expect(strainOf('harlequin').dominantSources!.map(({ url }) => url)).toContain(REPORTED_RATIOS.harlequin!.url)
+    // The page marks both as not yet checked. When that changes, so must the mark.
+    const both = [...storyOf('acdc')!.sources, ...strainOf('harlequin').dominantSources!]
+    for (const { url } of Object.values(REPORTED_RATIOS))
+      expect(both.find((source) => source.url === url)!.verification).toBe('search-snippet')
+    for (const { id, notes } of strains) {
+      const text = `${notes} ${storyOf(id)?.story}`
+      if (/\d parts? (CBD|THC)|THC:CBD|CBD:THC/.test(text)) expect(REPORTED_RATIOS, id).toHaveProperty(id)
+    }
+  })
+  it('keeps strains with an order only on a shelf of their own and loses none', () => {
+    const rows = strains.map((strain) => toRow(strain, terpenes))
+    for (const sort of SORTS) {
+      const found = filterRows(rows, { ...NO_FILTERS, sort })
+      const [lab, order] = shelvesOf(found)
+      expect([lab!.kind, order!.kind]).toEqual(['measured', 'order'])
+      expect(lab!.rows.length + order!.rows.length).toBe(strains.length)
+      expect(lab!.rows.every(({ kind }) => kind === 'measured')).toBe(true)
+    }
+    const search = filterRows(rows, { ...NO_FILTERS, q: 'acdc' })
+    expect(shelvesOf(search, true)[0]!.rows[0]!.id).toBe('acdc')
   })
   it('names the nickname a search found', () => {
     expect(matchedNickname({ name: 'Sour Diesel', aliases: ['Sour D'] }, 'sour d')).toBeNull()

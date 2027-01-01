@@ -2,15 +2,24 @@
 
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { RESULT_LABEL } from '@/lib/paperResult'
-import { createPainter } from './crowdGl'
+import { COLOURS, type Colours, createPainter } from './crowdGl'
 import styles from './TopicCrowd.module.scss'
-import { buildWorld, flight, type Study, type View } from './world'
+import { boxOf, buildWorld, flight, type Study, type View } from './world'
+
+/**
+ * Where the words stand. `swing`: they change sides from step to step and the picture is as wide as the page.
+ * `quiet`: a small picture that never moves, for topics with little to show.
+ */
+export type Arrangement = 'right' | 'left' | 'swing' | 'quiet'
 
 interface Props {
   studies: Study[]
-  /** Stands on the light ground. */
+  arrangement: Arrangement
   opening: ReactNode
-  /** An element with `data-step="<study id>"` brings the camera to that study, `data-step="all"` shows every study. */
+  /**
+   * An element with `data-step="<study id>"` brings the camera to that study, `data-step="cannabis"` or "terpene" to
+   * that side, and `data-step="all"` shows every study. `data-turn` moves the picture to the left of a swinging page.
+   */
   children: ReactNode
 }
 
@@ -20,11 +29,23 @@ const smooth = (from: number, to: number, value: number) => {
 }
 const round = (value: number) => Math.round(value * 10) / 10
 
+/** The colours the page sets as `--seed-…`, so a new ground needs no new code. */
+function coloursOf(element: HTMLElement): Colours {
+  const style = getComputedStyle(element)
+  return Object.fromEntries(
+    COLOURS.map((name) => {
+      const hex = style.getPropertyValue(`--seed-${name}`).trim().replace('#', '')
+      const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join('') : hex.padEnd(6, 'f')
+      return [name, [0, 2, 4].map((at) => parseInt(full.slice(at, at + 2), 16) / 255)]
+    }),
+  ) as Colours
+}
+
 /**
  * Everyone who took part, as one seed each. The camera flies from study to study while the reader passes them, always
  * over the same plane, so twenty people look like few and five thousand like many.
  */
-export default function TopicCrowd({ studies, opening, children }: Props) {
+export default function TopicCrowd({ studies, arrangement, opening, children }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const dark = useRef<HTMLDivElement>(null)
@@ -42,7 +63,14 @@ export default function TopicCrowd({ studies, opening, children }: Props) {
     const beside = window.matchMedia('(min-width: 68rem)')
     const steps = [...root.current!.querySelectorAll<HTMLElement>('[data-step]')]
     const labels = [...names.current!.children] as HTMLElement[]
-    const focus = steps.map(({ dataset }) => world.heads.findIndex(({ id }) => id === dataset.step))
+    /** The heads each step is about. */
+    const focus = steps.map(({ dataset: { step } }) => {
+      const one = world.heads.filter(({ id, side }) => id === step || side === step)
+      return new Set(one.length > 0 ? one : world.heads)
+    })
+    const whole = focus.map((set) => set.size === world.heads.length)
+    const swing = () => arrangement === 'swing' && beside.matches
+    painter.paint(coloursOf(root.current!))
 
     let [width, height] = [1, 1]
     let views: View[] = []
@@ -57,14 +85,22 @@ export default function TopicCrowd({ studies, opening, children }: Props) {
       painter.resize()
       ;[width, height] = [sheet.clientWidth, sheet.clientHeight]
       const short = Math.min(width, height)
-      const all: View = {
-        x: (left + right) / 2,
-        y: (top + bottom) / 2,
-        across: Math.max(((right - left) * short) / (width * 0.86), ((bottom - top) * short) / (height * 0.78)),
-      }
-      views = focus.map((index) => {
-        const head = world.heads[index]
-        return head ? { x: head.x, y: head.y, across: Math.max(head.r * 2.5, 7) } : all
+      const room = swing() ? width * 0.5 : width
+      views = focus.map((set, step) => {
+        const heads = [...set]
+        // The quiet picture shows everyone all the time. Only the light moves.
+        if (heads.length === 1 && arrangement !== 'quiet') {
+          const head = heads[0]!
+          return { x: head.x, y: head.y, across: Math.max((head.r * 2.5 * short) / Math.min(room, height), 7) }
+        }
+        const box = arrangement === 'quiet' ? world.box : boxOf(heads)
+        const view = {
+          x: (box.left + box.right) / 2,
+          y: (box.top + box.bottom) / 2,
+          across: Math.max(((box.right - box.left) * short) / (room * 0.86), ((box.bottom - box.top) * short) / (height * 0.78)),
+        }
+        // In the opening the picture stands a little lower, clear of the menu.
+        return step === 0 && beside.matches ? { ...view, y: view.y - view.across * 0.03 } : view
       })
       flights = views.slice(1).map((view, index) => flight(views[index]!, view))
     }
@@ -94,16 +130,22 @@ export default function TopicCrowd({ studies, opening, children }: Props) {
       const open = still.matches ? 1 : Math.min(1, (now - began) / 1500)
       const index = Math.min(Math.floor(at), steps.length - 2)
       const part = at - index
-      const view = flights[index]!(part)
+      const view = { ...flights[index]!(part) }
       const between = (value: (step: number) => number) => value(index) * (1 - part) + value(index + 1) * part
 
-      const lit = world.heads.map((_, head) => between((step) => (focus[step] === -1 || focus[step] === head ? 1 : 0.17)))
+      // On a swinging page the others would stand behind the words, so there they go out.
+      const dim = swing() ? 0 : 0.17
+      const lit = world.heads.map((head) => between((step) => (focus[step]!.has(head) ? 1 : dim)))
       // On small screens the picture stands above the text, on a dark ground of its own.
       const split = beside.matches ? dark.current!.getBoundingClientRect().top - sheet.getBoundingClientRect().top : 0
+      if (swing()) {
+        const aside = between((step) => ('turn' in steps[step]!.dataset ? 0.24 : -0.24)) * width
+        view.x += (aside * view.across) / Math.min(width, height)
+      }
       painter.draw(view, split, lit, 1 - (1 - open) ** 3)
 
       // The groups get their names once all of them are in view on the dark ground.
-      const named = between((step) => (focus[step] === -1 && step > 0 ? 1 : 0))
+      const named = between((step) => (whole[step] && step > 0 ? 1 : 0))
       names.current!.style.opacity = String(smooth(0.75, 1, named))
       if (named > 0.7) nameGroups(view)
       if (visible && (at !== wanted || open < 1)) ask()
@@ -177,10 +219,10 @@ export default function TopicCrowd({ studies, opening, children }: Props) {
       sheet.removeEventListener('webglcontextlost', lost)
       painter.dispose()
     }
-  }, [world, left, top, right, bottom])
+  }, [world, arrangement])
 
   return (
-    <div ref={root} className={styles.crowd}>
+    <div ref={root} className={styles.crowd} data-arrange={arrangement}>
       <div className={styles.light} data-step="all">
         {opening}
       </div>
@@ -188,13 +230,21 @@ export default function TopicCrowd({ studies, opening, children }: Props) {
         <canvas ref={canvas} />
         {/* Without WebGL or JavaScript: one circle per study, at the same scale. */}
         <svg viewBox={[left, top, right - left, bottom - top].map(round).join(' ')}>
-          {world.heads.map(({ id, x, y, r, result }) => (
-            <circle key={id} cx={round(x)} cy={round(y)} r={round(r)} data-result={result} />
+          {world.heads.map(({ id, x, y, r, result, side, faint }) => (
+            <circle
+              key={id}
+              cx={round(x)}
+              cy={round(y)}
+              r={round(r)}
+              data-result={result}
+              data-side={side}
+              data-faint={faint || undefined}
+            />
           ))}
         </svg>
         <ul ref={names}>
-          {world.groups.map(({ result, count }) => (
-            <li key={result}>
+          {world.groups.map(({ side, result, count }) => (
+            <li key={side + result} data-side={side}>
               {RESULT_LABEL[result]}: {count}
             </li>
           ))}

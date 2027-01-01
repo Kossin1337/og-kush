@@ -7,13 +7,17 @@ import {
   type Jar,
   JAR_TERPENES,
   nearest,
+  profileOf,
   readJar,
   sharesOf,
   toAmount,
+  totalTooSmall,
+  unlistedOf,
   writeJar,
 } from '@/components/yours/jar'
 import { readLabel } from '@/components/yours/label'
 import { LABEL_STUDIES } from '@/components/yours/labels'
+import { jarCells, UNLISTED } from '@/components/yours/profile'
 import { papers, strains } from '@/lib/data'
 import { similarity } from '@/lib/similarity'
 
@@ -69,6 +73,7 @@ describe('reading a label', () => {
     expect(readLabel('Myrcene 0.52%, Limonene 0.31%')).toEqual({
       unit: 'percent',
       amounts: { myrcene: 0.52, limonene: 0.31 },
+      total: null,
       unknown: [],
       unsure: [],
     })
@@ -133,6 +138,24 @@ describe('reading a label', () => {
     })
   })
 
+  it('reads the total of the label', () => {
+    expect(readLabel('Total Terpenes: 2.31%, Myrcene 0.82%, Limonene 0.41%')).toMatchObject({
+      unit: 'percent',
+      amounts: { myrcene: 0.82, limonene: 0.41 },
+      total: 2.31,
+      unknown: [],
+    })
+    expect(readLabel('Myrcene 8.2 mg/g\nLimonene 4.1 mg/g\nTotal identified terpenes 23.1 mg/g')).toMatchObject({
+      unit: 'mgg',
+      total: 23.1,
+    })
+    expect(readLabel('2.31% total terpenes, Myrcene 0.82%, Limonene 0.41%').total).toBe(2.31)
+    expect(readLabel('Myrcene 0.82%\nLimonene 0.41%\nTotal 1.95%').total).toBe(1.95)
+    // Other sums of a report.
+    expect(readLabel('Total THC 24%\nTotal cannabinoids 27%\nMyrcene 0.82%').total).toBeNull()
+    expect(readLabel('Total 27%\nMyrcene 0.82%').total).toBeNull()
+  })
+
   it('says what it does not know and where it guessed', () => {
     const read = readLabel('THC 24%\nTotal terpenes 2.1%\nFenchol 0.04%\nCaryophyllene oxide 0.02%\nMyrcene 0.52%')
     expect(read.amounts).toEqual({ myrcene: 0.52 })
@@ -141,7 +164,7 @@ describe('reading a label', () => {
     expect(readLabel('Terpene results - Myrcene 7.4 mg/g Farnesol 0.3 mg/g a-Pinene <LOQ').unknown).toEqual([
       'farnesol',
     ])
-    expect(readLabel('hello')).toEqual({ unit: null, amounts: {}, unknown: [], unsure: [] })
+    expect(readLabel('hello')).toEqual({ unit: null, amounts: {}, total: null, unknown: [], unsure: [] })
   })
 
   it('survives long nonsense quickly', () => {
@@ -201,4 +224,39 @@ it('no strain has the address of this page', () => {
 
 it('draws only figures that the papers about labels state', () => {
   for (const { id, figure } of LABEL_STUDIES) expect(papers.find((paper) => paper.id === id)!.finding).toContain(figure)
+})
+
+describe('the part that is not listed', () => {
+  const jar = readJar({ total: '2.31', myrcene: '0.82', limonene: '0.41' })
+  it('makes shares of the total and keeps the rest apart', () => {
+    expect(unlistedOf(jar)).toBe(1.08)
+    expect(profileOf(jar).map(({ id, share }) => [id, Math.round(share * 100)])).toEqual([
+      ['myrcene', 35],
+      ['limonene', 18],
+      [UNLISTED, 47],
+    ])
+    expect(readJar(Object.fromEntries(new URLSearchParams(writeJar(jar))))).toEqual(jar)
+    expect(unlistedOf(inUnit(jar, 'mgg'))).toBe(10.8)
+  })
+  it('leaves rounding and impossible totals out', () => {
+    expect(unlistedOf({ ...jar, total: 1.24 })).toBe(0)
+    expect(unlistedOf({ ...jar, total: 1 })).toBe(0)
+    expect(totalTooSmall({ ...jar, total: 1 })).toBe(true)
+    expect(readJar({ total: '0', myrcene: '1' }).total).toBeNull()
+  })
+  it('puts bare petals last and keeps every other petal where its share puts it', () => {
+    const cells = jarCells(profileOf(jar))
+    expect(cells).toHaveLength(260)
+    expect(cells[0]!.id).toBe('myrcene')
+    const bare = cells.filter(({ id }) => id === UNLISTED)
+    expect(bare.length / 260).toBeCloseTo(0.4675, 1)
+    expect(cells.slice(-bare.length)).toEqual(bare)
+    expect(bare[0]!.length).toBeLessThan(cells[0]!.length)
+  })
+  it('does not change the overlap', () => {
+    const query = { myrcene: '0.5', limonene: '0.3', 'beta-caryophyllene': '0.3', linalool: '0.1', humulene: '0.1' }
+    const scores = (total?: string) => nearest(readJar({ ...query, total }), labStrains).map(({ score }) => score)
+    expect(scores('2.5')).toEqual(scores())
+    expect(scores().length).toBeGreaterThan(5)
+  })
 })

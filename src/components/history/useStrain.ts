@@ -4,19 +4,21 @@ import { DEFAULT_STRAIN } from './slim'
 
 /**
  * The selected strain lives in the address, so links, reload and the back button all work.
+ * `named` says whether the address names a strain; if not, the default one is selected.
  * Next keeps useSearchParams in step with history.pushState, without asking the server for the page again.
  */
-export function useStrain(ids: string[]): [string, (id: string) => void] {
+export function useStrain(ids: string[]): [selected: string, select: (id: string) => void, named: boolean] {
   const path = usePathname()
   const requested = useSearchParams().get('strain')
-  const selected = requested && ids.includes(requested) ? requested : ids.includes(DEFAULT_STRAIN) ? DEFAULT_STRAIN : (ids[0] ?? '')
+  const named = requested !== null && ids.includes(requested)
+  const selected = named ? requested : ids.includes(DEFAULT_STRAIN) ? DEFAULT_STRAIN : (ids[0] ?? '')
   const select = useCallback(
     (id: string) => {
       window.history.pushState(null, '', `${path}?strain=${encodeURIComponent(id)}`)
     },
     [path],
   )
-  return [selected, select]
+  return [selected, select, named]
 }
 
 /** Brings a section into view after a choice made elsewhere on the page. */

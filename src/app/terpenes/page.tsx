@@ -43,7 +43,7 @@ export default function TerpenesPage() {
       <TerpeneIndex rows={rows}>
         <header className={styles.intro}>
           {opener && <MoleculeSketch molecule={opener} />}
-          <h1>Part of the smell has a shape</h1>
+          <h1>Molecules you can smell</h1>
           <p>
             Terpenes make up part of the smell of cannabis. <Link href="/learn/what-are-terpenes">Other compounds make the rest</Link>.
             Open a terpene to turn it around and see what was tested, and in whom.

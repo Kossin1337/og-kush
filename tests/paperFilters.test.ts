@@ -70,6 +70,7 @@ describe('filters in the URL', () => {
     const filters = {
       q: 'α-pinene & sleep',
       who: 'people' as const,
+      given: 'terpene' as const,
       type: 'rct',
       terpene: 'alpha-pinene',
       topic: 'sleep',
@@ -96,6 +97,12 @@ describe('matching', () => {
     const nullTrial = entry({ evidenceLevel: 'rct', finding: 'NULL RESULT. None.' })
     expect(matchesFilters(nullTrial, { ...NO_FILTERS, found: ['null', 'safety'] })).toBe(true)
     expect(matchesFilters(nullTrial, { ...NO_FILTERS, found: ['null'], who: 'animals' })).toBe(false)
+  })
+  it('tells cannabis from a terpene alone', () => {
+    const given = (given: 'cannabis' | 'terpene') => papers.map(toLibraryEntry).filter((item) => matchesFilters(item, { ...NO_FILTERS, given })).map(({ id }) => id)
+    expect(given('terpene')).toContain('wang-2017-borneol-analgesia')
+    expect(given('cannabis')).not.toContain('wang-2017-borneol-analgesia')
+    expect(given('cannabis')).toContain('wang-2021-chronic-pain')
   })
   it('works without topics, and with them', () => {
     expect(matchesFilters(entry({}), { ...NO_FILTERS, topic: 'sleep' })).toBe(false)

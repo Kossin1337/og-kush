@@ -14,7 +14,8 @@ import { guidesCiting } from '@/components/learn/guides'
 import { sentencesOf } from '@/components/learn/types'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
 import { parseFinding, type Subject, subjectOf, toLibraryEntry, topicLabel } from '@/lib/paperFilters'
-import { RESULT_LABEL } from '@/lib/paperResult'
+import { isFaint, RESULT_LABEL, verdictLabel } from '@/lib/paperResult'
+import { SUBSTANCE_LABEL } from '@/lib/paperSubstance'
 import { topicHref, TOPIC_PAGES } from '@/lib/topicPages'
 import type { Paper } from '@/lib/types'
 import styles from './page.module.scss'
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { text } = parseFinding(paper.finding)
   return {
     title: paper.title,
-    description: `${EVIDENCE_LABEL[paper.evidenceLevel]}. ${text}`.slice(0, 300),
+    description: `${EVIDENCE_LABEL[paper.evidenceLevel]}. ${paper.plain ?? text}`.slice(0, 300),
   }
 }
 
@@ -53,7 +54,8 @@ export default async function PaperPage({ params }: Props) {
   if (!paper) notFound()
 
   const { text, tags } = parseFinding(paper.finding)
-  const { subject, result } = toLibraryEntry(paper)
+  const entry = toLibraryEntry(paper)
+  const { subject, result } = entry
   const type = STUDY_TYPES[paper.evidenceLevel]
   const checked = VERIFICATION_NOTE[paper.verification]
   const { names, more } = authorNames(paper.authors)
@@ -68,7 +70,9 @@ export default async function PaperPage({ params }: Props) {
   const questions = TOPIC_PAGES.filter(({ people, lab }) => [...people, ...lab].some(({ id }) => id === paper.id))
 
   const source = paper.doi ? doiUrl(paper.doi) : paper.pmid ? pubmedUrl(paper.pmid) : paper.url
-  const size = text.length < 110 ? 'short' : text.length < 210 ? 'medium' : 'long'
+  // The plain sentence leads, the finding in the words of the field follows.
+  const lead = paper.plain ?? text
+  const size = lead.length < 90 ? 'short' : lead.length < 150 ? 'medium' : 'long'
 
   return (
     <article>
@@ -81,14 +85,22 @@ export default async function PaperPage({ params }: Props) {
           <Link href="/research">All papers</Link>
           <span>{EVIDENCE_LABEL[paper.evidenceLevel]}</span>
           <span data-result={result}>
-            <ResultMark result={result} size={18} />
-            {RESULT_LABEL[result]}
+            <ResultMark result={result} faint={isFaint(entry)} size={18} />
+            {verdictLabel(entry)}
           </span>
+          <span>{SUBSTANCE_LABEL[entry.substance]}</span>
           <FindingTags tags={tags.filter((tag) => tag === 'entourage')} />
         </div>
-        <p className={styles.finding} data-size={size}>
-          <MentionText text={text} ownId={paper.id} />
-        </p>
+        <div className={styles.finding}>
+          <p data-size={size}>
+            <MentionText text={lead} ownId={paper.id} />
+          </p>
+          {paper.plain && (
+            <p>
+              <MentionText text={text} ownId={paper.id} />
+            </p>
+          )}
+        </div>
         <div className={styles.paper}>
           <div>
             <h1>{paper.title}</h1>
@@ -278,7 +290,7 @@ export default async function PaperPage({ params }: Props) {
               return (
                 <li key={other.id} data-morph="field" data-result={entry.result}>
                   <span aria-hidden="true">
-                    <ResultMark result={entry.result} size={56} />
+                    <ResultMark result={entry.result} faint={isFaint(entry)} size={56} />
                   </span>
                   <div>
                     <h3>

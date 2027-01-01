@@ -1,6 +1,6 @@
 @use '../../styles/tokens' as *;
+@use 'lights' as *;
 
-$pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
 
 .frame {
   position: relative;
@@ -59,7 +59,7 @@ $pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
   }
 
   &[data-state='descendant'] {
-    stroke: $pistil-on-dark;
+    stroke: $ember;
     stroke-width: 2;
   }
 
@@ -80,7 +80,7 @@ $pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
   stroke-width: 2.5;
 
   [data-state='descendant'] > & {
-    stroke: $pistil-on-dark;
+    stroke: $ember;
   }
 }
 
@@ -150,11 +150,11 @@ $pistil-on-dark: #ff8a4f; // $pistil lifted so thin lines read on $leaf
     }
 
     .mark {
-      stroke: $pistil-on-dark;
+      stroke: $ember;
     }
 
     &:not([data-confidence='disputed']) .mark {
-      fill: $pistil-on-dark;
+      fill: $ember;
     }
   }
 

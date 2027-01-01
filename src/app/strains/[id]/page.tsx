@@ -18,9 +18,9 @@ import StrainCard from '@/components/strains/StrainCard'
 import { MeasuredAmounts, RankedOrder } from '@/components/strains/TerpeneAmounts'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 import { childrenOf, parentsOf } from '@/lib/lineage'
-import { potencyNotes, potencyOf, testedText } from '@/lib/potency'
+import { acidOnly, potencyNotes, potencyOf, ratioOf, repeatsTests, testedText, testLines } from '@/lib/potency'
 import { mostSimilar } from '@/lib/similarity'
-import { evidenceOf, readWithCare } from '@/lib/strainEvidence'
+import { evidenceOf, readWithCare, UNCHECKED } from '@/lib/strainEvidence'
 import { toCard } from '@/lib/strainCards'
 import { toRow } from '@/lib/strainFilters'
 import {
@@ -141,12 +141,19 @@ export default async function StrainPage({ params }: Props) {
   const mainWeight = data?.weights.slice(0, 3).map(({ weight }) => weight) ?? []
   const profilePapers = papers.filter((paper) => profile?.sourceIds.includes(paper.id))
   // What was noted about this strain comes before what the study says about all of its strains.
-  const open = distinctCaveats([...caveats(strain.notes), ...profilePapers.flatMap((paper) => paper.limitations ?? [])])
+  const open = distinctCaveats([
+    ...caveats(strain.notes).filter((sentence) => !repeatsTests(id, sentence)),
+    ...profilePapers.flatMap((paper) => paper.limitations ?? []),
+  ])
   const profileSources = (profile?.sources ?? []).filter(
     ({ url, title }) => !profilePapers.some((paper) => paper.url === url || paper.title === title),
   )
   const cannabinoidSources = strain.cannabinoids?.sources ?? []
-  const potency = potencyOf(strain.cannabinoids)
+  const potency = potencyOf(strain)
+  const { inRange, apart } = testLines(strain)
+  // Some labs published only the acids. Those are not THC, and the page says so instead of showing nothing.
+  const acids = acidOnly(strain)
+  const ratio = ratioOf(id)
   const aliases = otherNames(strain)
   const onMap = node?.origin?.lat != null
   const samples = measured?.n ?? null
@@ -191,6 +198,18 @@ export default async function StrainPage({ params }: Props) {
       {data && <HeroBloom id={id} name={strain.name} data={data} listed={segments} className={styles.bloom} />}
       <div className={styles.legend}>
         {aliases.length > 0 && <p>Also called {listed.format(aliases)}.</p>}
+        {ratio && (
+          <div className={styles.ratio}>
+            <p>
+              CBD to THC <strong>{ratio.text}</strong>
+            </p>
+            <p>
+              <b>Reported</b> {ratio.by} <a href={ratio.url}>{ratio.study}</a>
+            </p>
+            {/* Both sources are known from search results only. */}
+            <EvidenceChips evidence={[{ text: UNCHECKED, weak: true }]} />
+          </div>
+        )}
         {data && (
           <>
             <p>
@@ -219,7 +238,7 @@ export default async function StrainPage({ params }: Props) {
             />
           </>
         )}
-        {strain.cannabinoids && potency.length > 0 && (
+        {potency.length + acids.length > 0 && (
           <details className={styles.potency}>
             <summary>
               {potency.map(({ key, name, amount, unit }) => (
@@ -227,9 +246,35 @@ export default async function StrainPage({ params }: Props) {
                   {name} <strong>{amount}</strong> {unit}
                 </span>
               ))}
-              <small>{capital(testedText(strain.cannabinoids))}</small>
+              {acids.map(({ name: acid, amount }) => (
+                <span key={acid}>
+                  {acid} <strong>{amount}</strong> by weight
+                </span>
+              ))}
+              <small>{acids.length > 0 ? 'The acid form. Our source gives no THC.' : capital(testedText(strain))}</small>
             </summary>
-            {potencyNotes(strain.cannabinoids).map((note) => (
+            {inRange.length > 0 && (
+              <ul>
+                {inRange.map((line) => (
+                  <li key={line.url}>
+                    <b>{line.amount}</b> {line.what}. <a href={line.url}>{line.study}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {apart.length > 0 && (
+              <>
+                {potency.length > 0 && <p>Other figures, kept out of the numbers above:</p>}
+                <ul>
+                  {apart.map((line) => (
+                    <li key={line.url + line.amount}>
+                      <b>{line.amount}</b> {line.what}. {line.why} <a href={line.url}>{line.study}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {potencyNotes(strain).map((note) => (
               <p key={note}>{note}</p>
             ))}
           </details>

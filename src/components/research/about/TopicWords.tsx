@@ -1,29 +1,31 @@
 import Link from 'next/link'
 import { papers } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { verdictOn } from '@/lib/paperResult'
+import { isFaint, verdictOn } from '@/lib/paperResult'
 import { type TopicPage, topicHref } from '@/lib/topicPages'
 import { bloomRadius, seedAt } from '../bloom'
-import { RESULT_SHAPE } from '../ResultMark'
+import { FAINT_SHAPE, RESULT_SHAPE } from '../ResultMark'
 import styles from './TopicWords.module.scss'
-import { inOrder } from './world'
+import { inOrder, sideOf } from './world'
 
 const entries = new Map(papers.map((paper) => [paper.id, toLibraryEntry(paper)]))
 
-/** The verdicts on a topic as a small flower head, one seed per paper on people. */
+/** The verdicts on a topic as a small flower head, one seed per paper on people. Violet: no cannabis in it. */
 function Head({ topic }: { topic: TopicPage }) {
   const seeds = inOrder(
     topic.people.flatMap(({ id }) => {
       const entry = entries.get(id)
-      return entry ? { id, result: verdictOn(entry, topic.slug).result, count: 0, sheets: false } : []
+      if (!entry) return []
+      const verdict = verdictOn(entry, topic.slug)
+      return { id, result: verdict.result, faint: isFaint(verdict), side: sideOf(entry.substance), count: 0, sheets: false }
     }),
   )
   const size = Math.max(bloomRadius(seeds.length), 1.4)
   return (
     <svg viewBox={`${-size} ${-size} ${size * 2} ${size * 2}`} style={{ width: `${size * 0.48}em` }} aria-hidden="true" fill="currentColor">
-      {seeds.map(({ id, result }, index) => (
-        <g key={id} transform={`translate(${seedAt(index).join(' ')})`}>
-          {RESULT_SHAPE[result]}
+      {seeds.map(({ id, result, faint, side }, index) => (
+        <g key={id} data-side={side} transform={`translate(${seedAt(index).join(' ')})`}>
+          {(faint ? FAINT_SHAPE : RESULT_SHAPE)[result]}
         </g>
       ))}
     </svg>

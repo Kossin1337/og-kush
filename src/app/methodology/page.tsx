@@ -147,9 +147,13 @@ export default function MethodologyPage() {
         steps={steps}
       >
         <h1>
-          {opened === 0
-            ? `${number(papers.length)} papers, each compared with its abstract`
-            : `Full text opened for ${number(opened)} of ${number(papers.length)} papers`}
+          {opened === 0 ? (
+            `${number(papers.length)} papers, each compared with its abstract`
+          ) : (
+            <>
+              Full text opened for <mark>{number(opened)}</mark> of {number(papers.length)} papers
+            </>
+          )}
         </h1>
         <p>How we check facts, and how far we have come</p>
       </PaperWall>
@@ -215,12 +219,12 @@ export default function MethodologyPage() {
 
       <section className={styles.evidence}>
         <h2 className={styles.tally}>
-          <Link href="/research?who=people">{people} papers</Link> studied people.{' '}
+          Of all {number(papers.length)} papers, <Link href="/research?who=people">{people}</Link> studied people,{' '}
           <Link href="/research?tag=null">
             <ResultMark result="null" />
             {found('null')}
           </Link>{' '}
-          found no effect.{' '}
+          found no clear effect and{' '}
           <Link href="/research?tag=safety">
             <ResultMark result="safety" />
             {found('safety')}

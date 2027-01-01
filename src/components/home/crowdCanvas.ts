@@ -44,6 +44,11 @@ const noise = (n: number) => {
   return value - Math.floor(value)
 }
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
+/** Falls, hits the ground and springs up once. */
+const drop = (t: number) => (t < 0.62 ? (t / 0.62) ** 2 : 1 - 0.1 * (1 - ((t - 0.81) / 0.19) ** 2))
+
+/** From the edge of a group to the ring around it, and the stroke of the ring, in marks. */
+export const RING = { gap: 1, stroke: 0.3 }
 
 const SET_AT = 12
 
@@ -121,11 +126,13 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
   const inNumber = people.map((_, i) => i).sort((i, j) => people[i]!.c - people[j]!.c)
   const huddles = trials.map(({ groups }) => huddle(groups))
   const featured = boxes.steps.map((box) => Number(box.dataset.trial))
-  const widest = Math.max(...featured.map((trial) => huddles[trial]!.width))
+  const places = boxes.steps.map((box) => box.dataset.place)
 
   let width = 0
   let height = 0
   let ratio = 1
+  /** Diameter of one person in the trials that are told. The same in all of them, so that ten people look like few. */
+  let unit = 1
   let ink = { spots: [] as [number, number][], gap: 1 }
   let scene = -1
   let began = 0
@@ -138,6 +145,16 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
     ink = inkSpots(boxes.number, people.length)
+    unit = Math.min(
+      ...boxes.steps.map((box, step) => {
+        const { groups, substance } = trials[featured[step]!]!
+        const { width: across, height: tall } = huddles[featured[step]!]!
+        const ring = substance === 'cannabis' ? 0 : RING.gap * 2 + RING.stroke
+        // Two groups have their names below them.
+        return Math.min(box.clientWidth / (across + ring), (box.clientHeight - (groups.length > 1 && width >= 768 ? 64 : 0)) / (tall + ring))
+      }),
+    )
+    boxes.steps.forEach((box) => box.style.setProperty('--person', `${unit}px`))
   }
 
   /** 0 is the number, then one per step, then the overview. */
@@ -177,18 +194,32 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         return { x: numberBox.left + u * numberBox.width, y: numberBox.top - top + v * numberBox.height, size: ink.gap * 0.84, light: 0 }
       }
       if (stepBox && featured[step] === person.trial) {
-        const unit = Math.min(stepBox.width / widest, stepBox.height / 19)
         const [x, y] = huddles[person.trial]!.spots[person.index]!
         return { x: stepBox.left + stepBox.width / 2 + x * unit, y: stepBox.top - top + stepBox.height / 2 + y * unit, size: unit * 0.9, light: ground }
       }
       if (allBoxes) {
         const box = allBoxes[person.trial]!
-        const unit = box.width / huddles[person.trial]!.width
+        const one = box.width / huddles[person.trial]!.width
         const [x, y] = huddles[person.trial]!.spots[person.index]!
-        return { x: box.left + box.width / 2 + x * unit, y: box.top - top + box.height / 2 + y * unit, size: unit * 0.9, light: LIGHT[trials[person.trial]!.result] }
+        return { x: box.left + box.width / 2 + x * one, y: box.top - top + box.height / 2 + y * one, size: one * 0.9, light: LIGHT[trials[person.trial]!.result] }
       }
       const small = width < 768 ? 2.5 : 4
       return { x: person.a * width, y: edge + 2 - person.b ** 2.2 * (width < 768 ? 34 : 64), size: small + person.c * small * 0.5, light: ground }
+    }
+
+    /** Every trial comes on in its own way, which goes with where it stands. */
+    const arrive = (person: Person, to: Spot) => {
+      const order = person.index / trials[person.trial]!.people
+      const from = (x: number, y: number, delay: number) => Object.assign(person, { fromX: x - to.x, fromY: y - to.y, fromSize: to.size, fromLight: to.light, delay })
+      const place = places[step]
+      // One behind the other, in from the side.
+      if (place === 'right') from(width + 20, edge - 12, order * 750)
+      // Out of the sky.
+      if (place === 'top') from(to.x, -20 - person.b * 160, person.a * 550)
+      // Straight up from the floor.
+      if (place === 'bottom') from(to.x + (person.c - 0.5) * 160, edge, order * 500)
+      // From all sides at once.
+      if (place === 'middle') from(to.x + Math.cos(order * 6.283) * width * 0.6, to.y + Math.sin(order * 6.283) * width * 0.6, order * 350)
     }
 
     let moving = false
@@ -205,12 +236,14 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         person.fromSize = first ? to.size : person.size
         person.fromLight = first ? to.light : person.light
         person.delay = person.c * 420
+        if (!first && step >= 0 && featured[step] === person.trial) arrive(person, to)
       }
       const t = Math.min(1, Math.max(0, (now - began - person.delay) / (850 + person.a * 350)))
       if (t < 1) moving = true
-      const left = 1 - ease(t)
-      // Everyone takes a slightly curved way, so a group swings over instead of sliding.
-      const bend = Math.sin(t * Math.PI) * 0.16 * (person.b - 0.3)
+      const spoken = step >= 0 && featured[step] === person.trial
+      const left = 1 - (spoken && places[step] === 'top' ? drop(t) : ease(t))
+      // Everyone takes a slightly curved way, so a group swings over instead of sliding. Around the middle they spiral in.
+      const bend = Math.sin(t * Math.PI) * (spoken && places[step] === 'middle' ? 0.55 : 0.16 * (person.b - 0.3))
       person.x = to.x + person.fromX * left - person.fromY * bend
       person.y = to.y + person.fromY * left + person.fromX * bend
       person.size = to.size + (person.fromSize - to.size) * left
@@ -228,7 +261,6 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
       if (y < -20 || y > height + 20) return
 
       const { result, marked } = trials[person.trial]!
-      const spoken = step >= 0 && featured[step] === person.trial
       const show: PaperResult | 'plain' =
         allBoxes && t > 0.5 ? result : spoken && t > 0.5 ? (marked > 0 ? (person.index < marked ? 'safety' : 'plain') : result) : 'plain'
       // Where the source counts some people apart, they stand out and the rest step back.
@@ -257,6 +289,26 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         ctx.fill()
       }
     })
+
+    // A ring around a group that took no cannabis, and a broken one around a group that took terpenes with it.
+    const settled = Math.min(1, Math.max(0, (now - began - 900) / 400))
+    if (step >= 0 || allBoxes) {
+      if (settled < 1) moving = true
+      trials.forEach(({ substance, result }, trial) => {
+        const box = allBoxes ? allBoxes[trial]! : featured[step] === trial ? stepBox! : null
+        if (!box || substance === 'cannabis') return
+        const one = allBoxes ? box.width / huddles[trial]!.width : unit
+        const radius = (huddles[trial]!.width / 2 + RING.gap) * one
+        ctx.globalAlpha = settled
+        ctx.strokeStyle = SHADES[LIGHT[result] * 10]!
+        ctx.lineWidth = RING.stroke * one
+        ctx.setLineDash(substance === 'both' ? [(radius * Math.PI) / 9] : [])
+        ctx.beginPath()
+        ctx.arc(box.left + box.width / 2, box.top - top + box.height / 2, radius, 0, Math.PI * 2)
+        ctx.stroke()
+      })
+      ctx.setLineDash([])
+    }
     ctx.globalAlpha = 1
     return moving
   }

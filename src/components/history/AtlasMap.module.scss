@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as *;
+@use 'lights' as *;
 
 .frame {
   position: relative;
@@ -29,12 +30,14 @@
 }
 
 .land {
-  fill: $leaf;
+  fill: $land;
+  stroke: rgba($limegreen, 0.5);
+  stroke-width: calc(1px * var(--inv));
 }
 
 .grid {
   fill: none;
-  stroke: rgba($leaf, 0.13);
+  stroke: rgba($mist, 0.07);
   stroke-width: calc(1px * var(--inv));
 }
 
@@ -44,7 +47,8 @@
 
   &:hover .pin,
   &:focus-visible .pin {
-    stroke-width: 4px;
+    stroke: $trichome;
+    stroke-width: 3px;
   }
 
   &:focus-visible .hit {
@@ -57,10 +61,19 @@
   fill: transparent;
 }
 
+/* Every home is a light. More strains, more light. */
+.halo {
+  fill: url(#glow);
+  pointer-events: none;
+}
+
 .pin {
-  fill: $mist;
-  stroke: $leaf;
-  stroke-width: 1.5px;
+  fill: $glow;
+
+  /* Its year has not come yet. */
+  &[data-dark] {
+    fill: rgba($mist, 0.5);
+  }
 
   [data-state='ancestor'] > & {
     fill: $limegreen;
@@ -72,6 +85,28 @@
     fill: $pistil;
     stroke: $trichome;
     stroke-width: 6px;
+  }
+}
+
+/* A strain lights up. */
+.flare {
+  fill: none;
+  stroke: $trichome;
+  stroke-width: 2px;
+  opacity: 0;
+  pointer-events: none;
+  animation: flare 1.1s $ease;
+}
+
+@keyframes flare {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
   }
 }
 
@@ -210,7 +245,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .towns li {
+  .towns li,
+  .flare {
     animation: none !important;
   }
 }

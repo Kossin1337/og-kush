@@ -8,7 +8,7 @@ import { extremePairs, mostSimilar, similarity } from '@/lib/similarity'
 import { strainChoices } from '@/lib/strainChoices'
 import { measurement, percentText } from '@/lib/strainTerpenes'
 import type { Strain } from '@/lib/types'
-import { buildComparison, FACT_ROWS, findingFor } from './model'
+import { buildComparison, EXAMPLE, FACT_ROWS, findingFor } from './model'
 import styles from './page.module.scss'
 
 type Query = Record<string, string | string[] | undefined>
@@ -84,7 +84,9 @@ function suggestions(first: Strain | undefined): { text: string; pair: [Strain, 
 
 export default async function ComparePage({ searchParams }: Props) {
   const ids = requested(await searchParams)
-  const model = buildComparison(ids)
+  const asked = buildComparison(ids)
+  const example = asked.columns.length === 0
+  const model = example ? buildComparison(EXAMPLE) : asked
   const unknown = ids.filter((id) => !strains.some((strain) => strain.id === id))
   const chosen = model.columns.flatMap(({ id }) => strains.find((strain) => strain.id === id) ?? [])
   const options = strainChoices(strains)
@@ -92,16 +94,16 @@ export default async function ComparePage({ searchParams }: Props) {
     measured: strains.filter((strain) => measurement(strain)).map(({ id }) => id),
     with: Object.fromEntries(chosen.map((a) => [a.id, strains.filter((b) => similarity(a, b).score !== null).map(({ id }) => id)])),
   }
-  const ideas = model.columns.length < 2 ? suggestions(strains.find(({ id }) => id === model.columns[0]?.id)) : []
+  const ideas = asked.columns.length < 2 ? suggestions(strains.find(({ id }) => id === asked.columns[0]?.id)) : []
 
   return (
-    <CompareView model={model} options={options} scores={scores} factRows={[...FACT_ROWS]}>
+    <CompareView model={model} options={options} scores={scores} factRows={[...FACT_ROWS]} example={example}>
       {unknown.length + ideas.length > 0 ? (
         <>
           {unknown.length > 0 && <p>We have no strain called {listed.format(unknown.map((id) => `“${id}”`))}.</p>}
           {ideas.length > 0 && (
             <div className={styles.ideas}>
-              <h2>{model.columns.length === 1 ? 'Pick a second one, or try these' : 'Or start with a pair'}</h2>
+              <h2>{example ? 'Or try another pair' : 'Pick a second one, or try these'}</h2>
               <ul>
                 {ideas.map(({ text, pair: [a, b] }) => (
                   <li key={`${a.id}-${b.id}`}>

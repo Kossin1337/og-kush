@@ -164,7 +164,7 @@ function Safety() {
 const LOOK: Record<string, { tone: string; Picture: () => React.ReactNode }> = {
   'entourage-effect': { tone: 'leaf', Picture: Entourage },
   'indica-versus-sativa': { tone: 'lime', Picture: Labels },
-  'what-are-terpenes': { tone: 'lemon', Picture: Molecules },
+  'what-are-terpenes': { tone: 'glow', Picture: Molecules },
   'read-a-terpene-profile': { tone: 'mist', Picture: Profile },
   'how-solid-is-a-study': { tone: 'lime', Picture: Chance },
   'safety-signals': { tone: 'peach', Picture: Safety },

@@ -77,7 +77,7 @@ export default function FindingList({ findings, molecule }: { findings: Finding[
               </>
             ) : (
               <p id="in-people" data-finding className={styles.none}>
-                We hold no study of this terpene in people. What follows cannot tell you what it does for a person.
+                Our library holds no study of this terpene in people. What follows cannot tell you what it does for a person.
               </p>
             )}
           </section>

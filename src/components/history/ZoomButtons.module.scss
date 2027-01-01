@@ -5,6 +5,13 @@
   bottom: 1.25rem;
   left: var(--gutter);
   z-index: 1;
+
+  @include from($bp-lg) {
+    &[data-right] {
+      right: var(--gutter);
+      left: auto;
+    }
+  }
 }
 
 .below {

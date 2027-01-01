@@ -3,7 +3,7 @@ import { shortName } from '@/components/strains/facts'
 import { type Finding, findingOf } from '@/components/strains/finding'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { parentsOf } from '@/lib/lineage'
-import { potencyOf, testedText } from '@/lib/potency'
+import { acidOnly, potencyOf, ratioOf, testedText } from '@/lib/potency'
 import { overlap, type Similarity } from '@/lib/similarity'
 import { type Evidence, evidenceOf } from '@/lib/strainEvidence'
 import {
@@ -99,8 +99,12 @@ function facts(strain: Strain, measured: Measurement | null): Record<(typeof FAC
     edge.confidence === 'documented' ? parent.name : `${parent.name} (${edge.confidence.replace('-', ' ')})`,
   )
   const figure = (wanted: 'thc' | 'cbd') => {
-    const found = potencyOf(strain.cannabinoids).find(({ key }) => key === wanted)
-    return found && strain.cannabinoids ? `${found.amount} ${found.unit}, ${testedText(strain.cannabinoids)}` : ''
+    const found = potencyOf(strain).find(({ key }) => key === wanted)
+    if (found) return `${found.amount} ${found.unit}, ${testedText(strain)}`
+    const ratio = ratioOf(strain.id)
+    if (wanted === 'cbd' && ratio) return `CBD to THC ${ratio.text}, as reported`
+    const acid = acidOnly(strain).find(({ name }) => name === `${wanted.toUpperCase()}A`)
+    return acid ? `${acid.amount} ${acid.name}, the acid form` : ''
   }
   return {
     THC: figure('thc'),
@@ -124,6 +128,9 @@ function status(strain: Strain, measured: Measurement | null, id: string): Compa
   if (PINENE_FORMS.includes(id) && terpeneStatus(strain, 'pinene').kind !== 'unknown') return { kind: 'form-unknown' }
   return found
 }
+
+/** What the page opens with: two strains with many samples that are alike for about half. */
+export const EXAMPLE = ['blue-dream', 'bubba-kush']
 
 export function buildComparison(ids: string[]): CompareModel {
   const chosen = [...new Set(ids)].flatMap((id) => strains.find((strain) => strain.id === id) ?? []).slice(0, 3)

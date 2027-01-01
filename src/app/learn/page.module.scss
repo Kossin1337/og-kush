@@ -1,21 +1,65 @@
 @use '../../styles/tokens' as *;
 
 .intro {
-  @include stage(72%, 30%, 60% 110%);
+  // The light comes from the dot of the question mark.
+  background: radial-gradient(46rem 30rem at 84% 84%, $glow 0%, #82ec4c 34%, $limegreen 78%) $limegreen;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 27rem;
   padding: 6.5rem var(--gutter) 2.25rem;
+  overflow: hidden;
+
+  @include from($bp-lg) {
+    min-height: min(62svh, 40rem);
+  }
 
   h1 {
+    position: relative;
+    max-width: 9ch;
     margin: 0 0 0.24em;
-    font-size: clamp(3.6rem, 12.4vw, 13rem);
+    font-size: clamp(3.6rem, 11.4vw, 11.5rem);
     letter-spacing: -0.045em;
     line-height: 0.86;
   }
 
+  // As tall as the opening, and a little taller than its frame.
+  > span {
+    position: absolute;
+    right: calc(var(--gutter) * 0.6);
+    bottom: -0.02em;
+    color: $trichome;
+    font-family: var(--font-display), serif;
+    font-size: min(58vw, 21rem);
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 900;
+    line-height: 0.8;
+    transform: rotate(8deg);
+    pointer-events: none;
+
+    @media (max-width: 47.99rem) {
+      top: 5.5rem;
+      bottom: auto;
+      font-size: 11rem;
+    }
+
+    @include from($bp-lg) {
+      font-size: min(40vw, 40rem);
+    }
+  }
+
   p {
-    max-width: none;
+    position: relative;
+    max-width: 30em;
     margin: 0;
     font-size: clamp(1.15rem, 1.6vw, 1.4rem);
     font-weight: 500;
+    text-wrap: pretty;
+
+    @include from($bp-md) {
+      max-width: 60%;
+    }
   }
 }
 

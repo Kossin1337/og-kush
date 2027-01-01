@@ -1,5 +1,6 @@
 import { parseFinding, subjectOf } from '@/lib/paperFilters'
 import { type PaperResult, resultOf } from '@/lib/paperResult'
+import { type Substance, SUBSTANCES, substanceOf } from '@/lib/paperSubstance'
 import type { Paper } from '@/lib/types'
 
 export interface Trial {
@@ -14,8 +15,9 @@ export interface Trial {
   /** People who are marked on their own, because the source counts them. */
   marked: number
   result: PaperResult
+  substance: Substance
   finding: string
-  /** The first and weightiest limitation. The study's own page has them all. */
+  /** The weightiest limitation in plain words, or else the first. The study's own page has them all. */
   limit: string
 }
 
@@ -25,7 +27,7 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
  * How many people each human trial reports. Every number here stands in that paper's `finding` in data/papers.json,
  * which tests/home.test.ts checks. Two numbers are two groups.
  */
-export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number }> = {
+export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number; limit?: string }> = {
   'worth-2009-cineole-copd': { topic: 'Eucalyptol in lung disease', people: [242] },
   'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['CBD', 'placebo'], marked: 8 },
   'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
@@ -42,21 +44,22 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [30] },
   'arkell-2020-driving': { topic: 'THC and a real car', people: [26] },
   'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20] },
+  'twelves-2021-nabiximols-glioblastoma': { topic: 'THC and CBD in brain cancer', people: [21] },
   'suraev-2026-thc-cbd-sleep': { topic: 'THC and CBD for insomnia', people: [20] },
   'pinene-thc-2025-memory': { topic: 'Pinene and memory', people: [19] },
-  'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10] },
+  'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10], limit: 'Only 10 men, too few to be sure.' },
 }
 
 /** The order of the overview: what a reader could miss comes before what worked. */
 export const GROUPS = ['null', 'mixed', 'safety', 'effect'] as const satisfies PaperResult[]
 const groupOf = ({ result }: { result: PaperResult }) => GROUPS.findIndex((group) => group === result)
 
-/** Every human trial in the library, grouped by result, the largest first. */
+/** Every human trial in the library, grouped by result, then by what was tested, the largest first. */
 export const humanTrials = (papers: Paper[]): Trial[] =>
   papers
     .filter(({ id, evidenceLevel }) => evidenceLevel === 'rct' && PEOPLE[id])
     .map((paper) => {
-      const { topic, people, took, marked } = PEOPLE[paper.id]!
+      const { topic, people, took, marked, limit } = PEOPLE[paper.id]!
       const { text, tags } = parseFinding(paper.finding)
       return {
         id: paper.id,
@@ -67,7 +70,8 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
         marked: marked ?? 0,
         result: resultOf(paper, tags, subjectOf(paper)),
         finding: text,
-        limit: firstSentence(paper.limitations ?? ''),
+        substance: substanceOf(paper),
+        limit: limit ?? firstSentence(paper.limitations ?? ''),
       }
     })
-    .sort((a, b) => groupOf(a) - groupOf(b) || b.people - a.people)
+    .sort((a, b) => groupOf(a) - groupOf(b) || SUBSTANCES.indexOf(a.substance) - SUBSTANCES.indexOf(b.substance) || b.people - a.people)

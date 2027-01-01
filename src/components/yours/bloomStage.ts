@@ -13,13 +13,13 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { terpeneColor } from '@/lib/terpeneColors'
 import { fitBloom } from '../strains/petals/fit'
 import { type BloomView, bloomPose, bloomTurn, createPose } from '../strains/petals/pose'
 import { createSpin, dragSpin, type SpinState, stepSpin } from '../three/spin'
 import { lightStudio } from '../three/studio'
 import { createPetalGeometry } from '../three/terpeneGeometry'
 import { CELLS, spherePoint, type TerpeneCell } from '../three/terpeneMapping'
+import { BARE, partColor, UNLISTED } from './profile'
 
 /** Distance of the camera in canvas heights, as on the strain pages. */
 const DISTANCE = 3.4
@@ -28,9 +28,14 @@ const SPIN = 0.25
 const MAX_TILT = 0.55
 /** Seconds from the first petal to the last when the whole bloom changes. */
 const RIPPLE = 0.55
-/** Petals before anything is entered: short, and the colour of a fresh trichome. */
-const BUD = { length: 0.2, width: Math.sqrt((4 * Math.PI) / CELLS) * 0.6 }
-const PALE = new Color('#f4ffd9')
+/** Petals before anything is entered: plump enough to cover the gland, in the colour of a young bud. */
+const BUD = { length: 0.42, width: Math.sqrt((4 * Math.PI) / CELLS) * 0.74 }
+const PALE = new Color(BARE)
+/** Greens of a bud, mixed so that neighbours stand apart. */
+const GREENS = ['#a9dd5c', '#c8f07f', '#8ccc4b', '#d9f79c', '#9ad653'].map((green) => new Color(green))
+const greenOf = (index: number) => GREENS[(index * 7 + (index >> 3) * 3) % GREENS.length]!
+/** The gland under the petals: fresh while it is a bud, dark once there are colours that need the contrast. */
+const GLAND = { young: new Color('#3f8f2f'), grown: new Color('#0b3b1e') }
 const SHADE = new Color('#dff5d2')
 
 export interface BloomStage {
@@ -77,7 +82,7 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
   })
   const core = new Mesh(
     new IcosahedronGeometry(0.97, 4),
-    new MeshStandardMaterial({ color: '#0b3b1e', roughness: 0.6 }),
+    new MeshStandardMaterial({ color: GLAND.young, roughness: 0.6 }),
   )
   scene.add(core)
   const camera = new PerspectiveCamera((2 * Math.atan(0.5 / DISTANCE) * 180) / Math.PI, 1, 1, 10)
@@ -86,7 +91,7 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
   const buds = Array.from({ length: CELLS }, (_, index) => bud(index))
   let wanted: readonly TerpeneCell[] = buds
   /** What is drawn now, petal by petal. `turned` is 0 for a two-sided petal and 1 for a three-sided one. */
-  const now = buds.map((cell) => ({ ...cell, length: 0.02, color: PALE.clone(), turned: 0, pale: 0, wait: 0 }))
+  const now = buds.map((cell, index) => ({ ...cell, color: greenOf(index).clone(), turned: 0, pale: 0, wait: 0 }))
   let fit = fitBloom(buds)
   const view: BloomView = { x: 0, y: 0, unit: 0, yaw: 0, pitch: 0 }
   const size = { width: 1, height: 1, side: 1, x: 0, y: 0 }
@@ -160,10 +165,13 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
       petal.length = ease(petal.length, goal.length, 8)
       petal.width = ease(petal.width, goal.width, 8)
       petal.turned = ease(petal.turned, goal.shape === 'sesqui' ? 1 : 0, 10, 0.01)
-      color.set(goal.id ? terpeneColor(goal.id) : PALE)
+      color.set(goal.id ? partColor(goal.id) : greenOf(index))
       const { r, g, b } = petal.color
       petal.color.setRGB(ease(r, color.r, 9, 0.004), ease(g, color.g, 9, 0.004), ease(b, color.b, 9, 0.004))
     })
+    const gland = budding() ? GLAND.young : GLAND.grown
+    const { r, g, b } = core.material.color
+    core.material.color.setRGB(ease(r, gland.r, 3, 0.004), ease(g, gland.g, 3, 0.004), ease(b, gland.b, 3, 0.004))
     const unit = size.side * fit.unit * fit.grow
     view.unit = ease(view.unit, unit, 7, 0.05)
     view.x = size.x
@@ -227,7 +235,11 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
       renderer.setPixelRatio(sharpness())
       renderer.setSize(width, height, false)
       look(width, height)
-      if (first) view.y = -y
+      // Nothing to wait for: the bud is there from the first frame, at its size and in its place.
+      if (first) {
+        view.y = -y - side * fit.drop * fit.grow
+        view.unit = side * fit.unit * fit.grow
+      }
       wake()
     },
     setVisible(next) {
@@ -253,7 +265,7 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
       let best: string | null = null
       let least = Infinity
       now.forEach((petal) => {
-        if (!petal.id) return
+        if (!petal.id || petal.id === UNLISTED) return
         // Halfway up the petal. Those in front win over those behind.
         tip
           .set(...petal.direction)
@@ -279,8 +291,10 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
           turned: goal.shape === 'sesqui' ? 1 : 0,
           pale: 0,
         })
-        petal.color.set(goal.id ? terpeneColor(goal.id) : PALE)
+        petal.color.set(goal.id ? partColor(goal.id) : greenOf(index))
       })
+      const gland = core.material.color.clone()
+      core.material.color.copy(budding() ? GLAND.young : GLAND.grown)
       still = true
       const unit = pixels * fit.unit * fit.grow
       renderer.setPixelRatio(1)
@@ -292,6 +306,7 @@ export function createBloomStage(canvas: HTMLCanvasElement): BloomStage | null {
       copy.width = copy.height = pixels
       copy.getContext('2d')?.drawImage(canvas, 0, 0)
       now.forEach((petal, index) => Object.assign(petal, before[index]!))
+      core.material.color.copy(gland)
       ;[still, focus, pointer.pull] = held
       renderer.setPixelRatio(sharpness())
       renderer.setSize(size.width, size.height, false)

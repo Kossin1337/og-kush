@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { parentsOf } from '@/lib/lineage'
+import { CHECK_LABEL } from './check'
 import { CONFIDENCE_LABEL } from './confidence'
 import type { SlimLineage } from './slim'
 import styles from './TextTree.module.scss'
@@ -32,7 +33,7 @@ export default function TextTree({ lineage }: { lineage: SlimLineage }) {
                   <li key={id}>
                     <b>{name}</b>. {[place, country].filter(Boolean).join(', ') || 'Place unknown'}. {era ? `Dated ${era}` : 'Date unknown'}.
                     {parents.length > 0 &&
-                      ` Parents: ${parents.map(({ node, edge }) => `${node.name} (${CONFIDENCE_LABEL[edge.confidence].toLowerCase()})`).join(', ')}.`}
+                      ` Parents: ${parents.map(({ node, edge }) => `${node.name} (${[CONFIDENCE_LABEL[edge.confidence], edge.check && CHECK_LABEL[edge.check]].filter(Boolean).join(', ').toLowerCase()})`).join(', ')}.`}
                   </li>
                 )
               })}

@@ -1,11 +1,25 @@
 @use '../../styles/tokens' as *;
+@use 'lights' as *;
 
 .atlas {
-  @include stage(38%, 60%, 95% 95%);
+  --pill: #{rgba($mist, 0.14)};
+  --pill-ink: #{$mist};
+  --pill-on: #{$glow};
+  --pill-on-ink: #{$leaf};
+
+  @include night;
   padding: 6.25rem 0 0.75rem;
 
+  :focus-visible {
+    outline-color: $glow;
+  }
+
   > nav {
-    padding: 0 var(--gutter) 1.5rem;
+    padding: 0 var(--gutter) 1rem;
+
+    @include from($bp-md) {
+      padding-bottom: 1.5rem;
+    }
   }
 
   @include from($bp-lg) {
@@ -15,21 +29,27 @@
 
 .head {
   display: grid;
-  gap: 1.5rem 3rem;
+  gap: 1rem 3rem;
   align-items: end;
   padding: 0 var(--gutter);
 
   h1 {
     margin: 0;
-    font-size: clamp(2.9rem, 5vw, 5.6rem);
+    color: $trichome;
+    font-size: clamp(2.4rem, 4.6vw, 5.6rem);
     letter-spacing: -0.035em;
     line-height: 0.92;
   }
 
   p {
     max-width: 62ch;
-    margin: 1.25rem 0 0;
-    font-size: 1.15rem;
+    margin: 0.75rem 0 0;
+    font-size: 1.05rem;
+
+    @include from($bp-md) {
+      margin-top: 1.25rem;
+      font-size: 1.15rem;
+    }
   }
 
   @include from($bp-md) {
@@ -38,14 +58,23 @@
 }
 
 .filters {
+  position: relative;
+  z-index: 1;
   min-width: 0;
-  margin: 1.5rem 0 0;
+  margin: 1rem 0 0;
   padding: 0;
   border: 0;
 
+  @include from($bp-md) {
+    margin-top: 1.5rem;
+  }
+
   legend {
-    padding: 0 var(--gutter) 0.6rem;
-    font-weight: 600;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   /* One swipeable row on phones, wrapped rows elsewhere. */
@@ -80,7 +109,8 @@
     min-height: 2.75rem;
     padding: 0 1.1rem;
     border-radius: 99rem;
-    background: $glow;
+    background: var(--pill);
+    color: var(--pill-ink);
     font-weight: 600;
   }
 
@@ -91,15 +121,16 @@
 
   label:hover span {
     background: $trichome;
+    color: $leaf;
   }
 
   input:checked + span {
-    background: $leaf;
-    color: $trichome;
+    background: $glow;
+    color: $leaf;
   }
 
   input:focus-visible + span {
-    outline: 3px solid $leaf;
+    outline: 3px solid $trichome;
     outline-offset: 2px;
   }
 }
@@ -110,10 +141,48 @@
 
 .map {
   /* As tall as the world is at this width, with room for the names. */
-  height: clamp(18.5rem, 64vw, 34rem);
+  height: clamp(17rem, 64vw, 34rem);
+  margin-top: -1.5rem;
 
   @include from($bp-lg) {
-    height: clamp(34rem, 80svh, 50rem);
+    /* The whole earth and its years in the first window. The empty Arctic slides under the eras. */
+    height: clamp(30rem, calc(100svh - 24rem), 62rem);
+    margin-top: -2rem;
+
+    /* The play button stays in the window, also on a low one. */
+    &[data-years] {
+      min-height: 21rem;
+      height: min(calc(100svh - 24rem), 62rem);
+    }
+  }
+}
+
+/* Under the map on small screens, over the empty South Pacific on large ones. */
+.years {
+  > button {
+    @include pill($limegreen, $leaf);
+    margin: 0.75rem var(--gutter);
+
+    @include from($bp-lg) {
+      margin-bottom: 4.75rem;
+    }
+
+    &:hover {
+      background: $glow;
+    }
+  }
+
+  @include from($bp-lg) {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    button,
+    input {
+      pointer-events: auto;
+    }
   }
 }
 
@@ -125,6 +194,11 @@
   border-radius: 1.75rem;
   overflow: hidden;
   background: $trichome;
+  color: $leaf;
+
+  :focus-visible {
+    outline-color: $leaf;
+  }
 
   @include from($bp-lg) {
     position: absolute;
@@ -133,7 +207,7 @@
     max-height: calc(100% - 1.5rem);
     width: 23rem;
     margin: 0;
-    box-shadow: 0 2rem 4rem rgba($leaf, 0.3);
+    box-shadow: 0 2rem 4rem rgba(#000, 0.45);
   }
 }
 
@@ -269,9 +343,13 @@
     border-radius: 50%;
   }
 
+  [data-mark='light']::before {
+    background: radial-gradient($glow 16%, rgba($limegreen, 0.45) 30%, transparent 68%);
+  }
+
   [data-mark='group']::before {
     content: '7';
-    background: $mist;
+    background: $glow;
     color: $leaf;
     font-weight: 700;
   }
@@ -283,12 +361,12 @@
 
   [data-mark='line']::before {
     height: 0;
-    border-top: 3px dashed $pistil;
+    border-top: 3px dashed $glow;
     border-radius: 0;
   }
 
   @include from($bp-md) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

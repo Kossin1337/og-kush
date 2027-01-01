@@ -17,7 +17,8 @@
     "verification": "abstract",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "Beta-caryophyllene switched on one of the body’s two cannabinoid receptors, the one that does not make people high. In mice it calmed inflammation."
   },
   {
     "id": "klauke-2014-bcp-pain",
@@ -38,7 +39,8 @@
     "topics": [
       "pain",
       "inflammation"
-    ]
+    ],
+    "plain": "Beta-caryophyllene by mouth eased inflammatory and nerve pain in mice, and it kept working with repeated use."
   },
   {
     "id": "alizadeh-2022-bcp-food-addiction",
@@ -57,7 +59,8 @@
     "limitations": "Small single trial of an oral capsule, not cannabis. The main result is borderline. The trial registry planned 84 participants in three groups, but the paper reports 52 in two.",
     "checkNote": "The abstract prints the two changes with inconsistent plus and minus signs, so read the full text before quoting them.",
     "verification": "abstract",
-    "topics": []
+    "topics": [],
+    "plain": "Beta-caryophyllene lowered scores for food addiction slightly, a borderline result. Weight and appetite did not change."
   },
   {
     "id": "spindle-2024-limonene-thc",
@@ -78,7 +81,8 @@
     "topics": [
       "anxiety",
       "entourage"
-    ]
+    ],
+    "plain": "A large dose of limonene made THC feel less anxious and paranoid in a small trial. Smaller doses did not."
   },
   {
     "id": "pinene-thc-2025-memory",
@@ -99,7 +103,8 @@
     "topics": [
       "memory",
       "entourage"
-    ]
+    ],
+    "plain": "Inhaled alpha-pinene did not protect memory from THC."
   },
   {
     "id": "johnson-2023-myrcene-driving",
@@ -114,13 +119,14 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "In 10 men, a 15 mg oral capsule of pure beta-myrcene worsened speed control and increased errors on a divided-attention task in a driving simulator, compared with placebo.",
+    "finding": "In 10 men, a 15 mg oral capsule of pure beta-myrcene increased errors on a divided-attention task in a driving simulator, compared with placebo. Speed control was worse too, a borderline result.",
     "limitations": "Pilot with n = 10, men only, and no power calculation. The speed result was borderline (p = 0.049). Lane position, following distance and reaction time did not differ significantly. Nobody was tested for recent cannabis use. It measured driving skills, not sleepiness.",
     "verification": "full-text",
     "topics": [
       "driving",
       "safety"
-    ]
+    ],
+    "plain": "After a capsule of myrcene, ten men made more mistakes when they had to divide their attention in a driving simulator. Their speed control was worse too, but only just."
   },
   {
     "id": "dold-2023-silexan-meta",
@@ -141,7 +147,8 @@
     "verification": "full-text",
     "topics": [
       "anxiety"
-    ]
+    ],
+    "plain": "Lavender oil by mouth helped about half of people with anxiety, and placebo helped more than a third."
   },
   {
     "id": "donelli-2019-lavender-meta",
@@ -163,7 +170,8 @@
     "topics": [
       "anxiety",
       "aroma"
-    ]
+    ],
+    "plain": "Inhaling lavender oil went with lower anxiety scores, but blood pressure did not change."
   },
   {
     "id": "harada-2018-linalool-odor",
@@ -184,7 +192,8 @@
     "topics": [
       "anxiety",
       "aroma"
-    ]
+    ],
+    "plain": "The smell of linalool calmed mice, but not mice that could not smell."
   },
   {
     "id": "do-vale-2002-myrcene",
@@ -206,6 +215,21 @@
     "topics": [
       "sleep",
       "anxiety"
+    ],
+    "plain": "High doses of myrcene or limonene made mice under a barbiturate sleep longer, but did not calm them.",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "effect",
+        "about": "sleep under a barbiturate",
+        "participants": null
+      },
+      {
+        "topic": "anxiety",
+        "result": "null",
+        "about": "anxiety",
+        "participants": null
+      }
     ]
   },
   {
@@ -226,7 +250,8 @@
     "verification": "abstract",
     "topics": [
       "anxiety"
-    ]
+    ],
+    "plain": "Myrcene did not change anxious behaviour in rats and mice, and did not protect mice from seizures."
   },
   {
     "id": "surendran-2021-myrcene-review",
@@ -249,7 +274,8 @@
       "sleep",
       "pain",
       "inflammation"
-    ]
+    ],
+    "plain": "Myrcene looks calming and pain-relieving in animals and cells, but studies in people are missing."
   },
   {
     "id": "ntp-2010-myrcene-tr557",
@@ -269,7 +295,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "High doses of myrcene for two years caused kidney tumours in male rats and liver tumours in male mice."
   },
   {
     "id": "ntp-2026-alpha-pinene-tr606",
@@ -284,13 +311,14 @@
     "terpenes": [
       "alpha-pinene"
     ],
-    "finding": "SAFETY. In 2-year inhalation studies, NTP rated carcinogenic activity as 'some evidence' in male rats (urinary bladder tumours) and 'clear evidence' in female rats (mammary gland tumours) and in male and female mice (Harderian gland, liver and lung tumours). Female rats on the highest dose also had more tumours of the uterus.",
+    "finding": "SAFETY. In 2-year inhalation studies, NTP rated carcinogenic activity as 'some evidence' in male rats (urinary bladder tumours) and 'clear evidence' in female rats (mammary gland tumours) and in male and female mice (Harderian gland, liver and lung tumours). Mammary tumours rose at 100 and 200 ppm. Female rats on the highest dose also had more tumours of the uterus.",
     "limitations": "Rodents breathing alpha-pinene for 2 years (rats up to 200 ppm, mice up to 400 ppm). Relevance to cannabis use is not established.",
-    "checkNote": "PubMed holds only a shortened abstract. It confirms the rat tumours, but not NTP's ratings or the mouse tumours, which we saw only in an excerpt of the report.",
+    "checkNote": "PubMed holds a shortened abstract, which we opened. It confirms the rat tumours, but leaves out NTP's ratings and the tumours in mice. Those we saw only in an excerpt of the report.",
     "verification": "search-snippet",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "Rats and mice that breathed alpha-pinene for two years developed more tumours of several kinds than animals that did not."
   },
   {
     "id": "yang-2016-pinene-sleep",
@@ -310,7 +338,8 @@
     "verification": "abstract",
     "topics": [
       "sleep"
-    ]
+    ],
+    "plain": "Alpha-pinene helped mice fall asleep sooner and get more non-REM sleep."
   },
   {
     "id": "lee-2017-pinene-memory-mice",
@@ -330,7 +359,8 @@
     "verification": "full-text",
     "topics": [
       "memory"
-    ]
+    ],
+    "plain": "Mice with drug-induced memory loss found their way through mazes better after alpha-pinene."
   },
   {
     "id": "santiago-2019-absence-entourage",
@@ -355,7 +385,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Six common cannabis terpenes did nothing to the cannabinoid receptors, and did not change what THC does there."
   },
   {
     "id": "finlay-2020-no-entourage",
@@ -379,7 +410,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Five terpenes did not change what THC or CBD do at the cannabinoid receptors."
   },
   {
     "id": "heblinski-2020-trp",
@@ -405,7 +437,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Seven common cannabis terpenes left two sensors for pain and heat untouched, and did not change how THC acts on them."
   },
   {
     "id": "lavigne-2021-cannabimimetic",
@@ -429,7 +462,8 @@
     "topics": [
       "entourage",
       "pain"
-    ]
+    ],
+    "plain": "Four terpenes made mice behave a little as if they had been given a cannabinoid, and added to the effect of a real one."
   },
   {
     "id": "raz-2023-cb1-synergy",
@@ -448,7 +482,8 @@
     "verification": "abstract",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Sixteen terpenes each switched on the receptor that THC acts on, more weakly than THC does. Some mixtures did more than their parts added up."
   },
   {
     "id": "schwarz-2024-terpenes-pain",
@@ -473,7 +508,8 @@
     "topics": [
       "pain",
       "entourage"
-    ]
+    ],
+    "plain": "Terpenes eased nerve pain in mice for a while. With daily injections the relief was gone by day 4."
   },
   {
     "id": "carey-2024-terpenes-thc-rats",
@@ -495,7 +531,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "To rats trained to recognize THC, four terpenes did not feel like THC and did not make it stronger."
   },
   {
     "id": "wiley-2024-minor-cannabinoids-terpenes",
@@ -515,7 +552,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Beta-caryophyllene hardly attached to the cannabinoid receptors, and it did not feel like THC to mice."
   },
   {
     "id": "russo-2011-taming-thc",
@@ -538,7 +576,8 @@
     "verification": "abstract",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "This review argues that terpenes may shape what cannabis does, and proposes ways to test it."
   },
   {
     "id": "andre-2024-entourage-review",
@@ -560,7 +599,8 @@
     "topics": [
       "entourage",
       "pain"
-    ]
+    ],
+    "plain": "This review finds it unproven that terpenes strengthen the effects of cannabinoids, and asks for trials in people."
   },
   {
     "id": "donzelli-2026-entourage-sr",
@@ -579,7 +619,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "The evidence that the parts of cannabis work better together is thin, and the 24 lab studies do not agree."
   },
   {
     "id": "cogan-2026-entourage-clinical",
@@ -598,7 +639,16 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "CBD with THC",
+        "participants": null
+      }
+    ],
+    "plain": "Human trials show no reliable entourage effect. Expectations may explain people’s experiences better."
   },
   {
     "id": "wang-2025-cbd-terpenes-sleep",
@@ -616,7 +666,8 @@
     "verification": "abstract",
     "topics": [
       "sleep"
-    ]
+    ],
+    "plain": "CBD with a few terpenes gave people with insomnia slightly more deep and dream sleep than placebo."
   },
   {
     "id": "smith-2022-phytochemical-diversity",
@@ -635,7 +686,8 @@
     "topics": [
       "labels",
       "chemistry"
-    ]
+    ],
+    "plain": "Lab tests from six US states show three main chemical types. “Indica”, “Hybrid” and “Sativa” labels do not match them."
   },
   {
     "id": "watts-2021-labels-genetics",
@@ -656,7 +708,8 @@
     "topics": [
       "labels",
       "genetics"
-    ]
+    ],
+    "plain": "“Sativa” and “Indica” on a label say little about a plant’s genes. They go with a few terpenes at most."
   },
   {
     "id": "reimann-philipp-2020-nomenclature",
@@ -675,7 +728,8 @@
     "topics": [
       "labels",
       "chemistry"
-    ]
+    ],
+    "plain": "Flower sold under 396 names fell into only two or three chemical groups."
   },
   {
     "id": "fischedick-2017",
@@ -694,7 +748,8 @@
     "topics": [
       "chemistry",
       "labels"
-    ]
+    ],
+    "plain": "Cannabis sold under 30 names sorted into five main groups by its terpenes."
   },
   {
     "id": "lee-2023",
@@ -719,7 +774,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "The same six terpenes turned up in every leaf and flower tested, in different amounts."
   },
   {
     "id": "okey-2023-indica-sativa-effects",
@@ -740,7 +796,8 @@
     "verification": "abstract",
     "topics": [
       "labels"
-    ]
+    ],
+    "plain": "People felt more sluggish with products sold as indica, in a two-week diary of regular users."
   },
   {
     "id": "meehan-atrash-2017-dabbing",
@@ -763,7 +820,8 @@
     "topics": [
       "safety",
       "chemistry"
-    ]
+    ],
+    "plain": "Terpenes heated as in dabbing broke down into harmful substances. At the highest heat, benzene formed too."
   },
   {
     "id": "meehan-atrash-2019-aerosol",
@@ -782,7 +840,8 @@
     "topics": [
       "safety",
       "chemistry"
-    ]
+    ],
+    "plain": "Terpenes added to THC made a dab release more harmful gases. Modelled risk was still far lower than for smoking cannabis."
   },
   {
     "id": "audrain-2014-oxidized-terpenes-allergy",
@@ -803,7 +862,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "About one in twenty skin patients reacted to limonene or linalool that had been exposed to air."
   },
   {
     "id": "fernandes-2007-humulene",
@@ -824,7 +884,8 @@
     "verification": "abstract",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "Humulene and caryophyllene by mouth reduced swelling in mice and rats."
   },
   {
     "id": "dalavaye-2024-humulene-review",
@@ -845,7 +906,8 @@
     "verification": "full-text",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "Nobody has tested humulene in people, a review of 340 articles found."
   },
   {
     "id": "ito-2013-terpinolene",
@@ -866,7 +928,8 @@
     "topics": [
       "sleep",
       "aroma"
-    ]
+    ],
+    "plain": "Breathing terpinolene made mice calmer and sleepier."
   },
   {
     "id": "goel-2016-nerolidol",
@@ -886,7 +949,8 @@
     "verification": "full-text",
     "topics": [
       "anxiety"
-    ]
+    ],
+    "plain": "Nerolidol calmed mice without making them clumsy."
   },
   {
     "id": "eddin-2022-bisabolol-review",
@@ -907,7 +971,8 @@
     "verification": "full-text",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "Bisabolol calms inflammation in cells and animals. The few trials in people used mixtures."
   },
   {
     "id": "yang-2016-guaiol-lung-cells",
@@ -927,7 +992,8 @@
     "verification": "full-text",
     "topics": [
       "cancer-lab"
-    ]
+    ],
+    "plain": "Guaiol killed lung cancer cells in a dish and slowed implanted tumours in mice. That is far from a treatment for people."
   },
   {
     "id": "sousa-2023-ocimene",
@@ -945,7 +1011,8 @@
     "finding": "Beta-ocimene inhibited Leishmania amazonensis parasites in the laboratory at about 1-3 µM, well below the level toxic to mouse macrophages (114.5 µM). It did better than one standard medicine, meglumine antimoniate, and worse than another, amphotericin B.",
     "limitations": "Laboratory culture only; not tested in animals or people. Public funding.",
     "verification": "full-text",
-    "topics": []
+    "topics": [],
+    "plain": "Ocimene held back a parasite that causes leishmaniasis, in the lab."
   },
   {
     "id": "mcdougall-2022-myrcene-arthritis",
@@ -967,7 +1034,8 @@
       "pain",
       "inflammation",
       "entourage"
-    ]
+    ],
+    "plain": "Myrcene injected near an inflamed knee eased pain in rats. Adding CBD worked no better."
   },
   {
     "id": "alayoubi-2025-myrcene-neuropathic",
@@ -987,7 +1055,8 @@
     "verification": "full-text",
     "topics": [
       "pain"
-    ]
+    ],
+    "plain": "High doses of injected myrcene eased nerve pain in mice."
   },
   {
     "id": "moore-2026-pinene-limonene-attention",
@@ -1009,7 +1078,8 @@
     "topics": [
       "memory",
       "entourage"
-    ]
+    ],
+    "plain": "THC made rats less attentive. Alpha-pinene and limonene helped at some doses, and a lot of pinene made it worse."
   },
   {
     "id": "dvorakova-2022-neurons",
@@ -1033,7 +1103,8 @@
     "verification": "full-text",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "Four of five terpenes did nothing notable to cannabinoid signals between nerve cells."
   },
   {
     "id": "raz-2026-cb1-cb2-synergy",
@@ -1058,7 +1129,8 @@
     "verification": "abstract",
     "topics": [
       "entourage"
-    ]
+    ],
+    "plain": "In frog egg cells, several terpenes and THC switched on a cannabinoid receptor more strongly together."
   },
   {
     "id": "ntp-1990-limonene-tr347",
@@ -1078,7 +1150,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "Limonene by mouth caused kidney tumours in male rats, but no cancer in female rats or in mice."
   },
   {
     "id": "hagvall-2018-oxidized-geraniol",
@@ -1098,7 +1171,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "Few skin patients reacted to fresh geraniol, and more did once it had been exposed to air."
   },
   {
     "id": "hazekamp-2012-chemovar",
@@ -1118,7 +1192,8 @@
     "topics": [
       "labels",
       "chemistry"
-    ]
+    ],
+    "plain": "This study backs sorting cannabis by its chemistry rather than by its strain name."
   },
   {
     "id": "booth-2017-terpene-synthases",
@@ -1144,7 +1219,8 @@
     "topics": [
       "genetics",
       "chemistry"
-    ]
+    ],
+    "plain": "Nine genes make most of the terpenes in the resin of one hemp variety."
   },
   {
     "id": "booth-2020-terpene-variation",
@@ -1165,7 +1241,8 @@
       "genetics",
       "chemistry",
       "labels"
-    ]
+    ],
+    "plain": "Plants sold under the same name differed widely in their terpenes."
   },
   {
     "id": "sawler-2015-genetic-structure",
@@ -1184,7 +1261,8 @@
     "topics": [
       "genetics",
       "labels"
-    ]
+    ],
+    "plain": "Whether cannabis is called indica or sativa says only a little about its DNA. Names mislead too."
   },
   {
     "id": "schwabe-2019-strain-reliability",
@@ -1203,7 +1281,8 @@
     "topics": [
       "labels",
       "genetics"
-    ]
+    ],
+    "plain": "Cannabis sold under the same name is not always the same plant."
   },
   {
     "id": "schwabe-2023-inflated-thc",
@@ -1222,7 +1301,8 @@
     "topics": [
       "labels",
       "chemistry"
-    ]
+    ],
+    "plain": "Cannabis flower in Colorado held about a quarter less THC than its label said."
   },
   {
     "id": "giordano-2025-label-accuracy",
@@ -1240,7 +1320,8 @@
     "verification": "full-text",
     "topics": [
       "labels"
-    ]
+    ],
+    "plain": "THC labels were right for most concentrates, but for little more than half of the flower."
   },
   {
     "id": "bonn-miller-2017-cbd-labels",
@@ -1260,7 +1341,8 @@
     "topics": [
       "labels",
       "safety"
-    ]
+    ],
+    "plain": "Only about a third of CBD products bought online held what the label said."
   },
   {
     "id": "milay-2020-storage",
@@ -1278,7 +1360,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "Stored cannabis loses terpenes within four months, and ground flowers lose more than whole ones."
   },
   {
     "id": "raeber-2025-terpene-stability",
@@ -1298,7 +1381,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "Light and heat destroy myrcene quickly. Whole flowers keep their terpenes longer than extracts."
   },
   {
     "id": "ross-1996-drying-loss",
@@ -1318,7 +1402,8 @@
     "topics": [
       "chemistry",
       "aroma"
-    ]
+    ],
+    "plain": "Cannabis buds lose about a third of their scented oil in the first week of drying, and more than half in three months."
   },
   {
     "id": "ren-2021-domestication",
@@ -1336,7 +1421,8 @@
     "verification": "full-text",
     "topics": [
       "genetics"
-    ]
+    ],
+    "plain": "People first grew cannabis in East Asia about 12,000 years ago. Hemp and drug types split much later."
   },
   {
     "id": "hillig-2004-chemotaxonomy",
@@ -1355,7 +1441,8 @@
     "topics": [
       "genetics",
       "chemistry"
-    ]
+    ],
+    "plain": "Genetic markers pointed to two species of cannabis, sativa and indica."
   },
   {
     "id": "oswald-2021-vsc-skunk",
@@ -1374,7 +1461,8 @@
     "topics": [
       "aroma",
       "chemistry"
-    ]
+    ],
+    "plain": "The skunk smell of cannabis comes from sulfur compounds, not from terpenes."
   },
   {
     "id": "oswald-2023-exotic-aroma",
@@ -1393,7 +1481,8 @@
     "topics": [
       "aroma",
       "chemistry"
-    ]
+    ],
+    "plain": "Cannabis with similar terpenes can smell very different. Traces of other compounds make the difference."
   },
   {
     "id": "rice-2015-odor-impact",
@@ -1412,7 +1501,8 @@
     "topics": [
       "aroma",
       "chemistry"
-    ]
+    ],
+    "plain": "What smells strongest in cannabis is not what it holds most of. Minor compounds matter."
   },
   {
     "id": "gilbert-2018-aroma-perception",
@@ -1431,7 +1521,8 @@
     "topics": [
       "aroma",
       "labels"
-    ]
+    ],
+    "plain": "People expected citrus-smelling cannabis to be stronger, but how strong they rated it did not match its THC."
   },
   {
     "id": "plumb-2022-nose-knows",
@@ -1450,7 +1541,8 @@
     "topics": [
       "aroma",
       "labels"
-    ]
+    ],
+    "plain": "A pleasant smell went with pleasant effects. The amount of THC or terpenes did not."
   },
   {
     "id": "isaacson-2025-aroma-lexicon",
@@ -1471,7 +1563,8 @@
     "topics": [
       "aroma",
       "labels"
-    ]
+    ],
+    "plain": "Terpenes do not say much about how cannabis smells. Plants rich in limonene did not smell of citrus."
   },
   {
     "id": "wang-2021-chronic-pain",
@@ -1492,7 +1585,32 @@
       "cannabis-medicine",
       "pain",
       "sleep"
-    ]
+    ],
+    "certainty": "moderate",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "effect",
+        "about": "sleep",
+        "participants": null,
+        "certainty": "high"
+      },
+      {
+        "topic": "memory",
+        "result": "safety",
+        "about": "thinking",
+        "participants": null,
+        "certainty": "moderate"
+      },
+      {
+        "topic": "nausea",
+        "result": "safety",
+        "about": "vomiting",
+        "participants": null,
+        "certainty": "moderate"
+      }
+    ],
+    "plain": "Cannabis medicines that are not inhaled eased chronic pain a little, and sleep improved a little too."
   },
   {
     "id": "ates-2026-cochrane-neuropathic",
@@ -1512,7 +1630,9 @@
     "topics": [
       "cannabis-medicine",
       "pain"
-    ]
+    ],
+    "certainty": "very-low",
+    "plain": "There is no clear evidence that cannabis medicines halve long-term nerve pain."
   },
   {
     "id": "smith-2015-cochrane-cinv",
@@ -1531,7 +1651,9 @@
     "verification": "abstract",
     "topics": [
       "cannabis-medicine"
-    ]
+    ],
+    "certainty": "low",
+    "plain": "Cannabinoid medicines helped people on chemotherapy avoid nausea and vomiting better than placebo did."
   },
   {
     "id": "grimison-2024-cinv",
@@ -1549,7 +1671,8 @@
     "verification": "full-text",
     "topics": [
       "cannabis-medicine"
-    ]
+    ],
+    "plain": "A THC and CBD capsule helped some patients whose usual drugs had not stopped nausea from chemotherapy."
   },
   {
     "id": "filippini-2022-cochrane-ms",
@@ -1564,12 +1687,23 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "Across 25 trials with 3,763 people with multiple sclerosis, the mouth spray nabiximols probably reduces muscle spasticity in the short term. The effect on nerve pain is uncertain.",
-    "limitations": "Short-term. May increase nervous-system and psychiatric side effects (low certainty). About a licensed medicine, not cannabis flower.",
+    "limitations": "Short-term. May increase nervous-system and psychiatric side effects (low certainty). About a licensed medicine, not cannabis flower. The result on nerve pain rests on one trial with 48 people.",
     "verification": "abstract",
     "topics": [
       "cannabis-medicine",
       "pain"
-    ]
+    ],
+    "certainty": "moderate",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "nerve pain",
+        "participants": 48,
+        "certainty": "very-low"
+      }
+    ],
+    "plain": "A THC and CBD spray probably eases stiff muscles in multiple sclerosis. For nerve pain it is uncertain."
   },
   {
     "id": "devinsky-2017-dravet",
@@ -1587,6 +1721,15 @@
     "verification": "abstract",
     "topics": [
       "cannabis-medicine"
+    ],
+    "plain": "Purified CBD cut seizures by about half in children and young adults with Dravet syndrome, a rare epilepsy.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "side effects",
+        "participants": 120
+      }
     ]
   },
   {
@@ -1607,7 +1750,9 @@
     "topics": [
       "cannabis-medicine",
       "sleep"
-    ]
+    ],
+    "certainty": "moderate",
+    "plain": "Cannabis medicines may improve sleep in people with chronic pain, but probably only a little."
   },
   {
     "id": "wilson-2026-mental-health",
@@ -1629,6 +1774,38 @@
       "cannabis-medicine",
       "anxiety",
       "sleep"
+    ],
+    "plain": "Cannabinoids showed no clear benefit for anxiety, PTSD or psychosis, and only weak signs of one for insomnia.",
+    "certainty": "low",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "effect",
+        "about": "insomnia",
+        "participants": null,
+        "certainty": "low"
+      },
+      {
+        "topic": "dependence",
+        "result": "mixed",
+        "about": "addictions",
+        "participants": null,
+        "certainty": "low"
+      },
+      {
+        "topic": "anxiety",
+        "result": "null",
+        "about": "anxiety and PTSD",
+        "participants": null,
+        "certainty": "low"
+      },
+      {
+        "topic": "psychosis",
+        "result": "null",
+        "about": "psychotic disorders",
+        "participants": null,
+        "certainty": "low"
+      }
     ]
   },
   {
@@ -1651,7 +1828,47 @@
       "cannabis-harms",
       "driving",
       "pain"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "epilepsy",
+        "result": "effect",
+        "about": "certain epilepsies",
+        "participants": null,
+        "certainty": "high"
+      },
+      {
+        "topic": "driving",
+        "result": "safety",
+        "about": "driving",
+        "participants": null
+      },
+      {
+        "topic": "pregnancy",
+        "result": "safety",
+        "about": "pregnancy",
+        "participants": null
+      },
+      {
+        "topic": "psychosis",
+        "result": "safety",
+        "about": "people prone to mental illness",
+        "participants": null
+      },
+      {
+        "topic": "teenagers",
+        "result": "safety",
+        "about": "adolescence",
+        "participants": null
+      },
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "relief and distress",
+        "participants": null
+      }
+    ],
+    "plain": "CBD works for certain epilepsies. Cannabis medicines can ease pain but raise distress. The evidence supports avoiding cannabis when young, pregnant or driving."
   },
   {
     "id": "narayan-2024-cbd-insomnia",
@@ -1670,7 +1887,8 @@
     "topics": [
       "cannabis-medicine",
       "sleep"
-    ]
+    ],
+    "plain": "CBD every night did not ease insomnia more than placebo."
   },
   {
     "id": "suraev-2026-thc-cbd-sleep",
@@ -1689,7 +1907,22 @@
     "topics": [
       "cannabis-medicine",
       "sleep"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "driving",
+        "result": "null",
+        "about": "simulated driving the next day",
+        "participants": 20
+      },
+      {
+        "topic": "memory",
+        "result": "null",
+        "about": "thinking the next day",
+        "participants": 20
+      }
+    ],
+    "plain": "One dose of THC with CBD cut dream sleep and may have shortened the night."
   },
   {
     "id": "bonn-miller-2021-ptsd",
@@ -1708,7 +1941,8 @@
     "topics": [
       "cannabis-medicine",
       "anxiety"
-    ]
+    ],
+    "plain": "Smoked cannabis did not beat placebo for veterans with PTSD. Every group got better."
   },
   {
     "id": "gilman-2022-card-trial",
@@ -1730,7 +1964,34 @@
       "pain",
       "anxiety",
       "sleep"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "effect",
+        "about": "insomnia",
+        "participants": 42
+      },
+      {
+        "topic": "pain",
+        "result": "null",
+        "about": "pain",
+        "participants": null
+      },
+      {
+        "topic": "anxiety",
+        "result": "null",
+        "about": "anxiety",
+        "participants": null
+      },
+      {
+        "topic": "depression",
+        "result": "null",
+        "about": "depression",
+        "participants": null
+      }
+    ],
+    "plain": "Getting a medical cannabis card led to more cannabis use disorder. Insomnia improved, pain and mood did not."
   },
   {
     "id": "han-2024-cbd-anxiety",
@@ -1750,7 +2011,8 @@
     "topics": [
       "cannabis-medicine",
       "anxiety"
-    ]
+    ],
+    "plain": "CBD reduced anxiety by a large amount on average in a few small trials, and the true effect could still be close to nothing."
   },
   {
     "id": "di-forti-2019-psychosis",
@@ -1768,7 +2030,8 @@
     "verification": "full-text",
     "topics": [
       "cannabis-harms"
-    ]
+    ],
+    "plain": "Daily cannabis use went with about three times the odds of a first psychosis, and more with strong cannabis."
   },
   {
     "id": "petrilli-2022-potency",
@@ -1788,7 +2051,22 @@
     "topics": [
       "cannabis-harms",
       "anxiety"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "anxiety",
+        "result": "mixed",
+        "about": "anxiety",
+        "participants": null
+      },
+      {
+        "topic": "depression",
+        "result": "mixed",
+        "about": "depression",
+        "participants": null
+      }
+    ],
+    "plain": "Stronger cannabis was linked to more psychosis and more cannabis use disorder."
   },
   {
     "id": "leung-2020-cud",
@@ -1807,7 +2085,8 @@
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
-    ]
+    ],
+    "plain": "About one in five people who use cannabis meet the criteria for a cannabis use disorder."
   },
   {
     "id": "gobbi-2019-adolescent",
@@ -1827,7 +2106,16 @@
     "topics": [
       "cannabis-harms",
       "anxiety"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "anxiety",
+        "result": "null",
+        "about": "a link with anxiety",
+        "participants": null
+      }
+    ],
+    "plain": "Teenagers who used cannabis had higher odds of depression and suicidal thoughts as young adults."
   },
   {
     "id": "meier-2012-iq",
@@ -1847,7 +2135,8 @@
     "topics": [
       "cannabis-harms",
       "memory"
-    ]
+    ],
+    "plain": "People who kept using cannabis, above all from their teens, did worse on mental tests by the age of 38."
   },
   {
     "id": "jackson-2016-twins-iq",
@@ -1866,7 +2155,8 @@
     "topics": [
       "cannabis-harms",
       "memory"
-    ]
+    ],
+    "plain": "Teenage twins who used cannabis lost ground on tests, but no more than their twin who did not."
   },
   {
     "id": "marcotte-2022-driving",
@@ -1885,7 +2175,8 @@
     "topics": [
       "cannabis-harms",
       "driving"
-    ]
+    ],
+    "plain": "Smoking cannabis made people drive worse for hours, and many felt ready to drive too early."
   },
   {
     "id": "arkell-2020-driving",
@@ -1905,7 +2196,8 @@
       "cannabis-harms",
       "driving",
       "entourage"
-    ]
+    ],
+    "plain": "In a real car, THC made people weave more. Adding CBD did not protect them."
   },
   {
     "id": "mccartney-2021-impairment",
@@ -1927,7 +2219,8 @@
       "cannabis-harms",
       "driving",
       "memory"
-    ]
+    ],
+    "plain": "Driving skills take about five hours to recover after inhaling THC, a model predicts, and sometimes longer."
   },
   {
     "id": "asbridge-2012-collision",
@@ -1947,7 +2240,8 @@
     "topics": [
       "cannabis-harms",
       "driving"
-    ]
+    ],
+    "plain": "Driving soon after using cannabis went with about twice the odds of a crash."
   },
   {
     "id": "lo-2025-pregnancy",
@@ -1966,7 +2260,9 @@
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
-    ]
+    ],
+    "certainty": "moderate",
+    "plain": "Cannabis use in pregnancy went with higher odds of early birth, low birth weight and small babies."
   },
   {
     "id": "storck-2025-cardiovascular",
@@ -1985,7 +2281,8 @@
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
-    ]
+    ],
+    "plain": "Cannabis use went with a higher risk of sudden heart trouble, stroke and death from heart disease."
   },
   {
     "id": "nachnani-2024-interactions",
@@ -2005,7 +2302,8 @@
     "topics": [
       "safety",
       "cannabis-harms"
-    ]
+    ],
+    "plain": "Cannabis, THC and CBD can interact with medicines where the dose is critical, such as warfarin."
   },
   {
     "id": "florian-2025-cbd-liver",
@@ -2025,7 +2323,8 @@
     "topics": [
       "safety",
       "cannabis-harms"
-    ]
+    ],
+    "plain": "A few healthy people on CBD had raised liver enzymes within four weeks, a sign of strain on the liver. Nobody on placebo did."
   },
   {
     "id": "sorensen-2017-chs",
@@ -2044,7 +2343,8 @@
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
-    ]
+    ],
+    "plain": "Some people who use cannabis get attacks of severe vomiting. Nearly all recovered after stopping."
   },
   {
     "id": "hindley-2020-thc-symptoms",
@@ -2064,7 +2364,8 @@
     "topics": [
       "cannabis-harms",
       "entourage"
-    ]
+    ],
+    "plain": "One dose of THC can cause short-lived symptoms like those of psychosis in healthy people. CBD did not."
   },
   {
     "id": "shim-2019-bcp-hpylori",
@@ -2086,7 +2387,28 @@
     "topics": [
       "inflammation",
       "pain"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "nausea",
+        "result": "mixed",
+        "about": "nausea",
+        "participants": 66
+      },
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "stomach pain",
+        "participants": 66
+      },
+      {
+        "topic": "inflammation",
+        "result": "mixed",
+        "about": "one marker in the blood",
+        "participants": 66
+      }
+    ],
+    "plain": "Beta-caryophyllene did not clear a stomach infection, though nausea and pain improved in those who took it."
   },
   {
     "id": "miller-2013-limonene-breast",
@@ -2106,7 +2428,8 @@
     "verification": "full-text",
     "topics": [
       "cancer-lab"
-    ]
+    ],
+    "plain": "Limonene by mouth reached breast tissue, but most signs of tumour growth hardly changed."
   },
   {
     "id": "falk-filipsson-1993-limonene-inhalation",
@@ -2128,7 +2451,8 @@
     "topics": [
       "safety",
       "chemistry"
-    ]
+    ],
+    "plain": "Most of the limonene people breathe in is taken up through the lungs."
   },
   {
     "id": "falk-1990-pinene-uptake",
@@ -2149,7 +2473,8 @@
     "topics": [
       "safety",
       "chemistry"
-    ]
+    ],
+    "plain": "More than half of the alpha-pinene people breathe in is taken up by the body."
   },
   {
     "id": "ikei-2016-pinene-hrv",
@@ -2171,7 +2496,8 @@
     "topics": [
       "aroma",
       "anxiety"
-    ]
+    ],
+    "plain": "Smelling alpha-pinene slowed the heart a little in 13 students."
   },
   {
     "id": "hoferl-2006-linalool-stress",
@@ -2193,7 +2519,8 @@
     "topics": [
       "anxiety",
       "aroma"
-    ]
+    ],
+    "plain": "Breathing linalool lowered a stress hormone. Its two mirror forms moved heart rate in opposite directions."
   },
   {
     "id": "ricci-2022-geraniol-ibs",
@@ -2214,7 +2541,16 @@
     "topics": [
       "inflammation",
       "pain"
-    ]
+    ],
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "null",
+        "about": "markers in the blood",
+        "participants": null
+      }
+    ],
+    "plain": "Half of people with irritable bowel syndrome felt better on a geraniol supplement, against one in six on placebo."
   },
   {
     "id": "schwarz-2025-terpene-blends",
@@ -2236,7 +2572,8 @@
     "topics": [
       "pain",
       "entourage"
-    ]
+    ],
+    "plain": "Terpene blends from cannabis eased nerve pain in male mice, and hardly at all in females."
   },
   {
     "id": "henley-2007-gynecomastia",
@@ -2256,7 +2593,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "Three boys grew breast tissue while using products with lavender or tea tree oil. It went away afterwards."
   },
   {
     "id": "juergens-2003-cineole-asthma",
@@ -2276,7 +2614,8 @@
     "verification": "abstract",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "People with severe asthma could cut their steroid tablets by a third with eucalyptol, and hardly with placebo."
   },
   {
     "id": "worth-2009-cineole-copd",
@@ -2296,7 +2635,8 @@
     "verification": "full-text",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "People with the lung disease COPD had fewer flare-ups in winter with eucalyptol than with placebo."
   },
   {
     "id": "wang-2017-borneol-analgesia",
@@ -2316,7 +2656,8 @@
     "verification": "full-text",
     "topics": [
       "pain"
-    ]
+    ],
+    "plain": "Borneol rubbed on the skin eased pain after surgery more than placebo did, measured once."
   },
   {
     "id": "vallianou-2011-camphene-lipids",
@@ -2334,7 +2675,8 @@
     "finding": "Rats injected with camphene one hour before a detergent that sends blood fats up ended with cholesterol about 55% lower and triglycerides about 35% lower than rats given the detergent alone. Alpha-pinene, beta-pinene, myrcene, linalool and beta-caryophyllene did nothing at the doses tried.",
     "limitations": "Female rats, six per group, with an artificial rise in blood fats; camphene was given beforehand, not as a treatment. The authors hold a patent application on camphene. We found no human study of camphene alone. A medicine that mixes it with five other terpenes has been tested for ureter stones, with mixed results.",
     "verification": "full-text",
-    "topics": []
+    "topics": [],
+    "plain": "Camphene kept blood fats lower in rats. Five other terpenes did not, at the doses tried."
   },
   {
     "id": "janta-2024-volatilomics",
@@ -2354,7 +2696,8 @@
       "chemistry",
       "aroma",
       "labels"
-    ]
+    ],
+    "plain": "Flowers sold as sativa, indica and hybrid fell into the same groups by scent chemistry."
   },
   {
     "id": "zager-2019-gene-networks",
@@ -2373,7 +2716,8 @@
     "topics": [
       "genetics",
       "chemistry"
-    ]
+    ],
+    "plain": "The plant switches on its genes for cannabinoids and for terpenes together."
   },
   {
     "id": "wishart-2024-commercial-cannabis",
@@ -2391,7 +2735,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "Among six cannabis varieties on sale, one held about three times as much caryophyllene as another."
   },
   {
     "id": "pereira-francisco-2024-terpene-method",
@@ -2410,7 +2755,8 @@
     "verification": "abstract",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "A new way to measure terpenes, tried on five cannabis varieties from a pharmacy."
   },
   {
     "id": "kaur-2023-terpene-profiling",
@@ -2429,7 +2775,8 @@
     "verification": "search-snippet",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "Six cannabis strains held 146 different terpenes between them."
   },
   {
     "id": "satyal-2014-nepal-chemotype",
@@ -2451,7 +2798,8 @@
     "verification": "search-snippet",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "The oil of one wild cannabis population in Nepal held mostly caryophyllene and other heavy terpenes, and no myrcene."
   },
   {
     "id": "hawkins-2020-lavender-endocrine",
@@ -2472,7 +2820,8 @@
     "verification": "abstract",
     "topics": [
       "safety"
-    ]
+    ],
+    "plain": "This review found little to no evidence that lavender or tea tree oil upsets hormones in children."
   },
   {
     "id": "chua-2013-terpene-stones",
@@ -2491,7 +2840,8 @@
     "finding": "In five trials with 344 people, a medicine made of six terpenes helped more ureter stones pass than placebo or control (risk ratio 1.34). It did not differ clearly from alpha-blockers, the usual drugs (0.79, range 0.59 to 1.06).",
     "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Few, small trials, and those against alpha-blockers disagreed strongly. A 90-person trial (2011) found no significant effect. Not cannabis.",
     "verification": "abstract",
-    "topics": []
+    "topics": [],
+    "plain": "A medicine made of six terpenes helped stones pass more often than placebo or a control treatment."
   },
   {
     "id": "rogeberg-2016-crash-risk",
@@ -2512,7 +2862,8 @@
     "topics": [
       "cannabis-harms",
       "driving"
-    ]
+    ],
+    "plain": "Driving after using cannabis went with a small to moderate rise in the odds of a crash."
   },
   {
     "id": "schepetkin-2022-farnesene-neutrophils",
@@ -2532,7 +2883,8 @@
     "verification": "full-text",
     "topics": [
       "inflammation"
-    ]
+    ],
+    "plain": "Farnesene made human immune cells react less in the lab, without killing them."
   },
   {
     "id": "turkez-2014-farnesene-neurons",
@@ -2550,7 +2902,8 @@
     "finding": "Farnesene protected cultured nerve cells from newborn rats against damage by hydrogen peroxide. The beta form worked better than the alpha form.",
     "limitations": "Rat cells in a dish only. This is not evidence of an effect in people.",
     "verification": "abstract",
-    "topics": []
+    "topics": [],
+    "plain": "Farnesene protected rat nerve cells in a dish from damage."
   },
   {
     "id": "livingston-2020-trichomes",
@@ -2570,7 +2923,8 @@
     "topics": [
       "chemistry",
       "genetics"
-    ]
+    ],
+    "plain": "Cannabis makes its cannabinoids and terpenes in tiny resin glands on the flower. Glands on a stalk seem to develop from glands without one."
   },
   {
     "id": "baron-2018-headache-strains",
@@ -2589,7 +2943,8 @@
     "topics": [
       "pain",
       "chemistry"
-    ]
+    ],
+    "plain": "A quarter of medical cannabis patients in an online survey used it for headache."
   },
   {
     "id": "monti-2022-minor-cannabinoids",
@@ -2607,7 +2962,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "The rarer cannabinoids tell cannabis varieties apart better than THC and CBD alone."
   },
   {
     "id": "richins-2018-metabolites",
@@ -2625,7 +2981,8 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
-    ]
+    ],
+    "plain": "What is in a cannabis flower changes with its age and its place on the plant."
   },
   {
     "id": "peterswald-2023-photoperiod",
@@ -2643,6 +3000,90 @@
     "verification": "full-text",
     "topics": [
       "chemistry"
+    ],
+    "plain": "Hours of light change how much THC and CBD a cannabis plant makes."
+  },
+  {
+    "id": "twelves-2021-nabiximols-glioblastoma",
+    "title": "A phase 1b randomised, placebo-controlled trial of nabiximols cannabinoid oromucosal spray with temozolomide in patients with recurrent glioblastoma",
+    "authors": "Twelves C, Sabel M, Checketts D, Miller S, Tayo B, Jove M, Brazil L, Short SC",
+    "year": 2021,
+    "journal": "British Journal of Cancer",
+    "doi": "10.1038/s41416-021-01259-3",
+    "pmid": "33623076",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33623076/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial of 21 people whose brain cancer had come back, all on chemotherapy, a third in both the nabiximols and the placebo group had no growth of the tumour at 6 months. After a year, 83% were alive with nabiximols and 44% with placebo (p = 0.042).",
+    "plain": "More people with a returning brain tumour were alive after a year with a THC and CBD spray than with placebo. The trial was far too small to show that the spray was the reason.",
+    "limitations": "Built to test safety, and far too small to show that the spray prolongs life. Two people on placebo died within the first 40 days. Three of the authors worked for the maker. A larger trial, ARISTOCRAT, was designed to test survival. Our search found no results from it yet.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ]
+  },
+  {
+    "id": "zhang-2015-cannabis-lung-cancer",
+    "title": "Cannabis smoking and lung cancer risk: Pooled analysis in the International Lung Cancer Consortium",
+    "authors": "Zhang LR, Morgenstern H, Greenland S, Chang SC, Lazarus P, Teare MD, et al.",
+    "year": 2015,
+    "journal": "International Journal of Cancer",
+    "doi": "10.1002/ijc.29036",
+    "pmid": "24947688",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24947688/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. Six studies compared 2,159 people with lung cancer and 2,985 without. Allowing for tobacco, people who smoked cannabis habitually had no clearly higher odds of lung cancer: 0.96 (range 0.66 to 1.38).",
+    "plain": "People who smoked cannabis habitually did not clearly get lung cancer more often, once tobacco was allowed for. Harm from heavy use cannot be ruled out.",
+    "limitations": "Observational: it compares people with and without lung cancer and looks back. Few people had smoked a lot of cannabis, so the authors cannot exclude harm from heavy use. For one type, adenocarcinoma, the odds were higher (1.73), but the range ran from 0.75 to 4.00.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ]
+  },
+  {
+    "id": "ghasemiesfe-2019-cannabis-cancer",
+    "title": "Association Between Marijuana Use and Risk of Cancer: A Systematic Review and Meta-analysis",
+    "authors": "Ghasemiesfe M, Barrow B, Leonard S, Keyhani S, Korenstein D",
+    "year": 2019,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2019.16318",
+    "pmid": "31774524",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31774524/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "certainty": "low",
+    "finding": "SAFETY. In a review of 25 studies, more than 10 years of cannabis use went with higher odds of testicular cancer (1.36, range 1.03 to 1.81). Any use was not linked with cancers of the head, neck or mouth. Findings for lung cancer were mixed.",
+    "plain": "Long-term cannabis use went with more testicular cancer. No link was seen with cancers of the head and neck, and results for lung cancer were mixed.",
+    "limitations": "The authors call the evidence low-strength: only 2 of the 25 studies had a low risk of bias. Use was low and poorly recorded, and few people smoked cannabis without tobacco. The studies show links, not causes.",
+    "checkNote": "An erratum exists that we have not read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ]
+  },
+  {
+    "id": "karimi-2026-cannabis-lung-cancer",
+    "title": "Marijuana (Cannabis) Smoking Increases the Risk of Lung Cancer: Evidence from a Systematic Review and Meta-Analysis",
+    "authors": "Karimi M, Kazemi K, Pourhanifeh MH, Irajian P, Asbaghi O",
+    "year": 2026,
+    "journal": "Addiction & Health",
+    "doi": "10.34172/ahj.1710",
+    "pmid": "42898671",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42898671/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. In two studies that followed people over time, cannabis smoking went with about twice the risk of lung cancer (2.06, range 1.04 to 4.07). Four studies that looked back found no clear link (1.16, range 0.71 to 1.88).",
+    "plain": "It is uncertain whether smoking cannabis raises the risk of lung cancer. Two studies over time point to it, four looking back do not clearly.",
+    "limitations": "In our view the title, which says that cannabis increases the risk, claims more than the results support. Of only 6 studies, two followed people over time. Their results differ widely (I² 75%), and the range starts at 1.04, close to no difference. The four that looked back differ widely too (I² 82%). All show links, not causes. The abstract does not say how the studies separated cannabis from tobacco, and gives no rating of certainty.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
     ]
   }
 ]

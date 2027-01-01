@@ -18,9 +18,9 @@ export interface Smell {
     id: string
     name: string
     share: number
-    /** How many flowers the share is an average of, if the source says so. */
-    samples: number | null
-    /** How the strain itself is said to smell, if that is recorded. Often not like the terpene. */
+    /** How many flowers the share is an average of. */
+    samples: number
+    /** How the strain itself is said to smell. Often not like the terpene. */
     aromas: string[]
   }[]
   /** The molecule as a flat drawing, made on the server. */
@@ -38,19 +38,29 @@ interface Flood {
 /** A word turns on when it crosses this part of the window's height. */
 const READING_LINE = 0.46
 
+interface Props {
+  smells: Smell[]
+  /** How many strains have amounts, a number of samples and a recorded smell, and so can appear here. */
+  complete: number
+  /** The terpene whose strain shows that a terpene is not a smell. */
+  example: string
+}
+
 type Strain = Smell['strains'][number]
-const samplesOf = ({ samples }: Strain) => (samples === null ? 'sample count not given' : samples === 1 ? '1 sample' : `${samples} samples`)
-const smellOf = ({ aromas }: Strain) => (aromas.length > 0 ? `Smells ${aromas.join(', ')}` : 'No smell recorded')
+const samplesOf = ({ samples }: Strain) => (samples === 1 ? '1 sample' : `${samples} samples`)
+const smellOf = ({ aromas }: Strain) => `Smells ${aromas.join(', ')}`
+const list = new Intl.ListFormat('en-GB')
 
 /**
  * One smell at a time. The word nearest the middle, or under the pointer, fills the whole section with the colour of
  * its terpene, draws the molecule behind the words and calls up the strains that hold most of it.
  */
-export default function Nose({ smells }: { smells: Smell[] }) {
+export default function Nose({ smells, complete, example }: Props) {
   const stage = useRef<HTMLDivElement>(null)
   const words = useRef<HTMLUListElement>(null)
   const current = useRef(0)
   const [floods, setFloods] = useState<Flood[]>([{ smell: 0, key: 0, x: 0, y: 0 }])
+  const [begun, setBegun] = useState(false)
   const still = useStill()
   const active = floods.at(-1)!.smell
 
@@ -79,6 +89,7 @@ export default function Nose({ smells }: { smells: Smell[] }) {
       const line = window.innerHeight * READING_LINE
       const box = list.getBoundingClientRect()
       if (box.bottom < -line || box.top > window.innerHeight + line) return
+      setBegun(box.top < window.innerHeight * 0.72)
       const distance = (word: Element) => {
         const { top, height } = word.getBoundingClientRect()
         return Math.abs(top + height / 2 - line)
@@ -109,9 +120,10 @@ export default function Nose({ smells }: { smells: Smell[] }) {
     turnOn(index, event.clientX, event.clientY)
   }
 
+  const shown = smells.find(({ id }) => id === example)!
   const { style: field, 'data-tone': tone } = litProps(smells[active]!.id)
   return (
-    <section className={styles.nose} aria-labelledby="nose-title" style={field} data-tone={tone}>
+    <section className={styles.nose} aria-labelledby="nose-title" style={field} data-tone={tone} data-begun={begun || undefined}>
       <div ref={stage} className={styles.stage} aria-hidden="true">
         {floods.map(({ smell, key, x, y }) => {
           const { id, sketch } = smells[smell]!
@@ -148,10 +160,17 @@ export default function Nose({ smells }: { smells: Smell[] }) {
 
       <div className={styles.front}>
         <h2 id="nose-title">Follow your nose</h2>
-        <p className={styles.intro}>
-          Terpenes are part of the smell of cannabis. The skunk in it was traced to sulfur compounds, and strains that
-          smell different can have similar terpenes. <Link href="/learn/what-are-terpenes">What terpenes are</Link>
-        </p>
+        <div className={styles.intro}>
+          <p>
+            Terpenes are part of the smell of cannabis. The skunk in it was traced to sulfur compounds.{' '}
+            <Link href="/learn/what-are-terpenes">What terpenes are</Link>
+          </p>
+          <p>
+            Each smell brings up the strains with the most of its terpene, among the {complete} whose smell and number of
+            samples we know too. They need not smell of it: {shown.strains[0]!.name} has the most {shown.name.toLowerCase()}, which smells{' '}
+            {shown.word}, and is said to smell {list.format(shown.strains[0]!.aromas)}.
+          </p>
+        </div>
         <ul ref={words} className={styles.words}>
           {smells.map(({ id, name, word, also, strains }, index) => (
             <li key={id} data-on={index === active || undefined}>
@@ -162,7 +181,7 @@ export default function Nose({ smells }: { smells: Smell[] }) {
                 <strong>{name}</strong>
                 {also.length > 0 && <span>Also in {also.join(' and ')}</span>}
                 <span className={styles.spoken}>
-                  Strains with the most {name.toLowerCase()}, as a share of all terpenes measured, which is not the same as smelling {word}:{' '}
+                  Strains with the most {name.toLowerCase()}, as a share of all terpenes measured:{' '}
                   {strains.map((strain) => `${strain.name}, ${strain.share}%, ${samplesOf(strain)}, ${smellOf(strain).toLowerCase()}`).join('; ')}.
                 </span>
               </p>
@@ -175,7 +194,7 @@ export default function Nose({ smells }: { smells: Smell[] }) {
       </div>
 
       <p className={styles.caption} aria-hidden="true">
-        <strong>Most {smells[active]!.name.toLowerCase()},</strong> which is not the same as smelling {smells[active]!.word}
+        <strong>Most {smells[active]!.name.toLowerCase()}</strong>
         {/* On a phone there is no room for labels on the blooms. */}
         {smells[active]!.strains.slice(0, 2).map((strain) => (
           <span key={strain.id}>

@@ -2,8 +2,14 @@
 @use './lit' as *;
 
 .stage {
-  @include stage(74%, 34%, 58% 82%);
+  // Violet is the colour of terpenes here and in the research library. The molecule brings its own light.
+  background: radial-gradient(54% 78% at 76% 38%, #6a45b5 0%, #43298a 42%, #271650 100%) #271650;
+  color: $trichome;
   overflow: hidden;
+
+  :focus-visible {
+    outline-color: $limegreen;
+  }
 }
 
 .filters {
@@ -43,7 +49,7 @@
 
 .filters button,
 .empty button {
-  @include pill($glow, $leaf);
+  @include pill(#dccff7, #271650);
   min-height: 2.75rem;
   padding: 0 1.1rem;
   transition: background 0.2s;
@@ -53,8 +59,8 @@
   }
 
   &[aria-pressed='true'] {
-    background: $leaf;
-    color: $trichome;
+    background: $limegreen;
+    color: $leaf;
   }
 }
 

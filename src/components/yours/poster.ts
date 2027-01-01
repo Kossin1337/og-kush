@@ -1,8 +1,8 @@
 import { percentText } from '@/lib/strainTerpenes'
-import { terpeneColor } from '@/lib/terpeneColors'
 import { SHARE_LETTERS } from './jar'
 import { fitName } from '../strains/nameSize'
-import { fieldOf } from '../terpenes/ink'
+import { GLASS, GLASS_MIDDLE, GLASS_ROOM, glassBehind, glassInFront, glassSrc } from './glass'
+import { partField, UNLISTED } from './profile'
 
 export const POSTER = { width: 1080, height: 1350 }
 const EDGE = 72
@@ -24,7 +24,16 @@ async function posterFont(text: string): Promise<string> {
   return (await soft) ?? page
 }
 
-/** Draws the jar as a poster: its name, its bloom over it, and what leads the profile. */
+const load = async (drawing: string) => {
+  const image = new Image()
+  image.src = glassSrc(drawing)
+  await image.decode()
+  return image
+}
+let drawings: [Promise<HTMLImageElement>, Promise<HTMLImageElement>] | undefined
+const glass = () => (drawings ??= [load(glassBehind()), load(glassInFront())])
+
+/** Draws the jar as a poster: its name, the glass with the bloom over it, and what leads the profile. */
 export async function drawPoster(
   canvas: HTMLCanvasElement,
   {
@@ -33,7 +42,7 @@ export async function drawPoster(
     parts,
   }: { name: string; picture: HTMLCanvasElement | null; parts: { id: string; name: string; share: number }[] },
 ): Promise<void> {
-  const display = await posterFont(name)
+  const [display, behind, front] = await Promise.all([posterFont(name), ...glass()])
   const pen = canvas.getContext('2d')
   if (!pen) return
   const { width, height } = POSTER
@@ -41,21 +50,31 @@ export async function drawPoster(
   canvas.height = height
   const text = getComputedStyle(document.body).fontFamily
 
-  // The lit ground of the site: one lamp behind the bloom.
-  pen.save()
-  pen.translate(width * 0.5, height * 0.56)
-  pen.scale(1, 1.15)
-  const light = pen.createRadialGradient(0, 0, 0, 0, 0, width * 0.86)
+  // The same clear room as on the page, with the table the jar stands on.
+  const table = height * 0.83
+  const wall = pen.createLinearGradient(0, 0, 0, height)
   for (const [at, color] of [
-    [0, '#c4ff78'],
-    [0.28, '#82ec4c'],
-    [0.6, '#32cd32'],
-    [1, '#1fae2e'],
+    [0, '#f7fcf2'],
+    [0.83, '#ebf8e2'],
+    [0.83, '#d3efc3'],
+    [1, '#e8f8dd'],
   ] as const)
-    light.addColorStop(at, color)
-  pen.fillStyle = light
-  pen.fillRect(-width, -height, 2 * width, 2 * height)
-  pen.restore()
+    wall.addColorStop(at, color)
+  pen.fillStyle = wall
+  pen.fillRect(0, 0, width, height)
+  /** A soft round light. */
+  const shine = (x: number, y: number, rx: number, ry: number, color: string) => {
+    pen.save()
+    pen.translate(x, y)
+    pen.scale(1, ry / rx)
+    const light = pen.createRadialGradient(0, 0, 0, 0, 0, rx)
+    light.addColorStop(0, color)
+    light.addColorStop(1, `${color.slice(0, 7)}00`)
+    pen.fillStyle = light
+    pen.fillRect(-rx, -rx, 2 * rx, 2 * rx)
+    pen.restore()
+  }
+  shine(width / 2, height * 0.56, width * 0.72, height * 0.5, '#c4ff78d0')
 
   pen.fillStyle = '#06301a'
   pen.textBaseline = 'alphabetic'
@@ -64,6 +83,7 @@ export async function drawPoster(
   pen.font = `900 ${size}px ${display}`
   pen.letterSpacing = `${-0.035 * size}px`
   lines.forEach((line, index) => pen.fillText(line, EDGE - size * 0.03, EDGE + size * (0.78 + index * 0.86)))
+  const written = Math.max(...lines.map((line) => pen.measureText(line).width))
   const below = EDGE + size * (0.1 + lines.length * 0.86)
 
   pen.font = `900 40px ${display}`
@@ -72,22 +92,29 @@ export async function drawPoster(
   pen.fillText('OG Kush', width - EDGE, height - EDGE - 4)
   pen.textAlign = 'left'
 
+  // Next to a short name there is room for a large jar. Under a long one it stands in the middle.
+  const short = lines.length > 1 && written < width * 0.5
+  const tall = Math.min(table + 64 - below + size * (short ? 0.9 : 0.1), 1000)
+  const wide = (tall * GLASS.width) / GLASS.height
+  const [left, top] = [(width - wide) * (short ? 0.82 : 0.5), table + 64 - tall]
+  shine(left + wide / 2, table + 40, wide * 0.72, tall * 0.09, '#8fe84fd8')
+  pen.drawImage(behind, left, top, wide, tall)
   if (picture) {
-    // The bloom does not fill its picture, so the empty rim may hang over the edge.
-    const room = Math.min(1060, height - below - 40)
-    const top = Math.min(height - room - 130, below - room * 0.1)
-    const side = room * 1.16
-    pen.drawImage(picture, (width - side) / 2, top + (room - side) / 2, side, side)
+    const side = wide * GLASS_ROOM
+    pen.drawImage(picture, left + wide * GLASS_MIDDLE.x - side / 2, top + tall * GLASS_MIDDLE.y - side / 2, side, side)
   }
+  pen.drawImage(front, left, top, wide, tall)
 
   pen.letterSpacing = '0px'
   pen.font = `600 34px ${text}`
   pen.textBaseline = 'middle'
   let [x, y] = [EDGE, height - EDGE - 34]
-  const pills = parts.slice(0, LISTED).map((part) => {
-    const label = `${part.name} ${percentText(part.share)}`
-    return { label, width: pen.measureText(label).width + 52, field: fieldOf(terpeneColor(part.id)) }
-  })
+  const pills = parts
+    .filter(({ id }, index) => index < LISTED - 1 || id === UNLISTED)
+    .map((part) => {
+      const label = `${part.name} ${percentText(part.share)}`
+      return { label, width: pen.measureText(label).width + 52, field: partField(part.id) }
+    })
   // From the bottom up, so the last line always stands on the edge.
   const rows: (typeof pills)[] = [[]]
   for (const pill of pills) {
@@ -104,7 +131,7 @@ export async function drawPoster(
       pen.beginPath()
       pen.roundRect(x, y - 34, wide, 68, 34)
       pen.fill()
-      pen.fillStyle = field.ink
+      pen.fillStyle = field.color
       pen.fillText(label, x + 26, y + 2)
       x += wide + 14
     }

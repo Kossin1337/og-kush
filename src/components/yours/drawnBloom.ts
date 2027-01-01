@@ -1,6 +1,5 @@
-import { terpeneColor } from '@/lib/terpeneColors'
 import { ROOT, TILT } from '../strains/petals/fit'
-import { buildTerpeneCells } from '../three/terpeneMapping'
+import { jarCells, partColor } from './profile'
 
 const YAW = 0.5
 
@@ -18,7 +17,7 @@ const shade = (hex: string, amount: number): string => {
 
 /** The bloom as a flat drawing, for places without WebGL: the same petals in the same places, seen from the front. */
 export function drawnBloom(shares: readonly { id: string; share: number }[], size = 600): string {
-  const cells = buildTerpeneCells(shares.map(({ id, share }) => ({ id, weight: share })))
+  const cells = jarCells(shares)
   const project = ([x, y, z]: readonly [number, number, number], r: number) => {
     const [turnedX, turnedZ] = [x * Math.cos(YAW) + z * Math.sin(YAW), z * Math.cos(YAW) - x * Math.sin(YAW)]
     return {
@@ -29,7 +28,7 @@ export function drawnBloom(shares: readonly { id: string; share: number }[], siz
   }
   const petals = cells
     .map(({ id, direction, length, width }) => ({
-      color: terpeneColor(id),
+      color: partColor(id),
       width,
       from: project(direction, ROOT),
       to: project(direction, ROOT + length - width / 2),

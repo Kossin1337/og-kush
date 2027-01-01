@@ -132,9 +132,11 @@ const SHOWN_ELSEWHERE = [TRACE, ABSENT, /^Type is .* label/i]
 export const caveats = (notes: string | null): string[] =>
   sentences(notes).filter((sentence) => !SHOWN_ELSEWHERE.some((pattern) => pattern.test(sentence)))
 
-/** "pinene" means the source did not say which type it measured. */
+/** For a source that says only "pinene", not which of the two types. The same words everywhere on the site. */
+export const UNKNOWN_PINENE = 'Unspecified pinene'
+
 export const terpeneLabel = (terpenes: Pick<Terpene, 'id' | 'name'>[], id: string): string => {
-  if (id === 'pinene') return 'Pinene (type not stated)'
+  if (id === 'pinene') return UNKNOWN_PINENE
   const name = terpenes.find((t) => t.id === id)?.name ?? id.replace(/-/g, ' ')
   return name.charAt(0).toUpperCase() + name.slice(1)
 }

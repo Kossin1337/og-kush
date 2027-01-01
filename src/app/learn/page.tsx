@@ -14,6 +14,7 @@ export default function LearnPage() {
     <>
       <header className={styles.intro}>
         <h1>Good questions</h1>
+        <span aria-hidden="true">?</span>
         <p>Short answers to what people ask most. Every finding links to the paper it came from.</p>
       </header>
       <ul className={styles.guides}>

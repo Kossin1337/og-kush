@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as *;
+@use 'lights' as *;
 
 .family {
   padding-bottom: 5rem;
@@ -16,10 +17,12 @@
   }
 }
 
-/* Lit like every page top; the light runs out towards the tree. */
+/* A canopy lit from above. The light runs out in the earth, where the roots are. */
 .top {
   position: relative;
-  padding: 6.25rem 0 6.5rem;
+  --pill: #{rgba(#fff, 0.5)};
+
+  padding: 6.25rem 0 8rem;
   isolation: isolate;
 
   &::before {
@@ -27,8 +30,8 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    @include stage(50%, 0%, 120% 130%);
-    mask-image: linear-gradient(#000 calc(100% - 6rem), transparent);
+    @include canopy;
+    mask-image: linear-gradient(#000 calc(100% - 9rem), rgba(#000, 0.5) calc(100% - 4.5rem), transparent);
   }
 
   color: $leaf;
@@ -129,8 +132,8 @@
   }
 
   [data-mark='descendant']::before {
-    border-color: #ff8a4f;
-    background: #ff8a4f;
+    border-color: $ember;
+    background: $ember;
   }
 
   [data-mark='landrace']::before {

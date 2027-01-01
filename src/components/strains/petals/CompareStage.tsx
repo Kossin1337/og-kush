@@ -1,6 +1,15 @@
 'use client'
 
-import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import type { CompareColumn, ComparePair } from '@/app/compare/model'
 import { percentText } from '@/lib/strainTerpenes'
 import { useReducedMotion, webglAvailable } from '../../three/hooks'
@@ -61,6 +70,95 @@ function restRows(joint: Joint, pair: ComparePair, side: 0 | 1): { rows: RestRow
   return { rows, folded: folded.map(([id]) => id) }
 }
 
+const ease = (t: number) => t * t * (3 - 2 * t)
+
+/** Once: a moment apart, then together. */
+const ONCE = { wait: 1.5, merge: 2.2 }
+/** To and fro: how long they stay apart, come together, stay so and part again, in seconds. */
+const SWAY = { apart: 1.6, merge: 5.5, joined: 3.2 }
+const SWAY_TIME = SWAY.apart + SWAY.merge + SWAY.joined + SWAY.merge
+
+/** Where a swaying pair is after some seconds: 0 apart, 1 together. */
+function swayAt(seconds: number): number {
+  const t = (seconds % SWAY_TIME) - SWAY.apart
+  if (t < 0) return 0
+  return t < SWAY.merge ? ease(t / SWAY.merge) : 1 - ease(Math.max(0, t - SWAY.merge - SWAY.joined) / SWAY.merge)
+}
+
+/**
+ * The slider that puts two blooms into one. It shows by itself what it does: once, or to and fro until the visitor
+ * touches it, a bloom or a field.
+ */
+function Together({
+  sway,
+  ready,
+  paused,
+  reduceMotion,
+  onMove,
+}: {
+  sway: boolean
+  /** The petals are drawn. */
+  ready: boolean
+  paused: boolean
+  reduceMotion: boolean
+  onMove: (together: number) => void
+}) {
+  const field = useRef<HTMLInputElement>(null)
+  const seconds = useRef(0)
+  const [auto, setAuto] = useState(0)
+  const [chosen, setChosen] = useState<number | null>(null)
+  // Without motion the opening pair stands still where there is most to see.
+  const together = chosen ?? (ready && reduceMotion && sway ? 100 : auto)
+
+  useEffect(() => onMove(together), [together, onMove])
+
+  const plays = ready && chosen === null && !reduceMotion && !(sway && paused)
+  useEffect(() => {
+    if (!plays) return
+    let [frame, last, now] = [0, 0, 0]
+    const step = (time: number) => {
+      // A tab in the background gets no frames. It goes on where it was.
+      seconds.current += last ? Math.min(0.25, (time - last) / 1000) : 0
+      last = time
+      const t = seconds.current
+      now = Math.round(100 * (sway ? swayAt(t) : ease(Math.min(1, Math.max(0, t - ONCE.wait) / ONCE.merge))))
+      setAuto(now)
+      if (sway || t < ONCE.wait + ONCE.merge) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    const stage = sway ? field.current?.closest('[data-count]') : null
+    const stop = (event: Event) => {
+      const at = event.target as Element
+      if (at.closest('[data-pause]')) return
+      // A finger that only scrolls past is not a touch of the blooms. Its tap arrives as a click.
+      if (event instanceof PointerEvent && event.type === 'pointerdown' && event.pointerType !== 'mouse' && at !== field.current) return
+      setChosen(now)
+    }
+    const touches = ['pointerdown', 'click', 'focusin']
+    touches.forEach((type) => stage?.addEventListener(type, stop))
+    return () => {
+      cancelAnimationFrame(frame)
+      touches.forEach((type) => stage?.removeEventListener(type, stop))
+    }
+  }, [plays, sway])
+
+  return (
+    <label>
+      <span>Put them together. The bare part is where they differ.</span>
+      <input
+        ref={field}
+        type="range"
+        min={0}
+        max={100}
+        value={together}
+        aria-valuetext={together < 5 ? 'apart' : together > 95 ? 'together' : `${together}% of the way`}
+        style={{ '--together': together / 100 } as CSSProperties}
+        onChange={(event) => setChosen(Number(event.target.value))}
+      />
+    </label>
+  )
+}
+
 /**
  * The compared blooms on one canvas. Two that can be scored also come with a slider that puts them into one: petals they
  * share form the bloom in the middle, and the rest lines up on the side of the strain that has more.
@@ -69,12 +167,18 @@ export default function CompareStage({
   columns,
   slots,
   pair,
+  sway = false,
+  lights,
   picker,
 }: {
   columns: CompareColumn[]
   slots: number
   /** Only for two strains with a score. */
   pair?: ComparePair
+  /** They come together and part again until the visitor touches them. */
+  sway?: boolean
+  /** One colour of light per seat. */
+  lights: string[]
   picker: (slot: number) => ReactNode
 }) {
   const root = useRef<HTMLDivElement>(null)
@@ -83,7 +187,6 @@ export default function CompareStage({
   const canDraw = useSyncExternalStore(never, webglAvailable, () => true)
   const [drawn, setDrawn] = useState(false)
   const [paused, setPaused] = useState(false)
-  const [together, setTogether] = useState(0)
   const live = useRef({ aim: 0, still: true, jump: true, wake: () => {} })
 
   const key = JSON.stringify(columns.map(({ id, weights }) => ({ id, weights })))
@@ -109,11 +212,14 @@ export default function CompareStage({
   const longest = Math.max(1, ...(rests?.flatMap(({ rows }) => rows.map(({ count }) => count)) ?? []))
 
   useEffect(() => {
-    live.current.aim = together / 100
     live.current.still = paused || reduceMotion
     live.current.jump = reduceMotion
     live.current.wake()
-  }, [together, paused, reduceMotion])
+  }, [paused, reduceMotion])
+  const moveTo = useCallback((together: number) => {
+    live.current.aim = together / 100
+    live.current.wake()
+  }, [])
 
   useEffect(() => {
     const page = root.current
@@ -342,28 +448,12 @@ export default function CompareStage({
     }
   }, [canDraw, blooms, joint, rests])
 
-  // The blooms show once by themselves what the slider does. Any touch of it ends that.
-  const shown = useRef<string | null>(null)
-  const playing = useRef(0)
-  useEffect(() => {
-    if (!joint || !drawn || reduceMotion || shown.current === key) return
-    shown.current = key
-    setTogether(0)
-    const start = performance.now() + 1500
-    const step = (time: number) => {
-      const t = Math.min(1, Math.max(0, (time - start) / 2200))
-      setTogether(Math.round(100 * t * t * (3 - 2 * t)))
-      playing.current = t < 1 ? requestAnimationFrame(step) : 0
-    }
-    playing.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(playing.current)
-  }, [joint, drawn, reduceMotion, key])
-
   const score = pair?.result.score ?? null
   const pause = drawn && !reduceMotion && (
     <button
       type="button"
       className={styles.pause}
+      data-pause
       aria-label={paused ? 'Turn the blooms' : 'Stop the blooms'}
       onClick={() => setPaused(!paused)}
     >
@@ -391,8 +481,17 @@ export default function CompareStage({
     )
 
   return (
-    <div ref={root} className={styles.root} data-count={slots} data-drawn={drawn ? '' : undefined}>
-      <div className={styles.seats} style={{ '--columns': slots } as CSSProperties}>
+    <div
+      ref={root}
+      className={styles.root}
+      data-count={slots}
+      data-drawn={drawn ? '' : undefined}
+      style={{ '--columns': slots } as CSSProperties}
+    >
+      {lights.map((light, seat) => (
+        <i key={seat} className={styles.light} style={{ '--light': light, '--seat': seat } as CSSProperties} aria-hidden="true" />
+      ))}
+      <div className={styles.seats}>
         {Array.from({ length: slots }, (_, slot) => {
           const column = columns[slot]
           return (
@@ -424,21 +523,14 @@ export default function CompareStage({
             <strong>{percentText(score)}</strong> <span>of the two terpene profiles is the same</span>
           </p>
           {canDraw && (
-            <label>
-              <span>Put them together. The bare part is where they differ.</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={together}
-                aria-valuetext={together < 5 ? 'apart' : together > 95 ? 'together' : `${together}% of the way`}
-                style={{ '--together': together / 100 } as CSSProperties}
-                onChange={(event) => {
-                  cancelAnimationFrame(playing.current)
-                  setTogether(Number(event.target.value))
-                }}
-              />
-            </label>
+            <Together
+              key={key}
+              sway={sway}
+              ready={drawn}
+              paused={paused}
+              reduceMotion={reduceMotion}
+              onMove={moveTo}
+            />
           )}
           {pause}
         </div>

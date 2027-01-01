@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { buildWorld, flight, inOrder, type Study } from '@/components/research/about/world'
+import { buildWorld, flight, inOrder, type Side, type Study } from '@/components/research/about/world'
 
-const study = (id: string, result: Study['result'], count: number, sheets = false): Study => ({ id, result, count, sheets })
+const study = (id: string, result: Study['result'], count: number, sheets = false, side: Side = 'cannabis'): Study => ({
+  id,
+  result,
+  count,
+  sheets,
+  side,
+  faint: false,
+})
 const studies = [
   study('a', 'effect', 5174),
   study('b', 'effect', 5100),
@@ -23,6 +30,15 @@ describe('the world of a topic', () => {
     const [big, small] = ['a', 'f'].map((id) => world.heads.find((head) => head.id === id)!.r ** 2)
     expect(big! / small!).toBeGreaterThan((5174 / 125) * 0.8)
     expect(big! / small!).toBeLessThan((5174 / 125) * 1.2)
+  })
+  it('keeps a terpene alone apart from cannabis, and tells it last', () => {
+    const both = [study('oil', 'null', 122, false, 'terpene'), ...studies]
+    const { heads, groups } = buildWorld(both)
+    const bottom = Math.max(...heads.filter(({ side }) => side === 'cannabis').map(({ y, r }) => y + r))
+    const oil = heads.find(({ id }) => id === 'oil')!
+    expect(oil.y - oil.r).toBeGreaterThan(bottom)
+    expect(groups.filter(({ result }) => result === 'null')).toHaveLength(2)
+    expect(inOrder(both).at(-1)!.id).toBe('oil')
   })
   it('tells what was not found first, and the largest study of each verdict first', () => {
     expect(inOrder(studies).map(({ id }) => id)).toEqual(['c', 'd', 'a', 'b', 'f', 'e'])

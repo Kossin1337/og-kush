@@ -4,7 +4,11 @@ The goal is the most trustworthy and best-looking cannabis research site there i
 
 ## Look
 The home page (`src/app/page.tsx`, `src/components/home`) is the reference. Every page must feel like it belongs to it.
-- **Limegreen is light.** Page tops use `@include stage($x, $y, $size)`: a lamp in the middle, shade at the edges. Never a flat
+- **Every section has its own light, and lime is the thread.** Home, strains, guides and the family tree: the lime lamp. Galaxy and map:
+  night, with lime as the glow. Research and methodology: bright paper, with lime as the marker. Terpenes: violet, with a lime molecule.
+  Topic pages: a ground of their own each. Compare: the lights of the two strains. A page that opens in the dark puts `data-night`
+  on its first element, and the header turns light.
+- **Limegreen is light.** On the lime pages the top uses `@include stage($x, $y, $size)`: a lamp in the middle, shade at the edges. Never a flat
   `$limegreen` slab. Content sits on `$trichome`; `$leaf` is for text and for the odd full dark section; `$glow` is the
   small-control colour on a stage. `$pistil` and `$calyx` stay rare.
 - **Show, then tell.** Lead with a picture made from data: a bloom, a molecule, a map, a big coloured field. A page must not open

@@ -1,6 +1,7 @@
 @use '../../styles/tokens' as *;
+@use 'lights' as *;
 
-$down: #ff8a4f; // $pistil lifted so it reads on $leaf
+$down: $ember;
 
 .view {
   padding: 0 var(--gutter);

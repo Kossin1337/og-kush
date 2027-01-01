@@ -1,6 +1,7 @@
 import type { Tree, TreeEdge, TreeNode } from '@/lib/lineage'
 import type { Basis } from '@/lib/strainTerpenes'
 import type { Source } from '@/lib/types'
+import type { Check } from './check'
 
 /** Shown when the address names no strain. */
 export const DEFAULT_STRAIN = 'og-kush'
@@ -18,7 +19,12 @@ export interface SlimNode extends TreeNode {
   lead: string | null
 }
 
-export type SlimLineage = Tree<SlimNode, TreeEdge>
+export interface SlimEdge extends TreeEdge {
+  /** The best check among the sources of this link. */
+  check: Check | null
+}
+
+export type SlimLineage = Tree<SlimNode, SlimEdge>
 
 /** Measured terpenes of one strain, for comparing a cross with its parents. */
 export interface SlimProfile {

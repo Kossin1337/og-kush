@@ -6,7 +6,7 @@ import styles from './StrainPicker.module.scss'
 interface Props {
   label: string
   nodes: SlimNode[]
-  value: string
+  value: string | null
   onChange: (id: string) => void
   /** The page that shows the picked strain. */
   page: 'map' | 'family'

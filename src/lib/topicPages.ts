@@ -52,6 +52,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'donelli-2019-lavender-meta': { count: 1682, of: 'people' },
   'filippini-2022-cochrane-ms': { count: 3763, of: 'people' },
   'florian-2025-cbd-liver': { count: 201, of: 'people' },
+  'ghasemiesfe-2019-cannabis-cancer': { count: 25, of: 'studies' },
   'gilman-2022-card-trial': { count: 186, of: 'people' },
   'gobbi-2019-adolescent': { count: 23317, of: 'people' },
   'grimison-2024-cinv': { count: 147, of: 'people' },
@@ -61,6 +62,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'jackson-2016-twins-iq': { count: 3066, of: 'people' },
   'johnson-2023-myrcene-driving': { count: 10, of: 'people' },
   'juergens-2003-cineole-asthma': { count: 32, of: 'people' },
+  'karimi-2026-cannabis-lung-cancer': { count: 6, of: 'studies' },
   'lo-2025-pregnancy': { count: 51, of: 'studies' },
   'marcotte-2022-driving': { count: 191, of: 'people' },
   'mccartney-2021-impairment': { count: 80, of: 'reports' },
@@ -78,11 +80,13 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'sorensen-2017-chs': { count: 183, of: 'reports' },
   'spindle-2024-limonene-thc': { count: 20, of: 'people' },
   'suraev-2026-thc-cbd-sleep': { count: 20, of: 'people' },
+  'twelves-2021-nabiximols-glioblastoma': { count: 21, of: 'people' },
   'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
   'wang-2021-chronic-pain': { count: 5174, of: 'people' },
   'wang-2025-cbd-terpenes-sleep': { count: 125, of: 'people' },
   'wilson-2026-mental-health': { count: 2477, of: 'people' },
   'worth-2009-cineole-copd': { count: 242, of: 'people' },
+  'zhang-2015-cannabis-lung-cancer': { count: 5144, of: 'people' },
 }
 
 /** Counts that are two groups of the same paper added up, such as patients and the people they were compared with. */
@@ -90,6 +94,7 @@ export const ADDED_UP: Record<string, number[]> = {
   'di-forti-2019-psychosis': [901, 1237],
   'florian-2025-cbd-liver': [151, 50],
   'jackson-2016-twins-iq': [789, 2277],
+  'zhang-2015-cannabis-lung-cancer': [2159, 2985],
 }
 
 export const TOPIC_PAGES: TopicPage[] = [
@@ -135,7 +140,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     lab: [
       { id: 'do-vale-2002-myrcene', text: 'Myrcene and limonene lengthened sleep in mice that had been given a barbiturate. The doses were high.' },
-      { id: 'yang-2016-pinene-sleep', text: 'Alpha-pinene helped mice fall asleep sooner and sleep longer without dreaming.' },
+      { id: 'yang-2016-pinene-sleep', text: 'Alpha-pinene helped mice fall asleep sooner and get more non-REM sleep.' },
       { id: 'ito-2013-terpinolene', text: 'Breathing terpinolene had a sedative effect in mice.' },
       {
         id: 'surendran-2021-myrcene-review',
@@ -143,7 +148,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
     ],
     gaps: [
-      { note: 'Whether smoked or vaporized flower helps anyone sleep. We hold no trial that set out to answer that.' },
+      { note: 'Whether smoked or vaporized flower helps anyone sleep. None of the trials in our library set out to answer that.' },
       { note: 'Whether myrcene, or any terpene alone, makes people sleepy.' },
       { note: 'What years of nightly use do to sleep.' },
     ],
@@ -233,7 +238,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     gaps: [
       { note: 'Whether any terpene in cannabis eases pain when a person inhales it.' },
-      { note: 'Whether one kind of cannabis flower works better for pain than another. No trial we hold compares them.' },
+      { note: 'Whether one kind of cannabis flower works better for pain than another. No trial in our library compares them.' },
       { text: 'How smoked or vaporized flower compares. The largest review of trials says little about it.', cites: ['wang-2021-chronic-pain'] },
     ],
     safety: [
@@ -396,7 +401,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'How cannabinoid medicines compare with modern drugs such as ondansetron. None of the 23 older trials tested that.',
         cites: ['smith-2015-cochrane-cinv'],
       },
-      { note: 'Whether smoked or vaporized flower eases nausea. We hold no trial of it.' },
+      { note: 'Whether smoked or vaporized flower eases nausea. Our library holds no trial of it, and there may be some we have not found.' },
       { note: 'Whether cannabis is safe for nausea in pregnancy. Our page on pregnancy shows what was found there.' },
     ],
     safety: [
@@ -435,7 +440,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     lab: [{ id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' }],
     gaps: [
-      { note: 'Whether cannabis flower changes how often people have seizures. We hold no trial of it.' },
+      { note: 'Whether cannabis flower changes how often people have seizures. Our library holds no trial of it, which does not mean that none exists.' },
       { note: 'Whether CBD helps with other kinds of epilepsy. The one trial we hold tested a single rare kind.' },
       {
         text: 'What is really in the bottle. Of 84 CBD products bought online, only 26 held what the label said, give or take 10%.',
@@ -492,7 +497,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     gaps: [
       { note: 'Whether any terpene protects memory over weeks or months.' },
-      { note: 'Whether cannabis helps or harms people with dementia. We hold no study of it.' },
+      { note: 'Whether cannabis helps or harms people with dementia. Our library holds no study of it yet.' },
     ],
     safety: [
       {
@@ -509,7 +514,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     answer: [
       { text: 'THC makes people drive worse for hours.', cites: ['marcotte-2022-driving', 'arkell-2020-driving', 'mccartney-2021-impairment'] },
       {
-        text: 'The odds of a crash were about a third higher after using cannabis, in the latest pooled figure.',
+        text: 'Using cannabis went with about a third higher odds of a crash, in a 2016 analysis that was corrected in 2018.',
         cites: ['rogeberg-2016-crash-risk'],
       },
     ],
@@ -544,7 +549,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'johnson-2023-myrcene-driving',
-        text: 'A capsule of myrcene alone worsened speed control, a borderline result, and attention in a simulator. It was a pilot in men only.',
+        text: 'After a capsule of myrcene alone, people made more errors when dividing their attention in a simulator. Their speed control was worse too, a borderline result. It was a pilot in men only.',
       },
     ],
     lab: [],
@@ -574,22 +579,26 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['lo-2025-pregnancy'],
       },
       { note: 'These studies compared people, they did not test anything on them. So they show a link, not a proven cause.' },
+      {
+        text: 'Two reviews disagree on low birth weight. In 2023 the link was not significant once studies allowed for other factors. In 2025 a review that allowed for tobacco, with newer studies, did find it, at moderate certainty.',
+        cites: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
+      },
     ],
     people: [
       {
         id: 'lo-2025-pregnancy',
-        text: 'The odds were higher for preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty. The analysis adjusted for tobacco.',
+        text: 'The odds were higher for preterm birth (1.52), low birth weight (1.75) and small babies (1.57), at moderate certainty. Tobacco was allowed for.',
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'The evidence supports avoiding cannabis in pregnancy. In studies that allowed for other factors, the link with low birth weight was not significant.',
+        text: 'The evidence supports avoiding cannabis in pregnancy. The link with low birth weight was not significant in studies that allowed for other factors. A newer review came to another result.',
       },
     ],
     lab: [],
     gaps: [
       { note: 'What CBD alone does in pregnancy.' },
       { note: 'What cannabis does while breastfeeding.' },
-      { note: 'Whether any terpene matters. We hold no study of terpenes in pregnancy.' },
+      { note: 'Whether any terpene matters. Our library holds no study of terpenes in pregnancy.' },
     ],
     safety: [
       {
@@ -630,7 +639,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     lab: [],
     gaps: [
-      { note: 'Whether any terpene changes the risk. We hold no study of it.' },
+      { note: 'Whether any terpene changes the risk. Our library holds no study of it.' },
       {
         text: 'How much of the link is inherited. The largest comparison we hold did not allow for family history.',
         cites: ['di-forti-2019-psychosis'],
@@ -713,7 +722,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     lab: [],
     gaps: [
-      { note: 'What terpenes do in young people. We hold no study of it.' },
+      { note: 'What terpenes do in young people. Our library holds no study of it.' },
       {
         text: 'What today’s stronger cannabis does. Older studies may understate its effect.',
         cites: ['solmi-2023-umbrella'],
@@ -728,6 +737,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     slug: 'inflammation',
     name: 'inflammation',
     answer: [
+      { note: 'Our library holds no trial of cannabis or CBD for an inflammatory disease in people. What follows is about terpenes and plant oils.' },
       {
         text: 'Several terpenes calm inflammation in animals and cells.',
         cites: ['fernandes-2007-humulene', 'gertsch-2008-bcp-cb2', 'mcdougall-2022-myrcene-arthritis'],
@@ -772,7 +782,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles found no clinical study of humulene.' },
     ],
     gaps: [
-      { note: 'Whether cannabis or CBD eases an inflammatory disease in people. We hold no trial of it.' },
+      { note: 'Whether cannabis or CBD eases an inflammatory disease in people. Trials may exist that we have not added.' },
       { note: 'Whether the amounts of terpenes in cannabis are enough to do anything to inflammation.' },
     ],
     safety: [
@@ -790,11 +800,31 @@ export const TOPIC_PAGES: TopicPage[] = [
     answer: [
       { note: 'No study in our library shows that cannabis or a terpene treats cancer in people.' },
       {
-        text: 'Cells dying in a dish are a long way from a treatment. Healthy lung cells were not much hardier than the cancer cells.',
-        cites: ['yang-2016-guaiol-lung-cells'],
+        text: 'One trial in people with a returning brain tumour hints at longer survival, but it was far too small to show it.',
+        cites: ['twelves-2021-nabiximols-glioblastoma'],
+      },
+      {
+        text: 'Whether smoking cannabis causes cancer is open too. Reviews disagree about lung cancer, and long use went with more testicular cancer.',
+        cites: ['zhang-2015-cannabis-lung-cancer', 'karimi-2026-cannabis-lung-cancer', 'ghasemiesfe-2019-cannabis-cancer'],
       },
     ],
     people: [
+      {
+        id: 'twelves-2021-nabiximols-glioblastoma',
+        text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it.',
+      },
+      {
+        id: 'zhang-2015-cannabis-lung-cancer',
+        text: 'People who smoked cannabis habitually did not clearly get lung cancer more often, once tobacco was allowed for. Few had smoked a lot, so harm from heavy use cannot be excluded.',
+      },
+      {
+        id: 'ghasemiesfe-2019-cannabis-cancer',
+        text: 'More than 10 years of use went with higher odds of testicular cancer (1.36). There was no link with cancers of the head, neck or mouth. Only 2 of the 25 studies had a low risk of bias.',
+      },
+      {
+        id: 'karimi-2026-cannabis-lung-cancer',
+        text: 'Two studies that followed people over time found about twice the risk of lung cancer in those who smoked cannabis. They differ widely, and the true figure could be close to no difference. Four that looked back found no clear link.',
+      },
       {
         id: 'miller-2013-limonene-breast',
         text: 'Limonene taken before breast surgery built up in breast tissue. There was no placebo group, and nobody measured whether anyone did better.',
@@ -803,11 +833,11 @@ export const TOPIC_PAGES: TopicPage[] = [
     lab: [
       {
         id: 'yang-2016-guaiol-lung-cells',
-        text: 'Guaiol killed lung cancer cells in a dish and slowed implanted tumours in mice. This is not evidence that it treats cancer.',
+        text: 'Guaiol blocked half the growth of lung cancer cells in a dish at 122 to 212 micromolar. Normal lung cells took 297, so the margin is narrow. It slowed implanted tumours in mice. This is not evidence that it treats cancer.',
       },
       {
         id: 'ntp-2026-alpha-pinene-tr606',
-        text: 'Rats and mice that breathed alpha-pinene for 2 years developed tumours.',
+        text: 'Breathing alpha-pinene for 2 years gave female rats more tumours of the mammary gland and uterus, and male rats more of the bladder. Mice of both sexes had more of the liver, lung and a gland of the eye.',
       },
       {
         id: 'ntp-2010-myrcene-tr557',
@@ -819,7 +849,14 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
     ],
     gaps: [
-      { note: 'Whether cannabis or any part of it shrinks a tumour in a person. We hold no trial of it.' },
+      {
+        text: 'Whether cannabinoids help people with a brain tumour live longer. We found no results yet from a larger trial.',
+        cites: ['twelves-2021-nabiximols-glioblastoma'],
+      },
+      {
+        text: 'What decades of heavy smoking do. Few people in the studies had smoked that much.',
+        cites: ['zhang-2015-cannabis-lung-cancer'],
+      },
       { note: 'Whether the tumours seen in rats and mice say anything about using cannabis.' },
     ],
     safety: [

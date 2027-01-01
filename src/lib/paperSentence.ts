@@ -1,5 +1,6 @@
 import { type LibraryEntry, NO_FILTERS, type PaperFilters, type Subject, topicLabel } from './paperFilters'
 import { type PaperResult, RESULT_VERB, RESULTS } from './paperResult'
+import type { Substance } from './paperSubstance'
 import type { EvidenceLevel } from './types'
 
 const TYPE: Record<EvidenceLevel, [one: string, many: string]> = {
@@ -16,6 +17,12 @@ const TYPE: Record<EvidenceLevel, [one: string, many: string]> = {
 const IN: Record<Subject, string> = { people: ' in people', animals: ' in animals', cells: ' in cells', reviews: '', chemistry: '' }
 const KIND: Partial<Record<Subject, string>> = { reviews: 'other review', chemistry: 'chemistry paper' }
 
+const GIVEN: Record<Substance, string> = {
+  cannabis: ' that tested cannabis or cannabinoids',
+  both: ' that tested terpenes with cannabinoids',
+  terpene: ' that tested a terpene without cannabis',
+}
+
 const isType = (type: string): type is EvidenceLevel => type in TYPE
 
 /** Lower-cases the first letter, but leaves THC and CBD alone. */
@@ -24,7 +31,7 @@ const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) ? label.charAt(
 const join = (parts: string[], word: string) =>
   parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} ${word} ${parts.at(-1)}`
 
-/** The filters and their result as one plain sentence: "2 papers on sleep found no effect". */
+/** The filters and their result as one plain sentence: "2 papers on sleep found no clear effect". */
 export function resultSentence(
   shown: LibraryEntry[],
   filters: PaperFilters,
@@ -50,6 +57,7 @@ export function resultSentence(
     about.length > 0 ? ` on ${join(about, 'and')}` : '',
     where,
     filters.since ? ` from ${filters.since} on` : '',
+    filters.given ? GIVEN[filters.given] : '',
   ].join('')
   const found = join(filters.found.map((result) => RESULT_VERB[result][one ? 0 : 1]), 'or')
   if (words && found) return `${subject} with “${words}” ${found}`

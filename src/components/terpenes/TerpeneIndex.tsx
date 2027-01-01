@@ -144,7 +144,7 @@ export default function TerpeneIndex({ rows, children }: { rows: TerpeneRow[]; c
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.stage}>
+      <div className={styles.stage} data-night="">
         {children}
         <div className={styles.filters}>
         <fieldset>

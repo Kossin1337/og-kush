@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import ResultMark from '@/components/research/ResultMark'
 import { RESULT_LABEL, RESULT_VERB } from '@/lib/paperResult'
-import { createCrowd } from './crowdCanvas'
+import { SUBSTANCE_LABEL, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
+import { createCrowd, RING } from './crowdCanvas'
 import { huddle } from './huddle'
 import { GROUPS, type Trial } from './trials'
 import styles from './Crowd.module.scss'
@@ -23,21 +24,38 @@ const PINNED = ['(min-width: 48rem) and (min-height: 38rem)', '(max-width: 47.99
   .map((size) => `(prefers-reduced-motion: no-preference) and (scripting: enabled) and ${size}`)
   .join(', ')
 
+/** Where the crowd stands, one trial after the other. On a phone that is above or below the words. */
+const PLACES = ['left', 'right', 'top', 'bottom', 'middle']
+
 const round = (n: number) => Math.round(n * 100) / 100
 /** A line without length and with round ends is a dot, so a whole crowd fits in one short path. */
 const dots = (spots: [number, number][]) => spots.map(([x, y]) => `M${round(x)} ${round(y)}h0`).join('')
 
+/** Whether cannabis was part of it: no ring, a broken ring for terpenes with cannabinoids, a full ring without cannabis. */
+function Ring({ substance, radius, stroke }: { substance: Substance; radius: number; stroke: number }) {
+  if (substance === 'cannabis') return null
+  return <circle r={round(radius)} fill="none" stroke="currentColor" strokeWidth={stroke} strokeDasharray={substance === 'both' ? round((radius * Math.PI) / 9) : undefined} />
+}
+
+function SubstanceMark({ substance }: { substance: Substance }) {
+  return (
+    <svg className={styles.ring} viewBox="-.5 -.5 1 1" aria-hidden="true">
+      <circle r="0.17" fill="currentColor" />
+      <Ring substance={substance} radius={0.42} stroke={0.12} />
+    </svg>
+  )
+}
+
 /** The same people as the canvas draws, for readers without motion or script. */
-function People({ trial, widest }: { trial: Trial; widest?: number }) {
+function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
   const { spots, width, height } = huddle(trial.groups)
-  const singled = widest !== undefined && trial.marked > 0
+  const singled = told && trial.marked > 0
   const triangles = trial.result !== 'safety' ? [] : singled ? spots.slice(0, trial.marked) : spots
   const plain = dots(spots.slice(triangles.length))
   return (
     <svg
       viewBox={[-width / 2, -height / 2, width, height].map(round).join(' ')}
-      // One person is as large in every story, so ten people look like few.
-      style={widest ? { width: `${round((width / widest) * 100)}%` } : undefined}
+      style={{ '--w': round(width) } as CSSProperties}
       aria-hidden="true"
     >
       <path className={styles.dots} d={plain} data-small={singled || undefined} />
@@ -47,6 +65,7 @@ function People({ trial, widest }: { trial: Trial; widest?: number }) {
         className={styles.triangles}
         d={triangles.map(([x, y]) => (singled ? `M${round(x)} ${round(y - 0.7)}l.68 1.25h-1.36z` : `M${round(x)} ${round(y - 0.47)}l.45.83h-.9z`)).join('')}
       />
+      <Ring substance={trial.substance} radius={width / 2 + RING.gap} stroke={RING.stroke} />
     </svg>
   )
 }
@@ -155,37 +174,51 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
 
       <div ref={track} className={styles.track} data-result={told[step]!.result} style={{ '--steps': told.length } as CSSProperties}>
         <div className={styles.pin}>
-          {told.map((trial, index) => (
-            <article key={trial.id} className={styles.step} data-result={trial.result} data-on={index === step || undefined}>
-              <div className={styles.box} data-box="step" data-trial={trials.indexOf(trial)}>
-                <People trial={trial} widest={widest} />
-                {trial.took.map((took, group) => {
-                  const { centres, height } = huddle(trial.groups)
-                  return (
-                    <p key={took} style={{ left: `${round(50 + (centres[group]! / widest) * 100)}%`, paddingTop: `${round((height / 2 / widest) * 100)}%` }}>
+          {told.map((trial, index) => {
+            const { centres, height } = huddle(trial.groups)
+            return (
+              <article key={trial.id} className={styles.step} data-result={trial.result} data-place={PLACES[index]} data-on={index === step || undefined}>
+                <div
+                  className={styles.box}
+                  data-box="step"
+                  data-trial={trials.indexOf(trial)}
+                  data-place={PLACES[index]}
+                  style={{ '--widest': widest, '--h': round(height) } as CSSProperties}
+                >
+                  <People trial={trial} told />
+                  {trial.took.map((took, group) => (
+                    <p key={took} style={{ '--x': round(centres[group]!) } as CSSProperties}>
                       {trial.groups[group]} took {took}
                     </p>
-                  )
-                })}
-              </div>
-              <div className={styles.text}>
-                <h3>
-                  {trial.people} people <span>{trial.topic}</span>
-                </h3>
-                <p className={styles.tag}>
-                  <ResultMark result={trial.result} size={18} />
-                  {RESULT_LABEL[trial.result]}
-                </p>
-                <p className={styles.finding}>{trial.finding}</p>
-                <p>
-                  <strong>Weak point:</strong> {trial.limit}
-                </p>
-                <Link href={`/research/${trial.id}`} onFocus={(event) => event.currentTarget.matches(':focus-visible') && show(index)}>
-                  Open the study
-                </Link>
-              </div>
-            </article>
-          ))}
+                  ))}
+                </div>
+                <div className={styles.head}>
+                  <h3>
+                    {trial.people} people <span>{trial.topic}</span>
+                  </h3>
+                  <p className={styles.tags}>
+                    <span className={styles.tag}>
+                      <ResultMark result={trial.result} size={18} />
+                      {RESULT_LABEL[trial.result]}
+                    </span>{' '}
+                    <span className={styles.substance}>
+                      <SubstanceMark substance={trial.substance} />
+                      {SUBSTANCE_LABEL[trial.substance]}
+                    </span>
+                  </p>
+                </div>
+                <div className={styles.body}>
+                  <p className={styles.finding}>{trial.finding}</p>
+                  <p>
+                    <strong>Weak point:</strong> {trial.limit}
+                  </p>
+                  <Link href={`/research/${trial.id}`} onFocus={(event) => event.currentTarget.matches(':focus-visible') && show(index)}>
+                    Open the study
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
 
@@ -197,19 +230,33 @@ export default function Crowd({ trials, featured, papers, topics }: Props) {
               <h3>
                 <b>{group.length}</b> {RESULT_VERB[result][group.length === 1 ? 0 : 1]}
               </h3>
-              <ul>
-                {group.map((trial) => (
-                  <li key={trial.id} style={{ '--w': huddle(trial.groups).width, '--h': huddle(trial.groups).height } as CSSProperties}>
-                    <Link href={`/research/${trial.id}`}>
-                      <span className={styles.small} data-box="all" data-order={trials.indexOf(trial)}>
-                        <People trial={trial} />
-                      </span>
-                      <strong>{trial.topic}</strong>
-                      <span>{trial.people} people</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className={styles.kinds}>
+                {SUBSTANCES.map((substance) => {
+                  const kind = group.filter((trial) => trial.substance === substance)
+                  if (kind.length === 0) return null
+                  return (
+                    <div key={substance}>
+                      <h4>
+                        <SubstanceMark substance={substance} />
+                        {SUBSTANCE_LABEL[substance]}: {kind.length}
+                      </h4>
+                      <ul>
+                        {kind.map((trial) => (
+                          <li key={trial.id} style={{ '--w': huddle(trial.groups).width, '--h': huddle(trial.groups).height } as CSSProperties}>
+                            <Link href={`/research/${trial.id}`}>
+                              <span className={styles.small} data-box="all" data-ring={substance !== 'cannabis' || undefined}>
+                                <People trial={trial} />
+                              </span>
+                              <strong>{trial.topic}</strong>
+                              <span>{trial.people} people</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )
         })}

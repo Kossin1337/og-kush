@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { UNKNOWN_PINENE } from '@/lib/strainTerpenes'
 import type { MeasuredIn, Occurrence, RankedIn } from './occurrence'
 import styles from './StrainOccurrence.module.scss'
 
@@ -89,7 +90,7 @@ export default function StrainOccurrence({ name, color, data }: { name: string; 
       )}
       {unnamed.length > 0 && (
         <details>
-          <summary>Pinene, form not stated: {count(unnamed)}</summary>
+          <summary>{UNKNOWN_PINENE}: {count(unnamed)}</summary>
           <p>These sources rank “pinene” without saying whether they mean alpha or beta. It could be either.</p>
           <RankedList items={unnamed} />
         </details>

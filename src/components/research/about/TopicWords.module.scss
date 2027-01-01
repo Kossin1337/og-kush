@@ -28,6 +28,11 @@
     transition: transform 0.6s $ease;
   }
 
+  // A terpene or plant oil alone.
+  [data-side='terpene'] {
+    color: var(--head-terpene, #7a4be0);
+  }
+
   a:hover,
   a:focus-visible {
     text-decoration: underline;

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { Fragment, memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ANY_PINENE,
   filterOptions,
@@ -16,10 +16,12 @@ import {
   parseFilters,
   rowToCard,
   shareOf,
+  shelvesOf,
   smellCounts,
   TOP,
   type DataKind,
   type Option,
+  type Shelf,
   type Sort,
   type StrainFilters,
   type StrainRow,
@@ -48,6 +50,14 @@ const KINDS: { kind: DataKind; title: string; text: string }[] = [
   { kind: 'measured', title: 'Lab results', text: 'Longer petals, and more of them, mean more of that terpene.' },
   { kind: 'ranking', title: 'Order only', text: 'Open rings: we know which terpenes lead, not how much there is.' },
 ]
+
+const SHELF: Record<Shelf['kind'], { title: string; text: string }> = {
+  measured: { title: 'Measured in a lab', text: 'We know how much of each terpene there is.' },
+  order: {
+    title: 'We know the order, not the amounts',
+    text: 'The sources name these terpenes from most to least and give no numbers.',
+  },
+}
 
 const ICON: Record<View, string> = {
   grid: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
@@ -114,16 +124,6 @@ function Lead({ row, focus }: { row: StrainRow; focus: string }) {
   return <>{share === null ? `${name}: place ${found + 1}, amount unknown` : `${name}: ${percentText(share)}`}</>
 }
 
-/** What stands in brackets goes on a line of its own, so the longest name does not need the widest button. */
-function LeadName({ name }: { name: string }) {
-  const [main, note] = name.split(/ (?=\()/)
-  return (
-    <span>
-      {main} {note && <i>{note}</i>}
-    </span>
-  )
-}
-
 function PotencyText({ row, only }: { row: StrainRow; only: 'thc' | 'cbd' }) {
   const found = row.potency.find(({ key }) => key === only)
   return found ? (
@@ -174,6 +174,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
 
   const options = useMemo(() => filterOptions(rows), [rows])
   const visible = useMemo(() => filterRows(rows, filters), [rows, filters])
+  const shelves = shelvesOf(visible, filters.q.trim() !== '')
   const cards = useMemo(
     () => new Map(rows.map((row) => [row.id, rowToCard(row, filters.has, filters.aroma)])),
     [rows, filters.has, filters.aroma],
@@ -232,12 +233,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   )
 
   // Cards are only measured again when their order changes, not on every key press or tick.
-  const order = visible.map(({ id }) => id).join()
+  const order = shelves.flatMap((shelf) => shelf.rows).map(({ id }) => id).join()
 
-  const grid = (
+  const grid = (shown: StrainRow[], eager: number) => (
     <ul className={styles.grid} data-card-grid>
       <AnimatePresence initial={false}>
-        {visible.map((row, index) => (
+        {shown.map((row, index) => (
           <motion.li
             key={row.id}
             layout={reduceMotion ? false : 'position'}
@@ -249,7 +250,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
             <Card
               strain={cards.get(row.id)!}
               mark={filters.has}
-              lazy={index >= EAGER}
+              lazy={index >= eager}
               nickname={matchedNickname(row, filters.q)}
               potency={row.potency}
               tested={row.tested}
@@ -262,7 +263,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
     </ul>
   )
 
-  const table = (
+  const table = (shown: StrainRow[]) => (
     <>
       <div className={styles.columns} aria-hidden="true">
         <span>Strain</span>
@@ -272,9 +273,9 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         <span>Compare</span>
       </div>
       <ul className={styles.list} data-sort={filters.sort}>
-        {visible.map((row, index) => {
+        {shown.map((row, index) => {
           const group = groupOf(row)
-          const previous = visible[index - 1]
+          const previous = shown[index - 1]
           const first = group !== '' && (!previous || groupOf(previous) !== group)
           return (
             <motion.li
@@ -395,7 +396,16 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
                 style={{ ...terpeneField(id), flexGrow: count > ALONE ? count : 0 }}
                 onClick={() => set({ lead: filters.lead === id ? '' : id })}
               >
-                <LeadName name={name} /> <small>{reachable.get(id) ?? 0}</small>
+                <span>
+                  {/* A name of two words stands on two lines, so the smallest group needs no line of its own. */}
+                  {name.split(' ').map((word, place) => (
+                    <Fragment key={word}>
+                      {place > 0 && <br />}
+                      {word}{' '}
+                    </Fragment>
+                  ))}
+                </span>{' '}
+                <small>{reachable.get(id) ?? 0}</small>
               </button>
             ))}
           </div>
@@ -462,7 +472,7 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
         </div>
       </div>
 
-      <div ref={results} className={styles.results}>
+      <div ref={results} className={styles.results} data-searching={filters.q.trim() ? '' : undefined}>
         {filters.type && (
           <p className={styles.note}>
             Indica, sativa and hybrid are shop labels. They do not predict which terpenes are inside.{' '}
@@ -489,10 +499,18 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               Show all {rows.length} strains
             </button>
           </div>
-        ) : filters.view === 'grid' ? (
-          grid
         ) : (
-          table
+          shelves.map(({ kind, rows: shown }, place) => (
+            <section key={kind} className={styles.shelf} data-kind={kind}>
+              <div className={styles.shelfHead}>
+                <h2>{SHELF[kind].title}</h2>
+                <p>
+                  {shown.length} {shown.length === 1 ? 'strain' : 'strains'}. {SHELF[kind].text}
+                </p>
+              </div>
+              {filters.view === 'grid' ? grid(shown, place === 0 ? EAGER : 0) : table(shown)}
+            </section>
+          ))
         )}
       </div>
 

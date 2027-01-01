@@ -18,6 +18,20 @@ describe('people in the trials on the home page', () => {
     }
   })
 
+  it('says in plain words what the entry of the myrcene trial says', () => {
+    const { finding, limitations } = papers.find(({ id }) => id === 'johnson-2023-myrcene-driving')!
+    expect(limitations).toMatch(/n = 10, men only/)
+    expect(finding).toMatch(/borderline/)
+  })
+
+  it('keeps trials without cannabis apart', () => {
+    const effects = humanTrials(papers).filter(({ result }) => result === 'effect')
+    const without = effects.filter(({ substance }) => substance === 'terpene').map(({ id }) => id)
+    expect(without).toEqual(expect.arrayContaining(['worth-2009-cineole-copd', 'wang-2017-borneol-analgesia', 'ricci-2022-geraniol-ibs']))
+    // The overview splits each result by substance and counts on this order.
+    expect(effects.slice(-without.length).map(({ id }) => id)).toEqual(without)
+  })
+
   it('keeps nulls and harms in view', () => {
     const results = humanTrials(papers).map(({ result }) => result)
     expect(results.filter((result) => result === 'null').length).toBeGreaterThan(2)

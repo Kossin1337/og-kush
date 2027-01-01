@@ -52,8 +52,8 @@ export function toRow(strain: Strain, terpenes: Terpene[]): StrainRow {
     samples: measured?.n ?? null,
     aromas: [...new Set(listed.slice(0, TOP).flatMap(({ id }) => aromaOf(terpenes, id)))],
     described: strain.aromas ?? [],
-    potency: potencyOf(strain.cannabinoids),
-    tested: strain.cannabinoids ? testedText(strain.cannabinoids) : '',
+    potency: potencyOf(strain),
+    tested: strain.cannabinoids ? testedText(strain) : '',
     evidence: evidenceOf(strain),
   }
 }
@@ -184,6 +184,21 @@ export function filterRows(rows: StrainRow[], filters: StrainFilters): StrainRow
     cbd: (a, b) => (amountOf(b, 'cbd') ?? -1) - (amountOf(a, 'cbd') ?? -1),
   }
   return [...found].sort((a, b) => compare[sort](a, b) || byName(a, b))
+}
+
+export interface Shelf {
+  kind: 'measured' | 'order'
+  rows: StrainRow[]
+}
+
+/** Measured strains first, the ones with an order only on a shelf of their own. A search puts its best match on top. */
+export function shelvesOf(rows: StrainRow[], searching = false): Shelf[] {
+  const shelves: Shelf[] = [
+    { kind: 'measured', rows: rows.filter(({ kind }) => kind === 'measured') },
+    { kind: 'order', rows: rows.filter(({ kind }) => kind !== 'measured') },
+  ]
+  if (searching && rows[0] && rows[0].kind !== 'measured') shelves.reverse()
+  return shelves.filter((shelf) => shelf.rows.length > 0)
 }
 
 const CARD_TERPENES = 3

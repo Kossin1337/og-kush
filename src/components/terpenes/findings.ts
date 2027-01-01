@@ -55,9 +55,9 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
   const rest = papers
     .filter((paper) => paper.terpenes.includes(terpene.id) && !used.has(paper.id))
     .map((paper): Finding => {
-      const { finding, result, subject } = toLibraryEntry(paper)
+      const { line, result, subject } = toLibraryEntry(paper)
       return {
-        text: finding,
+        text: line,
         level: paper.evidenceLevel,
         subject,
         outcome: result,

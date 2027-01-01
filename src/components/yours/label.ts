@@ -1,9 +1,11 @@
-import { inUnit, type Jar, toAmount, type Unit } from './jar'
+import { inUnit, type Jar, toAmount, totalOf, type Unit } from './jar'
 
 /** What a pasted label or lab report says, as far as we understand it. */
 export interface ReadLabel {
   unit: Unit | null
   amounts: Record<string, number>
+  /** What the label gives as the sum of all terpenes, in the same unit. */
+  total: number | null
   /** Names with a number that are not among our terpenes. */
   unknown: string[]
   /** Terpenes with several different numbers next to them, where we had to choose. */
@@ -68,11 +70,36 @@ function valuesIn(text: string, common: Value['unit']): Value[] {
 
 /** Reports often print detection limits next to the result. Counts those columns before and after it, from the table's heading. */
 function limitColumns(heading: string): [number, number] {
-  const line = heading.split('\n').findLast((text) => /\b(?:lod|loq|lloq|mdl|mrl)\b/.test(text) && /result|amount|conc|mass|%|mg ?\/ ?g/.test(text))
-  const columns = [...(line ?? '').matchAll(/\b(?:lod|loq|lloq|mdl|mrl)\b|result|amount|conc|mass/g)].map(([word]) => /^(?:l|m[dr])/.test(word))
+  const line = heading
+    .split('\n')
+    .findLast((text) => /\b(?:lod|loq|lloq|mdl|mrl)\b/.test(text) && /result|amount|conc|mass|%|mg ?\/ ?g/.test(text))
+  const columns = [...(line ?? '').matchAll(/\b(?:lod|loq|lloq|mdl|mrl)\b|result|amount|conc|mass/g)].map(([word]) =>
+    /^(?:l|m[dr])/.test(word),
+  )
   const first = columns.indexOf(false)
   if (first < 0) return [0, 0]
   return [first, columns.length - 1 - columns.lastIndexOf(false)]
+}
+
+const SUM =
+  '(?:total(?: [a-z]{3,12})? (?:terpenes?|terps?)|(?:terpenes?|terps?)[ ,-]*(?:total|sum)|sum of (?:all )?terpenes?)(?: content| profile| percentage)?'
+
+/** The sum the label gives for all terpenes, in percent. A bare "Total" counts only where it can be that sum. */
+function totalIn(text: string, listed: number, common: Value['unit']): { percent: number; unit: Value['unit'] } | null {
+  const pick = (around: string) => {
+    const values = valuesIn(around, common).filter(({ raw }) => raw > 0)
+    const pair = values.find(({ raw, unit }) => !unit && values.some((other) => Math.abs(other.raw / raw - 10) < 0.35))
+    const best = values.find(({ unit }) => unit !== null) ?? pair ?? values[0]
+    return best && { percent: best === pair ? best.raw : best.percent, unit: best.unit }
+  }
+  const named = new RegExp(`(?<![a-z])${SUM}(?![a-z])([^a-z\\n]*(?:mg ?/ ?g[^a-z\\n]*|ppm[^a-z\\n]*)*)`).exec(text)
+  if (named) {
+    const before = text.slice(0, named.index).match(new RegExp(`(?:${NUMBER}) ?(?:${UNIT})?[ ,(]*$`))?.[0]
+    return pick(named[1]!) ?? (before ? (pick(before) ?? null) : null)
+  }
+  const bare = /(?:^|\n) ?(?:total|sum)([^a-z\n]*(?:mg ?\/ ?g[^a-z\n]*)*)(?=\n|$)/.exec(text)
+  const found = bare && pick(bare[1]!)
+  return found && found.percent >= listed * 0.98 && found.percent <= 10 ? found : null
 }
 
 const LIMIT = 6000
@@ -120,7 +147,9 @@ export function readLabel(pasted: string): ReadLabel {
     // A word we do not know after the first value is the next substance, and the number behind it belongs to that one.
     const first = numberFirst ? null : new RegExp(VALUE.source).exec(reach)
     const after = first ? first.index + first[0].length : 0
-    const next = first ? reach.slice(after).search(/(?<![a-z])(?!detected|percent|weight|result|amount|value)[a-z][a-z'-]{3,}/) : -1
+    const next = first
+      ? reach.slice(after).search(/(?<![a-z])(?!detected|percent|weight|result|amount|value)[a-z][a-z'-]{3,}/)
+      : -1
     const row = valuesIn(next < 0 ? reach : reach.slice(0, after + next), common)
     const values = row.length > before + behind ? row.slice(before, row.length - behind) : row
     if (values.length === 0) return
@@ -173,16 +202,20 @@ export function readLabel(pasted: string): ReadLabel {
       : marks.has('ppm')
         ? 'percent'
         : null
-  const percent: Jar = { name: '', unit: 'percent', amounts: {} }
+  const percent: Jar = { name: '', unit: 'percent', amounts: {}, total: null }
   for (const [id, forms] of amounts) {
     // Forms of one terpene, such as cis- and trans-ocimene, belong together.
     const sum = [...forms.values()].reduce((all, value) => all + value, 0)
     const checked = toAmount(sum.toFixed(6), 'percent')
     if (checked !== null) percent.amounts[id] = checked
   }
+  const sum = totalIn(text, totalOf(percent), common)
+  percent.total = sum && found.length > 0 ? toAmount(sum.percent.toFixed(6), 'percent') || null : null
+  const { amounts: read, total } = unit === 'mgg' ? inUnit(percent, 'mgg') : percent
   return {
     unit,
-    amounts: unit === 'mgg' ? inUnit(percent, 'mgg').amounts : percent.amounts,
+    amounts: read,
+    total,
     unknown: [...new Set(unknown)].slice(0, 6),
     unsure: [...unsure],
   }

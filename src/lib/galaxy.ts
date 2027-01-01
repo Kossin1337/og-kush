@@ -97,8 +97,7 @@ const isPinene = (id: string) => id === 'pinene' || id.endsWith('-pinene')
 /** For comparing orders, alpha, beta and unstated pinene count as one: the lists do not all say which one they mean. */
 const comparable = (id: string) => (isPinene(id) ? 'pinene' : id)
 /** Regions keep them apart, as the list of strains does. */
-const regionName = (terpenes: readonly Pick<Terpene, 'id' | 'name'>[], id: string) =>
-  id === 'pinene' ? 'Pinene (type not stated)' : terpeneLabel([...terpenes], id)
+const regionName = (terpenes: readonly Pick<Terpene, 'id' | 'name'>[], id: string) => terpeneLabel([...terpenes], id)
 
 /** The first three terpenes as falling weights that add up to 1, with every form of pinene as one. */
 export function orderWeights(ids: readonly string[]): Map<string, number> {
@@ -287,7 +286,7 @@ function placeWords(regions: { count: number; box: WordBox }[], discs: Disc[], n
         // A name next to the blooms of another group would name the wrong ones.
         const strange = discs.filter((disc) => disc.region !== region && gap(disc) < nearest).length
         const cost =
-          covered * 5 +
+          covered * (narrow ? 20 : 5) +
           Math.max(0, nearest) * 2.5 +
           Math.min(strange, 4) * 2 +
           away.reduce((sum, value) => sum + value, 0) / own.length +

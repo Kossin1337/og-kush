@@ -5,13 +5,15 @@ import { fit, flight, flightTime, zoomAt, type Size, type View } from './camera'
 import { useSize } from './useSize'
 import { useStill } from './useStill'
 
-interface Options {
+interface Options<Scene> {
   /** The part of the drawing that is worth showing, at zoom 1. */
   content: Box
   maxK: number
   /** Size assumed on the server and until the element has been measured. */
   assumed: Size
-  home: (size: Size) => View
+  /** What the drawing shows. When it changes, the camera flies to its `home`. */
+  scene?: Scene
+  home: (size: Size, scene: Scene) => View
   /** The part of the element nothing lies over. The drawing keeps to it. Default: all of it. */
   open?: (size: Size) => Box
 }
@@ -21,14 +23,20 @@ const PAN_STEP = 80
 const EMPTY_EDGE = 60
 
 /** Pan and zoom by mouse, touch, trackpad and keyboard, for a drawing inside a fixed box. */
-export function useViewport({ content, maxK, assumed, home, open = whole }: Options) {
+export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, home, open = whole }: Options<Scene>) {
   const box = useRef<HTMLDivElement>(null)
   const measured = useSize(box)
   const size = measured ?? assumed
   const [moved, setMoved] = useState<View | null>(null)
   /** Touch: one finger scrolls the page until the reader has started using the drawing. */
   const [engaged, setEngaged] = useState(false)
-  const view = moved ?? home(size)
+  const [framed, setFramed] = useState(scene)
+  const view = moved ?? home(size, framed as Scene)
+  // Hold the picture where it is until the flight to the new scene begins.
+  if (framed !== scene) {
+    setFramed(scene)
+    setMoved(view)
+  }
   const live = useRef(view)
   const running = useRef<{ stop: () => void } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
@@ -88,6 +96,13 @@ export function useViewport({ content, maxK, assumed, home, open = whole }: Opti
     },
     [hold, reduceMotion, size],
   )
+
+  const flownTo = useRef(scene)
+  useEffect(() => {
+    if (flownTo.current === scene) return
+    flownTo.current = scene
+    flyTo(home(size, scene as Scene))
+  })
 
   const zoomBy = useCallback(
     (factor: number) => {

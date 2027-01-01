@@ -1,36 +1,49 @@
 @use '../../styles/tokens' as *;
 
+/* A clear room with daylight: the jar is the lamp in it. */
+@mixin room($x, $y) {
+  background:
+    radial-gradient(58% 46% at $x $y, rgba(#d9ffad, 0.95), rgba(#d9ffad, 0) 100%),
+    linear-gradient(#f7fcf2 0%, #ebf8e2 80%, #d9f2cb 80.2%, #e8f8dd 100%);
+}
+
+.page {
+  background: $trichome;
+}
+
 .make {
-  @include stage(50%, 14rem, 30rem 24rem);
   position: relative;
 
   @include from($bp-lg) {
-    @include stage(30%, 52%, 42% 66%);
-    background-attachment: scroll;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(28rem, 38%);
+    overflow: clip;
   }
 }
 
-/* The bloom stays in view while the amounts below or beside it change. */
+/* The jar stays in view while the amounts below or beside it change. */
 .stage {
   position: sticky;
   top: 0;
   z-index: 2;
-  height: clamp(20rem, 47svh, 30rem);
+  height: clamp(21rem, 50svh, 32rem);
 
-  @include stage(50%, 62%, 56% 66%);
+  @include room(50%, 62%);
   border-radius: 0 0 1.75rem 1.75rem;
+  box-shadow: 0 0.75rem 1.5rem rgba($leaf, 0.08);
   overflow: hidden;
 
   @include from($bp-lg) {
     height: 100svh;
     min-height: 36rem;
     border-radius: 0;
-    background: none;
-  }
-}
+    box-shadow: none;
+    z-index: 0;
 
-.page {
-  background: $trichome;
+    // The table runs on under the panel.
+    margin-right: -75%;
+    padding-right: 75%;
+
+    @include room(36%, 60%);
+  }
 }

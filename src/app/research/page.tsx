@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 import CheckBadge from '@/components/research/CheckBadge'
-import TopicWords from '@/components/research/about/TopicWords'
 import PaperLibrary from '@/components/research/PaperLibrary'
 import { EVIDENCE_LABEL, EVIDENCE_ORDER, papers, terpenes } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { TOPIC_PAGES } from '@/lib/topicPages'
-import styles from './page.module.scss'
+import { questionsFor } from '@/lib/paperQuestions'
 
 export const metadata: Metadata = {
   title: 'Research library',
@@ -22,12 +20,7 @@ export default async function ResearchPage({ searchParams }: Props) {
     <PaperLibrary
       entries={papers.map(toLibraryEntry)}
       types={EVIDENCE_ORDER.map((id) => ({ id, label: EVIDENCE_LABEL[id] }))}
-      topics={
-        <section id="topics" className={styles.topics} aria-labelledby="topics-title">
-          <h2 id="topics-title">What do we know about cannabis and…</h2>
-          <TopicWords topics={TOPIC_PAGES} />
-        </section>
-      }
+      questions={questionsFor(papers)}
       terpenes={terpenes.map(({ id, name }) => ({ id, label: name })).sort((a, b) => a.label.localeCompare(b.label))}
     >
       <CheckBadge papers={papers} />

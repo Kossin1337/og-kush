@@ -171,6 +171,11 @@ $bar: 62rem;
 /* A page that opens in the dark says so with data-night on its first element. */
 :global(body):has([data-night]) .header:not([data-open], [data-floating]) {
   color: $trichome;
+
+  .menuButton {
+    background: $trichome;
+    color: $leaf;
+  }
 }
 
 /* Back from above the window, as a bar of its own. */

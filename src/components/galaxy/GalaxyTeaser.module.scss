@@ -1,7 +1,8 @@
 @use '../../styles/tokens' as *;
 
 .teaser {
-  background: radial-gradient(60% 80% at 62% 50%, #0d4a22, #06301a 72%);
+  // The colour the picture has at its edges.
+  background: #030e07;
   color: $trichome;
   position: relative;
   display: grid;

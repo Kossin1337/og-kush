@@ -15,6 +15,39 @@ $below-md: $bp-md - 0.01rem;
   padding: 0 var(--gutter);
 }
 
+/* A lamp over every bloom, in the colour of its leading terpene. Lamps move with the blooms, and where they meet their
+   light adds up. That only makes the stage brighter, so dark words stay readable. */
+.light {
+  --side: 125vw;
+  --y: 31vw;
+
+  position: absolute;
+  z-index: -1;
+  top: var(--y);
+  left: calc((var(--seat) + 0.5) * 100% / var(--columns));
+  width: var(--side);
+  height: var(--side);
+  margin: calc(var(--side) / -2);
+  background: var(--light);
+  mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, 0.62) 40%, rgba(0, 0, 0, 0.18) 72%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+
+  @include from($bp-md) {
+    --side: min(86vw, 76rem);
+    --y: calc(min(46vw, 40rem, 62svh) / 2 - 2rem);
+  }
+
+  [data-count='2'] > & {
+    transform: translateX(calc(var(--shift, 0) * (0.5 - var(--seat)) * 50vw));
+  }
+
+  [data-count='3'] > & {
+    --side: 62vw;
+    --y: 17vw;
+  }
+}
+
 /* Over the blooms, under the words and menus. Never catches a click. */
 .layer {
   position: absolute;
@@ -101,6 +134,11 @@ $below-md: $bp-md - 0.01rem;
     height: 62vw;
     margin: -0.5rem 0 -0.75rem;
   }
+
+  // As high as a bloom with its margins, so both fields stand in one line.
+  [data-count='2'] .blank {
+    height: calc(62vw - 1.25rem);
+  }
 }
 
 // An empty seat: the outline of a bloom that is still to be chosen.
@@ -169,6 +207,10 @@ $below-md: $bp-md - 0.01rem;
     display: grid;
     gap: 0.4rem;
     font-weight: 600;
+
+    @media (scripting: none) {
+      display: none;
+    }
   }
 
   // The track fills up as the blooms come together.
@@ -263,6 +305,8 @@ $below-md: $bp-md - 0.01rem;
     width: 24%;
     margin: 0;
     opacity: clamp(0, var(--shift, 0) * 3 - 2, 1);
+    // It lies over the blooms, unseen while they are apart, and must not keep a hand from them.
+    pointer-events: none;
 
     &[data-side='0'] {
       left: var(--gutter);

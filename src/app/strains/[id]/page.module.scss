@@ -114,6 +114,37 @@ $name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
   font-weight: 400;
 }
 
+// A ratio somebody reported. Dashed, because no lab result of ours stands behind it.
+.ratio {
+  max-width: 26rem;
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.9rem 1.25rem 1rem;
+  border: 3px dashed $leaf;
+  border-radius: 1.4rem;
+
+  p {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  p:first-child {
+    font-weight: 600;
+  }
+
+  strong {
+    @include display;
+
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: clamp(2.6rem, 4vw, 3.5rem);
+    line-height: 1;
+  }
+
+  p + span {
+    margin-top: 0.6rem;
+  }
+}
+
 .potency {
   max-width: 26rem;
   margin-top: 1rem;
@@ -171,11 +202,18 @@ $name: min(17rem, 27svh, (100cqi - 2 * var(--gutter)) / var(--one));
     font-weight: 600;
   }
 
-  p {
+  p,
+  ul {
     margin: 0;
     padding: 0 1.25rem 0.75rem;
     font-size: 0.95rem;
     line-height: 1.4;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
   }
 }
 

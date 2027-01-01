@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as *;
+@use './wide' as *;
 
 /*
  * The crowd stays in the window and the trials change next to it. The same condition as PINNED in Crowd.tsx.
@@ -128,36 +129,50 @@
   }
 }
 
+/* A wide window in which the crowd stays. */
+@mixin pinned-wide {
+  @include pinned {
+    @include from($bp-md) {
+      @content;
+    }
+  }
+}
+
 .step {
   @include grounds;
   display: grid;
-  gap: 1.5rem;
+  grid-template-areas: 'box' 'head' 'body';
+  gap: 1rem;
   padding: 4rem var(--gutter);
   background: var(--ground);
   color: var(--ink);
 
   @include from($bp-md) {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 4vw;
-    align-items: center;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-areas: 'box head' 'box body';
+    gap: 0 4vw;
+
+    &[data-place='right'],
+    &[data-place='bottom'] {
+      grid-template-columns: 1fr 1.15fr;
+      grid-template-areas: 'head box' 'body box';
+    }
   }
 
   @include pinned {
     position: absolute;
     inset: 0;
-    // The same height for every trial, so that one person is as large in each.
-    grid-template-rows: 21svh auto;
+    grid-template-rows: 18svh auto auto;
     align-content: center;
-    gap: 0.75rem;
-    padding: 2rem var(--gutter) 2.75rem;
+    gap: 0.5rem;
+    padding: 1.25rem var(--gutter) 2.75rem;
     background: none;
     pointer-events: none;
 
-    @include from($bp-md) {
-      grid-template-rows: none;
-      align-content: normal;
-      gap: 4vw;
-      padding-block: 5.5rem 5rem;
+    &[data-place='right'],
+    &[data-place='bottom'] {
+      grid-template-areas: 'head' 'body' 'box';
+      grid-template-rows: auto auto 18svh;
     }
 
     &[data-on] {
@@ -168,27 +183,70 @@
       visibility: hidden;
     }
   }
+
+  @include pinned-wide {
+    grid-template-rows: 1fr 1fr;
+    align-content: normal;
+    gap: 0 4vw;
+    padding-block: 4.5rem 5rem;
+
+    &[data-place='right'] {
+      grid-template-areas: 'head box' 'body box';
+      grid-template-rows: 1fr 1fr;
+    }
+
+    // Across the whole width, with the words in two columns under or over it.
+    &[data-place='top'],
+    &[data-place='bottom'],
+    &[data-place='middle'] {
+      grid-template-columns: 1fr 1.2fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas: 'box box' 'head body';
+      row-gap: 2svh;
+    }
+
+    &[data-place='bottom'] {
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas: 'head body' 'box box';
+    }
+
+    // Between the number and the words, if there is room for three columns.
+    @include wide {
+      &[data-place='middle'] {
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr);
+        grid-template-rows: 1fr;
+        grid-template-areas: 'head box body';
+        gap: 2vw;
+      }
+    }
+  }
 }
 
 .box {
   position: relative;
   z-index: 2;
   display: grid;
+  grid-area: box;
   height: 78vw;
   place-items: center;
+  container-type: inline-size;
 
-  // Just below its group, whose size follows from the width of the box.
+  // One person is as large in every trial, so that ten people look like few. The canvas sets the size it uses.
+  svg {
+    width: calc(var(--w) * var(--person, 100cqw / var(--widest)));
+    max-height: 100%;
+    overflow: visible;
+  }
+
+  // Just below its group.
   p {
     position: absolute;
-    top: calc(50% + 0.5rem);
+    top: calc(50% + 0.6rem + var(--h) / 2 * var(--person, 100cqw / var(--widest)));
+    left: calc(50% + var(--x) * var(--person, 100cqw / var(--widest)));
     margin: 0;
     font-weight: 600;
     white-space: nowrap;
     transform: translateX(-50%);
-  }
-
-  svg {
-    max-height: 100%;
   }
 
   @include from($bp-md) {
@@ -202,18 +260,17 @@
     p {
       display: none;
     }
+  }
 
-    @include from($bp-md) {
-      height: min(50vw, 74svh);
-
-      p {
-        display: block;
-      }
+  @include pinned-wide {
+    p {
+      display: block;
     }
   }
 }
 
-.text {
+.head,
+.body {
   position: relative;
   z-index: 2;
 
@@ -230,29 +287,75 @@
         opacity: 1;
         transform: none;
         transition:
-          opacity 0.35s calc(0.16s + var(--line, 0) * 0.06s),
-          transform 0.6s $ease calc(0.16s + var(--line, 0) * 0.06s);
+          opacity 0.35s calc(0.16s + var(--line) * 0.06s),
+          transform 0.6s $ease calc(0.16s + var(--line) * 0.06s);
       }
     }
+  }
+}
 
-    @for $i from 2 through 5 {
-      &:nth-child(#{$i}) {
-        --line: #{$i - 1};
+.head {
+  grid-area: head;
+
+  > * {
+    --line: 0;
+  }
+
+  @include from($bp-md) {
+    align-self: end;
+  }
+
+  @include pinned-wide {
+    [data-place='top'] > &,
+    [data-place='bottom'] > &,
+    [data-place='middle'] > & {
+      align-self: start;
+    }
+
+    @include wide {
+      [data-place='middle'] > & {
+        align-self: center;
       }
     }
   }
 
   h3 {
-    font-size: clamp(3rem, min(7vw, 13svh), 7.5rem);
+    font-size: clamp(2.6rem, min(7vw, 13svh), 7.5rem);
     letter-spacing: -0.035em;
     line-height: 0.92;
+    white-space: nowrap;
 
     span {
       display: block;
-      margin-top: 0.4em;
-      font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+      margin-top: 0.3em;
+      font-size: clamp(1.35rem, 2.5vw, 2.5rem);
       letter-spacing: -0.015em;
       line-height: 1.1;
+      white-space: normal;
+    }
+  }
+}
+
+.body {
+  grid-area: body;
+
+  > * {
+    --line: 2;
+  }
+
+  > :nth-child(2) {
+    --line: 3;
+  }
+
+  > :nth-child(3) {
+    --line: 4;
+  }
+
+  @include pinned-wide {
+    @include wide {
+      [data-place='middle'] > & {
+        align-self: center;
+      }
     }
   }
 
@@ -284,15 +387,34 @@
   }
 }
 
-.text .tag {
+.head .tags {
+  --line: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  max-width: none;
+  font-weight: 600;
+}
+
+.tag,
+.substance {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+}
+
+.tag {
   padding: 0.35rem 1.1rem;
   border-radius: 99rem;
   background: var(--ink);
   color: var(--ground);
-  font-weight: 600;
+}
+
+.ring {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .dots,
@@ -323,12 +445,7 @@
   position: relative;
 
   @include from($bp-md) {
-    --unit: min(0.95vw, 0.95rem);
-  }
-
-  @include from($bp-lg) {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    --unit: min(0.8vw, 0.95rem);
   }
 }
 
@@ -339,12 +456,14 @@
   color: var(--ink);
 
   @include from($bp-md) {
-    padding-block: 4.5rem;
+    padding-block: 4rem;
   }
 
-  &[data-result='safety'],
-  &[data-result='effect'] {
-    grid-column: 1 / -1;
+  // The count stands beside its trials.
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: clamp(12.5rem, 17vw, 20rem) 1fr;
+    gap: 2.5vw;
   }
 
   h3 {
@@ -352,14 +471,37 @@
     align-items: baseline;
     gap: 0.3em;
     margin: 0 0 1.5rem;
-    font-size: clamp(2rem, 3.4vw, 3.4rem);
+    font-size: clamp(2rem, 2.9vw, 3.2rem);
+
+    @include from($bp-lg) {
+      flex-direction: column;
+      gap: 0.15em;
+
+      b {
+        font-size: 3.4em;
+        line-height: 0.8;
+      }
+    }
+  }
+
+  h4 {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 13.5rem;
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+
+    // Two lines for every label, so the groups below start at the same height.
+    @include from($bp-md) {
+      min-height: 2.7em;
+    }
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
-    gap: 2rem clamp(1.25rem, 2.6vw, 3rem);
+    gap: 2rem clamp(1.5rem, 2.6vw, 3rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -384,23 +526,35 @@
   }
 }
 
+/* Cannabis, terpenes with it, and terpenes or plant oils without any. */
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem clamp(2rem, 5vw, 6rem);
+}
+
 .small {
   display: block;
   width: calc(var(--w) * var(--unit));
   height: calc(var(--h) * var(--unit));
-  margin-bottom: 0.75rem;
+  // Room for the ring.
+  margin-bottom: 1.5rem;
+
+  &[data-ring] {
+    margin-left: calc(var(--unit) * 1.15);
+  }
 
   svg {
     display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
   }
 }
 
 .end {
   @include grounds;
   display: flex;
-  grid-column: 1 / -1;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;

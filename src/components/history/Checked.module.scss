@@ -1,0 +1,14 @@
+/* The same look as EvidenceChips: a broken line, because nothing is certain yet. It takes the colour of the text around it. */
+.checked {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+
+  &[data-weak] {
+    padding: 0.15rem 0.6rem 0.2rem;
+    border: 2px dashed currentColor;
+    border-radius: 1rem;
+    font-weight: 600;
+  }
+}

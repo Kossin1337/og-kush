@@ -1,6 +1,7 @@
 import { type PaperResult, RESULT_LABEL, resultOf, RESULTS } from './paperResult'
 import { tellingWords } from './stopWords'
-import type { EvidenceLevel, Paper } from './types'
+import { type Substance, SUBSTANCES, substanceOf } from './paperSubstance'
+import type { Certainty, EvidenceLevel, Paper, PaperOutcome } from './types'
 
 /** `topics` is optional in the data. Everything here works without it. */
 export type LibraryPaper = Paper
@@ -10,7 +11,7 @@ export type LibraryPaper = Paper
 export type FindingTag = 'null' | 'safety' | 'entourage'
 
 export const TAG_LABEL: Record<FindingTag, string> = {
-  null: 'No effect found',
+  null: 'No clear effect',
   safety: 'Safety finding',
   entourage: 'Supports entourage',
 }
@@ -84,7 +85,12 @@ export interface LibraryEntry {
   topics: string[]
   tags: FindingTag[]
   result: PaperResult
+  substance: Substance
+  certainty?: Certainty
+  outcomes?: PaperOutcome[]
   finding: string
+  /** The finding in plain words, for a list. */
+  line: string
   limitations: string | null
 }
 
@@ -105,16 +111,21 @@ export function toLibraryEntry(paper: Paper): LibraryEntry {
     topics: paper.topics ?? [],
     tags,
     result: resultOf(paper, tags, subject),
+    substance: substanceOf(paper),
+    certainty: paper.certainty,
+    outcomes: paper.outcomes,
     finding: text,
+    line: paper.plain ?? text,
     limitations: paper.limitations,
   }
 }
 
 /* ---------- Filters and the URL ---------- */
 
-export type Sort = 'evidence' | 'found' | 'newest' | 'oldest' | 'title'
+export type Sort = 'question' | 'evidence' | 'found' | 'newest' | 'oldest' | 'title'
 
 export const SORT_LABEL: Record<Sort, string> = {
+  question: 'By question',
   evidence: 'Closest to people',
   found: 'What they found',
   newest: 'Newest first',
@@ -125,6 +136,8 @@ export const SORT_LABEL: Record<Sort, string> = {
 export interface PaperFilters {
   q: string
   who: Subject | ''
+  /** What was tested: cannabis, a terpene alone, or both. */
+  given: Substance | ''
   type: string
   terpene: string
   topic: string
@@ -138,12 +151,13 @@ export interface PaperFilters {
 export const NO_FILTERS: PaperFilters = {
   q: '',
   who: '',
+  given: '',
   type: '',
   terpene: '',
   topic: '',
   since: null,
   found: [],
-  sort: 'evidence',
+  sort: 'question',
 }
 
 const oneOf = <T extends string>(value: string | null, allowed: readonly T[]): T | undefined =>
@@ -155,12 +169,13 @@ export function parseFilters(params: Pick<URLSearchParams, 'get' | 'getAll'>): P
   return {
     q: params.get('q') ?? '',
     who: oneOf(params.get('who'), SUBJECTS) ?? '',
+    given: oneOf(params.get('given'), SUBSTANCES) ?? '',
     type: params.get('type') ?? '',
     terpene: params.get('terpene') ?? '',
     topic: params.get('topic') ?? '',
     since: /^\d{4}$/.test(since) ? Number(since) : null,
     found: RESULTS.filter((result) => found.includes(result)),
-    sort: oneOf(params.get('sort'), Object.keys(SORT_LABEL) as Sort[]) ?? 'evidence',
+    sort: oneOf(params.get('sort'), Object.keys(SORT_LABEL) as Sort[]) ?? NO_FILTERS.sort,
   }
 }
 
@@ -169,12 +184,13 @@ export function filtersToQuery(filters: PaperFilters): string {
   const params = new URLSearchParams()
   if (filters.q.trim()) params.set('q', filters.q)
   if (filters.who) params.set('who', filters.who)
+  if (filters.given) params.set('given', filters.given)
   if (filters.type) params.set('type', filters.type)
   if (filters.terpene) params.set('terpene', filters.terpene)
   if (filters.topic) params.set('topic', filters.topic)
   if (filters.since) params.set('since', String(filters.since))
   for (const result of filters.found) params.append('tag', result)
-  if (filters.sort !== 'evidence') params.set('sort', filters.sort)
+  if (filters.sort !== NO_FILTERS.sort) params.set('sort', filters.sort)
   return params.toString()
 }
 
@@ -263,6 +279,7 @@ export function matchesQuery(entry: LibraryEntry, query: string): boolean {
     [
       entry.title,
       entry.finding,
+      entry.line,
       entry.limitations,
       entry.authors,
       entry.journal,
@@ -278,6 +295,7 @@ export function matchesQuery(entry: LibraryEntry, query: string): boolean {
 
 export const matchesFilters = (entry: LibraryEntry, filters: PaperFilters): boolean =>
   (!filters.who || entry.subject === filters.who) &&
+  (!filters.given || entry.substance === filters.given) &&
   (!filters.type || entry.level === filters.type) &&
   (!filters.terpene || entry.terpenes.includes(filters.terpene)) &&
   (!filters.topic || entry.topics.includes(filters.topic)) &&
@@ -302,6 +320,7 @@ const newestFirst = (a: LibraryEntry, b: LibraryEntry) =>
 
 export function sortEntries(entries: LibraryEntry[], sort: Sort): LibraryEntry[] {
   const compare: Record<Sort, (a: LibraryEntry, b: LibraryEntry) => number> = {
+    question: (a, b) => compare.evidence(a, b),
     evidence: (a, b) =>
       SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) ||
       LEVEL_RANK[a.level] - LEVEL_RANK[b.level] ||
@@ -323,8 +342,24 @@ export interface EntryGroup {
   entries: LibraryEntry[]
 }
 
+/** A question papers are filed under. `href` leads to our answer, where we have written one. */
+export interface Question {
+  key: string
+  heading: string
+  href?: string
+  ids: string[]
+}
+
+/** One paper can answer several questions and then stands under each of them. */
+export const groupByQuestion = (entries: LibraryEntry[], questions: Question[]): (EntryGroup & { href?: string })[] =>
+  questions
+    .map(({ ids, ...question }) => ({ ...question, entries: entries.filter(({ id }) => ids.includes(id)) }))
+    .filter((group) => group.entries.length > 0)
+
 const groupOf = ({ subject, result, year }: LibraryEntry, sort: Sort): Omit<EntryGroup, 'entries'> => {
   switch (sort) {
+    // A filtered list is short and may cut across questions, so it stays in one order.
+    case 'question':
     case 'evidence':
       return { key: subject, heading: SUBJECT_LABEL[subject], subject }
     case 'found':

@@ -102,7 +102,7 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
       const bottom = box.height - legend.current!.offsetTop + 8
       const { offsetTop, offsetHeight, offsetLeft, offsetWidth } = head.current!
       return box.width >= 1088
-        ? { top: 84, right: 24, bottom, left: offsetLeft + offsetWidth * 0.55 }
+        ? { top: 84, right: 24, bottom, left: offsetLeft + offsetWidth * (box.width < 1320 ? 0.95 : 0.55) }
         : { top: offsetTop + offsetHeight + 8, right: 18, bottom, left: 18 }
     }
     const made = createEngine({
@@ -218,6 +218,7 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
     <div
       ref={root}
       className={`${styles.root} ${live ? styles.live : ''}`}
+      data-night=""
       data-phase={phase}
       data-open={current ? '' : undefined}
       data-away={away ? '' : undefined}
@@ -314,6 +315,17 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
       </div>
 
       <div className={styles.tools}>
+        <button
+          type="button"
+          className={styles.all}
+          data-on={away || region !== null ? '' : undefined}
+          onClick={() => {
+            setRegion(null)
+            engine.current?.home()
+          }}
+        >
+          Show all
+        </button>
         <button type="button" className={styles.round} aria-label="Zoom in" onClick={() => engine.current?.zoom(1.6)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 2v12M2 8h12" />

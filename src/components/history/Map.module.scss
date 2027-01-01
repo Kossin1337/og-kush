@@ -17,6 +17,18 @@
   stroke: $leaf;
   stroke-width: calc(8px * var(--inv));
   stroke-opacity: 0.55;
+
+  /* At night a line casts light instead of shade. */
+  [data-night-map] & {
+    stroke: $limegreen;
+    stroke-width: calc(10px * var(--inv));
+    stroke-opacity: 0.22;
+  }
+
+  [data-tone='night'] > & {
+    stroke-width: calc(6px * var(--inv));
+    stroke-opacity: 0.13;
+  }
 }
 
 .line {
@@ -27,6 +39,11 @@
     stroke: $limegreen;
     stroke-opacity: 0.6;
     stroke-width: calc(1.35px * var(--inv));
+  }
+
+  [data-tone='night'] > & {
+    stroke-width: calc(1.5px * var(--inv));
+    stroke-opacity: 0.85;
   }
 
   [data-disputed] > & {

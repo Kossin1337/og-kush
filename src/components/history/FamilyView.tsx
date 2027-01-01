@@ -5,11 +5,12 @@ import Link from 'next/link'
 import { useRef, useState, type CSSProperties } from 'react'
 import SourceList from '@/components/SourceList'
 import { ancestorDistances, descendantDistances, shortName } from '@/lib/genealogy'
-import { childrenOf, parentsOf, type Relative, type TreeEdge } from '@/lib/lineage'
+import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
 import Bloom from './Bloom'
+import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import styles from './FamilyView.module.scss'
-import type { SlimLineage, SlimNode, StrainDetail } from './slim'
+import type { SlimEdge, SlimLineage, SlimNode, StrainDetail } from './slim'
 import { strainHref } from './strainHref'
 import { plainClick, showSection } from './useStrain'
 import { useStill } from './useStill'
@@ -23,7 +24,7 @@ interface Props {
   onSelect: (id: string) => void
 }
 
-type SlimRelative = Relative<SlimNode, TreeEdge>
+type SlimRelative = Relative<SlimNode, SlimEdge>
 
 const MOVE = { type: 'spring', bounce: 0.16, duration: 0.85 } as const
 
@@ -85,6 +86,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
             </motion.span>
             <strong>{shortName(node.name)}</strong>
             <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
+            <Checked check={edge.check} />
           </a>
         </li>
       ))}
@@ -140,7 +142,10 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
             <dt>Date</dt>
             <dd>{selected.era ?? 'Unknown'}</dd>
             <dt>Origin story</dt>
-            <dd>{CONFIDENCE_LABEL[selected.confidence]}</dd>
+            <dd>
+              {CONFIDENCE_LABEL[selected.confidence]}
+              {typeof detail !== 'string' && <Checked sources={detail.sources} />}
+            </dd>
           </dl>
           <motion.div key={selected.id} className={styles.big} layoutId={still ? undefined : `family-${selected.id}`} transition={MOVE}>
             <Bloom strain={selected} width="full" />
