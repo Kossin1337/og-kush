@@ -1,4 +1,5 @@
 import { normaliseText } from './paperFilters'
+import { soundsLike } from './search'
 import { asksForSmell, comparesSmell, smellHref, smellsNamed } from './smells'
 import type { SearchEntry, SearchHit } from './siteSearch'
 
@@ -13,13 +14,13 @@ const TOPICS: [slug: string, asks: RegExp][] = [
   ['driving', /\b(driv(e|es|er|ers|ing)|drove|cars?|traffic|crash\w*|behind the wheel)\b/],
   [
     'other-medicines',
-    /\b(antidepress\w*|ssris?|prozac|sertraline|blood thinners?|warfarin|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
+    /\b(antidepress\w*|ssris?|prozac|fluoxetine|zoloft|sertraline|lexapro|cipralex|escitalopram|celexa|citalopram|effexor|venlafaxine|wellbutrin|lithium|xanax|alprazolam|ativan|diazepam|clobazam|valproate|methadone|opioids?|oxycodone|morphine|tramadol|blood thinners?|warfarin|coumadin|xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|tacrolimus|beta blockers?|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
   ],
-  ['heart', /\b(hearts?|cardi\w*|cardiovascular|strokes?|blood pressure|palpitations?|chest pains?)\b/],
+  ['heart', /\b(hearts?|coronary|arter(y|ies)|cardi\w*|afib|atrial|arrhythmia\w*|heartbeat|blood clots?|cardiovascular|strokes?|blood pressure|palpitations?|chest pains?)\b/],
   ['psychosis', /\b(psycho(sis|ses|tic)|schizo\w*|hallucinat\w*|delusion\w*)\b/],
   ['dependence', /\b(addict\w*|dependen\w*|withdraw\w*|quit(ting)?|hooked|tolerance|use disorder|stop (using|smoking))\b/],
   ['teenagers', /\b(teen\w*|adolescen\w*|young|youth|kids?|child(ren)?|under 18|growing brain)\b/],
-  ['epilepsy', /\b(epilep\w*|seizures?|dravet|convuls\w*)\b/],
+  ['epilepsy', /\b(epilep\w*|epidiolex|epidyolex|clobazam|lennox|seizures?|dravet|convuls\w*)\b/],
   ['cancer', /\b(cancers?|tumou?rs?|leuka?emia|glioblastoma|lymphoma|melanoma)\b/],
   ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|chemo\w*|motion sick\w*)\b/],
   ['depression', /\b(depress\w*|low mood|sad(ness)?)\b/],
@@ -46,6 +47,19 @@ const asked = (rules: [string, RegExp][], query: string): string[] => {
   const text = normaliseText(query)
   return rules.filter(([, asks]) => asks.test(text)).map(([slug]) => slug)
 }
+
+/** Medical words that are often misspelt, and the topic each belongs to. */
+const SPELLING: [word: string, slug: string][] = [
+  ['pregnant', 'pregnancy'], ['pregnancy', 'pregnancy'], ['breastfeeding', 'pregnancy'], ['anxiety', 'anxiety'], ['anxious', 'anxiety'], ['paranoia', 'anxiety'],
+  ['depression', 'depression'], ['epilepsy', 'epilepsy'], ['seizures', 'epilepsy'], ['psychosis', 'psychosis'], ['schizophrenia', 'psychosis'], ['nausea', 'nausea'],
+  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'pain'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
+  ['addiction', 'dependence'], ['addictive', 'dependence'], ['antidepressants', 'other-medicines'], ['medication', 'other-medicines'],
+]
+
+/** Topics meant by words with a slip in them, such as "pregnent". */
+export const topicsMisspelt = (words: string[]): string[] => [
+  ...new Set(SPELLING.filter(([known]) => words.some((word) => word.length > 5 && soundsLike(word, known))).map(([, slug]) => slug)),
+]
 
 /** The slugs of the topic pages a question is about: "can I drive after smoking" gives "driving". */
 export const topicsAsked = (query: string): string[] => asked(TOPICS, query)

@@ -1,0 +1,17 @@
+@use '../../styles/tokens' as *;
+
+.asked {
+  width: fit-content;
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 1.25rem;
+  background: $trichome;
+  color: $leaf;
+  font-weight: 600;
+  text-wrap: pretty;
+
+  a {
+    color: inherit;
+  }
+}

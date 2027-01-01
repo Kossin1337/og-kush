@@ -2,10 +2,11 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { echoOf, remember } from '@/lib/asked'
 import { searchStrains, type SearchableStrain } from '@/lib/search'
 import { tellingWords } from '@/lib/stopWords'
-import { searchSite } from '@/lib/siteSearch'
+import { admission, searchSite } from '@/lib/siteSearch'
 import { terpeneField } from './strains/field'
 import { fetchIndex, useSearchIndex } from './search/useSearchIndex'
 import styles from './StrainSearch.module.scss'
@@ -17,8 +18,9 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   const [query, setQuery] = useState('')
   const { entries, load } = useSearchIndex()
   const asked = query.trim()
-  const named = asked ? searchStrains(strains, asked) : []
   const hits = asked && entries ? searchSite(entries, asked) : []
+  const gap = asked && entries ? admission(asked, hits) : undefined
+  const named = asked && !gap ? searchStrains(strains, asked) : []
   const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page' || (kind === 'History' && named.length === 0)) && !(close && named.length > 0)).slice(0, 3)
   const papers = hits.filter(({ kind, close }) => kind === 'Paper' && !close).length
   const matches = named.slice(0, others.length + Math.sign(papers) > 1 ? 3 : 4)
@@ -35,11 +37,25 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
     // Pressed before the index has arrived: wait for it, a guess could lead to the wrong page.
     const index = entries ?? (typed ? await fetchIndex().catch(() => null) : null)
     const found = typed && index ? searchSite(index, typed) : []
+    // The answer is that we have none. It stands above the field, and no page would say it better.
+    if (admission(typed, found)) return setQuery(typed)
     const paper = found[0]?.kind === 'Paper'
     // Someone who types "limonene" wants the terpene, and someone who types "sleep" wants the studies.
     if (paper && !strain) return router.push(`/research?q=${encodeURIComponent(typed)}`)
     const top = found[0] && !found[0].close && !paper ? found[0].href : undefined
+    if (index && top) remember(echoOf(index, typed, top))
     router.push(top ?? (strain ? `/strains/${strain.id}` : (found[0]?.href ?? `/strains?q=${encodeURIComponent(typed)}`)))
+  }
+
+  /** Up and down walk through the field and its suggestions, as in the search of the header. */
+  const onKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
+    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
+    if (step === 0) return
+    const stops = [...event.currentTarget.querySelectorAll<HTMLElement>('input, a')].sort((a, b) => Number(b.matches('input')) - Number(a.matches('input')))
+    const at = stops.indexOf(document.activeElement as HTMLElement)
+    if (at < 0 || stops.length < 2) return
+    event.preventDefault()
+    stops[(at + step + stops.length) % stops.length]?.focus()
   }
 
   const strainRows = matches.map(({ id, name }) => (
@@ -56,7 +72,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
     const [, count, counted] = /^(\d+) (strains? described as .+)$/.exec(title) ?? []
     return (
       <li key={href}>
-        <Link href={href}>
+        <Link href={href} onClick={() => entries && remember(echoOf(entries, asked, href))}>
           {count ? <i data-count>{count}</i> : <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />}
           {counted ? counted.charAt(0).toUpperCase() + counted.slice(1) : title}
         </Link>
@@ -65,7 +81,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   })
 
   return (
-    <form className={styles.form} action="/strains" onSubmit={onSubmit} role="search">
+    <form className={styles.form} action="/strains" onSubmit={onSubmit} onKeyDown={onKeyDown} role="search">
       <label htmlFor={inputId}>Find a strain, a terpene or a study</label>
       <div className={styles.row}>
         <input
@@ -81,7 +97,8 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
         <button type="submit">Search</button>
       </div>
       <div aria-live="polite" className={styles.results}>
-        {asked && entries && matches.length + others.length + papers === 0 && (
+        {gap && <p className={styles.gap}>{gap.text}</p>}
+        {asked && entries && !gap && matches.length + others.length + papers === 0 && (
           <p className={styles.empty}>
             Nothing found for &ldquo;{query}&rdquo;. Look through <Link href="/research#topics">the questions we cover</Link> or <Link href="/strains">all strains</Link>.
           </p>

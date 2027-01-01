@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { GET } from '@/app/search-index.json/route'
+import { echoOf } from '@/lib/asked'
+import { papers, strains } from '@/lib/data'
+import { gapIn, GAPS } from '@/lib/gaps'
+import { normaliseText } from '@/lib/paperFilters'
+import { admission, searchSite, type SearchEntry } from '@/lib/siteSearch'
+
+const entries = (await GET().json()) as SearchEntry[]
+const first = (query: string) => searchSite(entries, query)[0]?.href
+
+describe('what we admit we do not hold', () => {
+  it('is true: no paper is about it', () => {
+    const wrong = GAPS.filter(({ none }) => none).flatMap(({ asks }) =>
+      papers.filter(({ title, finding }) => asks.test(normaliseText(`${title} ${finding}`))).map(({ id }) => `${asks} ${id}`),
+    )
+    expect(wrong).toEqual([])
+  })
+  it('never stands in the way of a strain', () => {
+    const blocked = strains.filter(({ name }) => admission(name, searchSite(entries, name))).map(({ name }) => name)
+    expect(blocked).toEqual([])
+  })
+  it.each(['can my dog eat weed', 'greening out', 'how long does weed stay in your system', 'weed and alcohol', 'how much thc is too much'])('answers "%s"', (query) => {
+    expect(gapIn(query)).toBeDefined()
+    expect(searchSite(entries, query).some(({ kind }) => kind === 'Strain')).toBe(false)
+  })
+})
+
+describe('medical words', () => {
+  it.each([
+    ['zoloft', 'other-medicines'],
+    ['xarelto', 'other-medicines'],
+    ['clobazam', 'other-medicines'],
+    ['epidiolex', 'epilepsy'],
+    ['afib', 'heart'],
+    ['coronary artery disease', 'heart'],
+    ['pregnent', 'pregnancy'],
+    ['can i take xanax with weed', 'other-medicines'],
+  ])('"%s" opens %s', (query, slug) => {
+    expect(first(query)).toBe(`/research/about/${slug}`)
+  })
+})
+
+describe('echoOf', () => {
+  it('names the word the page is not about', () => {
+    expect(echoOf(entries, 'does weed help with migraines', '/research/about/pain')).toMatchObject({ word: 'migraines' })
+    expect(echoOf(entries, 'can i smoke after a heart bypass', '/research/about/heart')?.word).toBeUndefined()
+    expect(echoOf(entries, 'sleep', '/research/about/sleep')).toBeNull()
+    expect(echoOf(entries, 'which strain makes me less paranoid', '/research/about/anxiety')?.strain).toBe(true)
+  })
+})

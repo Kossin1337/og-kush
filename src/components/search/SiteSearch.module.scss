@@ -182,6 +182,19 @@
   }
 }
 
+.gap {
+  max-width: none;
+  margin: 0;
+  text-wrap: pretty;
+
+  &:not(:empty) {
+    padding: 1.1rem 1.25rem;
+    background: $limegreen;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
 .status {
   margin: 0;
 

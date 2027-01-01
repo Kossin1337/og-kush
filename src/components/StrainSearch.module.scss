@@ -58,6 +58,7 @@
 }
 
 .matches,
+.gap,
 .empty {
   margin: 0;
   padding: 0.5rem;
@@ -67,8 +68,18 @@
   list-style: none;
 }
 
+.gap,
 .empty {
   padding: 1rem 1.35rem;
+  text-wrap: pretty;
+}
+
+.gap {
+  font-weight: 600;
+
+  + .matches {
+    margin-top: 0.4rem;
+  }
 }
 
 .matches a {

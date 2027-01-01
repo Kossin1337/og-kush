@@ -229,6 +229,13 @@ const SAME: string[][] = [
   ['mouse', 'mice'],
   ['heart', 'cardiac', 'cardiovascular', 'coronary'],
   ['stomach', 'gastric'],
+  ['sativex', 'nabiximols'],
+  ['afib', 'atrial'],
+  ['zoloft', 'sertraline'],
+  ['lexapro', 'cipralex', 'escitalopram'],
+  ['celexa', 'citalopram'],
+  ['prozac', 'fluoxetine'],
+  ['coumadin', 'warfarin'],
   ['skunk', 'skunky'],
   ['smell', 'odor', 'odour', 'aroma', 'scent'],
 ]

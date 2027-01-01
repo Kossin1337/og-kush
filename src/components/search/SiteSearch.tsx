@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { groupHits, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
+import { echoOf, remember } from '@/lib/asked'
+import { admission, groupHits, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { fieldOf } from '../terpenes/ink'
 import { useSearchIndex } from './useSearchIndex'
@@ -38,9 +39,11 @@ export default function SiteSearch() {
   const [active, setActive] = useState(0)
 
   const hasQuery = query.trim() !== ''
-  const groups = useMemo(() => {
-    if (!entries) return []
-    return hasQuery ? groupHits(searchSite(entries, query)) : suggestions(entries)
+  const { groups, gap } = useMemo(() => {
+    if (!entries) return { groups: [] }
+    if (!hasQuery) return { groups: suggestions(entries) }
+    const hits = searchSite(entries, query)
+    return { groups: groupHits(hits), gap: admission(query, hits) }
   }, [entries, query, hasQuery])
   const results = groups.flatMap(({ hits }) => hits)
   const papers = groups.find(({ kind }) => kind === 'Paper')
@@ -67,6 +70,7 @@ export default function SiteSearch() {
 
   const go = (entry: SearchHit | undefined) => {
     if (!entry) return
+    if (entries && hasQuery) remember(echoOf(entries, query, entry.href))
     dialog.current?.close()
     router.push(entry.href)
   }
@@ -120,6 +124,9 @@ export default function SiteSearch() {
               Close
             </button>
           </div>
+          <p role="status" className={styles.gap}>
+            {gap?.text}
+          </p>
           <div id={listId} role="listbox" aria-label="Results" className={styles.results} data-kind={hasQuery ? 'results' : 'ideas'}>
             {groups.map(({ kind, hits }) => (
               <div key={kind} role="group" aria-label={hasQuery ? HEADING[kind] : `Suggested ${kind.toLowerCase()}s`} className={styles.group} data-kind={kind}>
@@ -156,7 +163,7 @@ export default function SiteSearch() {
               All {papers.total} papers that match
             </Link>
           )}
-          {entries && hasQuery && results.length === 0 && (
+          {entries && hasQuery && !gap && results.length === 0 && (
             <Link className={styles.more} href="/research#topics" onClick={() => dialog.current?.close()}>
               See the questions we cover
             </Link>
@@ -164,7 +171,7 @@ export default function SiteSearch() {
           <p role="status" className={styles.status}>
             {failed && 'Search could not load. Check your connection, then open search again.'}
             {!failed && !entries && hasQuery && 'Loading'}
-            {entries && hasQuery && results.length === 0 && `Nothing found for “${query}”. Try a strain, a terpene or a smell, such as citrus.`}
+            {entries && hasQuery && !gap && results.length === 0 && `Nothing found for “${query}”. Try a strain, a terpene or a smell, such as citrus.`}
           </p>
         </div>
       </dialog>

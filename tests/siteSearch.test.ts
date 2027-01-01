@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { editDistance } from '@/lib/search'
-import { groupHits, searchSite, type SearchEntry } from '@/lib/siteSearch'
+import { admission, groupHits, searchSite, type SearchEntry } from '@/lib/siteSearch'
 
 const entry = (kind: SearchEntry['kind'], title: string, keywords = ''): SearchEntry => ({ kind, title, keywords, href: title })
 const entries = [
@@ -38,7 +38,16 @@ describe('searchSite', () => {
     const found = (query: string) => searchSite(all, query).map(({ title }) => title)
     expect(found('does weed help sleep')).toEqual(['Cannabis and sleep', 'CBD trial'])
     expect(found('CBD oil')).toEqual(['CBD trial'])
-    expect(found('hangover')).toEqual([])
+    expect(found('wobbly')).toEqual([])
+  })
+  it('does not take a word of a question for a strain', () => {
+    const all = [entry('Strain', 'Miami White Kush'), entry('Strain', 'Dogwalker OG'), entry('Strain', 'Chemdog')]
+    const found = (query: string) => searchSite(all, query).map(({ title }) => title)
+    expect(found('why do joints hit harder')).toEqual([])
+    expect(found('can my dog eat weed')).toEqual([])
+    expect(found('chem dog')).toEqual(['Chemdog'])
+    expect(admission('chem dog', searchSite(all, 'chem dog'))).toBeUndefined()
+    expect(admission('can my dog eat weed', [])?.text).toMatch(/call a vet/)
   })
   it('returns nothing for an empty query', () => {
     expect(titles('  ')).toEqual([])

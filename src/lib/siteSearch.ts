@@ -1,5 +1,6 @@
 import { mentions, normaliseText } from './paperFilters'
-import { understand } from './questions'
+import { gapIn, type Gap } from './gaps'
+import { topicsMisspelt, understand } from './questions'
 import { normalise, soundsLike } from './search'
 import { asksForSmell, smellHref, smellsNamed, withoutSmellTalk } from './smells'
 import { tellingWords } from './stopWords'
@@ -100,17 +101,29 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
       .sort((a, b) => a.score - b.score)
       .map(({ hit }) => hit)
   }
-  if (scored.length === 0 && telling.length < words.length) scored = matching(entries, telling)
+  if (scored.length === 0 && telling.length < words.length) {
+    scored = matching(entries, telling).filter((found) => telling.every((word) => named(word)(found)))
+  }
   if (scored.length === 0 && meant.length === 0) {
+    meant = topicsMisspelt(telling).flatMap((slug) => entries.filter(({ href }) => href === `/research/about/${slug}`).map((hit) => ({ ...hit, close: true as const })))
+  }
+  // We know that we have nothing on it, so one shared word would only mislead.
+  const gap = gapIn(query)
+  if (gap && !scored.some(({ score }) => score < 2)) {
+    scored = []
+    const { instead } = gap
+    if (instead && !meant.some(({ href }) => href === instead.href)) meant = [...meant, { kind: 'Page', keywords: '', ...instead }]
+  }
+  if (scored.length === 0 && meant.length === 0 && !gap) {
     const asked = telling.join(' ')
     scored = entries
       .filter((entry) => [...names(entry), ...(entry.kind === 'Terpene' ? split(entry.keywords) : [])].some((part) => soundsLike(asked, part)))
       .map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 9 }))
   }
-  if (scored.length === 0 && meant.length === 0 && telling.length > 1) {
+  if (scored.length === 0 && meant.length === 0 && !gap && telling.length > 1) {
     const best = new Map<string, Scored>()
     telling.filter((word) => word.length > 2).forEach((word, index) =>
-      matching(entries, [word]).forEach(({ hit, score }) => {
+      matching(entries, [word]).filter(named(word)).forEach(({ hit, score }) => {
         const known = best.get(hit.href)
         if (!known || score + index < known.score) best.set(hit.href, { hit, score: score + index })
       }),
@@ -134,6 +147,14 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   const all = [...whole, ...meant.map((hit) => sorted.find(({ href }) => href === hit.href) ?? hit), ...sorted]
   return all.filter(({ href }, index) => all.findIndex((hit) => hit.href === href) === index)
 }
+
+/** What we have to admit about a question, unless it names something of ours: "chem dog" is a strain. */
+export const admission = (query: string, hits: SearchHit[]): Gap | undefined =>
+  hits.some(({ kind }) => kind === 'Strain' || kind === 'History' || kind === 'Terpene') ? undefined : gapIn(query)
+
+/** A part of a name finds it, but "hit" in a question does not mean White Widow. */
+const named = (word: string) => ({ hit }: Scored) =>
+  (hit.kind !== 'Strain' && hit.kind !== 'History') || names(hit).flatMap(split).includes(normalise(word))
 
 /** The same results by kind: the kind with the best match first, each with its best few and the full count. */
 export function groupHits(hits: SearchHit[]): SearchGroup[] {

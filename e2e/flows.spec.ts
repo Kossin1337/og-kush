@@ -35,6 +35,24 @@ test('site search says so when nothing matches', async ({ page }) => {
   await expect(page.getByText(/Nothing found for/)).toBeVisible()
 })
 
+test('the hero search admits what we do not hold, and repeats the question on the page it opens', async ({ page }) => {
+  await page.goto('/')
+  const field = page.getByLabel('Find a strain')
+  await expect(async () => {
+    await field.fill('')
+    await field.fill('can my dog eat weed')
+    await expect(page.getByText(/call a vet/)).toBeVisible({ timeout: 1000 })
+  }).toPass()
+  await field.press('Enter')
+  await expect(page).toHaveURL(/\/$/)
+  await field.fill('does weed help with migraines')
+  await field.press('ArrowDown')
+  await expect(page.getByRole('search').getByRole('link', { name: 'Cannabis and pain' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/research\/about\/pain$/)
+  await expect(page.getByText(/You asked .does weed help with migraines/)).toBeVisible()
+})
+
 test('the hero search opens the matching strain', async ({ page }) => {
   await page.goto('/')
   const field = page.getByLabel('Find a strain')
