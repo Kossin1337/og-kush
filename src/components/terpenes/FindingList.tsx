@@ -4,6 +4,7 @@ import { VERIFICATION_LABEL } from '@/components/SourceList'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import type { Molecule } from '@/lib/molecules'
 import { SUBJECT_NOTE, type Subject, SUBJECTS } from '@/lib/paperFilters'
+import { figureFor } from './crowds'
 import { type Finding, outcomeLabel } from './findings'
 import styles from './FindingList.module.scss'
 import FindingStage from './FindingStage'
@@ -48,7 +49,7 @@ function FindingItem({ finding, id }: { finding: Finding; id: string }) {
  * Findings grouped by who was studied, closest to people first, with the molecule standing beside them.
  * The type shrinks with the distance from people. "In people" always appears.
  */
-export default function FindingList({ findings, molecule }: { findings: Finding[]; molecule: Molecule | undefined }) {
+export default function FindingList({ terpene, findings, molecule }: { terpene: string; findings: Finding[]; molecule: Molecule | undefined }) {
   const idOf = (finding: Finding) => `finding-${findings.indexOf(finding) + 1}`
   return (
     <FindingStage
@@ -59,6 +60,7 @@ export default function FindingList({ findings, molecule }: { findings: Finding[
         subject: finding.subject,
         result: finding.outcome === 'untested' ? 'measured' : finding.outcome,
         label: outcomeLabel(finding),
+        figure: figureFor(finding, terpene),
       }))}
     >
       {SUBJECTS.map((subject) => {
@@ -69,7 +71,10 @@ export default function FindingList({ findings, molecule }: { findings: Finding[
             <h3>{HEADING[subject]}</h3>
             {items.length > 0 ? (
               <>
-                <p className={styles.note}>{SUBJECT_NOTE[subject]}</p>
+                <p className={styles.note}>
+                  {SUBJECT_NOTE[subject]}
+                  {subject === 'people' && items.some((finding) => figureFor(finding, terpene).file) && ' In the picture, each figure is one person who took part.'}
+                </p>
                 <ul className={styles.list}>
                   {items.map((finding) => (
                     <FindingItem key={finding.text} finding={finding} id={idOf(finding)} />

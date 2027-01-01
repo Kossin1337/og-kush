@@ -139,7 +139,7 @@ export default async function TerpenePage({ params }: Props) {
             </div>
           )}
         </div>
-        {findings.length > 0 && <FindingList findings={findings} molecule={molecule} />}
+        {findings.length > 0 && <FindingList terpene={terpene.id} findings={findings} molecule={molecule} />}
       </section>
 
       <section className={styles.strains}>

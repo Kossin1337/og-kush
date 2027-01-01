@@ -61,7 +61,7 @@
       inset: 0 0 0 calc(var(--gutter) + 8rem);
 
       @include from($bp-lg) {
-        inset: 77% 0 0;
+        inset: 74% 0 0;
       }
     }
 
@@ -90,79 +90,37 @@
 
   @include from($bp-lg) {
     position: absolute;
-    inset: 11svh 6% 24svh;
+    inset: 9svh 4% 25svh;
     height: auto;
   }
 }
 
-.body {
+.scene {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  color: var(--on);
   transition:
     transform 0.9s cubic-bezier(0.6, 0, 0.1, 1),
-    opacity 0.5s;
+    opacity 0.45s;
 
-  svg {
-    height: 100%;
+  > * {
     width: 100%;
-  }
-
-  // The molecule takes the place of the nucleus.
-  &[data-item='cells'] circle + circle {
-    display: none;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
   }
 
   // Coming closer: what was all around is left behind, what comes next starts small.
   &[data-at='past'] {
     opacity: 0;
-    transform: scale(3.2);
+    transform: scale(2.4);
   }
 
   &[data-at='next'] {
     opacity: 0;
-    transform: scale(0.25);
-  }
-}
-
-.molecule {
-  --size: 0.34;
-
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--ground);
-  transform: translateY(24%) scale(var(--size));
-  transition:
-    transform 0.9s cubic-bezier(0.6, 0, 0.1, 1),
-    color 0.45s;
-
-  svg {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    aspect-ratio: 1;
-  }
-
-  [data-subject='reviews'] & {
-    transform: translate(-10%, 10%) scale(0.34);
-  }
-
-  [data-subject='animals'] & {
-    transform: translate(-3%, 13%) scale(0.33);
-  }
-
-  [data-subject='cells'] & {
-    color: var(--on);
-    transform: scale(0.62);
-  }
-
-  [data-subject='chemistry'] & {
-    color: var(--on);
-    transform: scale(1);
+    transform: scale(0.3);
   }
 }
 
@@ -180,7 +138,7 @@
   }
 
   span {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.35rem;
@@ -189,10 +147,9 @@
 
   @include from($bp-lg) {
     position: absolute;
-    inset: auto var(--gutter) 5.75rem;
+    inset: auto var(--gutter) 5rem;
 
     span {
-      min-height: 1.6em;
       font-size: 1.2rem;
     }
   }
