@@ -1,8 +1,8 @@
 'use client'
 
-import { motion, type MotionValue, useMotionTemplate, useMotionValue, useScroll, useTransform } from 'framer-motion'
+import { motion, type MotionValue, useMotionTemplate, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ageCheck } from '@/lib/ageCheck'
 import type { SearchableStrain } from '@/lib/search'
 import type { TerpeneWeights } from '@/lib/strainTerpenes'
@@ -49,6 +49,12 @@ export default function Hero({ strains, smells, example }: HeroProps) {
   const frostY = useTransform(scroll, [0.26, 0.36], [40, 0])
   const frostOff = useTransform(scroll, (value) => (value > 0.26 && value < 0.54 ? 'visible' : 'hidden'))
   const budOff = useTransform(scroll, (value) => (value > 0.78 ? 'hidden' : 'visible'))
+  // Each 3D picture is only drawn while it can be seen. The bloom starts a little early, so it is there when the drop opens.
+  const [hidden, setHidden] = useState({ bud: false, bloom: true })
+  useMotionValueEvent(scroll, 'change', (value) => {
+    const next = { bud: value > 0.78, bloom: value < 0.48 }
+    if (next.bud !== hidden.bud || next.bloom !== hidden.bloom) setHidden(next)
+  })
   // One drop of resin swells, holds for a moment, then the view falls into it. The world inside is the next scene.
   const drop = useTransform(scroll, [0.53, 0.6, 0.65, 0.77], [0, 17, 21, 80])
   const dropClip = useMotionTemplate`circle(${drop}vmax at 50% 50%)`
@@ -88,7 +94,7 @@ export default function Hero({ strains, smells, example }: HeroProps) {
         </h1>
 
         <motion.div className={styles.bud} style={{ visibility: at(budOff, 'visible') }}>
-          <NuggetStage className={styles.fill} zoom={still ? undefined : zoom} />
+          <NuggetStage className={styles.fill} zoom={still ? undefined : zoom} hidden={!still && hidden.bud} />
         </motion.div>
 
         <motion.div className={styles.finder} style={{ opacity: at(finder, 1), visibility: at(finderOff, 'visible') }}>
@@ -115,7 +121,7 @@ export default function Hero({ strains, smells, example }: HeroProps) {
 
         <motion.div className={styles.reveal} style={{ clipPath: at(dropClip, 'none'), visibility: at(bloomOff, 'visible') }}>
           <motion.div ref={bloomBox} className={styles.bloom} style={{ scale: at(bloomScale, 1), x: at(bloomX, 0), y: at(bloomY, 0) }}>
-            <TerpeneStage className={styles.fill} seed={example.id} {...example.data} />
+            <TerpeneStage className={styles.fill} seed={example.id} hidden={!still && hidden.bloom} {...example.data} />
           </motion.div>
           <motion.div className={styles.read} style={{ opacity: at(legend, 1) }}>
             <h2>Now you can see it</h2>

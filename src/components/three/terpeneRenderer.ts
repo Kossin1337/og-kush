@@ -22,6 +22,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { terpeneColor } from '@/lib/terpeneColors'
+import { drawnByProcessor } from './hooks'
 import { lightStudio } from './studio'
 import { createPetalGeometry } from './terpeneGeometry'
 import type { CellShape, TerpeneCell } from './terpeneMapping'
@@ -30,6 +31,9 @@ const UP = new Vector3(0, 1, 0)
 const FORWARD = new Vector3(0, 0, 1)
 const SPIN = 0.25
 const MAX_DPR = 2
+/** Seconds per frame from which the picture gets softer, and from which turning costs more than it gives. */
+const SMOOTH = 1 / 40
+const HOPELESS = 0.12
 
 export interface FormHandle {
   setVisible: (visible: boolean) => void
@@ -58,12 +62,18 @@ interface Shared {
   petalMaterial: MeshStandardMaterial
   ringMaterial: MeshStandardMaterial
   core: Mesh
+  /** Pixels per CSS pixel. Goes down on a device that cannot keep up, never up again, so it cannot flicker. */
+  sharpness: number
+  /** The device is far too slow: forms are drawn once and do not turn. */
+  resting: boolean
 }
 
 let shared: Shared | null = null
 const forms = new Set<Form>()
 let frame = 0
 let lastTime = 0
+let counted = 0
+let spent = 0
 
 function createShared(): Shared {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true })
@@ -82,6 +92,8 @@ function createShared(): Shared {
     petalMaterial: new MeshStandardMaterial({ roughness: 0.34, vertexColors: true }),
     ringMaterial: new MeshStandardMaterial({ roughness: 0.4 }),
     core: new Mesh(new IcosahedronGeometry(0.97, 4), new MeshStandardMaterial({ color: '#0b3b1e', roughness: 0.6 })),
+    sharpness: MAX_DPR,
+    resting: drawnByProcessor(renderer),
   }
 }
 
@@ -121,7 +133,7 @@ function buildGroup(s: Shared, cells: readonly TerpeneCell[]): Group {
 
 function draw(form: Form): void {
   if (!shared) return
-  const ratio = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+  const ratio = Math.min(window.devicePixelRatio || 1, shared.sharpness)
   const width = Math.round(form.canvas.clientWidth * ratio)
   const height = Math.round(form.canvas.clientHeight * ratio)
   if (width === 0 || height === 0) return
@@ -154,18 +166,35 @@ function draw(form: Form): void {
   form.dirty = false
 }
 
+/** Watches how long turning frames take. The first ones include uploads, and one long gap only means a hidden tab. */
+function watch(seconds: number): void {
+  if (!shared || seconds > 1) return
+  counted++
+  if (counted <= 10) return
+  spent += seconds
+  if (counted < 40 && spent < 0.8) return
+  const average = spent / (counted - 10)
+  const ratio = Math.min(window.devicePixelRatio || 1, shared.sharpness)
+  if (average > SMOOTH && ratio > 1) shared.sharpness = average > HOPELESS ? 1 : Math.max(1, ratio * 0.75)
+  else if (average > HOPELESS) shared.resting = true
+  counted = 0
+  spent = 0
+}
+
 function tick(time: number): void {
   frame = 0
+  if (lastTime) watch((time - lastTime) / 1000)
   const delta = lastTime ? Math.min(0.1, (time - lastTime) / 1000) : 0
   lastTime = time
   let moving = false
   for (const form of forms) {
     if (!form.visible || !form.compiled) continue
-    if (form.spinning) {
+    const turning = form.spinning && !shared?.resting
+    if (turning) {
       form.yaw += SPIN * delta
       moving = true
     }
-    if (form.spinning || form.dirty) draw(form)
+    if (turning || form.dirty) draw(form)
   }
   if (moving) schedule()
   else lastTime = 0
@@ -232,6 +261,8 @@ function releaseShared(): void {
   cancelAnimationFrame(frame)
   frame = 0
   lastTime = 0
+  counted = 0
+  spent = 0
   Object.values(shared.geometries).forEach((g) => g.dispose())
   shared.core.geometry.dispose()
   shared.petalMaterial.dispose()

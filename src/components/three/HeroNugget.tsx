@@ -23,7 +23,6 @@ import {
   Scene,
   SphereGeometry,
   Vector3,
-  type WebGLRenderer,
 } from 'three'
 import { aimLamp, createLamp, type Lamp, stepLamp } from './lamp'
 import { budBox, BUD_FRAME } from './budFrame'
@@ -39,12 +38,14 @@ import { buildNuggetLayout, type InstanceSet } from './nuggetLayout'
 import { type Growth, growing } from './nuggetGrowth'
 import { createCalyxMaterial, createLeafMaterial, createTrichomeMaterial } from './nuggetMaterials'
 import { createSpin, dragSpin, type SpinState, startSpin, stepSpin, stopSpin } from './spin'
-import { useInView, useReducedMotion, webglAvailable } from './hooks'
+import { drawnByProcessor, useInView, useReducedMotion, webglAvailable } from './hooks'
 
 export interface HeroNuggetProps {
   className?: string
   /** Stops the auto-spin. Dragging still works. */
   paused?: boolean
+  /** Out of sight although its box is on screen: nothing is drawn then. */
+  hidden?: boolean
   /** 0 shows the whole bud, 1 the frost up close. */
   zoom?: MotionValue<number>
   /** False keeps the bud a bare stem; turning it true lets it grow. */
@@ -161,13 +162,6 @@ const HOPELESS = 0.12
 const LOWEST_DPR = 0.75
 /** Milliseconds the page has to itself before the 3D starts. */
 const START_AFTER = 300
-
-/** True when the processor draws instead of a graphics card. Then every turning frame is slow, so there is no need to measure. */
-function drawnByProcessor(gl: WebGLRenderer): boolean {
-  const context = gl.getContext()
-  const info = context.getExtension('WEBGL_debug_renderer_info')
-  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER)))
-}
 
 /**
  * Lowers the resolution one step at a time when the GPU cannot keep up. Never raises it again, so it cannot flicker.
@@ -378,14 +372,19 @@ function Bud({ quality, spin, lamp, autoSpin, onTurned, grown, onReady }: BudPro
   )
 }
 
-export default function HeroNugget({ className, paused = false, zoom, grown = true, onReady, onStruggle }: HeroNuggetProps) {
+export default function HeroNugget({ className, paused = false, hidden = false, zoom, grown = true, onReady, onStruggle }: HeroNuggetProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const spin = useRef<SpinState>(createSpin(0.4))
   const lamp = useRef<Lamp>(createLamp())
   const [struggling, setStruggling] = useState(false)
   const redraw = useRef<() => void>(() => {})
   const reducedMotion = useReducedMotion()
-  const visible = useInView(wrapper, '80px')
+  const inView = useInView(wrapper, '80px')
+  const visible = inView && !hidden
+  // Back in sight: the canvas only draws on demand, so it has to be asked to go on.
+  useEffect(() => {
+    if (visible) redraw.current()
+  }, [visible])
   const [quality, setQuality] = useState<NuggetQuality | null>(null)
 
   // Starting 3D can hold up a slow device for seconds. Someone who is typing or has the menu open goes first.

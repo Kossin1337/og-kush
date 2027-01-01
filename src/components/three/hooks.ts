@@ -1,6 +1,7 @@
 'use client'
 
 import { type RefObject, useEffect, useState, useSyncExternalStore } from 'react'
+import type { WebGLRenderer } from 'three'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -38,4 +39,11 @@ export function webglAvailable(): boolean {
     context?.getExtension('WEBGL_lose_context')?.loseContext()
   }
   return webgl
+}
+
+/** True when the processor draws instead of a graphics card. Then every turning frame is slow, so there is no need to measure. */
+export function drawnByProcessor(gl: WebGLRenderer): boolean {
+  const context = gl.getContext()
+  const info = context.getExtension('WEBGL_debug_renderer_info')
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER)))
 }

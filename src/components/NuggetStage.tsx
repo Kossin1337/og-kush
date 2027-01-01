@@ -11,10 +11,12 @@ const HeroNugget = dynamic(() => import('./three/HeroNugget'), { ssr: false })
 interface NuggetStageProps {
   className?: string
   zoom?: MotionValue<number>
+  /** Scrolled out of the story, although its box is still on screen. */
+  hidden?: boolean
 }
 
 /** Shows a still of the bud at once, then swaps in the 3D one. The still stays when WebGL is unavailable. */
-export default function NuggetStage({ className = '', zoom }: NuggetStageProps) {
+export default function NuggetStage({ className = '', zoom, hidden }: NuggetStageProps) {
   const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
   const stop = useCallback(() => setPaused(true), [])
@@ -27,7 +29,7 @@ export default function NuggetStage({ className = '', zoom }: NuggetStageProps) 
         <img src="/bud.webp" alt="A cannabis bud covered in frosty trichomes" className={styles.poster} fetchPriority="high" />
       )}
       <div className={styles.canvas}>
-        <HeroNugget paused={paused} zoom={zoom} grown={passed} className={styles.fill} onReady={() => setReady(true)} onStruggle={stop} />
+        <HeroNugget paused={paused} hidden={hidden} zoom={zoom} grown={passed} className={styles.fill} onReady={() => setReady(true)} onStruggle={stop} />
       </div>
       <button
         hidden={!ready}
