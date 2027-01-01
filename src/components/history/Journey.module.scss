@@ -11,7 +11,7 @@
 
   @include from($bp-md) {
     display: grid;
-    grid-template: auto auto auto / minmax(0, 1fr);
+    grid-template: auto auto / minmax(0, 1fr);
   }
 }
 
@@ -58,6 +58,18 @@
   fill: #125a31;
   stroke: #35954f;
   stroke-width: calc(1px * var(--inv));
+}
+
+.region {
+  fill: $limegreen;
+  stroke: $glow;
+  stroke-width: calc(1.5px * var(--inv));
+  opacity: 0;
+  transition: opacity 0.6s;
+
+  &[data-on] {
+    opacity: 0.75;
+  }
 }
 
 .grid {
@@ -212,8 +224,8 @@
   }
 
   @include from($bp-lg) {
-    right: var(--gutter);
-    bottom: 2.1rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
     display: block;
     max-width: 24ch;
     line-height: 1.35;
@@ -247,24 +259,6 @@
 
   > div {
     margin-top: 1.5rem;
-    color: $leaf;
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    @include pill($leaf, $trichome);
-  }
-
-  li + li a {
-    background: $glow;
     color: $leaf;
   }
 
@@ -305,9 +299,11 @@
       max-width: 25ch;
     }
 
-    a {
-      background: $limegreen;
-      color: $leaf;
+    > div {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
     }
   }
 }
@@ -320,7 +316,7 @@
   @include from($bp-md) {
     z-index: 1;
     grid-area: 2 / 1;
-    padding-bottom: 20svh;
+    padding-bottom: 12svh;
     pointer-events: none;
 
     a,
@@ -338,7 +334,7 @@
     scroll-margin-top: 0;
 
     & + & {
-      margin-top: 9svh;
+      margin-top: min(6svh, 3rem);
     }
   }
 }
@@ -385,8 +381,8 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 86svh;
-    padding-bottom: 5rem;
+    min-height: min(66svh, 38rem);
+    padding-bottom: 3rem;
   }
 }
 
@@ -398,7 +394,7 @@
   list-style: none;
 
   @include from($bp-md) {
-    gap: 14svh;
+    gap: min(8svh, 4.5rem);
     width: min(44vw, 40rem);
     padding: 4svh 0 0 var(--gutter);
   }
@@ -510,93 +506,192 @@
   }
 }
 
-/* ---------- Era switch ---------- */
+/* The other events of an era, folded into one clear control. */
+.more {
+  padding: 0 0.75rem 2rem;
 
-.rail {
-  position: sticky;
-  bottom: 0.75rem;
-  z-index: 2;
-  width: fit-content;
-  margin: 0 auto 0.75rem;
-  color: $leaf;
-
-  ol {
-    display: flex;
-    margin: 0;
-    padding: 0.25rem;
-    border-radius: 99rem;
-    background: $trichome;
-    box-shadow: 0 0.75rem 2rem rgba(#010f07, 0.45);
+  > summary {
+    display: block;
+    padding: 1.25rem 1.4rem;
+    border-radius: 1.75rem;
+    background: $limegreen;
+    color: $leaf;
+    cursor: pointer;
     list-style: none;
-  }
 
-  a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 99rem;
-    overflow: hidden;
-    text-decoration: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
 
     &:hover {
-      background: $mist;
+      background: $glow;
     }
 
-    &:focus-visible {
-      outline-color: $leaf;
-      outline-offset: -3px;
+    strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display), serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      font-variation-settings: 'SOFT' 100;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+
+      &::after {
+        content: '+';
+        flex: none;
+        font-size: 2.4rem;
+        line-height: 0.7;
+      }
+    }
+
+    span {
+      display: block;
+      margin-top: 0.4rem;
+      line-height: 1.4;
     }
   }
 
-  b {
-    position: relative;
-    font-family: var(--font-display), serif;
-    font-size: 1.2rem;
-    font-weight: 900;
-    font-variation-settings: 'SOFT' 100;
+  &[open] > summary strong::after {
+    content: '\2212';
   }
 
-  span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  &[open] > summary span {
+    display: none;
   }
 
-  /* How far the reader is through this era. */
+  > .events {
+    padding: 1rem 0 0;
+  }
+
+  @include from($bp-md) {
+    width: min(44vw, 40rem);
+    padding: min(8svh, 4.5rem) 0 0 var(--gutter);
+
+    > summary {
+      box-shadow: 0 2rem 4rem rgba(#010f07, 0.5);
+    }
+
+    > .events {
+      width: auto;
+      padding: min(8svh, 4.5rem) 0 0;
+    }
+  }
+}
+
+/* ---------- How far along ---------- */
+
+/* Phones: a thin line on the edge between map and text. */
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    flex: 1;
+    height: 4px;
+    background: rgba($mist, 0.28);
+  }
+
   i {
-    position: absolute;
-    inset: 0;
+    display: block;
+    height: 100%;
     background: $limegreen;
     transform-origin: left;
     transition: transform 0.4s;
   }
 
-  [data-active] a {
-    background: $glow;
+  @include from($bp-md) {
+    display: none;
   }
+}
+
+/* From tablets up: a slim rail at the right edge, over the sea and never over text. */
+.rail {
+  display: none;
 
   @include from($bp-md) {
-    grid-row: 3;
-    bottom: 1.25rem;
-    margin-bottom: 1.25rem;
+    position: sticky;
+    top: calc(50svh - 9.6rem);
+    z-index: 2;
+    grid-area: 2 / 1;
+    display: block;
+    align-self: start;
+    justify-self: end;
+    margin: 40svh 0.5rem 20svh 0;
+  }
 
-    [data-active] a {
-      gap: 0.6rem;
-      padding: 0 1.25rem 0 1rem;
-    }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    [data-active] span {
-      position: relative;
-      width: auto;
-      height: auto;
-      clip-path: none;
-      font-weight: 600;
-    }
+  li + li a::before {
+    content: '';
+    position: absolute;
+    top: -0.5rem;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 1rem;
+    background: rgba($mist, 0.4);
+  }
+
+  a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 99rem;
+    color: $mist;
+    text-decoration: none;
+  }
+
+  b {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: $leaf;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.3s $ease;
+  }
+
+  [data-done] b {
+    color: $limegreen;
+  }
+
+  [aria-current] b {
+    background: $limegreen;
+    color: $leaf;
+    transform: scale(1.25);
+  }
+
+  /* The name of the era, on hover and focus. */
+  span {
+    position: absolute;
+    right: 100%;
+    padding: 0.4rem 0.9rem;
+    border-radius: 99rem;
+    background: $trichome;
+    color: $leaf;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  a:hover span,
+  a:focus-visible span {
+    opacity: 1;
   }
 }

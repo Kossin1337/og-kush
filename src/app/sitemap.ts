@@ -3,7 +3,7 @@ import { guides } from '@/components/learn/guides'
 import { papers, strains, terpenes } from '@/lib/data'
 import { SITE_URL } from '@/lib/site'
 
-const SECTIONS = ['', '/strains', '/compare', '/terpenes', '/history', '/history/text', '/research', '/learn', '/methodology']
+const SECTIONS = ['', '/strains', '/strains/galaxy', '/compare', '/terpenes', '/history', '/history/map', '/history/family', '/history/text', '/research', '/learn', '/methodology']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

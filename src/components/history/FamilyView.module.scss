@@ -3,7 +3,7 @@
 $down: #ff8a4f; // $pistil lifted so it reads on $leaf
 
 .view {
-  padding: 4rem var(--gutter) 0;
+  padding: 0 var(--gutter);
   scroll-margin-top: 1rem;
 
   h3 {
@@ -68,6 +68,90 @@ $down: #ff8a4f; // $pistil lifted so it reads on $leaf
 
   .children & {
     box-shadow: 0 0 0 4px $down;
+  }
+}
+
+/* Blooms of a new family open one after the other. Only the inside moves, so the flight of the picked bloom is not disturbed. */
+.open {
+  display: block;
+
+  [data-new] & {
+    animation: open 0.6s calc(0.3s + min(var(--i), 16) * 45ms) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.15) rotate(-60deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open {
+    animation: none !important;
+  }
+}
+
+/* The way walked through the tree. It keeps its height when empty, so the tree does not jump. */
+.trail {
+  min-height: 2.75rem;
+  margin-bottom: 1.75rem;
+
+  ol {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: left;
+
+    > span:first-child {
+      flex: none;
+      width: 2.25rem;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* On phones only the last step fits. */
+  li[aria-current] {
+    padding-left: 0.6rem;
+    font-weight: 700;
+  }
+
+  li:nth-last-child(n + 3) {
+    display: none;
+
+    @include from($bp-md) {
+      display: flex;
+    }
+  }
+
+  /* A short line on to the next step, and from the last one to the strain below. */
+  li:not(:last-child)::after {
+    content: '';
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 3px;
+    background: $limegreen;
   }
 }
 
@@ -255,6 +339,15 @@ $down: #ff8a4f; // $pistil lifted so it reads on $leaf
     white-space: nowrap;
   }
 
+  button {
+    @include pill($mist, $leaf);
+    white-space: nowrap;
+
+    &:hover {
+      background: $trichome;
+    }
+  }
+
   @include from($bp-md) {
     order: 0;
     display: grid;
@@ -335,13 +428,6 @@ $down: #ff8a4f; // $pistil lifted so it reads on $leaf
       width: 8.75rem;
     }
   }
-}
-
-.meaning {
-  max-width: 62ch;
-  margin: 3.5rem auto 0;
-  text-align: center;
-  text-wrap: pretty;
 }
 
 .sources {

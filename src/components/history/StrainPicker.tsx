@@ -6,6 +6,8 @@ interface Props {
   nodes: TreeNode[]
   value: string
   onChange: (id: string) => void
+  /** The page that shows the picked strain. */
+  page: 'map' | 'family'
 }
 
 const GROUPS = [
@@ -13,10 +15,10 @@ const GROUPS = [
   { kind: 'cultivar', label: 'Cultivars' },
 ] as const
 
-export default function StrainPicker({ label, nodes, value, onChange }: Props) {
+export default function StrainPicker({ label, nodes, value, onChange, page }: Props) {
   return (
-    // Without JavaScript the form still works: it loads /history?strain=...
-    <form className={styles.picker} action="/history">
+    // Without JavaScript the form still works: it loads the same page with ?strain=...
+    <form className={styles.picker} action={`/history/${page}`}>
       <label>
         {label}
         <select name="strain" value={value} onChange={(event) => onChange(event.target.value)}>

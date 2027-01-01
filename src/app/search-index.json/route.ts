@@ -6,6 +6,9 @@ export const dynamic = 'force-static'
 
 const PAGES: SearchEntry[] = [
   { kind: 'Page', title: 'Compare strains', href: '/compare', keywords: 'versus side by side' },
+  { kind: 'Page', title: 'Strain history', href: '/history', keywords: 'timeline eras story origins landraces' },
+  { kind: 'Page', title: 'Strain map', href: '/history/map', keywords: 'world origins places landraces history' },
+  { kind: 'Page', title: 'Family tree', href: '/history/family', keywords: 'genealogy lineage parents offspring crosses related history' },
   { kind: 'Page', title: 'Guides', href: '/learn', keywords: 'learn entourage effect indica sativa safety basics' },
   { kind: 'Page', title: 'How we check facts', href: '/methodology', keywords: 'methodology sources evidence corrections' },
 ]
@@ -26,7 +29,7 @@ export function GET() {
       .map((n) => ({
         kind: 'History' as const,
         title: n.name,
-        href: `/history?strain=${n.id}`,
+        href: `/history/map?strain=${n.id}`,
         keywords: [n.origin?.place, n.origin?.country, n.breeder].filter(Boolean).join(' '),
       })),
     ...papers.map((p) => ({

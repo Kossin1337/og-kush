@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { parentsOf } from '@/lib/lineage'
-import { CONFIDENCE_LABEL, LINK_MEANING } from './confidence'
+import { CONFIDENCE_LABEL } from './confidence'
 import type { SlimLineage } from './slim'
 import styles from './TextTree.module.scss'
 
@@ -18,7 +18,6 @@ export default function TextTree({ lineage }: { lineage: SlimLineage }) {
         {lineage.nodes.length} strains and {lineage.edges.length} links.{' '}
         <Link href="/history/text">Read the full version with stories and sources</Link>
       </p>
-      <p>{LINK_MEANING}</p>
       {GROUPS.map(({ kind, title }) => {
         const nodes = lineage.nodes.filter((node) => node.kind === kind).sort((a, b) => a.name.localeCompare(b.name))
         return (

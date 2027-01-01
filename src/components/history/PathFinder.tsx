@@ -88,8 +88,8 @@ export default function PathFinder({ lineage, selectedId, onSelect, onShow }: Pr
       <div>
         <h2 id="related-title">How are these two related?</h2>
         <div className={styles.pickers}>
-          <StrainPicker label="First strain" nodes={lineage.nodes} value={a} onChange={change(setFirst)} />
-          <StrainPicker label="Second strain" nodes={lineage.nodes} value={b} onChange={change(setSecond)} />
+          <StrainPicker page="family" label="First strain" nodes={lineage.nodes} value={a} onChange={change(setFirst)} />
+          <StrainPicker page="family" label="Second strain" nodes={lineage.nodes} value={b} onChange={change(setSecond)} />
         </div>
         <div aria-live="polite">
           {a === b && <p className={styles.answer}>Choose two different strains.</p>}

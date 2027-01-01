@@ -1,7 +1,8 @@
 'use client'
 
 import { animate, AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import Link from 'next/link'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import SourceList from '@/components/SourceList'
 import type { TimelineEra, TimelineEvent } from '@/lib/eras'
 import { shortName } from '@/lib/genealogy'
@@ -10,13 +11,15 @@ import { terpeneColor } from '@/lib/terpeneColors'
 import Bloom, { bloomSrc } from './Bloom'
 import { boxAround, fit, flight, flightTime, type Size, type View } from './camera'
 import { CONFIDENCE_LABEL } from './confidence'
+import { EVENTS } from './Meaning'
+import { ERA_YEARS, KEY_EVENTS, REGION_EVENT } from './story'
 import styles from './Journey.module.scss'
 import map from './Map.module.scss'
 import MapTag, { tagSize } from './MapTag'
 import Route from './Route'
 import type { SlimLineage } from './slim'
 import { useSize } from './useSize'
-import { showSection, strainHref } from './useStrain'
+import { strainHref } from './strainHref'
 import { useStill } from './useStill'
 
 interface Props {
@@ -26,7 +29,8 @@ interface Props {
   points: MapPoint[]
   /** Map position of every event with a known place, by event id. */
   places: MapPoint[]
-  onSelect: (id: string) => void
+  /** The area of the event that is set in a region and not in a town. */
+  region: Box
   /** The page heading, laid over the first view of the map. */
   children: ReactNode
 }
@@ -42,7 +46,8 @@ interface Step {
 const WORLD: Box = { x: 68, y: 0, width: 845, height: 445 }
 const FIRST_SIZE: Size = { width: 1440, height: 900 }
 const WIDE = 768
-const RAIL = 84
+/** Kept free at the right edge for the era rail. */
+const RAIL = 76
 const NAME_SIZE = 14.5
 
 const cardEdge = (width: number) => Math.min(width * 0.44, 640)
@@ -53,9 +58,9 @@ type Scene = 'opening' | 'era' | 'event'
 function openFrame({ width, height }: Size, scene: Scene): Box {
   if (width < WIDE) return { x: 26, y: scene === 'opening' ? 20 : 48, width: width - 52, height: height - (scene === 'opening' ? 40 : 84) }
   if (scene === 'opening') return { x: width * 0.08, y: height * 0.31, width: width * 0.92, height: height * 0.73 }
-  if (scene === 'era') return { x: width * 0.34, y: height * 0.1, width: width * 0.62, height: height * 0.72 }
+  if (scene === 'era') return { x: width * 0.34, y: height * 0.1, width: width * 0.66 - RAIL - 30, height: height * 0.72 }
   const left = cardEdge(width)
-  return { x: left + 70, y: height * 0.27, width: width - left - 150, height: height * 0.73 - RAIL - 90 }
+  return { x: left + 70, y: height * 0.27, width: width - left - 140 - RAIL, height: height * 0.73 - 130 }
 }
 
 /** The date without its notes, short enough to set large: "1845 (some accounts say 1850s to 1860s)" becomes "1845". */
@@ -76,12 +81,11 @@ const FIRST_VIEW = fit(WORLD, openFrame(FIRST_SIZE, 'opening'), 10)
 const FIRST_TRANSFORM = `translate(${FIRST_VIEW.x} ${FIRST_VIEW.y}) scale(${FIRST_VIEW.k})`
 
 const pinStyle = ({ x, y }: { x: number; y: number }) => ({ '--x': `${x}px`, '--y': `${y}px` }) as CSSProperties
-const plainClick = (event: MouseEvent) => !event.metaKey && !event.ctrlKey && !event.shiftKey
 
 /** A step becomes current when its top passes this part of the window's height, a little under the middle. */
 const READING_LINE = 0.6
 
-export default function Journey({ eras, lineage, points, places, onSelect, children }: Props) {
+export default function Journey({ eras, lineage, points, places, region, children }: Props) {
   const [active, setActive] = useState(-1)
   const reduceMotion = useStill()
   const root = useRef<HTMLElement>(null)
@@ -97,18 +101,25 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
   const { scrollY } = useScroll()
   const lamp = useTransform(scrollY, [0, FIRST_SIZE.height * 0.75], [1, 0])
 
-  const steps = useMemo<Step[]>(
-    () => eras.flatMap((era, i) => [{ era, number: i + 1, event: null }, ...era.events.map((event) => ({ era, number: i + 1, event }))]),
+  /** Each era with the events told in full, and the others that wait behind its "more" control. */
+  const chapters = useMemo(
+    () => eras.map((era) => ({ era, told: era.events.filter(({ id }) => KEY_EVENTS.has(id)), more: era.events.filter(({ id }) => !KEY_EVENTS.has(id)) })),
     [eras],
+  )
+  // In the order of the page.
+  const steps = useMemo<Step[]>(
+    () => chapters.flatMap(({ era, told, more }, i) => [{ era, number: i + 1, event: null }, ...[...told, ...more].map((event) => ({ era, number: i + 1, event }))]),
+    [chapters],
   )
   // The last step above the reading line. Read from the page itself, so jumps by link or keyboard never miss one.
   useEffect(() => {
-    const marks = [...(root.current?.querySelectorAll('[data-step]') ?? [])]
+    const page = root.current
+    const marks = [...(page?.querySelectorAll('[data-step]') ?? [])]
     let frame = 0
     const read = () => {
       frame = 0
       const line = window.innerHeight * READING_LINE
-      setActive(marks.findLastIndex((mark) => mark.getBoundingClientRect().top <= line))
+      setActive(marks.findLastIndex((mark) => !mark.closest('details:not([open])') && mark.getBoundingClientRect().top <= line))
     }
     const follow = () => {
       frame ||= requestAnimationFrame(read)
@@ -116,10 +127,13 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
     follow()
     window.addEventListener('scroll', follow, { passive: true })
     window.addEventListener('resize', follow)
+    // Opening an era's other events moves the page without a scroll. This event does not bubble.
+    page?.addEventListener('toggle', follow, { capture: true })
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', follow)
       window.removeEventListener('resize', follow)
+      page?.removeEventListener('toggle', follow, { capture: true })
     }
   }, [steps])
 
@@ -131,7 +145,11 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
   /** The step that first names each strain: its parents' routes are drawn there. */
   const debut = useMemo(() => {
     const first = new Map<string, number>()
-    steps.forEach(({ event }, i) => event?.strainIds.forEach((id) => first.has(id) || first.set(id, i)))
+    const note = (told: boolean) =>
+      steps.forEach(({ event }, i) => event && KEY_EVENTS.has(event.id) === told && event.strainIds.forEach((id) => first.has(id) || first.set(id, i)))
+    // The events everyone sees come first, so no route is lost to one that is folded away.
+    note(true)
+    note(false)
     return first
   }, [steps])
   /** The first era each strain belongs to. Undated strains only show before the journey starts. */
@@ -164,7 +182,9 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
   const routes = crossings.filter(isLead)
 
   const eraPlaces = step && !event ? step.era.events.flatMap(({ id }) => placeOf.get(id) ?? []) : []
-  const focus = [...(place ? [place] : []), ...here, ...eraPlaces, ...routes.flatMap(({ from, to }) => [from, to])]
+  const inRegion = event?.id === REGION_EVENT.event
+  const regionEnds = inRegion ? [region, { x: region.x + region.width, y: region.y + region.height }] : []
+  const focus = [...regionEnds, ...(place ? [place] : []), ...here, ...eraPlaces, ...routes.flatMap(({ from, to }) => [from, to])]
   const open = openFrame(size, sceneName)
   // An era keeps its continent in view; an event goes closer.
   const closest = event ? size.height / (narrow ? 130 : 260) : fit(WORLD, open, 10).k * 1.8
@@ -189,9 +209,9 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
   // What grows on the map at an event: the strains it names, their parents a size smaller, and the name of the place.
   const behind = event ? [...new Set(routes.map(({ edge }) => edge.parent))].filter((id) => !event.strainIds.includes(id)) : []
   // A small map has room for about four.
-  const parentIds = narrow && here.length + behind.length > 4 ? [] : behind
+  const parentIds = size.width < 1088 && here.length + behind.length > 4 ? [] : behind
   const onScreen = ({ x, y }: MapPoint) => ({ x: x * target.k + target.x, y: y * target.k + target.y })
-  const sizes = narrow ? { main: 60, parent: 44 } : size.width < 1088 ? { main: 76, parent: 54 } : { main: here.length < 3 ? 132 : 104, parent: 72 }
+  const sizes = narrow ? { main: 60, parent: 44 } : size.width < 1088 ? { main: here.length > 3 ? 62 : 80, parent: 54 } : { main: here.length < 3 ? 132 : 104, parent: 72 }
   const plant = (id: string, main: boolean) => {
     const point = pointOf.get(id)
     if (!point) return []
@@ -201,8 +221,9 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
     return [{ id, lead, art, label, main, ...onScreen(point), width: Math.max(art, textWidth(label, NAME_SIZE) + (art ? 4 : 24)), height: art ? art + 20 : 27 }]
   }
   const plants = [...here.flatMap(({ id }) => plant(id, true)), ...parentIds.flatMap((id) => plant(id, false))]
-  const placeLines = event && place ? [placeName(event) ?? ''] : []
-  const sign = place && { ...tagSize(placeLines), ...onScreen(place) }
+  const placeLines = inRegion ? [REGION_EVENT.label] : event && place ? [placeName(event) ?? ''] : []
+  const signAt = inRegion ? { id: '', x: region.x + region.width / 2, y: region.y + region.height / 2 } : place
+  const sign = signAt && { ...tagSize(placeLines), ...onScreen(signAt) }
   const sprouts: Sprout[] = [
     ...plants.map(({ id, x, y, width, height }) => ({ id, x, y, width, height })),
     ...(sign ? [{ id: '', ...sign, below: true }] : []),
@@ -214,18 +235,50 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
   const grown = growSprouts(sprouts, {
     x: narrow ? 6 : cardEdge(size.width) + 24,
     y: dateRoom,
-    width: narrow ? size.width - 12 : size.width - cardEdge(size.width) - 40,
-    height: size.height - dateRoom - (narrow ? 12 : RAIL),
+    width: narrow ? size.width - 12 : size.width - cardEdge(size.width) - 24 - RAIL,
+    height: size.height - dateRoom - (narrow ? 20 : 84),
   })
   const toMap = ({ x, y }: { x: number; y: number }) => ({ x: (x - target.x) / target.k, y: (y - target.y) / target.k })
 
   const isHere = new Set(here.map(({ id }) => id))
-  const pick = (id: string) => (click: MouseEvent) => {
-    if (!plainClick(click)) return
-    click.preventDefault()
-    onSelect(id)
-    showSection('atlas')
+  /** How far the reader is through an era, from 0 to 1. Events that are folded away do not count. */
+  const doneOf = (i: number) => {
+    const { era, told } = chapters[i]!
+    const first = steps.findIndex((item) => item.era === era)
+    return Math.min(1, Math.max(0, (active - first + 1) / (told.length + 1)))
   }
+
+  const card = (item: TimelineEvent) => (
+    <li key={item.id} data-step>
+      <p className={styles.date}>{item.yearLabel}</p>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+      {item.place && <p className={styles.place}>{item.place.name}</p>}
+      {item.id === REGION_EVENT.event && <p className={styles.place}>The map shades the whole region, because we have no exact place.</p>}
+      {item.strainIds.length > 0 && (
+        <ul className={styles.strains} aria-label="Strains in this event">
+          {item.strainIds.map((id) => {
+            const node = nodeOf.get(id)
+            return (
+              <li key={id} data-bloom={node?.lead ? '' : undefined}>
+                <Link href={strainHref(id)} prefetch={false}>
+                  {node?.lead && <Bloom strain={node} width={128} />}
+                  <span>{nameOf(id)}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <details className={styles.sources}>
+        <summary>
+          {CONFIDENCE_LABEL[item.confidence]}, {item.sources.length} {item.sources.length === 1 ? 'source' : 'sources'}
+        </summary>
+        <p>{EVENTS[item.confidence]}</p>
+        <SourceList sources={item.sources} />
+      </details>
+    </li>
+  )
 
   return (
     <section ref={root} className={styles.journey} aria-label="Strain history by era">
@@ -236,6 +289,7 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
           <g ref={ground} transform={FIRST_TRANSFORM}>
             <use href="/history/land.svg#grid" className={styles.grid} />
             <use href="/history/land.svg#land" className={styles.land} />
+            <use href={`/history/land.svg#${REGION_EVENT.shape}`} className={styles.region} data-on={inRegion || undefined} />
           </g>
         </svg>
         <div className={styles.glow} />
@@ -334,74 +388,47 @@ export default function Journey({ eras, lineage, points, places, onSelect, child
         <p className={styles.key} data-on={routes.length > 0 || undefined}>
           Lines run from parent to offspring. Dashed: disputed.
         </p>
+        <ol className={styles.progress}>
+          {chapters.map(({ era }, i) => (
+            <li key={era.id}>
+              <i style={{ transform: `scaleX(${doneOf(i)})` }} />
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div className={styles.eras}>
-        {eras.map((era, i) => {
-          const count = lineage.nodes.filter(({ eras: own }) => own.includes(era.id)).length
-          return (
-            <section key={era.id} id={era.id} className={styles.era} aria-labelledby={`${era.id}-title`}>
-              <header className={styles.title} data-step>
-                <span aria-hidden="true">{i + 1}</span>
-                <h2 id={`${era.id}-title`}>{era.name}</h2>
-                <p>
-                  {era.events.length} events{count > 0 && <>, {count} {count === 1 ? 'strain' : 'strains'} named in them or dated to these years</>}.
-                </p>
-              </header>
-              <ol className={styles.events}>
-                {era.events.map((item) => {
-                  return (
-                    <li key={item.id} data-step>
-                      <p className={styles.date}>{item.yearLabel}</p>
-                      <h3>{item.title}</h3>
-                      <p>{item.text}</p>
-                      {item.place && <p className={styles.place}>{item.place.name}</p>}
-                      {item.strainIds.length > 0 && (
-                        <ul className={styles.strains} aria-label="Strains in this event">
-                          {item.strainIds.map((id) => {
-                            const node = nodeOf.get(id)
-                            return (
-                              <li key={id} data-bloom={node?.lead ? '' : undefined}>
-                                <a href={strainHref(id)} onClick={pick(id)}>
-                                  {node?.lead && <Bloom strain={node} width={128} />}
-                                  <span>{nameOf(id)}</span>
-                                </a>
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      )}
-                      <details className={styles.sources}>
-                        <summary>
-                          {CONFIDENCE_LABEL[item.confidence]}, {item.sources.length} {item.sources.length === 1 ? 'source' : 'sources'}
-                        </summary>
-                        <SourceList sources={item.sources} />
-                      </details>
-                    </li>
-                  )
-                })}
-              </ol>
-            </section>
-          )
-        })}
+        {chapters.map(({ era, told, more }, i) => (
+          <section key={era.id} id={era.id} className={styles.era} aria-labelledby={`${era.id}-title`}>
+            <header className={styles.title} data-step>
+              <span aria-hidden="true">{i + 1}</span>
+              <h2 id={`${era.id}-title`}>{era.name}</h2>
+              {ERA_YEARS[era.id] && <p>{ERA_YEARS[era.id]}</p>}
+            </header>
+            <ol className={styles.events}>{told.map((item) => card(item))}</ol>
+            {more.length > 0 && (
+              <details className={styles.more}>
+                <summary>
+                  <strong>{more.length} more from this era</strong>
+                  <span>{more.map(({ title }) => title).join('. ')}.</span>
+                </summary>
+                <ol className={styles.events}>{more.map((item) => card(item))}</ol>
+              </details>
+            )}
+          </section>
+        ))}
       </div>
 
       <nav className={styles.rail} aria-label="Eras">
         <ol>
-          {eras.map((era, i) => {
-            const first = steps.findIndex((item) => item.era === era)
-            const done = Math.min(1, Math.max(0, (active - first + 1) / (era.events.length + 1)))
-            const current = step?.era === era
-            return (
-              <li key={era.id} data-active={current || undefined} data-done={done === 1 || undefined}>
-                <a href={`#${era.id}`} aria-current={current ? 'step' : undefined}>
-                  {current && <i style={{ transform: `scaleX(${done})` }} />}
-                  <b>{i + 1}</b>
-                  <span>{era.name}</span>
-                </a>
-              </li>
-            )
-          })}
+          {chapters.map(({ era }, i) => (
+            <li key={era.id} data-done={doneOf(i) === 1 || undefined}>
+              <a href={`#${era.id}`} aria-current={step?.era === era ? 'step' : undefined}>
+                <b>{i + 1}</b>
+                <span>{era.name}</span>
+              </a>
+            </li>
+          ))}
         </ol>
       </nav>
     </section>

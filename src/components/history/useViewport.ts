@@ -1,16 +1,19 @@
 import { animate } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
-import { flight, flightTime, zoomAt, type Size, type View } from './camera'
+import type { Box } from '@/lib/spread'
+import { fit, flight, flightTime, zoomAt, type Size, type View } from './camera'
 import { useSize } from './useSize'
 import { useStill } from './useStill'
 
 interface Options {
-  /** Size of the drawing at zoom 1. */
-  content: Size
+  /** The part of the drawing that is worth showing, at zoom 1. */
+  content: Box
   maxK: number
   /** Size assumed on the server and until the element has been measured. */
   assumed: Size
   home: (size: Size) => View
+  /** The part of the element nothing lies over. The drawing keeps to it. Default: all of it. */
+  open?: (size: Size) => Box
 }
 
 const DRAG_START = 5
@@ -18,7 +21,7 @@ const PAN_STEP = 80
 const EMPTY_EDGE = 60
 
 /** Pan and zoom by mouse, touch, trackpad and keyboard, for a drawing inside a fixed box. */
-export function useViewport({ content, maxK, assumed, home }: Options) {
+export function useViewport({ content, maxK, assumed, home, open = whole }: Options) {
   const box = useRef<HTMLDivElement>(null)
   const measured = useSize(box)
   const size = measured ?? assumed
@@ -37,18 +40,26 @@ export function useViewport({ content, maxK, assumed, home }: Options) {
   })
   useEffect(() => () => running.current?.stop(), [])
 
-  const minK = Math.min(size.width / content.width, size.height / content.height) * 0.96
+  const free = open(size)
+  const minK = Math.min(free.width / content.width, free.height / content.height) * 0.96
 
   /** Keeps the drawing from being lost outside the box. */
   const hold = useCallback(
     (next: View): View => {
       const k = Math.min(maxK, Math.max(minK, next.k))
       const at = k === next.k ? next : zoomAt(next, k / next.k, size.width / 2, size.height / 2)
-      const axis = (offset: number, room: number, length: number) =>
-        length <= room ? Math.min(room - length, Math.max(0, offset)) : Math.min(EMPTY_EDGE, Math.max(room - length - EMPTY_EDGE, offset))
-      return { k, x: axis(at.x, size.width, content.width * k), y: axis(at.y, size.height, content.height * k) }
+      const axis = (offset: number, start: number, room: number, origin: number, length: number) => {
+        const edge = offset + origin * k - start
+        const kept = length <= room ? Math.min(room - length, Math.max(0, edge)) : Math.min(EMPTY_EDGE, Math.max(room - length - EMPTY_EDGE, edge))
+        return kept + start - origin * k
+      }
+      return {
+        k,
+        x: axis(at.x, free.x, free.width, content.x, content.width * k),
+        y: axis(at.y, free.y, free.height, content.y, content.height * k),
+      }
     },
-    [content.height, content.width, maxK, minK, size.height, size.width],
+    [content.height, content.width, content.x, content.y, maxK, minK, free.height, free.width, free.x, free.y, size.height, size.width],
   )
 
   const set = useCallback(
@@ -114,6 +125,8 @@ export function useViewport({ content, maxK, assumed, home }: Options) {
     pointers.current.delete(event.pointerId)
   }
 
+  const showAll = () => flyTo(fit(content, free, minK))
+
   const handlers = {
     onPointerDown: (event: PointerEvent) => {
       if (event.button !== 0) return
@@ -159,7 +172,7 @@ export function useViewport({ content, maxK, assumed, home }: Options) {
       if (pan) set({ ...live.current, x: live.current.x + pan[0], y: live.current.y + pan[1] })
       else if (event.key === '+' || event.key === '=') zoomBy(1.5)
       else if (event.key === '-') zoomBy(1 / 1.5)
-      else if (event.key === '0') flyTo({ k: minK, x: 0, y: 0 })
+      else if (event.key === '0') showAll()
       else return
       event.preventDefault()
     },
@@ -173,14 +186,12 @@ export function useViewport({ content, maxK, assumed, home }: Options) {
     minK,
     flyTo,
     zoomBy,
-    showAll: () => flyTo(centred(content, size, minK)),
+    showAll,
     touchAction: engaged ? 'none' : 'pan-y',
     handlers,
   }
 }
 
-const centred = (content: Size, size: Size, k: number): View => ({
-  k,
-  x: (size.width - content.width * k) / 2,
-  y: (size.height - content.height * k) / 2,
-})
+function whole({ width, height }: Size): Box {
+  return { x: 0, y: 0, width, height }
+}

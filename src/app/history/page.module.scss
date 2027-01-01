@@ -1,0 +1,86 @@
+@use '../../styles/tokens' as *;
+
+/* The story ends in the light. */
+.on {
+  @include stage(50%, 30%, 90% 90%);
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 6rem var(--gutter) 4rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+    text-align: center;
+  }
+}
+
+.blooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  width: 100%;
+  max-width: 84rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  a {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: center;
+    color: $leaf;
+    font-weight: 650;
+    font-size: 1.1rem;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+
+    > span {
+      width: 100%;
+    }
+
+    img {
+      transition: transform 0.5s $ease;
+    }
+
+    &:hover {
+      text-decoration: underline;
+
+      img {
+        transform: scale(1.12) rotate(-8deg);
+      }
+    }
+  }
+}
+
+.fine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2.5rem;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: $leaf;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blooms img {
+    transform: none !important;
+  }
+}

@@ -23,6 +23,8 @@
     display: block;
     width: 100%;
     height: 100%;
+    /* Zoomed in, the land runs out softly under the buttons above it. */
+    mask-image: linear-gradient(transparent, #000 1.5rem);
   }
 }
 
@@ -93,51 +95,27 @@
 
 .list {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
+  inset: 0.5rem 0.5rem auto;
   z-index: 3;
+  max-height: min(32rem, 76svh);
   display: flex;
   flex-direction: column;
-  width: min(20rem, calc(100% - 2rem));
-  max-height: calc(100% - 6rem);
-  border-radius: 1.5rem;
+  border-radius: 1.75rem;
   background: $trichome;
   box-shadow: 0 1.5rem 3rem rgba($leaf, 0.35);
 
-  ul {
-    margin: 0;
-    padding: 0 0.5rem 0.5rem;
-    overflow-y: auto;
-    list-style: none;
-  }
-
   button {
     min-height: 2.75rem;
-    padding: 0.45rem 0.6rem;
     border: 0;
-    border-radius: 0.9rem;
     background: transparent;
     font-weight: 600;
-    text-align: left;
     cursor: pointer;
-
-    &:hover,
-    &[aria-current] {
-      background: $mist;
-    }
   }
 
-  li button {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 0.75rem;
-    width: 100%;
-  }
-
-  small {
-    font-weight: 400;
+  @include from($bp-md) {
+    inset: 0.75rem auto auto var(--gutter);
+    width: 22rem;
+    max-height: calc(100% - 1.5rem);
   }
 }
 
@@ -146,13 +124,93 @@
   align-items: start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0.5rem 0.25rem 1.1rem;
+  padding: 1rem 0.75rem 0.5rem 1.4rem;
 
-  h3 {
-    margin: 0.4rem 0 0;
+  h2 {
+    margin: 0.3rem 0 0;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
   }
 
   button {
-    text-decoration: underline;
+    flex: none;
+    padding: 0 1.1rem;
+    border-radius: 99rem;
+    background: $mist;
+  }
+}
+
+.towns {
+  padding: 0.5rem 1.1rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  h3 {
+    margin: 0.75rem 0.3rem 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.75rem 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* No bloom, no empty circle: the name takes a row of its own. */
+  li:not([data-bloom]) {
+    grid-column: 1 / -1;
+  }
+
+  li:not([data-bloom]) button {
+    padding: 0 1rem;
+    border-radius: 99rem;
+    background: $mist;
+  }
+
+  li[data-bloom] {
+    animation: bloom 0.5s calc(min(var(--i), 14) * 35ms) $ease backwards;
+  }
+
+  li[data-bloom] button {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    align-content: start;
+    width: 100%;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+
+    > span:first-child {
+      width: min(100%, 5rem);
+    }
+  }
+
+  button:hover,
+  button[aria-current] {
+    background: $mist;
+  }
+
+  li:not([data-bloom]) button:hover,
+  li:not([data-bloom]) button[aria-current] {
+    background: $limegreen;
+  }
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .towns li {
+    animation: none !important;
   }
 }

@@ -23,6 +23,17 @@ export const descendantDistances = (lineage: Tree, id: string) => distances(line
 /** Name without a bracketed expansion, for tight spaces: "GSC (Girl Scout Cookies)" becomes "GSC". */
 export const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '')
 
+/** The data marks names that stand for a whole country as "(unspecified)", which is a note for editors, not a name. */
+export const plainName = (name: string) => name.replace('(unspecified)', 'landrace (type not recorded)')
+
+/** The opening of a story, whole sentences up to about `length` letters, and what is left. */
+export function splitStory(story: string, length = 150): [string, string] {
+  const sentences = story.split(/(?<=[.!?]['"\u2019\u201d]?)\s+(?=[A-Z'"\u2018\u201c])/)
+  let end = 1
+  while (end < sentences.length && sentences.slice(0, end + 1).join(' ').length <= length) end++
+  return [sentences.slice(0, end).join(' '), sentences.slice(end).join(' ')]
+}
+
 /* ---------- How are two strains related? ---------- */
 
 export interface Kinship {

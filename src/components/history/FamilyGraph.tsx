@@ -6,7 +6,7 @@ import type { SlimLineage } from './slim'
 import { bloomSrc } from './Bloom'
 import { boxAround, fit, type Size, type View } from './camera'
 import styles from './FamilyGraph.module.scss'
-import { strainHref } from './useStrain'
+import { strainHref } from './strainHref'
 import { useViewport } from './useViewport'
 import ZoomButtons from './ZoomButtons'
 
@@ -60,7 +60,7 @@ export default function FamilyGraph({ lineage, layout, selectedId, onSelect, pat
   }
   const wanted = path ? onPath : [selectedId, ...up.keys(), ...down.keys()]
   const { box, size, view, flyTo, zoomBy, showAll, touchAction, handlers } = useViewport({
-    content,
+    content: { x: 0, y: 0, ...content },
     maxK: 2.5,
     assumed: ASSUMED,
     home: (current) => frame(wanted, selectedId, current),

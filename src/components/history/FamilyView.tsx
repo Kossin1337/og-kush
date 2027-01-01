@@ -2,21 +2,24 @@
 
 import { LayoutGroup, motion } from 'framer-motion'
 import Link from 'next/link'
-import { useRef, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import SourceList from '@/components/SourceList'
 import { ancestorDistances, descendantDistances, shortName } from '@/lib/genealogy'
 import { childrenOf, parentsOf, type Relative, type TreeEdge } from '@/lib/lineage'
 import Bloom from './Bloom'
-import { CONFIDENCE_LABEL, LINK_MEANING } from './confidence'
+import { CONFIDENCE_LABEL } from './confidence'
 import styles from './FamilyView.module.scss'
 import type { SlimLineage, SlimNode, StrainDetail } from './slim'
-import { showSection, strainHref } from './useStrain'
+import { strainHref } from './strainHref'
+import { plainClick, showSection } from './useStrain'
 import { useStill } from './useStill'
 
 interface Props {
   lineage: SlimLineage
   selected: SlimNode
   detail: StrainDetail | 'loading' | 'failed'
+  /** Ids of the strains walked through to get here, oldest first. */
+  trail: string[]
   onSelect: (id: string) => void
 }
 
@@ -25,7 +28,7 @@ type SlimRelative = Relative<SlimNode, TreeEdge>
 const MOVE = { type: 'spring', bounce: 0.16, duration: 0.85 } as const
 
 /** One strain, large, between its parents and its offspring. Picking a relative flies its bloom to the middle. */
-export default function FamilyView({ lineage, selected, detail, onSelect }: Props) {
+export default function FamilyView({ lineage, selected, detail, trail, onSelect }: Props) {
   const still = useStill()
   const view = useRef<HTMLDivElement>(null)
   const parents = parentsOf(lineage, selected.id)
@@ -40,20 +43,37 @@ export default function FamilyView({ lineage, selected, detail, onSelect }: Prop
     if (view.current && view.current.getBoundingClientRect().top < -80) showSection('family-view')
   }
 
+  const came = trail.at(-1)
+  const steps = trail.flatMap((id) => lineage.nodes.find((node) => node.id === id) ?? [])
+  const [copied, setCopied] = useState<string | null>(null)
+  const share = async () => {
+    const url = window.location.origin + strainHref(selected.id, 'family')
+    try {
+      if (navigator.share) return await navigator.share({ title: `${name} family tree`, url })
+      await navigator.clipboard.writeText(url)
+      setCopied(selected.id)
+    } catch {
+      // The visitor closed the share sheet, or the browser does not allow copying. The address bar has the same link.
+    }
+  }
+
   const list = (items: SlimRelative[], className?: string) => (
     <ul className={className} style={{ '--count': items.length } as CSSProperties}>
-      {items.map(({ node, edge }) => (
-        <li key={node.id}>
+      {items.map(({ node, edge }, i) => (
+        <li key={node.id} data-new={node.id === came ? undefined : ''}>
           <a
             href={strainHref(node.id, 'family')}
             onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey) return
+              if (!plainClick(event)) return
               event.preventDefault()
               pick(node.id)
             }}
           >
             <motion.span className={styles.bloom} layoutId={still ? undefined : `family-${node.id}`} transition={MOVE}>
-              <Bloom strain={node} />
+              {/* A new key for each family, so its blooms open again; the one the visitor came from flies instead. */}
+              <span key={selected.id} className={styles.open} style={{ '--i': i } as CSSProperties}>
+                <Bloom strain={node} />
+              </span>
             </motion.span>
             <strong>{shortName(node.name)}</strong>
             <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
@@ -66,6 +86,28 @@ export default function FamilyView({ lineage, selected, detail, onSelect }: Prop
   return (
     <LayoutGroup id="family">
       <div className={styles.view} id="family-view" ref={view}>
+        <nav className={styles.trail} aria-label="Strains you came through">
+          {steps.length > 0 && (
+            <ol>
+              {steps.map((node) => (
+                <li key={node.id}>
+                  <a
+                    href={strainHref(node.id, 'family')}
+                    onClick={(event) => {
+                      if (!plainClick(event)) return
+                      event.preventDefault()
+                      pick(node.id)
+                    }}
+                  >
+                    <Bloom strain={node} width={64} />
+                    {shortName(node.name)}
+                  </a>
+                </li>
+              ))}
+              <li aria-current="true">{name}</li>
+            </ol>
+          )}
+        </nav>
         <div className={styles.parents} data-many={parents.length > 3 || undefined}>
           {parents.length > 0 ? (
             <>
@@ -103,6 +145,9 @@ export default function FamilyView({ lineage, selected, detail, onSelect }: Prop
               <b data-tone="down">{descendants}</b> {descendants === 1 ? 'descendant' : 'descendants'}
             </p>
             {selected.lead && <Link href={`/strains/${selected.id}`}>Its terpenes</Link>}
+            <button type="button" onClick={share}>
+              <span aria-live="polite">{copied === selected.id ? 'Link copied' : 'Share this family'}</span>
+            </button>
           </div>
           <p className={styles.name} aria-live="polite" style={{ '--letters': Math.max(8, name.length) } as CSSProperties}>
             {name}
@@ -120,7 +165,6 @@ export default function FamilyView({ lineage, selected, detail, onSelect }: Prop
           )}
         </div>
 
-        {parents.length + children.length > 0 && <p className={styles.meaning}>{LINK_MEANING}</p>}
         {parents.length + children.length > 0 && (
           <details className={styles.sources}>
             <summary>Sources for each link</summary>

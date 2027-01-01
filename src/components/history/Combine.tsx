@@ -9,7 +9,7 @@ import { BASIS_LABEL } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import Bloom from './Bloom'
 import styles from './Combine.module.scss'
-import { CONFIDENCE_LABEL, LINK_MEANING } from './confidence'
+import { CONFIDENCE_LABEL } from './confidence'
 import type { SlimLineage, SlimNode, SlimProfile } from './slim'
 import { useStill } from './useStill'
 
@@ -139,7 +139,7 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
             ? `No amounts are shown, because there are no lab measurements for ${unmeasured.join(', ')}. The blooms are drawn from what sources do say.`
             : 'Each percentage is a share of all terpenes measured in that strain.'}
           {mixedBasis && unmeasured.length === 0 && ' These strains were measured in different ways, so compare them with care.'}
-          {parents.length > 2 && ` Sources between them name ${parents.length} parents.`} {LINK_MEANING}
+          {parents.length > 2 && ` Sources between them name ${parents.length} parents.`}
         </p>
       </div>
     </section>

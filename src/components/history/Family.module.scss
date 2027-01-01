@@ -1,0 +1,144 @@
+@use '../../styles/tokens' as *;
+
+.family {
+  padding-bottom: 5rem;
+  background: radial-gradient(70rem 60rem at 50% 62rem, #0f5a2c, transparent) $leaf;
+  color: $mist;
+  overflow: hidden;
+
+  h2,
+  h3 {
+    color: $trichome;
+  }
+
+  :focus-visible {
+    outline-color: $limegreen;
+  }
+}
+
+/* Lit like every page top; the light runs out towards the tree. */
+.top {
+  position: relative;
+  padding: 6.25rem 0 6.5rem;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    @include stage(50%, 0%, 120% 130%);
+    mask-image: linear-gradient(#000 calc(100% - 6rem), transparent);
+  }
+
+  color: $leaf;
+
+  :focus-visible {
+    outline-color: $leaf;
+  }
+
+  > nav {
+    padding: 0 var(--gutter) 1.5rem;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding: 0 var(--gutter);
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 5.7vw, 6.4rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  p {
+    max-width: 60ch;
+    margin: 1.25rem 0 0;
+    font-size: 1.15rem;
+  }
+
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+}
+
+.meaning {
+  padding: 3rem var(--gutter) 0;
+}
+
+.tree {
+  display: none;
+  padding-top: 6rem;
+
+  h2 {
+    margin: 0;
+    padding: 0 var(--gutter);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  @include from($bp-md) {
+    display: block;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  [data-line]::before {
+    content: '';
+    width: 2.25rem;
+    border-top: 2px solid $mist;
+  }
+
+  [data-line='documented']::before {
+    border-top-width: 5px;
+  }
+
+  [data-line='disputed']::before {
+    border-top-style: dashed;
+  }
+
+  [data-mark]::before {
+    content: '';
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid $mist;
+    border-radius: 50%;
+    background: $mist;
+  }
+
+  [data-mark='ancestor']::before {
+    border-color: $limegreen;
+    background: $limegreen;
+  }
+
+  [data-mark='descendant']::before {
+    border-color: #ff8a4f;
+    background: #ff8a4f;
+  }
+
+  [data-mark='landrace']::before {
+    border-radius: 0;
+    transform: scale(0.8) rotate(45deg);
+  }
+
+  [data-mark='hollow']::before {
+    background: transparent;
+  }
+}

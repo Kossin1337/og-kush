@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { CONFIDENCE_LABEL, LINK_MEANING } from '@/components/history/confidence'
+import HistoryNav from '@/components/history/HistoryNav'
 import SourceList from '@/components/SourceList'
 import { lineage } from '@/lib/data'
 import { childrenOf, parentsOf, type Relative } from '@/lib/lineage'
@@ -39,10 +39,10 @@ export default function HistoryTextPage() {
   return (
     <>
       <header className={styles.intro}>
+        <HistoryNav current="/history/text" />
         <h1>Strain history as text</h1>
         <p>
-          All {lineage.nodes.length} strains and {lineage.edges.length} links, with their sources.{' '}
-          <Link href="/history">Back to the map and family tree</Link>
+          All {lineage.nodes.length} strains and {lineage.edges.length} links, with their sources.
         </p>
         <p>{LINK_MEANING}</p>
       </header>
