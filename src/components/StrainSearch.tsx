@@ -7,7 +7,7 @@ import { searchStrains, type SearchableStrain } from '@/lib/search'
 import { tellingWords } from '@/lib/stopWords'
 import { searchSite } from '@/lib/siteSearch'
 import { terpeneField } from './strains/field'
-import { useSearchIndex } from './search/useSearchIndex'
+import { fetchIndex, useSearchIndex } from './search/useSearchIndex'
 import styles from './StrainSearch.module.scss'
 
 /** The field in the hero. Strains come with the page and answer at once; terpenes, guides and papers follow from the site's index. */
@@ -19,24 +19,46 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
   const asked = query.trim()
   const named = asked ? searchStrains(strains, asked) : []
   const hits = asked && entries ? searchSite(entries, asked) : []
-  const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page') && !(close && named.length > 0)).slice(0, 3)
+  const others = hits.filter(({ kind, close }) => (kind === 'Terpene' || kind === 'Page' || (kind === 'History' && named.length === 0)) && !(close && named.length > 0)).slice(0, 3)
   const papers = hits.filter(({ kind, close }) => kind === 'Paper' && !close).length
   const matches = named.slice(0, others.length + Math.sign(papers) > 1 ? 3 : 4)
   const about = tellingWords(asked.toLowerCase().replace(/[?!.,]+/g, ' ').split(/\s+/).filter(Boolean)).join(' ')
+  // A question is answered by a page before the strains it names.
+  const pageFirst = hits[0]?.kind === 'Page'
   const papersHref = `/research?q=${encodeURIComponent(asked)}`
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     // Read the field itself: on a slow phone it can be filled in before React is listening.
     const typed = String(new FormData(event.currentTarget).get('q') ?? '').trim()
     const strain = typed ? searchStrains(strains, typed)[0] : undefined
-    const found = typed && entries ? searchSite(entries, typed) : []
+    // Pressed before the index has arrived: wait for it, a guess could lead to the wrong page.
+    const index = entries ?? (typed ? await fetchIndex().catch(() => null) : null)
+    const found = typed && index ? searchSite(index, typed) : []
     const paper = found[0]?.kind === 'Paper'
     // Someone who types "limonene" wants the terpene, and someone who types "sleep" wants the studies.
     if (paper && !strain) return router.push(`/research?q=${encodeURIComponent(typed)}`)
     const top = found[0] && !found[0].close && !paper ? found[0].href : undefined
     router.push(top ?? (strain ? `/strains/${strain.id}` : (found[0]?.href ?? `/strains?q=${encodeURIComponent(typed)}`)))
   }
+
+  const strainRows = matches.map(({ id, name }) => (
+    <li key={id}>
+      <Link href={`/strains/${id}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small, already compressed */}
+        <img src={`/blooms/${id}.webp`} alt="" width={44} height={44} />
+        {name}
+      </Link>
+    </li>
+  ))
+  const otherRows = others.map(({ kind, title, href }) => (
+    <li key={href}>
+      <Link href={href}>
+        <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />
+        {title}
+      </Link>
+    </li>
+  ))
 
   return (
     <form className={styles.form} action="/strains" onSubmit={onSubmit} role="search">
@@ -62,23 +84,7 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
         )}
         {matches.length + others.length + papers > 0 && (
           <ul className={styles.matches}>
-            {matches.map(({ id, name }) => (
-              <li key={id}>
-                <Link href={`/strains/${id}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- small, already compressed */}
-                  <img src={`/blooms/${id}.webp`} alt="" width={44} height={44} />
-                  {name}
-                </Link>
-              </li>
-            ))}
-            {others.map(({ kind, title, href }) => (
-              <li key={href}>
-                <Link href={href}>
-                  <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />
-                  {title}
-                </Link>
-              </li>
-            ))}
+            {pageFirst ? [otherRows, strainRows] : [strainRows, otherRows]}
             {papers > 0 && (
               <li>
                 <Link href={papersHref}>

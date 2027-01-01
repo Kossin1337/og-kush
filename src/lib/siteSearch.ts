@@ -1,4 +1,5 @@
 import { mentions, normaliseText } from './paperFilters'
+import { understand } from './questions'
 import { normalise, soundsLike } from './search'
 import { tellingWords } from './stopWords'
 
@@ -78,22 +79,23 @@ function matching(entries: SearchEntry[], words: string[]): Scored[] {
 }
 
 /**
- * Every word must appear; title matches beat the rest, and among them names that start with the query. When that finds
- * nothing, it listens to the question ("does weed help sleep"), then forgives spelling, then settles for one of the words.
+ * A whole title comes first, then what the question is about ("where does OG Kush come from"), then every entry that has
+ * all the words. Only when none of that finds anything it forgives spelling, and then settles for one of the words.
  */
 export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   const words = normaliseText(query).split(' ').filter(Boolean)
   if (words.length === 0) return []
   const telling = tellingWords(words)
+  const meant = understand(entries, query)
   let scored = matching(entries, words)
   if (scored.length === 0 && telling.length < words.length) scored = matching(entries, telling)
-  if (scored.length === 0) {
+  if (scored.length === 0 && meant.length === 0) {
     const asked = telling.join(' ')
     scored = entries
       .filter((entry) => [...names(entry), ...(entry.kind === 'Terpene' ? split(entry.keywords) : [])].some((part) => soundsLike(asked, part)))
       .map((entry) => ({ hit: { ...entry, knownAs: undefined, close: true as const }, score: 9 }))
   }
-  if (scored.length === 0 && telling.length > 1) {
+  if (scored.length === 0 && meant.length === 0 && telling.length > 1) {
     const best = new Map<string, Scored>()
     telling.filter((word) => word.length > 2).forEach((word, index) =>
       matching(entries, [word]).forEach(({ hit, score }) => {
@@ -103,7 +105,7 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
     )
     scored = [...best.values()]
   }
-  return scored
+  const sorted = scored
     .sort(
       (a, b) =>
         a.score - b.score ||
@@ -111,6 +113,11 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
         a.hit.title.localeCompare(b.hit.title),
     )
     .map(({ hit }) => hit)
+  // "Haze" is Haze before it is anything else.
+  const whole = sorted.filter(({ title }) => normalise(title) === normalise(query))
+  // The word-by-word match also knows which nickname it was.
+  const all = [...whole, ...meant.map((hit) => sorted.find(({ href }) => href === hit.href) ?? hit), ...sorted]
+  return all.filter(({ href }, index) => all.findIndex((hit) => hit.href === href) === index)
 }
 
 /** The same results by kind: the kind with the best match first, each with its best few and the full count. */

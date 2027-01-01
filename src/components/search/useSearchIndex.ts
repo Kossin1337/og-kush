@@ -4,7 +4,7 @@ import type { SearchEntry } from '@/lib/siteSearch'
 let request: Promise<SearchEntry[]> | null = null
 
 /** One download for the whole visit, however many search fields ask for it. A failed one is tried again next time. */
-const fetchIndex = () =>
+export const fetchIndex = () =>
   (request ??= fetch('/search-index.json')
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status))

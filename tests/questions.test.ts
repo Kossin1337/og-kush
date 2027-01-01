@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest'
+import { GET } from '@/app/search-index.json/route'
+import { topicsAsked } from '@/lib/questions'
+import { searchStrains } from '@/lib/search'
+import { searchSite, type SearchEntry } from '@/lib/siteSearch'
+import { strains } from '@/lib/data'
+import { TOPIC_PAGES } from '@/lib/topicPages'
+
+const entries = (await GET().json()) as SearchEntry[]
+const first = (query: string) => searchSite(entries, query)[0]?.href
+
+describe('questions', () => {
+  it.each([
+    // Strains, also inside a sentence
+    ['where does OG Kush come from', '/strains/og-kush'],
+    ['what is in OG Kush and where does it come from', '/strains/og-kush'],
+    ['og kush parents', '/history/family?strain=og-kush'],
+    ['what is Sour Diesel crossed with?', '/history/family?strain=sour-diesel'],
+    ['is blue dream indica or sativa', '/strains/blue-dream'],
+    ['blue dream vs sour diesel', '/compare?a=blue-dream&b=sour-diesel'],
+    ['compare two strains: Gelato, Jack Herer', '/compare?a=gelato&b=jack-herer'],
+    ['og kush', '/strains/og-kush'],
+    ['sour d', '/strains/sour-diesel'],
+    // Medical questions
+    ['does weed help sleep', '/research/about/sleep'],
+    ['can I drive after smoking', '/research/about/driving'],
+    ['can I mix weed with antidepressants', '/research/about/other-medicines'],
+    ['is weed safe in pregnancy', '/research/about/pregnancy'],
+    ['does weed cause psychosis', '/research/about/psychosis'],
+    ['is weed addictive', '/research/about/dependence'],
+    ['does weed cause cancer', '/research/about/cancer'],
+    ['weed for period pain', '/research/about/pain'],
+    ['Will OG Kush help my anxiety?', '/research/about/anxiety'],
+    // Guides and terpenes
+    ['what is a terpene', '/learn/what-are-terpenes'],
+    ['indica or sativa', '/learn/indica-versus-sativa'],
+    ['is weed safe', '/learn/safety-signals'],
+    ['what does myrcene smell like', '/terpenes/myrcene'],
+    ['limonene', '/terpenes/limonene'],
+  ])('%s', (query, href) => {
+    expect(first(query)).toBe(href)
+  })
+
+  it('offers the strain and its origin when asked where it is from', () => {
+    const found = searchSite(entries, 'where does OG Kush come from').slice(0, 2)
+    expect(found.map(({ href }) => href)).toEqual(['/strains/og-kush', '/history/map?strain=og-kush'])
+  })
+  it('finds nothing rather than something unrelated', () => {
+    expect(searchSite(entries, 'qwertz')).toEqual([])
+  })
+  it('finds every strain by its own name, and every topic page by its name', () => {
+    for (const { id, name } of strains) expect(searchStrains(strains, name)[0]?.id, name).toBe(id)
+    for (const { slug, name } of TOPIC_PAGES) expect(topicsAsked(`weed and ${name}`), name).toContain(slug)
+  })
+  it('does not take ordinary words for a topic', () => {
+    for (const query of ['og kush', 'citrus', 'best tasting strain', 'caryophyllene oxide']) expect(topicsAsked(query), query).toEqual([])
+  })
+})

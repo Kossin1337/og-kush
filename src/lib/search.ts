@@ -10,6 +10,15 @@ export const normalise = (text: string) =>
     .normalize('NFD')
     .replace(/[^a-z0-9]+/g, '')
 
+/** Lower case, without accents, with one space between words. */
+const spaced = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+
 const words = (text: string) => text.split(/[\s/()-]+/).map(normalise).filter(Boolean)
 
 /** Counts letters to change, add, drop or swap with a neighbour to turn one word into the other. */
@@ -48,6 +57,14 @@ export function searchStrains<T extends SearchableStrain>(strains: T[], query: s
   const rank = (strain: T) => (normalise(strain.name).startsWith(needle) ? 0 : 1)
   const labelled = (test: (label: string) => boolean) => strains.filter(({ name, aliases }) => [name, ...aliases].some(test))
   const exact = labelled((label) => normalise(label).includes(needle))
+  // In a question such as "og kush parents" the name is only a part of what was typed.
+  const padded = ` ${spaced(query)} `
+  const inside = (label: string) => spaced(label).length > 2 && padded.includes(` ${spaced(label)} `)
+  const named = exact.length > 0 ? exact : labelled(inside)
+  if (exact.length === 0 && named.length > 0) {
+    const longest = (strain: T) => Math.max(...[strain.name, ...strain.aliases].filter(inside).map((label) => label.length))
+    return named.sort((a, b) => longest(b) - longest(a))
+  }
   return (exact.length > 0 ? exact : labelled((label) => soundsLike(query, label)))
     .sort((a, b) => rank(a) - rank(b) || a.name.length - b.name.length || a.name.localeCompare(b.name))
 }

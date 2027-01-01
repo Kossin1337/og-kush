@@ -1,8 +1,8 @@
 /** Words of a question that say nothing about what is being looked for on a site about cannabis. */
 const EMPTY = new Set(
   (
-    'a an and are about as at be best better by can could do does did for from get good bad give has have help helps helping how i if in into is it its ' +
-    'make makes me my of on or should some than that the their there this to too use used using was what when which who why will with work works would you your ' +
+    'a after an and are about as at be because before best better by can cause causes come comes could do does did during for from get good bad give has have help helps helping how i if in into is it its ' +
+    'make makes me mean mix mixing my of on or should some take taking tell than that the their there this to too use used using versus vs was what when where which while who why will with work works would you your ' +
     'oil oils weed cannabis marijuana ganja pot strain strains people study studies research effect effects'
   ).split(' '),
 )
