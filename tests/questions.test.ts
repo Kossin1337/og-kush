@@ -63,6 +63,10 @@ describe('questions', () => {
     for (const { id, name } of strains) expect(searchStrains(strains, name)[0]?.id, name).toBe(id)
     for (const { slug, name } of TOPIC_PAGES) expect(topicsAsked(`weed and ${name}`), name).toContain(slug)
   })
+  it('does not offer pineapple to someone who asked for pine', () => {
+    const smells = searchSite(entries, 'smells like pine').filter(({ href }) => href.includes('aroma='))
+    expect(smells.map(({ href }) => href)).toEqual(['/strains?aroma=pine'])
+  })
   it('only leads to smells that strains are described with, and knows every one of them', () => {
     const described = new Set(strains.flatMap(({ aromas = [] }) => aromas))
     for (const smell of SMELLS.flatMap(([, smells]) => smells)) expect(described.has(smell), smell).toBe(true)

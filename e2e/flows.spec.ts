@@ -58,6 +58,22 @@ test.describe('without JavaScript', () => {
   })
 })
 
+test('Tab stays inside the open phone menu, and Escape leads back to its button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/research')
+  const menu = page.getByRole('button', { name: 'Menu' })
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#mobile-menu')).toBeVisible()
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Tab')
+    expect(await page.evaluate(() => document.activeElement?.closest('main, footer') === null)).toBe(true)
+  }
+  await page.locator('#mobile-menu a').last().focus()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+})
+
 test('the phone menu opens, closes with Escape and closes after navigating', async ({ page }) => {
   test.skip(test.info().project.name !== 'phone', 'phone layout only')
   await page.goto('/')

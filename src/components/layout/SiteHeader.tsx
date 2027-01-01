@@ -31,6 +31,7 @@ export default function SiteHeader() {
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname
 
+  const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
 
   // Further down a page the header comes back as soon as the visitor scrolls up.
@@ -49,8 +50,14 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!open) return
     document.documentElement.style.overflow = 'hidden'
+    // The menu covers the page, so Tab must not wander off into what lies behind it.
+    const behind = [...(header.current?.parentElement?.children ?? [])].filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && element !== header.current && !element.inert,
+    )
+    behind.forEach((element) => (element.inert = true))
     return () => {
       document.documentElement.style.overflow = ''
+      behind.forEach((element) => (element.inert = false))
     }
   }, [open])
 
@@ -59,6 +66,7 @@ export default function SiteHeader() {
 
   return (
     <header
+      ref={header}
       className={styles.header}
       data-floating={floating || undefined}
       data-open={open || undefined}

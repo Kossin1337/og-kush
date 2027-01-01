@@ -116,7 +116,7 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
     )
     scored = [...best.values()]
   }
-  const sorted = scored
+  let sorted = scored
     .sort(
       (a, b) =>
         a.score - b.score ||
@@ -124,6 +124,9 @@ export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
         a.hit.title.localeCompare(b.hit.title),
     )
     .map(({ hit }) => hit)
+  // Someone who asked for pine does not want pineapple as well.
+  const smell = ({ href }: SearchHit) => href.startsWith(smellHref(''))
+  if (meant.some(smell)) sorted = sorted.filter((hit) => !smell(hit))
   // "Haze" is Haze before it is anything else.
   const whole = sorted.filter(({ title }) => normalise(title) === normalise(query))
   // The word-by-word match also knows which nickname it was.
