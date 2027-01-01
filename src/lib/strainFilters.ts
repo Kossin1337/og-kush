@@ -1,4 +1,4 @@
-import { type Potency, potencyOf, testedText } from './potency'
+import { leadsInCbd, type Potency, potencyOf, testedText } from './potency'
 import { normalise, searchStrains, soundsLike } from './search'
 import type { StrainCardData } from './strainCards'
 import { aromaOf, measurement, terpeneLabel, terpeneWeights } from './strainTerpenes'
@@ -31,6 +31,8 @@ export interface StrainRow {
   described: string[]
   /** THC and CBD. Empty when we have no sourced figure. */
   potency: Potency[]
+  /** A source gives it more CBD than THC. */
+  cbd?: true
   /** "4 samples tested". Empty without a figure. */
   tested: string
   /** What stands behind the terpene numbers. */
@@ -54,6 +56,7 @@ export function toRow(strain: Strain, terpenes: Terpene[]): StrainRow {
     aromas: [...new Set(listed.slice(0, TOP).flatMap(({ id }) => aromaOf(terpenes, id)))],
     described: strain.aromas ?? [],
     potency: potencyOf(strain),
+    ...(leadsInCbd(strain) ? { cbd: true as const } : {}),
     tested: strain.cannabinoids ? testedText(strain) : '',
     evidence: evidenceOf(strain),
   }
@@ -300,6 +303,7 @@ export function rowToCard(row: StrainRow, wanted = '', smell = ''): StrainCardDa
     name: row.name,
     type: row.type,
     aromas,
+    ...(row.cbd ? { cbd: true as const } : {}),
     top: listed.map(({ id, name, share }) => ({ id, name, share: share === null ? null : Math.round(share * 100) })),
   }
 }

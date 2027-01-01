@@ -98,11 +98,21 @@ export function leadOf(strains: Led[], score: string | null, why = ''): Lead | n
   const tops = strains.map(({ terpenes }) => terpenes.slice(0, TOP).map(({ id }) => id))
   if (tops.every(({ length }) => length === TOP)) {
     const { sure, maybe } = matches(tops)
+    const all = strains.length === 2 ? 'They' : 'All three'
+    const count = maybe && sure === 0 ? 1 : sure
+    // "2 of 3 the same" would read as two of the three strains, so the line says what is counted.
     const inOrder = !maybe && sure === TOP && tops.every((top) => top.join() === tops[0]!.join())
     return {
-      big: `${maybe ? (sure > 0 ? 'At least ' : 'Perhaps ') : ''}${maybe && sure === 0 ? 1 : sure} of ${TOP} the same`,
+      big:
+        count === 0
+          ? strains.length === 2
+            ? 'They share none of their top 3 terpenes'
+            : `No terpene is in the top ${TOP} of all three`
+          : count === TOP
+            ? `${all} have the same top ${TOP} terpenes`
+            : `${all} ${maybe ? (sure > 0 ? 'share at least' : 'may share') : 'share'} ${count} of their top ${TOP} terpenes`,
       text: [
-        `That counts their top three terpenes${inOrder ? ', which even stand in the same order' : ''}.`,
+        inOrder ? 'They even stand in the same order.' : '',
         maybe ? 'Not every source says which pinene it means.' : '',
         why,
       ]
@@ -116,6 +126,6 @@ export function leadOf(strains: Led[], score: string | null, why = ''): Lead | n
   const pinene = FORMS.some((form) => leaders.every((id) => formsOf(id).includes(form)))
   return {
     big: same ? `${strains[0]!.terpenes[0]!.name} leads ${everywhere}` : pinene ? `Pinene leads ${everywhere}` : 'Different leaders',
-    text: 'Not every source names three terpenes here, so there is nothing more to count.',
+    text: ['Not every source names three terpenes here, so there is nothing more to count.', why].filter(Boolean).join(' '),
   }
 }

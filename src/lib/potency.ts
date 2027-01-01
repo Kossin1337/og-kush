@@ -140,6 +140,15 @@ export const ratioOf = (id: string) => {
   return ratio ? { ...ratio, text: ratioText(ratio) } : null
 }
 
+/** True when a source gives this strain more CBD than THC, over the whole range it names. Everyone else either holds more THC or is unknown. */
+export function leadsInCbd(strain: Tested): boolean {
+  const ratio = ratioOf(strain.id)
+  if (ratio) return ratio.cbd > 1
+  const acids = others(strain.id, 'cbd').filter(({ counts }) => counts === 'acid')
+  const [thc, cbd] = strain.cannabinoids ? [strain.cannabinoids.thc, strain.cannabinoids.cbd] : [others(strain.id, 'thc')[0], acids[0]]
+  return Boolean(thc && cbd && (cbd.min ?? 0) > (thc.min ?? 0) && cbd.max > thc.max)
+}
+
 /** What the figures include and how they were found, as sentences. */
 export function potencyNotes(strain: Tested): string[] {
   if (!strain.cannabinoids) return []

@@ -8,17 +8,15 @@ import { RESULT_VERB, resultLabel } from '@/lib/paperResult'
 import { SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES, type Substance } from '@/lib/paperSubstance'
 import { createCrowd, holds, RING } from './crowdCanvas'
 import { huddle } from './huddle'
-import { GROUPS, isTiny, type Trial } from './trials'
+import { GROUPS, isTiny, placeboFrom, type Trial } from './trials'
 import styles from './Crowd.module.scss'
 
 interface Props {
   trials: Trial[]
   /** Trials told one at a time, in this order. */
   featured: string[]
-  papers: number
   /** The pages that answer one question each. */
   topics: { href: string; name: string }[]
-  guides: number
 }
 
 /** The same condition as the `pinned` mixin. Otherwise the trials simply follow each other, as drawings. */
@@ -54,7 +52,8 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
   const singled = told && trial.marked > 0
   const triangles = trial.result !== 'safety' ? [] : singled ? spots.slice(0, trial.marked) : spots
   const tiny = !told && isTiny(trial)
-  const plain = dots(spots.slice(triangles.length))
+  const plain = dots(spots.slice(triangles.length, placeboFrom(trial)))
+  const placebo = dots(spots.slice(placeboFrom(trial)))
   return (
     <svg
       viewBox={[-width / 2, -height / 2, width, height].map(round).join(' ')}
@@ -63,6 +62,12 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
     >
       <path className={styles.dots} d={plain} data-small={singled || undefined} data-tiny={tiny || undefined} />
       {(trial.result === 'null' || trial.result === 'mixed') && <path className={styles.holes} d={plain} />}
+      {placebo && (
+        <>
+          <path className={styles.dots} d={placebo} data-small={singled || undefined} />
+          <path className={styles.holes} d={placebo} data-thin data-small={singled || undefined} />
+        </>
+      )}
       {trial.result === 'mixed' && <path className={styles.halves} d={spots.map(([x, y]) => `M${round(x)} ${round(y - 0.42)}a.42.42 0 0 1 0 .84z`).join('')} />}
       <path
         className={styles.triangles}
@@ -74,7 +79,7 @@ function People({ trial, told = false }: { trial: Trial; told?: boolean }) {
 }
 
 /** Everyone who took part in the human trials, one mark each: first as a number, then trial by trial, then all at once. */
-export default function Crowd({ trials, featured, papers, topics, guides }: Props) {
+export default function Crowd({ trials, featured, topics }: Props) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -175,8 +180,8 @@ export default function Crowd({ trials, featured, papers, topics, guides }: Prop
           <div className={styles.opening} data-scene data-on>
             <h2 id="crowd-title">What happened when people took part</h2>
             <p className={styles.lead}>
-              Every mark is one person from the {trials.length} human trials in our library. Its shape is the result of the whole trial, not of that
-              person.
+              Every mark is one person from the {trials.length} human trials in our library. Its shape shows how the whole trial ended, not how that person
+              did.
             </p>
             <p className={styles.number} data-box="number" style={{ '--em': round(widthOf(number) * 1.04) } as CSSProperties}>
               {number}
@@ -287,7 +292,7 @@ export default function Crowd({ trials, featured, papers, topics, guides }: Prop
               </li>
             ))}
           </ul>
-          <p>Two crowds close together are two groups of one trial. Effects can be good or bad. Tiny marks mean a very small one.</p>
+          <p>Two crowds close together are two groups of one trial, and thin outlines took placebo. Effects can be good or bad. Tiny marks mean a very small one.</p>
         </div>
       </div>
 
@@ -295,7 +300,7 @@ export default function Crowd({ trials, featured, papers, topics, guides }: Prop
         <header>
           <h3>What do we know about…</h3>
           <p className={styles.all}>
-            <Link href="/learn">New to this? Read the {guides} guides</Link> <Link href="/research">Browse all {papers} papers</Link>
+            <Link href="/learn">New to this? Read the guides</Link> <Link href="/research">Browse all papers</Link>
           </p>
         </header>
         <ul>

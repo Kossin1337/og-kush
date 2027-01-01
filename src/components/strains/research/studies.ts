@@ -21,6 +21,35 @@ export const MORE_COUNTS: Record<string, number> = {
   'okey-2023-indica-sativa-effects': 101,
 }
 
+/**
+ * What each finding asked or saw, in a few words: a strain page sums a terpene up, and the page of the terpene holds every
+ * finding in full. The verdict stands beside it, so a topic names the question and never answers it better than the paper.
+ * Keyed by the papers of the finding. A finding without an entry shows its full text instead.
+ */
+export const TOPIC: Record<string, string> = {
+  'alizadeh-2022-bcp-food-addiction': 'Food addiction and appetite',
+  'audrain-2014-oxidized-terpenes-allergy': 'Skin reactions once it is oxidized',
+  'dalavaye-2024-humulene-review': 'A review of 340 articles found no study',
+  'dold-2023-silexan-meta': 'Anxiety, with lavender oil',
+  'donelli-2019-lavender-meta': 'Anxiety and blood pressure, with lavender',
+  'falk-1990-pinene-uptake': 'When breathed in',
+  'henley-2007-gynecomastia,hawkins-2020-lavender-endocrine': 'Breast tissue in boys, disputed',
+  'hoferl-2006-linalool-stress': 'Stress, from its smell',
+  'ikei-2016-pinene-hrv': 'Heart rate, from its smell',
+  'johnson-2023-myrcene-driving': 'Driving in a simulator',
+  'meehan-atrash-2017-dabbing': 'Harmful substances once heated for dabbing',
+  'miller-2013-limonene-breast': 'Early breast cancer',
+  'ntp-1990-limonene-tr347': 'Kidney tumours in male rats',
+  'ntp-2010-myrcene-tr557': 'Tumours in male rats and male mice',
+  'ntp-2026-alpha-pinene-tr606': 'Cancer in rats and mice',
+  'okey-2023-indica-sativa-effects': 'Feelings people logged, by product label',
+  'pinene-thc-2025-memory': 'Memory after THC',
+  'shim-2019-bcp-hpylori': 'Stomach bacteria',
+  'spindle-2024-limonene-thc': 'Anxiety after THC',
+  'surendran-2021-myrcene-review': 'Sleepiness',
+  'worth-2009-cineole-copd,juergens-2003-cineole-asthma': 'COPD and severe asthma',
+}
+
 export interface StudyPaper {
   id: string
   cite: string
@@ -31,7 +60,12 @@ export interface StudyPaper {
 
 export interface Study {
   key: string
+  /** The finding in full, for where a few words are not enough. */
   text: string
+  /** What was asked or seen, in a few words. */
+  topic: string
+  /** The finding in full, on the page of its terpene. */
+  href: string
   outcome: Outcome
   /** "No clear effect", with the one question it is about where the paper asked several. */
   verdict: string
@@ -55,17 +89,14 @@ export interface Band {
   /** How many papers studied people. */
   inPeople: number
   people: Study[]
+  /** Safety findings in animals and the lab. */
+  warnings: Study[]
   /** Only measured something in people, such as how much is taken up. That is no result for or against anything. */
   measured: Study[]
   /** "4 in animals", "3 in cells". */
   elsewhere: string[]
   /** Where nobody tested people: the finding that comes closest, which names its species. */
   closest: { text: string; papers: StudyPaper[] } | null
-}
-
-/** A safety finding in animals or in the lab, and the terpenes of this page it is about. */
-export interface Warning extends Study {
-  terpenes: string[]
 }
 
 export const PINENE_FORMS = ['alpha-pinene', 'beta-pinene']
@@ -87,12 +118,15 @@ function sizeOf(cited: Paper[]): Pick<Study, 'count' | 'of' | 'size'> {
   return { count: null, of: 'people', size: 'Number of people unknown' }
 }
 
-function toStudy(finding: Finding, index: number): Study {
+/** `index` counts from the top of the terpene's page, where every finding has its own anchor. */
+function toStudy({ terpene, finding, index }: { terpene: string; finding: Finding; index: number }): Study {
   const { text, outcome, effectSize, linkOnly, about, mixture, subject, papers: cited } = finding
   const label = outcomeLabel({ outcome, effectSize, linkOnly })
   return {
-    key: `${index}-${cited.map(({ id }) => id).join()}`,
+    key: `${terpene}-${index}`,
     text,
+    topic: TOPIC[cited.map(({ id }) => id).join()] ?? text,
+    href: `/terpenes/${terpene}#finding-${index + 1}`,
     outcome,
     verdict: about ? `${label}: ${about}` : label,
     faint: cited.length === 1 && isFaint(cited[0]!),
@@ -116,23 +150,16 @@ function elsewhereOf(findings: Finding[]): string[] {
   })
 }
 
-export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]; papers: Paper[] } {
-  const warnings = new Map<string, Warning>()
+export function researchFor(ids: string[]): { bands: Band[]; papers: Paper[] } {
   const bands = ids.map((id): Band => {
     // A source that only says "pinene" means one of two terpenes, so both are shown.
     const forms = (id === 'pinene' ? PINENE_FORMS : [id]).flatMap((form) => terpenes.find((terpene) => terpene.id === form) ?? [])
-    const found = forms.flatMap((terpene) => findingsFor(terpene, papers).map((finding) => ({ terpene, finding })))
+    const found = forms.flatMap((terpene) => findingsFor(terpene, papers).map((finding, index) => ({ terpene: terpene.id, finding, index })))
     const findings = found.map(({ finding }) => finding)
-    for (const { terpene, finding } of found) {
-      if (finding.subject === 'people' || finding.outcome !== 'safety') continue
-      const key = finding.papers.map((paper) => paper.id).join()
-      const known = warnings.get(key)
-      if (known) known.terpenes.push(terpene.id)
-      else warnings.set(key, { ...toStudy(finding, warnings.size), terpenes: [terpene.id] })
-    }
-    const shown = findings.filter(({ subject, outcome }) => subject === 'people' || outcome === 'untested').map(toStudy)
+    const shown = found.filter(({ finding: { subject, outcome } }) => subject === 'people' || outcome === 'untested').map(toStudy)
     const people = shown.filter(({ outcome }) => outcome !== 'measured')
     const measured = shown.filter(({ outcome }) => outcome === 'measured')
+    const warnings = found.filter(({ finding: { subject, outcome } }) => subject !== 'people' && outcome === 'safety').map(toStudy)
     const reach = humanReach(findings)
     for (const study of people) if (study.outcome === 'untested') study.verdict = reach === 'none' ? 'Not tested in people' : 'Unproven in people'
     const short = forms.find((terpene) => terpene.short)?.short
@@ -143,6 +170,7 @@ export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]
       reach,
       inPeople: new Set(findings.filter(({ subject }) => subject === 'people').flatMap((one) => one.papers.map((paper) => paper.id))).size,
       people,
+      warnings,
       measured,
       elsewhere: elsewhereOf(findings),
       closest:
@@ -152,8 +180,10 @@ export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]
     }
   })
   const cited = new Set([
-    ...bands.flatMap(({ people, measured, closest }) => [...[...people, ...measured].flatMap((study) => study.papers), ...(closest?.papers ?? [])]),
-    ...[...warnings.values()].flatMap((warning) => warning.papers),
+    ...bands.flatMap(({ people, warnings, measured, closest }) => [
+      ...[...people, ...warnings, ...measured].flatMap((study) => study.papers),
+      ...(closest?.papers ?? []),
+    ]),
   ].map(({ id }) => id))
-  return { bands, warnings: [...warnings.values()], papers: papers.filter(({ id }) => cited.has(id)) }
+  return { bands, papers: papers.filter(({ id }) => cited.has(id)) }
 }

@@ -7,53 +7,6 @@
   letter-spacing: -0.02em;
 }
 
-// On a phone everything about a study stands beside its disc, and what it found has the full width below.
-@mixin beside {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 0 1rem;
-
-  @media (max-width: ($bp-md - 0.01rem)) {
-    grid-template-rows: auto auto 1fr;
-
-    > :first-child {
-      grid-row: 1 / span 3;
-    }
-
-    > div {
-      display: contents;
-
-      > * {
-        grid-column: 1 / -1;
-      }
-
-      > .verdict {
-        grid-area: 1 / 2;
-      }
-
-      > .size {
-        grid-area: 2 / 2;
-        margin: 0.15rem 0 0;
-      }
-
-      > .papers {
-        grid-area: 3 / 2;
-        // The height of a finger is there, the gap it would leave is not.
-        margin: -0.35rem 0 -0.45rem;
-      }
-
-      > :not(.verdict, .size, .papers) {
-        margin-top: 0.35rem;
-      }
-    }
-  }
-
-  @include from($bp-md) {
-    gap: 1.1rem;
-    align-items: start;
-  }
-}
-
 .research {
   padding: 4rem var(--gutter);
 
@@ -113,16 +66,9 @@
   background: $trichome;
 
   h3 {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.5rem;
     font-size: clamp(1.9rem, 2.4vw, 2.3rem);
     line-height: 1;
-
-    a {
-      display: inline-block;
-      padding: 0.35rem 0;
-      text-decoration-thickness: 0.07em;
-      text-underline-offset: 0.14em;
-    }
   }
 
   > header {
@@ -141,36 +87,53 @@
 
   > ul {
     display: grid;
-    gap: 1.25rem 2.5rem;
+    gap: 1.25rem 1.5rem;
+  }
 
-    @include from($bp-md) {
-      row-gap: 2rem;
+  // On a phone the words stand beside the disc, otherwise below it.
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: center;
+
+    a {
+      font-weight: 600;
+      text-underline-offset: 0.2em;
+
+      // Two findings in one place: each link is a finger high.
+      &.warning {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        line-height: 1.25;
+      }
+
+      // The whole study can be tapped.
+      &.cover::after {
+        content: '';
+        position: absolute;
+        inset: -0.3rem;
+        border-radius: 1rem;
+      }
+
+      &.cover:focus-visible {
+        outline: 0;
+
+        &::after {
+          outline: 3px solid $leaf;
+        }
+      }
     }
   }
 
-  li {
-    @include beside;
-  }
-
   @include from($bp-md) {
-    padding: 2.25rem 2.25rem 2.5rem;
+    padding: 2.25rem;
 
     > ul {
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-
-      &[data-count='3'] {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      // Two and two, or all in one line. Never three and a lonely one.
-      &[data-count='4'] {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        @include from(84rem) {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 2rem 1.75rem;
-        }
-      }
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      row-gap: 2rem;
     }
 
     li {
@@ -178,43 +141,24 @@
       align-content: start;
     }
 
-    // A single study has room for its words beside the disc.
-    > [data-count='1'] {
-      grid-template-columns: minmax(0, 1fr);
-
-      li {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 2.5rem;
-        align-items: center;
-      }
-
-      p:not(.papers, .mixture, .size) {
-        max-width: 46ch;
-        font-size: 1.25rem;
-      }
-
-      .verdict {
-        font-size: 1.9rem;
-      }
-    }
-
     .disc,
     .empty {
-      width: 11rem;
+      width: 7rem;
     }
   }
 
   @include from($bp-lg) {
-    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-columns: 17rem minmax(0, 1fr);
   }
 }
 
 .disc,
 .empty {
-  display: block;
+  display: grid;
   flex: none;
-  width: 5.5rem;
+  width: 4.5rem;
   aspect-ratio: 1;
+  place-items: center;
   border-radius: 50%;
 }
 
@@ -250,102 +194,18 @@
 .research .verdict {
   @include display;
 
-  display: flex;
-  gap: 0.45rem;
-  align-items: center;
-  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+  font-size: 1.25rem;
   line-height: 1.1;
+  text-wrap: balance;
 
   svg {
-    flex: none;
+    margin-right: 0.35em;
+    vertical-align: -0.08em;
   }
 }
 
 .research .size {
-  margin: 0.25rem 0 0.5rem;
-  font-weight: 600;
-}
-
-.verdict + p:not(.size) {
-  margin-top: 0.5rem;
-}
-
-.research .mixture {
-  margin-top: 0.4rem;
-  font-weight: 600;
-}
-
-.research .papers {
-  margin-top: 0.35rem;
-  font-size: 1rem;
-
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1rem;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 600;
-  }
-}
-
-// Part of the link, but only the name is underlined.
-.research small {
-  font-size: 0.9em;
-  font-weight: 400;
-  white-space: pre;
-}
-
-.research :has(> small) {
-  text-decoration: none;
-
-  > span {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-
-// One quiet line: how much was taken up is no result for or against anything.
-.research .measured {
-  grid-column: 1 / -1;
-
-  @include from($bp-lg) {
-    grid-column: 2;
-  }
-
-  a {
-    display: inline-block;
-    padding: 0.6rem 0;
-    font-weight: 600;
-  }
-}
-
-// The same size of words as for people, because a warning must not be smaller than a promise.
-.warnings {
-  margin-top: 2.5rem;
-
-  h3 {
-    margin: 0 0 1.25rem;
-    font-size: clamp(1.9rem, 2.7vw, 2.6rem);
-  }
-
-  ul {
-    display: grid;
-    gap: 1.25rem 2.5rem;
-
-    @include from($bp-md) {
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    }
-  }
-
-  li {
-    @include beside;
-  }
-
-  .disc {
-    display: grid;
-    place-items: center;
-  }
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
 }

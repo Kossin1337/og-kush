@@ -47,14 +47,21 @@ describe('the first line', () => {
     expect(buildComparison(EXAMPLE).lead?.big).toMatch(/^\d+% the same$/)
   })
   it('counts the top three where there are no amounts', () => {
-    expect(big(['a', 'b', 'c'], ['c', 'd', 'a'])).toBe('2 of 3 the same')
-    expect(big(['a', 'b', 'c'], ['d', 'e', 'f'])).toBe('0 of 3 the same')
-    expect(big(['a', 'b', 'c'], ['a', 'e', 'f'], ['a', 'c', 'f'])).toBe('1 of 3 the same')
+    expect(big(['a', 'b', 'c'], ['c', 'd', 'a'])).toBe('They share 2 of their top 3 terpenes')
+    expect(big(['a', 'b', 'c'], ['d', 'e', 'f'])).toBe('They share none of their top 3 terpenes')
+    expect(big(['a', 'b', 'c'], ['c', 'b', 'a'])).toBe('They have the same top 3 terpenes')
+    expect(big(['a', 'b', 'c'], ['d', 'e', 'f'], ['a', 'b', 'c'])).toBe('No terpene is in the top 3 of all three')
+    expect(big(['a', 'b', 'c'], ['a', 'e', 'f'], ['a', 'c', 'f'])).toBe('All three share 1 of their top 3 terpenes')
+  })
+  it('says why there is no percentage', () => {
+    expect(buildComparison(['acdc', 'ak-47']).lead?.text).toMatch(/no percentage/)
+    expect(buildComparison(['acdc', 'ak-47', 'afghani']).lead?.text).toMatch(/no two of them/)
+    expect(buildComparison(['blue-dream', 'bubba-kush', 'acdc']).lead?.text).toMatch(/only compares two strains.*the one pair/)
   })
   it('does not guess which pinene a source means', () => {
-    expect(big(['pinene', 'a', 'b'], ['alpha-pinene', 'a', 'c'])).toBe('At least 1 of 3 the same')
-    expect(big(['pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('Perhaps 1 of 3 the same')
-    expect(big(['alpha-pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('0 of 3 the same')
+    expect(big(['pinene', 'a', 'b'], ['alpha-pinene', 'a', 'c'])).toBe('They share at least 1 of their top 3 terpenes')
+    expect(big(['pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('They may share 1 of their top 3 terpenes')
+    expect(big(['alpha-pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('They share none of their top 3 terpenes')
   })
   it('names the leader where a source stops before three', () => {
     expect(big(['a', 'b'], ['a', 'c', 'd'])).toBe('a leads both')

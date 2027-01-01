@@ -10,11 +10,10 @@ import { humanTrials } from '@/components/home/trials'
 import { planetData } from '@/components/home/planetData'
 import Planet from '@/components/home/Planet'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
-import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 import { toCard } from '@/lib/strainCards'
 import { moleculeFor } from '@/lib/molecules'
-import { STRAIN_COUNTS, STRAIN_COUNTS_TEXT } from '@/lib/strainCounts'
+import { STRAIN_COUNTS } from '@/lib/strainCounts'
 import { terpeneWeights } from '@/lib/strainTerpenes'
 
 const EXAMPLE = 'og-kush'
@@ -54,15 +53,15 @@ export default function Home() {
         example={{ id: example.id, name: example.name, data, legend }}
       />
 
-      <Tray counts={STRAIN_COUNTS_TEXT} total={STRAIN_COUNTS.profiles} strains={FAMOUS.flatMap((id) => cards.find((card) => card.id === id) ?? [])} />
+      <Tray total={STRAIN_COUNTS.profiles} strains={FAMOUS.flatMap((id) => cards.find((card) => card.id === id) ?? [])} />
 
       <GalaxyTeaser />
 
-      <Nose smells={smells} compared={nose.compared} measured={STRAIN_COUNTS.measured} />
+      <Nose smells={smells} compared={nose.compared} />
 
-      <Planet data={planet} profiles={STRAIN_COUNTS.profiles} />
+      <Planet data={planet} />
 
-      <Crowd trials={trials} featured={TOLD} papers={papers.length} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} guides={guides.length} />
+      <Crowd trials={trials} featured={TOLD} topics={TOPIC_PAGES.map(({ slug, name }) => ({ href: topicHref(slug), name }))} />
 
       <Heap strains={strains.map(({ id, name }) => ({ id, name }))} />
     </>

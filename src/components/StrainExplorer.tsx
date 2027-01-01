@@ -38,7 +38,7 @@ import { terpeneColor } from '@/lib/terpeneColors'
 import { terpeneField } from './strains/field'
 import EvidenceChips from './strains/EvidenceChips'
 import { MAX_PICKS, pickStore } from './strains/picks'
-import StrainCard from './strains/StrainCard'
+import StrainCard, { MORE_CBD } from './strains/StrainCard'
 import { useKeptFocus } from './strains/useKeptFocus'
 import TerpeneBar from './TerpeneBar'
 import styles from './StrainExplorer.module.scss'
@@ -421,6 +421,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
                     <div>
                       <Link href={`/strains/${row.id}`}>{row.name}</Link>
                       <span>{row.described.length > 0 ? smellsOf(row, filters.aroma).join(', ') : 'no smell on record'}</span>
+                      {row.cbd && <b className={styles.cbd}>{MORE_CBD}</b>}
                     </div>
                     {pick(row, styles.add)}
                   </li>
@@ -731,6 +732,11 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
                 <p>
                   {shown.length} of {rows.length} strains. {SHELF[kind].text}
                 </p>
+                {shown.some((row) => row.cbd) && (
+                  <p>
+                    <b className={styles.cbd}>{MORE_CBD}</b> stands where a source says so. Without it, THC leads or we have no figure.
+                  </p>
+                )}
                 <Status rows={shown} only={filters.source === 'checked'} onChange={(source) => set({ source })} />
                 {kind === 'measured' && !anyFilter && (
                   <p>

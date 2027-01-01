@@ -47,18 +47,29 @@ test('site search says so when nothing matches', async ({ page }) => {
   await expect(page.getByText(/Nothing found for/)).toBeVisible()
 })
 
-test('the header search opens nothing by itself when we have no answer, and the page repeats that', async ({ page }) => {
+test('the header search opens the closest page at once, which repeats what we have no answer to', async ({ page }) => {
   await page.goto('/methodology')
   await page.getByRole('button', { name: 'Search' }).click()
   const field = page.getByRole('combobox')
   await field.fill('will i fail a drug test at work')
   await expect(page.getByText(/no page on drug tests/)).toBeVisible()
   await field.press('Enter')
-  await expect(page).toHaveURL(/\/methodology$/)
-  await field.press('ArrowDown')
-  await field.press('Enter')
   await expect(page).toHaveURL(/\/research\/about\/driving$/)
   await expect(page.getByText(/You asked .*no page on drug tests/)).toBeVisible()
+})
+
+test('the header search keeps advice that no page repeats until someone chooses', async ({ page }) => {
+  await page.goto('/methodology')
+  await page.getByRole('button', { name: 'Search' }).click()
+  const field = page.getByRole('combobox')
+  await field.fill('overdose')
+  await expect(page.getByText(/call your local emergency number/)).toBeVisible()
+  await field.press('Enter')
+  await expect(page).toHaveURL(/\/methodology$/)
+  await expect(page.getByText(/call your local emergency number/)).toBeVisible()
+  await expect(page.getByRole('option', { selected: true })).toHaveCount(1)
+  await field.press('Enter')
+  await expect(page).toHaveURL(/\/learn\/safety-signals$/)
 })
 
 test('the hero search admits what we do not hold, and repeats the question on the page it opens', async ({ page }) => {

@@ -269,7 +269,7 @@ export default function Heap({ strains }: Props) {
       </p>
       <div className={styles.bar}>
         <p>
-          All {strains.length} strains with a terpene profile are in this pile.{' '}
+          Every strain with a terpene profile is in this pile.{' '}
           <span className={styles.mouse}>
             Click one to open the strain{!still && ', or drag one to throw it'}.
           </span>

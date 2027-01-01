@@ -329,16 +329,25 @@
     left: calc(50% + var(--x) * var(--person, 100cqw / var(--widest)));
     margin: 0;
     font-weight: 600;
-    white-space: nowrap;
+    width: max-content;
+    // Two groups share the room between them.
+    max-width: min(46cqw, 17ch);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
     transform: translateX(-50%);
 
     &[data-alone] {
-      width: max-content;
       max-width: min(96cqw, 34ch);
-      line-height: 1.25;
-      text-align: center;
-      text-wrap: balance;
-      white-space: normal;
+    }
+
+    // Only once its own group stands there, and gone as soon as they leave.
+    [data-live] & {
+      opacity: 0;
+    }
+
+    [data-live] [data-on] & {
+      opacity: var(--told, 1);
     }
   }
 
@@ -541,6 +550,14 @@
 .holes {
   stroke: var(--ground);
   stroke-width: 0.46;
+
+  &[data-thin] {
+    stroke-width: 0.63;
+  }
+
+  &[data-thin][data-small] {
+    stroke-width: 0.37;
+  }
 }
 
 .halves,

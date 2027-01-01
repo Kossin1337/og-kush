@@ -1,6 +1,6 @@
 import { huddle } from './huddle'
 import type { PaperResult } from '@/lib/paperResult'
-import { isTiny, type Trial } from './trials'
+import { isTiny, placeboFrom, type Trial } from './trials'
 
 /** The marks are dark on light ground and light on dark ground. This is how light, per result: see the grounds in Crowd.module.scss. */
 const LIGHT: Record<PaperResult, number> = { null: 1, mixed: 1, safety: 0, effect: 0, measured: 0 }
@@ -43,7 +43,8 @@ const drop = (t: number) => (t < 0.62 ? (t / 0.62) ** 2 : 1 - 0.1 * (1 - ((t - 0
 const LEAVE = { spread: 130, time: 300 }
 const WIPE = { start: 240, time: 420 }
 const ENTER = { start: 560, spread: 480, time: 520 }
-const DONE = ENTER.start + ENTER.spread + ENTER.time + 400
+const LANDED = ENTER.start + ENTER.spread + ENTER.time
+const DONE = LANDED + 400
 
 /** How long each scene holds: the number, the trials, and the last one, which also has the way out. */
 const HOLD = { number: 0.4, first: 0.9, trial: 1, last: 0.65 }
@@ -208,6 +209,8 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     const since = now - began
     const wiped = ease(clamp((since - WIPE.start) / WIPE.time))
     boxes.track.style.setProperty('--wipe', `${wiped}`)
+    // The words under a group wait until everyone in it has arrived, so that no mark passes through them.
+    boxes.track.style.setProperty('--told', `${clamp((since - LANDED) / 250)}`)
     const top = canvas.getBoundingClientRect().top
     const track = boxes.track.getBoundingClientRect()
     // They wait on the lower edge of the stretch that stands still, so they come and go with it.
@@ -239,14 +242,15 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     ctx.clearRect(0, 0, width, height)
 
-    const mark = (x: number, y: number, size: number, light: number, show: PaperResult | 'plain') => {
+    /** `limit`: the pointer may not push a mark below it, because words stand there. */
+    const mark = (x: number, y: number, size: number, light: number, show: PaperResult | 'plain' | 'placebo', limit = Infinity) => {
       if (size < 0.2 || y < -20 || y > height + 20) return
       if (pointer.force > 0.01) {
         const [dx, dy] = [x - pointer.x, y - pointer.y]
         const away = Math.hypot(dx, dy) || 1
         const push = Math.max(0, 1 - away / 130) ** 2 * 70 * pointer.force
         x += (dx / away) * push
-        y += (dy / away) * push
+        y = Math.min(y + (dy / away) * push, Math.max(y, limit - size / 2))
       }
       const r = size / 2
       ctx.fillStyle = ctx.strokeStyle = SHADES[light * 10]!
@@ -259,6 +263,10 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
       } else if (show === 'null') {
         ctx.lineWidth = r * 0.42
         ctx.arc(x, y, r * 0.79, 0, 7)
+        ctx.stroke()
+      } else if (show === 'placebo') {
+        ctx.lineWidth = Math.max(r * 0.28, 0.7)
+        ctx.arc(x, y, r - ctx.lineWidth / 2, 0, 7)
         ctx.stroke()
       } else if (show === 'mixed') {
         ctx.lineWidth = r * 0.3
@@ -312,8 +320,9 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
         person.size = t > 0 ? to[2] : 0
         // Where the source counts some people apart, they stand out and the rest step back.
         const apart = spoken && marked > 0
-        const show = numberBox ? 'plain' : apart ? (index < marked ? 'safety' : 'plain') : result
-        mark(person.x, person.y, person.size * (apart ? (show === 'safety' ? 1.5 : 0.62) : 1), under(person.y), show)
+        const show = numberBox ? 'plain' : index >= placeboFrom(trials[trial]!) ? 'placebo' : apart ? (index < marked ? 'safety' : 'plain') : result
+        const limit = stepBox && since > LANDED ? stepBox.top - top + stepBox.height / 2 + (huddles[trial]!.height / 2) * unit : Infinity
+        mark(person.x, person.y, person.size * (apart ? (show === 'safety' ? 1.5 : 0.62) : 1), under(person.y), show, limit)
         return
       }
 
@@ -361,7 +370,7 @@ export function createCrowd(canvas: HTMLCanvasElement, trials: Trial[], boxes: B
       const [x, y] = [box.left + box.width / 2, box.top - top + box.height / 2]
       spots.forEach(([dx, dy], index) => {
         const t = land(clamp((since - (index / spots.length) * 400) / 450))
-        mark(x + dx * one * t, y + dy * one * t, t * one * 0.9 * (isTiny(own) ? TINY : 1), LIGHT[own.result], own.result)
+        mark(x + dx * one * t, y + dy * one * t, t * one * 0.9 * (isTiny(own) ? TINY : 1), LIGHT[own.result], index >= placeboFrom(own) ? 'placebo' : own.result)
       })
       ring(trial, x, y, one, LIGHT[own.result], clamp((since - 600) / 300))
     })

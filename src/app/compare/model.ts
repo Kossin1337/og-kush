@@ -87,7 +87,15 @@ const NO_PERCENTAGE = {
 /** What the page says first and largest. */
 function leadFor(chosen: Strain[], pairs: ComparePair[]): Lead | null {
   const [only] = pairs.length === 1 ? pairs : []
-  if (!only) return leadOf(ledBy(chosen), null)
+  // A share of two profiles that match says nothing about three, so the page gives it for each two further down.
+  if (!only) {
+    const scored = pairs.filter(({ result }) => result.score !== null).length
+    const why =
+      scored === 0
+        ? 'There is no percentage, because no two of them have amounts we can compare.'
+        : `A percentage only compares two strains. ${scored === pairs.length ? 'You find it for each two' : scored === 1 ? 'You find it for the one pair with comparable amounts' : `You find it for the ${scored} pairs with comparable amounts`} further down.`
+    return leadOf(ledBy(chosen), null, why)
+  }
   const { result } = only
   return result.score === null ? leadOf(ledBy(chosen), null, NO_PERCENTAGE[result.reason]) : leadOf(ledBy(chosen), percentText(result.score))
 }

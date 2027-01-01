@@ -23,6 +23,8 @@ const TOOLS = [
   { href: '/strains/galaxy', label: 'Galaxy' },
   { href: '/compare', label: 'Compare' },
 ]
+/** Beside the search, because it starts with what the visitor has and not with what we have. */
+const JAR = { href: '/strains/yours', label: 'Your jar' }
 
 export default function SiteHeader() {
   const pathname = usePathname()
@@ -61,7 +63,7 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  const tool = TOOLS.find(({ href }) => pathname.startsWith(href))
+  const tool = [...TOOLS, JAR].find(({ href }) => pathname.startsWith(href))
   const current = (href: string) => ((tool ? tool.href === href : pathname.startsWith(href)) ? 'page' : undefined)
 
   return (
@@ -98,6 +100,12 @@ export default function SiteHeader() {
         </ul>
       </nav>
       <div className={styles.actions}>
+        <Link href={JAR.href} className={styles.jar} aria-current={current(JAR.href)} title="Draw the bloom of your own jar">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5.5 2.5h9v3h-9zM6 5.5C4.6 6.7 4 7.6 4 9.3V15a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 16 15V9.3c0-1.7-.6-2.6-2-3.800M4 11h12" />
+          </svg>
+          <span>{JAR.label}</span>
+        </Link>
         <SiteSearch />
         <button
           ref={menuButton}
@@ -129,7 +137,7 @@ export default function SiteHeader() {
                   </Link>
                   {href === '/strains' && (
                     <div className={styles.tools}>
-                      {TOOLS.map((entry) => (
+                      {[...TOOLS, JAR].map((entry) => (
                         <Link key={entry.href} href={entry.href} aria-current={current(entry.href)}>
                           {entry.label}
                         </Link>

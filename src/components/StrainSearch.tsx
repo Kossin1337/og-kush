@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { echoOf, remember } from '@/lib/asked'
+import { echoOf, remember, repeats } from '@/lib/asked'
 import { searchStrains, type SearchableStrain } from '@/lib/search'
 import { admission, papersIn, searchSite } from '@/lib/siteSearch'
 import { terpeneField } from './strains/field'
@@ -42,8 +42,8 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
     // Pressed before the index has arrived: wait for it, a guess could lead to the wrong page.
     const index = entries ?? (typed ? await fetchIndex().catch(() => null) : null)
     const found = typed && index ? searchSite(index, typed) : []
-    // The answer is that we have none. It stands above the field, and no page would say it better.
-    if (admission(typed, found)) {
+    // The answer is that we have none. It stands above the field and stays there, unless the page it leads to repeats it.
+    if (admission(typed, found) && !(found[0] && repeats(found[0].href))) {
       setQuery(typed)
       return setPressed(typed)
     }

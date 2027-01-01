@@ -12,6 +12,8 @@ export interface Trial {
   groups: number[]
   /** What people took, as far as the entry says: one line under each group, or one under the whole trial. */
   took: string[]
+  /** The last group took placebo. Its people are drawn as thin outlines, so nobody counts them as treated. */
+  placebo: boolean
   /** People who are marked on their own, because the source counts them. */
   marked: number
   result: PaperResult
@@ -32,9 +34,12 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
  * data/papers.json, which tests/home.test.ts checks. Two numbers are two groups, and are only split where the entry
  * gives their sizes. Where some people left before the count, the groups do not add up, so the trial stays whole.
  */
-export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number; limit?: string; upTo?: string }> = {
+export const PEOPLE: Record<
+  string,
+  { topic: string; people: number[]; took?: string[]; placebo?: true; marked?: number; limit?: string; upTo?: string }
+> = {
   'worth-2009-cineole-copd': { topic: 'Eucalyptol in lung disease', people: [242] },
-  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['151 took CBD', '50 took placebo'], marked: 8 },
+  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['151 took CBD', '50 took placebo, drawn as outlines'], placebo: true, marked: 8 },
   'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
   'gilman-2022-card-trial': { topic: 'Getting a medical card', people: [186] },
   'grimison-2024-cinv': { topic: 'THC and CBD for nausea', people: [147] },
@@ -47,7 +52,8 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'thiele-2018-lennox-gastaut': {
     topic: 'CBD in Lennox-Gastaut syndrome',
     people: [86, 85],
-    took: ['86 took CBD', '85 took placebo'],
+    took: ['86 took CBD', '85 took placebo, drawn as outlines'],
+    placebo: true,
     limit: 'One rare epilepsy and a high dose. Side effects came up in 86% with CBD and 69% with placebo.',
     // The rest gives the same difference once more, with its range.
     upTo: 'with placebo.',
@@ -59,7 +65,7 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'dujic-2024-cbd-blood-pressure': { topic: 'CBD and high blood pressure', people: [70] },
   'jadoon-2017-cbd-blood-pressure': { topic: 'CBD in healthy men', people: [9] },
   'juergens-2003-cineole-asthma': { topic: 'Eucalyptol in asthma', people: [32] },
-  'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [15, 15] },
+  'narayan-2024-cbd-insomnia': { topic: 'CBD for insomnia', people: [15, 15], placebo: true },
   'arkell-2020-driving': { topic: 'THC and a real car', people: [26] },
   'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20], took: ['12 of them got the 15 mg dose, 8 did not'] },
   'twelves-2021-nabiximols-glioblastoma': { topic: 'THC and CBD in brain cancer', people: [21] },
@@ -79,7 +85,7 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
   papers
     .filter(({ id, evidenceLevel }) => evidenceLevel === 'rct' && PEOPLE[id])
     .map((paper) => {
-      const { topic, people, took, marked, limit, upTo } = PEOPLE[paper.id]!
+      const { topic, people, took, placebo, marked, limit, upTo } = PEOPLE[paper.id]!
       const { text, tags } = parseFinding(paper.finding)
       return {
         id: paper.id,
@@ -87,6 +93,7 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
         groups: people,
         people: people.reduce((sum, group) => sum + group, 0),
         took: took ?? [],
+        placebo: placebo ?? false,
         marked: marked ?? 0,
         result: resultOf(paper, tags, subjectOf(paper)),
         effectSize: paper.effectSize,
@@ -100,3 +107,6 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
 
 /** An effect so small that its people are drawn small as well. */
 export const isTiny = ({ result, effectSize }: Trial): boolean => result === 'effect' && effectSize === 'very-small'
+
+/** Index of the first person on placebo. Nobody has it when the source does not count the groups apart. */
+export const placeboFrom = ({ placebo, people, groups }: Trial): number => (placebo ? people - groups.at(-1)! : people)

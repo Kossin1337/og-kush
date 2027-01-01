@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { echoOf, remember } from '@/lib/asked'
+import { echoOf, remember, repeats } from '@/lib/asked'
 import { admission, groupHits, papersIn, type SearchEntry, type SearchGroup, type SearchHit, type SearchKind, searchSite } from '@/lib/siteSearch'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { fieldOf } from '../terpenes/ink'
@@ -46,8 +46,10 @@ export default function SiteSearch() {
     return { groups: groupHits(hits), gap: admission(query, hits), words: papersIn(hits, query).words }
   }, [entries, query, hasQuery])
   const results = groups.flatMap(({ hits }) => hits)
-  // Enter opens the best answer. When the answer is that we have none, it opens nothing until someone chooses.
-  const active = chosen ?? (gap ? -1 : 0)
+  // Enter opens the best answer. What we have to admit must not vanish with it, so where the page would not repeat that,
+  // the first Enter only chooses the result and the next one opens it.
+  const held = gap !== undefined && results[0] !== undefined && !repeats(results[0].href)
+  const active = chosen ?? (held ? -1 : 0)
   const papers = groups.find(({ kind }) => kind === 'Paper')
   // The library looks for the words as typed, so a slip is replaced by what it was taken for.
   const paperQuery = results[0]?.close ? results[0].title : words
@@ -87,7 +89,8 @@ export default function SiteSearch() {
     }
     if (event.key === 'Enter') {
       event.preventDefault()
-      if (hasQuery || active > 0) go(results[active])
+      if (held && active < 0) setActive(0)
+      else if (hasQuery || active > 0) go(results[active])
     }
   }
 

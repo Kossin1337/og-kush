@@ -16,7 +16,7 @@ import { type Galaxy, strainTowards, upright } from '@/lib/galaxy'
 import { percentText } from '@/lib/strainTerpenes'
 import { terpeneColor } from '@/lib/terpeneColors'
 import { terpeneField } from '../strains/field'
-import { createEngine, type Engine, type Insets } from './engine'
+import { createEngine, type Engine, type Insets, type Taken } from './engine'
 import FindStrain from './FindStrain'
 import styles from './GalaxyView.module.scss'
 import GalaxyStill from './GalaxyStill'
@@ -43,6 +43,13 @@ const watchShape = (onChange: () => void) => {
   const query = window.matchMedia(TALL)
   query.addEventListener('change', onChange)
   return () => query.removeEventListener('change', onChange)
+}
+
+/** The words themselves. A paragraph is often wider than what it says. */
+const wordsOf = (element: Element): Range => {
+  const range = document.createRange()
+  range.selectNodeContents(element)
+  return range
 }
 
 const inWords = ({ kind, terpenes }: Galaxy['strains'][number]) => {
@@ -105,6 +112,22 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
         ? { top: 84, right: 24, bottom, left: offsetLeft + offsetWidth * (box.width < 1320 ? 0.95 : 0.55) }
         : { top: offsetTop + offsetHeight + 8, right: 18, bottom, left: 18 }
     }
+    const taken = (): Taken[] => {
+      const box = stage.current!.getBoundingClientRect()
+      const home = !root.current!.matches('[data-away], [data-open]')
+      const controls = [
+        ...legend.current!.querySelectorAll('button'),
+        ...root.current!.querySelectorAll('[data-galaxy-control] > :not([data-off])'),
+        ...(home ? [...head.current!.children].map(wordsOf) : []),
+      ]
+      // The first one is the menu of the site, over the whole width.
+      return [{ left: 0, top: 0, right: box.width, bottom: 64 }].concat(
+        controls.map((control) => {
+          const { left, top, right, bottom } = control.getBoundingClientRect()
+          return { left: left - box.left, top: top - box.top, right: right - box.left, bottom: bottom - box.top }
+        }),
+      )
+    }
     const made = createEngine({
       host: host.current,
       galaxy,
@@ -112,6 +135,7 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
       chips: chips.current,
       still: motion.matches,
       insets,
+      taken,
       onPoint: setPointed,
       onSelect: setSelected,
       onRegion: (index) => setRegion((current) => (current === index ? null : index)),
@@ -151,6 +175,12 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
   // The tray takes some of the room on a phone.
   const comparing = picked.length > 0
   useEffect(() => engine.current?.resize(), [comparing])
+  // Names on the picture keep clear of the controls, which come, go and slide in.
+  useEffect(() => {
+    engine.current?.refresh()
+    const later = setTimeout(() => engine.current?.refresh(), 1000)
+    return () => clearTimeout(later)
+  }, [away, region, phase, selected])
 
   // The address names the open strain. The first render leaves it alone, because it may still have to be read.
   const named = useRef(false)
@@ -310,15 +340,16 @@ export default function GalaxyView({ galaxy: wide, children }: { galaxy: Galaxy;
         ))}
       </ul>
 
-      <div className={styles.find}>
+      <div className={styles.find} data-galaxy-control>
         <FindStrain strains={strains} onPick={open} />
       </div>
 
-      <div className={styles.tools}>
+      <div className={styles.tools} data-galaxy-control>
         <button
           type="button"
           className={styles.all}
           data-on={away || region !== null ? '' : undefined}
+          data-off={away || region !== null ? undefined : ''}
           onClick={() => {
             setRegion(null)
             engine.current?.home()

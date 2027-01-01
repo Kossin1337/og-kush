@@ -57,8 +57,10 @@ $low: '(min-width: #{$bp-md}) and (max-height: 50rem)';
     line-height: 0.92;
 
     &[data-long] {
-      font-size: clamp(2.5rem, 5vw, 4.75rem);
+      max-width: 21ch;
+      font-size: clamp(2.3rem, 4.1vw, 4rem);
       line-height: 1;
+      text-wrap: balance;
     }
 
     span {

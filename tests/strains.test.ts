@@ -1,6 +1,7 @@
 import { buildComparison } from '@/app/compare/model'
 import { distinctCaveats, otherNames, shortName } from '@/components/strains/facts'
 import { MORE_COUNTS, researchFor } from '@/components/strains/research/studies'
+import { findingsFor } from '@/components/terpenes/findings'
 import { NAME_CHECK } from '@/components/strains/NameNote'
 import { sharedTop } from '@/components/strains/shared'
 import { buildGalaxy } from '@/lib/galaxy'
@@ -9,9 +10,10 @@ import { joinBlooms } from '@/components/strains/petals/joint'
 import { barPose, createPose } from '@/components/strains/petals/pose'
 import { buildTerpeneCells, CELLS, isSesquiterpene } from '@/components/three/terpeneMapping'
 import { OTHER_TESTS, REPORTED_RATIOS } from '@/lib/otherTests'
-import { acidOnly, potencyNotes, potencyOf, repeatsTests, testedText, testLines } from '@/lib/potency'
+import { acidOnly, leadsInCbd, potencyNotes, potencyOf, repeatsTests, testedText, testLines } from '@/lib/potency'
 import { describe, expect, it } from 'vitest'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
+import { terpeneWeights } from '@/lib/strainTerpenes'
 import { mostSimilar, sameOrder, similarity } from '@/lib/similarity'
 import { toCard } from '@/lib/strainCards'
 import {
@@ -439,6 +441,9 @@ describe('facts in words', () => {
       if (/\d parts? (CBD|THC)|THC:CBD|CBD:THC/.test(text)) expect(REPORTED_RATIOS, id).toHaveProperty(id)
     }
   })
+  it('marks more CBD than THC only where a source gives both', () => {
+    expect(strains.filter(leadsInCbd).map(({ id }) => id).sort()).toEqual(['acdc', 'bediol', 'bedrolite', 'canna-tsu', 'harlequin'])
+  })
   it('puts strains with one order together and loses none', () => {
     const rows = strains.map((strain) => toRow(strain, terpenes))
     const shelf = rows.filter(({ kind }) => kind === 'ranking')
@@ -531,11 +536,22 @@ describe('research on the main terpenes of a strain', () => {
     expect(verdicts('myrcene')).toContain('safety')
     expect(verdicts('alpha-pinene')).toEqual(expect.arrayContaining(['null', 'safety', 'effect']))
   })
-  it('keeps safety findings from animals and the lab, once each', () => {
-    const { warnings } = researchFor(['myrcene', 'limonene'])
-    const ids = warnings.flatMap((warning) => warning.papers.map(({ id }) => id))
-    expect(ids).toContain('ntp-2010-myrcene-tr557')
-    expect(new Set(ids).size).toBe(ids.length)
+  it('keeps every safety finding from animals and the lab beside the results in people', () => {
+    for (const [index, { id }] of terpenes.entries()) {
+      const wanted = findingsFor(terpenes[index]!, papers).filter(({ outcome, subject }) => outcome === 'safety' && subject !== 'people')
+      expect(all[index]!.bands[0]!.warnings, id).toHaveLength(wanted.length)
+    }
+    expect(researchFor(['myrcene']).bands[0]!.warnings.flatMap((one) => one.papers.map(({ id }) => id))).toContain('ntp-2010-myrcene-tr557')
+  })
+  it('sums every finding up in a few words and links to it in full', () => {
+    const main = new Set(strains.flatMap((strain) => terpeneWeights(strain)?.weights.slice(0, 3).map(({ id }) => id) ?? []))
+    for (const id of main)
+      for (const { people, warnings } of researchFor([id]).bands)
+        for (const { topic, text, href } of [...people, ...warnings]) {
+          expect(topic.length, text).toBeLessThan(45)
+          const [, terpene, number] = /^\/terpenes\/(.+)#finding-(\d+)$/.exec(href)!
+          expect(findingsFor(terpenes.find((entry) => entry.id === terpene)!, papers)[Number(number) - 1]!.text).toBe(text)
+        }
   })
   it('says so where nobody tested people', () => {
     const [band] = researchFor(['terpinolene']).bands
@@ -547,9 +563,9 @@ describe('research on the main terpenes of a strain', () => {
     expect(researchFor(['pinene']).bands[0]!.links.map(({ id }) => id)).toEqual(['alpha-pinene', 'beta-pinene'])
   })
   it('names every paper it shows for the list of sources, and never a strain', () => {
-    for (const { bands, warnings, papers: cited } of all) {
+    for (const { bands, papers: cited } of all) {
       const known = new Set(cited.map(({ id }) => id))
-      const studies = [...bands.flatMap(({ people }) => people), ...warnings]
+      const studies = [...bands.flatMap(({ people, warnings }) => [...people, ...warnings])]
       expect(studies.flatMap((study) => study.papers).filter(({ id }) => !known.has(id))).toEqual([])
       const names = studies.flatMap(({ text }) => strains.filter(({ name }) => name.length > 4 && text.includes(name)).map(({ name }) => name))
       expect(names).toEqual([])

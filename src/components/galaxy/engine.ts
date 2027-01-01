@@ -23,6 +23,14 @@ export interface Insets {
   left: number
 }
 
+/** A control that lies over the picture, in pixels of the picture. Names fade before they run under it. */
+export interface Taken {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
 export interface EngineOptions {
   host: HTMLElement
   galaxy: Galaxy
@@ -31,6 +39,7 @@ export interface EngineOptions {
   chips: (HTMLElement | null)[]
   still: boolean
   insets: () => Insets
+  taken: () => Taken[]
   onPoint: (index: number | null) => void
   onSelect: (index: number | null) => void
   onRegion: (region: number) => void
@@ -50,6 +59,8 @@ export interface Engine {
   zoom: (factor: number) => void
   home: () => void
   resize: () => void
+  /** The controls changed. */
+  refresh: () => void
   dispose: () => void
 }
 
@@ -165,6 +176,9 @@ export function createEngine(options: EngineOptions): Engine | null {
   const farthest = Math.max(...delay)
   delay.forEach((value, index) => (delay[index] = (value / farthest) * STAGGER))
   const wordShown = new Float32Array(regions.length)
+  /** How free each name stands: now, and where it is on its way to. */
+  const wordClear = new Float32Array(regions.length)
+  const wordGoal = new Float32Array(regions.length)
 
   const camera = { x: 0, y: 0, d: ENTRY }
   const aim = still ? { ...centre, d: HOME_DISTANCE } : { ...camera }
@@ -179,6 +193,7 @@ export function createEngine(options: EngineOptions): Engine | null {
 
   let [width, height, ratio, focal] = [1, 1, 1, 1]
   let insets = options.insets()
+  let taken = options.taken()
   let pointed: number | null = null
   let selected: number | null = null
   let region: number | null = null
@@ -215,6 +230,13 @@ export function createEngine(options: EngineOptions): Engine | null {
     x: insets.left + (width - insets.left - insets.right) / 2,
     y: insets.top + (height - insets.top - insets.bottom) / 2,
   })
+
+  /** 1 for a name that stands free, 0 for one that would touch an edge or a control. `soft`: pixels in which it fades. */
+  const clearOf = (x: number, y: number, w: number, h: number, soft: number) => {
+    const [l, t, r, b] = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]
+    const gaps = taken.map((box) => Math.max(box.left - r, l - box.right, box.top - b, t - box.bottom))
+    return smooth(0, soft, Math.min(l, t, width - r, height - b, ...gaps))
+  }
 
   const near = (index: number | null) => (index === null ? [] : strains[index]!.near)
 
@@ -462,6 +484,10 @@ export function createEngine(options: EngineOptions): Engine | null {
       const wanted =
         selected !== null ? 0.07 : region !== null ? (index === region ? 1 : 0.1) : pointed !== null ? 0.3 : 1
       wordShown[index] = ease(wordShown[index]!, wanted, 6)
+      // Gone at once where it would be cut off, and back softly.
+      const clear = wordClear[index]!
+      const goal = wordGoal[index]!
+      wordClear[index] = goal < clear ? goal : ease(clear, goal, 6)
     })
     // The names wait until the blooms and the camera have arrived. Before that they would run through the page's words.
     landed ||= settled() && flight === null && Math.hypot(middle.x - room.x, middle.y - room.y) < 4
@@ -581,14 +607,18 @@ export function createEngine(options: EngineOptions): Engine | null {
     const wordNear = smooth(WORDS_GONE, WORDS_FULL, camera.d)
     const wordScale = scaleAt(WORD_DEPTH)
     const homeScale = HOME_DISTANCE / (HOME_DISTANCE - WORD_DEPTH)
-    regions.forEach(({ id, word: { x, y, size } }, index) => {
+    regions.forEach(({ id, word: { x, y, size, width: wide, height: high } }, index) => {
       const k = mix(0.95, 1, named) / homeScale
+      const unit = wordScale / homeScale
+      const [left, top] = [toX(x * k, WORD_DEPTH), toY(y * k, WORD_DEPTH)]
+      wordGoal[index] = clearOf(left, top, wide * unit, high * unit, 14)
+      if (still) wordClear[index] = wordGoal[index]!
       word(
         id,
-        toX(x * k, WORD_DEPTH),
-        toY(y * k, WORD_DEPTH),
-        (size / homeScale) * wordScale,
-        wordShown[index]! * named * (index === region ? 1 : wordNear),
+        left,
+        top,
+        size * unit,
+        wordShown[index]! * named * (index === region ? 1 : wordNear) * Math.min(wordClear[index]!, wordGoal[index]!),
         wordLights[index]!,
       )
     })
@@ -696,8 +726,13 @@ export function createEngine(options: EngineOptions): Engine | null {
       const marked = new Set(owner !== null && lineShown > 0.3 ? [owner, ...near(owner).map(({ index }) => index)] : [])
       for (let index = 0; index < count; index++) {
         const { x, y, r } = screen[index]!
-        const opacity = smooth(46, 54, r) * smooth(0.5, 1, shown[index]!) * (marked.has(index) ? 0 : 1) * named
         const [u, v, w, h] = labelRects[index]!
+        const opacity =
+          smooth(46, 54, r) *
+          smooth(0.5, 1, shown[index]!) *
+          (marked.has(index) ? 0 : 1) *
+          named *
+          clearOf(x, y + r * 1.02 + h / 2, w - 8, h - 6, 10)
         if (opacity < 0.01 || x + w < 0 || x - w > width || y + r + h < 0 || y > height) continue
         labelBatch.data.set(
           [
@@ -940,7 +975,8 @@ export function createEngine(options: EngineOptions): Engine | null {
     const homeScale = HOME_DISTANCE / (HOME_DISTANCE - WORD_DEPTH)
     const k = scaleAt(WORD_DEPTH) / homeScale
     const found = regions.findIndex(
-      ({ word }) =>
+      ({ word }, index) =>
+        wordGoal[index]! > 0.5 &&
         Math.abs(toX(word.x / homeScale, WORD_DEPTH) - x) < (word.width * k) / 2 &&
         Math.abs(toY(word.y / homeScale, WORD_DEPTH) - y) < (word.height * k) / 2,
     )
@@ -1083,6 +1119,7 @@ export function createEngine(options: EngineOptions): Engine | null {
     if (box.width === 0 || box.height === 0) return
     const first = width === 1
     insets = options.insets()
+    taken = options.taken()
     width = box.width
     height = box.height
     sharpness()
@@ -1123,6 +1160,8 @@ export function createEngine(options: EngineOptions): Engine | null {
   document.addEventListener('visibilitychange', onVisible)
   shown.fill(1)
   wordShown.fill(1)
+  wordClear.fill(1)
+  wordGoal.fill(1)
   resize()
   begin()
 
@@ -1189,6 +1228,10 @@ export function createEngine(options: EngineOptions): Engine | null {
     },
     home: goHome,
     resize,
+    refresh: () => {
+      taken = options.taken()
+      wake()
+    },
     dispose: () => {
       disposed = true
       cancelAnimationFrame(frame)

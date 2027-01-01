@@ -32,6 +32,16 @@ describe('people in the trials on the home page', () => {
     expect(entry('johnson-2023-myrcene-driving').finding).toMatch(/In 10 men, a 15 mg oral capsule of pure beta-myrcene/)
   })
 
+  it('draws the placebo group apart and says so, so nobody counts it as treated', () => {
+    for (const [id, { people, took, placebo }] of Object.entries(PEOPLE)) {
+      expect(Boolean(took?.some((line) => /placebo/.test(line))), id).toBe(Boolean(took && placebo))
+      if (!placebo) continue
+      expect(people.length, id).toBe(2)
+      expect(papers.find((paper) => paper.id === id)!.finding, id).toMatch(/placebo/)
+      if (took) expect(took.at(-1), id).toBe(`${people[1]} took placebo, drawn as outlines`)
+    }
+  })
+
   it('marks every trial that someone stood to gain from', () => {
     for (const { id, ties } of humanTrials(papers)) expect(ties).toBe(Boolean(papers.find((paper) => paper.id === id)!.interests))
   })

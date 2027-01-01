@@ -19,10 +19,13 @@ export interface Echo {
 
 const textOf = ({ title, aliases = [], keywords }: SearchEntry) => normaliseText(`${title} ${aliases.join(' ')} ${keywords}`)
 
+/** Pages that repeat the question, and with it what we have to admit about it. */
+export const repeats = (href: string): boolean => href.startsWith('/research/about/')
+
 /** Nothing to say when the question is just the name of the topic. */
 export function echoOf(entries: SearchEntry[], question: string, href: string): Echo | null {
   const page = entries.find((entry) => entry.href === href)
-  if (!page || !href.startsWith('/research/about/')) return null
+  if (!page || !repeats(href)) return null
   const words = normaliseText(question).split(' ').filter(Boolean)
   if (words.length < 2) return null
   const strain = /\bstrains?\b/.test(normaliseText(question)) ? { strain: true as const } : {}

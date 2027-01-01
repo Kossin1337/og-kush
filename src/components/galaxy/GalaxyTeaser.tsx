@@ -5,7 +5,7 @@ import styles from './GalaxyTeaser.module.scss'
  * A full-width invitation to the galaxy for other pages. Needs no script and no data.
  * The pictures are made by scripts/blooms/galaxy-still.mjs.
  */
-export default function GalaxyTeaser({ strains = 112 }: { strains?: number }) {
+export default function GalaxyTeaser() {
   return (
     <section className={styles.teaser} aria-labelledby="galaxy-teaser">
       <picture className={styles.picture}>
@@ -21,7 +21,7 @@ export default function GalaxyTeaser({ strains = 112 }: { strains?: number }) {
         />
       </picture>
       <div className={styles.words}>
-        <h2 id="galaxy-teaser">Fly through all {strains} terpene profiles</h2>
+        <h2 id="galaxy-teaser">Fly through every terpene profile</h2>
         <p>The closer two blooms stand, the more alike their terpenes are.</p>
         <Link href="/strains/galaxy">Open the galaxy</Link>
       </div>

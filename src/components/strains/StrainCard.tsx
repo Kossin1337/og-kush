@@ -24,6 +24,9 @@ interface Props {
   evidence?: Evidence[]
 }
 
+/** The one fact about a strain that a bloom of rings cannot show. Only where a source says it. */
+export const MORE_CBD = 'More CBD than THC'
+
 /** A strain as its terpene bloom, on the colour of the terpene that leads. Works in server and client components. */
 export default function StrainCard({ strain, lazy = true, badge, mark, nickname, potency = [], tested, evidence = [] }: Props) {
   const { id, name, type, aromas, top } = strain
@@ -34,6 +37,7 @@ export default function StrainCard({ strain, lazy = true, badge, mark, nickname,
         {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
         <img data-morph="bloom" src={`/blooms/${id}.webp`} alt="" width={440} height={440} loading={lazy ? 'lazy' : 'eager'} />
         {corner && <span className={badge ? styles.badge : styles.type}>{corner}</span>}
+        {strain.cbd && !badge && <span className={styles.cbd}>{MORE_CBD}</span>}
       </span>
       <div className={styles.title}>
         <Link href={`/strains/${id}`} className={styles.name}>

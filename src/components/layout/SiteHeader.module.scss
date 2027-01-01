@@ -1,6 +1,6 @@
 @use '../../styles/tokens' as *;
 
-// From here on all seven links fit next to the name and the search.
+// From here on all seven links fit next to the name, the jar and the search.
 $bar: 62rem;
 
 .header {
@@ -37,7 +37,11 @@ $bar: 62rem;
 
   ul {
     display: flex;
-    gap: 1.75rem;
+    gap: 1.3rem;
+
+    @include from(70rem) {
+      gap: 1.75rem;
+    }
   }
 
   a {
@@ -64,6 +68,61 @@ $bar: 62rem;
 .actions {
   display: flex;
   gap: 0.5rem;
+}
+
+// Small windows have it in the menu, next to the galaxy and the comparison.
+.jar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 99rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  // The name is always there for those who listen.
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &:hover,
+  &[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+  }
+
+  @include from($bar) {
+    display: inline-flex;
+  }
+
+  @include from(70rem) {
+    padding: 0 1rem 0 0.8rem;
+
+    span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+  }
 }
 
 .menuButton {
@@ -137,6 +196,7 @@ $bar: 62rem;
     top: 4.75rem;
     left: var(--gutter);
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 
     a {
