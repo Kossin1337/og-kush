@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { YearStep } from '@/lib/years'
 
-const SLOWEST = 1100
-const QUICKEST = 560
-const WHOLE = 15000
+/** Long enough to read the names of everyone who starts in that year. */
+const BEAT = 850
+const PER_NAME = 210
+const MOST_NAMES = 7
 
 /**
  * Walks through the years. Step n shows the strains of steps 0 to n; the last step, one past the end, is the finished
@@ -15,13 +16,13 @@ export function useYears(steps: YearStep[]) {
   const [playing, setPlaying] = useState(false)
   const step = Math.min(at ?? end, end)
   const running = playing && step < end
+  const starting = steps[step]?.ids.length ?? 0
 
   useEffect(() => {
     if (!running) return
-    const beat = Math.min(SLOWEST, Math.max(QUICKEST, WHOLE / end))
-    const timer = setTimeout(() => setAt(step + 1), beat)
+    const timer = setTimeout(() => setAt(step + 1), BEAT + PER_NAME * Math.min(MOST_NAMES, starting))
     return () => clearTimeout(timer)
-  }, [running, step, end])
+  }, [running, step, starting])
 
   return {
     step,

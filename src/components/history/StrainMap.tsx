@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import SourceList from '@/components/SourceList'
 import { shortName, splitStory } from '@/lib/genealogy'
 import type { MapPoint } from '@/lib/spread'
@@ -48,12 +48,15 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
   const located = useMemo(() => new Set(points.map(({ id }) => id)), [points])
   const detail = useDetail(selectedId, firstDetail)
 
-  const inFilter = (by: string | null) =>
-    lineage.nodes.filter(({ eras: own }) => by === null || (by === UNDATED ? own.length === 0 : own.includes(by)))
-  const allowed = new Set(inFilter(filter).map(({ id }) => id))
-  const steps = yearSteps(inFilter(filter).filter(({ id }) => located.has(id)))
+  const inFilter = useCallback(
+    (by: string | null) => lineage.nodes.filter(({ eras: own }) => by === null || (by === UNDATED ? own.length === 0 : own.includes(by))),
+    [lineage],
+  )
+  const { allowed, steps } = useMemo(() => {
+    const members = inFilter(filter)
+    return { allowed: new Set(members.map(({ id }) => id)), steps: yearSteps(members.filter(({ id }) => located.has(id))) }
+  }, [inFilter, filter, located])
   const years = useYears(steps)
-  const lit = new Set(steps.slice(0, years.step + 1).flatMap(({ ids }) => ids))
 
   const play = (era: string | null) => {
     setFilter(era)
@@ -126,7 +129,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
               selectedId={selectedId}
               onSelect={choose}
               allowed={allowed}
-              years={inYears ? { lit, live: years.live } : null}
+              years={inYears ? { steps, step: years.step, live: years.live } : null}
             />
           </div>
           <div className={styles.years}>
@@ -173,7 +176,7 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
                   )}
                   <dt>Origin story</dt>
                   <dd>
-                    {CONFIDENCE_LABEL[selected.confidence]}
+                    {CONFIDENCE_LABEL[selected.confidence]}{' '}
                     {typeof detail !== 'string' && <Checked sources={detail.sources} />}
                   </dd>
                 </dl>
@@ -198,10 +201,10 @@ export default function StrainMap({ lineage, firstDetail, eras, points, children
       <section className={styles.below} aria-labelledby="reading-title">
         <h2 id="reading-title">How to read the map</h2>
         <ul className={styles.keys}>
-          <li data-mark="light">A light is the home of a strain. It comes on in the earliest year its sources give; strains without a date come last.</li>
-          <li data-mark="group">A number is a group of strains. Open it to see them.</li>
+          <li data-mark="light">A light is the home of a strain, and its bloom stands beside it. It opens in the earliest year its sources give (“by 2016” counts as 2016); strains without a date come last.</li>
           <li data-mark="ancestor">A ring marks an ancestor of the strain you picked.</li>
           <li data-mark="line">A line runs from parent to offspring. Dashed means disputed.</li>
+          <li data-mark="bare">A plain light has no bloom, because we have no terpene data for that strain.</li>
         </ul>
         <p>To zoom, use the buttons, pinch, or hold Ctrl or Cmd while you scroll.</p>
         <Meaning />

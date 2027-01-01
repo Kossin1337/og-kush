@@ -86,7 +86,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
             </motion.span>
             <strong>{shortName(node.name)}</strong>
             <small>{CONFIDENCE_LABEL[edge.confidence]}</small>
-            <Checked check={edge.check} />
+            <Checked check={edge.check} exceptions />
           </a>
         </li>
       ))}
@@ -143,7 +143,7 @@ export default function FamilyView({ lineage, selected, detail, trail, onSelect 
             <dd>{selected.era ?? 'Unknown'}</dd>
             <dt>Origin story</dt>
             <dd>
-              {CONFIDENCE_LABEL[selected.confidence]}
+              {CONFIDENCE_LABEL[selected.confidence]}{' '}
               {typeof detail !== 'string' && <Checked sources={detail.sources} />}
             </dd>
           </dl>

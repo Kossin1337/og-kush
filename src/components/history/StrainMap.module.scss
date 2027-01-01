@@ -140,25 +140,51 @@
 }
 
 .map {
-  /* As tall as the world is at this width, with room for the names. */
-  height: clamp(17rem, 64vw, 34rem);
+  /* On a phone the map shows half the world and follows the years, so it can be tall. */
+  height: clamp(20rem, 48svh, 30rem);
   margin-top: -1.5rem;
+
+  /* The year and its play button lie over the empty ocean and end with the first window. The zoom buttons follow. */
+  &[data-years] {
+    height: clamp(23rem, calc(100svh - 29rem), 34rem);
+    margin-bottom: 5rem;
+  }
 
   @include from($bp-lg) {
     /* The whole earth and its years in the first window. The empty Arctic slides under the eras. */
     height: clamp(30rem, calc(100svh - 24rem), 62rem);
     margin-top: -2rem;
+    margin-bottom: 0;
 
     /* The play button stays in the window, also on a low one. */
     &[data-years] {
+      margin-bottom: 0;
       min-height: 21rem;
       height: min(calc(100svh - 24rem), 62rem);
     }
   }
 }
 
-/* Under the map on small screens, over the empty South Pacific on large ones. */
+/* Over the empty south of the map. */
 .years {
+  @media (width < $bp-lg) {
+    .map[data-years] + & {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding-top: 3rem;
+      background: linear-gradient(transparent, rgba($ocean, 0.9) 40%);
+      pointer-events: none;
+
+      button,
+      input {
+        pointer-events: auto;
+      }
+    }
+  }
+
   > button {
     @include pill($limegreen, $leaf);
     margin: 0.75rem var(--gutter);
@@ -347,11 +373,11 @@
     background: radial-gradient($glow 16%, rgba($limegreen, 0.45) 30%, transparent 68%);
   }
 
-  [data-mark='group']::before {
-    content: '7';
+  [data-mark='bare']::before {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: 0.4rem;
     background: $glow;
-    color: $leaf;
-    font-weight: 700;
   }
 
   [data-mark='ancestor']::before {

@@ -6,6 +6,14 @@
   left: var(--gutter);
   z-index: 1;
 
+  @media (width < $bp-lg) {
+    /* The running year has this corner: the buttons stand under the drawing. */
+    &[data-right] {
+      top: calc(100% + 1rem);
+      bottom: auto;
+    }
+  }
+
   @include from($bp-lg) {
     &[data-right] {
       right: var(--gutter);

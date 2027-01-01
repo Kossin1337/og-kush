@@ -1,6 +1,6 @@
 # History and lineage of cannabis strains
 
-Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 270 parent-child links) and `data/timeline.json` (40 events in 7 eras). Researched on 31 December 2026 from web search results, then checked against the pages that could be opened: Leafly, Wikipedia, PubMed and open-access papers. Of 622 distinct sources, 149 were read in full and 21 as abstracts; the other 452 were seen only in search excerpts. The checks are in `08-validation-history.md`.
+Data: `data/lineage.json` (46 landraces and wild types, 141 cultivars, 270 parent-child links) and `data/timeline.json` (40 events in 7 eras). Researched on 31 December 2026 from web search results, then checked against the pages that could be opened: Leafly, Wikipedia, PubMed and open-access papers. Of 677 distinct sources, 204 were opened and checked and 21 read as abstracts; the other 452 were seen only in search excerpts. Of the 270 links, 218 rest on at least one opened source. The checks are in `08-validation-history.md`.
 
 **In short:** the plant's deep history rests on academic work, but strain pedigrees do not. Almost all come from breeders, seed shops and retold stories. Only 19 of the 270 links rest on the breeder's own published account or a study by the producer, and no parentage here was confirmed by a genetic study.
 

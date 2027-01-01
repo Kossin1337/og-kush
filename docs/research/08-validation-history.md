@@ -1,12 +1,47 @@
 # Independent fact-check of history and lineage
 
-**In short:** the timeline and the family tree hold up well. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+**In short:** the timeline and the family tree hold up well. A third round on 1 January 2027 opened Leafly's strain pages, and four of five links in the family tree now rest on a page that was read. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+
+## Round 3: the links of the best-known strains
+
+The 32 best-known strains came first, then every other entry with a Leafly page of its own. The page was fetched, its text compared with our claim, and the status set to `full-text` only where the page names that parent or tells that story. All new sources are Leafly strain pages. No source was removed.
+
+| | Total | Source opened, before | Source opened, now | Search excerpts only, before | Search excerpts only, now |
+|---|---|---|---|---|---|
+| Events | 40 | 27 | 29 | 4 | 2 |
+| Strains and landraces | 187 | 122 | 159 | 63 | 26 |
+| Links | 270 | 109 | 218 | 161 | 52 |
+
+Counted by distinct page: 149 of 622 were opened before, 204 of 677 now. The 452 pages seen only in excerpts are the same as before, because they are on hosts this check could not open. The gain comes from adding Leafly's pages beside them.
+
+**One more witness, not proof.** Leafly is a strain guide. It may repeat the same hearsay as Weedmaps or SeedFinder, so no confidence label was raised because of it.
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| GG4 | "By 2015" | By 2014: it won cups in Michigan and Los Angeles that year | [Leafly](https://www.leafly.com/strains/original-glue) |
+| Master Kush from Skunk #1 | `widely-reported` | `disputed`: Leafly names two Hindu Kush landraces and no Skunk | [Leafly](https://www.leafly.com/strains/master-kush) |
+
+**Read, and not counted as support:**
+
+- GMO Cookies: Leafly names Chemdog, we name its offspring Chem D.
+- Cherry Pie: Leafly names F1 Durb (an opened, disputed link), not Durban Poison.
+- Fire OG and Tahoe OG: Leafly lists SFV OG Kush, which is not the SFV OG cut.
+- Do-Si-Dos: Leafly says only "a GSC phenotype", not OGKB.
+- Green Crack: Leafly says "an unknown indica", not Afghani.
+- Stardawg: Leafly says Chemdog 4 x Tres Dawg. Chem D is one step further back.
+- Amnesia Haze: Leafly's text speaks of South Asian and Jamaican landraces, its family list of Haze and Afghani. Thai is in neither.
+
+**Supported only by the family list on the page, not by its text:** Afghani for Blueberry, Haze and Afghani for Amnesia Haze, Shiva Skunk for Cinderella 99. Blueberry's text even says "Purple Thai with Thai".
+
+**Supported through a page in between:** Gary Payton from GSC (through Snowman), SinMint Cookies from Master Kush (through Blue Power), Starfighter from Alien Dawg (through Lemon Alien Dawg).
+
+**Parts of an opened story that Leafly does not tell:** the G13 Labs claim and Seth Rogen's remark (Pineapple Express), the accident and the 2017 lawsuit (GG4), Kyle Kushman's account (Strawberry Cough), the Chiltern Hills and Exodus (Cheese), the son's date of about 1979 (Blueberry), and the decade given for Trainwreck. They still rest on search excerpts.
 
 ## Round 2: pages opened and read
 
 Leafly, Wikipedia, PubMed and PubMed Central could be opened. A source is marked `full-text` only if its page was read, and `abstract` if only the abstract was.
 
-| | Total | With a source read in full | Abstract at best | Search excerpts only |
+| After round 2 | Total | Source opened | Abstract at best | Search excerpts only |
 |---|---|---|---|---|
 | Events | 40 | 27 | 9 | 4 |
 | Strains and landraces | 187 | 122 | 2 | 63 |
@@ -73,13 +108,13 @@ Dates were also corrected for GSC, Blue Dream, Mimosa, Ice Cream Cake, the hippi
 
 ## Could not be confirmed (left as they were)
 
-- **No readable source yet (8):** Valley Fire, Mama Thai, Terple, Pure Guava, Miami White Kush, Purple Cream, Laotian, Manga Rosa. The other ten entries missed in round 1 now have at least one page read. For Vietnamese, Burmese, Aceh, Kandahar and Afghan Kush it covers the country or plant type, not the named variety.
-- **Nine older `documented` links:** they rest on Sensi Seeds, Brothers Grimm and Bedrocan pages that could not be opened.
-- **Four events:** New Spain, the Mississippi farm, Blueberry and Cheese rest on search excerpts alone. The Lalibela pipe paper itself was not read either.
+- **No readable source yet (26 entries, 52 links):** among them Valley Fire, Mama Thai, Terple, Pure Guava, Miami White Kush, Purple Cream, Laotian, Manga Rosa, Chem D, Godfather and the five Bedrocan products. Of the 18 entries missed in round 1, ten now have at least one page read. For Vietnamese, Burmese, Aceh, Kandahar and Afghan Kush it covers the country or plant type, not the named variety.
+- **Nine older `documented` links:** they rest on Sensi Seeds, Brothers Grimm and Bedrocan pages that could not be opened. Leafly gives the same parents for all but Bedrocan.
+- **Two events:** New Spain and the Mississippi farm rest on search excerpts alone. The Lalibela pipe paper itself was not read either.
 - **Thin details:** Critical Mass's late-1990s date, Cereal Milk's 2019 date (one source), the failed Soviet eradication in the Chu Valley, and Michoacán being "virtually extinct" (one newspaper line). RS-11 is given by some as Pink Guava x OZ Kush.
 - **Cookies' founding year:** the company says 2010, two listings say 2012; the event says "around 2010".
 - **Ganja reaching Jamaica in 1845:** proof is thin, and the label says so.
 
-## Read in full before launch
+## Open and read before launch
 
 The April 2026 Federal Register order and the December recommendation; the Lalibela pipe paper; the Leaf Magazines Chemdog history; the Westword piece on Dark Horse Genetics. The rescheduling entry will need updating when the DEA decides.

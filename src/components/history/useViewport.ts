@@ -13,17 +13,21 @@ interface Options<Scene> {
   assumed: Size
   /** What the drawing shows. When it changes, the camera flies to its `home`. */
   scene?: Scene
+  /** The scene only moves on: a reader who has taken the drawing into their own hands keeps their view. */
+  follow?: boolean
   home: (size: Size, scene: Scene) => View
   /** The part of the element nothing lies over. The drawing keeps to it. Default: all of it. */
   open?: (size: Size) => Box
+  /** How much empty room may show beside the drawing, in px. */
+  slack?: number
 }
 
 const DRAG_START = 5
 const PAN_STEP = 80
-const EMPTY_EDGE = 60
+const SLACK = 60
 
 /** Pan and zoom by mouse, touch, trackpad and keyboard, for a drawing inside a fixed box. */
-export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, home, open = whole }: Options<Scene>) {
+export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, follow = false, home, open = whole, slack = SLACK }: Options<Scene>) {
   const box = useRef<HTMLDivElement>(null)
   const measured = useSize(box)
   const size = measured ?? assumed
@@ -41,6 +45,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   const running = useRef<{ stop: () => void } | null>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const dragged = useRef(false)
+  const byHand = useRef(false)
   const reduceMotion = useStill()
 
   useEffect(() => {
@@ -58,7 +63,7 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
       const at = k === next.k ? next : zoomAt(next, k / next.k, size.width / 2, size.height / 2)
       const axis = (offset: number, start: number, room: number, origin: number, length: number) => {
         const edge = offset + origin * k - start
-        const kept = length <= room ? Math.min(room - length, Math.max(0, edge)) : Math.min(EMPTY_EDGE, Math.max(room - length - EMPTY_EDGE, edge))
+        const kept = length <= room ? Math.min(room - length, Math.max(0, edge)) : Math.min(slack, Math.max(room - length - slack, edge))
         return kept + start - origin * k
       }
       return {
@@ -67,11 +72,12 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
         y: axis(at.y, free.y, free.height, content.y, content.height * k),
       }
     },
-    [content.height, content.width, content.x, content.y, maxK, minK, free.height, free.width, free.x, free.y, size.height, size.width],
+    [content.height, content.width, content.x, content.y, maxK, minK, free.height, free.width, free.x, free.y, size.height, size.width, slack],
   )
 
   const set = useCallback(
     (next: View) => {
+      byHand.current = true
       running.current?.stop()
       live.current = hold(next)
       setMoved(live.current)
@@ -101,12 +107,15 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
   useEffect(() => {
     if (flownTo.current === scene) return
     flownTo.current = scene
+    if (follow && byHand.current) return
+    byHand.current = false
     flyTo(home(size, scene as Scene))
   })
 
   const zoomBy = useCallback(
     (factor: number) => {
       setEngaged(true)
+      byHand.current = true
       flyTo(zoomAt(live.current, factor, size.width / 2, size.height / 2))
     },
     [flyTo, size],
@@ -140,7 +149,10 @@ export function useViewport<Scene = undefined>({ content, maxK, assumed, scene, 
     pointers.current.delete(event.pointerId)
   }
 
-  const showAll = () => flyTo(fit(content, free, minK))
+  const showAll = () => {
+    byHand.current = true
+    flyTo(fit(content, free, minK))
+  }
 
   const handlers = {
     onPointerDown: (event: PointerEvent) => {

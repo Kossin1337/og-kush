@@ -753,6 +753,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Red Congolese",
+          "url": "https://www.leafly.com/strains/red-congolese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "The Spokesman-Review: Strain of the month, Red Congolese",
           "url": "https://spokesman.com/stories/2019/oct/23/strain-month-red-congolese",
           "sourceType": "press",
@@ -1752,6 +1758,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Blueberry",
+          "url": "https://www.leafly.com/strains/blueberry",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
           "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
           "sourceType": "press",
@@ -2311,11 +2323,17 @@
         "lat": 36.17497,
         "lon": -115.13722
       },
-      "era": "by 2015",
+      "era": "by 2014",
       "breeder": "GG Strains (Joesy Whales)",
       "story": "An accident: a Chem's Sister plant turned hermaphrodite and pollinated Sour Dubb, and a seedling was later crossed with Chocolate Diesel. Renamed GG4 or Original Glue after a 2017 trademark suit by the glue company.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Original Glue (GG4)",
+          "url": "https://www.leafly.com/strains/original-glue",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Gorilla Glue #4",
           "url": "https://weedmaps.com/strains/gorilla-glue-4",
@@ -2475,6 +2493,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Trainwreck",
+          "url": "https://www.leafly.com/strains/trainwreck",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Trainwreck (Humboldt Seed Organisation)",
           "url": "https://seedfinder.eu/en/strain-info/trainwreck/humboldt-seed-organisation",
           "sourceType": "community",
@@ -2587,6 +2611,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Harlequin",
+          "url": "https://www.leafly.com/strains/harlequin",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Harlequin (CBD): A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -2640,6 +2670,12 @@
       "story": "Among the first cultivars known for CBD. SeedFinder's Resin Seeds entry gives MK Ultra x G13 Haze; other databases say Reina Madre x NYC Diesel.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Cannatonic",
+          "url": "https://www.leafly.com/strains/cannatonic",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Cannatonic (Resin Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
@@ -2794,6 +2830,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Shiva Skunk",
+          "url": "https://www.leafly.com/strains/shiva-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Shiva Skunk Feminised",
           "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
           "sourceType": "breeder",
@@ -2834,6 +2876,12 @@
       "story": "Released in 1990 and described by Sensi Seeds as its first project to bring in an Afghani line, crossed with Skunk #1.",
       "confidence": "documented",
       "sources": [
+        {
+          "title": "Leafly strain page: Super Skunk",
+          "url": "https://www.leafly.com/strains/super-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Sensi Seeds: Super Skunk",
           "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
@@ -3007,6 +3055,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Skunk",
+          "url": "https://www.leafly.com/strains/lemon-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Lemon Skunk",
           "url": "https://weedmaps.com/strains/lemon-skunk",
           "sourceType": "community",
@@ -3041,6 +3095,12 @@
       "story": "Florida clone from the OG Kush circle. It is called an OG Kush selection, a sibling grown from the same seeds, or an Emerald Triangle x Hindu Kush cross. The name is said to come from the triangle that Tampa, Miami and Jacksonville draw on the map.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Triangle Kush",
+          "url": "https://www.leafly.com/strains/triangle-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Triangle Kush",
           "url": "https://weedmaps.com/strains/triangle-kush",
@@ -3083,6 +3143,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Animal Mints",
+          "url": "https://www.leafly.com/strains/animal-mints",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Animal Mints (Seed Junky Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/animal-mints/seed-junky-genetics",
           "sourceType": "community",
@@ -3106,6 +3172,12 @@
       "story": "GSC crossed with a backcrossed Fire OG, according to B.C. Bud Depot's description on SeedFinder.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Animal Cookies",
+          "url": "https://www.leafly.com/strains/animal-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Animal Cookies (B.C. Bud Depot)",
           "url": "https://seedfinder.eu/index.php/en/strain-info/animal-cookies/bc-bud-depot",
@@ -3166,6 +3238,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Sour Dubb",
+          "url": "https://www.leafly.com/strains/sour-dubble",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder genealogy: Sour Dubb x Sis Lights (Zoolander Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/sour-dubb-x-sis-lights/zoolander-seeds/genealogy",
           "sourceType": "community",
@@ -3189,6 +3267,12 @@
       "story": "Sour Diesel offspring and third parent of GG4. The other side is given as Chocolate Trip or as Chocolate Thai.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Chocolate Diesel",
+          "url": "https://www.leafly.com/strains/chocolate-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder genealogy: Sister Glue (GG Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/sister-glue/gg-genetics/genealogy",
@@ -3285,6 +3369,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Pineapple Express",
+          "url": "https://www.leafly.com/strains/pineapple-express",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Pineapple Express",
           "url": "https://weedmaps.com/strains/pineapple-express",
           "sourceType": "community",
@@ -3380,6 +3470,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: MAC",
+          "url": "https://www.leafly.com/strains/mac",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
           "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",
           "sourceType": "community",
@@ -3414,6 +3510,12 @@
       "story": "A single unusual plant from a pack of Skunk #1 seeds, reportedly grown in the Chiltern Hills in 1988-89 and later spread by the Exodus community in Luton.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Cheese",
+          "url": "https://www.leafly.com/strains/cheese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "7 Best Cheese Strains: A Cheese Strain Guide",
           "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",
@@ -3491,6 +3593,12 @@
       "story": "Said to have been smuggled out of the US government cannabis programme in Mississippi. The programme is real, but there is no evidence that this plant came from it.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: G13",
+          "url": "https://www.leafly.com/strains/g-13",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: G-13 (Unknown or Legendary)",
           "url": "https://seedfinder.eu/en/strain-info/g-13/unknown-or-legendary",
@@ -3579,6 +3687,12 @@
       "story": "Bred by Soma in Amsterdam and renamed after the attacks of 11 September 2001. Listed as Mexican x Afghani or as Sour Diesel x Afghani/Hawaiian.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: NYC Diesel",
+          "url": "https://www.leafly.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: NYC Diesel (Soma Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/nyc-diesel/soma-seeds",
@@ -3928,6 +4042,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Strawberry Cough",
+          "url": "https://www.leafly.com/strains/strawberry-cough",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Strawberry Cough",
           "url": "https://weedmaps.com/strains/strawberry-cough",
           "sourceType": "community",
@@ -4100,6 +4220,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: The White",
+          "url": "https://www.leafly.com/strains/the-white",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: The White (clone only)",
           "url": "https://seedfinder.eu/en/strain-info/the-white/clone-only-strains",
           "sourceType": "community",
@@ -4160,6 +4286,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Face Off OG",
+          "url": "https://www.leafly.com/strains/face-off-og",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Face Off OG",
           "url": "https://weedmaps.com/strains/face-off-og",
           "sourceType": "community",
@@ -4184,6 +4316,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: OGKB",
+          "url": "https://www.leafly.com/strains/ogkb",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: OG Kush Breath",
           "url": "https://weedmaps.com/strains/og-kush-breath-ogkb",
           "sourceType": "community",
@@ -4207,6 +4345,12 @@
       "story": "Best known in Canada. Growers point to Vancouver Island and to a relative of OG Kush, but nobody has shown who made it or from what.",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Pink Kush",
+          "url": "https://www.leafly.com/strains/pink-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Ontario Cannabis Store: Pink Kush",
           "url": "https://ocs.ca/blogs/cannabis-strains/pink-kush-strain-info",
@@ -4429,6 +4573,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Tree",
+          "url": "https://www.leafly.com/strains/lemon-tree",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Lemon Tree",
           "url": "https://weedmaps.com/strains/lemon-tree",
           "sourceType": "community",
@@ -4518,6 +4668,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Hash Plant",
+          "url": "https://www.leafly.com/strains/hash-plant",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Hash Plant (breeder listing)",
           "url": "https://sensiseeds.com/cannabis-seeds/sensi-seeds/hash-plant",
           "sourceType": "breeder",
@@ -4548,6 +4704,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Cinderella 99",
+          "url": "https://www.leafly.com/strains/cinderella-99",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Brothers Grimm Seeds: Cinderella 99 official history",
           "url": "https://brothersgrimmseeds.com/cinderella-99-official-history/",
           "sourceType": "breeder",
@@ -4571,6 +4733,12 @@
       "story": "Afghani x Skunk #1. It is listed as 'formerly known as Big Bud', the older Dutch line with the same reported parents.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Critical Mass",
+          "url": "https://www.leafly.com/strains/critical-mass",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Critical Mass (Mr Nice Seedbank)",
           "url": "https://seedfinder.eu/en/strain-info/critical-mass/mr-nice-seedbank",
@@ -4631,6 +4799,12 @@
       "story": "British cross of the Exodus Cheese clone with Blueberry, from Big Buddha Seeds. Some listings add an Afghani parent.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Blue Cheese",
+          "url": "https://www.leafly.com/strains/blue-cheese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Blue Cheese",
           "url": "https://weedmaps.com/strains/blue-cheese",
@@ -4697,6 +4871,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Sour Tsunami",
+          "url": "https://www.leafly.com/strains/sour-tsunami",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Sour Tsunami",
           "url": "https://weedmaps.com/strains/sour-tsunami",
           "sourceType": "community",
@@ -4761,6 +4941,12 @@
       "story": "Harle-Tsu x ACDC, named in memory of the CBD breeder Lawrence Ringo, who died in 2014. It joins the two main American CBD families.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Ringo's Gift",
+          "url": "https://www.leafly.com/strains/ringos-gift",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Ringo's Gift genealogy",
           "url": "https://seedfinder.eu/en/strain-info/ringos-gift/unknown-or-legendary/genealogy",
@@ -4851,6 +5037,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Starfighter",
+          "url": "https://www.leafly.com/strains/starfighter",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Starfighter (Alien Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/starfighter/alien-genetics",
           "sourceType": "community",
@@ -4910,6 +5102,12 @@
       "story": "GSC (Forum cut) x Blue Power by Sin City Seeds. Blue Power, the company's flagship, was itself built on a clone bought in a Los Angeles shop.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: SinMint Cookies",
+          "url": "https://www.leafly.com/strains/sinmint-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: SinMint Cookies",
           "url": "https://weedmaps.com/strains/sinmint-cookies",
@@ -5001,6 +5199,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: TK41 (Gushers)",
+          "url": "https://www.leafly.com/strains/gushers",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Gushers",
           "url": "https://weedmaps.com/strains/gushers",
           "sourceType": "community",
@@ -5060,6 +5264,12 @@
       "story": "The Y x Snowman, selection number 20, named after the basketball player. Snowman descends from Girl Scout Cookies, and The Y is linked to the same family.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Gary Payton",
+          "url": "https://www.leafly.com/strains/gary-payton",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Leaf Magazines: Behind the strain, Gary Payton",
           "url": "https://leafmagazines.com/learn/behind-the-strain-gary-payton/",
@@ -5220,6 +5430,12 @@
       "story": "Tangie x Lemon Skunk from Crockett Family Farms of California's Central Coast. The breeder says the Lemon Skunk was a plant that had won at the 2014 Emerald Cup.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Clementine",
+          "url": "https://www.leafly.com/strains/clementine",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Clementine",
           "url": "https://weedmaps.com/strains/clementine",
@@ -5661,6 +5877,12 @@
       "story": "Cherry Pie x a backcrossed Chemdog male. SeedFinder credits South Fork Seed Collective, Weedmaps a Nevada company called Fleur.",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Cherry Chem",
+          "url": "https://www.leafly.com/strains/cherry-chem",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Cherry Chem (South Fork Seed Collective)",
           "url": "https://seedfinder.eu/en/strain-info/cherry-chem/south-fork-seeds-collective",
@@ -6273,6 +6495,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Skunk #1",
+          "url": "https://www.leafly.com/strains/skunk-1",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
           "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
           "sourceType": "press",
@@ -6292,6 +6520,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Skunk #1",
+          "url": "https://www.leafly.com/strains/skunk-1",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
           "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
           "sourceType": "press",
@@ -6310,6 +6544,12 @@
       "child": "skunk-1",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Skunk #1",
+          "url": "https://www.leafly.com/strains/skunk-1",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "High Times: History of hybrids - how breeding and selection led to modern marijuana",
           "url": "https://hightimes.com/grow/history-hybrids-how-breeding-selection-led-modern-marijuana/",
@@ -6362,6 +6602,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Blueberry",
+          "url": "https://www.leafly.com/strains/blueberry",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: DJ Short Blueberry",
           "url": "https://weedmaps.com/strains/dj-short-blueberry",
           "sourceType": "community",
@@ -6380,6 +6626,12 @@
       "child": "blueberry",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Blueberry",
+          "url": "https://www.leafly.com/strains/blueberry",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: DJ Short Blueberry",
           "url": "https://weedmaps.com/strains/dj-short-blueberry",
@@ -6527,6 +6779,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Jack Herer",
+          "url": "https://www.leafly.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Jack Herer",
           "url": "https://weedmaps.com/strains/jack-herer",
           "sourceType": "community",
@@ -6540,6 +6798,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Jack Herer",
+          "url": "https://www.leafly.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Jack Herer",
           "url": "https://weedmaps.com/strains/jack-herer",
           "sourceType": "community",
@@ -6552,6 +6816,12 @@
       "child": "jack-herer",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Jack Herer",
+          "url": "https://www.leafly.com/strains/jack-herer",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Jack Herer",
           "url": "https://weedmaps.com/strains/jack-herer",
@@ -6623,6 +6893,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: OG Kush",
+          "url": "https://www.leafly.com/strains/og-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: OG Kush (ogk)",
           "url": "https://weedmaps.com/strains/ogk",
           "sourceType": "community",
@@ -6635,6 +6911,12 @@
       "child": "og-kush",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: OG Kush",
+          "url": "https://www.leafly.com/strains/og-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: OG Kush (ogk)",
           "url": "https://weedmaps.com/strains/ogk",
@@ -6649,6 +6931,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: OG Kush",
+          "url": "https://www.leafly.com/strains/og-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: OG Kush (ogk)",
           "url": "https://weedmaps.com/strains/ogk",
           "sourceType": "community",
@@ -6661,6 +6949,12 @@
       "child": "sour-diesel",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Sour Diesel",
+          "url": "https://www.leafly.com/strains/sour-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Phylos: Sour Diesel",
           "url": "https://phylos.bio/variety/PGT-102325/sour-diesel",
@@ -6680,6 +6974,12 @@
       "child": "sour-diesel",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Sour Diesel",
+          "url": "https://www.leafly.com/strains/sour-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Phylos: Sour Diesel",
           "url": "https://phylos.bio/variety/PGT-102325/sour-diesel",
@@ -6745,6 +7045,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://www.leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Granddaddy Purple",
           "url": "https://weedmaps.com/strains/granddaddy-purple",
           "sourceType": "community",
@@ -6757,6 +7063,12 @@
       "child": "granddaddy-purple",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Granddaddy Purple",
+          "url": "https://www.leafly.com/strains/granddaddy-purple",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Granddaddy Purple",
           "url": "https://weedmaps.com/strains/granddaddy-purple",
@@ -6810,6 +7122,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Blue Dream",
+          "url": "https://www.leafly.com/strains/blue-dream",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "High Times (Blue Dream history)",
           "url": "https://hightimes.com/?p=299117",
           "sourceType": "press",
@@ -6828,6 +7146,12 @@
       "child": "blue-dream",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Blue Dream",
+          "url": "https://www.leafly.com/strains/blue-dream",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "High Times (Blue Dream history)",
           "url": "https://hightimes.com/?p=299117",
@@ -6936,6 +7260,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Wedding Cake",
+          "url": "https://www.leafly.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Triangle Mints",
           "url": "https://weedmaps.com/strains/triangle-mints",
           "sourceType": "community",
@@ -6954,6 +7284,12 @@
       "child": "wedding-cake",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Wedding Cake",
+          "url": "https://www.leafly.com/strains/wedding-cake",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Triangle Mints",
           "url": "https://weedmaps.com/strains/triangle-mints",
@@ -7012,6 +7348,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Original Glue (GG4)",
+          "url": "https://www.leafly.com/strains/original-glue",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Gorilla Glue #4",
           "url": "https://weedmaps.com/strains/gorilla-glue-4",
           "sourceType": "community",
@@ -7030,6 +7372,12 @@
       "child": "gorilla-glue-4",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Original Glue (GG4)",
+          "url": "https://www.leafly.com/strains/original-glue",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Gorilla Glue #4",
           "url": "https://weedmaps.com/strains/gorilla-glue-4",
@@ -7050,6 +7398,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Original Glue (GG4)",
+          "url": "https://www.leafly.com/strains/original-glue",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Gorilla Glue #4",
           "url": "https://weedmaps.com/strains/gorilla-glue-4",
           "sourceType": "community",
@@ -7068,6 +7422,12 @@
       "child": "zkittlez",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: The Original Z",
+          "url": "https://www.leafly.com/strains/zkittlez",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Zkittlez: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/zkittlez-a-comprehensive-strain-guide",
@@ -7088,6 +7448,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Runtz",
+          "url": "https://www.leafly.com/strains/runtz",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps News: Where did Runtz strains come from",
           "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
           "sourceType": "press",
@@ -7101,6 +7467,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Runtz",
+          "url": "https://www.leafly.com/strains/runtz",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps News: Where did Runtz strains come from",
           "url": "https://weedmaps.com/news/2022/05/where-did-runtz-strains-come-from",
           "sourceType": "press",
@@ -7113,6 +7485,12 @@
       "child": "green-crack",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Green Crack",
+          "url": "https://www.leafly.com/strains/green-crack",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Green / Cush",
           "url": "https://weedmaps.com/strains/green",
@@ -7146,6 +7524,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Trainwreck",
+          "url": "https://www.leafly.com/strains/trainwreck",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7159,6 +7543,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Trainwreck",
+          "url": "https://www.leafly.com/strains/trainwreck",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7171,6 +7561,12 @@
       "child": "trainwreck",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Trainwreck",
+          "url": "https://www.leafly.com/strains/trainwreck",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Arcata Trainwreck Strain: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/arcata-trainwreck-strain-a-comprehensive-strain-guide",
@@ -7250,6 +7646,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Harlequin",
+          "url": "https://www.leafly.com/strains/harlequin",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Harlequin (CBD): A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7263,6 +7665,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Harlequin",
+          "url": "https://www.leafly.com/strains/harlequin",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Harlequin (CBD): A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7275,6 +7683,12 @@
       "child": "harlequin",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Harlequin",
+          "url": "https://www.leafly.com/strains/harlequin",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Harlequin (CBD): A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/harlequin-cbd-a-comprehensive-strain-guide",
@@ -7302,6 +7716,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Cannatonic",
+          "url": "https://www.leafly.com/strains/cannatonic",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Cannatonic (Resin Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
           "sourceType": "community",
@@ -7314,6 +7734,12 @@
       "child": "cannatonic",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Cannatonic",
+          "url": "https://www.leafly.com/strains/cannatonic",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Cannatonic (Resin Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/cannatonic/resin-seeds",
@@ -7424,6 +7850,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Shiva Skunk",
+          "url": "https://www.leafly.com/strains/shiva-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Shiva Skunk Feminised",
           "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
           "sourceType": "breeder",
@@ -7437,6 +7869,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Shiva Skunk",
+          "url": "https://www.leafly.com/strains/shiva-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Shiva Skunk Feminised",
           "url": "https://sensiseeds.com/en/feminized-seeds/shiva-skunk-feminised",
           "sourceType": "breeder",
@@ -7450,6 +7888,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Super Skunk",
+          "url": "https://www.leafly.com/strains/super-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Super Skunk",
           "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
           "sourceType": "breeder",
@@ -7469,6 +7913,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Super Skunk",
+          "url": "https://www.leafly.com/strains/super-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Super Skunk",
           "url": "https://sensiseeds.com/en/cannabis-seeds/sensi-seeds/super-skunk",
           "sourceType": "breeder",
@@ -7488,6 +7938,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Big Bud",
+          "url": "https://www.leafly.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Big Bud",
           "url": "https://weedmaps.com/strains/big-bud",
           "sourceType": "community",
@@ -7500,6 +7956,12 @@
       "child": "big-bud",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Big Bud",
+          "url": "https://www.leafly.com/strains/big-bud",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Big Bud",
           "url": "https://weedmaps.com/strains/big-bud",
@@ -7597,6 +8059,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Skunk",
+          "url": "https://www.leafly.com/strains/lemon-skunk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Lemon Skunk",
           "url": "https://weedmaps.com/strains/lemon-skunk",
           "sourceType": "community",
@@ -7636,6 +8104,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Animal Mints",
+          "url": "https://www.leafly.com/strains/animal-mints",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Animal Mints (Seed Junky Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/animal-mints/seed-junky-genetics",
           "sourceType": "community",
@@ -7655,6 +8129,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Animal Cookies",
+          "url": "https://www.leafly.com/strains/animal-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Animal Cookies (B.C. Bud Depot)",
           "url": "https://seedfinder.eu/index.php/en/strain-info/animal-cookies/bc-bud-depot",
           "sourceType": "community",
@@ -7667,6 +8147,12 @@
       "child": "chems-sister",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Chem's Sister",
+          "url": "https://www.leafly.com/strains/chems-sister",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Chem's Sister",
           "url": "https://weedmaps.com/strains/chem-s-sister",
@@ -7694,6 +8180,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Sour Dubb",
+          "url": "https://www.leafly.com/strains/sour-dubble",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sour Dub Strain: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/sour-dub-strain-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7706,6 +8198,12 @@
       "child": "chocolate-diesel",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Chocolate Diesel",
+          "url": "https://www.leafly.com/strains/chocolate-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder genealogy: Sister Glue (GG Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/sister-glue/gg-genetics/genealogy",
@@ -7783,6 +8281,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Cherry Pie",
+          "url": "https://www.leafly.com/strains/cherry-pie",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Cherry Pie",
           "url": "https://weedmaps.com/strains/cherry-pie",
           "sourceType": "community",
@@ -7808,6 +8312,12 @@
       "child": "pineapple-express",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Pineapple Express",
+          "url": "https://www.leafly.com/strains/pineapple-express",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Pineapple Express",
           "url": "https://weedmaps.com/strains/pineapple-express",
@@ -7841,6 +8351,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: MAC",
+          "url": "https://www.leafly.com/strains/mac",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
           "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",
           "sourceType": "community",
@@ -7853,6 +8369,12 @@
       "child": "cheese",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Cheese",
+          "url": "https://www.leafly.com/strains/cheese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "7 Best Cheese Strains: A Cheese Strain Guide",
           "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",
@@ -7886,6 +8408,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Amnesia Haze",
+          "url": "https://www.leafly.com/strains/amnesia-haze",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Amnesia Haze by Soma Seeds: A Comprehensive Strain Guide",
           "url": "https://www.jointcommerce.com/blog/amnesia-haze-by-soma-seeds-a-comprehensive-strain-guide",
           "sourceType": "community",
@@ -7898,6 +8426,12 @@
       "child": "amnesia-haze",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Amnesia Haze",
+          "url": "https://www.leafly.com/strains/amnesia-haze",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "The Genetic Backbone Of The World's Best-Known Sativas: The History Of Haze Cannabis Strains",
           "url": "https://benzinga.com/z/18200553",
@@ -7964,6 +8498,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: NYC Diesel",
+          "url": "https://www.leafly.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: NYC Diesel",
           "url": "https://weedmaps.com/strains/nyc-diesel",
           "sourceType": "community",
@@ -7982,6 +8522,12 @@
       "child": "nyc-diesel",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: NYC Diesel",
+          "url": "https://www.leafly.com/strains/nyc-diesel",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: NYC Diesel",
           "url": "https://weedmaps.com/strains/nyc-diesel",
@@ -8033,6 +8579,12 @@
       "child": "tangie",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Tangie",
+          "url": "https://www.leafly.com/strains/tangie",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Cannigma: Tangie strain",
           "url": "https://cannigma.com/strains/tangie/",
@@ -8181,6 +8733,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Thai",
+          "url": "https://www.leafly.com/strains/lemon-thai",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Lemon Thai",
           "url": "https://weedmaps.com/strains/lemon-thai",
           "sourceType": "community",
@@ -8193,6 +8751,12 @@
       "child": "tahoe-og",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Tahoe OG",
+          "url": "https://www.leafly.com/strains/tahoe-og",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Tahoe OG",
           "url": "https://weedmaps.com/strains/tahoe-og",
@@ -8226,6 +8790,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Master Kush",
+          "url": "https://www.leafly.com/strains/master-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Master Kush",
           "url": "https://weedmaps.com/strains/master-kush",
           "sourceType": "community",
@@ -8242,7 +8812,7 @@
     {
       "parent": "skunk-1",
       "child": "master-kush",
-      "confidence": "widely-reported",
+      "confidence": "disputed",
       "sources": [
         {
           "title": "Weedmaps strain page: Master Kush",
@@ -8263,6 +8833,12 @@
       "child": "strawberry-cough",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Strawberry Cough",
+          "url": "https://www.leafly.com/strains/strawberry-cough",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Strawberry Cough",
           "url": "https://weedmaps.com/strains/strawberry-cough",
@@ -8320,6 +8896,12 @@
       "child": "sfv-og",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: SFV OG",
+          "url": "https://www.leafly.com/strains/sfv-og",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: SFV OG",
           "url": "https://weedmaps.com/strains/sfv-og",
@@ -8396,6 +8978,12 @@
       "child": "fire-og",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Fire OG",
+          "url": "https://www.leafly.com/strains/fire-og",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Fire OG genealogy (The Cali Connection)",
           "url": "https://seedfinder.eu/en/strain-info/fire-og/the-cali-connection/genealogy",
@@ -8485,6 +9073,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Face Off OG",
+          "url": "https://www.leafly.com/strains/face-off-og",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Face Off OG",
           "url": "https://weedmaps.com/strains/face-off-og",
           "sourceType": "community",
@@ -8497,6 +9091,12 @@
       "child": "og-kush-breath",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: OGKB",
+          "url": "https://www.leafly.com/strains/ogkb",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: OG Kush Breath",
           "url": "https://weedmaps.com/strains/og-kush-breath-ogkb",
@@ -8516,6 +9116,12 @@
       "child": "pink-kush",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Pink Kush",
+          "url": "https://www.leafly.com/strains/pink-kush",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Ontario Cannabis Store: Pink Kush",
           "url": "https://ocs.ca/blogs/cannabis-strains/pink-kush-strain-info",
@@ -8788,6 +9394,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Tree",
+          "url": "https://www.leafly.com/strains/lemon-tree",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Lemon Tree",
           "url": "https://weedmaps.com/strains/lemon-tree",
           "sourceType": "community",
@@ -8806,6 +9418,12 @@
       "child": "lemon-tree",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Lemon Tree",
+          "url": "https://www.leafly.com/strains/lemon-tree",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Lemon Tree",
           "url": "https://weedmaps.com/strains/lemon-tree",
@@ -8851,6 +9469,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Hash Plant",
+          "url": "https://www.leafly.com/strains/hash-plant",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Hash Plant (breeder listing)",
           "url": "https://sensiseeds.com/cannabis-seeds/sensi-seeds/hash-plant",
           "sourceType": "breeder",
@@ -8864,6 +9488,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Cinderella 99",
+          "url": "https://www.leafly.com/strains/cinderella-99",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Brothers Grimm Seeds: Cinderella 99 official history",
           "url": "https://brothersgrimmseeds.com/cinderella-99-official-history/",
           "sourceType": "breeder",
@@ -8876,6 +9506,12 @@
       "child": "cinderella-99",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Cinderella 99",
+          "url": "https://www.leafly.com/strains/cinderella-99",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Brothers Grimm Seeds: Cinderella 99 official history",
           "url": "https://brothersgrimmseeds.com/cinderella-99-official-history/",
@@ -8896,6 +9532,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Critical Mass",
+          "url": "https://www.leafly.com/strains/critical-mass",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Critical Mass (Mr Nice Seedbank)",
           "url": "https://seedfinder.eu/en/strain-info/critical-mass/mr-nice-seedbank",
           "sourceType": "community",
@@ -8914,6 +9556,12 @@
       "child": "critical-mass",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Critical Mass",
+          "url": "https://www.leafly.com/strains/critical-mass",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Critical Mass (Mr Nice Seedbank)",
           "url": "https://seedfinder.eu/en/strain-info/critical-mass/mr-nice-seedbank",
@@ -8972,6 +9620,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Blue Cheese",
+          "url": "https://www.leafly.com/strains/blue-cheese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Blue Cheese",
           "url": "https://weedmaps.com/strains/blue-cheese",
           "sourceType": "community",
@@ -8990,6 +9644,12 @@
       "child": "blue-cheese",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Blue Cheese",
+          "url": "https://www.leafly.com/strains/blue-cheese",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Blue Cheese",
           "url": "https://weedmaps.com/strains/blue-cheese",
@@ -9010,6 +9670,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lowryder",
+          "url": "https://www.leafly.com/strains/lowryder",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Lowryder (Joint Doctor)",
           "url": "https://seedfinder.eu/en/strain-info/lowryder/joint-doctor",
           "sourceType": "community",
@@ -9028,6 +9694,12 @@
       "child": "lowryder",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Lowryder",
+          "url": "https://www.leafly.com/strains/lowryder",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Lowryder (Joint Doctor)",
           "url": "https://seedfinder.eu/en/strain-info/lowryder/joint-doctor",
@@ -9048,6 +9720,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Sour Tsunami",
+          "url": "https://www.leafly.com/strains/sour-tsunami",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Sour Tsunami",
           "url": "https://weedmaps.com/strains/sour-tsunami",
           "sourceType": "community",
@@ -9066,6 +9744,12 @@
       "child": "sour-tsunami",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Sour Tsunami",
+          "url": "https://www.leafly.com/strains/sour-tsunami",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Sour Tsunami",
           "url": "https://weedmaps.com/strains/sour-tsunami",
@@ -9086,6 +9770,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Harle-Tsu",
+          "url": "https://www.leafly.com/strains/harle-tsu",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Harle-Tsu",
           "url": "https://weedmaps.com/strains/harle-tsu",
           "sourceType": "community",
@@ -9104,6 +9794,12 @@
       "child": "harle-tsu",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Harle-Tsu",
+          "url": "https://www.leafly.com/strains/harle-tsu",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Harle-Tsu",
           "url": "https://weedmaps.com/strains/harle-tsu",
@@ -9124,6 +9820,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Ringo's Gift",
+          "url": "https://www.leafly.com/strains/ringos-gift",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Ringo's Gift genealogy",
           "url": "https://seedfinder.eu/en/strain-info/ringos-gift/unknown-or-legendary/genealogy",
           "sourceType": "community",
@@ -9142,6 +9844,12 @@
       "child": "ringos-gift",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Ringo's Gift",
+          "url": "https://www.leafly.com/strains/ringos-gift",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Ringo's Gift genealogy",
           "url": "https://seedfinder.eu/en/strain-info/ringos-gift/unknown-or-legendary/genealogy",
@@ -9181,6 +9889,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Alien Dawg",
+          "url": "https://www.leafly.com/strains/alien-dawg",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Alien Dawg",
           "url": "https://weedmaps.com/strains/alien-dawg",
           "sourceType": "community",
@@ -9200,6 +9914,12 @@
       "confidence": "disputed",
       "sources": [
         {
+          "title": "Leafly strain page: Alien Dawg",
+          "url": "https://www.leafly.com/strains/alien-dawg",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Alien Dawg",
           "url": "https://weedmaps.com/strains/alien-dawg",
           "sourceType": "community",
@@ -9218,6 +9938,18 @@
       "child": "starfighter",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Starfighter",
+          "url": "https://www.leafly.com/strains/starfighter",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly strain page: Lemon Alien Dawg",
+          "url": "https://www.leafly.com/strains/lemon-alien-dawg",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Starfighter (Alien Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/starfighter/alien-genetics",
@@ -9245,6 +9977,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Alien Cookies",
+          "url": "https://www.leafly.com/strains/alien-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Alien Cookies",
           "url": "https://weedmaps.com/strains/alien-cookies",
           "sourceType": "community",
@@ -9263,6 +10001,12 @@
       "child": "alien-cookies",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Alien Cookies",
+          "url": "https://www.leafly.com/strains/alien-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Alien Cookies",
           "url": "https://weedmaps.com/strains/alien-cookies",
@@ -9283,6 +10027,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: SinMint Cookies",
+          "url": "https://www.leafly.com/strains/sinmint-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: SinMint Cookies",
           "url": "https://weedmaps.com/strains/sinmint-cookies",
           "sourceType": "community",
@@ -9301,6 +10051,18 @@
       "child": "sinmint-cookies",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: SinMint Cookies",
+          "url": "https://www.leafly.com/strains/sinmint-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly strain page: Blue Power",
+          "url": "https://www.leafly.com/strains/blue-power",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Blue Power (Sin City Seeds)",
           "url": "https://seedfinder.eu/en/strain-info/blue-power/sin-city-seeds",
@@ -9391,6 +10153,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: TK41 (Gushers)",
+          "url": "https://www.leafly.com/strains/gushers",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Gushers",
           "url": "https://weedmaps.com/strains/gushers",
           "sourceType": "community",
@@ -9410,6 +10178,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: TK41 (Gushers)",
+          "url": "https://www.leafly.com/strains/gushers",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Gushers",
           "url": "https://weedmaps.com/strains/gushers",
           "sourceType": "community",
@@ -9428,6 +10202,12 @@
       "child": "biscotti",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Biscotti",
+          "url": "https://www.leafly.com/strains/biscotti",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Biscotti",
           "url": "https://weedmaps.com/strains/biscotti",
@@ -9467,6 +10247,18 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Gary Payton",
+          "url": "https://www.leafly.com/strains/gary-payton",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
+          "title": "Leafly strain page: Snowman",
+          "url": "https://www.leafly.com/strains/snowman",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Leaf Magazines: Behind the strain, Gary Payton",
           "url": "https://leafmagazines.com/learn/behind-the-strain-gary-payton/",
           "sourceType": "press",
@@ -9486,6 +10278,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Cereal Milk",
+          "url": "https://www.leafly.com/strains/cereal-milk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Cookies: Cereal Milk (brand listing)",
           "url": "https://cookiesdispensary.com/strains/cereal-milk/",
           "sourceType": "breeder",
@@ -9504,6 +10302,12 @@
       "child": "cereal-milk",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Cereal Milk",
+          "url": "https://www.leafly.com/strains/cereal-milk",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Cookies: Cereal Milk (brand listing)",
           "url": "https://cookiesdispensary.com/strains/cereal-milk/",
@@ -9657,6 +10461,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Clementine",
+          "url": "https://www.leafly.com/strains/clementine",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Clementine",
           "url": "https://weedmaps.com/strains/clementine",
           "sourceType": "community",
@@ -9675,6 +10485,12 @@
       "child": "clementine",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Clementine",
+          "url": "https://www.leafly.com/strains/clementine",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Weedmaps strain page: Clementine",
           "url": "https://weedmaps.com/strains/clementine",
@@ -9789,6 +10605,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Super Boof",
+          "url": "https://www.leafly.com/strains/super-boof",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "GreenState: Super Boof strain",
           "url": "https://www.greenstate.com/reviews/super-boof-strain/",
           "sourceType": "press",
@@ -9827,6 +10649,12 @@
       "confidence": "documented",
       "sources": [
         {
+          "title": "Leafly strain page: Mr. Nice",
+          "url": "https://www.leafly.com/strains/mr-nice",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Sensi Seeds: Mr Nice G13 x Hash Plant (breeder listing)",
           "url": "https://sensiseeds.com/en/regular/mr-nice-g13-x-hash-plant",
           "sourceType": "breeder",
@@ -9839,6 +10667,12 @@
       "child": "mr-nice",
       "confidence": "documented",
       "sources": [
+        {
+          "title": "Leafly strain page: Mr. Nice",
+          "url": "https://www.leafly.com/strains/mr-nice",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Sensi Seeds: Mr Nice G13 x Hash Plant (breeder listing)",
           "url": "https://sensiseeds.com/en/regular/mr-nice-g13-x-hash-plant",
@@ -10114,6 +10948,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Cherry Chem",
+          "url": "https://www.leafly.com/strains/cherry-chem",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Cherry Chem (South Fork Seed Collective)",
           "url": "https://seedfinder.eu/en/strain-info/cherry-chem/south-fork-seeds-collective",
           "sourceType": "community",
@@ -10132,6 +10972,12 @@
       "child": "cherry-chem",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Cherry Chem",
+          "url": "https://www.leafly.com/strains/cherry-chem",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Cherry Chem (South Fork Seed Collective)",
           "url": "https://seedfinder.eu/en/strain-info/cherry-chem/south-fork-seeds-collective",
@@ -10574,6 +11420,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Pineapple Express",
+          "url": "https://www.leafly.com/strains/pineapple-express",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Pineapple Express",
           "url": "https://weedmaps.com/strains/pineapple-express",
           "sourceType": "community",
@@ -10587,6 +11439,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Lemon Thai",
+          "url": "https://www.leafly.com/strains/lemon-thai",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Verilife: Hawaiian landrace strains",
           "url": "https://www.verilife.com/learn/hawaiian-landrace-strains",
           "sourceType": "community",
@@ -10599,6 +11457,12 @@
       "child": "maui-wowie",
       "confidence": "disputed",
       "sources": [
+        {
+          "title": "Leafly strain page: Maui Wowie",
+          "url": "https://www.leafly.com/strains/maui-wowie",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "Verilife: Hawaiian landrace strains",
           "url": "https://www.verilife.com/learn/hawaiian-landrace-strains",
@@ -10632,6 +11496,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Animal Cookies",
+          "url": "https://www.leafly.com/strains/animal-cookies",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "SeedFinder: Animal Cookies (BC Bud Depot)",
           "url": "https://seedfinder.eu/index.php/en/strain-info/animal-cookies/bc-bud-depot",
           "sourceType": "community",
@@ -10644,6 +11514,12 @@
       "child": "animal-mints",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Animal Mints",
+          "url": "https://www.leafly.com/strains/animal-mints",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Animal Mints (Seed Junky Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/animal-mints/seed-junky-genetics",
@@ -10683,6 +11559,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: Dosidos",
+          "url": "https://www.leafly.com/strains/do-si-dos",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Face Off OG",
           "url": "https://weedmaps.com/strains/face-off-og",
           "sourceType": "community",
@@ -10702,6 +11584,12 @@
       "confidence": "widely-reported",
       "sources": [
         {
+          "title": "Leafly strain page: MAC",
+          "url": "https://www.leafly.com/strains/mac",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
+        {
           "title": "Weedmaps strain page: Alien Cookies",
           "url": "https://weedmaps.com/strains/alien-cookies",
           "sourceType": "community",
@@ -10720,6 +11608,12 @@
       "child": "mac",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: MAC",
+          "url": "https://www.leafly.com/strains/mac",
+          "sourceType": "community",
+          "verification": "full-text"
+        },
         {
           "title": "SeedFinder: Miracle Alien Cookies (Capulator)",
           "url": "https://seedfinder.eu/en/strain-info/miracle-alien-cookies/capulator",

@@ -691,6 +691,12 @@
     "confidence": "widely-reported",
     "sources": [
       {
+        "title": "Leafly strain page: Blueberry",
+        "url": "https://www.leafly.com/strains/blueberry",
+        "sourceType": "community",
+        "verification": "full-text"
+      },
+      {
         "title": "We Talked To JD Short, Son of Legendary Eugene Breeder DJ Short, About The Origins of Blueberry",
         "url": "https://www.wweek.com/cannabis/2017/04/17/we-talked-to-jd-short-son-of-legendary-eugene-breeder-dj-short-about-the-origins-of-blueberry/",
         "sourceType": "press",
@@ -787,6 +793,12 @@
     ],
     "confidence": "widely-reported",
     "sources": [
+      {
+        "title": "Leafly strain page: Cheese",
+        "url": "https://www.leafly.com/strains/cheese",
+        "sourceType": "community",
+        "verification": "full-text"
+      },
       {
         "title": "7 Best Cheese Strains: A Cheese Strain Guide",
         "url": "https://sensiseeds.com/en/blog/7-best-cheese-strains-a-cheese-strain-guide",

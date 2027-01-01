@@ -6,6 +6,8 @@ import { chosenStrain, profiles, slim, terpeneNames, type StrainQuery } from '..
 
 const layout = layoutGenealogy(lineage)
 
+const opened = slim.edges.filter(({ check }) => check === 'opened').length
+
 type Props = { searchParams: StrainQuery }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -27,7 +29,8 @@ export default async function FamilyPage({ searchParams }: Props) {
         <h1>Who came from whom</h1>
         <p>
           Pick a bloom to move through the tree. Much of this history was passed on by word of mouth, so each link says how
-          well it is supported.
+          well it is supported. For {opened} of the {slim.edges.length} links we opened a source and read it. The others are
+          marked, because we have only seen them in search excerpts.
         </p>
       </div>
     </Family>

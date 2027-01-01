@@ -48,7 +48,7 @@ export default function Years({ years, steps, title, nameOf }: Props) {
       <p className={styles.year} data-words={typeof year === 'string' || undefined}>
         {typeof year === 'number' ? <Count year={year} /> : year}
       </p>
-      <p className={styles.names}>{now ? said : `${lit} strains. Pick a light to open one.`}</p>
+      <p className={styles.names}>{now ? said : `${lit} strains. Pick a bloom to open one.`}</p>
       <div className={styles.controls}>
         <button type="button" onClick={running ? pause : play}>
           {running ? 'Pause' : step >= end ? 'Play the years' : 'Go on'}

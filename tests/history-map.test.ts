@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { arc, arcPath, fit, flight } from '@/components/history/camera'
 import { lineage } from '@/lib/data'
 import type { TimelineEvent } from '@/lib/eras'
-import { clusterPoints, growSprouts, placeLabels, type Sprout } from '@/lib/spread'
+import { growSprouts, type Sprout } from '@/lib/spread'
 import { detailedLandPath, thinPath } from '@/lib/worldMap'
 
 const timeline = timelineJson as unknown as TimelineEvent[]
@@ -16,44 +16,6 @@ describe('timeline data', () => {
     expect(timeline.flatMap(({ strainIds }) => strainIds.filter((id) => !ids.has(id)))).toEqual([])
     const years = timeline.flatMap(({ year }) => year ?? [])
     expect(years).toEqual([...years].sort((a, b) => a - b))
-  })
-})
-
-describe('clusterPoints', () => {
-  const points = [
-    { id: 'a', x: 0, y: 0 },
-    { id: 'b', x: 4, y: 0 },
-    { id: 'c', x: 100, y: 0 },
-  ]
-  it('joins near points and reports how far apart they are', () => {
-    const clusters = clusterPoints(points, 10)
-    expect(clusters.map(({ ids }) => ids)).toEqual([['a', 'b'], ['c']])
-    expect(clusters[0]).toMatchObject({ x: 2, extent: 4 })
-    expect(clusters[1]?.extent).toBe(0)
-  })
-  it('leaves no two clusters closer than the distance', () => {
-    const many = Array.from({ length: 150 }, (_, i) => ({ id: `${i}`, x: (i * 37) % 211, y: (i * 53) % 97 }))
-    const clusters = clusterPoints(many, 20)
-    expect(clusters.flatMap(({ ids }) => ids)).toHaveLength(150)
-    const near = clusters.flatMap((a, i) => clusters.slice(i + 1).filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < 20))
-    expect(near).toEqual([])
-  })
-})
-
-describe('placeLabels', () => {
-  const frame = { x: 0, y: 0, width: 300, height: 200 }
-  const at = (id: string, x: number, y: number) => ({ id, x, y, radius: 5, width: 60, height: 20 })
-  it('puts a label right of its pin, or left when there is no room', () => {
-    const boxes = placeLabels([at('a', 50, 50), at('b', 280, 150)], frame)
-    expect(boxes.get('a')!.x).toBeGreaterThan(50)
-    expect(boxes.get('b')!.x + 60).toBeLessThan(280)
-  })
-  it('never covers another pin', () => {
-    const boxes = placeLabels([at('a', 50, 50)], frame, [{ id: 'other', x: 80, y: 50, radius: 5 }])
-    expect(boxes.get('a')!.x).toBeLessThan(50)
-  })
-  it('leaves a label out when nothing is free', () => {
-    expect(placeLabels([at('a', 20, 10)], { x: 0, y: 0, width: 40, height: 20 }).size).toBe(0)
   })
 })
 

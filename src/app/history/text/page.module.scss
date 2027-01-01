@@ -164,6 +164,95 @@
   }
 }
 
+/* On a phone the chapters are closed until someone opens them. */
+.chapter summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus. */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    width: 1.5rem;
+    height: 0.3rem;
+    border-radius: 99rem;
+    background: $canopy;
+  }
+
+  &:focus-visible {
+    border-radius: 1rem;
+    outline-offset: 0.5rem;
+  }
+
+  span {
+    display: none;
+  }
+
+  @include from($bp-md) {
+    display: block;
+    width: fit-content;
+    padding-right: 4rem;
+  }
+
+  @media screen and (width < $bp-md) {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: center;
+    align-content: center;
+    min-height: 5rem;
+    padding-right: 3rem;
+
+    h3 {
+      margin: 0;
+    }
+
+    .letter {
+      margin: 0;
+      font-size: 4.5rem;
+    }
+
+    span {
+      display: block;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* An era has a long name: its count goes under it. */
+    h3:not(.letter),
+    h3:not(.letter) + span {
+      grid-column: 1 / -1;
+    }
+
+  }
+}
+
+.chapter details:not([open]) > summary::after {
+  transform: rotate(90deg);
+}
+
+@media screen and (width < $bp-md) {
+  .chapter {
+    margin-bottom: 1.5rem;
+  }
+
+  .chapter [open] > summary {
+    margin-bottom: 2rem;
+
+    span {
+      display: none;
+    }
+  }
+}
+
 /* Facts in the margin, the story in the middle, what it rests on beside it. */
 .entry {
   display: grid;
@@ -383,6 +472,25 @@
 
   .chapter {
     margin: 0 0 6mm;
+
+    summary::before,
+    summary::after,
+    summary span {
+      display: none;
+    }
+
+    summary {
+      padding: 0;
+      break-inside: avoid;
+      break-after: avoid;
+    }
+
+    /* Also what a phone has closed. Browsers without this open it by script before they print. */
+    details::details-content {
+      display: block;
+      block-size: auto;
+      content-visibility: visible;
+    }
 
     h3,
     .letter {

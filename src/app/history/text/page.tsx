@@ -4,6 +4,7 @@ import Bloom from '@/components/history/Bloom'
 import { CHECK_LABEL, CHECK_MEANING, checkOf, type Check } from '@/components/history/check'
 import Checked from '@/components/history/Checked'
 import { CONFIDENCE_LABEL, LINK_MEANING } from '@/components/history/confidence'
+import Folds from '@/components/history/Folds'
 import HistoryNav from '@/components/history/HistoryNav'
 import PrintButton from '@/components/history/PrintButton'
 import SourceList from '@/components/SourceList'
@@ -34,6 +35,11 @@ const letters = [...lineage.nodes]
     const letter = /[A-Z]/.test(first) ? first : '1'
     return groups.set(letter, [...(groups.get(letter) ?? []), node])
   }, new Map<string, LineageNode[]>())
+
+const FIRST = 3
+/** What a closed chapter holds: its first names and how many more. */
+const inside = (names: string[]) =>
+  names.length > FIRST + 1 ? `${names.slice(0, FIRST).join(', ')} and ${names.length - FIRST} more` : names.join(', ')
 
 function Links({ title, items }: { title: string; items: Relative[] }) {
   if (items.length === 0) return null
@@ -155,12 +161,17 @@ export default function HistoryTextPage() {
         <h2 id="timeline-title">Timeline</h2>
         {eras.map((era) => (
           <section key={era.id} className={styles.chapter} aria-labelledby={`${era.id}-title`}>
-            <h3 id={`${era.id}-title`}>{era.name}</h3>
-            <ol>
-              {era.events.map((event) => (
-                <Event key={event.id} event={event} />
-              ))}
-            </ol>
+            <details data-fold="" open suppressHydrationWarning>
+              <summary>
+                <h3 id={`${era.id}-title`}>{era.name}</h3>
+                <span>{era.events.length} events</span>
+              </summary>
+              <ol>
+                {era.events.map((event) => (
+                  <Event key={event.id} event={event} />
+                ))}
+              </ol>
+            </details>
           </section>
         ))}
       </section>
@@ -169,17 +180,23 @@ export default function HistoryTextPage() {
         <h2 id="strains-title">Strains from A to Z</h2>
         {[...letters].map(([letter, nodes]) => (
           <section key={letter} id={`letter-${letter}`} className={styles.chapter} aria-labelledby={`title-${letter}`}>
-            <h3 id={`title-${letter}`} className={styles.letter}>
-              {letter === '1' ? '0–9' : letter}
-            </h3>
-            <ol>
-              {nodes.map((node) => (
-                <Strain key={node.id} node={node} />
-              ))}
-            </ol>
+            <details data-fold="" open suppressHydrationWarning>
+              <summary>
+                <h3 id={`title-${letter}`} className={styles.letter}>
+                  {letter === '1' ? '0–9' : letter}
+                </h3>
+                <span>{inside(nodes.map(({ name }) => shortName(plainName(name))))}</span>
+              </summary>
+              <ol>
+                {nodes.map((node) => (
+                  <Strain key={node.id} node={node} />
+                ))}
+              </ol>
+            </details>
           </section>
         ))}
       </section>
+      <Folds />
     </div>
   )
 }

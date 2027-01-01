@@ -114,7 +114,7 @@ export default function Combine({ lineage, selectedId, profiles, terpeneNames }:
                 <h3>{node.lead ? <Link href={`/strains/${node.id}`}>{shortName(node.name)}</Link> : shortName(node.name)}</h3>
                 <p>
                   {isChild ? 'The cross' : `Parent, ${note.toLowerCase()}`}
-                  {!isChild && <Checked check={check} />}
+                  {!isChild && <Checked check={check} exceptions />}
                 </p>
                 {rows.length > 0 && profile && (
                   <>

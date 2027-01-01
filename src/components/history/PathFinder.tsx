@@ -46,7 +46,7 @@ function Line({ kin, lineage, nodeOf, onSelect }: { kin: Kinship; lineage: SlimL
         {[...links].reverse().map((edge) => (
           <li key={edge.child} data-confidence={edge.confidence}>
             <small>
-              {CONFIDENCE_LABEL[edge.confidence]} <Checked check={checkOn(edge)} />
+              {CONFIDENCE_LABEL[edge.confidence]} <Checked check={checkOn(edge)} exceptions />
             </small>
             {strain(edge.child)}
           </li>
