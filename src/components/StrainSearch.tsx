@@ -51,14 +51,18 @@ export default function StrainSearch({ strains }: { strains: SearchableStrain[] 
       </Link>
     </li>
   ))
-  const otherRows = others.map(({ kind, title, href }) => (
-    <li key={href}>
-      <Link href={href}>
-        <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />
-        {title}
-      </Link>
-    </li>
-  ))
+  const otherRows = others.map(({ kind, title, href }) => {
+    // "13 strains described as diesel": the number goes where the other rows have their picture.
+    const [, count, counted] = /^(\d+) (strains? described as .+)$/.exec(title) ?? []
+    return (
+      <li key={href}>
+        <Link href={href}>
+          {count ? <i data-count>{count}</i> : <i style={kind === 'Terpene' ? terpeneField(href.replace('/terpenes/', '')) : undefined} />}
+          {counted ? counted.charAt(0).toUpperCase() + counted.slice(1) : title}
+        </Link>
+      </li>
+    )
+  })
 
   return (
     <form className={styles.form} action="/strains" onSubmit={onSubmit} role="search">

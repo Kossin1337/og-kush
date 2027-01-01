@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GET } from '@/app/search-index.json/route'
-import { topicsAsked } from '@/lib/questions'
+import { SMELLS, smellsNamed, topicsAsked } from '@/lib/questions'
 import { searchStrains } from '@/lib/search'
 import { searchSite, type SearchEntry } from '@/lib/siteSearch'
 import { strains } from '@/lib/data'
@@ -31,6 +31,17 @@ describe('questions', () => {
     ['does weed cause cancer', '/research/about/cancer'],
     ['weed for period pain', '/research/about/pain'],
     ['Will OG Kush help my anxiety?', '/research/about/anxiety'],
+    // Smells, as people talk about them
+    ['weed that smells like oranges', '/strains?aroma=orange'],
+    ['strong smell of petrol', '/strains?aroma=diesel'],
+    ['smell of pine', '/strains?aroma=pine'],
+    ['smells like lemon', '/strains?aroma=lemon'],
+    ['something that tastes like blueberry', '/strains?aroma=berry'],
+    ['strain with a citrusy aroma', '/strains?aroma=citrus'],
+    ['petrol', '/strains?aroma=diesel'],
+    ['citrusy weed', '/strains?aroma=citrus'],
+    ['what does blue dream smell like', '/strains/blue-dream'],
+    ['weed that smells like roses', '/terpenes/geraniol'],
     // Guides and terpenes
     ['what is a terpene', '/learn/what-are-terpenes'],
     ['indica or sativa', '/learn/indica-versus-sativa'],
@@ -51,6 +62,11 @@ describe('questions', () => {
   it('finds every strain by its own name, and every topic page by its name', () => {
     for (const { id, name } of strains) expect(searchStrains(strains, name)[0]?.id, name).toBe(id)
     for (const { slug, name } of TOPIC_PAGES) expect(topicsAsked(`weed and ${name}`), name).toContain(slug)
+  })
+  it('only leads to smells that strains are described with, and knows every one of them', () => {
+    const described = new Set(strains.flatMap(({ aromas = [] }) => aromas))
+    for (const smell of SMELLS.flatMap(([, smells]) => smells)) expect(described.has(smell), smell).toBe(true)
+    for (const smell of described) expect(smellsNamed(smell), smell).toContain(smell)
   })
   it('does not take ordinary words for a topic', () => {
     for (const query of ['og kush', 'citrus', 'best tasting strain', 'caryophyllene oxide']) expect(topicsAsked(query), query).toEqual([])

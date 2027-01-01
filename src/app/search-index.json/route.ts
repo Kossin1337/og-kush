@@ -1,5 +1,6 @@
 import { guides } from '@/components/learn/guides'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
+import { smellHref } from '@/lib/questions'
 import { TOPIC_PAGES, topicHref } from '@/lib/topicPages'
 import type { SearchEntry } from '@/lib/siteSearch'
 
@@ -20,7 +21,7 @@ const smells = Map.groupBy(strains.flatMap(({ aromas = [] }) => aromas), (smell)
 const smellPages: SearchEntry[] = [...smells].map(([smell, { length }]) => ({
   kind: 'Page',
   title: `${length} ${length === 1 ? 'strain' : 'strains'} described as ${smell}`,
-  href: `/strains?aroma=${encodeURIComponent(smell)}`,
+  href: smellHref(smell),
   keywords: 'smell aroma',
 }))
 

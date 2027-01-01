@@ -1,5 +1,5 @@
 import { mentions, normaliseText } from './paperFilters'
-import { understand } from './questions'
+import { asksForSmell, smellHref, smellsNamed, understand, withoutSmellTalk } from './questions'
 import { normalise, soundsLike } from './search'
 import { tellingWords } from './stopWords'
 
@@ -85,9 +85,20 @@ function matching(entries: SearchEntry[], words: string[]): Scored[] {
 export function searchSite(entries: SearchEntry[], query: string): SearchHit[] {
   const words = normaliseText(query).split(' ').filter(Boolean)
   if (words.length === 0) return []
-  const telling = tellingWords(words)
-  const meant = understand(entries, query)
+  const telling = asksForSmell(query) ? withoutSmellTalk(tellingWords(words)) : tellingWords(words)
+  let meant = understand(entries, query)
   let scored = matching(entries, words)
+  // "Petrol" or "citrusy" names nothing of ours, but it is a smell.
+  if (meant.length === 0 && !scored.some(({ hit }) => hit.kind !== 'Paper')) {
+    meant = smellsNamed(telling.join(' ')).flatMap((smell) => entries.filter(({ href }) => href === smellHref(smell)))
+  }
+  // No strain is described as roses, but geraniol smells of them.
+  if (meant.length === 0 && asksForSmell(query)) {
+    const singular = telling.map((word) => word.replace(/(?<=\w{3})s$/, ''))
+    meant = matching(entries.filter(({ kind }) => kind === 'Terpene'), singular)
+      .sort((a, b) => a.score - b.score)
+      .map(({ hit }) => hit)
+  }
   if (scored.length === 0 && telling.length < words.length) scored = matching(entries, telling)
   if (scored.length === 0 && meant.length === 0) {
     const asked = telling.join(' ')

@@ -51,7 +51,7 @@ export interface HeroNuggetProps {
   grown?: boolean
   /** Called once the first frame is on screen, so a still image underneath can be removed. */
   onReady?: () => void
-  /** The device cannot turn the bud at a bearable speed. */
+  /** The device cannot turn the bud at a bearable speed. Called again after each single turn it makes when asked to. */
   onStruggle?: () => void
 }
 
@@ -239,17 +239,21 @@ interface BudProps {
   spin: RefObject<SpinState>
   lamp: RefObject<Lamp>
   autoSpin: number
+  /** Called after one full turn. Without it the bud turns until it is stopped. */
+  onTurned?: () => void
   grown: boolean
   onReady?: () => void
 }
 
+/** Radians per second of the single turn on a slow device: a full circle in about seven seconds. */
+const SINGLE_TURN = 0.9
 const STEM_END = -cfg.shape.height / 2 - cfg.shape.stemLength
 const GROW_SECONDS = 4.2
 /** Direction of the hard glint on every resin head, before the pointer moves it. */
 const GLINT = [-0.42, 0.5, 0] as const
 const { key, rimLeft, rimRight } = cfg.light
 
-function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
+function Bud({ quality, spin, lamp, autoSpin, onTurned, grown, onReady }: BudProps) {
   const group = useRef<Group>(null)
   const light = useRef<DirectionalLight>(null)
   const growth = useMotionValue(grown ? 1 : 0)
@@ -272,6 +276,12 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
   )
   useEffect(() => () => disposeMeshes(meshes), [meshes])
   useEffect(() => invalidate(), [autoSpin, compiled, invalidate])
+
+  // Where the single turn ends, once one has begun.
+  const end = useRef<number | null>(null)
+  useEffect(() => {
+    end.current = null
+  }, [autoSpin, onTurned])
 
   // Shaders compile in the background first. Drawing right away would freeze the page while they do.
   useEffect(() => {
@@ -319,11 +329,18 @@ function Bud({ quality, spin, lamp, autoSpin, grown, onReady }: BudProps) {
     const { x, y } = lamp.current
     light.current?.position.set(key.position[0] + x * 3.4, key.position[1] + y * 2, key.position[2])
     glint.value.set(GLINT[0] + x * 0.55, GLINT[1] + y * 0.4, 0)
-    const moving = stepSpin(spin.current, Math.min(delta, 0.25), {
-      autoSpin,
+    const once = onTurned !== undefined && autoSpin > 0
+    if (once) end.current ??= spin.current.yaw + Math.PI * 2
+    // A slow device draws few frames, so each has to cover the time that really passed.
+    const moving = stepSpin(spin.current, Math.min(delta, once ? 0.6 : 0.25), {
+      autoSpin: once ? SINGLE_TURN : autoSpin,
       inertia: cfg.motion.inertia,
       maxTilt: cfg.motion.maxTilt,
     })
+    if (once && end.current !== null && spin.current.yaw >= end.current) {
+      stopSpin(spin.current)
+      onTurned()
+    }
     group.current?.rotation.set(spin.current.pitch, spin.current.yaw, 0)
     // The canvas only draws on demand: a still bud costs nothing.
     if (moving || following) invalidate()
@@ -400,6 +417,7 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
     stopSpin(spin.current)
     onStruggle?.()
   }
+  const turned = useCallback(() => onStruggle?.(), [onStruggle])
 
   useEffect(() => {
     const el = wrapper.current
@@ -466,8 +484,8 @@ export default function HeroNugget({ className, paused = false, zoom, grown = tr
         >
           <StudioLight />
           <FitCamera zoom={zoom} />
-          <AdaptiveResolution maxDpr={quality.maxDpr} onStruggle={rest} />
-          <Bud quality={quality} spin={spin} lamp={lamp} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} grown={grown || reducedMotion} onReady={onReady} />
+          <AdaptiveResolution maxDpr={quality.maxDpr} onStruggle={struggling ? undefined : rest} />
+          <Bud quality={quality} spin={spin} lamp={lamp} autoSpin={reducedMotion || paused ? 0 : cfg.motion.autoSpin} onTurned={struggling ? turned : undefined} grown={grown || reducedMotion} onReady={onReady} />
         </Canvas>
       )}
     </div>
