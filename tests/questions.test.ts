@@ -13,7 +13,8 @@ const first = (query: string) => searchSite(entries, query)[0]?.href
 describe('questions', () => {
   it.each([
     // Strains, also inside a sentence
-    ['where does OG Kush come from', '/strains/og-kush'],
+    ['where does OG Kush come from', '/strains/og-kush#origin'],
+    ['where is white widow from', '/strains/white-widow#origin'],
     ['what is in OG Kush and where does it come from', '/strains/og-kush'],
     ['og kush parents', '/history/family?strain=og-kush'],
     ['what is Sour Diesel crossed with?', '/history/family?strain=sour-diesel'],
@@ -55,7 +56,7 @@ describe('questions', () => {
 
   it('offers the strain and its origin when asked where it is from', () => {
     const found = searchSite(entries, 'where does OG Kush come from').slice(0, 2)
-    expect(found.map(({ href }) => href)).toEqual(['/strains/og-kush', '/history/map?strain=og-kush'])
+    expect(found.map(({ href }) => href)).toEqual(['/strains/og-kush#origin', '/strains/og-kush'])
   })
   it('finds nothing rather than something unrelated', () => {
     expect(searchSite(entries, 'qwertz')).toEqual([])

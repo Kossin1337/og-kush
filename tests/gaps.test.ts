@@ -30,6 +30,8 @@ describe('medical words', () => {
   it.each([
     ['zoloft', 'other-medicines'],
     ['xarelto', 'other-medicines'],
+    ['can i smoke with my blood pressure pills', 'other-medicines'],
+    ['weed and birth control', 'other-medicines'],
     ['clobazam', 'other-medicines'],
     ['epidiolex', 'epilepsy'],
     ['afib', 'heart'],
@@ -45,6 +47,8 @@ describe('echoOf', () => {
   it('names the word the page is not about', () => {
     expect(echoOf(entries, 'does weed help with migraines', '/research/about/pain')).toMatchObject({ word: 'migraines' })
     expect(echoOf(entries, 'can i smoke after a heart bypass', '/research/about/heart')?.word).toBeUndefined()
+    expect(echoOf(entries, 'what is the strongest thing for pain', '/research/about/pain')?.word).toBeUndefined()
+    expect(echoOf(entries, 'will i fail a drug test at work', '/research/about/driving')?.gap).toMatch(/no page on drug tests/)
     expect(echoOf(entries, 'sleep', '/research/about/sleep')).toBeNull()
     expect(echoOf(entries, 'which strain makes me less paranoid', '/research/about/anxiety')?.strain).toBe(true)
   })

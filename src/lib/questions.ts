@@ -10,11 +10,11 @@ import type { SearchEntry, SearchHit } from './siteSearch'
 
 /** How people ask about each topic page. The first match leads. */
 const TOPICS: [slug: string, asks: RegExp][] = [
-  ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|bab(y|ies)|birth\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
+  ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|bab(y|ies)|birth(?! control)\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
   ['driving', /\b(driv(e|es|er|ers|ing)|drove|cars?|traffic|crash\w*|behind the wheel)\b/],
   [
     'other-medicines',
-    /\b(antidepress\w*|ssris?|prozac|fluoxetine|zoloft|sertraline|lexapro|cipralex|escitalopram|celexa|citalopram|effexor|venlafaxine|wellbutrin|lithium|xanax|alprazolam|ativan|diazepam|clobazam|valproate|methadone|opioids?|oxycodone|morphine|tramadol|blood thinners?|warfarin|coumadin|xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|tacrolimus|beta blockers?|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
+    /\b(antidepress\w*|ssris?|prozac|fluoxetine|zoloft|sertraline|lexapro|cipralex|escitalopram|celexa|citalopram|effexor|venlafaxine|wellbutrin|lithium|xanax|alprazolam|ativan|diazepam|clobazam|valproate|methadone|opioids?|oxycodone|morphine|tramadol|blood thinners?|warfarin|coumadin|xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|tacrolimus|beta blockers?|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|birth control|contracepti\w*|insulin|metformin|antibiotics?|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
   ],
   ['heart', /\b(hearts?|coronary|arter(y|ies)|cardi\w*|afib|atrial|arrhythmia\w*|heartbeat|blood clots?|cardiovascular|strokes?|blood pressure|palpitations?|chest pains?)\b/],
   ['psychosis', /\b(psycho(sis|ses|tic)|schizo\w*|hallucinat\w*|delusion\w*)\b/],
@@ -41,7 +41,7 @@ const GUIDES: [slug: string, asks: RegExp][] = [
 ]
 
 const PARENTS = /\b(parents?|lineage|genetics?|family|offspring|cross(ed|es)?|descend\w*|ancest\w*|bred|breeder|made from|children of)\b/
-const ORIGIN = /\b(come from|comes from|came from|from where|origins?|originate\w*|born|began|begin|invented|history)\b/
+const ORIGIN = /\bwhere\b.* from$|\b(come from|comes from|came from|from where|origins?|originate\w*|born|began|begin|invented|history)\b/
 
 const asked = (rules: [string, RegExp][], query: string): string[] => {
   const text = normaliseText(query)
@@ -110,11 +110,11 @@ export function understand(entries: SearchEntry[], query: string): SearchHit[] {
       ? [page(`Compare ${pair.map(nameOf).join(' and ')}`, `/compare?${pair.map((strain, index) => `${'abc'[index]}=${idOf(strain)}`).join('&')}`)]
       : []
   const family = first && PARENTS.test(text) ? [page(`The family of ${nameOf(first)}`, `/history/family?strain=${idOf(first)}`)] : []
-  const origin = first && ORIGIN.test(text) ? [page(`Where ${nameOf(first)} began`, `/history/map?strain=${idOf(first)}`)] : []
+  const origin = first && ORIGIN.test(text) ? [page(`Where ${nameOf(first)} comes from`, first.kind === 'Strain' ? `/strains/${idOf(first)}#origin` : `/history/map?strain=${idOf(first)}`)] : []
 
   const smells = asksForSmell(query) ? smellsNamed(query).flatMap((smell) => at(smellHref(smell))) : []
   const [smellsFirst, smellsAfter] = comparesSmell(query) ? [smells, []] : [[], smells]
 
-  const hits: SearchHit[] = [...topics, ...smellsFirst, ...compared, ...family, ...strains, ...smellsAfter, ...origin, ...terpenes, ...guides]
+  const hits: SearchHit[] = [...topics, ...smellsFirst, ...compared, ...family, ...(text.startsWith('where') ? origin : []), ...strains, ...smellsAfter, ...origin, ...terpenes, ...guides]
   return hits.filter(({ href }, index) => hits.findIndex((hit) => hit.href === href) === index)
 }

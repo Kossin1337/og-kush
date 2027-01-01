@@ -1,4 +1,6 @@
 import { mentions, normaliseText } from './paperFilters'
+import { gapIn } from './gaps'
+import { topicsAsked } from './questions'
 import type { SearchEntry } from './siteSearch'
 import { tellingWords } from './stopWords'
 
@@ -6,15 +8,14 @@ import { tellingWords } from './stopWords'
 export interface Echo {
   href: string
   question: string
-  /** A word of the question that the page is not about, and how many papers mention it. */
+  /** What exactly they asked about within the topic, such as migraine on the page about pain, and how many papers mention it. */
   word?: string
   papers?: number
+  /** What we have to admit: we hold nothing on exactly that. */
+  gap?: string
   /** They asked for a strain. */
   strain?: true
 }
-
-/** A word in more papers than this says little about the question, such as "smoke". */
-const TELLING = 12
 
 const textOf = ({ title, aliases = [], keywords }: SearchEntry) => normaliseText(`${title} ${aliases.join(' ')} ${keywords}`)
 
@@ -25,12 +26,15 @@ export function echoOf(entries: SearchEntry[], question: string, href: string): 
   const words = normaliseText(question).split(' ').filter(Boolean)
   if (words.length < 2) return null
   const strain = /\bstrains?\b/.test(normaliseText(question)) ? { strain: true as const } : {}
+  const slug = href.replace('/research/about/', '')
+  const gap = gapIn(question)?.text
+  if (gap) return { href, question: question.trim(), gap }
   const title = normaliseText(page.title)
   const papers = entries.filter(({ kind }) => kind === 'Paper').map(textOf)
   const counted = tellingWords(words)
-    .filter((word) => word.length > 4 && !mentions(title, word))
+    .filter((word) => !mentions(title, word) && topicsAsked(word).includes(slug))
     .map((word) => ({ word, papers: papers.filter((text) => mentions(text, word)).length }))
-    .filter((entry) => entry.papers > 0 && entry.papers <= TELLING)
+    .filter((entry) => entry.papers > 0)
     .sort((a, b) => a.papers - b.papers)
   return { href, question: question.trim(), ...counted[0], ...strain }
 }

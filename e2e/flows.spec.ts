@@ -35,6 +35,20 @@ test('site search says so when nothing matches', async ({ page }) => {
   await expect(page.getByText(/Nothing found for/)).toBeVisible()
 })
 
+test('the header search opens nothing by itself when we have no answer, and the page repeats that', async ({ page }) => {
+  await page.goto('/methodology')
+  await page.getByRole('button', { name: 'Search' }).click()
+  const field = page.getByRole('combobox')
+  await field.fill('will i fail a drug test at work')
+  await expect(page.getByText(/no page on drug tests/)).toBeVisible()
+  await field.press('Enter')
+  await expect(page).toHaveURL(/\/methodology$/)
+  await field.press('ArrowDown')
+  await field.press('Enter')
+  await expect(page).toHaveURL(/\/research\/about\/driving$/)
+  await expect(page.getByText(/You asked .*no page on drug tests/)).toBeVisible()
+})
+
 test('the hero search admits what we do not hold, and repeats the question on the page it opens', async ({ page }) => {
   await page.goto('/')
   const field = page.getByLabel('Find a strain')

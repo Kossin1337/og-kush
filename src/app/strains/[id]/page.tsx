@@ -476,7 +476,7 @@ export default async function StrainPage({ params }: Props) {
 
       {research.bands.length > 0 && <StrainResearch name={name} bands={research.bands} warnings={research.warnings} />}
 
-      <section className={styles.history}>
+      <section id="origin" className={styles.history}>
         <h2>Where it comes from</h2>
         {node ? (
           <div className={styles.origin}>

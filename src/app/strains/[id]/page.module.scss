@@ -621,6 +621,8 @@ $name: min(17rem, var(--name-height, 27svh), (100cqi - 2 * var(--gutter)) / var(
 
 .history {
   padding: 6rem var(--gutter);
+  // Its own padding already clears the header, so a jump shows nothing of the section before it.
+  scroll-margin-top: 0;
 
   h2 {
     font-size: $big;

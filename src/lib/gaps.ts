@@ -18,7 +18,33 @@ const SAFETY = { title: 'Side effects and risks', href: '/learn/safety-signals' 
 const ALL_TOPICS = { title: 'The questions we cover', href: '/research#topics' }
 const nothingOn = (about: string) => `We hold no study on ${about}. That does not mean it is safe, or that it helps.`
 
+const OTHER_MEDICINES = { title: 'Cannabis and other medicines', href: '/research/about/other-medicines' }
+const notWith = (medicines: string) => `We hold no study on cannabis with ${medicines}. That does not mean they are safe together. Ask a doctor or pharmacist.`
+
+/** Medicines people name in a search, as long as no paper in the library is about them together with cannabis. */
+const MEDICINES: [asks: RegExp, name: string][] = [
+  [/\b((blood|high) pressure (med\w*|pills?|tablets?|drugs?)|antihypertensives?|beta ?blockers?|amlodipine|lisinopril|ramipril|metoprolol|bisoprolol|losartan)\b/, 'blood pressure medicines'],
+  [/\b(statins?|atorvastatin|simvastatin|rosuvastatin)\b/, 'statins'],
+  [/\b(paracetamol|acetaminophen|tylenol|ibuprofen|advil|nsaids?|naproxen|aspirin)\b/, 'painkillers such as paracetamol or ibuprofen'],
+  [/\b(birth control|contracepti\w*)\b/, 'contraceptives'],
+  [/\b(insulin|metformin|ozempic|semaglutide)\b/, 'diabetes medicines'],
+  [/\b(antibiotics?|amoxicillin|penicillin)\b/, 'antibiotics'],
+  [/\b(antihistamines?|benadryl|cetirizine|loratadine)\b/, 'allergy medicines'],
+  [/\b(thyroid (med\w*|pills?)|levothyroxine)\b/, 'thyroid medicines'],
+  [/\blithium\b/, 'lithium'],
+  [/\b(ritalin|adderall|methylphenidate|concerta|vyvanse)\b/, 'ADHD medicines'],
+  [/\b(antipsychotics?|olanzapine|quetiapine|seroquel|risperidone|clozapine)\b/, 'antipsychotics'],
+  [/\b(viagra|sildenafil|cialis|tadalafil)\b/, 'erection medicines'],
+  [/\b(xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|heparin)\b/, 'this blood thinner'],
+]
+
 export const GAPS: Gap[] = [
+  ...MEDICINES.map(([asks, name]): Gap => ({ asks, text: notWith(name), instead: OTHER_MEDICINES, none: true })),
+  {
+    asks: /\b(xanax|alprazolam|valium|diazepam|ativan|lorazepam|klonopin|clonazepam|benzos?|benzodiazepines?|ambien|zolpidem|sleeping pills?)\b/,
+    text: 'Of calming medicines and sleeping pills, we hold studies in people only on clobazam, with CBD. Ask a doctor or pharmacist about yours.',
+    instead: OTHER_MEDICINES,
+  },
   {
     asks: /\b(greening out|green(ed)? out|overdos\w*|whit(ey|eying)|too high|too much (weed|thc|cannabis)|poison(ed|ing)|emergency)\b/,
     text: 'We have no page on taking too much. If someone is unwell, call your local emergency number or poison centre.',
@@ -50,7 +76,7 @@ export const GAPS: Gap[] = [
   { asks: /\b(how to grow|growing (weed|cannabis)|grow (weed|cannabis|my|your)|germinat\w*|hydroponic\w*|fertili[sz]er)\b/, text: 'We have no page on growing.', instead: { title: 'Where strains come from', href: '/history' } },
   { asks: /\b(strongest|highest thc|most potent)\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
   { asks: /\b(fertil\w*|infertil\w*|sperm\w*|testosterone|impoten\w*|erectile|sex drive|libido)\b/, text: nothingOn('fertility or sex'), none: true },
-  { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: nothingOn('cannabis with alcohol'), instead: { title: 'Cannabis and other medicines', href: '/research/about/other-medicines' }, none: true },
+  { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: nothingOn('cannabis with alcohol'), instead: OTHER_MEDICINES, none: true },
   { asks: /\b(covid\w*|corona(virus)?|flu|common cold)\b/, text: nothingOn('infections such as covid'), none: true },
   { asks: /\bparkinson\w*\b/, text: nothingOn('Parkinson’s disease'), instead: ALL_TOPICS, none: true },
   { asks: /\b(dementia|alzheimer\w*)\b/, text: nothingOn('dementia'), instead: { title: 'Cannabis and memory', href: '/research/about/memory' } },

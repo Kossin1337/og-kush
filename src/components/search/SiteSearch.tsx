@@ -36,7 +36,7 @@ export default function SiteSearch() {
   const dialog = useRef<HTMLDialogElement>(null)
   const { entries, failed, load } = useSearchIndex()
   const [query, setQuery] = useState('')
-  const [active, setActive] = useState(0)
+  const [chosen, setActive] = useState<number | null>(null)
 
   const hasQuery = query.trim() !== ''
   const { groups, gap } = useMemo(() => {
@@ -46,6 +46,8 @@ export default function SiteSearch() {
     return { groups: groupHits(hits), gap: admission(query, hits) }
   }, [entries, query, hasQuery])
   const results = groups.flatMap(({ hits }) => hits)
+  // Enter opens the best answer. When the answer is that we have none, it opens nothing until someone chooses.
+  const active = chosen ?? (gap ? -1 : 0)
   const papers = groups.find(({ kind }) => kind === 'Paper')
   // The library looks for the words as typed, so a slip is replaced by what it was taken for.
   const paperQuery = results[0]?.close ? results[0].title : query.trim()
@@ -79,7 +81,7 @@ export default function SiteSearch() {
     const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
     if (step !== 0 && results.length > 0) {
       event.preventDefault()
-      const next = (active + step + results.length) % results.length
+      const next = active < 0 && step < 0 ? results.length - 1 : (active + step + results.length) % results.length
       setActive(next)
       document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: 'nearest' })
     }
@@ -116,7 +118,7 @@ export default function SiteSearch() {
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value)
-                setActive(0)
+                setActive(null)
               }}
               onKeyDown={onKeyDown}
             />
