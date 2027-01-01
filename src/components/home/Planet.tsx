@@ -59,8 +59,8 @@ function viewAt(position: number, width: number, height: number): View {
   }
 }
 
-/** The count of names goes up as the planet turns, and every strain with a known home grows where it comes from. */
-export default function Planet({ data }: { data: PlanetData }) {
+/** `profiles`: how many of the names have a page with a terpene profile. The count of names goes up as the planet turns, and every strain with a known home grows where it comes from. */
+export default function Planet({ data, profiles }: { data: PlanetData; profiles: number }) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const count = useRef<HTMLSpanElement>(null)
@@ -197,9 +197,9 @@ export default function Planet({ data }: { data: PlanetData }) {
               <h3>{title}</h3>
               <p>
                 {index === 0
-                  ? `${names.slice(0, 3).join(', ')} and ${added - 3} more. Each one whose home we know grows there.`
+                  ? `${names.slice(0, 3).join(', ')} and ${added - 3} more. On the globe each one stands where it comes from, if we know the place.`
                   : index === last
-                    ? `${names.slice(0, 3).join(', ')} and ${added - 3} more have no date we could find. That makes ${total} names.`
+                    ? `${names.slice(0, 3).join(', ')} and ${added - 3} more. All ${total} names have a history here, and ${profiles} of them also have a terpene profile.`
                     : `${added} new names, among them ${names.slice(0, 3).join(', ')} and ${names[3]}.`}
               </p>
             </li>

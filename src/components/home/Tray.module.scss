@@ -3,11 +3,11 @@
 
 /* The light in the room takes on the colour of the terpene that leads in the strain in hand. */
 .tray {
-  --size: min(78vw, 46svh);
+  --size: min(78vw, 44svh);
   --from: calc(50vw - var(--size) / 2 - 4vw);
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   padding-top: clamp(3.5rem, 8svh, 6rem);
   overflow: hidden;
   background: color-mix(in oklab, var(--lead) 20%, $trichome);
@@ -16,6 +16,7 @@
   @include wide {
     --size: min(46vw, 66svh, 42rem);
     --from: clamp(0rem, 5vw, 8rem);
+    grid-template-rows: auto 1fr auto;
     min-height: min(100svh, 72rem);
   }
 
@@ -42,16 +43,21 @@
   }
 }
 
-/* Behind the blooms, as large as the page allows. */
+/* As large as the page allows: behind the blooms on a wide page, above them on a phone. */
 .name {
   --fit: calc((100vw - 2 * var(--gutter)) / var(--two));
-  position: absolute;
-  inset: clamp(7.5rem, 17svh, 11rem) 0 auto;
+  --cap: 16svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   max-width: none;
+  // Two lines of the largest name. The last line always stands on the same spot, just above the bloom.
+  height: calc(1.72 * min((100vw - 2 * var(--gutter)) / var(--shortest), var(--cap)));
   margin: 0;
   padding: 0 var(--gutter);
   font-family: var(--font-display), serif;
-  font-size: min(var(--fit), 21svh);
+  // A little under the width that fits, because some pairs of letters are wider than their sum.
+  font-size: min(var(--fit) * 0.96, var(--cap));
   font-weight: 900;
   font-variation-settings: 'SOFT' 100;
   letter-spacing: -0.04em;
@@ -76,7 +82,11 @@
 
   @include wide {
     --fit: calc((100vw - 2 * var(--gutter)) / var(--one));
-    font-size: min(var(--fit), 34svh);
+    --cap: 34svh;
+    display: block;
+    position: absolute;
+    inset: clamp(7.5rem, 17svh, 11rem) 0 auto;
+    height: auto;
 
     span {
       display: inline;
@@ -96,8 +106,9 @@
   z-index: 1;
   display: flex;
   align-items: end;
-  margin: 0;
-  padding: 11svh calc(100vw - var(--from) - var(--size)) 1rem var(--from);
+  // Room for a bloom that leans, which may touch the feet of the letters but not cover them.
+  margin: -2.75rem 0 0;
+  padding: 2rem calc(100vw - var(--from) - var(--size)) 1rem var(--from);
   overflow: auto hidden;
   list-style: none;
   cursor: grab;
@@ -142,6 +153,7 @@
   }
 
   @include wide {
+    margin-top: 0;
     padding-top: 14svh;
   }
 }
@@ -211,7 +223,7 @@
 }
 
 .facts {
-  min-height: 7.5rem;
+  min-height: 8rem;
 
   @include wide {
     min-height: 0;

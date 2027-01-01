@@ -153,9 +153,11 @@ export default function Tray({ strains, total }: Props) {
 
   const strain = strains[active]!
   const { lines, one, two } = fitName(strain.name)
+  // The shortest name is set largest, and the page keeps room for it so that nothing moves from name to name.
+  const shortest = Math.min(...strains.map(({ name }) => fitName(name).two))
 
   return (
-    <section className={styles.tray} aria-labelledby="tray-title" style={{ '--lead': terpeneColor(strain.top[0]?.id ?? '') } as CSSProperties}>
+    <section className={styles.tray} aria-labelledby="tray-title" style={{ '--lead': terpeneColor(strain.top[0]?.id ?? ''), '--shortest': shortest } as CSSProperties}>
       <header>
         <h2 id="tray-title">Names you know</h2>
         <Link href="/strains">All {total} strains</Link>

@@ -1,15 +1,46 @@
 @use '../../styles/tokens' as *;
 
-/* White, and quiet apart from the people. */
+/*
+ * The crowd stays in the window and the trials change next to it. The same condition as PINNED in Crowd.tsx.
+ * On a phone it asks for the height of the screen: that of the window changes while the address bar slides away.
+ */
+@mixin pinned {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 48rem) and (min-height: 38rem),
+    (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 47.99rem) and (min-device-height: 47rem) {
+    @content;
+  }
+}
+
+/* The ground is the result. Every pair of ink and ground passes AA for text. */
+@mixin grounds {
+  --ground: #{$limegreen};
+  --ink: #{$leaf};
+
+  &[data-result='null'] {
+    --ground: #{$leaf};
+    --ink: #{$trichome};
+  }
+
+  &[data-result='mixed'] {
+    --ground: #{$calyx};
+    --ink: #{$trichome};
+  }
+
+  &[data-result='safety'] {
+    --ground: #ff8f52;
+  }
+}
+
 .crowd {
   position: relative;
-  background: $trichome;
+  background: $glow;
 }
 
 /* As tall as the section, so the canvas that follows the reader inside it ends where the section ends. */
 .stage {
   display: none;
   position: absolute;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 
@@ -34,13 +65,12 @@
 }
 
 .opening {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: 1.5rem 3rem;
-  padding: clamp(4rem, 11svh, 7rem) var(--gutter) 4rem;
+  padding: clamp(4rem, 11svh, 7rem) var(--gutter) 2rem;
 
   h2 {
     max-width: 14ch;
@@ -76,91 +106,180 @@
   }
 }
 
+.track {
+  @include grounds;
+
+  @include pinned {
+    height: calc(100svh + (var(--steps) - 0.4) * 42svh);
+    background: var(--ground);
+    color: var(--ink);
+    transition:
+      background 0.5s,
+      color 0.3s;
+  }
+}
+
+.pin {
+  @include pinned {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
 .step {
-  position: relative;
+  @include grounds;
   display: grid;
   gap: 1.5rem;
-  align-items: center;
-  padding: 5rem var(--gutter);
+  padding: 4rem var(--gutter);
+  background: var(--ground);
+  color: var(--ink);
 
   @include from($bp-md) {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 5vw;
-    min-height: 100svh;
-    padding-block: 4rem 6rem;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4vw;
+    align-items: center;
+  }
 
-    // The group crosses the page between one trial and the next.
-    &:nth-of-type(even) > .box {
-      order: 2;
+  @include pinned {
+    position: absolute;
+    inset: 0;
+    // The same height for every trial, so that one person is as large in each.
+    grid-template-rows: 21svh auto;
+    align-content: center;
+    gap: 0.75rem;
+    padding: 2rem var(--gutter) 2.75rem;
+    background: none;
+    pointer-events: none;
+
+    @include from($bp-md) {
+      grid-template-rows: none;
+      align-content: normal;
+      gap: 4vw;
+      padding-block: 5.5rem 5rem;
     }
 
-    &:nth-of-type(even) {
-      grid-template-columns: 1fr 1.25fr;
+    &[data-on] {
+      pointer-events: auto;
+    }
+
+    &:not([data-on]) > .box {
+      visibility: hidden;
     }
   }
 }
 
 .box {
   position: relative;
+  z-index: 2;
   display: grid;
   height: 78vw;
   place-items: center;
 
+  // Just below its group, whose size follows from the width of the box.
+  p {
+    position: absolute;
+    top: calc(50% + 0.5rem);
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  svg {
+    max-height: 100%;
+  }
+
   @include from($bp-md) {
-    height: min(46vw, 76svh);
-  }
-}
-
-.split {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.3;
-
-  span {
-    max-width: 18ch;
+    height: min(50vw, 72svh);
   }
 
-  b {
-    color: #a83a0f;
+  @include pinned {
+    height: 100%;
+
+    // The text below says it, and there is no room between the two.
+    p {
+      display: none;
+    }
+
+    @include from($bp-md) {
+      height: min(50vw, 74svh);
+
+      p {
+        display: block;
+      }
+    }
   }
 }
 
 .text {
-  // The crowd along the bottom edge passes behind the words, not through them.
   position: relative;
-  padding: 0.5rem 0;
-  background: $trichome;
-  box-shadow: 0 0 0 0.75rem $trichome;
+  z-index: 2;
+
+  > * {
+    margin: 0 0 clamp(0.6rem, 2svh, 1.25rem);
+
+    // The old words go at once and the new ones come up line by line.
+    @include pinned {
+      opacity: 0;
+      transform: translateY(1.75rem);
+      transition: opacity 0.12s;
+
+      [data-on] > & {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.35s calc(0.16s + var(--line, 0) * 0.06s),
+          transform 0.6s $ease calc(0.16s + var(--line, 0) * 0.06s);
+      }
+    }
+
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) {
+        --line: #{$i - 1};
+      }
+    }
+  }
 
   h3 {
-    margin: 0 0 0.35em;
-    font-size: clamp(3rem, 6.4vw, 6.2rem);
+    font-size: clamp(3rem, min(7vw, 13svh), 7.5rem);
     letter-spacing: -0.035em;
-    line-height: 0.95;
+    line-height: 0.92;
 
     span {
       display: block;
-      margin-top: 0.5em;
-      font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+      margin-top: 0.4em;
+      font-size: clamp(1.4rem, 2.5vw, 2.5rem);
       letter-spacing: -0.015em;
+      line-height: 1.1;
     }
   }
 
   p {
-    max-width: 46ch;
-    margin: 0 0 1rem;
-    font-size: 1.15rem;
+    max-width: 44ch;
+    font-size: clamp(1rem, 1.35vw, 1.3rem);
+    line-height: 1.4;
+  }
+
+  .finding {
+    max-width: 38ch;
+    font-size: clamp(1rem, 2.6svh, 1.15rem);
+    font-weight: 600;
+    line-height: 1.34;
+
+    @include from($bp-md) {
+      font-size: clamp(1.1rem, min(1.8vw, 3svh), 1.85rem);
+    }
   }
 
   a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    margin: 0;
+    color: inherit;
+    font-size: 1.15rem;
     font-weight: 600;
   }
 }
@@ -168,32 +287,12 @@
 .text .tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 1rem;
+  gap: 0.55rem;
+  padding: 0.35rem 1.1rem;
   border-radius: 99rem;
-  background: $leaf;
-  color: $trichome;
+  background: var(--ink);
+  color: var(--ground);
   font-weight: 600;
-
-  &[data-result='safety'] {
-    background: #fbdccd;
-    color: #7a2708;
-  }
-
-  &[data-result='mixed'] {
-    background: $calyx;
-  }
-
-  &[data-result='effect'] {
-    background: $limegreen;
-    color: $leaf;
-  }
-}
-
-.text .limits {
-  padding-left: 1.1rem;
-  border-left: 0.3rem solid $limegreen;
-  font-size: 1rem;
 }
 
 .dots,
@@ -202,67 +301,58 @@
   stroke: currentColor;
   stroke-linecap: round;
   stroke-width: 0.87;
+
+  &[data-small] {
+    stroke-width: 0.55;
+  }
 }
 
 .holes {
-  stroke: $trichome;
+  stroke: var(--ground);
   stroke-width: 0.46;
 }
 
-.halves {
+.halves,
+.triangles {
   fill: currentColor;
 }
 
-.triangles {
-  fill: $pistil;
-}
-
-.crowd svg {
-  &[data-result='effect'] {
-    color: $canopy;
-  }
-
-  &[data-result='mixed'] {
-    color: $calyx;
-  }
-}
-
+/* Every trial at once, on the ground of its result. */
 .overview {
   --unit: 0.42rem;
   position: relative;
-  padding: 5rem var(--gutter) 7rem;
 
   @include from($bp-md) {
     --unit: min(0.95vw, 0.95rem);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4.5rem 4vw;
   }
 
-  > p {
-    max-width: 52ch;
-    font-size: 1.15rem;
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: 1fr auto;
   }
 }
 
 .group {
-  margin-bottom: 4rem;
+  @include grounds;
+  padding: 3.5rem var(--gutter);
+  background: var(--ground);
+  color: var(--ink);
 
   @include from($bp-md) {
-    margin: 0;
+    padding-block: 4.5rem;
+  }
 
-    &[data-result='safety'],
-    &[data-result='effect'] {
-      grid-column: 1 / -1;
-    }
+  &[data-result='safety'],
+  &[data-result='effect'] {
+    grid-column: 1 / -1;
   }
 
   h3 {
     display: flex;
     align-items: baseline;
-    gap: 0.35em;
-    margin: 0 0 1.25rem;
-    font-size: clamp(1.75rem, 3vw, 3rem);
+    gap: 0.3em;
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 3.4vw, 3.4rem);
   }
 
   ul {
@@ -279,6 +369,7 @@
     display: flex;
     flex-direction: column;
     min-width: 2.75rem;
+    color: inherit;
     line-height: 1.3;
     text-decoration: none;
 
@@ -306,13 +397,24 @@
   }
 }
 
-.more {
-  @include pill;
-  margin-top: 1rem;
+.end {
+  @include grounds;
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: 0 var(--gutter) 5rem;
+  background: var(--ground);
 
-  @include from($bp-md) {
-    align-self: center;
-    justify-self: end;
+  p {
+    max-width: 48ch;
     margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  }
+
+  a {
+    @include pill;
   }
 }

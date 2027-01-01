@@ -9,20 +9,25 @@ export interface Trial {
   people: number
   /** One number per group the source counts apart, otherwise the whole trial. */
   groups: number[]
+  /** What each of the groups took, if there are several. */
+  took: string[]
   /** People who are marked on their own, because the source counts them. */
   marked: number
   result: PaperResult
   finding: string
-  limits: string
+  /** The first and weightiest limitation. The study's own page has them all. */
+  limit: string
 }
+
+const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
 
 /**
  * How many people each human trial reports. Every number here stands in that paper's `finding` in data/papers.json,
  * which tests/home.test.ts checks. Two numbers are two groups.
  */
-export const PEOPLE: Record<string, { topic: string; people: number[]; marked?: number }> = {
+export const PEOPLE: Record<string, { topic: string; people: number[]; took?: string[]; marked?: number }> = {
   'worth-2009-cineole-copd': { topic: 'Eucalyptol in lung disease', people: [242] },
-  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], marked: 8 },
+  'florian-2025-cbd-liver': { topic: 'CBD and the liver', people: [151, 50], took: ['CBD', 'placebo'], marked: 8 },
   'marcotte-2022-driving': { topic: 'Smoking and driving', people: [191] },
   'gilman-2022-card-trial': { topic: 'Getting a medical card', people: [186] },
   'grimison-2024-cinv': { topic: 'THC and CBD in chemotherapy', people: [147] },
@@ -51,17 +56,18 @@ export const humanTrials = (papers: Paper[]): Trial[] =>
   papers
     .filter(({ id, evidenceLevel }) => evidenceLevel === 'rct' && PEOPLE[id])
     .map((paper) => {
-      const { topic, people, marked } = PEOPLE[paper.id]!
+      const { topic, people, took, marked } = PEOPLE[paper.id]!
       const { text, tags } = parseFinding(paper.finding)
       return {
         id: paper.id,
         topic,
         groups: people,
         people: people.reduce((sum, group) => sum + group, 0),
+        took: took ?? [],
         marked: marked ?? 0,
         result: resultOf(paper, tags, subjectOf(paper)),
         finding: text,
-        limits: paper.limitations ?? '',
+        limit: firstSentence(paper.limitations ?? ''),
       }
     })
     .sort((a, b) => groupOf(a) - groupOf(b) || b.people - a.people)

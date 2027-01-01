@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { type CSSProperties, useEffect, useRef } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import ResultMark from '@/components/research/ResultMark'
-import { RESULT_LABEL } from '@/lib/paperResult'
+import { RESULT_LABEL, RESULT_VERB } from '@/lib/paperResult'
 import { createCrowd } from './crowdCanvas'
 import { huddle } from './huddle'
 import { GROUPS, type Trial } from './trials'
@@ -16,12 +16,10 @@ interface Props {
   papers: number
 }
 
-const HEADING: Record<(typeof GROUPS)[number], string> = {
-  null: 'found no effect',
-  mixed: 'had a mixed result',
-  safety: 'raised a safety concern',
-  effect: 'found an effect',
-}
+/** The same condition as the `pinned` mixin. Otherwise the trials simply follow each other, as drawings. */
+const PINNED = ['(min-width: 48rem) and (min-height: 38rem)', '(max-width: 47.99rem) and (min-device-height: 47rem)']
+  .map((size) => `(prefers-reduced-motion: no-preference) and (scripting: enabled) and ${size}`)
+  .join(', ')
 
 const round = (n: number) => Math.round(n * 100) / 100
 /** A line without length and with round ends is a dot, so a whole crowd fits in one short path. */
@@ -39,12 +37,14 @@ function People({ trial, widest }: { trial: Trial; widest?: number }) {
       // One person is as large in every story, so ten people look like few.
       style={widest ? { width: `${round((width / widest) * 100)}%` } : undefined}
       aria-hidden="true"
-      data-result={singled ? undefined : trial.result}
     >
-      <path className={styles.dots} d={plain} />
+      <path className={styles.dots} d={plain} data-small={singled || undefined} />
       {(trial.result === 'null' || trial.result === 'mixed') && <path className={styles.holes} d={plain} />}
       {trial.result === 'mixed' && <path className={styles.halves} d={spots.map(([x, y]) => `M${round(x)} ${round(y - 0.42)}a.42.42 0 0 1 0 .84z`).join('')} />}
-      <path className={styles.triangles} d={triangles.map(([x, y]) => `M${round(x)} ${round(y - 0.47)}l.45.83h-.9z`).join('')} />
+      <path
+        className={styles.triangles}
+        d={triangles.map(([x, y]) => (singled ? `M${round(x)} ${round(y - 0.7)}l.68 1.25h-1.36z` : `M${round(x)} ${round(y - 0.47)}l.45.83h-.9z`)).join('')}
+      />
     </svg>
   )
 }
@@ -53,19 +53,22 @@ function People({ trial, widest }: { trial: Trial; widest?: number }) {
 export default function Crowd({ trials, featured, papers }: Props) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const widest = Math.max(...trials.filter(({ id }) => featured.includes(id)).map(({ groups }) => huddle(groups).width))
+  const track = useRef<HTMLDivElement>(null)
+  const [step, setStep] = useState(0)
+  const told = featured.flatMap((id) => trials.find((trial) => trial.id === id) ?? [])
+  const widest = Math.max(...told.map(({ groups }) => huddle(groups).width))
   const total = trials.reduce((sum, { people }) => sum + people, 0)
 
   useEffect(() => {
     const root = section.current
     const surface = canvas.current
     if (!root || !surface) return
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const pinned = window.matchMedia(PINNED)
     const find = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-box='${name}']`)]
     let stop = () => {}
 
     const start = () => {
-      const crowd = createCrowd(surface, trials, { number: find('number')[0]!, steps: find('step'), all: find('all') })
+      const crowd = createCrowd(surface, trials, { number: find('number')[0]!, track: track.current!, steps: find('step'), all: find('all') }, setStep)
       let frame = 0
       let visible = false
       const draw = (now: number) => {
@@ -111,20 +114,28 @@ export default function Crowd({ trials, featured, papers }: Props) {
     }
     const apply = () => {
       stop()
-      stop = motion.matches ? () => {} : start()
+      stop = pinned.matches ? start() : () => {}
     }
     // The number is drawn in the display face, so wait for it.
     let gone = false
     document.fonts.ready.then(() => {
       if (!gone) apply()
     })
-    motion.addEventListener('change', apply)
+    pinned.addEventListener('change', apply)
     return () => {
       gone = true
-      motion.removeEventListener('change', apply)
+      pinned.removeEventListener('change', apply)
       stop()
     }
   }, [trials])
+
+  /** Trials that wait their turn cannot be seen, so Tab brings up the one whose link it reaches. */
+  const show = (index: number) => {
+    const box = track.current!
+    if (!window.matchMedia(PINNED).matches) return
+    const { top, height } = box.getBoundingClientRect()
+    window.scrollTo({ top: window.scrollY + top + ((height - window.innerHeight) * index) / (told.length - 0.4), behavior: 'instant' })
+  }
 
   return (
     <section ref={section} className={styles.crowd} aria-labelledby="crowd-title">
@@ -140,38 +151,41 @@ export default function Crowd({ trials, featured, papers }: Props) {
         </p>
       </div>
 
-      {featured.map((id) => {
-        const index = trials.findIndex((trial) => trial.id === id)
-        const trial = trials[index]
-        if (!trial) return null
-        return (
-          <article key={id} className={styles.step}>
-            <div className={styles.box} data-box="step" data-trial={index}>
-              <People trial={trial} widest={widest} />
-              {trial.groups.length > 1 && (
-                <p className={styles.split}>
-                  <span>
-                    {trial.groups[0]} took CBD, <b>{trial.marked} had raised liver enzymes</b>
-                  </span>
-                  <span>{trial.groups[1]} took placebo, none did</span>
+      <div ref={track} className={styles.track} data-result={told[step]!.result} style={{ '--steps': told.length } as CSSProperties}>
+        <div className={styles.pin}>
+          {told.map((trial, index) => (
+            <article key={trial.id} className={styles.step} data-result={trial.result} data-on={index === step || undefined}>
+              <div className={styles.box} data-box="step" data-trial={trials.indexOf(trial)}>
+                <People trial={trial} widest={widest} />
+                {trial.took.map((took, group) => {
+                  const { centres, height } = huddle(trial.groups)
+                  return (
+                    <p key={took} style={{ left: `${round(50 + (centres[group]! / widest) * 100)}%`, paddingTop: `${round((height / 2 / widest) * 100)}%` }}>
+                      {trial.groups[group]} took {took}
+                    </p>
+                  )
+                })}
+              </div>
+              <div className={styles.text}>
+                <h3>
+                  {trial.people} people <span>{trial.topic}</span>
+                </h3>
+                <p className={styles.tag}>
+                  <ResultMark result={trial.result} size={18} />
+                  {RESULT_LABEL[trial.result]}
                 </p>
-              )}
-            </div>
-            <div className={styles.text}>
-              <h3>
-                {trial.people} people <span>{trial.topic}</span>
-              </h3>
-              <p className={styles.tag} data-result={trial.result}>
-                <ResultMark result={trial.result} size={16} />
-                {RESULT_LABEL[trial.result]}
-              </p>
-              <p>{trial.finding}</p>
-              <p className={styles.limits}>{trial.limits}</p>
-              <Link href={`/research/${trial.id}`}>Open the study</Link>
-            </div>
-          </article>
-        )
-      })}
+                <p className={styles.finding}>{trial.finding}</p>
+                <p>
+                  <strong>Weak point:</strong> {trial.limit}
+                </p>
+                <Link href={`/research/${trial.id}`} onFocus={(event) => event.currentTarget.matches(':focus-visible') && show(index)}>
+                  Open the study
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
 
       <div className={styles.overview}>
         {GROUPS.map((result) => {
@@ -179,7 +193,7 @@ export default function Crowd({ trials, featured, papers }: Props) {
           return (
             <div key={result} className={styles.group} data-result={result}>
               <h3>
-                <b>{group.length}</b> {HEADING[result]}
+                <b>{group.length}</b> {RESULT_VERB[result][group.length === 1 ? 0 : 1]}
               </h3>
               <ul>
                 {group.map((trial) => (
@@ -197,13 +211,13 @@ export default function Crowd({ trials, featured, papers }: Props) {
             </div>
           )
         })}
-        <p>
-          The shape is the result of the whole trial, not of each person. An effect can be good or bad, and one trial is
-          never the last word.
-        </p>
-        <Link className={styles.more} href="/research">
-          Browse all {papers} papers
-        </Link>
+        <div className={styles.end} data-result="effect">
+          <p>
+            The shape is the result of the whole trial, not of each person. An effect can be good or bad, and one trial is
+            never the last word.
+          </p>
+          <Link href="/research">Browse all {papers} papers</Link>
+        </div>
       </div>
     </section>
   )

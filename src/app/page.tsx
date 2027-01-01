@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import GalaxyTeaser from '@/components/galaxy/GalaxyTeaser'
 import Crowd from '@/components/home/Crowd'
 import Heap from '@/components/home/Heap'
@@ -52,7 +51,13 @@ const smells: Smell[] = NOSE.flatMap((id) => {
       .measured.filter(({ basis }) => basis === 'flower')
       .slice(0, 4)
       .filter(({ share }, index) => share >= 0.05 || index === 0)
-      .map(({ strain, share }) => ({ id: strain.id, name: strain.name, share: Math.round(share * 100) })),
+      .map(({ strain, share, samples }) => ({
+        id: strain.id,
+        name: strain.name,
+        share: Math.round(share * 100),
+        samples,
+        aromas: strain.aromas ?? [],
+      })),
     sketch: <MoleculeSketch molecule={molecule} />,
   }
 })
@@ -84,7 +89,7 @@ export default function Home() {
 
       <Nose smells={smells} />
 
-      <Planet data={planet} />
+      <Planet data={planet} profiles={strains.length} />
 
       <Crowd trials={trials} featured={TOLD} papers={papers.length} />
 

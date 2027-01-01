@@ -14,11 +14,15 @@ interface Props {
 }
 
 const STEP = 1 / 120
+/** How long a strain that is picked up for the reader stays in the air, in seconds. */
+const AIRBORNE = 2.4
 
 /** The last thing on the page: every strain poured out on the floor. Point at one for its name, throw it, or open it. */
 export default function Heap({ strains }: Props) {
   const floor = useRef<HTMLDivElement>(null)
-  const shake = useRef<(() => void) | null>(null)
+  const pile = useRef<{ shake: (force: number) => void; lift: (index: number) => void } | null>(null)
+  const picked = useRef(-1)
+  const tag = useRef<HTMLParagraphElement>(null)
   const still = useStill()
   const router = useRouter()
   const [name, setName] = useState<string | null>(null)
@@ -34,7 +38,8 @@ export default function Heap({ strains }: Props) {
     let last = 0
     let visible = false
     let quiet = 0
-    let held: { ball: Ball; x: number; y: number; dx: number; dy: number; moved: number } | null = null
+    let held: { ball: Ball; x: number; y: number; dx: number; dy: number; moved: number; until?: number } | null = null
+    let shown = false
 
     const size = () => {
       width = box.clientWidth
@@ -60,6 +65,14 @@ export default function Heap({ strains }: Props) {
         const { x, y, r, turn } = balls[index]!
         item.style.transform = `translate3d(${x - r * 1.08}px, ${y - r * 1.08}px, 0) rotate(${turn}rad)`
       })
+      // The name goes along with a strain in the air, because the title may be out of sight on a phone.
+      const label = tag.current!
+      label.hidden = !held?.until
+      if (!held?.until) return
+      const { ball } = held
+      label.textContent = strains[balls.indexOf(ball)]!.name
+      const half = label.offsetWidth / 2 + 8
+      label.style.transform = `translate3d(${Math.min(width - half, Math.max(half, ball.x))}px, ${ball.y + ball.r * 1.2}px, 0) translateX(-50%)`
     }
     const settle = () => {
       for (let i = 0; i < 900; i++) stepPile(balls, width, height, null)
@@ -71,6 +84,10 @@ export default function Heap({ strains }: Props) {
       let passed = Math.min(0.04, (now - last) / 1000)
       last = now
       while (passed > 0) {
+        if (held?.until && now > held.until) {
+          held = null
+          if (picked.current === -1) setName(null)
+        }
         if (held) {
           const { ball } = held
           ball.px = ball.x
@@ -83,10 +100,33 @@ export default function Heap({ strains }: Props) {
       }
       paint()
       quiet = unrest(balls) < 0.16 ? quiet + 1 : 0
+      // Once everything lies still, one goes up by itself, to show what the title means.
+      if (quiet >= 20 && visible && !shown) {
+        shown = true
+        const middle = balls.map(({ x, y }, index) => ({ index, y: Math.abs(x - width / 2) < width * 0.3 ? y : Infinity }))
+        const { index } = middle.reduce((top, one) => (one.y < top.y ? one : top))
+        setName(strains[index]!.name)
+        lift(index)
+      }
       if (visible && (held || quiet < 20)) ask()
     }
     const ask = () => {
       frame ||= requestAnimationFrame(tick)
+    }
+    const lift = (index: number) => {
+      if (still) return
+      const ball = balls[index]!
+      held = {
+        ball,
+        x: ball.x,
+        // Below the buttons, which the floor reaches up behind.
+        y: Math.max(108 + ball.r, ball.y - Math.max(90, height * 0.28)),
+        dx: 0,
+        dy: 0,
+        moved: 0,
+        until: performance.now() + AIRBORNE * 1000,
+      }
+      wake()
     }
     const wake = () => {
       quiet = 0
@@ -100,14 +140,17 @@ export default function Heap({ strains }: Props) {
       settle()
     } else paint()
 
-    shake.current = () => {
-      if (still) return
-      balls.forEach((ball, index) => {
-        const noise = (index * 0.618034) % 1
-        ball.py = ball.y + 5 + noise * 5
-        ball.px = ball.x + (noise - 0.5) * 9
-      })
-      wake()
+    pile.current = {
+      lift,
+      shake: (force) => {
+        if (still) return
+        balls.forEach((ball, index) => {
+          const noise = (index * 0.618034) % 1
+          ball.py = ball.y + (5 + noise * 5) * force
+          ball.px = ball.x + (noise - 0.5) * 9 * force
+        })
+        wake()
+      },
     }
 
     const seen = new IntersectionObserver(
@@ -128,19 +171,21 @@ export default function Heap({ strains }: Props) {
       const index = items.indexOf((event.target as HTMLElement).closest('a')!)
       const ball = balls[index]
       if (!ball) return
+      shown = true
+      picked.current = -1
       const { x, y } = at(event)
       held = { ball, x, y, dx: x - ball.x, dy: y - ball.y, moved: 0 }
       wake()
     }
     const move = (event: PointerEvent) => {
-      if (!held) return
+      if (!held || held.until) return
       const { x, y } = at(event)
       held.moved += Math.hypot(x - held.x, y - held.y)
       Object.assign(held, { x, y })
       if (held.moved > 6) box.dataset.dragging = ''
     }
     const drop = () => {
-      if (!held) return
+      if (!held || held.until) return
       held = null
       wake()
       setTimeout(() => delete box.dataset.dragging, 0)
@@ -176,7 +221,13 @@ export default function Heap({ strains }: Props) {
         {title}
       </p>
       <div className={styles.bar}>
-        <p>All {strains.length} strains we have a profile for.</p>
+        <p>
+          All {strains.length} strains with a terpene profile are in this pile.{' '}
+          <span className={styles.mouse}>
+            Click one to open the strain{!still && ', or drag one to throw it'}.
+          </span>
+          <span className={styles.touch}>Tap one to see its name, and again to open it.</span>
+        </p>
         <button
           type="button"
           onClick={() => {
@@ -184,12 +235,12 @@ export default function Heap({ strains }: Props) {
             router.push(`/strains/${one.id}`)
           }}
         >
-          Surprise me
+          Open one at random
         </button>
         <Link href="/strains">Search them all</Link>
         {!still && (
-          <button type="button" className={styles.shake} onClick={() => shake.current?.()}>
-            Shake
+          <button type="button" className={styles.shake} onPointerEnter={(event) => event.pointerType === 'mouse' && pile.current?.shake(0.22)} onClick={() => pile.current?.shake(1)}>
+            Shake the pile
           </button>
         )}
       </div>
@@ -197,11 +248,21 @@ export default function Heap({ strains }: Props) {
         ref={floor}
         className={styles.floor}
         aria-hidden="true"
-        onPointerLeave={() => setName(null)}
+        onPointerLeave={(event) => event.pointerType === 'mouse' && setName(null)}
         onClickCapture={(event) => {
           if (floor.current?.dataset.dragging !== undefined) event.preventDefault()
+          // On touch the first tap picks one up, the second opens it.
+          const touch = (event.nativeEvent as globalThis.PointerEvent).pointerType !== 'mouse' && event.detail > 0
+          const link = (event.target as HTMLElement).closest('a')
+          const index = link ? [...floor.current!.querySelectorAll('a')].indexOf(link) : -1
+          if (!touch || index === -1 || index === picked.current) return
+          event.preventDefault()
+          picked.current = index
+          setName(strains[index]!.name)
+          pile.current?.lift(index)
         }}
       >
+        <p ref={tag} className={styles.tag} hidden />
         {strains.map(({ id, name: label }) => (
           <Link
             key={id}
@@ -210,7 +271,7 @@ export default function Heap({ strains }: Props) {
             prefetch={false}
             draggable={false}
             title={label}
-            onPointerEnter={() => floor.current?.dataset.dragging === undefined && setName(label)}
+            onPointerEnter={(event) => event.pointerType === 'mouse' && floor.current?.dataset.dragging === undefined && setName(label)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- sized by Next's image route */}
             <img src={bloomSrc(id, 128)} srcSet={`${bloomSrc(id, 128)} 1x, ${bloomSrc(id, 256)} 2x`} alt="" width={440} height={440} loading="lazy" draggable={false} />

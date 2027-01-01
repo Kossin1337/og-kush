@@ -14,7 +14,15 @@ export interface Smell {
   word: string
   also: string[]
   /** Measured in flower, largest share first. Shares are whole percentages. */
-  strains: { id: string; name: string; share: number }[]
+  strains: {
+    id: string
+    name: string
+    share: number
+    /** How many flowers the share is an average of, if the source says so. */
+    samples: number | null
+    /** How the strain itself is said to smell, if that is recorded. Often not like the terpene. */
+    aromas: string[]
+  }[]
   /** The molecule as a flat drawing, made on the server. */
   sketch: ReactNode
 }
@@ -29,6 +37,10 @@ interface Flood {
 
 /** A word turns on when it crosses this part of the window's height. */
 const READING_LINE = 0.46
+
+type Strain = Smell['strains'][number]
+const samplesOf = ({ samples }: Strain) => (samples === null ? 'sample count not given' : samples === 1 ? '1 sample' : `${samples} samples`)
+const smellOf = ({ aromas }: Strain) => (aromas.length > 0 ? `Smells ${aromas.join(', ')}` : 'No smell recorded')
 
 /**
  * One smell at a time. The word nearest the middle, or under the pointer, fills the whole section with the colour of
@@ -124,7 +136,8 @@ export default function Nose({ smells }: { smells: Smell[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element -- sized by Next's image route */}
                   <img src={place === 0 ? `/blooms/${strain.id}.webp` : bloomSrc(strain.id, 256)} alt="" width={440} height={440} loading="lazy" draggable={false} />
                   <span>
-                    {strain.name} <b>{strain.share}%</b>
+                    <strong>{strain.name}</strong> {strain.share}%, {samplesOf(strain)}
+                    <em>{smellOf(strain)}</em>
                   </span>
                 </Link>
               </li>
@@ -135,6 +148,10 @@ export default function Nose({ smells }: { smells: Smell[] }) {
 
       <div className={styles.front}>
         <h2 id="nose-title">Follow your nose</h2>
+        <p className={styles.intro}>
+          Terpenes are part of the smell of cannabis. The skunk in it was traced to sulfur compounds, and strains that
+          smell different can have similar terpenes. <Link href="/learn/what-are-terpenes">What terpenes are</Link>
+        </p>
         <ul ref={words} className={styles.words}>
           {smells.map(({ id, name, word, also, strains }, index) => (
             <li key={id} data-on={index === active || undefined}>
@@ -145,7 +162,8 @@ export default function Nose({ smells }: { smells: Smell[] }) {
                 <strong>{name}</strong>
                 {also.length > 0 && <span>Also in {also.join(' and ')}</span>}
                 <span className={styles.spoken}>
-                  Largest share of all terpenes measured: {strains.map((strain) => `${strain.name}, ${strain.share}%`).join('; ')}.
+                  Strains with the most {name.toLowerCase()}, as a share of all terpenes measured, which is not the same as smelling {word}:{' '}
+                  {strains.map((strain) => `${strain.name}, ${strain.share}%, ${samplesOf(strain)}, ${smellOf(strain).toLowerCase()}`).join('; ')}.
                 </span>
               </p>
             </li>
@@ -155,6 +173,16 @@ export default function Nose({ smells }: { smells: Smell[] }) {
           See all the terpenes
         </Link>
       </div>
+
+      <p className={styles.caption} aria-hidden="true">
+        <strong>Most {smells[active]!.name.toLowerCase()},</strong> which is not the same as smelling {smells[active]!.word}
+        {/* On a phone there is no room for labels on the blooms. */}
+        {smells[active]!.strains.slice(0, 2).map((strain) => (
+          <span key={strain.id}>
+            <strong>{strain.name}</strong> {strain.share}%, {samplesOf(strain)}. {smellOf(strain)}
+          </span>
+        ))}
+      </p>
     </section>
   )
 }

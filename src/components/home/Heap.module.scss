@@ -44,9 +44,19 @@
     width: 100%;
     margin: 0 1rem 0 0;
     font-size: 1.15rem;
+  }
 
-    @include from($bp-md) {
-      width: auto;
+  .mouse {
+    display: none;
+
+    @media (hover: hover) {
+      display: inline;
+    }
+  }
+
+  .touch {
+    @media (hover: hover) {
+      display: none;
     }
   }
 
@@ -77,6 +87,21 @@
 
   @include from($bp-md) {
     height: clamp(26rem, 70svh, 44rem);
+  }
+
+  .tag {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0.25rem 0.9rem;
+    border-radius: 99rem;
+    background: $leaf;
+    color: $trichome;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   a {

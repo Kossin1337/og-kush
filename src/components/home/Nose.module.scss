@@ -108,7 +108,7 @@
     // Size, then distance from the right and from the bottom edge.
     --s: 42vw;
     --r: -4vw;
-    --b: 1rem;
+    --b: 8.5rem;
     position: absolute;
     right: var(--r);
     bottom: var(--b);
@@ -122,7 +122,7 @@
     &:nth-child(2) {
       --s: 30vw;
       --r: -9vw;
-      --b: 44vw;
+      --b: calc(44vw + 7rem);
     }
 
     // The words need the left side.
@@ -133,26 +133,26 @@
     @include from($bp-md) {
       --s: min(27vw, 48svh);
       --r: 1vw;
-      --b: 3svh;
+      --b: calc(2svh + 4.5rem);
 
       &:nth-child(2) {
         --s: min(17vw, 30svh);
         --r: 28vw;
-        --b: 2svh;
+        --b: calc(1svh + 6rem);
       }
 
       &:nth-child(3) {
         display: block;
         --s: min(14.5vw, 26svh);
         --r: 3vw;
-        --b: 54svh;
+        --b: calc(48svh + 4.5rem);
       }
 
       &:nth-child(4) {
         display: block;
         --s: min(11vw, 20svh);
         --r: 22vw;
-        --b: 44svh;
+        --b: calc(40svh + 4.5rem);
       }
     }
   }
@@ -189,33 +189,80 @@
   }
 
   span {
-    position: absolute;
-    right: 7vw;
-    bottom: 6%;
-    padding: 0.25rem 0.8rem;
-    border-radius: 99rem;
-    background: $trichome;
-    color: $leaf;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.3;
-    white-space: nowrap;
-
-    @include from($bp-md) {
-      right: auto;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1rem;
-    }
-  }
-
-  // Three names do not fit side by side on a phone. The large one keeps its label.
-  li + li span {
     display: none;
 
     @include from($bp-md) {
       display: block;
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      width: max-content;
+      max-width: 18rem;
+      padding: 0.35rem 0.8rem 0.45rem;
+      border-radius: 1rem;
+      background: $trichome;
+      color: $leaf;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      transform: translateX(-50%);
     }
+  }
+
+  // These two have room on both sides.
+  li:nth-child(even) span {
+    max-width: 21rem;
+  }
+
+  // This one sits close to the edge of the window, so its label grows to the left.
+  li:nth-child(3) span {
+    right: -2vw;
+    left: auto;
+    transform: none;
+  }
+
+  em {
+    display: block;
+    font-style: normal;
+  }
+}
+
+/* Says what the blooms have in common. The words pass behind it. */
+.caption {
+  position: sticky;
+  z-index: 1;
+  bottom: 0.75rem;
+  width: fit-content;
+  max-width: calc(100vw - 1.5rem);
+  margin: 0 0.75rem 0 auto;
+  padding: 0.6rem 1.2rem 0.7rem;
+  border-radius: 1.5rem;
+  background: var(--ink);
+  color: var(--field);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  pointer-events: none;
+  transition:
+    color 0.35s,
+    background 0.6s;
+
+  strong {
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+
+    @include from($bp-md) {
+      display: none;
+    }
+  }
+
+  @include from($bp-md) {
+    bottom: 1.25rem;
+    margin-right: 1.5rem;
+    font-size: 1.3rem;
   }
 }
 
@@ -230,12 +277,27 @@
 
   h2 {
     max-width: 8ch;
-    margin: 0 0 24svh;
+    margin: 0;
     font-size: clamp(2.75rem, 6vw, 5.5rem);
   }
 
   @include from($bp-md) {
     padding-bottom: 34svh;
+  }
+}
+
+.intro {
+  max-width: 34ch;
+  margin: 1.5rem 0 18svh;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font-weight: 600;
   }
 }
 
