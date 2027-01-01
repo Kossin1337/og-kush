@@ -34,7 +34,7 @@ const smells: Smell[] = nose.smells.flatMap((smell) => {
   return molecule ? [{ ...smell, sketch: <MoleculeSketch molecule={molecule} /> }] : []
 })
 /** One of each kind of result, told one by one. */
-const TOLD = ['thiele-2018-lennox-gastaut', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc', 'johnson-2023-myrcene-driving']
+const TOLD = ['thiele-2018-lennox-gastaut', 'bonn-miller-2021-ptsd', 'florian-2025-cbd-liver', 'spindle-2024-limonene-thc']
 const trials = humanTrials(papers)
 
 export default function Home() {

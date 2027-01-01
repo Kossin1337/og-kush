@@ -775,6 +775,31 @@
   }
 }
 
+// A phone would have to scroll through 29 screens. The cards stay in the page for search engines and without scripts.
+.unfold {
+  display: none;
+
+  @media (scripting: enabled) and (max-width: #{$bp-md - 0.01rem}) {
+    [data-folded] > & {
+      @include pill($leaf, $trichome);
+
+      margin: 0 var(--gutter) 3rem;
+      font: inherit;
+      font-weight: 600;
+    }
+  }
+}
+
+.shelf[data-folded] > ul {
+  @media (scripting: enabled) and (max-width: #{$bp-md - 0.01rem}) {
+    padding-bottom: 1.5rem;
+
+    > li:nth-child(n + 13 of :not([data-note])) {
+      display: none;
+    }
+  }
+}
+
 // Lab results lead. Strains with an order only stand on a tinted shelf of their own.
 .shelfHead {
   padding: 1.25rem var(--gutter) 0.5rem;

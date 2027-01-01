@@ -52,6 +52,11 @@ const EASE = [0.2, 0.8, 0.2, 1] as const
 /** Cards on the first screen, whose pictures should not wait. */
 const EAGER = 10
 
+/** On a phone each shelf starts with this many strains. The styles count along. */
+const FOLD = 12
+/** Shelves the reader has opened, so that they are still open on the way back from a strain. */
+const opened = new Set<string>()
+
 /** The two kinds of data. Each is shown by a bloom from the list, so the picture explains itself and filters too. */
 const KINDS: { kind: DataKind; title: string; text: string }[] = [
   { kind: 'measured', title: 'Lab results', text: 'Longer petals, and more of them, mean more of that terpene.' },
@@ -226,6 +231,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
   const [open, setOpen] = useState(false)
   const picked = useSyncExternalStore(pickStore.subscribe, pickStore.read, pickStore.readOnServer)
   const results = useRef<HTMLDivElement>(null)
+  const [unfolded, setUnfolded] = useState(() => [...opened])
   const page = useRef<HTMLDivElement>(null)
   // On with the next strain in the tray, or with the smell just chosen, or else with the list.
   useKeptFocus(page, ({ element }, root) => {
@@ -363,7 +369,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
       <AnimatePresence initial={false}>
         {shown.flatMap((row, index) => [
           index === BEFORE_NOTE && eager > 0 && note && !anyFilter && (
-            <li key="note" className={styles.band}>
+            <li key="note" className={styles.band} data-note>
               {note}
             </li>
           ),
@@ -689,7 +695,7 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
           </div>
         ) : (
           shelves.map(({ kind, rows: shown }, place) => (
-            <section key={kind} className={styles.shelf} data-kind={kind}>
+            <section key={kind} className={styles.shelf} data-kind={kind} data-folded={!anyFilter && shown.length > FOLD && !unfolded.includes(kind) ? '' : undefined}>
               <div className={styles.shelfHead}>
                 <h2>{SHELF[kind].title}</h2>
                 <p>
@@ -710,6 +716,18 @@ export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** 
               {filters.view === 'list'
                 ? table(shown)
                 : grid(shown, place === 0 ? EAGER : 0)}
+              <button
+                type="button"
+                className={styles.unfold}
+                onClick={(event) => {
+                  const next = event.currentTarget.parentElement!.querySelectorAll('ul > li:not([data-note])')[FOLD]
+                  opened.add(kind)
+                  setUnfolded([...opened])
+                  requestAnimationFrame(() => next?.querySelector('a')?.focus({ preventScroll: true }))
+                }}
+              >
+                Show all {shown.length}
+              </button>
             </section>
           ))
         )}

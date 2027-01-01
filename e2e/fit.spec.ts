@@ -39,6 +39,16 @@ for (const [width, height] of [[360, 640], [390, 844], [844, 390], [820, 1180]] 
   })
 }
 
+test('a phone folds the long shelf of strains and opens it where it stopped', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/strains')
+  const shelf = page.locator('section[data-kind=measured]')
+  await expect(shelf.locator('[data-card-grid] > li:not([data-note]):visible')).toHaveCount(12)
+  await shelf.getByRole('button', { name: /^Show all \d+$/ }).click()
+  await expect(shelf.getByRole('button', { name: /^Show all \d+$/ })).toBeHidden()
+  expect(await page.evaluate(() => document.activeElement?.closest('li') !== null)).toBe(true)
+})
+
 const SMELLS = 'ul[aria-label="Find strains by smell"]'
 for (const width of [1100, 1180, 1290, 1340, 1440]) {
   test(`the first words of the home page clear the smells at ${width}`, async ({ page }) => {
