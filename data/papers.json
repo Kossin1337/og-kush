@@ -2552,5 +2552,78 @@
       "chemistry",
       "genetics"
     ]
+  },
+  {
+    "id": "baron-2018-headache-strains",
+    "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+    "authors": "Baron EP, Lucas P, Eades J, Hogue O",
+    "year": 2018,
+    "journal": "The Journal of Headache and Pain",
+    "doi": "10.1186/s10194-018-0862-2",
+    "pmid": "29797104",
+    "url": "https://doi.org/10.1186/s10194-018-0862-2",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "Of 2,032 medical cannabis patients surveyed online, 24.9% used it for headache as a symptom. They named the strains they preferred, and the paper lists the cannabinoids and terpenes of those strains.",
+    "limitations": "A survey of customers who were paid $10 each by the cannabis producer Tilray. Two authors are executives of it and hold shares. There was no comparison group, so it cannot show that cannabis or any strain helps. The paper does not describe how the strains were tested.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "chemistry"
+    ]
+  },
+  {
+    "id": "monti-2022-minor-cannabinoids",
+    "title": "Beyond Δ9-tetrahydrocannabinol and cannabidiol: chemical differentiation of cannabis varieties applying targeted and untargeted analysis",
+    "authors": "Monti MC, Frei P, Weber S, Scheurer E, Mercer-Chalmers-Bender K",
+    "year": 2022,
+    "journal": "Analytical and Bioanalytical Chemistry",
+    "doi": "10.1007/s00216-022-04026-2",
+    "pmid": "35380230",
+    "url": "https://doi.org/10.1007/s00216-022-04026-2",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Measured 15 cannabinoids in 18 cannabis varieties grown under the same conditions. Minor cannabinoids split the varieties into more groups than THC and CBD alone.",
+    "limitations": "One to three plants for most varieties, all from one greenhouse. Terpenes were not measured.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ]
+  },
+  {
+    "id": "richins-2018-metabolites",
+    "title": "Accumulation of bioactive metabolites in cultivated medical Cannabis",
+    "authors": "Richins RD, Rodriguez-Uribe L, Lowe K, Ferral R, O’Connell MA",
+    "year": 2018,
+    "journal": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0201119",
+    "pmid": "30036388",
+    "url": "https://doi.org/10.1371/journal.pone.0201119",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Measured cannabinoids and terpenes in medical cannabis from licensed growers in New Mexico. Amounts changed with the age of the flower and its place on the plant, and terpenes sorted the strains into types.",
+    "limitations": "The number of samples behind each strain average is not stated. Two cannabis businesses gave space and plants, but the authors say they had no part in the design or the results.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ]
+  },
+  {
+    "id": "peterswald-2023-photoperiod",
+    "title": "Moving Away from 12:12; the Effect of Different Photoperiods on Biomass Yield and Cannabinoids in Medicinal Cannabis",
+    "authors": "Peterswald TJ, Mieog JC, Azman Halimi R, Magner NJ, Trebilco A, Kretzschmar T, et al.",
+    "year": 2023,
+    "journal": "Plants",
+    "doi": "10.3390/plants12051061",
+    "pmid": "36903921",
+    "url": "https://doi.org/10.3390/plants12051061",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "The same varieties held different amounts of THC and CBD depending on how many hours of light they got. In two THC varieties, 14 hours of light a day gave less THC than 12. In Cannatonic, starting with 14 hours gave more CBD.",
+    "limitations": "Three varieties only, grown at one site. Terpenes were not measured.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ]
   }
 ]

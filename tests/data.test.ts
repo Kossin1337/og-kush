@@ -111,6 +111,28 @@ describe('research data follows docs/research/DATA-CONTRACT.md', () => {
     expect(ids(offMap)).toEqual([])
   })
 
+  it('THC and CBD figures are ordered, and lab studies say how they were measured', () => {
+    const bad = strains.filter(({ cannabinoids: c }) => {
+      if (!c) return false
+      const ranges = [c.thc, c.cbd, c.thca, c.cbda].filter((range) => range != null)
+      return (
+        !(c.thc || c.cbd) ||
+        c.sources.length === 0 ||
+        ranges.some(({ min, max, unit }) => !unit || max < (min ?? 0)) ||
+        (c.sources.some(({ sourceType }) => sourceType === 'academic') &&
+          (!c.method || c.n === undefined || c.basis === undefined))
+      )
+    })
+    expect(ids(bad)).toEqual([])
+  })
+
+  it('smells come with a source, and at most five words', () => {
+    const bad = strains.filter(
+      ({ aromas, aromaSources }) => aromas && (!aromaSources?.length || aromas.length === 0 || aromas.length > 5),
+    )
+    expect(ids(bad)).toEqual([])
+  })
+
   it('all sources are well formed', () => {
     const all = [
       ...terpenes.flatMap((t) => t.sources),

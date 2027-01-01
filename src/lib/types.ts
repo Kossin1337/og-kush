@@ -82,6 +82,14 @@ export interface CannabinoidRange {
 export interface Cannabinoids {
   thc: CannabinoidRange | null
   cbd: CannabinoidRange | null
+  /** The acid forms, which heat turns into THC and CBD. Only when the source lists them apart. */
+  thca?: CannabinoidRange
+  cbda?: CannabinoidRange
+  /** `total`: `thc` and `cbd` include their acid forms. Null when the source does not say so. */
+  basis?: 'total' | null
+  /** Flower samples or plants tested, never repeat tests. Null when the source does not say. */
+  n?: number | null
+  method?: string | null
   sources: Source[]
 }
 

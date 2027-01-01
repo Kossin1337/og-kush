@@ -56,8 +56,26 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
+    "cannabinoids": {
+      "thc": {
+        "min": 15.71,
+        "max": 17.86,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 4,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. THC differs between studies: one shop sample held 21.9% (PMC5798829), and three Swiss plants held 8.7% THCA (PMC9061671). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "tahoe-og",
@@ -232,7 +250,25 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 10.47,
+        "max": 18.22,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 5,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 88.5% of Blue Dream products fell in the myrcene/pinene cluster, which agrees with this profile. Type is Leafly's label, not a chemical class."
   },
   {
@@ -276,6 +312,20 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "earthy",
+      "mint",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Girl Scout Cookies (described on the page)",
+        "url": "https://www.leafly.com/strains/gsc",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
   },
@@ -339,8 +389,40 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: bisabolol. The limonene figure may include some beta-phellandrene, because the two overlap in this test. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
+    "cannabinoids": {
+      "thc": {
+        "min": 17.9,
+        "max": 17.9,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 18.8,
+        "max": 18.8,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.2,
+        "max": 0.2,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: bisabolol. The limonene figure may include some beta-phellandrene, because the two overlap in this test. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "trainwreck",
@@ -443,7 +525,53 @@
       ],
       "verification": "full-text"
     },
-    "cannabinoids": null,
+    "aromas": [
+      "earthy",
+      "sweet",
+      "coffee",
+      "hashy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Bubba Kush (described on the page)",
+        "url": "https://www.leafly.com/strains/bubba-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 11.4,
+        "max": 11.4,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.04,
+        "max": 0.04,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 11.9,
+        "max": 11.9,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.04,
+        "max": 0.04,
+        "unit": "% by weight"
+      },
+      "basis": "total",
+      "n": 3,
+      "method": "HPLC with mass spectrometry; totals worked out by us as THC + 0.877 × THCA, and the same for CBD; greenhouse plants, dried to 14% water",
+      "sources": [
+        {
+          "title": "Beyond Δ9-tetrahydrocannabinol and cannabidiol: chemical differentiation of cannabis varieties applying targeted and untargeted analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061671/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "All samples came from one California dispensary. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
   },
   {
@@ -487,8 +615,52 @@
       ],
       "verification": "full-text"
     },
-    "cannabinoids": null,
-    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "earthy",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Master Kush (described on the page)",
+        "url": "https://www.leafly.com/strains/master-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 25.6,
+        "max": 25.6,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 28,
+        "max": 28,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "gorilla-glue-4",
@@ -549,21 +721,24 @@
     ],
     "cannabinoids": {
       "thc": {
-        "min": 17,
-        "max": 25,
+        "min": 15.68,
+        "max": 15.68,
         "unit": "% by weight"
       },
       "cbd": null,
+      "basis": "total",
+      "n": 1,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
       "sources": [
         {
-          "title": "GG4 strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/gg4",
-          "sourceType": "community",
-          "verification": "search-snippet"
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
         }
       ]
     },
-    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Plants grown for a light trial held 25 to 27% THCA (PMC10857075). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "chemdog",
@@ -723,6 +898,19 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "grape",
+      "berry",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Grape Ape (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/grape-ape",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Type is Leafly's label, not a chemical class."
   },
@@ -835,8 +1023,30 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "The study detected 26 terpenes but gave amounts for only six, so a missing terpene means no amount was given, not that it was absent. One dried flower sample was tested. The study does not say whether the amounts are per dry weight, or what kind of spread it gives. The unit and method differ from most other strains here, so compare proportions, not amounts. Other samples disagree: a study of 19 dried flowers (PMC11622677) found terpinolene at 12.9% of its White Widow signal, and Leafly ranks myrcene first. Type is Leafly's label, not a chemical class."
+    "cannabinoids": {
+      "thc": {
+        "min": 15.63,
+        "max": 15.63,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.07,
+        "max": 0.07,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "GC-FID, whose heat turns most THCA into THC; dry weight, greenhouse plants; average, sample count not stated",
+      "sources": [
+        {
+          "title": "Accumulation of bioactive metabolites in cultivated medical Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6056047/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The study detected 26 terpenes but gave amounts for only six, so a missing terpene means no amount was given, not that it was absent. One dried flower sample was tested. The study does not say whether the amounts are per dry weight, or what kind of spread it gives. The unit and method differ from most other strains here, so compare proportions, not amounts. Other samples disagree: a study of 19 dried flowers (PMC11622677) found terpinolene at 12.9% of its White Widow signal, and Leafly ranks myrcene first. A Canadian producer measured 18.7% THC in the version it sells (PMC5968020). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "granddaddy-purple",
@@ -925,7 +1135,29 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 14.3,
+        "max": 14.3,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.06,
+        "max": 0.06,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "GC-FID, whose heat turns most THCA into THC; dry weight, greenhouse plants; average, sample count not stated",
+      "sources": [
+        {
+          "title": "Accumulation of bioactive metabolites in cultivated medical Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6056047/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Not detected: eucalyptol, nerolidol, bisabolol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Other sources put myrcene first: Leafly ranks myrcene, pinene and caryophyllene highest, and Fischedick 2017 places the name in its myrcene-led \"Purple\" class. This one flower may therefore not be typical. Type is Leafly's label, not a chemical class."
   },
   {
@@ -960,8 +1192,26 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A University of Colorado news piece on Smith et al. 2022 calls this name 'consistently inconsistent' between products (https://www.colorado.edu/today/2022/05/19/whats-your-weed-label-doesnt-tell-you-much-study-suggests). Type is Leafly's label, not a chemical class."
+    "cannabinoids": {
+      "thc": {
+        "min": 11.54,
+        "max": 13.72,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 3,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A University of Colorado news piece on Smith et al. 2022 calls this name 'consistently inconsistent' between products (https://www.colorado.edu/today/2022/05/19/whats-your-weed-label-doesnt-tell-you-much-study-suggests). Another study measured 15.1% and 27.1% THC in two shop samples (PMC5798829). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "northern-lights",
@@ -1047,7 +1297,25 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 12,
+        "max": 12,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 5,
+      "method": "Liquid chromatography with mass spectrometry; total THC of dry weight, plants grown under 12 hours of light",
+      "sources": [
+        {
+          "title": "Moving Away from 12:12; the Effect of Different Photoperiods on Biomass Yield and Cannabinoids in Medicinal Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10004775/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Not detected: guaiol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. The flower was labelled \"Northern Light\". Leafly instead ranks myrcene, caryophyllene and limonene highest. Type is Leafly's label, not a chemical class."
   },
   {
@@ -1162,8 +1430,39 @@
         "verification": "full-text"
       }
     ],
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "citrus",
+      "earthy",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Green Crack (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/green-crack",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 14.9,
+        "max": 14.9,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 1,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Greenhouse plants in another study held 20.3% THC (PMC6056047). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "harlequin",
@@ -1205,27 +1504,8 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 4,
-        "max": 7,
-        "unit": "% by weight"
-      },
-      "cbd": {
-        "min": 8,
-        "max": 16,
-        "unit": "% by weight"
-      },
-      "sources": [
-        {
-          "title": "7 high-CBD cannabis strains you should know about, Weedmaps",
-          "url": "https://weedmaps.com/news/2019/05/7-high-cbd-cannabis-strains-you-should-know-about/",
-          "sourceType": "press",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Lewis, Russo & Smith 2018 (doi 10.1055/s-0043-122240) report 0.45% myrcene out of 1.1% total terpenoids and THC:CBD of 1:2.2 for one Harlequin. A single terpene value is not a full profile. The THC and CBD ranges come from a 2019 Weedmaps article; the Weedmaps strain page gives a higher THC range, 10 to 15%. Type is Leafly's label, not a chemical class."
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Lewis, Russo & Smith 2018 (doi 10.1055/s-0043-122240) report 0.45% myrcene out of 1.1% total terpenoids and THC:CBD of 1:2.2 for one Harlequin. A single terpene value is not a full profile. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "acdc",
@@ -1283,6 +1563,19 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "earthy",
+      "pine",
+      "woody"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Charlotte's Web (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/charlottes-web",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CBD variety. Type is Leafly's label, not a chemical class."
   },
@@ -1322,31 +1615,38 @@
     ],
     "cannabinoids": {
       "thc": {
-        "min": null,
-        "max": 6,
+        "min": 9.4,
+        "max": 9.4,
         "unit": "% by weight"
       },
       "cbd": {
-        "min": null,
-        "max": 17,
+        "min": 7.5,
+        "max": 7.5,
         "unit": "% by weight"
       },
+      "thca": {
+        "min": 10.9,
+        "max": 10.9,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 7.6,
+        "max": 7.6,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
       "sources": [
         {
-          "title": "Cannatonic strain, Weedmaps",
-          "url": "https://weedmaps.com/strains/cannatonic",
-          "sourceType": "press",
-          "verification": "search-snippet"
-        },
-        {
-          "title": "7 high-CBD cannabis strains you should know about, Weedmaps",
-          "url": "https://weedmaps.com/news/2019/05/7-high-cbd-cannabis-strains-you-should-know-about/",
-          "sourceType": "press",
-          "verification": "search-snippet"
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
         }
       ]
     },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The cannabinoid figures are the upper ends reported for some plants. Type is Leafly's label, not a chemical class."
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Plants in a light trial held 7 to 11% CBD (PMC10004775). The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "haze",
@@ -1375,27 +1675,22 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 8,
-        "max": 12,
-        "unit": "% by weight"
-      },
-      "cbd": {
-        "min": null,
-        "max": 0.05,
-        "unit": "% by weight"
-      },
-      "sources": [
-        {
-          "title": "Oldtimer's Haze, ACE Seeds",
-          "url": "https://www.aceseeds.org/en/seeds/oldtimers-haze-regular-seeds/",
-          "sourceType": "breeder",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds reports myrcene at about two thirds of the lighter terpenes in its Oldtimer's Haze, with ocimene and alpha-pinene next. The THC and CBD figures are for that same Oldtimer's Haze line. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "spicy",
+      "citrus",
+      "earthy",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Haze (described on the page)",
+        "url": "https://www.leafly.com/strains/haze",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds reports myrcene at about two thirds of the lighter terpenes in its Oldtimer's Haze, with ocimene and alpha-pinene next. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "skunk-1",
@@ -1460,6 +1755,19 @@
         "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
         "sourceType": "academic",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "sour",
+      "earthy",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: AK-47 (described on the page)",
+        "url": "https://www.leafly.com/strains/ak-47",
+        "sourceType": "community",
         "verification": "full-text"
       }
     ],
@@ -1599,27 +1907,8 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 16,
-        "max": 16,
-        "unit": "% by weight"
-      },
-      "cbd": {
-        "min": 0.03,
-        "max": 0.03,
-        "unit": "% by weight"
-      },
-      "sources": [
-        {
-          "title": "Super Silver Haze strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/super-silver-haze",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Not detected: eucalyptol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Leafly instead ranks myrcene, caryophyllene and limonene highest. The breeder Green House also lists myrcene first, then limonene and alpha-pinene. The THC figure comes from one lab report, not from a range of batches. Type is Leafly's label, not a chemical class."
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Leafly instead ranks myrcene, caryophyllene and limonene highest. The breeder Green House also lists myrcene first, then limonene and alpha-pinene. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "amnesia-haze",
@@ -1729,6 +2018,20 @@
         "verification": "search-snippet"
       }
     ],
+    "aromas": [
+      "pineapple",
+      "citrus",
+      "pine",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Pineapple Express (described on the page)",
+        "url": "https://www.leafly.com/strains/pineapple-express",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. CannMenus, which averages published lab certificates, puts beta-pinene first instead. Type is Leafly's label, not a chemical class."
   },
@@ -1829,6 +2132,19 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "sweet",
+      "tropical",
+      "fruity"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Zkittlez (described on the page)",
+        "url": "https://www.leafly.com/strains/zkittlez",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Type is Leafly's label, not a chemical class."
   },
@@ -1892,6 +2208,20 @@
     "dominantSources": [
       {
         "title": "Leafly: Do-Si-Dos",
+        "url": "https://www.leafly.com/strains/do-si-dos",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "pungent",
+      "sweet",
+      "earthy",
+      "floral"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Do-Si-Dos (described on the page)",
         "url": "https://www.leafly.com/strains/do-si-dos",
         "sourceType": "community",
         "verification": "full-text"
@@ -1975,7 +2305,52 @@
         "verification": "full-text"
       }
     ],
-    "cannabinoids": null,
+    "aromas": [
+      "grape",
+      "berry",
+      "candy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Purple Punch (described on the page)",
+        "url": "https://www.leafly.com/strains/purple-punch",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 15.3,
+        "max": 15.3,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.04,
+        "max": 0.04,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 16.8,
+        "max": 16.8,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.04,
+        "max": 0.04,
+        "unit": "% by weight"
+      },
+      "basis": "total",
+      "n": 3,
+      "method": "HPLC with mass spectrometry; totals worked out by us as THC + 0.877 × THCA, and the same for CBD; greenhouse plants, dried to 14% water",
+      "sources": [
+        {
+          "title": "Beyond Δ9-tetrahydrocannabinol and cannabidiol: chemical differentiation of cannabis varieties applying targeted and untargeted analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061671/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Not detected: guaiol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Leafly instead ranks caryophyllene, limonene and pinene highest. In Smith et al. 2022 (doi 10.1371/journal.pone.0267498), 96% of Purple Punch products fell in the caryophyllene/limonene cluster. Type is Leafly's label, not a chemical class."
   },
   {
@@ -2005,23 +2380,21 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 25.93,
-        "max": 25.93,
-        "unit": "% by weight"
-      },
-      "cbd": null,
-      "sources": [
-        {
-          "title": "GMO strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/gmo",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A single lab report on Hytiva also had caryophyllene on top. The THC figure comes from one lab report, not from a range of batches. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "earthy",
+      "pungent",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: GMO Cookies (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/gmo-cookies",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). A single lab report on Hytiva also had caryophyllene on top. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "blueberry",
@@ -2044,8 +2417,43 @@
         "verification": "full-text"
       }
     ],
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
+    "aromas": [
+      "berry",
+      "sweet",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Blueberry (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/blueberry",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 21.7,
+        "max": 21.7,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "hindu-kush",
@@ -2082,7 +2490,25 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 10,
+        "max": 10,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 5,
+      "method": "Liquid chromatography with mass spectrometry; total THC of dry weight, plants grown under 12 hours of light",
+      "sources": [
+        {
+          "title": "Moving Away from 12:12; the Effect of Different Photoperiods on Biomass Yield and Cannabinoids in Medicinal Cannabis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10004775/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
   },
   {
@@ -2121,8 +2547,26 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Type is Leafly's label, not a chemical class."
+    "cannabinoids": {
+      "thc": {
+        "min": 11.28,
+        "max": 11.28,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 1,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. A Canadian producer measured 15.6% THC in the version it sells (PMC5968020). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "cheese",
@@ -2200,6 +2644,19 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "earthy",
+      "sweet",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Mr. Nice (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/mr-nice",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene, linalool. Not detected: terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
   },
@@ -2286,6 +2743,20 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "berry",
+      "cherry",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Blue Cookies (described on the page)",
+        "url": "https://www.leafly.com/strains/blue-cookies",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: alpha-pinene, ocimene, terpinolene. The study groups it with Girl Scout Cookies. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
   },
@@ -2374,6 +2845,19 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "floral",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Purple Cream (described on the page)",
+        "url": "https://www.leafly.com/strains/purple-cream",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): limonene, bisabolol. Not detected: terpinolene. The study places it in its \"Purple\" group. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
   },
@@ -2463,6 +2947,20 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "citrus",
+      "berry",
+      "skunky"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Sunset Sherbet (described on the page)",
+        "url": "https://www.leafly.com/strains/sunset-sherbert",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): ocimene. Not detected: terpinolene, bisabolol. The measured flower was sold as \"Sherbert\". Leafly treats that name and Sunset Sherbet as one strain, but the study lists \"Sunset Sherbert\" separately, so the match is likely, not certain. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
   },
@@ -2557,6 +3055,20 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "berry",
+      "sweet",
+      "hashy",
+      "fuel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Blackberry Kush (described on the page)",
+        "url": "https://www.leafly.com/strains/blackberry-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: ocimene, nerolidol. The flower buds held 13.56% THCA and 0.45% CBDA by dry weight; these are the acids that heat turns into THC and CBD. We could not see the number of samples, the lab method, or whether the study gives its spread as standard deviations."
   },
@@ -2657,6 +3169,19 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "citrus",
+      "sweet",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Canna-Tsu (described on the page)",
+        "url": "https://www.leafly.com/strains/canna-tsu",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: ocimene, nerolidol. This is a CBD-leaning strain. The flower buds held 3.19% THCA and 7.76% CBDA by dry weight; these are the acids that heat turns into THC and CBD. We could not see the number of samples, the lab method, or whether the study gives its spread as standard deviations."
   },
@@ -2704,6 +3229,18 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "cherry",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Cherry Chem (described on the page)",
+        "url": "https://www.leafly.com/strains/cherry-chem",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: ocimene, nerolidol. The flower buds held 16.55% THCA and 0.079% CBDA by dry weight; these are the acids that heat turns into THC and CBD. We could not see the number of samples, the lab method, or whether the study gives its spread as standard deviations."
   },
@@ -2899,6 +3436,18 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "sweet",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: White Cookies (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/white-cookies",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: nerolidol. The flower buds held 26.33% THCA and 0.088% CBDA by dry weight; these are the acids that heat turns into THC and CBD. We could not see the number of samples, the lab method, or whether the study gives its spread as standard deviations."
   },
@@ -2967,7 +3516,25 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 17.65,
+        "max": 17.65,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": "total",
+      "n": 1,
+      "method": "HPLC; total THC of dry weight, in flower bought in Colorado shops",
+      "sources": [
+        {
+          "title": "Uncomfortably high: Testing reveals inflated THC potency on retail Cannabis labels",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Not detected: guaiol. The breeder DNA Genetics describes its Lemon Skunk as limonene-led, which this sample was not. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops. The study measured two mirror-image forms of each pinene and of camphene separately. We added them up, so those totals have no spread."
   },
   {
@@ -3092,6 +3659,19 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "earthy",
+      "woody",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Afghan Kush (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/afghan-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: guaiol. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops."
   },
@@ -3201,6 +3781,19 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "cheese",
+      "berry",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Blue Cheese (described on the page)",
+        "url": "https://www.leafly.com/strains/blue-cheese",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: ocimene, borneol, guaiol. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops. The study measured two mirror-image forms of each pinene and of camphene separately. We added them up, so those totals have no spread."
   },
@@ -3253,6 +3846,18 @@
       ],
       "verification": "search-snippet"
     },
+    "aromas": [
+      "earthy",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Purple Kush (described on the page)",
+        "url": "https://www.leafly.com/strains/purple-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: ocimene, borneol, guaiol. It was grown under different conditions from the other strains in the study. The nine samples came from three clones grown by the researchers, so the spread shows plant-to-plant variation, not differences between shops. The study measured two mirror-image forms of alpha-pinene separately. We added them up, so those totals have no spread."
   },
@@ -3296,8 +3901,54 @@
       ],
       "verification": "full-text"
     },
-    "cannabinoids": null,
-    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Another study (Janta 2024) tested one flower of this name in Thailand. Selina-3,7(11)-diene, which is not in the table used here, led that flower with 24.4% of the signal."
+    "aromas": [
+      "spicy",
+      "herbal",
+      "diesel",
+      "pine"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Skywalker OG (described on the page)",
+        "url": "https://www.leafly.com/strains/skywalker-og",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 22.9,
+        "max": 22.9,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 24.2,
+        "max": 24.2,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.2,
+        "max": 0.2,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Another study (Janta 2024) tested one flower of this name in Thailand. Selina-3,7(11)-diene, which is not in the table used here, led that flower with 24.4% of the signal. The THC and CBD figures come from the Canadian producer that grows and sells it."
   },
   {
     "id": "bruce-banner",
@@ -3351,6 +4002,18 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "diesel",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Bruce Banner (described on the page)",
+        "url": "https://www.leafly.com/strains/bruce-banner",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: eucalyptol, guaiol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash."
   },
@@ -3385,7 +4048,38 @@
       ],
       "verification": "full-text"
     },
-    "cannabinoids": null,
+    "aromas": [
+      "earthy",
+      "woody",
+      "herbal"
+    ],
+    "aromaSources": [
+      {
+        "title": "Consumer perceptions of strain differences in Cannabis aroma",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+        "sourceType": "academic",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 11.2,
+        "max": 11.2,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": null,
+      "n": 1,
+      "method": "GC-FID, whose heat turns most THCA into THC; weighed as bought in a Colorado shop",
+      "sources": [
+        {
+          "title": "Consumer perceptions of strain differences in Cannabis aroma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Not detected: nerolidol, terpinolene. The profile is incomplete: the study's table lists only its most abundant terpenes, not the pinenes or humulene, so a missing terpene does not mean it is absent. One sample was tested, three times. The flower held 162 mg/g THCA, the acid that heat turns into THC."
   },
   {
@@ -3465,6 +4159,19 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "earthy",
+      "sweet",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Sensi Star (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/sensi-star",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Not detected: linalool, nerolidol, farnesene. The profile is incomplete: the study's table lists only its most abundant terpenes, not the pinenes or humulene, so a missing terpene does not mean it is absent. One sample was tested, three times. The flower held 162 mg/g THCA, the acid that heat turns into THC."
   },
@@ -3651,6 +4358,18 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "floral"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Bubblegum (described on the page)",
+        "url": "https://www.leafly.com/strains/bubble-gum",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "The study spells the name \"Bubble Gum\". The study detected 26 terpenes but gave amounts for only six, so a missing terpene means no amount was given, not that it was absent. One dried flower sample was tested. The study does not say whether the amounts are per dry weight, or what kind of spread it gives."
   },
@@ -3986,8 +4705,53 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
-    "notes": "Ranking only, from one study that reports each terpene as a share of the signal. Caryophyllene was 15.8%, limonene 1.8% and alpha-pinene 0.3%. Myrcene and beta-pinene could not be told apart and came to 1.35% together. We could not see the humulene value, so it may belong ahead of limonene."
+    "aromas": [
+      "sweet",
+      "floral",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Pink Kush (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/pink-kush",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 25.8,
+        "max": 25.8,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 27.7,
+        "max": 27.7,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "Ranking only, from one study that reports each terpene as a share of the signal. Caryophyllene was 15.8%, limonene 1.8% and alpha-pinene 0.3%. Myrcene and beta-pinene could not be told apart and came to 1.35% together. We could not see the humulene value, so it may belong ahead of limonene. The THC and CBD figures come from the Canadian producer that grows and sells it."
   },
   {
     "id": "headband",
@@ -4007,23 +4771,52 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "lemon",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Headband (described on the page)",
+        "url": "https://www.leafly.com/strains/headband",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": {
       "thc": {
-        "min": 19,
-        "max": 26,
+        "min": 23.4,
+        "max": 23.4,
         "unit": "% by weight"
       },
-      "cbd": null,
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 25.1,
+        "max": 25.1,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
       "sources": [
         {
-          "title": "Headband strain, Weedmaps",
-          "url": "https://weedmaps.com/strains/headband",
-          "sourceType": "press",
-          "verification": "search-snippet"
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
         }
       ]
     },
-    "notes": "Ranking only, from the chemical groups in Fischedick 2017. The study places it with OG Kush types that hold about twice as much limonene as myrcene. No amounts for this name were seen."
+    "notes": "Ranking only, from the chemical groups in Fischedick 2017. The study places it with OG Kush types that hold about twice as much limonene as myrcene. No amounts for this name were seen. The THC and CBD figures come from the Canadian producer that grows and sells it."
   },
   {
     "id": "animal-cookies",
@@ -4065,6 +4858,20 @@
       ],
       "verification": "full-text"
     },
+    "aromas": [
+      "sweet",
+      "sour",
+      "earthy",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Animal Cookies (described on the page)",
+        "url": "https://www.leafly.com/strains/animal-cookies",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): alpha-pinene. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. It groups this strain with Girl Scout Cookies."
   },
@@ -4086,6 +4893,24 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "skunky",
+      "woody"
+    ],
+    "aromaSources": [
+      {
+        "title": "Minor, Nonterpenoid Volatile Compounds Drive the Aroma Differences of Exotic Cannabis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10601067/",
+        "sourceType": "academic",
+        "verification": "full-text"
+      },
+      {
+        "title": "Leafly: Dogwalker OG (described on the page)",
+        "url": "https://www.leafly.com/strains/dogwalker-og",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from a cluster analysis of US lab results. All Dogwalker OG products fell in the cluster high in caryophyllene and limonene. The order inside the cluster can differ from product to product."
   },
@@ -4104,6 +4929,19 @@
         "title": "The phytochemical diversity of commercial Cannabis in the United States",
         "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0267498",
         "sourceType": "academic",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "sweet",
+      "fruity",
+      "pine"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Dutch Treat (described on the page)",
+        "url": "https://www.leafly.com/strains/dutch-treat",
+        "sourceType": "community",
         "verification": "full-text"
       }
     ],
@@ -4141,7 +4979,25 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": null,
+    "cannabinoids": {
+      "thc": {
+        "min": 10.4,
+        "max": 10.4,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": null,
+      "n": 1,
+      "method": "GC-FID, whose heat turns most THCA into THC; weighed as bought in a Colorado shop",
+      "sources": [
+        {
+          "title": "Consumer perceptions of strain differences in Cannabis aroma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Ranking only, from the breeder's lab-tested grow report. The breeder does not say which form of pinene. The report covers the Automatic version. Another article by the same breeder names caryophyllene, humulene and limonene instead."
   },
   {
@@ -4179,21 +5035,38 @@
     ],
     "cannabinoids": {
       "thc": {
-        "min": 25.32,
-        "max": 25.32,
+        "min": 14.3,
+        "max": 14.3,
         "unit": "% by weight"
       },
-      "cbd": null,
+      "cbd": {
+        "min": 0.03,
+        "max": 0.03,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 15.5,
+        "max": 15.5,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.03,
+        "max": 0.03,
+        "unit": "% by weight"
+      },
+      "basis": "total",
+      "n": 3,
+      "method": "HPLC with mass spectrometry; totals worked out by us as THC + 0.877 × THCA, and the same for CBD; greenhouse plants, dried to 14% water",
       "sources": [
         {
-          "title": "Big Bud Regular Grow Report, Sensi Seeds",
-          "url": "https://sensiseeds.com/en/blog/big-bud-regular-grow-report-indoor/",
-          "sourceType": "breeder",
-          "verification": "search-snippet"
+          "title": "Beyond Δ9-tetrahydrocannabinol and cannabidiol: chemical differentiation of cannabis varieties applying targeted and untargeted analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061671/",
+          "sourceType": "academic",
+          "verification": "full-text"
         }
       ]
     },
-    "notes": "Ranking only, from the breeder's grow report. The breeder does not say which form of pinene. The THC figure comes from one lab report, not from a range of batches. Type is the breeder's label, not a chemical class."
+    "notes": "Ranking only, from the breeder's grow report. The breeder does not say which form of pinene. The breeder's own lab report gave 25.32% THC, far more than the Swiss study we use. Type is the breeder's label, not a chemical class."
   },
   {
     "id": "shiva-skunk",
@@ -4268,26 +5141,7 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 24,
-        "max": 27,
-        "unit": "% by weight"
-      },
-      "cbd": {
-        "min": 0.08,
-        "max": 0.08,
-        "unit": "% by weight"
-      },
-      "sources": [
-        {
-          "title": "Malawi, ACE Seeds",
-          "url": "https://www.aceseeds.org/en/seeds/malawi-regular-seeds/",
-          "sourceType": "breeder",
-          "verification": "search-snippet"
-        }
-      ]
-    },
+    "cannabinoids": null,
     "notes": "Ranking only, from the breeder's analysis of its Malawi line, which puts myrcene far ahead, with moderate limonene. Caryophyllene leads the heavier terpenes. Leafly also puts myrcene first, but ranks caryophyllene above limonene. Type is the breeder's label, not a chemical class."
   },
   {
@@ -4315,23 +5169,21 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 21.47,
-        "max": 21.47,
-        "unit": "% by weight"
-      },
-      "cbd": null,
-      "sources": [
-        {
-          "title": "Panama, ACE Seeds",
-          "url": "https://www.aceseeds.org/en/seeds/panama-feminized-seeds/",
-          "sourceType": "breeder",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds instead reports terpinolene at almost half of the lighter terpenes in its Panama line. Old landrace names cover many different plants. The THC figure is for the ACE Seeds Panama line."
+    "aromas": [
+      "spicy",
+      "herbal",
+      "tropical"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Panama Red (described on the page)",
+        "url": "https://www.leafly.com/strains/panama-red",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. The breeder ACE Seeds instead reports terpinolene at almost half of the lighter terpenes in its Panama line. Old landrace names cover many different plants."
   },
   {
     "id": "acapulco-gold",
@@ -4424,6 +5276,18 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "fruity",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Thai (described on the page)",
+        "url": "https://www.leafly.com/strains/thai",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Some strain guides describe Thai plants as led by terpinolene. No study of a named Thai landrace with readable terpene amounts was found."
   },
@@ -4493,7 +5357,38 @@
         "verification": "full-text"
       }
     ],
-    "cannabinoids": null,
+    "aromas": [
+      "earthy",
+      "woody",
+      "herbal"
+    ],
+    "aromaSources": [
+      {
+        "title": "Consumer perceptions of strain differences in Cannabis aroma",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+        "sourceType": "academic",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 7.7,
+        "max": 7.7,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": null,
+      "n": 1,
+      "method": "GC-FID, whose heat turns most THCA into THC; weighed as bought in a Colorado shop",
+      "sources": [
+        {
+          "title": "Consumer perceptions of strain differences in Cannabis aroma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). The page contradicts itself: its description calls caryophyllene dominant. Type is Leafly's label, not a chemical class."
   },
   {
@@ -4582,23 +5477,8 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 20.7,
-        "max": 20.7,
-        "unit": "% by weight"
-      },
-      "cbd": null,
-      "sources": [
-        {
-          "title": "Ice Cream Cake strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/ice-cream-cake",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had limonene slightly ahead of caryophyllene. The THC figure comes from one lab report, not from a range of batches."
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had limonene slightly ahead of caryophyllene."
   },
   {
     "id": "animal-mints",
@@ -4625,23 +5505,21 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 24.69,
-        "max": 24.69,
-        "unit": "% by weight"
-      },
-      "cbd": null,
-      "sources": [
-        {
-          "title": "Animal Mints strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/animal-mints",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had myrcene first instead. The THC figure comes from one lab report, not from a range of batches."
+    "aromas": [
+      "sweet",
+      "pungent",
+      "mint"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Animal Mints (described on the page)",
+        "url": "https://www.leafly.com/strains/animal-mints",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). A single lab report on Hytiva had myrcene first instead."
   },
   {
     "id": "mac",
@@ -4665,23 +5543,22 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 30.1,
-        "max": 30.1,
-        "unit": "% by weight"
-      },
-      "cbd": null,
-      "sources": [
-        {
-          "title": "MAC strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/miracle-alien-cookies",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from CannMenus, which averages published lab certificates. It does not say which form of farnesene. The number of certificates was not seen. The THC figure comes from one lab report, not from a range of batches."
+    "aromas": [
+      "orange",
+      "floral",
+      "sweet",
+      "earthy"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: MAC (Miracle Alien Cookies) (described on the page)",
+        "url": "https://www.leafly.com/strains/mac",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from CannMenus, which averages published lab certificates. It does not say which form of farnesene. The number of certificates was not seen."
   },
   {
     "id": "jealousy",
@@ -4702,27 +5579,21 @@
         "verification": "search-snippet"
       }
     ],
-    "cannabinoids": {
-      "thc": {
-        "min": 29.29,
-        "max": 29.29,
-        "unit": "% by weight"
-      },
-      "cbd": {
-        "min": 0.07,
-        "max": 0.07,
-        "unit": "% by weight"
-      },
-      "sources": [
-        {
-          "title": "Jealousy strain review with lab report, Hytiva",
-          "url": "https://www.hytiva.com/strains/hybrid/jealousy",
-          "sourceType": "community",
-          "verification": "search-snippet"
-        }
-      ]
-    },
-    "notes": "Ranking only, from one lab report on Hytiva. A single batch does not show what other batches contain. The THC figure comes from one lab report, not from a range of batches."
+    "aromas": [
+      "earthy",
+      "peppery",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Jealousy (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/jealousy",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": null,
+    "notes": "Ranking only, from one lab report on Hytiva. A single batch does not show what other batches contain."
   },
   {
     "id": "nyc-diesel",
@@ -4751,6 +5622,20 @@
         "verification": "search-snippet"
       }
     ],
+    "aromas": [
+      "diesel",
+      "pungent",
+      "earthy",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: NYC Diesel (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/nyc-diesel",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. A strain guide without lab data puts limonene first instead."
   },
@@ -4775,7 +5660,38 @@
         "verification": "full-text"
       }
     ],
-    "cannabinoids": null,
+    "aromas": [
+      "earthy",
+      "woody",
+      "herbal"
+    ],
+    "aromaSources": [
+      {
+        "title": "Consumer perceptions of strain differences in Cannabis aroma",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+        "sourceType": "academic",
+        "verification": "full-text"
+      }
+    ],
+    "cannabinoids": {
+      "thc": {
+        "min": 7.9,
+        "max": 7.9,
+        "unit": "% by weight"
+      },
+      "cbd": null,
+      "basis": null,
+      "n": 1,
+      "method": "GC-FID, whose heat turns most THCA into THC; weighed as bought in a Colorado shop",
+      "sources": [
+        {
+          "title": "Consumer perceptions of strain differences in Cannabis aroma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Other strain databases report a different leading terpene."
   },
   {
@@ -4792,6 +5708,19 @@
     "dominantSources": [
       {
         "title": "G13 Haze weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/g13-haze",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "earthy",
+      "pine",
+      "citrus"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: G13 Haze (flavors reviewers picked most)",
         "url": "https://www.leafly.com/strains/g13-haze",
         "sourceType": "community",
         "verification": "full-text"
@@ -4819,6 +5748,19 @@
       },
       {
         "title": "MK Ultra weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/mk-ultra",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "earthy",
+      "pungent",
+      "woody"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: MK Ultra (flavors reviewers picked most)",
         "url": "https://www.leafly.com/strains/mk-ultra",
         "sourceType": "community",
         "verification": "full-text"
@@ -4923,6 +5865,19 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "citrus",
+      "orange",
+      "sweet"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Mimosa (flavors reviewers picked most)",
+        "url": "https://www.leafly.com/strains/mimosa",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen). Leafly does not say which form of pinene. A product listing for Mimosa names limonene and caryophyllene instead."
   },
@@ -4940,6 +5895,19 @@
     "dominantSources": [
       {
         "title": "Gary Payton weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/gary-payton",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "earthy",
+      "peppery",
+      "diesel"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Gary Payton (flavors reviewers picked most)",
         "url": "https://www.leafly.com/strains/gary-payton",
         "sourceType": "community",
         "verification": "full-text"
@@ -4967,6 +5935,20 @@
         "verification": "full-text"
       }
     ],
+    "aromas": [
+      "sweet",
+      "sour",
+      "spicy",
+      "tropical"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Golden Goat (described on the page)",
+        "url": "https://www.leafly.com/strains/golden-goat",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
   },
@@ -4984,6 +5966,19 @@
     "dominantSources": [
       {
         "title": "Critical Mass weed strain information, Leafly",
+        "url": "https://www.leafly.com/strains/critical-mass",
+        "sourceType": "community",
+        "verification": "full-text"
+      }
+    ],
+    "aromas": [
+      "earthy",
+      "sweet",
+      "pungent"
+    ],
+    "aromaSources": [
+      {
+        "title": "Leafly: Critical Mass (flavors reviewers picked most)",
         "url": "https://www.leafly.com/strains/critical-mass",
         "sourceType": "community",
         "verification": "full-text"

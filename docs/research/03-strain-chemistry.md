@@ -39,9 +39,35 @@ mg/g, % of dry weight, % of peak area and amounts in an extract answer different
 
 - `terpeneProfile.spread`: standard deviations as `{ terpeneId: sd }`, in the unit of the profile. Seven profiles have none, and five have gaps: mirror-image forms we added up, or a spread we could not see.
 - `terpeneProfile.sources`: the study as a source entry. `sourceIds` stays empty until the paper is in `papers.json`.
-- `aromas` and `aromaSources`: short smell words (42 strains). Only three come from a sniff panel ([OG Kush, Durban Poison, Blue Dream](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.942694/full)); the rest are breeder, press or community descriptions.
-- `cannabinoids`: `{ thc, cbd, sources }`, each `{ min, max, unit }` or `null` (19 strains). `min: null` means the source gives only an upper limit. Equal `min` and `max` mean one reported figure, not a range. Only the Bedrocan ranges come from a public authority.
+- `aromas` and `aromaSources`: short smell words (91 strains), see below.
+- `cannabinoids`: THC and CBD (30 strains: 25 from published lab tables, 5 standardised Bedrocan products), see below.
 - THCA and CBDA from Zager 2019 and JAFC 2024 are in the notes, because the acids are not THC or CBD.
+
+## THC and CBD
+
+40 strains have a figure. 25 come from lab tables we opened; the other 15 are older entries seen only in search excerpts, mostly breeder, shop-guide and Hytiva figures. Only the Bedrocan ranges among those come from a public authority.
+
+| Study | Strains | What was measured |
+|---|---|---|
+| [Schwabe 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10096267/) | 7 | Total THC of dry weight by HPLC, in flower bought in Colorado shops. Mean of 23 samples: 15%, well below the labels |
+| [Baron 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/) | 7 | THC, THCA, CBD and CBDA. The paper gives no method or sample count, and the grower, Tilray, did the testing |
+| [Gilbert & DiVerdi 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/) | 4 | THC by GC-FID, one shop sample each, weighed as bought |
+| [Swiss greenhouse study 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9061671/) | 3 | THCA and THC by HPLC with mass spectrometry, three plants each. We worked out the totals (THC + 0.877 × THCA) |
+| [Richins 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6056047/) | 2 | THC and CBD of dry weight by GC-FID, greenhouse plants |
+| [Light trial 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10004775/) | 2 | Total THC, five plants each. Rounded figures from the text |
+
+Each strain uses one study; disagreements are in its notes. They can be large: Green Crack held 14.9% in a shop sample and 20.3% in greenhouse plants.
+
+Fischedick 2017 says only that all its samples held over 10% THC. Janta 2024 and Lee 2023 measured no THC. Wishart 2024 gives only THCA per cultivar, so it stays in the notes.
+
+## Smells
+
+91 strains have smell words. They are descriptions, not measurements.
+
+- **Research (7 strains):** sniff panels for OG Kush, Durban Poison, Blue Dream ([2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9651054/)), Alien Dawg, G13 and Lamb's Bread ([2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5798829/)), and Oswald 2023 for Dogwalker OG.
+- **Leafly (45 strains):** our choice of words from the page text, or the flavors its reviewers picked most, each with at least 15 votes. The source title says which. Flavor votes are about taste as well as smell.
+- **The other 39** come from breeders, press or community pages.
+- **No smell (21 strains):** no Leafly page, too few votes, or a name that may be a different plant (Cherry Blossom).
 
 ## Rankings
 

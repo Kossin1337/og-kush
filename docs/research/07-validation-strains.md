@@ -23,6 +23,22 @@ The 40 checked profiles are now marked `full-text`.
 
 **Rankings:** we opened 47 Leafly strain pages, 44 of them for the 61 strains that then had only a ranking. In 45 of the 47, the stored order matches. Malawi Gold and MK Ultra use another main source, and their notes already give Leafly's order correctly. The Fischedick classes of four strains and the cluster shares in Smith 2022 (Purple Punch, Blue Dream, Dutch Treat, Dogwalker OG) also match the articles. In all, 48 of the 61 rankings are now checked at the source. The other 13 rest on search excerpts.
 
+## THC, CBD and smells (1 January 2027)
+
+| Item | Before | After |
+|---|---|---|
+| Strains with a THC or CBD figure | 19 | 40 |
+| of these, from a lab table we opened | 0 | 25 |
+| Strains with a smell | 42 | 91 |
+
+Four older THC figures were replaced because a lab study was found: Gorilla Glue #4, Cannatonic, Headband and Big Bud. Big Bud fell from 25.32% (its breeder's report) to 14.3% (three Swiss plants).
+
+**Weak points**
+- Seven figures come from Baron 2018, where the grower tested its own product and the paper gives no method.
+- Names are what the seller or breeder wrote. Nobody confirmed that two plants with one name are the same.
+- 45 smells rest on Leafly, and some of those on flavor votes.
+- A 2026 study of 36 varieties ([PMC13074809](https://pmc.ncbi.nlm.nih.gov/articles/PMC13074809/)) has Sour Diesel, Super Lemon Haze, Girl Scout Cookies and Godfather, but the figures are in a supplement on mdpi.com, which we could not reach.
+
 The two tables below describe the first check.
 
 ## First check: search excerpts
@@ -77,4 +93,4 @@ We read [the correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212041/) in 
 - **Rankings:** Bedrocan myrcene (390 µg/100 mg), Beldiya alpha-pinene (0.99%), Pink Kush humulene, and the Terp Bros and THC Guru pages.
 - **Blue Dream smell:** the sniff panel put its samples in two groups. All were rated herbal and earthy.
 - **Sunset Sherbet:** the study lists "Sherbert" and "Sunset Sherbert" separately, in the same class. The match is likely, not certain.
-- **Smells:** 12 entries were not checked.
+- **Smells:** 12 of the 42 older entries were not checked.

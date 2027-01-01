@@ -34,6 +34,12 @@ never guess the isomer.
 - `terpeneProfile.spread` - `{ terpeneId: standard deviation }`; `terpeneProfile.sources[]` - the source entries
 - `aromas[]` with `aromaSources[]`
 - `cannabinoids` - `{ thc, cbd, sources[] }`, each `{ min, max, unit }` or `null`. `min: null` means only an upper limit was given.
+  When the source is a lab study, also:
+  - `thca`, `cbda` - the acid forms, in the same shape, if listed apart. Never put an acid in `thc` or `cbd`.
+  - `basis` - `total` (`thc` and `cbd` include the acids) or `null` (the source does not say)
+  - `n` - flower samples or plants, never repeat tests; `method` - lab method, and whether we worked out the total
+  With several samples, `min` and `max` are the lowest and highest sample. Use one study per strain; others go in `notes`.
+- `aromas[]` are descriptions, never measurements. Use words already in the data, and say in the source title what they rest on.
 
 A profile needs at least four measured terpenes; fewer count as a ranking.
 
