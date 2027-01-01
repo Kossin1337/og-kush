@@ -264,7 +264,7 @@
 /* Only a study whose people we can draw gets a screen for itself. */
 .intro,
 .aside,
-.sheets,
+.same,
 .study {
   display: flex;
   flex-direction: column;
@@ -294,28 +294,41 @@
   min-height: 56svh;
 
   @include from($bp-lg) {
-    min-height: 88svh;
+    min-height: 78svh;
   }
 }
 
-.sheets {
+.same {
   h3 {
+    max-width: 11em;
     margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-    font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+    font-size: clamp(2.1rem, 4vw, 3.9rem);
     letter-spacing: -0.03em;
-    line-height: 1;
+    line-height: 0.98;
   }
 
   ul {
     display: grid;
-    gap: clamp(1.75rem, 2.6vw, 2.5rem);
+    gap: clamp(2rem, 3vw, 2.75rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .verdict {
+  h4 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.5rem, 2vw, 1.9rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .page & .verdict {
     margin-bottom: 0.4rem;
+    font-size: 1.1rem;
   }
 
   .finding {
@@ -610,7 +623,7 @@
     height: 100%;
   }
 
-  p {
+  li p {
     position: relative;
     width: 61%;
     margin: 0;
@@ -620,22 +633,59 @@
     text-wrap: balance;
     --cite: var(--day-cite);
   }
+
+  .none {
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    font-size: 1.15rem;
+  }
 }
 
-/* Safety */
+/* Safety: a flag in the opening, from the edge of the window to the end of the words. */
 
 .safety {
-  background: #fbdccd;
-  color: #4d1804;
+  --flag: #ffb48f;
+  --flag-ink: #3a1202;
+  --flag-mark: #a8330a;
+  margin: 2rem calc(-1 * var(--gutter)) 0;
+  padding: clamp(1.25rem, 2vw, 1.75rem) var(--gutter);
+  background: var(--flag);
+  color: var(--flag-ink);
+
+  @include from($bp-lg) {
+    margin-right: 0;
+    padding-right: clamp(1.5rem, 2.5vw, 2.5rem);
+    border-radius: 0 1.75rem 1.75rem 0;
+
+    [data-arrange='left'] & {
+      margin-right: calc(-1 * var(--gutter));
+      margin-left: 0;
+      padding-right: var(--gutter);
+      padding-left: clamp(1.5rem, 2.5vw, 2.5rem);
+      border-radius: 1.75rem 0 0 1.75rem;
+    }
+  }
+
+  // On an orange ground the flag turns dark.
+  [data-topic='inflammation'] & {
+    --flag: #3a1202;
+    --flag-ink: #ffe6d0;
+    --flag-mark: #ff8a4f;
+  }
 
   :focus-visible {
-    outline-color: #4d1804;
+    outline-color: var(--flag-ink);
+  }
+
+  .page & h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    letter-spacing: -0.02em;
   }
 
   ul {
     display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    margin: clamp(2rem, 4vw, 3.5rem) 0;
+    gap: 0.7rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -643,32 +693,32 @@
   li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
+    gap: 0.8rem;
     align-items: start;
 
     > svg {
-      width: clamp(2rem, 4vw, 3.5rem);
-      height: auto;
-      margin-top: 0.3rem;
-      color: $pistil;
+      margin-top: 0.1rem;
+      color: var(--flag-mark);
     }
 
     p {
-      max-width: 27em;
       margin: 0;
-      font-size: clamp(1.35rem, 2.5vw, 2.25rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.22;
+      font-size: clamp(1.0625rem, 1.2vw, 1.2rem);
+      font-weight: 550;
+      line-height: 1.38;
       text-wrap: pretty;
-      --cite: #{$trichome};
+      --cite: color-mix(in srgb, var(--flag) 55%, #{$trichome});
+
+      [data-topic='inflammation'] & {
+        --cite: #{$trichome};
+      }
     }
   }
 
-  .doctor {
+  > p {
     max-width: 38em;
-    margin: 0;
-    font-size: 1.15rem;
+    margin: 0.9rem 0 0;
+    line-height: 1.45;
   }
 }
 

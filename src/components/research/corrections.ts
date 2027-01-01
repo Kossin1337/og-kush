@@ -14,6 +14,22 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-01',
+    what: 'Cannabis in pregnancy and low birth weight',
+    before: 'Said that two reviews disagree, and that the one from 2023 found no significant link once other factors were allowed for.',
+    after: 'Both reviews link the two, and the one from 2023 rates that evidence as convincing. What we had put first was one extra analysis in it. We now name it as that.',
+    paperIds: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
+    link: { href: '/research/about/pregnancy', label: 'What we know about pregnancy' },
+  },
+  {
+    date: '2027-01-01',
+    what: 'Pain, teenagers and “weak evidence”',
+    before: 'Said next to one big review that most of its links rest on weak evidence, also where it is sure of its result.',
+    after: 'The review is highly certain that cannabis medicines can reduce chronic pain, and rates the links with psychosis and car crashes as convincing. The pages now say so.',
+    paperIds: ['solmi-2023-umbrella'],
+    link: { href: '/research/about/psychosis', label: 'What we know about psychosis' },
+  },
+  {
+    date: '2027-01-01',
     what: 'Cannabis and the heart',
     before: 'Showed one review that links cannabis with heart disease and stroke, and nothing that disagrees with it.',
     after: 'A page of its own. Next to that review stand nine more papers, and four of them found no clear link.',

@@ -48,6 +48,41 @@ for (const route of ROUTES) {
   })
 }
 
+// A finding without its last words is another finding: "led to more cannabis use", without "disorder".
+for (const route of ['/research', '/research?sort=found', '/research/about/heart', '/terpenes', '/terpenes/limonene']) {
+  test(`${route} shows every finding in full and breaks no name`, async ({ page }) => {
+    await page.goto(route)
+    const wrong = await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((details) => details.setAttribute('open', ''))
+      const seen = [...document.querySelectorAll<HTMLElement>('main p, main li, main span, main h2, main h3')].filter(
+        (element) => element.textContent!.trim().length > 0 && element.offsetWidth > 2 && element.offsetHeight > 2,
+      )
+      const cut = seen
+        .filter((element) => {
+          const { overflowX, overflowY, webkitLineClamp } = getComputedStyle(element)
+          const closed = element.scrollHeight > element.clientHeight + 2 || element.scrollWidth > element.clientWidth + 2
+          return (webkitLineClamp !== 'none' && webkitLineClamp !== '') || ((overflowX === 'hidden' || overflowY === 'hidden') && closed)
+        })
+        .map((element) => `cut: ${element.textContent!.slice(0, 80)}`)
+      const broken = [...document.querySelectorAll('main h1, main h2, main h3, main h4')].flatMap((heading) => {
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+        const words: string[] = []
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const { 0: word, index } of node.textContent!.matchAll(/[\p{L}]+/gu)) {
+            const range = document.createRange()
+            range.setStart(node, index)
+            range.setEnd(node, index + word.length)
+            if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) words.push(`broken: ${word}`)
+          }
+        }
+        return words
+      })
+      return [...cut, ...broken]
+    })
+    expect(wrong).toEqual([])
+  })
+}
+
 test('every link in the sitemap works', async ({ request, page }) => {
   test.skip(test.info().project.name !== 'desktop', 'same HTML on every device')
   const xml = await (await request.get('/sitemap.xml')).text()

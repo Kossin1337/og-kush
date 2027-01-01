@@ -53,7 +53,7 @@ describe('participants', () => {
   it('has a number for every study in people it can, and only for those', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
-    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['leung-2020-cud', 'braun-2024-asco-guideline', 'vaughn-2021-antidepressants-thc'])
+    expect([...used].filter((id) => !TOOK_PART[id])).toEqual(['morrison-2019-cbd-epilepsy-medicines', 'leung-2020-cud', 'braun-2024-asco-guideline', 'vaughn-2021-antidepressants-thc'])
   })
   it('takes them from the entry', () => {
     const wrong = Object.entries(TOOK_PART).flatMap(([id, { count }]) => {

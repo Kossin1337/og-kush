@@ -1,5 +1,6 @@
 import { type LibraryEntry, NO_FILTERS, type PaperFilters, type Subject, topicLabel } from './paperFilters'
 import { type PaperResult, RESULT_VERB, RESULTS } from './paperResult'
+import { sentencesOf } from '@/components/learn/types'
 import type { Substance } from './paperSubstance'
 import type { EvidenceLevel } from './types'
 
@@ -72,3 +73,13 @@ export function resultSentence(
 
 export const countResults = (entries: LibraryEntry[]): { result: PaperResult; count: number }[] =>
   RESULTS.map((result) => ({ result, count: entries.filter((entry) => entry.result === result).length }))
+
+/** As many whole sentences as fit, for descriptions. A finding is never cut, because its caveat comes last. */
+export function wholeSentences(text: string, room: number): string {
+  const kept: string[] = []
+  for (const sentence of sentencesOf(text)) {
+    if ([...kept, sentence].join(' ').length > room) break
+    kept.push(sentence)
+  }
+  return kept.join(' ')
+}

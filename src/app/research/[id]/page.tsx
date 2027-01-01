@@ -15,6 +15,7 @@ import { sentencesOf } from '@/components/learn/types'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
 import { parseFinding, type Subject, subjectOf, toLibraryEntry, topicLabel } from '@/lib/paperFilters'
 import { isFaint, resultLabel, verdictLabel } from '@/lib/paperResult'
+import { wholeSentences } from '@/lib/paperSentence'
 import { SUBSTANCE_LABEL } from '@/lib/paperSubstance'
 import { topicHref, TOPIC_PAGES } from '@/lib/topicPages'
 import type { Paper } from '@/lib/types'
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { text } = parseFinding(paper.finding)
   return {
     title: paper.title,
-    description: `${EVIDENCE_LABEL[paper.evidenceLevel]}. ${paper.plain ?? text}`.slice(0, 300),
+    description: wholeSentences(`${EVIDENCE_LABEL[paper.evidenceLevel]}. ${paper.plain ?? text}`, 300),
   }
 }
 

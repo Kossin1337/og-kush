@@ -163,11 +163,14 @@
 }
 
 .name {
+  container-type: inline-size;
+
+  // Names never break inside a word. Where a tile is narrow, they get smaller.
   h3 {
     margin: 0 0 0.35rem;
-    font-size: clamp(1.7rem, 2.3vw, 2.4rem);
+    font-size: min(clamp(1.7rem, 2.3vw, 2.4rem), 100cqi / (var(--longest) * 0.64));
     letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
   }
 
   p {
@@ -233,7 +236,7 @@
 
 @include from($bp-md) {
   .tile {
-    flex-basis: 25%;
+    flex-basis: 33%;
     min-height: 24rem;
 
     .drawing {
@@ -260,7 +263,7 @@
       grid-area: name;
 
       h3 {
-        font-size: clamp(2rem, 4.6vw, 4.75rem);
+        font-size: min(clamp(2rem, 4.6vw, 4.75rem), 100cqi / (var(--longest) * 0.64));
       }
 
       p {
@@ -285,6 +288,12 @@
 }
 
 @include from($bp-lg) {
+  .tile {
+    flex-basis: 25%;
+  }
+}
+
+@include from(80rem) {
   .tile {
     flex-basis: 20%;
   }

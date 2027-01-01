@@ -82,7 +82,7 @@ function Tile({ row }: { row: TerpeneRow }) {
     >
       <motion.div layout="position" transition={EASE} className={styles.inside}>
         <div className={styles.name}>
-          <h3>
+          <h3 style={{ '--longest': Math.max(...row.name.split(/[-\s]/).map(({ length }) => length)) } as CSSProperties}>
             <Link href={`/terpenes/${row.id}`}>{row.name}</Link>
           </h3>
           {row.aroma.length > 0 && <p>Smells {row.aroma.join(', ')}</p>}

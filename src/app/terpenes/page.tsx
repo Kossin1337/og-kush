@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
 import { familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, humanReach, type Outcome } from '@/components/terpenes/findings'
+import { inShort } from '@/components/terpenes/inShort'
 import { litProps } from '@/components/terpenes/lit'
 import TerpeneIndex, { type TerpeneRow } from '@/components/terpenes/TerpeneIndex'
-import { papers, terpenes } from '@/lib/data'
-import { toLibraryEntry } from '@/lib/paperFilters'
+import { terpenes } from '@/lib/data'
 import { moleculeFor } from '@/lib/molecules'
 import styles from './page.module.scss'
 
@@ -16,12 +15,7 @@ export const metadata: Metadata = {
 }
 
 const rows: TerpeneRow[] = terpenes.map((terpene) => {
-  const findings = findingsFor(terpene, papers)
-  const human = humanReach(findings)
-  const told = papers.filter(({ id }) => terpene.short?.paperIds.includes(id)).map(toLibraryEntry)
-  // Animals and cells get no verdict here, where it could be read as one about people.
-  const verdicts: Outcome[] = human === 'none' ? [] : [...new Set(told.map(({ result }) => result))]
-  if (findings.some(({ outcome }) => outcome === 'safety') && !verdicts.includes('safety')) verdicts.push('safety')
+  const { text: line, verdicts, human } = inShort(terpene.id)!
   const molecule = moleculeFor(terpene.id)
   return {
     id: terpene.id,
@@ -29,7 +23,7 @@ const rows: TerpeneRow[] = terpenes.map((terpene) => {
     aroma: terpene.aroma,
     families: familiesOf(terpene.aroma),
     human,
-    line: terpene.short?.text ?? 'Our library holds no study of it.',
+    line,
     verdicts,
     lit: litProps(terpene.id),
     sketch: molecule && <MoleculeSketch molecule={molecule} />,

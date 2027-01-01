@@ -60,6 +60,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'filippini-2022-cochrane-ms': { count: 3763, of: 'people' },
   'florian-2025-cbd-liver': { count: 201, of: 'people' },
   'ghasemiesfe-2019-cannabis-cancer': { count: 25, of: 'studies' },
+  'geffrey-2015-clobazam-children': { count: 13, of: 'people' },
   'gilman-2022-card-trial': { count: 186, of: 'people' },
   'gobbi-2019-adolescent': { count: 23317, of: 'people' },
   'grimison-2024-cinv': { count: 147, of: 'people' },
@@ -102,6 +103,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'theerasuwipakorn-2023-heart': { count: 20, of: 'studies' },
   'twelves-2021-nabiximols-glioblastoma': { count: 21, of: 'people' },
   'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
+  'vanlandingham-2020-cbd-clobazam': { count: 20, of: 'people' },
   'wang-2021-chronic-pain': { count: 5174, of: 'people' },
   'wang-2025-cbd-terpenes-sleep': { count: 125, of: 'people' },
   'wilson-2026-mental-health': { count: 2477, of: 'people' },
@@ -211,7 +213,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'Cannabis-based medicines can reduce chronic pain but raise psychological distress. Most links in this review rest on weak evidence.',
+        text: 'The review is highly certain that cannabis-based medicines can reduce chronic pain, but they also raise psychological distress.',
       },
       {
         id: 'shim-2019-bcp-hpylori',
@@ -276,7 +278,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'anxiety',
     answer: [
       {
-        text: 'Pooled trials disagree. One review found no significant benefit of cannabinoids for anxiety, and another found that CBD helped.',
+        text: 'Pooled trials disagree. One review found no significant benefit of cannabinoids for anxiety. Another, of a few small trials, found that CBD helped.',
         cites: ['wilson-2026-mental-health', 'han-2024-cbd-anxiety'],
       },
       { text: 'THC itself can make people feel anxious or paranoid.', cites: ['spindle-2024-limonene-thc'] },
@@ -455,6 +457,18 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'THC, CBD and cannabis were linked to interactions with valproate, a medicine for epilepsy, among others. We do not know how many of the people in this review took it.',
       },
       {
+        id: 'vanlandingham-2020-cbd-clobazam',
+        text: 'In people with epilepsy who took clobazam, CBD raised the active substance the body makes from it to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
+      },
+      {
+        id: 'geffrey-2015-clobazam-children',
+        text: 'Clobazam rose by about 60% in these children once CBD was added, and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.',
+      },
+      {
+        id: 'morrison-2019-cbd-epilepsy-medicines',
+        text: 'In healthy adults, CBD raised the active breakdown product of clobazam 3.4-fold and stiripentol 1.6-fold. Valproate did not change in a way that matters for patients.',
+      },
+      {
         id: 'florian-2025-cbd-liver',
         text: 'CBD raised liver enzymes in some healthy adults within four weeks, at a lower dose per kilo than the epilepsy trial used.',
       },
@@ -469,6 +483,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
     ],
     safety: [
+      {
+        text: 'CBD raises the active substance that the body makes from clobazam, another epilepsy medicine. The authors of one study say that its levels must be monitored.',
+        cites: ['geffrey-2015-clobazam-children', 'vanlandingham-2020-cbd-clobazam'],
+      },
       { text: 'Children and young adults on CBD had more sleepiness, raised liver enzymes and withdrawals from the trial.', cites: ['devinsky-2017-dravet'] },
       {
         text: 'In the liver study, 8 of 151 healthy adults on CBD had enzymes above three times the normal limit, and nobody on placebo did.',
@@ -570,7 +588,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'A review of many pooled analyses says that the evidence supports avoiding cannabis before driving.',
+        text: 'This review of many pooled analyses rates the link with car crashes as convincing (1.27 times the odds). It says that the evidence supports avoiding cannabis before driving.',
       },
       {
         id: 'johnson-2023-myrcene-driving',
@@ -600,7 +618,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'the heart',
     answer: [
       {
-        text: 'Reviews disagree. One from 2025 links cannabis use with more sudden heart trouble, such as heart attacks, more strokes, and about twice the risk of dying from heart disease. One from 2023 found no clear link.',
+        text: 'A review from 2025 links cannabis use with more sudden heart trouble, such as heart attacks, more strokes, and about twice the risk of dying from heart disease. One from 2023 found no clear link, but could not rule one out.',
         cites: ['storck-2025-cardiovascular', 'theerasuwipakorn-2023-heart'],
       },
       {
@@ -612,7 +630,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       {
         id: 'storck-2025-cardiovascular',
-        text: 'The risk was higher for acute coronary syndrome, which includes heart attacks (1.29 times), for stroke (1.20 times) and for death from cardiovascular disease (2.10 times). Most studies looked at one point in time, so they cannot show a cause.',
+        text: 'The risk was higher for acute coronary syndrome, which includes heart attacks (1.29 times), for stroke (1.20 times) and for death from cardiovascular disease (2.10 times). Two studies that counted acute coronary syndrome and stroke together found no significant link. Most studies looked at one point in time, so they cannot show a cause.',
       },
       {
         id: 'theerasuwipakorn-2023-heart',
@@ -685,13 +703,17 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['lo-2025-pregnancy'],
       },
       {
-        text: 'THC passes into breast milk, and was found there up to about 6 days after use. What it does to a breastfed baby, the studies we hold do not say.',
-        cites: ['bertrand-2018-breast-milk', 'baker-2018-breast-milk'],
+        text: 'Two large reviews both link it with low birth weight. The one from 2023 rates that evidence as convincing. The one from 2025 allowed for tobacco and still found it, with moderate certainty.',
+        cites: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
       },
       { note: 'The studies of pregnancy compared people, they did not test anything on them. So they show a link, not a proven cause.' },
       {
-        text: 'Two reviews disagree on low birth weight. In 2023 the link was not significant once studies allowed for other factors. In 2025 a review that allowed for tobacco, with newer studies, did find it, at moderate certainty.',
-        cites: ['solmi-2023-umbrella', 'lo-2025-pregnancy'],
+        text: 'THC passes into breast milk, and was found there up to about 6 days after use. What it does to a breastfed baby, the studies we hold do not say.',
+        cites: ['bertrand-2018-breast-milk', 'baker-2018-breast-milk'],
+      },
+      {
+        text: 'Researchers weigh that differently. The authors of one study say that using cannabis is no reason against breastfeeding. Those of another advise mothers to be cautious.',
+        cites: ['nidey-2026-breastfed-development', 'baker-2018-breast-milk'],
       },
     ],
     people: [
@@ -701,7 +723,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'The evidence supports avoiding cannabis in pregnancy. The link with low birth weight was not significant in studies that allowed for other factors. A newer review came to another result.',
+        text: 'It rates the links with small babies (1.61) and low birth weight (1.43) as convincing, and says that the evidence supports avoiding cannabis in pregnancy. Neither figure allows for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant.',
       },
       {
         id: 'bertrand-2018-breast-milk',
@@ -713,7 +735,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'nidey-2026-breastfed-development',
-        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. That does not show that cannabis in milk is harmless.',
+        text: 'All of these babies had been exposed to cannabis before birth. Developmental delay was not clearly more or less common in those who were breastfed. The authors say that this supports current guidance that using cannabis is no reason against breastfeeding. It does not show that cannabis in milk is harmless.',
       },
     ],
     lab: [],
@@ -756,7 +778,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'The evidence supports avoiding cannabis for people prone to mental illness.',
+        text: 'This review of many pooled analyses rates the link between cannabis and psychosis as convincing (1.71). It says that the evidence supports avoiding cannabis for people prone to mental illness.',
       },
     ],
     lab: [],
@@ -840,7 +862,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'leung-2020-cud',
         text: 'Among young people who use cannabis weekly or daily, the risk of dependence is about 33%.',
       },
-      { id: 'solmi-2023-umbrella', text: 'The evidence supports avoiding cannabis in adolescence. Most links in this review rest on weak evidence.' },
+      { id: 'solmi-2023-umbrella', text: 'This review of many pooled analyses says that the evidence supports avoiding cannabis in adolescence.' },
     ],
     lab: [],
     gaps: [
@@ -926,7 +948,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['braun-2024-asco-guideline'],
       },
       {
-        text: 'Whether smoking cannabis causes cancer is open too. Reviews disagree about lung cancer. For testicular cancer, a link with long use rests on three studies.',
+        text: 'Whether smoking cannabis causes cancer is open too. Two studies that followed people found about twice the risk of lung cancer, and pooled studies that looked back found no clear link. For testicular cancer, a link with long use rests on three studies.',
         cites: ['zhang-2015-cannabis-lung-cancer', 'karimi-2026-cannabis-lung-cancer', 'ghasemiesfe-2019-cannabis-cancer'],
       },
     ],
@@ -1039,6 +1061,10 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['salcedo-2026-cbd-citalopram', 'anderson-2021-cbd-citalopram', 'vaughn-2021-antidepressants-thc'],
       },
       {
+        text: 'Epilepsy: CBD strongly raised the active substance that the body makes from the medicine clobazam.',
+        cites: ['vanlandingham-2020-cbd-clobazam', 'morrison-2019-cbd-epilepsy-medicines', 'geffrey-2015-clobazam-children'],
+      },
+      {
         text: 'Most of what is known comes from case reports, so a medicine missing from the list is not proven safe.',
         cites: ['nachnani-2024-interactions'],
       },
@@ -1058,15 +1084,19 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'vaughn-2021-antidepressants-thc',
-        text: 'Computer models predict that THC and CBD raise the levels of sertraline, citalopram and escitalopram in teenagers. For sertraline that disagrees with a lab test, and nobody has measured it here.',
+        text: 'Computer models predict that THC and CBD raise the levels of sertraline, citalopram and escitalopram in teenagers. For sertraline that disagrees with a lab test, and nobody has measured it here. Reports of side effects link CBD together with antidepressants like citalopram to more cough, diarrhoea, dizziness and tiredness. Such reports cannot show a cause.',
       },
       {
-        id: 'florian-2025-cbd-liver',
-        text: 'CBD raised liver enzymes above three times the normal limit in 8 of 151 healthy adults. Seven met the trial’s rule for stopping the medicine.',
+        id: 'vanlandingham-2020-cbd-clobazam',
+        text: 'In people with epilepsy who took clobazam, CBD raised the active substance the body makes from it to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
       },
       {
-        id: 'devinsky-2017-dravet',
-        text: 'Children and young adults with epilepsy who took CBD had raised liver enzymes more often, and more sleepiness.',
+        id: 'geffrey-2015-clobazam-children',
+        text: 'Clobazam rose by about 60% in these children once CBD was added, and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.',
+      },
+      {
+        id: 'morrison-2019-cbd-epilepsy-medicines',
+        text: 'In healthy adults, CBD raised the active breakdown product of clobazam 3.4-fold and stiripentol 1.6-fold. Valproate did not change in a way that matters for patients, though case reports name it.',
       },
       {
         id: 'parihar-2022-tamoxifen',
@@ -1089,8 +1119,16 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       {
+        text: 'Of 13 children who took CBD with clobazam, 10 had side effects. The authors say that the levels of clobazam must be monitored.',
+        cites: ['geffrey-2015-clobazam-children'],
+      },
+      {
         text: 'The authors of the study in six people ask doctors to watch for side effects when CBD is added to citalopram or escitalopram.',
         cites: ['anderson-2021-cbd-citalopram'],
+      },
+      {
+        text: 'CBD can raise liver enzymes: above three times the normal limit in 8 of 151 healthy adults who took it, and in none of 50 on placebo.',
+        cites: ['florian-2025-cbd-liver'],
       },
       { text: 'The absence of a medicine from the list does not make the combination safe.', cites: ['nachnani-2024-interactions'] },
     ],
@@ -1101,3 +1139,7 @@ export const TOPIC_PAGES: TopicPage[] = [
 export const topicPage = (slug: string): TopicPage | undefined => TOPIC_PAGES.find((page) => page.slug === slug)
 export const topicHref = (slug: string): string => `/research/about/${slug}`
 export const isCited = (line: Line): line is Cited => 'text' in line
+
+/** What our library cannot answer about a topic, as on its page. Notes about the library have no papers. */
+export const cannotAnswer = (slug: string): { text: string; paperIds: string[] }[] =>
+  (topicPage(slug)?.gaps ?? []).map((line) => (isCited(line) ? { text: line.text, paperIds: line.cites } : { text: line.note, paperIds: [] }))

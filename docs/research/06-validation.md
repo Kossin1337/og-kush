@@ -292,3 +292,23 @@ Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they col
 | Ricci 2022 | Terpene alone | Mostly ginger, so the group is now "No cannabis" |
 
 **Not used:** Wymore 2021 (33683306), because its abstract gives no result. Chehade 2026 (43018041) and Ravi 2018 (29357394), reviews without pooled numbers that overlap with those above.
+
+## Seventh round: what a source says first
+
+**In short:** the page on pregnancy led with an extra analysis of Solmi 2023 and hid its main result. Corrected on 1 January 2027, and every sentence with "disagree" or "not significant" was held against the abstract of its source again.
+
+| Paper | Before | Now |
+|---|---|---|
+| Solmi 2023, pregnancy | "Two reviews disagree on low birth weight", not significant once studies allowed for other factors | Both reviews link the two. Solmi rates low birth weight (1.43) and small babies (1.61) as convincing. The extra analysis is named as one |
+| Solmi 2023, pain and teenagers | "Most links in this review rest on weak evidence" | Pain relief: high certainty. Psychosis (1.71) and car crashes (1.27): convincing |
+| Theerasuwipakorn 2023 | "Reviews disagree" on the heart | It found no clear link, and its range is too wide to rule one out |
+| Karimi 2026, Zhang 2015 | "Reviews disagree about lung cancer" | Two studies that followed people found about twice the risk, those that looked back no clear link |
+| Storck 2025 | Silent on it | Two studies with a combined outcome found no significant link |
+| Nidey 2026 | Our caution only | Also the view of the authors, that using cannabis is no reason against breastfeeding, next to the caution of Baker 2018 |
+| Vaughn 2021 | Models only on the topic page | Also the reports of side effects |
+
+**The extra analysis in Solmi 2023 is real.** The open article, read in full in round two, says: the two figures for pregnancy are unadjusted, and "the association between marijuana use and low birth weight was downgraded to no evidence using only adjusted estimates or cohort studies". For small babies an adjusted analysis was "not possible". In the main analysis only 3 of 215 links were convincing or highly suggestive; car crashes reach "convincing" in a further analysis, and the abstract counts them among the convincing ones.
+
+**Kept after the check, because the headline of the source says it:** Wilson 2026 and Han 2024 on anxiety, Gobbi 2019 on anxiety (1.18, 0.84 to 1.67), Meier 2012 and Jackson 2016 on test scores, Zhang 2015 on lung cancer, Engels 2007 on cancer drugs.
+
+**Added from their PubMed abstracts:** Geffrey 2015 (26114620), VanLandingham 2020 (32652616) and Morrison 2019 (30791225) on CBD and clobazam. All three agree that CBD strongly raises the active breakdown product. They differ on clobazam itself: about 60% higher in 13 children, hardly changed in the other two. **Left out:** two computer models (31657863, 31519475).

@@ -5,7 +5,7 @@ import Cite, { getPaper } from '@/components/learn/Cite'
 import TopicCrowd from '@/components/research/about/TopicCrowd'
 import TopicWords from '@/components/research/about/TopicWords'
 import { LOOK } from '@/components/research/about/look'
-import { inOrder, listed, type Side, sideOf, SIDES } from '@/components/research/about/world'
+import { inOrder, ORDER, type Side, sideOf, SIDES } from '@/components/research/about/world'
 import { bloomRadius, seedAt } from '@/components/research/bloom'
 import { pubmedUrl, shortCite } from '@/components/research/paperInfo'
 import ResultMark from '@/components/research/ResultMark'
@@ -14,7 +14,8 @@ import SubjectMark from '@/components/research/SubjectMark'
 import Asked from '@/components/search/Asked'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { isFaint, RESULT_LABEL, RESULT_VERB, verdictLabel, verdictOn } from '@/lib/paperResult'
+import { isFaint, type PaperResult, RESULT_LABEL, RESULT_VERB, verdictLabel, verdictOn } from '@/lib/paperResult'
+import { wholeSentences } from '@/lib/paperSentence'
 import { isCited, type Line, TOOK_PART, topicHref, TOPIC_PAGES, topicPage, type TopicStudy } from '@/lib/topicPages'
 import styles from './page.module.scss'
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {}
   return {
     title: `What do we know about cannabis and ${page.name}?`,
-    description: page.answer.map(textOf).join(' ').slice(0, 300),
+    description: wholeSentences(page.answer.map(textOf).join(' '), 300),
     alternates: { canonical: topicHref(page.slug) },
   }
 }
@@ -45,7 +46,7 @@ const UNIT = {
 /** With more people than this, one seed each would make every other study on the page invisible. */
 const DRAWABLE = 50_000
 
-const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const word = (count: number) => NUMBERS[count] ?? String(count)
 
 /** Everything a page shows about one paper. */
@@ -116,12 +117,24 @@ function Verdict({ study }: { study: Read }) {
   )
 }
 
-function Source({ study, size = false }: { study: Read; size?: boolean }) {
+/** The only study with its verdict has a screen of its own. */
+function Alone({ study }: { study: Read }) {
+  return (
+    <section className={styles.study} data-step={study.id} data-sheets={study.sheets || undefined}>
+      <h3>{study.size}</h3>
+      <Verdict study={study} />
+      <p className={styles.finding}>{study.text}</p>
+      {study.substance === 'both' && <p className={styles.given}>People got terpenes together with cannabinoids.</p>}
+      <Source study={study} />
+    </section>
+  )
+}
+
+function Source({ study }: { study: Read }) {
   return (
     <div className={styles.source}>
       <Link href={`/research/${study.id}`}>{study.cite}</Link>
       <span>
-        {size && study.known && `${study.size}. `}
         {study.type}. {study.checked}.
       </span>
       {study.erratum && (
@@ -144,6 +157,15 @@ function Source({ study, size = false }: { study: Read; size?: boolean }) {
 const SIDE_TITLE: Record<Side, string> = {
   cannabis: 'With cannabis or cannabinoids',
   terpene: 'Terpenes, plant oils and mixtures, no cannabis',
+}
+
+/** "Four …" above the studies with the same verdict. */
+const FOUND: Record<PaperResult, string> = {
+  null: 'found no clear effect',
+  mixed: 'had mixed results',
+  effect: 'found an effect',
+  measured: 'measure or describe',
+  safety: 'found harm, or a sign of it',
 }
 
 const plural = (count: number, one: string, many: string) => `${word(count)} ${count === 1 ? one : many}`
@@ -211,6 +233,23 @@ export default async function TopicRoute({ params }: Props) {
                 </p>
               ))}
             </div>
+            <section className={styles.safety} aria-labelledby="safety">
+              <h2 id="safety">Safety</h2>
+              <ul>
+                {page.safety.map((line) => (
+                  <li key={line.text}>
+                    <ResultMark result="safety" size={22} />
+                    <p>
+                      {line.text} <Cite ids={line.cites} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p>
+                This page reports studies and is not medical advice. Talk to a doctor or pharmacist before you use cannabis for
+                your health, above all if you take other medicines.
+              </p>
+            </section>
             <ul className={styles.split}>
               <li data-side="cannabis">
                 {papersOn('cannabis') === 0
@@ -267,9 +306,7 @@ export default async function TopicRoute({ params }: Props) {
           )}
 
           {sides.map(({ side, studies }) => {
-            // A quiet page is a list already.
-            const list = quiet ? [] : listed(studies)
-            const ids = list.map(({ id }) => id).join(' ')
+            const sheetIds = studies.filter((study) => study.sheets).map(({ id }) => id)
             return (
               <div key={side} className={styles.side} data-side={side}>
                 {side === 'terpene' && (
@@ -281,41 +318,37 @@ export default async function TopicRoute({ params }: Props) {
                     </p>
                   </div>
                 )}
-                {list.length > 0 && (
-                  <section className={styles.sheets} data-step={ids}>
-                    <h3>{list.every(({ review }) => review) ? `${upper(word(list.length))} reviews` : `${upper(word(list.length))} papers drawn as sheets`}</h3>
-                    <ul>
-                      {list.map((study) => (
-                        <li key={study.id} data-step={ids} data-only={study.id}>
-                          <Verdict study={study} />
-                          <p className={styles.finding}>{study.text}</p>
-                          {study.substance === 'both' && <p className={styles.given}>People got terpenes together with cannabinoids.</p>}
-                          <Source study={study} size />
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-                {studies
-                  .filter((study) => !list.includes(study))
-                  .map((study) => (
-                    <section key={study.id} className={styles.study} data-step={study.id} data-sheets={study.sheets || undefined}>
-                      <h3>{study.size}</h3>
-                      <Verdict study={study} />
-                      <p className={styles.finding}>{study.text}</p>
-                      {study.substance === 'both' && <p className={styles.given}>People got terpenes together with cannabinoids.</p>}
-                      <Source study={study} />
+                {ORDER.map((result) => studies.filter((study) => study.result === result)).map((same) => {
+                  if (same.length < 2) return same.map((study) => <Alone key={study.id} study={study} />)
+                  const ids = same.map(({ id }) => id)
+                  // Sheets lie together, away from the people, and are too small to read from there.
+                  const stepOf = ({ sheets: asSheets }: Read) => ids.filter((id) => sheetIds.includes(id) === asSheets).join(' ')
+                  return (
+                    <section key={same[0]!.result} className={styles.same} data-result={same[0]!.result} data-step={stepOf(same[0]!)}>
+                      <h3>{upper(word(same.length))} {FOUND[same[0]!.result]}</h3>
+                      <ul>
+                        {same.map((study) => (
+                          <li key={study.id} data-step={stepOf(study)} data-only={study.id}>
+                            <h4>{study.size}</h4>
+                            {/* The heading says it already, unless there is more to say. */}
+                            {verdictLabel(study.verdict) !== RESULT_LABEL[study.result] && <Verdict study={study} />}
+                            <p className={styles.finding}>{study.text}</p>
+                            {study.substance === 'both' && <p className={styles.given}>People got terpenes together with cannabinoids.</p>}
+                            <Source study={study} />
+                          </li>
+                        ))}
+                      </ul>
                     </section>
-                  ))}
+                  )
+                })}
               </div>
             )
           })}
         </section>
       </TopicCrowd>
 
-      <section className={styles.lab}>
-        {lab.length > 0 ? (
-          <>
+      {lab.length > 0 && (
+        <section className={styles.lab}>
             <h2>In animals and cells</h2>
             <p className={styles.lead}>These show what might be worth testing. They do not show what happens in people.</p>
             {SIDES.map((side) => ({ side, studies: lab.filter((study) => study.side === side) }))
@@ -337,11 +370,8 @@ export default async function TopicRoute({ params }: Props) {
                   </ul>
                 </section>
               ))}
-          </>
-        ) : (
-          <h2>Our library holds no animal or cell studies on {page.name}</h2>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className={styles.gaps}>
         <h2>What our library cannot answer</h2>
@@ -357,24 +387,7 @@ export default async function TopicRoute({ params }: Props) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className={styles.safety}>
-        <h2>Safety</h2>
-        <ul>
-          {page.safety.map((line) => (
-            <li key={line.text}>
-              <ResultMark result="safety" size={40} />
-              <p>
-                {line.text} <Cite ids={line.cites} />
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.doctor}>
-          This page reports studies. It is not medical advice, and no study here tells you what to take. Talk to a doctor or
-          pharmacist before you use cannabis for your health, above all if you take other medicines.
-        </p>
+        {lab.length === 0 && <p className={styles.none}>Our library holds no animal or cell studies on {page.name}.</p>}
       </section>
 
       <nav className={styles.next} aria-labelledby="next-topics">

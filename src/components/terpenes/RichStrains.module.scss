@@ -25,14 +25,21 @@
   li {
     position: relative;
     display: grid;
+    container-type: inline-size;
     scroll-snap-align: start;
+  }
+
+  // Room for the number between the picture and the name.
+  article > :first-child {
+    margin-bottom: 3.6rem;
   }
 }
 
 .share {
   position: absolute;
-  top: 0.6rem;
-  right: 0.9rem;
+  // The picture is square.
+  top: calc(100cqi + 0.7rem);
+  left: 0;
   font-family: var(--font-display), serif;
   font-size: clamp(1.9rem, 2.8vw, 2.6rem);
   font-weight: 900;

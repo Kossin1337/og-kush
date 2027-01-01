@@ -50,6 +50,7 @@ export const PEOPLE: Record<string, { topic: string; people: number[]; took?: st
   'spindle-2024-limonene-thc': { topic: 'Limonene and THC anxiety', people: [20] },
   'twelves-2021-nabiximols-glioblastoma': { topic: 'THC and CBD in brain cancer', people: [21] },
   'suraev-2026-thc-cbd-sleep': { topic: 'THC and CBD for insomnia', people: [20] },
+  'vanlandingham-2020-cbd-clobazam': { topic: 'CBD with the medicine clobazam', people: [20] },
   'pinene-thc-2025-memory': { topic: 'Pinene and memory', people: [19] },
   'johnson-2023-myrcene-driving': { topic: 'Myrcene and driving', people: [10], limit: 'Only 10 men, too few to be sure.' },
 }

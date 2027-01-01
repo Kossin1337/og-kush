@@ -1764,14 +1764,7 @@
       "cannabis-medicine"
     ],
     "plain": "Purified CBD cut seizures by about half in children and young adults with Dravet syndrome, a rare epilepsy.",
-    "outcomes": [
-      {
-        "topic": "other-medicines",
-        "result": "safety",
-        "about": "side effects",
-        "participants": 120
-      }
-    ]
+    "outcomes": []
   },
   {
     "id": "aminilari-2022-sleep",
@@ -1875,8 +1868,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "A review of 101 meta-analyses. CBD works for certain epilepsies, and cannabis-based medicines can reduce chronic pain but raise psychological distress. The evidence supports avoiding cannabis in adolescence, in pregnancy, before driving, and for people prone to mental illness.",
-    "limitations": "Most links rest on weak evidence: of 215 in observational studies, only 3 were rated convincing or highly suggestive. The link with low birth weight was not significant in studies that allowed for other factors. Pools many products, and older studies may understate the effect of today's stronger cannabis.",
+    "finding": "A review of 101 meta-analyses. From studies that compare people, it rates as convincing the links of cannabis in pregnancy with small babies (1.61) and low birth weight (1.43), and of cannabis with car crashes (1.27) and psychosis (1.71). CBD works for certain epilepsies. Cannabis-based medicines can reduce chronic pain (high certainty) but raise psychological distress. The evidence supports avoiding cannabis in adolescence, in pregnancy, before driving, and for people prone to mental illness.",
+    "limitations": "The two pregnancy figures do not allow for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant. For small babies that check was not possible. Most of the 215 links from studies that compare people rest on weak evidence or none. Pools many products, and older studies may understate the effect of today's stronger cannabis.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine",
@@ -1895,19 +1888,19 @@
       {
         "topic": "driving",
         "result": "safety",
-        "about": "driving",
+        "about": "car crashes",
         "participants": null
       },
       {
         "topic": "pregnancy",
         "result": "safety",
-        "about": "pregnancy",
+        "about": "small babies and low birth weight",
         "participants": null
       },
       {
         "topic": "psychosis",
         "result": "safety",
-        "about": "people prone to mental illness",
+        "about": "psychosis",
         "participants": null
       },
       {
@@ -1923,7 +1916,7 @@
         "participants": null
       }
     ],
-    "plain": "CBD works for certain epilepsies. Cannabis medicines can ease pain but raise distress. The evidence supports avoiding cannabis when young, pregnant or driving."
+    "plain": "The evidence supports avoiding cannabis when young, pregnant or driving. CBD works for certain epilepsies. Cannabis medicines can ease chronic pain but raise distress."
   },
   {
     "id": "narayan-2024-cbd-insomnia",
@@ -2382,7 +2375,7 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from cardiovascular disease (2.10 times). The review covers 24 studies in all.",
+    "finding": "SAFETY. Cannabis use went with a higher risk of acute coronary syndrome (1.29 times), stroke (1.20 times) and death from cardiovascular disease (2.10 times). Two studies counted acute coronary syndrome and stroke together and found no significant link. The review covers 24 studies in all.",
     "limitations": "Observational and mostly cross-sectional, so cause is not proven. The abstract does not say how many studies stand behind each figure.",
     "verification": "abstract",
     "topics": [
@@ -3621,7 +3614,7 @@
       "safety",
       "cannabis-harms"
     ],
-    "plain": "Computer models predict that THC and CBD raise the levels of common antidepressants in teenagers. Nobody measured it here.",
+    "plain": "Computer models predict that THC and CBD raise the levels of common antidepressants in teenagers. Reports link CBD with more side effects, but cannot prove it.",
     "outcomes": [
       {
         "topic": "other-medicines",
@@ -3699,8 +3692,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41460678/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "NULL RESULT. Among 1,520 babies whose mothers tested positive for cannabis at birth, developmental delay was not clearly more or less common in those who were breastfed, once tobacco and early birth were allowed for.",
-    "limitations": "All of these babies had been exposed before birth, so it cannot show that cannabis in milk is harmless. The abstract does not say whether the mothers went on using cannabis while breastfeeding. Delays were taken from billing codes.",
+    "finding": "NULL RESULT. Among 1,520 babies whose mothers tested positive for cannabis at birth, developmental delay was not clearly more or less common in those who were breastfed, once tobacco and early birth were allowed for. The authors say that this supports current guidance that using cannabis is no reason against breastfeeding.",
+    "limitations": "All of these babies had been exposed before birth, so it cannot show that cannabis in milk is harmless. The abstract does not say whether the mothers went on using cannabis while breastfeeding. Delays were taken from billing codes. The authors ask for larger studies, also of safety.",
     "verification": "abstract",
     "topics": [
       "cannabis-harms"
@@ -3712,6 +3705,110 @@
         "result": "null",
         "about": "breastfeeding and development",
         "participants": 1520
+      }
+    ]
+  },
+  {
+    "id": "geffrey-2015-clobazam-children",
+    "title": "Drug-drug interaction between clobazam and cannabidiol in children with refractory epilepsy",
+    "authors": "Geffrey AL, Pollack SF, Bruno PL, Thiele EA",
+    "year": 2015,
+    "journal": "Epilepsia",
+    "doi": "10.1111/epi.13060",
+    "pmid": "26114620",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26114620/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In 13 children with epilepsy who took clobazam, adding CBD raised clobazam in the blood by about 60% and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.",
+    "limitations": "Thirteen children and no comparison group, so it cannot show why nine of them had less than half as many seizures. The ranges are wide. Doctors lowered clobazam for 10 of them during the study. The authors say that levels must be monitored.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In 13 children with epilepsy, adding CBD raised the level of clobazam and, much more, of its active breakdown product.",
+    "design": "given",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "clobazam",
+        "participants": 13
+      },
+      {
+        "topic": "epilepsy",
+        "result": "safety",
+        "about": "clobazam",
+        "participants": 13
+      }
+    ]
+  },
+  {
+    "id": "vanlandingham-2020-cbd-clobazam",
+    "title": "A Phase 2, Double-Blind, Placebo-Controlled Trial to Investigate Potential Drug-Drug Interactions Between Cannabidiol and Clobazam",
+    "authors": "VanLandingham KE, Crockett J, Taylor L, Morrison G",
+    "year": 2020,
+    "journal": "Journal of Clinical Pharmacology",
+    "doi": "10.1002/jcph.1634",
+    "pmid": "32652616",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32652616/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. In 20 people with epilepsy who took clobazam, CBD hardly changed clobazam itself, but raised the active substance the body makes from it to 2.6 times the amount. Placebo changed neither.",
+    "limitations": "Twenty people. It measured blood levels first of all, not whether seizures or sleepiness changed. One person had a cluster of seizures and stopped CBD, and one left because of side effects. The maker of the CBD medicine sponsored the trial.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In 20 people with epilepsy, CBD raised the active substance that the body makes from the medicine clobazam. Clobazam itself hardly changed.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "clobazam",
+        "participants": 20
+      },
+      {
+        "topic": "epilepsy",
+        "result": "safety",
+        "about": "clobazam",
+        "participants": 20
+      }
+    ]
+  },
+  {
+    "id": "morrison-2019-cbd-epilepsy-medicines",
+    "title": "A Phase 1, Open-Label, Pharmacokinetic Trial to Investigate Possible Drug-Drug Interactions Between Clobazam, Stiripentol, or Valproate and Cannabidiol in Healthy Subjects",
+    "authors": "Morrison G, Crockett J, Blakey G, Sommerville K",
+    "year": 2019,
+    "journal": "Clinical Pharmacology in Drug Development",
+    "doi": "10.1002/cpdd.665",
+    "pmid": "30791225",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30791225/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In healthy adults, CBD raised the active breakdown product of clobazam 3.4-fold, and clobazam itself only 1.2-fold. Stiripentol rose 1.6-fold. Valproate did not change in a way that matters for patients.",
+    "limitations": "Healthy volunteers, without placebo and not blinded. The abstract does not say how many took part. It measured blood levels, not seizures. It tested one prescription CBD medicine.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In healthy adults, CBD strongly raised the active breakdown product of the epilepsy medicine clobazam, and hardly changed valproate.",
+    "design": "given",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "clobazam, stiripentol and valproate",
+        "participants": null
+      },
+      {
+        "topic": "epilepsy",
+        "result": "safety",
+        "about": "clobazam, stiripentol and valproate",
+        "participants": null
       }
     ]
   }

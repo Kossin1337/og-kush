@@ -9,7 +9,7 @@ const MOST = 8
 /** Smaller shares are in the list below the cards. */
 const LEAST = 0.05
 
-/** The strains with the largest measured share of a terpene. The share stands on the picture; nothing here is an effect. */
+/** The strains with the largest measured share of a terpene. The share stands below the picture; nothing here is an effect. */
 export default function RichStrains({ measured, terpene, terpenes }: { measured: MeasuredIn[]; terpene: Terpene; terpenes: Terpene[] }) {
   const cards = measured
     // Detector signal and pressed extracts cannot be ranked next to amounts in flower.

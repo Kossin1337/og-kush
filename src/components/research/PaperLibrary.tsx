@@ -31,7 +31,6 @@ import { type Substance, SUBSTANCE_LABEL, SUBSTANCE_SHORT, SUBSTANCES } from '@/
 import { bloomRadius, seedAt } from './bloom'
 import EvidenceField from './EvidenceField'
 import ResultMark, { FAINT_SHAPE, RESULT_SHAPE } from './ResultMark'
-import SubjectMark from './SubjectMark'
 import styles from './PaperLibrary.module.scss'
 import { useCrossing } from './useCrossing'
 import { useUrlQuery } from './useUrlQuery'
@@ -162,6 +161,10 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
     const topics = [...new Set(entries.flatMap((entry) => entry.topics))].sort()
     const years = [...new Set(entries.flatMap(({ year }) => year ?? []))].sort((a, b) => b - a)
     return {
+      subjects: withCount(
+        SUBJECTS.map((id) => ({ id, label: SUBJECT_LABEL[id] })),
+        (entry, id) => entry.subject === id,
+      ),
       types: withCount(types, (entry, id) => entry.level === id),
       terpenes: withCount(terpenes, (entry, id) => entry.terpenes.includes(id)),
       topics: withCount(
@@ -218,7 +221,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
   const byQuestion = filters.sort === 'question' && active.length === 0
   const groups: (EntryGroup & { href?: string })[] = byQuestion ? groupByQuestion(sorted, questions) : groupEntries(sorted, filters.sort)
   const allOpen = active.length > 0 && visible.length <= SHORT_LIST
-  const inPanel = active.filter(({ key }) => ['type', 'terpene', 'topic', 'since'].includes(key)).length
+  const inPanel = active.filter(({ key }) => key !== 'q').length
 
   return (
     <div className={styles.library} data-filtered={active.length > 0 || undefined}>
@@ -240,7 +243,7 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
               type="search"
               name="q"
               value={filters.q}
-              placeholder="Try “sleep”, “rats” or an author"
+              placeholder="Try “sleep” or “rats”"
               onChange={(event) => update({ q: event.target.value })}
             />
           </label>
@@ -251,10 +254,44 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
             aria-controls="paper-filters"
             onClick={() => setOpen(!open)}
           >
-            {open ? 'Close filters' : 'More filters'}
-            {inPanel > 0 && ` (${inPanel})`}
+            {open ? 'Close' : 'Filters'}
+            {!open && inPanel > 0 && ` (${inPanel})`}
           </button>
           <div className={styles.panel} id="paper-filters" data-open={open || undefined}>
+            <fieldset>
+              <legend>What was tested</legend>
+              {SUBSTANCES.map((given) => (
+                <label key={given} title={SUBSTANCE_LABEL[given]}>
+                  <input type="checkbox" name="given" value={given} checked={filters.given === given} onChange={() => toggleGiven(given)} />
+                  <i data-given={given} aria-hidden="true" />
+                  {SUBSTANCE_SHORT[given]}
+                </label>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>What was found</legend>
+              {RESULTS.map((result) => (
+                <label key={result}>
+                  <input
+                    type="checkbox"
+                    name="tag"
+                    value={result}
+                    checked={filters.found.includes(result)}
+                    onChange={() => toggleFound(result)}
+                  />
+                  <ResultMark result={result} size={17} />
+                  {KEY_LABEL[result]}
+                </label>
+              ))}
+            </fieldset>
+            <Select
+              label="Who was studied"
+              name="who"
+              value={filters.who}
+              any="Anyone or anything"
+              options={options.subjects}
+              onChange={(who) => update({ who: SUBJECTS.find((subject) => subject === who) ?? '' })}
+            />
             <Select
               label="Terpene"
               name="terpene"
@@ -298,43 +335,6 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
             />
           </div>
 
-          <fieldset className={styles.given}>
-            <legend className={styles.spoken}>What was tested</legend>
-            {SUBSTANCES.map((given) => (
-              <label key={given} title={SUBSTANCE_LABEL[given]}>
-                <input type="checkbox" name="given" value={given} checked={filters.given === given} onChange={() => toggleGiven(given)} />
-                <i data-given={given} aria-hidden="true" />
-                {SUBSTANCE_SHORT[given]}
-              </label>
-            ))}
-          </fieldset>
-          <fieldset className={styles.results}>
-            <legend className={styles.spoken}>Who was studied and what was found</legend>
-            <label>
-              <input
-                type="checkbox"
-                name="who"
-                value="people"
-                checked={filters.who === 'people'}
-                onChange={() => toggleSubject('people')}
-              />
-              <SubjectMark subject="people" size={16} />
-              In people
-            </label>
-            {RESULTS.map((result) => (
-              <label key={result}>
-                <input
-                  type="checkbox"
-                  name="tag"
-                  value={result}
-                  checked={filters.found.includes(result)}
-                  onChange={() => toggleFound(result)}
-                />
-                <ResultMark result={result} size={17} />
-                {KEY_LABEL[result]}
-              </label>
-            ))}
-          </fieldset>
           <noscript>
             <button type="submit">Apply filters</button>
           </noscript>
@@ -358,6 +358,20 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
               </label>
             ))}
           </fieldset>
+          {filters.sort !== 'found' && (
+            <ul className={styles.key}>
+              {RESULTS.map((result) => (
+                <li key={result} data-result={result}>
+                  <ResultMark result={result} size={13} />
+                  {KEY_LABEL[result]}
+                </li>
+              ))}
+              <li data-given="terpene">
+                <ResultMark result="effect" size={13} />
+                No cannabis
+              </li>
+            </ul>
+          )}
           <div className={styles.marks}>
             <EvidenceField
               entries={entries}
