@@ -4130,6 +4130,41 @@
     ]
   },
   {
+    "id": "ben-menachem-2020-stiripentol-valproate",
+    "title": "A Phase II Randomized Trial to Explore the Potential for Pharmacokinetic Drug-Drug Interactions with Stiripentol or Valproate when Combined with Cannabidiol in Patients with Epilepsy",
+    "authors": "Ben-Menachem E, Gunning B, Arenas Cabrera CM, VanLandingham K, Crockett J, Critchley D, Wray L, Tayo B, Morrison G, Toledo M",
+    "year": 2020,
+    "journal": "CNS Drugs",
+    "doi": "10.1007/s40263-020-00726-4",
+    "pmid": "32350749",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32350749/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. In 34 people with epilepsy, CBD was added to a medicine they already took. Stiripentol rose by 30% over the hours after a dose, to 1.3 times the amount in the blood. Valproate hardly changed: it fell by 17%. Two people stopped CBD because of serious side effects, one with a rash and one with raised liver values.",
+    "limitations": "Very few people: 14 took stiripentol, of whom 2 got placebo, and 20 took valproate, of whom 4 got placebo. The abstract gives no range. The authors do not know whether the rise in stiripentol matters, and say that people who take both should be monitored.",
+    "interests": "Six authors worked for the makers of the CBD medicine and own shares or share options. The other four have been paid by them or ran trials for them.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "plain": "In people with epilepsy, CBD raised the medicine stiripentol a little. Valproate hardly changed.",
+    "outcomes": [
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "stiripentol and valproate",
+        "participants": 34
+      },
+      {
+        "topic": "epilepsy",
+        "result": "safety",
+        "about": "stiripentol and valproate",
+        "participants": 34
+      }
+    ]
+  },
+  {
     "id": "morrison-2019-cbd-epilepsy-medicines",
     "title": "A Phase 1, Open-Label, Pharmacokinetic Trial to Investigate Possible Drug-Drug Interactions Between Clobazam, Stiripentol, or Valproate and Cannabidiol in Healthy Subjects",
     "authors": "Morrison G, Crockett J, Blakey G, Sommerville K",

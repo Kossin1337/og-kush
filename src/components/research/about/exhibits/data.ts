@@ -239,21 +239,26 @@ export const KNOWN: MedicineGroup[] = [
       },
       {
         name: 'stiripentol',
-        text: 'CBD raised it 1.6-fold in healthy adults.',
+        text: 'CBD raised it 1.6-fold in healthy adults and 1.3-fold in people with epilepsy.',
         bars: [
+          {
+            times: 1.3,
+            who: '14 people with epilepsy, 2 of them on placebo. The abstract gives no range',
+            paperId: 'ben-menachem-2020-stiripentol-valproate',
+          },
           {
             times: 1.6,
             who: 'Healthy adults, no placebo. The abstract gives no range',
             paperId: 'morrison-2019-cbd-epilepsy-medicines',
           },
         ],
-        paperIds: ['morrison-2019-cbd-epilepsy-medicines'],
+        paperIds: ['ben-menachem-2020-stiripentol-valproate', 'morrison-2019-cbd-epilepsy-medicines'],
         result: 'safety',
       },
       {
         name: 'valproate',
         text: 'CBD did not change its level in a way that matters for patients. But in one trial, all 16 children on CBD whose liver values rose also took valproate. Case reports name it too.',
-        paperIds: ['miller-2020-dravet', 'morrison-2019-cbd-epilepsy-medicines', 'nachnani-2024-interactions'],
+        paperIds: ['miller-2020-dravet', 'morrison-2019-cbd-epilepsy-medicines', 'ben-menachem-2020-stiripentol-valproate', 'nachnani-2024-interactions'],
         result: 'safety',
       },
     ],

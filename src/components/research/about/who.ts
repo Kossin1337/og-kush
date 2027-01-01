@@ -10,6 +10,7 @@ export const WHO: Record<string, string> = {
   'ates-2026-cochrane-neuropathic': 'Adults with long-term nerve pain, in 21 trials',
   'baker-2018-breast-milk': 'Breastfeeding mothers',
   'baron-2018-headache-strains': 'Customers of a medical cannabis producer',
+  'ben-menachem-2020-stiripentol-valproate': '14 on stiripentol and 20 on valproate, with epilepsy',
   'bertrand-2018-breast-milk': 'Women who used cannabis and gave milk to a research bank',
   'bonn-miller-2021-ptsd': 'US veterans with PTSD',
   'braun-2024-asco-guideline': 'A panel of experts, on cancer care',

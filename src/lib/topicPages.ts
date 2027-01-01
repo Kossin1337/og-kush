@@ -112,6 +112,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'twelves-2021-nabiximols-glioblastoma': { count: 21, of: 'people' },
   'wang-2017-borneol-analgesia': { count: 122, of: 'people' },
   'vanlandingham-2020-cbd-clobazam': { count: 20, of: 'people' },
+  'ben-menachem-2020-stiripentol-valproate': { count: 34, of: 'people' },
   'wang-2021-chronic-pain': { count: 5174, of: 'people' },
   'wang-2025-cbd-terpenes-sleep': { count: 125, of: 'people' },
   'wilson-2026-mental-health': { count: 2477, of: 'people' },
@@ -504,6 +505,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       {
         id: 'geffrey-2015-clobazam-children',
         text: 'Clobazam rose by about 60% in these children once CBD was added, and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.',
+      },
+      {
+        id: 'ben-menachem-2020-stiripentol-valproate',
+        text: 'CBD raised stiripentol by 30% in people with epilepsy, and valproate hardly changed. The authors do not know whether the rise matters, and say that people who take both should be monitored.',
       },
       {
         id: 'morrison-2019-cbd-epilepsy-medicines',
@@ -1152,6 +1157,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       {
         id: 'geffrey-2015-clobazam-children',
         text: 'Clobazam rose by about 60% in these children once CBD was added, and its active breakdown product by about 500%. 10 of the 13 had side effects, which eased when they got less clobazam.',
+      },
+      {
+        id: 'ben-menachem-2020-stiripentol-valproate',
+        text: 'CBD raised stiripentol by 30% in people with epilepsy, and valproate hardly changed. The authors do not know whether the rise matters, and say that people who take both should be monitored.',
       },
       {
         id: 'morrison-2019-cbd-epilepsy-medicines',

@@ -344,6 +344,8 @@ Donelli, Han, Zhang, Asbridge, Rogeberg, Dold and Leung pool everything they col
 | Miller 2020 | 32119035 | 198 children, Dravet syndrome | 48.7% and 45.7% | 26.9% |
 | Thiele 2021 | 33346789 | 224 people, tuberous sclerosis | 48.6% and 47.5% | 26.5% |
 
+Ben-Menachem 2020 (PMID 32350749) was added later, from its abstract: 34 treated people with epilepsy. CBD raised stiripentol 1.3-fold in 14 of them and hardly changed valproate (17% lower). The abstract gives no range.
+
 Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dravet syndrome, so the figures are not one scale. The published correction to Miller 2020 concerns the name of a collaborator.
 
 | What | Before | Now |
