@@ -51,7 +51,7 @@ export default async function PlacePage({ params }: Props) {
           <p className={styles.back}>
             <Link href={`/laws?place=${id}`}>See it on the map</Link>
           </p>
-          <h1 data-long={place.name.length > 12 || undefined}>
+          <h1 data-long={place.name.length > 12 || undefined} data-mid={place.name.length > 7 || undefined}>
             <span>Is cannabis legal in {THE.has(id) && 'the '}</span>
             {place.name}
             <span>?</span>

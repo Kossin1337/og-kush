@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { lawPlaces } from '@/lib/lawData'
+import { placeShape } from '@/lib/lawShapes'
 import { findPlaces, isState, legalSince, MEDICAL, prisonTime, slimPlace, STATUS } from '@/lib/laws'
 
 const json = (name: string) => JSON.parse(readFileSync(`public/laws/${name}.json`, 'utf8'))
@@ -101,5 +102,20 @@ describe('cannabis laws', () => {
 
   it('still counts six legal countries in the headline', () => {
     expect(lawPlaces.filter(({ id, status }) => !isState(id) && status === 'legal')).toHaveLength(6)
+  })
+})
+
+describe('the picture of a country', () => {
+  const ratio = (id: string) => {
+    const [, , width, height] = placeShape(id)!.viewBox.split(' ').map(Number)
+    return width! / height!
+  }
+  it('shows the islands that belong to it, and not what lies an ocean away', () => {
+    // Indonesia is far wider than tall, which Sumatra alone is not. France with French Guiana would be far taller than wide.
+    expect(ratio('id')).toBeGreaterThan(1.8)
+    expect(ratio('my')).toBeGreaterThan(1.8)
+    expect(ratio('fr')).toBeGreaterThan(0.8)
+    expect(ratio('fr')).toBeLessThan(1.3)
+    expect(ratio('us-hi')).toBeGreaterThan(1)
   })
 })
