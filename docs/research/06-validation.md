@@ -1,6 +1,6 @@
 # Independent fact-check of the research data
 
-**In short:** every paper we list exists, and no strain measurement we could see was wrong. Several findings were overstated or misdescribed and are now fixed. Everything in rounds one and two was checked through search excerpts only (31 December 2026). A [third round](#third-round-pubmed-abstracts) then checked the papers against PubMed and corrects some lines below.
+**In short:** every paper we list exists, and no strain measurement we could see was wrong. Several findings were overstated or misdescribed and are now fixed. Everything in rounds one and two was checked through search excerpts only (31 December 2026). A [third round](#third-round-pubmed-abstracts) then checked the papers against PubMed, and a [fourth](#fourth-round-full-texts) read the open ones in full. Both correct some lines below.
 
 ## What was checked
 
@@ -187,4 +187,61 @@ Also added: 11 missing PubMed numbers, full or longer author lists, and company 
 
 ## Read in full before launch
 
-Spindle 2024, Höferl 2006, NTP TR 606 and the Wilson 2026 erratum, in that order.
+Höferl 2006, NTP TR 606 and the Wilson 2026 erratum, in that order. Spindle 2024 was read in round four.
+
+# Fourth round: full texts
+
+**In short:** we read 64 of the 126 papers in full text from PubMed Central (1 January 2027): methods, results, limits, funding and conflicts. None was wrong at its core. But full texts often say less than abstracts: effects were borderline, doses were far above human use, trials stopped early, or the maker ran them. All 64 entries were reworded in their finding, their limits or both.
+
+## Status
+
+| Status | Papers | Meaning |
+|---|---|---|
+| `full-text` | 64 | We opened the source itself and checked the tables or passages we cite, not every page |
+| `abstract` | 55 | Finding compared with the full abstract |
+| `search-snippet` | 7 | The same seven as in round three |
+
+The 64 are 11 randomized trials, 3 observational studies, 7 systematic reviews, 4 other reviews, 11 animal studies, 7 cell studies and 21 chemistry or genetics papers. Figures and supplements were not checked one by one. Strain measurements were not compared cell by cell.
+
+## Corrections that change the meaning
+
+| Item | Was | Now |
+|---|---|---|
+| Spindle 2024 (limonene) | THC levels in blood were unchanged | The abstract says so, but the results report more THC in the blood with 15 mg limonene. Both are stated |
+| Dold 2023 (lavender oil) | One author employed by the maker | All five trials were run by the maker, which also paid for the analysis. Results varied a lot between trials |
+| Ricci 2022 (geraniol) | A supplement that also contained ginger | Mostly ginger: 360 mg, with 75 mg geraniol. Stopped early, registered after the fact, and two authors founded the maker |
+| Grimison 2024 (chemotherapy) | 24% vs 8% had no vomiting and no rescue medicine | Adds that no vomiting alone did not differ significantly, and that the trial stopped at 147 of 250 people |
+| Miller 2013 (limonene, breast) | A growth marker fell | Measured in 29 of 43 women, and tissue handling could explain it. 28% had diarrhoea |
+| Gilman 2022 (medical card) | The abstract does not say who was kept unaware | No one was: everyone knew their group. 186 of 269 people were analysed |
+| Asbridge 2012 (crashes) | About twice the odds of a crash | Clear for fatal crashes, not for non-fatal ones |
+| Solmi 2023 (umbrella review) | Broad harms listed | Only 3 of 215 links were convincing or highly suggestive |
+| Donzelli 2026 (entourage) | 24 preclinical studies | 16 of them could not show an interaction at all |
+| Cogan 2026 (entourage) | Review of human trials | 32 reports from only 19 sets of data, nearly all on CBD |
+| Schwarz 2024 (pain in mice) | Relief roughly equal to morphine, and no reward | Only geraniol clearly beat the dummy injection over the whole test. The relief was gone by day 4. Mice avoided humulene and beta-caryophyllene |
+| Schwarz 2025 (blends) | Blends reduced pain | In males, hardly in females. Two blends made the mice more anxious |
+| Alayoubi 2025 (myrcene) | 1 to 200 mg/kg reduced pain | 100 and 200 mg/kg did. 10 mg/kg worked in females only, 1 mg/kg not at all |
+| Wiley 2024 (beta-caryophyllene) | Only the oxide result was known; species given as rodents | Neither the terpene nor its oxide was THC-like in mice at up to 30 mg/kg |
+| Carey 2024 (humulene and THC) | Made THC less potent | Slightly, and at one dose only |
+| Dvorakova 2022 (nerolidol) | Weakened cannabinoid signalling | Only at a concentration near the most a user might reach. At a tenth of it, nothing |
+| Vallianou 2011 (camphene), claim | Lowered cholesterol in rats with high blood fats | Given before a detergent that raises blood fats, so it prevented a rise. It did not treat one |
+| Meehan-Atrash 2017 (heat) | Benzene from most terpenes | Only at about 500 °C. No methacrolein from myrcene at about 320 °C. One run each |
+| Milay 2020 (storage) | Terpenes fell over a year; 4 °C or olive oil kept the chemistry best | Terpenes in flowers were followed for four months, in one variety. In olive oil they could not be measured |
+| Wishart 2024 (compounds) | A database of more than 6,000 reported cannabis compounds | 891 detected compounds and 6,331 predicted ones |
+| Watts 2021 (labels) | Over 100 samples | 297 samples by chemistry, 137 by DNA |
+| Reimann-Philipp 2020 (names) | Three chemical types | Three by terpenes. Two when cannabinoids and terpenes are combined |
+| Smith 2022 (labels) | Labels do not consistently match chemistry | Same, with numbers: 42,843 samples. Strain names did better than chance for most of 41 names |
+| Ren 2021 (origin) | Early Neolithic | About 12,000 years ago, with a range of about 6,500 to 15,700 |
+
+Company ties or funding were added or made precise for, among others, Worth, Santiago, Finlay, Lavigne, McDougall, Schwarz, Dalavaye, Isaacson, Fischedick, Booth 2017, Janta, Oswald 2023, Schwabe 2023 and Watts.
+
+## Terpene claims
+
+- **Claims about mixtures:** `mixture` is now set on every claim where people got a terpene only inside a product: also the myrcene sedation claim (plant oils), the two claims from the product diary study, and the lavender and tea tree cases. These no longer count as human evidence for the terpene alone.
+- **New claim:** alpha-pinene and fewer negative effects in the diary study, marked as a mixture. Before, the page counted that study as evidence for pinene itself.
+- **Reworded:** camphene, nerolidol, humulene, geraniol, beta-pinene, bisabolol, limonene, Silexan and beta-caryophyllene, to state dose, species or maker.
+
+## Could not be opened
+
+These are on PubMed Central, but their full text was not available through the interface we used, so they stay at `abstract`: Arkell, Bonn-Miller 2017 (`search-snippet`), Booth 2020, Filippini, Florian, Gertsch, Gobbi, Jackson, Lo, Meier, Narayan, Russo, Smith 2015, Sorensen, Turkez, Wang 2025 and Zager. We found no open copy of the rest.
+
+The open points listed in round three still stand, except Spindle.

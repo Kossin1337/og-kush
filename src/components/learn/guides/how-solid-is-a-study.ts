@@ -95,7 +95,7 @@ export const howSolidIsAStudy: Guide = {
           items: [
             { text: 'The sleep trial was funded by a company in which several authors hold equity.', cites: ['wang-2025-cbd-terpenes-sleep'] },
             {
-              text: 'One author of the lavender oil analysis is employed by the oil’s maker, Dr. Willmar Schwabe, and most of the others have received fees from it.',
+              text: 'All five trials in the lavender oil analysis were run by the oil’s maker, Dr. Willmar Schwabe. It also paid for the analysis, employs one author and has paid fees to most of the others.',
               cites: ['dold-2023-silexan-meta'],
             },
           ],

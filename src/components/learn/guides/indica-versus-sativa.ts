@@ -20,7 +20,7 @@ export const indicaVersusSativa: Guide = {
           pull: [0, 1],
           items: [
             {
-              text: 'Researchers compared over 100 samples. “Sativa” and “Indica” did not mark genetically distinct groups. The labels did follow a small set of terpenes, and myrcene was the best marker of “Indica”.',
+              text: 'Researchers compared the chemistry of 297 samples and the DNA of 137. “Sativa” and “Indica” did not mark genetically distinct groups. The labels did follow a small set of terpenes, and myrcene was the best marker of “Indica”.',
               cites: ['watts-2021-labels-genetics'],
             },
           ],
@@ -52,11 +52,11 @@ export const indicaVersusSativa: Guide = {
           type: 'list',
           items: [
             {
-              text: 'In Nevada, 2,662 flower samples were sold under 396 names. They fell into just three chemical types.',
+              text: 'In Nevada, 2,662 flower samples were sold under 396 names. Going by their terpenes, they fell into just three chemical types.',
               cites: ['reimann-philipp-2020-nomenclature'],
             },
             {
-              text: 'Across six US states, distinct chemical types exist, but commercial labels do not consistently match them. Some labels do lean toward a type.',
+              text: 'Across six US states, distinct chemical types exist, but commercial labels do not consistently match them. Some labels do lean toward a type: products high in terpinolene were called sativa about twice as often as expected.',
               cites: ['smith-2022-phytochemical-diversity'],
             },
           ],

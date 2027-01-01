@@ -130,7 +130,7 @@ export const safetySignals: Guide = {
           pull: [0],
           items: [
             {
-              text: 'Heating myrcene, limonene, linalool or a terpene mix as in dabbing produced methacrolein. Benzene formed too, though none was detected from linalool.',
+              text: 'Heating myrcene, limonene, linalool or a terpene mix as in dabbing produced methacrolein. Benzene formed at the highest temperature, though not from linalool.',
               cites: ['meehan-atrash-2017-dabbing'],
             },
             {

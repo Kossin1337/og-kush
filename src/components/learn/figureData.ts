@@ -5,33 +5,93 @@ export type Verdict = 'found' | 'none' | 'open'
 export const VERDICT_LABEL: Record<Verdict, string> = {
   found: 'Found an interaction',
   none: 'Found none',
-  open: 'Mixed, or cannot settle it',
+  open: 'Cannot settle it',
 }
 
 export interface EntourageTest {
   paperId: string
   verdict: Verdict
-  /** What was tested, in a few words. */
-  what: string
+  /** What was tested and what came out, with the reason to doubt it. */
+  text: string
 }
 
 /** Studies that tested terpenes with cannabinoids, or that are often quoted as if they did. */
 export const ENTOURAGE_TESTS: EntourageTest[] = [
-  { paperId: 'spindle-2024-limonene-thc', verdict: 'found', what: 'Limonene lowered THC anxiety ratings in 12 people' },
-  { paperId: 'pinene-thc-2025-memory', verdict: 'none', what: 'Alpha-pinene did not protect memory in 19 people' },
-  { paperId: 'wang-2025-cbd-terpenes-sleep', verdict: 'open', what: 'CBD plus terpenes for sleep, without a CBD-only group' },
-  { paperId: 'lavigne-2021-cannabimimetic', verdict: 'found', what: 'Four terpenes added to a synthetic cannabinoid in mice' },
-  { paperId: 'carey-2024-terpenes-thc-rats', verdict: 'none', what: 'Terpenes did not make THC more potent in rats' },
-  { paperId: 'mcdougall-2022-myrcene-arthritis', verdict: 'none', what: 'Myrcene plus CBD worked no better than myrcene in rats' },
-  { paperId: 'moore-2026-pinene-limonene-attention', verdict: 'open', what: 'Worse or better attention in rats, depending on the dose' },
-  { paperId: 'schwarz-2025-terpene-blends', verdict: 'open', what: 'Terpene blends eased pain in mice, but myrcene alone did too' },
-  { paperId: 'schwarz-2024-terpenes-pain', verdict: 'open', what: 'Terpenes eased pain in mice, but not through a cannabinoid receptor' },
-  { paperId: 'raz-2023-cb1-synergy', verdict: 'found', what: 'Some mixtures activated CB1 more than expected' },
-  { paperId: 'raz-2026-cb1-cb2-synergy', verdict: 'found', what: 'Several terpenes acted in synergy with THC, in the same lab' },
-  { paperId: 'santiago-2019-absence-entourage', verdict: 'none', what: 'Six terpenes did not change THC at CB1 or CB2' },
-  { paperId: 'finlay-2020-no-entourage', verdict: 'none', what: 'Five terpenes did not change THC at CB1 or CB2' },
-  { paperId: 'heblinski-2020-trp', verdict: 'none', what: 'Seven terpenes did not change THC at TRP channels' },
-  { paperId: 'dvorakova-2022-neurons', verdict: 'none', what: 'Four of five terpenes had no notable effect at CB1 in nerve cells' },
+  {
+    paperId: 'spindle-2024-limonene-thc',
+    verdict: 'found',
+    text: '15 mg of vaporized limonene lowered “anxious” and “paranoid” ratings after 30 mg of THC. Only 12 people got that dose, always in their last session, and a standard anxiety scale showed no significant change (p = 0.08).',
+  },
+  {
+    paperId: 'pinene-thc-2025-memory',
+    verdict: 'none',
+    text: 'Alpha-pinene at 0.5, 5 or 15 mg did not reduce the memory impairment caused by 30 mg of THC in 19 healthy adults.',
+  },
+  {
+    paperId: 'wang-2025-cbd-terpenes-sleep',
+    verdict: 'open',
+    text: '125 people with insomnia took CBD with terpenes, or placebo. Deep and dream sleep rose slightly, but nobody got CBD alone, so the gain cannot be credited to the terpenes.',
+  },
+  {
+    paperId: 'lavigne-2021-cannabimimetic',
+    verdict: 'found',
+    text: 'In mice, humulene, geraniol, linalool and beta-pinene produced cannabinoid-like behaviour, and their effects added to those of a synthetic cannabinoid. THC itself was not the partner tested.',
+  },
+  {
+    paperId: 'carey-2024-terpenes-thc-rats',
+    verdict: 'none',
+    text: 'In rats trained to recognize THC, linalool, limonene and humulene did not make THC more potent. Humulene made it less potent.',
+  },
+  {
+    paperId: 'mcdougall-2022-myrcene-arthritis',
+    verdict: 'none',
+    text: 'In rats with an inflamed knee, myrcene plus CBD worked no better than myrcene alone.',
+  },
+  {
+    paperId: 'moore-2026-pinene-limonene-attention',
+    verdict: 'open',
+    text: 'In rats, a high dose of alpha-pinene made the effect of THC on attention worse, while lower doses eased some of it. Limonene eased it only at the lower THC dose.',
+  },
+  {
+    paperId: 'schwarz-2025-terpene-blends',
+    verdict: 'open',
+    text: 'In mice with nerve pain, terpene blends extracted from cannabis eased pain, but myrcene alone also did. Blocking an adenosine receptor stopped the effect of the blends.',
+  },
+  {
+    paperId: 'schwarz-2024-terpenes-pain',
+    verdict: 'open',
+    text: 'In mice with nerve pain, five terpenes eased pain, but through an adenosine receptor. Blocking CB1, the receptor THC acts on, did not stop them.',
+  },
+  {
+    paperId: 'raz-2023-cb1-synergy',
+    verdict: 'found',
+    text: 'In frog egg cells, 16 terpenes activated the CB1 receptor, and some mixtures with THC did more than the sum of their parts. Four of the authors work for a medical cannabis company.',
+  },
+  {
+    paperId: 'raz-2026-cb1-cb2-synergy',
+    verdict: 'found',
+    text: 'The same lab later reported synergy between THC and several terpenes, in the same kind of cells. We found no independent team that has repeated it.',
+  },
+  {
+    paperId: 'santiago-2019-absence-entourage',
+    verdict: 'none',
+    text: 'Six common cannabis terpenes did not activate the CB1 or CB2 receptor, and did not change how THC acts there.',
+  },
+  {
+    paperId: 'finlay-2020-no-entourage',
+    verdict: 'none',
+    text: 'A second lab tried five terpenes, alone and mixed. They did not change how THC acts at CB1 or CB2.',
+  },
+  {
+    paperId: 'heblinski-2020-trp',
+    verdict: 'none',
+    text: 'Seven terpenes did not change how THC acts on two other targets, the TRPA1 and TRPV1 channels.',
+  },
+  {
+    paperId: 'dvorakova-2022-neurons',
+    verdict: 'none',
+    text: 'In cultured nerve cells, four of five terpenes had no notable effect on CB1 signalling.',
+  },
 ]
 
 export interface Signal {

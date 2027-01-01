@@ -25,7 +25,8 @@
         "evidenceLevel": "review",
         "paperIds": [
           "surendran-2021-myrcene-review"
-        ]
+        ],
+        "mixture": true
       },
       {
         "claim": "Lengthened barbiturate-induced sleep in mice at a high dose (200 mg/kg).",
@@ -44,7 +45,7 @@
         ]
       },
       {
-        "claim": "In a pilot with 10 people, a 15 mg capsule impaired speed control and divided attention in a driving simulator.",
+        "claim": "In a pilot with 10 men, a 15 mg capsule impaired speed control, a borderline result, and divided attention in a driving simulator.",
         "outcome": "safety",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -139,11 +140,12 @@
         ]
       },
       {
-        "claim": "Did not reduce anxiety-like behaviour in mice; higher doses looked slightly anxiogenic.",
+        "claim": "Did not reduce anxiety-like behaviour in mice; higher doses looked slightly anxiogenic. In another study, limonene alone did not ease nerve pain in male mice.",
         "outcome": "null",
         "evidenceLevel": "animal",
         "paperIds": [
-          "do-vale-2002-myrcene"
+          "do-vale-2002-myrcene",
+          "schwarz-2025-terpene-blends"
         ]
       },
       {
@@ -245,7 +247,7 @@
         ]
       },
       {
-        "claim": "Reduced inflammatory and nerve pain in mice.",
+        "claim": "Reduced inflammatory and nerve pain in mice. In one study, mice avoided the place where high doses were injected, a sign of an unpleasant effect.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -270,12 +272,13 @@
         ]
       },
       {
-        "claim": "Regular users reported more pain and negative effects, not fewer, with products classed as caryophyllene-dominant.",
+        "claim": "Regular users reported more pain and negative effects, not fewer, with cannabis products classed as caryophyllene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about the terpene alone.",
         "outcome": "safety",
         "evidenceLevel": "observational",
         "paperIds": [
           "okey-2023-indica-sativa-effects"
-        ]
+        ],
+        "mixture": true
       },
       {
         "claim": "One lab, with authors employed by a cannabis company, reported synergy with THC at the CB2 receptor in frog egg cells. We found no independent confirmation.",
@@ -326,7 +329,7 @@
     ],
     "evidence": [
       {
-        "claim": "Oral lavender oil (Silexan, about 37% linalool) reduced anxiety versus placebo in pooled trials. This is not evidence for linalool alone or for cannabis.",
+        "claim": "Oral lavender oil (Silexan, about 37% linalool) reduced anxiety versus placebo in five pooled trials, all run by its maker. This is not evidence for linalool alone or for cannabis.",
         "outcome": "effect",
         "evidenceLevel": "systematic-review",
         "paperIds": [
@@ -383,7 +386,8 @@
         "paperIds": [
           "henley-2007-gynecomastia",
           "hawkins-2020-lavender-endocrine"
-        ]
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -494,6 +498,15 @@
         "paperIds": [
           "moore-2026-pinene-limonene-attention"
         ]
+      },
+      {
+        "claim": "Regular users reported fewer negative effects with cannabis products classed as pinene-dominant. Products hold many compounds and were not lab-tested, so this is not evidence about pinene alone.",
+        "outcome": "effect",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "okey-2023-indica-sativa-effects"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -542,7 +555,7 @@
     ],
     "evidence": [
       {
-        "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "claim": "Produced cannabinoid-like behaviour and brief pain relief in mice at high injected doses.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -618,7 +631,7 @@
         ]
       },
       {
-        "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "claim": "Produced cannabinoid-like behaviour and brief pain relief in mice at high injected doses. Mice avoided the place where they were given it, a sign of an unpleasant effect.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -627,7 +640,7 @@
         ]
       },
       {
-        "claim": "Made THC less potent, not more, in rats trained to recognize it.",
+        "claim": "At one dose, made THC slightly less potent, not more, in rats trained to recognize it.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -804,7 +817,7 @@
     ],
     "evidence": [
       {
-        "claim": "Anti-inflammatory effects are reported in cell and animal studies; reviewers want more pharmacology and safety data before clinical use.",
+        "claim": "Anti-inflammatory effects are reported in cell and animal studies. The few human trials in this review used creams, sprays or a mouthwash with other ingredients, so they do not show what bisabolol does alone.",
         "outcome": "effect",
         "evidenceLevel": "review",
         "paperIds": [
@@ -856,7 +869,7 @@
         ]
       },
       {
-        "claim": "Weakened natural cannabinoid signalling in cultured nerve cells, the opposite of a boost.",
+        "claim": "Weakened natural cannabinoid signalling in cultured nerve cells at a high concentration, the opposite of a boost. At a tenth of it, nothing happened.",
         "outcome": "effect",
         "evidenceLevel": "in-vitro",
         "paperIds": [
@@ -946,7 +959,7 @@
     ],
     "evidence": [
       {
-        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to a supplement of geraniol and ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. This is not evidence for geraniol alone.",
+        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to capsules of geraniol with ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. The maker paid for the trial. This is not evidence for geraniol alone.",
         "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -955,7 +968,7 @@
         "mixture": true
       },
       {
-        "claim": "Produced cannabinoid-like behaviour and pain relief in mice.",
+        "claim": "Produced cannabinoid-like behaviour and pain relief in mice at high injected doses. Repeated daily, the relief was gone by the fourth day.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -1124,7 +1137,7 @@
         "mixture": true
       },
       {
-        "claim": "Lowered cholesterol and triglycerides in rats with high blood fats. Our search found no human study of camphene alone.",
+        "claim": "Given to rats before a detergent that raises blood fats, it kept cholesterol and triglycerides lower. Our search found no human study of camphene alone.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [

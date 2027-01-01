@@ -51,7 +51,7 @@ export const whatAreTerpenes: Guide = {
               cites: ['fischedick-2017'],
             },
             {
-              text: 'The mix does not last. In a storage study, terpenes fell over a year under every condition tested, and whole flowers kept at 4 °C held up best.',
+              text: 'The mix does not last. In a storage study, terpenes in flowers fell clearly within four months at every temperature tested, and ground flowers held less than whole ones.',
               cites: ['milay-2020-storage'],
             },
           ],
@@ -70,7 +70,7 @@ export const whatAreTerpenes: Guide = {
               cites: ['dold-2023-silexan-meta', 'donelli-2019-lavender-meta'],
             },
             {
-              text: 'Several other human trials tested oral capsules, such as geraniol for irritable bowel syndrome or eucalyptol for asthma. They say nothing about smoking or vaping cannabis.',
+              text: 'Several other human trials tested oral capsules, such as geraniol with ginger for irritable bowel syndrome or eucalyptol for asthma. They say nothing about smoking or vaping cannabis.',
               cites: ['ricci-2022-geraniol-ibs', 'juergens-2003-cineole-asthma'],
             },
           ],

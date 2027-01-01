@@ -50,7 +50,7 @@ export const readATerpeneProfile: Guide = {
           pull: [0, 0],
           items: [
             {
-              text: 'A profile describes the flower on the day it was tested. In storage, terpenes fell over a year under every condition one study tried.',
+              text: 'A profile describes the flower on the day it was tested. In one storage study, terpenes in flowers fell clearly within four months at every temperature.',
               cites: ['milay-2020-storage'],
             },
             {
