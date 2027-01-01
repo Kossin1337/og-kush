@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const port = 3222
+const port = Number(process.env.E2E_PORT ?? 3222)
 
 /** Runs against a production build: `yarn build` first, then `yarn e2e`. */
 export default defineConfig({
