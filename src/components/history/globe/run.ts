@@ -1,22 +1,16 @@
 import { bloomSrc } from '../Bloom'
 import { LIGHTS, SCENES } from '../story'
+import { createConductor, NAMED, SCREENS } from './conductor'
 import type { Cross, GlobeData } from './data'
-import { clamp, dwell, isWide, meetOf, mixView, type Rect, smooth, span, viewOf } from './layout'
-import { createPainter, type Frame, mixLight, NAMED, type Sprite } from './paint'
+import { clamp, codaOf, dwell, isWide, meetOf, mixView, type Rect, smooth, span, viewOf } from './layout'
+import { createPainter, type Frame, mixLight, type Sprite } from './paint'
 
 /** Turns scrolling and the clock into pictures of the planet. It draws only while something moves and can be seen. */
 
-const LAST = SCENES.length - 1
-/** From one scene to the next. Like a flight it runs to its end once begun, so the planet never rests half way. */
-const TURN_SECONDS = 1.15
-/** The reader has to scroll this far into the next scene before it begins. */
-const COMMIT = 0.58
 /** How far the planet leans with the finger, in degrees for one scene. */
 const LEAN = 9
 const GROW_SECONDS = 0.9
 const LINK_SECONDS = 1.6
-/** One crossing, from the first bloom that sets out to the child with its name. Once begun it runs to its end. */
-const CROSS_SECONDS = 4.8
 /** Sharpness of the drawing. It goes down a step when the device cannot keep up. */
 const RATIOS = [2, 1.5, 1, 0.7]
 /** Milliseconds for one picture, from which on the drawing is too slow. */
@@ -56,12 +50,12 @@ interface Options {
 
 export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, still, pointed, onScene }: Options) {
   const ctx = canvas.getContext('2d', { alpha: false })
-  if (!ctx) return { stop: () => {}, ask: () => {} }
+  if (!ctx) return { stop: () => {}, ask: () => {}, aim: () => {} }
 
   let frame = 0
   let time = performance.now()
-  let position = -1
-  /** The scene the reader has scrolled to. The planet is on its way there. */
+  const conductor = createConductor()
+  /** The scene that plays. The planet is on its way there. */
   let scene = -1
   let lean = 0
   let visible = true
@@ -70,7 +64,6 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
   let jump = still
   const grown = new Float32Array(globe.planted.length)
   const linked = new Float32Array(globe.links.length)
-  const clocks = new Float32Array(SCENES.length)
   const planting = new Float32Array(SCENES.length)
   let words: Rect[] = []
 
@@ -126,25 +119,21 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
     // Without room for a planet the scenes stand under each other, as plain pages.
     if (canvas.offsetParent === null || width === 0 || words.length === 0) return
     const size = { width, height }
-    const took = now - time
+    // The clock of the browser's pictures can lie a little behind the one that woke us.
+    const took = Math.max(0, now - time)
     const passed = Math.min(0.2, took / 1000)
     time = now
 
-    const along = (-root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - height)) * LAST
-    const target = scene < 0 || Math.abs(clamp(0, along, LAST) - scene) > COMMIT ? Math.round(clamp(0, along, LAST)) : scene
-    if (target !== scene) {
-      scene = target
+    const along = (-root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - height)) * SCREENS
+    const stand = conductor.step(along, passed, jump)
+    const { position, clocks, coda } = stand
+    let { busy } = stand
+    if (stand.scene !== scene) {
+      scene = stand.scene
       onScene(scene)
       for (const near of [scene, scene + 1, scene - 1]) loadScene(near)
     }
-    let busy = false
-    if (jump || position < 0) position = target
-    else if (position !== target) {
-      const left = target - position
-      position += Math.sign(left) * Math.min(Math.abs(left), (passed / TURN_SECONDS) * Math.max(1, Math.abs(left) * 1.3))
-      busy = true
-    }
-    const leaning = jump ? 0 : clamp(-0.6, along - scene, 0.6) * LEAN
+    const leaning = jump ? 0 : clamp(0, stand.inside - 0.1, 0.6) * LEAN * (1 - coda)
     if (Math.abs(leaning - lean) > 0.02) {
       lean += (leaning - lean) * Math.min(1, passed * 7)
       busy = true
@@ -168,17 +157,19 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
       grown[i] = starring.includes(id) && grown[i]! > 0.5 ? 0 : toward(grown[i]!, on, GROW_SECONDS)
     })
     // Beside a crossing the other lines would only confuse, and on a phone they would run through the words of the title.
-    const lines = here.kind === 'era' || (here.kind === 'opening' && isWide(size))
+    const lines = here.kind === 'era' || (here.kind === 'opening' && isWide(size)) || coda > 0.3
+    const stands = (index: number) => grown[index]! > 0.9 || starring.includes(globe.planted[index]!.id)
     globe.links.forEach(({ from, to }, i) => {
       const [a, b] = [globe.planted[from]!, globe.planted[to]!]
-      linked[i] = toward(linked[i]!, lines && growing(Math.max(a.era, b.era), stagger(i)) && grown[from]! > 0.9 && grown[to]! > 0.9, LINK_SECONDS)
+      linked[i] = toward(linked[i]!, lines && growing(Math.max(a.era, b.era), stagger(i)) && stands(from) && stands(to), LINK_SECONDS)
     })
 
     const at = dwell(position)
     const [low, high] = [Math.floor(at), Math.ceil(at)]
     const part = at - low
     const views = [low, high].map((i) => viewOf(SCENES[i]!, size, words[i]!)) as [Frame['view'], Frame['view']]
-    const mixed = mixView(...views, part)
+    const turned = mixView(...views, part)
+    const mixed = coda > 0 ? mixView(turned, codaOf(SCENES[current]!, size, words[current]!) ?? turned, smooth(coda)) : turned
     const view = { ...mixed, lon: mixed.lon + lean }
     const light = mixLight(LIGHTS[SCENES[low]!.light], LIGHTS[SCENES[high]!.light], part)
 
@@ -188,26 +179,20 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
       const away = Math.abs(position - i)
       const alpha = 1 - smooth(span(away, 0.15, 0.5))
       // The words leave before the planet turns, and the next ones come when it has stopped.
-      const clear = 1 - span(away, 0.04, 0.22)
+      // A scene that the planet only flies past stays silent.
+      const clear = i === scene || i === stand.left ? 1 - span(away, 0.04, 0.22) : 0
       const item = scenes[i]!
       if (Number(item.style.opacity || -1) !== clear) {
         item.style.opacity = String(clear)
         item.style.setProperty('--slide', String(clamp(-1, i - position, 1)))
       }
       if (one.kind === 'cross') {
-        const clock = clocks[i]!
-        if (away > 0.75) clocks[i] = 0
-        else if (jump) clocks[i] = Number(away < 0.5)
-        else if ((clock > 0 && clock < 1) || (clock === 0 && away < 0.2)) {
-          clocks[i] = Math.min(1, clock + passed / CROSS_SECONDS)
-          busy = true
-        }
         scenes[i]!.toggleAttribute('data-named', clocks[i]! >= NAMED)
         if (alpha > 0 && clocks[i]! > 0) {
           const meet = meetOf(one, size, words[i]!)!
           // It goes with the planet when the reader scrolls on.
           const drift = (position - i) * height * -0.5
-          shownCrosses.push({ id: one.child, t: clocks[i]!, alpha, meet: { ...meet, y: meet.y + drift } })
+          shownCrosses.push({ id: one.child, t: clocks[i]!, alpha, meet: { ...meet, y: meet.y + drift }, coda: i === current ? coda : 0 })
         }
       } else if (one.kind === 'era') {
         planting[i] = toward(planting[i]!, away < 0.15, 0.8)
@@ -248,17 +233,21 @@ export function runStory({ root, stage, canvas, scenes, globe, crosses, pins, st
   resized.observe(stage)
   for (const item of scenes) if (item.firstElementChild) resized.observe(item.firstElementChild)
   window.addEventListener('scroll', wake, { passive: true })
+  const byHand = ['wheel', 'touchmove'] as const
+  for (const kind of byHand) window.addEventListener(kind, conductor.release, { passive: true })
   loadScene(1)
   measure()
 
   return {
     ask: wake,
+    aim: conductor.aim,
     stop: () => {
       cancelAnimationFrame(frame)
       frame = -1
       seen.disconnect()
       resized.disconnect()
       window.removeEventListener('scroll', wake)
+      for (const kind of byHand) window.removeEventListener(kind, conductor.release)
     },
   }
 }

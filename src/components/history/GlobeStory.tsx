@@ -7,6 +7,7 @@ import type { Confidence } from '@/lib/types'
 import Bloom from './Bloom'
 import { CONFIDENCE_LABEL } from './confidence'
 import type { Cross, GlobeData } from './globe/data'
+import { landing, SCREENS } from './globe/conductor'
 import type { EventPin } from './globe/run'
 import styles from './GlobeStory.module.scss'
 import { type CrossScene, ERA_START, ERA_YEARS, type EraScene, LIGHTS, REGION, SCENES } from './story'
@@ -48,6 +49,7 @@ export default function GlobeStory({ eras, globe, crosses, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const pointed = useRef<string | null>(null)
   const ask = useRef(() => {})
+  const aim = useRef((_: number) => {})
   const still = useStill()
   const [scene, setScene] = useState(0)
   const [ready, setReady] = useState(false)
@@ -75,6 +77,7 @@ export default function GlobeStory({ eras, globe, crosses, children }: Props) {
       const run = runStory({ root: root.current, stage: stage.current, canvas: canvas.current, scenes, globe, crosses, pins, still, pointed: () => pointed.current, onScene: setScene })
       stop = run.stop
       ask.current = run.ask
+      aim.current = run.aim
       setReady(true)
     })
     return () => {
@@ -88,7 +91,8 @@ export default function GlobeStory({ eras, globe, crosses, children }: Props) {
     if (!story || !window_) return
     const top = story.getBoundingClientRect().top + window.scrollY
     const length = story.offsetHeight - window_.offsetHeight
-    window.scrollTo({ top: index >= SCENES.length ? top + story.offsetHeight : top + (length * index) / (SCENES.length - 1), behavior })
+    if (index < SCENES.length) aim.current(index)
+    window.scrollTo({ top: index >= SCENES.length ? top + story.offsetHeight : top + (length * landing(index)) / SCREENS, behavior })
   }
   const point = (id: string | null) => {
     pointed.current = id
@@ -174,9 +178,9 @@ export default function GlobeStory({ eras, globe, crosses, children }: Props) {
 
   return (
     <>
-      <section ref={root} className={styles.story} data-ready={ready || undefined} style={{ '--turns': SCENES.length - 1 } as CSSProperties} aria-label="The story, era by era">
+      <section ref={root} className={styles.story} data-ready={ready || undefined} style={{ '--screens': SCREENS } as CSSProperties} aria-label="The story, era by era">
         {eras.map(({ id }) => (
-          <span key={id} id={id} className={styles.mark} style={{ '--at': SCENES.findIndex((one) => one.kind === 'era' && one.era === id) } as CSSProperties} />
+          <span key={id} id={id} className={styles.mark} style={{ '--at': landing(SCENES.findIndex((one) => one.kind === 'era' && one.era === id)) } as CSSProperties} />
         ))}
         <div ref={stage} className={styles.stage} style={lightStyle(SCENES[scene]!.light)}>
           <canvas ref={canvas} aria-hidden="true" />

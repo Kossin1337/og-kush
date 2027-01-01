@@ -14,12 +14,10 @@
   }
 }
 
-/* How far the page scrolls from one scene to the next. */
-$turn: 52svh;
-
 .story {
   position: relative;
-  height: calc(100svh + var(--turns) * #{$turn});
+  /* How far each scene scrolls is said in globe/conductor.ts. */
+  height: calc(100svh + var(--screens) * 100svh);
 
   @include plain {
     height: auto;
@@ -29,7 +27,7 @@ $turn: 52svh;
 /* Where a link to an era lands. */
 .mark {
   position: absolute;
-  top: calc(var(--at) * #{$turn});
+  top: calc(var(--at) * 100svh);
 
   @include plain {
     position: static;
@@ -74,12 +72,15 @@ $turn: 52svh;
   > li {
     position: absolute;
     inset: 0;
+    /* The focus ring of this light. */
+    --ring: #{$leaf};
     color: $leaf;
     opacity: 0;
     pointer-events: none;
   }
 
   > li[data-dark] {
+    --ring: #{$glow};
     color: $mist;
   }
 
@@ -446,8 +447,8 @@ $turn: 52svh;
   }
 
   [data-scene] & a:focus-visible {
-    outline: 3px solid $limegreen;
-    outline-offset: 2px;
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
 
   [data-words] & a {
@@ -493,6 +494,11 @@ $turn: 52svh;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* The last name is the largest, also on a phone. */
+.scenes > [data-scene='runtz'] h3 {
+  font-size: clamp(4.5rem, 25vw, 13rem);
 }
 
 /* ---- Where each scene keeps its words on a wide window. The planet's places are in story.ts. ---- */
@@ -557,6 +563,10 @@ $turn: 52svh;
   .scenes > [data-scene='sour-diesel'] > .words {
     left: 58vw;
     width: 38vw;
+  }
+
+  .scenes > [data-scene='runtz'] .words h3 {
+    font-size: clamp(3.5rem, min(10vw, 22svh), 16rem);
   }
 
   .scenes > [data-scene='og-kush'] .words h3 {

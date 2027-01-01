@@ -45,6 +45,8 @@ export default function Years({ years, steps, nameOf, away, onPlay }: Props) {
   const { step, end, running, now, play, pause, go } = years
   /** The map shows everyone. */
   const whole = away || step >= end
+  /** Beside a strain's card there is no room for the word. */
+  const worded = whole && !away
   const places = timeLine(steps)
   const names = now ? now.ids.map(nameOf) : []
   const said = names.length > NAMES ? `${names.slice(0, NAMES - 1).join(', ')} and ${names.length - NAMES + 1} more` : names.join(', ')
@@ -94,11 +96,11 @@ export default function Years({ years, steps, nameOf, away, onPlay }: Props) {
         </div>
       )}
       <div className={styles.bar}>
-        <button type="button" onClick={running && !away ? pause : whole ? onPlay : play} aria-label={running && !away ? 'Pause' : 'Play the years'} data-whole={whole || undefined}>
+        <button type="button" onClick={running && !away ? pause : whole ? onPlay : play} aria-label={running && !away ? 'Pause' : 'Play the years'} data-whole={worded || undefined}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {running && !away ? <path d="M8 5v14M16 5v14" /> : <path d="M8 5l11 7-11 7z" fill="currentcolor" />}
           </svg>
-          {whole && <span>Play the years</span>}
+          {worded && <span>Play the years</span>}
         </button>
         <div className={styles.track} style={{ '--at': at / STRETCHES.length } as CSSProperties}>
           <ol aria-hidden="true">

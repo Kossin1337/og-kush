@@ -180,6 +180,111 @@
   }
 }
 
+/* Everyone who began in one place, to be read and picked. On a small window it opens from the foot of the map. */
+.list {
+  header {
+    padding: 1.25rem 4rem 0.75rem 1.5rem;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+    letter-spacing: -0.03em;
+  }
+
+  ul {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.75rem 0.75rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  li button {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.3rem 0.75rem;
+    border: 0;
+    border-radius: 1.6rem;
+    background: none;
+    color: $leaf;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+
+    > span:first-child:not(:last-child) {
+      flex: none;
+      width: 2.5rem;
+    }
+
+    b {
+      display: block;
+      font-weight: 700;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $mist;
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  @media (width < $bp-lg) {
+    display: none;
+    max-height: 70%;
+
+    &[data-listed] {
+      display: flex;
+    }
+  }
+}
+
+.foot {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1rem;
+  left: 0.75rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+
+  button {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 99rem;
+    background: $trichome;
+    color: $leaf;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: $glow;
+    }
+  }
+
+  button + button {
+    background: $limegreen;
+  }
+
+  @include from($bp-lg) {
+    display: none;
+  }
+}
+
 .scroll {
   flex: 1;
   min-height: 0;

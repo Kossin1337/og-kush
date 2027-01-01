@@ -120,3 +120,16 @@ export function nameTags(tags: NameTag[], plants: Plant[], { frame, walls = [], 
   }
   return placed
 }
+
+/** The next plant in a direction, for arrow keys: near, and rather straight ahead than aside. Null at the edge. */
+export function plantTowards(plants: { id: string; x: number; y: number }[], from: Point, [dx, dy]: readonly [number, number]): string | null {
+  let best: { id: string; cost: number } | null = null
+  for (const { id, x, y } of plants) {
+    const along = (x - from.x) * dx + (y - from.y) * dy
+    const aside = Math.abs((x - from.x) * dy) + Math.abs((y - from.y) * dx)
+    if (along <= 1e-6) continue
+    const cost = along + aside * 2.2
+    if (cost < (best?.cost ?? Infinity)) best = { id, cost }
+  }
+  return best?.id ?? null
+}

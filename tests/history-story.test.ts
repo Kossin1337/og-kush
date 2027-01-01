@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { checkOf } from '@/components/history/check'
+import { createConductor, landing, NAMED, SCREENS } from '@/components/history/globe/conductor'
 import { dwell, labelSpot, meetOf, mixView } from '@/components/history/globe/layout'
 import { ERA_START, ERA_YEARS, REGION, SCENES } from '@/components/history/story'
 import { groupEras, type TimelineEvent } from '@/lib/eras'
@@ -98,6 +99,54 @@ describe('words for strains', () => {
       const [opening, rest] = splitStory(story)
       expect([opening, rest].filter(Boolean).join(' ')).toBe(story.replace(/\s+/g, ' ').trim())
       expect(opening.length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('the conductor', () => {
+  const names = SCENES.flatMap((scene, i) => (scene.kind === 'cross' ? [i] : []))
+  /** Seconds for which the name of each crossing stands still and can be read. Scrolls from top to end, in windows per second. */
+  const play = (speed: (time: number) => number, seconds: number, frame = 1 / 60) => {
+    const conductor = createConductor()
+    const read = new Map<number, number>()
+    let at = 0
+    for (let time = 0; time < seconds; time += frame) {
+      at = Math.min(SCREENS + 0.4, at + speed(time) * frame)
+      const { scene, position, clocks } = conductor.step(at, frame)
+      if (clocks[scene]! >= NAMED && Math.abs(position - scene) < 0.05) read.set(scene, (read.get(scene) ?? 0) + frame)
+      if (at >= SCREENS + 0.4) break
+    }
+    return names.map((i) => Math.round((read.get(i) ?? 0) * 10) / 10)
+  }
+
+  it('gives every child time to have its name read, at any steady pace of reading', () => {
+    for (const speed of [0.1, 0.2, 0.3, 0.45]) for (const seconds of play(() => speed, 200)) expect(seconds, `${speed} windows a second`).toBeGreaterThanOrEqual(1)
+    for (const speed of [0.6, 0.8]) for (const seconds of play(() => speed, 200)) expect(seconds, `${speed} windows a second`).toBeGreaterThanOrEqual(0.5)
+    for (const speed of [1.2, 1.6, 1.9]) for (const seconds of play(() => speed, 200)) expect(seconds, `${speed} windows a second`).toBeGreaterThanOrEqual(0.3)
+    // The same with a wheel that moves in notches, and on a slow device.
+    for (const seconds of play((time) => (time % 0.1 < 1 / 61 ? 8 : 0), 200)) expect(seconds).toBeGreaterThanOrEqual(0.3)
+    for (const seconds of play((time) => (time % 0.3 < 0.1 ? 1.1 : 0), 200, 1 / 20)) expect(seconds).toBeGreaterThanOrEqual(1)
+  })
+
+  it('plays the finale to its end, also for those who hurry', () => {
+    for (const speed of [0.6, 0.8, 1.2]) expect(play(() => speed, 60).at(-1), `${speed} windows a second`).toBeGreaterThanOrEqual(0.6)
+  })
+
+  it('goes straight to a scene that was asked for', () => {
+    const conductor = createConductor()
+    conductor.step(0, 0.016)
+    conductor.aim(9)
+    expect(conductor.step(0.1, 0.016).scene).toBe(9)
+  })
+
+  it('stays on the planet whatever the clock and the page say', () => {
+    const conductor = createConductor()
+    conductor.step(0, 0)
+    for (const [at, passed] of [[SCREENS, -0.03], [SCREENS * 9, 5], [-4, -0.1], [landing(7), 0.2], [0, 0], [SCREENS, 0.2]] as const) {
+      const { position, scene } = conductor.step(at, passed)
+      expect(position).toBeGreaterThanOrEqual(0)
+      expect(position).toBeLessThanOrEqual(SCENES.length - 1)
+      expect(SCENES[scene]).toBeDefined()
     }
   })
 })

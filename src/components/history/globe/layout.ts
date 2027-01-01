@@ -73,6 +73,16 @@ export function viewOf(scene: Scene, size: Size, words: Rect): View {
   return { x: size.width * 0.5, y, radius, lon: tall.lon, lat: clamp(-89, tall.lat + turn, 89) }
 }
 
+/** The last view of a story: the planet steps back from the crossing until all of it can be seen. */
+export function codaOf(scene: Scene, size: Size, words: Rect): View | null {
+  if (scene.kind !== 'cross' || !scene.coda) return null
+  const { lon, lat, wide, tall } = scene.coda
+  if (isWide(size)) return { x: wide.x * size.width, y: (wide.y - wide.r) * size.height + wide.r * unitOf(size), radius: wide.r * unitOf(size), lon, lat }
+  const meet = meetOf(scene, size, words)!
+  const radius = tall * size.width
+  return { x: size.width * 0.5, y: meet.y + meet.size * 0.42 + radius, radius, lon, lat }
+}
+
 export function mixView(a: View, b: View, t: number): View {
   // The short way round.
   const turn = ((((b.lon - a.lon) % 360) + 540) % 360) - 180

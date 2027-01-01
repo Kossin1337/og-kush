@@ -66,6 +66,11 @@
   stroke-width: calc(1.5px * var(--inv));
   stroke-opacity: 0.8;
   stroke-dasharray: 1;
+
+  [data-placed] & {
+    stroke-opacity: 0.35;
+  }
+
   transition: stroke-dashoffset 0.5s $ease;
 
   [data-off] > & {
@@ -183,6 +188,22 @@
     stroke-opacity: 0.6;
   }
 
+  /* The strain the keyboard or the pointer is on: light on a dark edge, so it shows on land, sea and blooms. */
+  circle {
+    fill: none;
+    stroke: $ocean;
+    stroke-width: 9px;
+  }
+
+  rect {
+    fill: $ocean;
+  }
+
+  circle + circle {
+    stroke: $trichome;
+    stroke-width: 4px;
+  }
+
   &[data-titled] text:first-of-type {
     fill: $glow;
   }
@@ -194,6 +215,22 @@
   [data-live] &[data-pointed] {
     animation: none;
   }
+}
+
+/* Inside a place the lines are quiet: the names are what it is open for. */
+.routes {
+  [data-placed] > * > & {
+    opacity: 0.3;
+  }
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* A crowd of strains with one name. It opens when it is pressed. */
@@ -218,6 +255,36 @@
 
   &:hover {
     background: $glow;
+  }
+
+  /* Not a place on this part of the map, but the way to one. It is part of the window's edge. */
+  &[data-side] {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0 0.6rem 0 1rem;
+    border-radius: 99rem 0 0 99rem;
+    background: $limegreen;
+    transform: none;
+
+    svg {
+      width: 1.5rem;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover {
+      background: $glow;
+    }
+  }
+
+  &[data-side='left'] {
+    flex-direction: row-reverse;
+    padding: 0 1rem 0 0.6rem;
+    border-radius: 0 99rem 99rem 0;
   }
 }
 

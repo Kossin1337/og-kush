@@ -67,6 +67,8 @@ export interface CrossScene extends Base {
   text: string
   /** Where the parents meet and the child opens, and how large, in parts of the window's width, height and height. */
   meet: { x: number; y: number; size: number }
+  /** Where the planet steps back to after the last crossing. `tall` is its radius on a phone, in parts of the width. */
+  coda?: { lon: number; lat: number; wide: Frame; tall: number }
 }
 
 export interface OpeningScene extends Base {
@@ -236,7 +238,8 @@ export const SCENES: Scene[] = [
     lat: -24,
     wide: { x: 0.5, y: 2.03, r: 1.42 },
     tall: { words: 'above', r: 1.4, lon: -118, lat: 35 },
-    meet: { x: 0.5, y: 0.31, size: 0.52 },
+    meet: { x: 0.5, y: 0.36, size: 0.6 },
+    coda: { lon: -100, lat: -4, wide: { x: 0.5, y: 1.2, r: 0.62 }, tall: 0.62 },
   },
 ]
 

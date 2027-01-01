@@ -12,6 +12,7 @@ import Checked from './Checked'
 import { CONFIDENCE_LABEL } from './confidence'
 import HistoryNav from './HistoryNav'
 import Meaning from './Meaning'
+import { placesOf, type Place } from './places'
 import type { SlimLineage, StrainDetail } from './slim'
 import Sources from './Sources'
 import styles from './StrainMap.module.scss'
@@ -41,6 +42,12 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   /** The map shows the years until a strain is opened. */
   const inYears = !named || leftAt === selectedId
   const [finding, setFinding] = useState(false)
+  const places = useMemo(() => placesOf(points, lineage.nodes), [points, lineage])
+  /** A place where many strains began, opened so that each of them can be told apart. */
+  const [place, setPlace] = useState<Place | null>(null)
+  /** On a small window the list of the place opens from a button. */
+  const [listed, setListed] = useState(false)
+  const [marked, setMarked] = useState<string | null>(null)
   const { steps, allowed, offMap } = useMemo(() => {
     const located = new Set(points.map(({ id }) => id))
     return {
@@ -53,6 +60,7 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   const years = useYears(steps)
 
   const play = () => {
+    setPlace(null)
     setLeftAt(selectedId)
     if (still) years.go()
     else years.restart()
@@ -65,11 +73,21 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
   const choose = (id: string) => {
     setLeftAt(null)
     setFinding(false)
+    setMarked(null)
+    if (!place?.ids.includes(id)) setPlace(null)
     years.pause()
     if (!named || id !== selectedId) select(id)
   }
   /** Moving the time line also leads out of a strain. */
-  const line = { ...years, go: (to?: number) => (setLeftAt(selectedId), years.go(to)) }
+  const line = { ...years, go: (to?: number) => (setLeftAt(selectedId), setPlace(null), years.go(to)) }
+  const openPlace = (next: Place | null) => {
+    setLeftAt(selectedId)
+    setPlace(next)
+    setListed(false)
+    setMarked(null)
+    years.go()
+  }
+  const inPlace = inYears ? place : null
 
   const selected = lineage.nodes.find(({ id }) => id === selectedId)
   if (!selected) return null
@@ -78,17 +96,15 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
 
   return (
     <>
-      <div className={styles.atlas} data-night="">
-        <div className={styles.map}>
-          <AtlasMap
-            lineage={lineage}
-            points={points}
-            selectedId={selectedId}
-            onSelect={choose}
-            allowed={allowed}
-            years={inYears ? { steps, step: years.step, live: years.live } : null}
-          />
-        </div>
+      <div
+        className={styles.atlas}
+        data-night=""
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || event.defaultPrevented) return
+          if (!inYears) close()
+          else if (place) openPlace(null)
+        }}
+      >
         <div className={styles.top} data-finding={finding || undefined}>
           <HistoryNav current="/history/map" strain={selectedId} />
           {children}
@@ -101,7 +117,21 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
             <StrainPicker label="Find a strain" quiet page="map" nodes={lineage.nodes} value={inYears ? null : selectedId} onChange={choose} />
           </div>
         </div>
-        <Years years={line} steps={steps} nameOf={(id) => shortName(lineage.nodes.find((node) => node.id === id)!.name)} away={!inYears} onPlay={play} />
+        <div className={styles.map}>
+          <AtlasMap
+            lineage={lineage}
+            points={points}
+            selectedId={selectedId}
+            onSelect={choose}
+            allowed={allowed}
+            years={inYears ? { steps, step: years.step, live: years.live } : null}
+            places={places}
+            place={place}
+            onPlace={openPlace}
+            onWorld={() => place && openPlace(null)}
+            marked={marked}
+          />
+        </div>
         {!inYears && (
           <article className={styles.card} style={{ '--lead': terpeneColor(selected.lead ?? '') } as CSSProperties}>
             <button type="button" className={styles.close} onClick={close} aria-label="Close">
@@ -161,6 +191,45 @@ export default function StrainMap({ lineage, firstDetail, points, children }: Pr
             </p>
           </article>
         )}
+        {inPlace && (
+          <>
+            <div className={styles.foot}>
+              <button type="button" aria-expanded={listed} onClick={() => setListed(!listed)}>
+                List of {inPlace.ids.length} strains
+              </button>
+              <button type="button" onClick={() => openPlace(null)}>
+                Whole world
+              </button>
+            </div>
+            <section className={`${styles.card} ${styles.list}`} aria-labelledby="place-title" data-listed={listed || undefined}>
+              <button type="button" className={styles.close} onClick={() => (listed ? setListed(false) : openPlace(null))} aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+              <header>
+                <h2 id="place-title">{inPlace.name}</h2>
+                <p>{inPlace.ids.length} strains</p>
+              </header>
+              <ul>
+                {lineage.nodes
+                  .filter(({ id }) => inPlace.ids.includes(id))
+                  .sort((a, b) => shortName(a.name).localeCompare(shortName(b.name), 'en'))
+                  .map((node) => (
+                    <li key={node.id}>
+                      <button type="button" onClick={() => choose(node.id)} onPointerEnter={() => setMarked(node.id)} onPointerLeave={() => setMarked(null)} onFocus={() => setMarked(node.id)} onBlur={() => setMarked(null)}>
+                        <Bloom strain={node} width={64} />
+                        <span>
+                          <b>{shortName(node.name)}</b> {[node.place?.replace(/\s*\([^)]*\)/g, '').split(',')[0], node.era].filter(Boolean).join(', ')}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          </>
+        )}
+        <Years years={line} steps={steps} nameOf={(id) => shortName(lineage.nodes.find((node) => node.id === id)!.name)} away={!inYears || place !== null} onPlay={play} />
       </div>
 
       <section className={styles.below} aria-labelledby="reading-title">
