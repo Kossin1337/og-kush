@@ -154,13 +154,17 @@ export const BIRTH: { paperId: string; rows: { range: number; name: string; stud
   ],
 }
 
-/* ---------- Epilepsy: the days of a month, then how many fewer in each trial ---------- */
+/* ---------- Epilepsy: the seizures of a month, then how many fewer in each trial ---------- */
 
 export const SEIZURES = {
   paperId: 'devinsky-2017-dravet',
   groups: [
     { name: 'With CBD', before: 12.4, during: 5.9 },
     { name: 'With placebo', before: 14.9, during: 14.1 },
+  ],
+  sure: [
+    'Allowing for other differences, seizures fell 22.8 percentage points more with CBD. It could be anything from 5.4 to 41.1.',
+    'In 43% of people on CBD they fell by half or more, against 27% on placebo. That gap may be chance.',
   ],
 }
 /** Percent fewer seizures than before the trial. Two figures with CBD are two doses, the lower one first. */

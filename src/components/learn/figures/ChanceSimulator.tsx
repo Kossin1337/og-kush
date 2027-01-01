@@ -51,7 +51,7 @@ export default function ChanceSimulator({ studies }: { studies: RealStudy[] }) {
         </div>
         <label htmlFor={slider} className={styles.slider}>
           <span>
-            <output htmlFor={slider}>{people}</output> people in each group, <b>{misled} of 40</b> misled
+            <output htmlFor={slider}>{people}</output> people in each group, a clear-looking gap in <b>{misled} of 40</b>
           </span>
           <input
             id={slider}
@@ -68,23 +68,27 @@ export default function ChanceSimulator({ studies }: { studies: RealStudy[] }) {
           <h3>Picture a substance that does nothing</h3>
           <p>
             We simulate 40 trials of it. Each dot is one trial that compares two groups, so any gap between the groups is
-            pure chance. Square dots show a gap of half a standard deviation or more.
+            pure chance. Square dots show a gap that looks clear: half a standard deviation or more. The usual test for a result
+            is stricter. It lets about one useless trial in twenty through, whatever the size.
+          </p>
+          <p>
+            The three trials named below are here for their size only. In each of them, people were compared with
+            themselves. That leaves less to chance than the two separate groups we simulate.
           </p>
         </li>
         {studies.map((study) => (
           <li key={study.people} id={stepId(study.people)} data-step data-now={at === stepId(study.people) || undefined}>
             <h3>{study.people} people in each group</h3>
             <p>
-              That is the size of {study.label}. {misledAt(study.people)} of the 40 useless trials look as if they had found
-              something.
+              That is as many as got the treatment in {study.label}. {misledAt(study.people)} of the 40 useless trials show a
+              clear-looking gap.
             </p>
           </li>
         ))}
         <li data-step id="chance-end" data-now={at === 'chance-end' || undefined}>
           <h3>Try your own</h3>
           <p>
-            Move the slider. These are simulated numbers, not study data. Real trials can be set up in smarter ways, for
-            example by letting each person try every treatment. The trials named here are markers for size only.
+            Move the slider. These are simulated numbers, not study data.
           </p>
         </li>
       </ol>

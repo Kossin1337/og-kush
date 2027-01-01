@@ -16,7 +16,7 @@ import SubjectMark from '@/components/research/SubjectMark'
 import Asked from '@/components/search/Asked'
 import { EVIDENCE_LABEL } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { isFaint, type PaperResult, RESULT_LABEL, RESULT_VERB, verdictLabel, verdictOn } from '@/lib/paperResult'
+import { isFaint, nobodyCompared, type PaperResult, RESULT_LABEL, RESULT_VERB, verdictLabel, verdictOn } from '@/lib/paperResult'
 import { wholeSentences } from '@/lib/paperSentence'
 import { isCited, type Line, TOOK_PART, topicHref, TOPIC_PAGES, topicPage, type TopicStudy } from '@/lib/topicPages'
 import styles from './page.module.scss'
@@ -51,8 +51,8 @@ const DRAWABLE = 50_000
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const word = (count: number) => NUMBERS[count] ?? String(count)
 
-/** Everything a page shows about one paper. */
-function readStudy({ id, text }: TopicStudy, topic: string) {
+/** Everything a page shows about one paper. `single`: one sheet each, so that no finding looks larger for lack of a number. */
+function readStudy({ id, text }: TopicStudy, topic: string, single = false) {
   const paper = getPaper(id)
   const entry = toLibraryEntry(paper)
   const verdict = verdictOn(entry, topic)
@@ -70,10 +70,10 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
     text,
     verdict,
     result: verdict.result,
-    faint: isFaint(verdict),
+    faint: isFaint(verdict) || nobodyCompared(paper),
     side: sideOf(entry.substance),
     substance: entry.substance,
-    count: crowded ? 1 : (people ?? pooled ?? (unknown ? 1 : took!.count)),
+    count: crowded || single ? 1 : (people ?? pooled ?? (unknown ? 1 : took!.count)),
     sheets: people === undefined || crowded,
     known: people !== undefined || Boolean(pooled) || !unknown,
     size:
@@ -90,7 +90,7 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
               : size!,
     erratum: paper.unreadErratum,
     interests: paper.interests,
-    note: [
+    note: (single ? [took && `The whole paper covers ${size}.`] : [
       crowded && 'We draw one sheet, because one seed for each of them would make the other studies too small to see.',
       unknown &&
         verdict.about &&
@@ -108,7 +108,7 @@ function readStudy({ id, text }: TopicStudy, topic: string) {
         'Each sheet is a whole study, because our entry does not give the number of people.',
       entry.result !== verdict.result &&
         `The paper asked other questions too. Across all of them we file it under “${RESULT_LABEL[entry.result]}”.`,
-    ].filter((line) => typeof line === 'string'),
+    ]).filter((line) => typeof line === 'string'),
     cite: shortCite(paper),
     type: EVIDENCE_LABEL[paper.evidenceLevel],
     review,
@@ -229,7 +229,10 @@ export default async function TopicRoute({ params }: Props) {
   const page = topicPage((await params).topic)
   if (!page) notFound()
 
-  const read = page.people.map((study) => readStudy(study, page.slug))
+  const first = page.people.map((study) => readStudy(study, page.slug))
+  // Nobody can be counted here, so every paper gets the same sheet.
+  const single = first.every(({ sheets }) => sheets)
+  const read = single ? page.people.map((study) => readStudy(study, page.slug, true)) : first
   // Where harm comes first, the gravest does too, in the order we wrote them down. Elsewhere the largest study leads.
   const people = page.harmsFirst ? read : inOrder(read)
   const lab = page.lab.map((study) => readStudy(study, page.slug))
@@ -344,7 +347,7 @@ export default async function TopicRoute({ params }: Props) {
                 path={page.slug}
                 full={
                   <>
-                    <h2>{counted.length > 0 ? 'Every seed is one person' : 'Every sheet is one study'}</h2>
+                    <h2>{counted.length > 0 ? 'Every seed is one person' : 'Every sheet is one paper'}</h2>
                     <p>
                       Our library holds {people.length === 1 ? 'one paper' : `${word(people.length)} papers`} in people on this
                       question.
@@ -353,8 +356,8 @@ export default async function TopicRoute({ params }: Props) {
                         (pooled
                           ? ' A sheet is a whole study, where we cannot draw the people behind a result.'
                           : ' A sheet is a whole paper, where we cannot draw the people behind a result.')}
-                      {counted.length === 0 && ' Our entries do not say how many people took part.'}
-                      {faint && ' Faint means that the authors themselves have little certainty in the result.'}
+                      {counted.length === 0 && ' We could not find out how many people stand behind these results, so all sheets have the same size.'}
+                      {faint && ' Faint means little certainty: the authors say so, or nobody was compared with these people.'}
                     </p>
                   </>
                 }
@@ -362,8 +365,8 @@ export default async function TopicRoute({ params }: Props) {
                   <>
                     <h2>{upper(plural(people.length, 'paper', 'papers'))} in people</h2>
                     <p>
-                      {counted.length > 0 ? 'A seed is a person, a sheet a whole study.' : 'A sheet is a whole study.'} Size is
-                      not proof.
+                      {counted.length > 0 ? 'A seed is a person, a sheet a whole study.' : 'A sheet is a whole paper.'}{' '}
+                      {counted.length > 0 && 'Size is not proof.'}
                       {faint && ' Faint means little certainty.'}
                     </p>
                   </>
@@ -392,10 +395,12 @@ export default async function TopicRoute({ params }: Props) {
               <FirstTime
                 path={page.slug}
                 full={
-                  <p>
-                    Size is not proof. A large survey can mislead, and a small careful trial can be right.
-                    {reviews > 1 && ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
-                  </p>
+                  single ? null : (
+                    <p>
+                      Size is not proof. A large survey can mislead, and a small careful trial can be right.
+                      {reviews > 1 && ' Reviews can count the same studies twice, so the people here do not add up to one number.'}
+                    </p>
+                  )
                 }
                 short={null}
               />

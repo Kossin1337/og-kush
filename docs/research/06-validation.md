@@ -354,5 +354,3 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Lo 2025, pregnancy | Ranges not stored | Four ranges stored and drawn first and largest |
 | Nidey 2026, breastfeeding | The largest shape on the page | Last, and begins with what it does not show |
 | CBD and clobazam | Three bars that looked equally sure | Each bar names its study. The one from 13 children is paler and shows its range, 1.9 to 7.1 times. Morrison 2019 gives no range |
-
-**Left out:** Ben-Menachem 2020 (32350749), a trial of CBD with stiripentol or valproate in patients. It is not on any page yet.

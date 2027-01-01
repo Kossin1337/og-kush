@@ -137,6 +137,12 @@ export function verdictOn(
 /** Low certainty must look faint wherever a result is drawn. */
 export const isFaint = ({ certainty }: { certainty?: Certainty }): boolean => certainty === 'low' || certainty === 'very-low'
 
+/** A survey is no trial without a control group, but nobody was compared in this one either. */
+const SURVEYS = ['baron-2018-headache-strains']
+/** However many took part: without anybody to compare them with, it must not look solid. */
+export const nobodyCompared = ({ id, evidenceLevel }: { id: string; evidenceLevel: string }): boolean =>
+  evidenceLevel === 'uncontrolled' || evidenceLevel === 'case-report' || SURVEYS.includes(id)
+
 export const CERTAINTY_LABEL: Record<Certainty, string> = {
   high: 'high certainty',
   moderate: 'moderate certainty',

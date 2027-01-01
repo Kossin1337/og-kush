@@ -757,17 +757,28 @@
   }
 }
 
-.days {
+.seizures {
   display: block;
   width: 100%;
 
-  rect {
-    fill: #{rgba($trichome, 0.12)};
+  circle {
+    fill: #{rgba($trichome, 0.16)};
   }
 
   path {
     fill: var(--dot);
   }
+}
+
+.exhibit .sure {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 42em;
+  margin: clamp(2.25rem, 4vw, 3.5rem) 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.45;
 }
 
 .fewer {

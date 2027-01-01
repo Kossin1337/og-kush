@@ -542,6 +542,14 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['thiele-2018-lennox-gastaut'],
       },
       {
+        text: 'CBD often made people sleepy. In tuberous sclerosis that was 13% and 26% at two doses, against 9% with placebo.',
+        cites: ['thiele-2021-tuberous-sclerosis'],
+      },
+      {
+        text: 'A review of pooled trials also found more pneumonia with CBD, at moderate certainty.',
+        cites: ['solmi-2023-umbrella'],
+      },
+      {
         text: 'In tuberous sclerosis, 31% and 56% had diarrhoea at two doses of CBD, against 25% with placebo. Liver values rose in 18.9% on CBD and in nobody on placebo.',
         cites: ['thiele-2021-tuberous-sclerosis'],
       },

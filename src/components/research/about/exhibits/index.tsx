@@ -214,9 +214,9 @@ function Births() {
   const scale: Scale = [0.92, 2.3]
   return (
     <figure className={`${styles.exhibit} ${styles.births}`}>
-      <Head title="Higher odds, four times over">
+      <Head title="Higher odds of four problems">
         The odds after cannabis use in pregnancy, compared with pregnancies without it. Tobacco was allowed for. These are links,
-        not proven causes.
+        not proven causes. The abstract does not say how common each problem is, so we cannot say how many more births that means.
       </Head>
       <Key faint="Low certainty, the authors say" />
       <div className={styles.ticks} aria-hidden="true">
@@ -353,22 +353,16 @@ function Versus() {
   )
 }
 
-/** Four weeks. A filled day had a seizure, and the last one is filled by its fraction. */
-function Days({ count }: { count: number }) {
-  const whole = Math.ceil(count)
-  const marks = new Map(
-    Array.from({ length: whole }, (_, index) => [Math.floor(((index + 0.5) * 28) / whole), Math.min(1, count - index)]),
-  )
+/** One disc per seizure, in rows of five. The last one is filled by its fraction. */
+function Seizures({ count }: { count: number }) {
   return (
-    <svg className={styles.days} viewBox="0 0 70 40" aria-hidden="true">
-      {Array.from({ length: 28 }, (_, day) => {
-        const part = marks.get(day) ?? 0
-        const [x, y] = [(day % 7) * 10 + 0.6, Math.floor(day / 7) * 10 + 0.6]
+    <svg className={styles.seizures} viewBox="0 0 50 30" aria-hidden="true">
+      {Array.from({ length: Math.ceil(count) }, (_, index) => {
+        const [x, y, part] = [(index % 5) * 10 + 5, Math.floor(index / 5) * 10 + 5, Math.min(1, count - index)]
         return (
-          <g key={day}>
-            <rect x={x} y={y} width="8.8" height="8.8" rx="2.2" />
-            {part === 1 && <path d={`M${x + 4.4} ${y + 1.2}a3.2 3.2 0 1 0 .01 0`} />}
-            {part > 0 && part < 1 && <path d={`M${x + 1.2} ${y + 4.4}a3.2 3.2 0 0 0 6.4 0z`} />}
+          <g key={index}>
+            <circle cx={x} cy={y} r="4.1" />
+            <path d={slice(Math.min(part, 0.9999))} transform={`translate(${x} ${y}) scale(0.082)`} />
           </g>
         )
       })}
@@ -376,13 +370,12 @@ function Days({ count }: { count: number }) {
   )
 }
 
-/** A month before and a month during one trial, day by day, then the drop in every other trial. */
-function Calendars() {
+/** A month before and a month during one trial, then the drop in every other trial. */
+function Months() {
   return (
     <figure className={`${styles.exhibit} ${styles.calendars}`}>
-      <Head title="Days with a seizure">
-        A month of four weeks. Each dot is one convulsive seizure, at the median: half of the children and young adults had more,
-        half had fewer. We know how many there were but not on which days, so we spread them evenly.
+      <Head title="Seizures in a month">
+        Each dot is one convulsive seizure, at the median: half of the children and young adults had more, half had fewer.
       </Head>
       <div className={styles.months}>
         {SEIZURES.groups.map(({ name, before, during }, index) => (
@@ -393,7 +386,7 @@ function Calendars() {
               ['during it', during],
             ].map(([when, count]) => (
               <div key={when}>
-                <Days count={Number(count)} />
+                <Seizures count={Number(count)} />
                 <p>
                   <b>{count}</b> a month {when}
                 </p>
@@ -402,6 +395,11 @@ function Calendars() {
           </section>
         ))}
       </div>
+      <ul className={styles.sure}>
+        {SEIZURES.sure.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
       <From ids={[SEIZURES.paperId]} />
       <div className={styles.fewer}>
         <h3>How far seizures fell in the other trials</h3>
@@ -599,7 +597,7 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   sleep: { Drawing: Night, place: 'below' },
   heart: { Drawing: Ranges, place: 'below' },
   nausea: { Drawing: Versus, place: 'below' },
-  epilepsy: { Drawing: Calendars, place: 'below' },
+  epilepsy: { Drawing: Months, place: 'below' },
   pregnancy: { Drawing: Births, place: 'below' },
   psychosis: { Drawing: Pillars, place: 'beside' },
   dependence: { Drawing: Shares, place: 'below' },

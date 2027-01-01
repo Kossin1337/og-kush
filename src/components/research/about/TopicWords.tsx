@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import { papers } from '@/lib/data'
 import { toLibraryEntry } from '@/lib/paperFilters'
-import { isFaint, verdictOn } from '@/lib/paperResult'
+import { isFaint, nobodyCompared, verdictOn } from '@/lib/paperResult'
 import { type TopicPage, topicHref } from '@/lib/topicPages'
 import { bloomRadius, seedAt } from '../bloom'
 import { FAINT_SHAPE, RESULT_SHAPE } from '../ResultMark'
 import styles from './TopicWords.module.scss'
 import { inOrder, sideOf } from './world'
 
-const entries = new Map(papers.map((paper) => [paper.id, toLibraryEntry(paper)]))
+const entries = new Map(papers.map((paper) => [paper.id, { ...toLibraryEntry(paper), alone: nobodyCompared(paper) }]))
 
 /** The verdicts on a topic as a small flower head, one seed per paper on people. Violet: no cannabis in it. */
 function Head({ topic }: { topic: TopicPage }) {
@@ -17,7 +17,7 @@ function Head({ topic }: { topic: TopicPage }) {
       const entry = entries.get(id)
       if (!entry) return []
       const verdict = verdictOn(entry, topic.slug)
-      return { id, result: verdict.result, faint: isFaint(verdict), side: sideOf(entry.substance), count: 0, sheets: false }
+      return { id, result: verdict.result, faint: isFaint(verdict) || entry.alone, side: sideOf(entry.substance), count: 0, sheets: false }
     }),
   )
   const size = Math.max(bloomRadius(seeds.length), 1.4)

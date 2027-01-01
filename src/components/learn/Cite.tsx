@@ -24,6 +24,7 @@ export default function Cite({ ids }: { ids: readonly string[] }) {
           <Link key={id} href={`/research/${id}`} title={paper.title}>
             <SubjectMark subject={subject} size={14} />
             {shortCite(paper)}
+            {paper.verification === 'search-snippet' && ' (excerpts only)'}
             <span className={styles.hidden}>, {SUBJECT_LABEL[subject].toLowerCase()}</span>
           </Link>
         )
