@@ -1,6 +1,8 @@
-import { strains, terpenes } from '@/lib/data'
-import { buildGalaxy } from '@/lib/galaxy'
-import { WORD_BOXES } from './words'
+import type { Galaxy } from '@/lib/galaxy'
+import layout from './layout.json'
 
-/** Server only: worked out once per build, so browsers receive finished places and not the research files. */
-export const galaxy = buildGalaxy(strains, terpenes, WORD_BOXES)
+/**
+ * Where every strain and every name stands. Working it out takes about two seconds, so it is done beforehand and kept in
+ * layout.json. After a change in the data or in `buildGalaxy`, `yarn test -u` writes it again.
+ */
+export const galaxy = layout as unknown as Galaxy

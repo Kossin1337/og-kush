@@ -19,7 +19,8 @@ export default function Keep({ jar, shares, query, picture, nameOf }: KeepProps)
   const canvas = useRef<HTMLCanvasElement>(null)
   const close = useInView(canvas, '400px')
   const [said, setSaid] = useState<{ query: string; text: string } | null>(null)
-  const name = jar.name.trim() || 'Your jar'
+  // It is posted by the person whose jar it is.
+  const name = jar.name.trim() || 'My jar'
   const empty = shares.length === 0
 
   useEffect(() => {

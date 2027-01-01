@@ -35,6 +35,8 @@ const GAP = 0.6
 /** So many names are written large. The others belong to one or two strains. */
 const LARGE = 4
 const WIDEST_WORD = 13
+/** Air between a name and the blooms around it. */
+const CLEAR = 0.14
 /** Names may stand this far outside the field of blooms. */
 const ROOM = { x: 7, y: 4 }
 
@@ -254,48 +256,66 @@ function placeWords(regions: { count: number; box: WordBox }[], discs: Disc[], n
   const edge = (pick: (disc: Disc) => number) => Math.max(...discs.map((disc) => Math.abs(pick(disc)) + disc.radius))
   const [right, top] = [edge(({ x }) => x), edge(({ y }) => y)]
   regions.forEach(({ count, box }, region) => {
-    const size =
-      region < LARGE ? Math.min(1.7 + 0.36 * Math.sqrt(count), WIDEST_WORD / box.width) * (narrow ? 0.8 : 1) : 1.25
-    const [width, height] = [box.width * size, box.height * size]
+    const large = Math.min(1.7 + 0.36 * Math.sqrt(count), WIDEST_WORD / box.width) * (narrow ? 0.8 : 1)
+    // A small name may be a little smaller where that lets it stand right at its bloom.
+    const sizes = region < LARGE ? [large] : narrow ? [1.25, 1.15] : [1.25, 1.1, 1, 0.9]
     const own = discs.filter((disc) => disc.region === region)
-    let best = { x: 0, y: 0, cost: Infinity }
-    for (let x = -right - ROOM.x; x <= right + ROOM.x; x += 0.5) {
-      for (let y = -top - ROOM.y; y <= top + ROOM.y; y += 0.5) {
-        // Room is dear at the sides of an upright screen, and above and below on a wide one.
-        const outside =
-          Math.max(0, Math.abs(x) + width / 2 - right) * (narrow ? 5 : 0.8) +
-          Math.max(0, Math.abs(y) + height / 2 - top) * (narrow ? 0.5 : 1.8)
-        const overWords = placed.some(
-          (other) =>
-            Math.abs(other.x - x) < (other.width + width) / 2 + 0.8 &&
-            Math.abs(other.y - y) < (other.height + height) / 2 + 0.5,
-        )
-        let covered = 0
-        for (const disc of discs) {
-          const reach = disc.radius + 0.25
-          const dx = Math.min(disc.x + reach, x + width / 2) - Math.max(disc.x - reach, x - width / 2)
-          const dy = Math.min(disc.y + reach, y + height / 2) - Math.max(disc.y - reach, y - height / 2)
-          if (dx > 0 && dy > 0) covered += dx * dy
+    // Small names stand close to their blooms, where the gaps are narrow. Large ones look everywhere, in larger steps.
+    const step = region < LARGE ? 0.5 : 0.125
+    const span = (pick: (disc: Disc) => number, end: number) =>
+      region < LARGE
+        ? [-end, end]
+        : [Math.max(-end, Math.min(...own.map(pick)) - 7), Math.min(end, Math.max(...own.map(pick)) + 7)]
+    const [[fromX, toX], [fromY, toY]] = [span(({ x }) => x, right + ROOM.x), span(({ y }) => y, top + ROOM.y)] as [
+      [number, number],
+      [number, number],
+    ]
+    let best = { x: 0, y: 0, size: sizes[0]!, cost: Infinity }
+    for (const size of sizes) {
+      const [width, height] = [box.width * size, box.height * size]
+      for (let x = fromX; x <= toX; x += step) {
+        for (let y = fromY; y <= toY; y += step) {
+          // Room is dear at the sides of an upright screen, and above and below on a wide one.
+          const outside =
+            Math.max(0, Math.abs(x) + width / 2 - right) * (narrow ? 5 : 0.8) +
+            Math.max(0, Math.abs(y) + height / 2 - top) * (narrow ? 0.5 : 1.8)
+          const overWords = placed.some(
+            (other) =>
+              Math.abs(other.x - x) < (other.width + width) / 2 + 0.8 &&
+              Math.abs(other.y - y) < (other.height + height) / 2 + 0.5,
+          )
+          // Measured from the edge of the name, so long names do not count as far away.
+          const gap = (disc: Disc) =>
+            Math.hypot(Math.max(0, Math.abs(disc.x - x) - width / 2), Math.max(0, Math.abs(disc.y - y) - height / 2)) -
+            disc.radius
+          const away = own.map(gap)
+          const nearest = Math.min(...away)
+          const least =
+            Math.max(0, nearest) * 2.5 +
+            away.reduce((sum, value) => sum + value, 0) / own.length +
+            outside +
+            (sizes[0]! - size) * 9 +
+            (overWords ? 200 : 0)
+          // Most places are too far away, whatever stands there.
+          if (least >= best.cost) continue
+          const gaps = discs.map(gap)
+          // A bloom is round, so a name may come close to its corner, but never under it.
+          const covered = gaps.reduce((sum, value) => sum + (value < 0.02 ? 100 : Math.max(0, CLEAR - value) * 40), 0)
+          // A name next to the blooms of another group would name the wrong ones.
+          const strange = gaps.filter((value, at) => discs[at]!.region !== region && value < nearest).length
+          const cost = least + covered + Math.min(strange, 4) * 2
+          if (cost < best.cost) best = { x, y, size, cost }
         }
-        // Measured from the edge of the name, so long names do not count as far away.
-        const gap = (disc: Disc) =>
-          Math.hypot(Math.max(0, Math.abs(disc.x - x) - width / 2), Math.max(0, Math.abs(disc.y - y) - height / 2)) -
-          disc.radius
-        const away = own.map(gap)
-        const nearest = Math.min(...away)
-        // A name next to the blooms of another group would name the wrong ones.
-        const strange = discs.filter((disc) => disc.region !== region && gap(disc) < nearest).length
-        const cost =
-          covered * (narrow ? 20 : 5) +
-          Math.max(0, nearest) * 2.5 +
-          Math.min(strange, 4) * 2 +
-          away.reduce((sum, value) => sum + value, 0) / own.length +
-          outside +
-          (overWords ? 200 : 0)
-        if (cost < best.cost) best = { x, y, cost }
       }
     }
-    placed.push({ x: round(best.x), y: round(best.y), size: round(size), width: round(width), height: round(height) })
+    const { x, y, size } = best
+    placed.push({
+      x: round(x),
+      y: round(y),
+      size: round(size),
+      width: round(box.width * size),
+      height: round(box.height * size),
+    })
   })
   return placed
 }

@@ -3,15 +3,16 @@
 import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { percentText } from '@/lib/strainTerpenes'
 import { fitName } from '../strains/nameSize'
-import { fitBloom, ROOT, TILT } from '../strains/petals/fit'
 import { useInView, useReducedMotion } from '../three/hooks'
 import { describeTerpenes } from '../three/terpeneMapping'
 import { type BloomStage, createBloomStage } from './bloomStage'
 import { drawnBloomSrc } from './drawnBloom'
 import { GLASS, GLASS_BODY, GLASS_MIDDLE, GLASS_ROOM, glassBehind, glassInFront, glassSrc } from './glass'
 import type { Unit } from './jar'
+import { labelsAt } from './labelsAt'
 import { withUnit } from './numbers'
 import { jarCells, type Part, partField, UNLISTED, UNLISTED_NAME } from './profile'
+import { STACK_LINE, stackHeight, stackName } from './stackName'
 import styles from './Bloom.module.scss'
 
 interface BloomProps {
@@ -32,16 +33,6 @@ interface BloomProps {
   onStage: (stage: BloomStage | null) => void
 }
 
-interface Handle {
-  id: string
-  share: number
-  side: -1 | 1
-  x: number
-  y: number
-}
-
-/** Room between the middles of two labels. */
-const GAP = 50
 const NARROW = 620
 const [BEHIND, IN_FRONT] = [glassSrc(glassBehind()), glassSrc(glassInFront())]
 
@@ -49,9 +40,10 @@ const [BEHIND, IN_FRONT] = [glassSrc(glassBehind()), glassSrc(glassInFront())]
 export default function Bloom(props: BloomProps) {
   const { name, shares, nameOf, unit, amountOf, reach, focus, onFocus, onPull, ripple, onStage } = props
   const box = useRef<HTMLDivElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<BloomStage | null>(null)
-  const [size, setSize] = useState({ width: 0, height: 0 })
+  const [size, setSize] = useState({ width: 0, height: 0, gutter: 0 })
   const [plain, setPlain] = useState(false)
   const [pull, setPull] = useState<{ id: string; x: number; y: number } | null>(null)
   const held = useRef<{
@@ -70,48 +62,54 @@ export default function Bloom(props: BloomProps) {
   const cells = useMemo(() => jarCells(JSON.parse(key) as Part[]), [key])
 
   // ---- Where the jar stands in its box, and the bloom in the jar
-  const { width, height } = size
+  const { width, height, gutter } = size
   const narrow = width < NARROW
   const shape = GLASS.height / GLASS.width
-  const wide = narrow ? Math.min(width * 0.7, (height - 146) / shape) : Math.min(width * 0.64, (height * 0.76) / shape)
+  const title = name || 'Your jar'
+  const fitted = fitName(title)
+  // The lid is not clear, so the name never reaches it. On wide screens it stands next to the jar, on as many lines as
+  // make it largest. Where that is too small, and on phones, it stands above, and a long one takes a little of the jar.
+  const next = (share: number) => Math.min(width * 0.64, (height * share) / shape)
+  const beside = stackName(title, {
+    width: width * 0.63 - next(0.76) * 0.44 - gutter,
+    // It ends above the first label of the bloom.
+    height: height * 0.94 - next(0.76) * shape * 0.67 - 99,
+    lines: 4,
+    size: 240,
+  })
+  const above = (() => {
+    const full = { width: width - 2 * gutter, height: Infinity }
+    const single = stackName(title, { ...full, lines: 1, size: narrow ? 52 : 72 })
+    return single.size >= 40 ? single : stackName(title, { ...full, lines: 2, size: narrow ? 42 : 60 })
+  })()
+  const over = narrow || beside.size < 44
+  const set = over ? above : beside
+  const head = over ? (narrow ? 76 : 99) + stackHeight(set.lines.length, set.size) + (narrow ? 6 : 14) : 0
+  const foot = narrow ? 14 : height * 0.06
+  const room = Math.min(height - head - foot, narrow ? height - 146 : height * 0.76)
+  const wide = Math.min(width * (narrow ? 0.7 : 0.64), room / shape)
   const tall = wide * shape
-  const jar = { left: width * (narrow ? 0.5 : 0.63) - wide / 2, top: height - tall - (narrow ? 14 : height * 0.06) }
+  const jar = { left: width * (narrow ? 0.5 : 0.63) - wide / 2, top: height - tall - foot }
   const side = wide * GLASS_ROOM
   const middle = { x: jar.left + wide * GLASS_MIDDLE.x, y: jar.top + tall * GLASS_MIDDLE.y }
 
-  const handles = useMemo((): Handle[] => {
-    if (cells.length === 0 || width === 0) return []
-    const { unit, drop, grow } = fitBloom(cells)
-    const radius = side * unit * grow
-    const centre = middle.y + side * drop * grow
-    const all = shares.map(({ id, share }, index): Handle => {
-      const own = cells.filter((cell) => cell.id === id)
-      const start = cells.findIndex((cell) => cell.id === id)
-      // The band of this terpene on the gland, and its edge as seen from the front.
-      const up = 1 - ((start + own.length / 2) / cells.length) * 2
-      const edge = Math.sqrt(1 - up * up) * (ROOT + own[0]!.length) * radius
-      const sideways = index % 2 ? 1 : -1
-      // Room for the words between the edge of the bloom and the edge of the stage.
-      const words = narrow ? 62 : nameOf(id).length * 8.2 + 74
-      const x = Math.min(width - words, Math.max(words, middle.x + sideways * edge))
-      return { id, share, side: sideways, x, y: centre - up * Math.cos(TILT) * (ROOT + own[0]!.length) * radius }
-    })
-    const shown = all.filter(({ id }, index) => id === UNLISTED || index < (narrow ? 4 : 6))
-    for (const way of [-1, 1]) {
-      const list = shown.filter((handle) => handle.side === way)
-      for (let step = 0; step < 30; step++) {
-        list.forEach((handle, i) => {
-          const next = list[i + 1]
-          const short = next ? GAP - (next.y - handle.y) : 0
-          if (!next || short <= 0) return
-          handle.y -= short / 2
-          next.y += short / 2
-        })
-        for (const handle of list) handle.y = Math.min(height - 34, Math.max(narrow ? 130 : 110, handle.y))
-      }
-    }
-    return shown
-  }, [cells, shares, width, height, side, narrow, middle.x, middle.y, nameOf])
+  const handles = useMemo(
+    () =>
+      width === 0
+        ? []
+        : labelsAt(shares, cells, {
+            side,
+            middle: { x: middle.x, y: middle.y },
+            left: 0,
+            right: width,
+            top: narrow ? 130 : 110,
+            bottom: height - 34,
+            gap: 50,
+            most: narrow ? 4 : 6,
+            width: (id) => (narrow ? 62 : nameOf(id).length * 8.2 + 74),
+          }),
+    [cells, shares, width, height, side, narrow, middle.x, middle.y, nameOf],
+  )
 
   // ---- The stage
   useEffect(() => {
@@ -132,7 +130,12 @@ export default function Bloom(props: BloomProps) {
 
   useEffect(() => {
     const element = box.current!
-    const measure = () => setSize({ width: element.clientWidth, height: element.clientHeight })
+    const measure = () =>
+      setSize({
+        width: element.clientWidth,
+        height: element.clientHeight,
+        gutter: heading.current!.offsetLeft,
+      })
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
@@ -201,26 +204,20 @@ export default function Bloom(props: BloomProps) {
     height: tall,
     visibility: width > 0 ? undefined : 'hidden',
   } as const
-  const title = name || 'Your jar'
-  const { lines, one, two } = fitName(title)
-  // The lid is not clear, so the name ends before it. One that would become small for that stands in front of the glass.
-  const free = jar.left + wide * 0.06 - Math.min(64, Math.max(20, width * 0.05))
-  const ahead = !narrow && width > 0 && free / two < 84
   return (
     <div
       ref={box}
       className={styles.box}
-      style={
-        {
-          '--one': one,
-          '--two': two,
-          '--lines': lines.length,
-          '--free': !narrow && width > 0 && !ahead ? `${free}px` : undefined,
-        } as React.CSSProperties
-      }
+      style={{ '--one': fitted.one, '--two': fitted.two, '--lines': fitted.lines.length } as React.CSSProperties}
     >
-      <h1 className={styles.title} data-ahead={ahead ? '' : undefined}>
-        {lines.map((line, index) => (
+      {/* Until the room is measured, rules in the style sheet set the name. */}
+      <h1
+        ref={heading}
+        className={styles.title}
+        data-set={width > 0 ? '' : undefined}
+        style={width > 0 ? { fontSize: set.size, lineHeight: STACK_LINE } : undefined}
+      >
+        {(width > 0 ? set : fitted).lines.map((line, index) => (
           <span key={index}>{line} </span>
         ))}
       </h1>

@@ -36,6 +36,11 @@ describe('galaxy', () => {
     expect(buildGalaxy(strains, terpenes, WORD_BOXES)).toEqual(galaxy)
   })
 
+  it('is the layout the site shows; run "yarn test -u" after a change in the data', async () => {
+    const short = (_: string, value: unknown) => (typeof value === 'number' ? Number(value.toFixed(4)) : value)
+    await expect(`${JSON.stringify(galaxy, short)}\n`).toMatchFileSnapshot('../src/components/galaxy/layout.json')
+  })
+
   it('lets no bloom cover another', () => {
     placed.forEach((a, i) =>
       placed.slice(i + 1).forEach((b) => {
@@ -44,6 +49,29 @@ describe('galaxy', () => {
         expect(Math.hypot(p.x - q.x, p.y - q.y), `${a.id} and ${b.id}`).toBeGreaterThan(room - 0.02)
       }),
     )
+  })
+
+  it('lets no bloom cover a name, and lets every name stand at its own blooms', () => {
+    galaxy.regions.forEach((region, index) => {
+      for (const [word, upright] of [
+        [region.word, false],
+        [region.tall, true],
+      ] as const) {
+        const gaps = placed.map(({ position, region: own }) => {
+          const { x, y, scale } = seen(position)
+          const [left, up] = upright ? [y, -x] : [x, y]
+          const far = Math.hypot(
+            Math.max(0, Math.abs(left - word.x) - word.width / 2),
+            Math.max(0, Math.abs(up - word.y) - word.height / 2),
+          )
+          return { own: own === index, gap: far - scale }
+        })
+        expect(Math.min(...gaps.map(({ gap }) => gap)), region.name).toBeGreaterThan(0)
+        // Large names lead to a whole field. A small one has to stand at the very bloom it is about.
+        if (region.count < 4)
+          expect(Math.min(...gaps.filter(({ own }) => own).map(({ gap }) => gap)), region.name).toBeLessThan(1)
+      }
+    })
   })
 
   it('puts strains with alike terpenes closer together than others', () => {

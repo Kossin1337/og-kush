@@ -54,4 +54,4 @@ yarn build && yarn e2e   # browser and accessibility tests, desktop and phone
 
    Then delete `.next/cache/images` and `.next/dev/cache/images`, which keep old versions.
 6. A new human trial also needs its head count in `src/components/home/trials.ts`.
-7. Run `yarn test`. It rejects entries that break the contract.
+7. Run `yarn test`. It rejects entries that break the contract. If it says that the galaxy layout changed, run `yarn test -u` and look at the galaxy.

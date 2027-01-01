@@ -1,3 +1,5 @@
+import { type Part, partColor, UNLISTED } from './profile'
+
 /**
  * The jar the bloom stands in, as two drawings: what is behind the bloom and what is in front of it.
  * The same ones are used on the page, on the poster and in the preview picture.
@@ -48,5 +50,26 @@ export const glassInFront = () =>
       `<path d="M16 3.800H62" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.300" stroke-linecap="round"/>` +
       `<path d="M12.500 9.500H87.500" stroke="#06301a" stroke-opacity=".16" stroke-width=".7"/>`,
   )
+
+/**
+ * The light that falls through the jar onto the table in front of it, in the colours of the profile. Each ray is as wide
+ * as its share, from the foot of the glass to the lower edge of the picture.
+ */
+export function glassLight(
+  parts: readonly Part[],
+  { width, height, foot, edge }: { width: number; height: number; foot: [number, number]; edge: [number, number] },
+): string {
+  const sum = parts.reduce((total, { share }) => total + share, 0) || 1
+  const between = ([from, to]: [number, number], at: number) => (from + (to - from) * at).toFixed(1)
+  let passed = 0
+  const rays = parts.map(({ id, share }) => {
+    const [start, end] = [passed / sum, (passed += share) / sum]
+    return (
+      `<path d="M${between(foot, start)} 0L${between(foot, end)} 0L${between(edge, end)} ${height}L${between(edge, start)} ${height}Z" ` +
+      `fill="${id === UNLISTED ? '#ffffff' : partColor(id)}"/>`
+    )
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${rays.join('')}</svg>`
+}
 
 export const glassSrc = (drawing: string) => `data:image/svg+xml,${encodeURIComponent(drawing)}`
