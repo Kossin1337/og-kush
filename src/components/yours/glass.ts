@@ -51,6 +51,14 @@ export const glassInFront = () =>
       `<path d="M12.500 9.500H87.500" stroke="#06301a" stroke-opacity=".16" stroke-width=".7"/>`,
   )
 
+/** Only the lines of the jar, for the place where its picture is about to be. */
+export const glassOutline = () =>
+  svg(
+    '',
+    `<g fill="none" stroke="#06301a" stroke-opacity=".3" stroke-width="1"><path d="${BODY}"/><path d="M15.500 12V16M84.500 12V16"/>` +
+      `<rect x="11.500" y="1" width="77" height="11" rx="4"/><circle cx="50" cy="68" r="32" stroke-dasharray="4 3"/></g>`,
+  )
+
 /**
  * The light that falls through the jar onto the table in front of it, in the colours of the profile. Each ray is as wide
  * as its share, from the foot of the glass to the lower edge of the picture.

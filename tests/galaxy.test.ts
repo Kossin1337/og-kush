@@ -11,6 +11,7 @@ import {
   SPACING,
   strainTowards,
   upright,
+  wanders,
 } from '@/lib/galaxy'
 import { similarity } from '@/lib/similarity'
 import { leadCounts, toRow } from '@/lib/strainFilters'
@@ -64,9 +65,12 @@ describe('galaxy', () => {
             Math.max(0, Math.abs(left - word.x) - word.width / 2),
             Math.max(0, Math.abs(up - word.y) - word.height / 2),
           )
-          return { own: own === index, gap: far - scale }
+          return { own: own === index, gap: far - scale, scale }
         })
         expect(Math.min(...gaps.map(({ gap }) => gap)), region.name).toBeGreaterThan(0)
+        // Nor does one get there by leaning with the pointer and floating. Only ocimene has no wider gap near its bloom.
+        const nearest = Math.min(...gaps.map(({ gap, scale }) => gap - wanders(scale)))
+        expect(nearest, region.name).toBeGreaterThan(region.id === 'ocimene' ? -0.3 : -0.05)
         // Large names lead to a whole field. A small one has to stand at the very bloom it is about.
         if (region.count < 4)
           expect(Math.min(...gaps.filter(({ own }) => own).map(({ gap }) => gap)), region.name).toBeLessThan(1)

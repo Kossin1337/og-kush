@@ -1,4 +1,4 @@
-import { BACK, FRONT, HOME_DISTANCE, type Galaxy } from '@/lib/galaxy'
+import { BACK, FRONT, HOME_DISTANCE, LEAN, SWAY, WORD_DEPTH, type Galaxy } from '@/lib/galaxy'
 import { terpeneColor } from '@/lib/terpeneColors'
 import atlas from './atlas.json'
 import { createBatch, createProgram, fillTexture, loadBitmap, paintTexture, type Batch, type Program } from './gl'
@@ -57,7 +57,6 @@ export interface Engine {
 const INK = [0.969, 0.988, 0.949] as const
 const GLOW = [0.769, 1, 0.471] as const
 /** The names hang in front of the middle and are gone before the camera reaches them. */
-const WORD_DEPTH = 4
 const WORDS_GONE = 17
 const WORDS_FULL = 26
 const GROUND_DEPTH = -6
@@ -171,6 +170,8 @@ export function createEngine(options: EngineOptions): Engine | null {
   const aim = still ? { ...centre, d: HOME_DISTANCE } : { ...camera }
   const middle = { x: 0, y: 0 }
   const tilt = { x: 0, y: 0 }
+  let landed = false
+  let named = 0
   const lamp = { x: 0, y: 0, w: 1, h: 1, shade: 0 }
   const pointer = { x: 0.5, y: 0.5 }
   const speed = { x: 0, y: 0 }
@@ -433,7 +434,7 @@ export function createEngine(options: EngineOptions): Engine | null {
     const room = opening !== null && opening > GATHER ? usable() : { x: width / 2, y: height / 2 }
     middle.x = ease(middle.x, room.x, 3.2, 0.1)
     middle.y = ease(middle.y, room.y, 3.2, 0.1)
-    const lean = still || selected !== null ? 0.03 : 0.085
+    const lean = still || selected !== null ? 0.03 : LEAN
     tilt.x = still ? 0 : ease(tilt.x, (0.5 - pointer.x) * lean, 4, 0.0003)
     tilt.y = still ? 0 : ease(tilt.y, (pointer.y - 0.5) * lean, 4, 0.0003)
 
@@ -462,6 +463,9 @@ export function createEngine(options: EngineOptions): Engine | null {
         selected !== null ? 0.07 : region !== null ? (index === region ? 1 : 0.1) : pointed !== null ? 0.3 : 1
       wordShown[index] = ease(wordShown[index]!, wanted, 6)
     })
+    // The names wait until the blooms and the camera have arrived. Before that they would run through the page's words.
+    landed ||= settled() && flight === null && Math.hypot(middle.x - room.x, middle.y - room.y) < 4
+    named = ease(named, landed ? 1 : 0, 4)
 
     const wantedLines = focus !== null && settled()
     if (wantedLines && owner !== focus) {
@@ -578,25 +582,31 @@ export function createEngine(options: EngineOptions): Engine | null {
     const wordScale = scaleAt(WORD_DEPTH)
     const homeScale = HOME_DISTANCE / (HOME_DISTANCE - WORD_DEPTH)
     regions.forEach(({ id, word: { x, y, size } }, index) => {
-      const k = mix(0.82, 1, bloomed) / homeScale
+      const k = mix(0.95, 1, named) / homeScale
       word(
         id,
         toX(x * k, WORD_DEPTH),
         toY(y * k, WORD_DEPTH),
         (size / homeScale) * wordScale,
-        wordShown[index]! * bloomed * (index === region ? 1 : wordNear),
+        wordShown[index]! * named * (index === region ? 1 : wordNear),
         wordLights[index]!,
       )
     })
-    words.use()
-    gl.uniform2f(words.uniform('uSize'), width, height)
-    bind(0, resources!.wordSheet, words, 'uWords')
-    wordBatch.draw(gl.TRIANGLE_STRIP, 4, n)
+    const names = n
+    const drawNames = () => {
+      words.use()
+      gl.uniform2f(words.uniform('uSize'), width, height)
+      bind(0, resources!.wordSheet, words, 'uWords')
+      wordBatch.draw(gl.TRIANGLE_STRIP, 4, names)
+    }
+    // In the whole view they stand in front, so a passing bloom never takes a letter. Closer by they are in the space.
+    const ahead = selected === null && pointed === null && camera.d > WORDS_FULL
+    if (!ahead) drawNames()
 
     // Lines to the nearest strains
     n = 0
     const screen = strains.map((_, index) => {
-      const sway = Math.sin(clock * 0.9 + phase[index]!) * 0.07 * energy
+      const sway = Math.sin(clock * 0.9 + phase[index]!) * SWAY * energy
       const z = at.z[index]!
       return {
         x: toX(at.x[index]!, z),
@@ -677,14 +687,16 @@ export function createEngine(options: EngineOptions): Engine | null {
     bind(0, resources!.sheet, blooms, 'uBlooms')
     bind(1, resources!.sharp, blooms, 'uSharp')
     bloomBatch.draw(gl.TRIANGLE_STRIP, 4, n)
+    if (ahead) drawNames()
 
     // Strain names, as soon as the blooms are large enough to carry one
     n = 0
     if (selected === null && labelRects.length > 0) {
+      // Blooms at the end of a line carry a percentage in this place.
+      const marked = new Set(owner !== null && lineShown > 0.3 ? [owner, ...near(owner).map(({ index }) => index)] : [])
       for (let index = 0; index < count; index++) {
         const { x, y, r } = screen[index]!
-        const opacity =
-          smooth(46, 54, r) * smooth(0.5, 1, shown[index]!) * (index === owner && lineShown > 0.3 ? 0 : 1) * bloomed
+        const opacity = smooth(46, 54, r) * smooth(0.5, 1, shown[index]!) * (marked.has(index) ? 0 : 1) * named
         const [u, v, w, h] = labelRects[index]!
         if (opacity < 0.01 || x + w < 0 || x - w > width || y + r + h < 0 || y > height) continue
         labelBatch.data.set(

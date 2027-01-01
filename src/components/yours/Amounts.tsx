@@ -45,6 +45,7 @@ const EXAMPLE = 'Myrcene 0.52%, Limonene 0.31%, Caryophyllene 0.28%'
 const listed = new Intl.ListFormat('en-GB')
 
 export default function Amounts(props: AmountsProps) {
+  const [full, setFull] = useState(false)
   const { jar, terpenes, nameOf, starters, strains, onName, onUnit, onAmount, onTotal, onReplace, onStart, onFocus } =
     props
   const empty = Object.keys(jar.amounts).length === 0
@@ -102,12 +103,18 @@ export default function Amounts(props: AmountsProps) {
           type="text"
           name="name"
           value={jar.name}
-          maxLength={NAME_LENGTH}
+          aria-describedby="name-length"
           placeholder="Your jar"
           autoComplete="off"
-          onChange={(event) => onName(event.target.value)}
+          onChange={(event) => {
+            setFull([...event.target.value].length >= NAME_LENGTH)
+            onName(event.target.value)
+          }}
         />
       </label>
+      <p id="name-length" className={styles.room} role="status">
+        {full && `A name has room for ${NAME_LENGTH} letters.`}
+      </p>
 
       {empty ? (
         <p className={styles.lead}>Read the terpenes off a label or lab report and watch them bloom.</p>

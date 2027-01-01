@@ -15,22 +15,39 @@
     line-height: 1.5;
   }
 
-  canvas {
-    width: min(100%, 27rem);
-    height: auto;
-    justify-self: center;
-    border-radius: 1.75rem;
-    background: $mist;
-    box-shadow: 0 2rem 4rem rgba($leaf, 0.25);
-    rotate: 2.5deg;
-  }
-
   @include from($bp-lg) {
     grid-template-columns: 1.2fr 1fr;
 
     &[data-empty] {
       grid-template-columns: 1fr;
     }
+  }
+}
+
+/* The picture, over the outline of a jar that holds its place until it is drawn. */
+.card {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1080 / 1350;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: radial-gradient(70% 50% at 50% 60%, #d9ff9e, rgba(#d9ff9e, 0)), linear-gradient(#f7fcf2, #e4f8d2);
+  box-shadow: 0 2rem 4rem rgba($leaf, 0.25);
+  rotate: 2.5deg;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // Where the jar stands on the poster.
+  .outline {
+    inset: auto auto 10.5% 22%;
+    width: 56%;
+    height: auto;
   }
 }
 

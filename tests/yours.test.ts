@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { labStrains } from '@/components/yours/data'
 import {
   cleanName,
+  NAME_LENGTH,
   EMPTY_JAR,
   inUnit,
   type Jar,
@@ -49,7 +50,11 @@ describe('the address of a jar', () => {
   it('keeps names short and plain', () => {
     expect(cleanName('<script>alert(1)</script>')).toBe('script alert(1) /script ')
     expect(cleanName('a\u202Eb\u0000c\u200Bd\ne')).toBe('a b c d e')
-    expect([...cleanName('x'.repeat(200))]).toHaveLength(32)
+    expect([...cleanName('x'.repeat(200))]).toHaveLength(NAME_LENGTH)
+    const long = 'Grandma Wilhelmina special reserve from the garden behind the old mill'
+    // A pasted name ends with a whole word, and a typed one stops at the last letter that fits.
+    expect(cleanName(long)).toBe('Grandma Wilhelmina special reserve from the')
+    expect(cleanName(long.slice(0, NAME_LENGTH + 1))).toBe(long.slice(0, NAME_LENGTH))
     expect(cleanName('Café Оранж №')).toBe('Café Оранж ')
   })
 

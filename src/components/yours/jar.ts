@@ -21,7 +21,7 @@ const PER_PERCENT: Record<Unit, number> = { percent: 1, mgg: 10 }
 export const UNIT_LABEL: Record<Unit, string> = { percent: '%', mgg: 'mg/g' }
 export const UNIT_SPOKEN: Record<Unit, string> = { percent: 'percent by weight', mgg: 'milligrams per gram' }
 
-export const NAME_LENGTH = 32
+export const NAME_LENGTH = 48
 /** What the display font for pictures can write. */
 export const SHARE_LETTERS = /^[A-Za-z0-9 .,'’&#()-]+$/
 
@@ -57,7 +57,11 @@ export function cleanName(text: string): string {
     .replace(/[^\p{L}\p{M}\p{N} .,'’&#+()/-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trimStart()
-  return [...plain].slice(0, NAME_LENGTH).join('')
+  const letters = [...plain]
+  const cut = letters.slice(0, NAME_LENGTH).join('')
+  // One letter too many was typed and is left out. A longer text was pasted and ends with its last whole word.
+  const end = letters.length > NAME_LENGTH + 1 && letters[NAME_LENGTH] !== ' ' ? cut.lastIndexOf(' ') : -1
+  return end > 0 ? cut.slice(0, end) : cut
 }
 
 type Query = Record<string, string | string[] | undefined>

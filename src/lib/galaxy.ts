@@ -35,8 +35,17 @@ const GAP = 0.6
 /** So many names are written large. The others belong to one or two strains. */
 const LARGE = 4
 const WIDEST_WORD = 13
-/** Air between a name and the blooms around it. */
-const CLEAR = 0.14
+/** What it costs a name to stand where a bloom sometimes comes. */
+const PATH = 20
+/** The plane the names stand in. */
+export const WORD_DEPTH = 4
+/** How far the space leans with the pointer from one edge of the screen to the other, per unit of depth. */
+export const LEAN = 0.045
+/** How far a bloom floats up and down. */
+export const SWAY = 0.07
+/** How much nearer a bloom may come to a name than it stands, by leaning and floating. `scale` is its size from home. */
+export const wanders = (scale: number) =>
+  ((LEAN / 2) * Math.abs(HOME_DISTANCE - HOME_DISTANCE / scale - WORD_DEPTH) + SWAY) * scale
 /** Names may stand this far outside the field of blooms. */
 const ROOM = { x: 7, y: 4 }
 
@@ -299,8 +308,11 @@ function placeWords(regions: { count: number; box: WordBox }[], discs: Disc[], n
           // Most places are too far away, whatever stands there.
           if (least >= best.cost) continue
           const gaps = discs.map(gap)
-          // A bloom is round, so a name may come close to its corner, but never under it.
-          const covered = gaps.reduce((sum, value) => sum + (value < 0.02 ? 100 : Math.max(0, CLEAR - value) * 40), 0)
+          // A bloom is round, so a name may come close to its corner, but never under it, and not into its way either.
+          const covered = gaps.reduce((sum, value, at) => {
+            const short = wanders(discs[at]!.radius) - value
+            return sum + (value < 0.02 ? 100 : Math.max(0, short) * PATH)
+          }, 0)
           // A name next to the blooms of another group would name the wrong ones.
           const strange = gaps.filter((value, at) => discs[at]!.region !== region && value < nearest).length
           const cost = least + covered + Math.min(strange, 4) * 2

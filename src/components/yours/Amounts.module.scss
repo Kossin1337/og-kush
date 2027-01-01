@@ -63,6 +63,16 @@
   }
 }
 
+.room {
+  margin: 0;
+  font-size: 0.95rem;
+
+  // Always in the page, so that screen readers hear it when it is filled. Empty, it takes no row.
+  &:empty {
+    position: absolute;
+  }
+}
+
 .lead {
   margin: 0;
   font-size: 1.15rem;

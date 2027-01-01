@@ -499,8 +499,8 @@ $night: #03180d;
     background: $glow;
   }
 
-  // On a phone it takes the place of the heading, which is gone by then.
-  @media (max-width: 47.99rem) {
+  // Without room next to the search it takes the place of the heading, which is gone by then.
+  @media (max-width: 67.99rem) {
     position: fixed;
     top: 5rem;
     left: 50%;

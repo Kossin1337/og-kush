@@ -21,7 +21,7 @@ import {
   writeJar,
 } from './jar'
 import JarMap from './JarMap'
-import Keep from './Keep'
+import Keep, { type JarPicture } from './Keep'
 import LabelDoubt from './LabelDoubt'
 import NearStrains from './NearStrains'
 import PeopleFindings from './PeopleFindings'
@@ -43,7 +43,8 @@ const PICTURE = 1200
 export default function JarView({ initial, strains, starters, terpenes, map, doubts }: JarViewProps) {
   const [jar, setJar] = useState(initial)
   const [focus, setFocus] = useState<string | null>(null)
-  const [picture, setPicture] = useState<HTMLCanvasElement | null>(null)
+  const [picture, setPicture] = useState<JarPicture | null>(null)
+  const taken = useRef(false)
   const [stage, setStage] = useState<BloomStage | null | undefined>(undefined)
   const whole = useRef(true)
 
@@ -75,18 +76,23 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
   useEffect(() => {
     if (stage === undefined) return
     let live = true
-    const timer = setTimeout(async () => {
-      const parts = JSON.parse(look) as typeof shares
-      if (parts.length === 0) return setPicture(null)
-      if (stage) return setPicture(stage.picture(PICTURE))
-      const image = new Image()
-      image.src = drawnBloomSrc(parts, PICTURE)
-      await image.decode()
-      const copy = document.createElement('canvas')
-      copy.width = copy.height = PICTURE
-      copy.getContext('2d')?.drawImage(image, 0, 0, PICTURE, PICTURE)
-      if (live) setPicture(copy)
-    }, 700)
+    const timer = setTimeout(
+      async () => {
+        const parts = JSON.parse(look) as typeof shares
+        if (parts.length === 0) return setPicture(null)
+        taken.current = true
+        if (stage) return setPicture({ bloom: stage.picture(PICTURE), parts })
+        const image = new Image()
+        image.src = drawnBloomSrc(parts, PICTURE)
+        await image.decode()
+        const copy = document.createElement('canvas')
+        copy.width = copy.height = PICTURE
+        copy.getContext('2d')?.drawImage(image, 0, 0, PICTURE, PICTURE)
+        if (live) setPicture({ bloom: copy, parts })
+        // The first one waits for nobody.
+      },
+      taken.current ? 700 : 30,
+    )
     return () => {
       live = false
       clearTimeout(timer)
@@ -167,12 +173,12 @@ export default function JarView({ initial, strains, starters, terpenes, map, dou
             total={strains.length}
             nameOf={nameOf}
           />
-          {near.length > 0 && <JarMap near={near} map={map} picture={picture} name={jar.name.trim()} />}
+          {near.length > 0 && <JarMap near={near} map={map} picture={picture?.bloom ?? null} name={jar.name.trim()} />}
           <PeopleFindings shares={shares} terpenes={terpenes} nameOf={nameOf} />
         </>
       )}
       <LabelDoubt doubts={doubts} />
-      <Keep jar={jar} shares={shares} query={query} picture={picture} nameOf={nameOf} />
+      <Keep jar={jar} empty={shares.length === 0} query={query} picture={picture} nameOf={nameOf} />
     </div>
   )
 }
