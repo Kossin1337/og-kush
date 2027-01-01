@@ -1,117 +1,220 @@
 'use client'
 
 import Link from 'next/link'
-import { type CSSProperties, type MouseEvent, useState } from 'react'
-import { type LibraryEntry, type Subject, SUBJECT_LABEL, SUBJECTS } from '@/lib/paperFilters'
-import { bloomRadius, seedAt } from './bloom'
-import ResultMark from './ResultMark'
-import SubjectMark from './SubjectMark'
+import { useRouter } from 'next/navigation'
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useId, useMemo, useRef, useState } from 'react'
+import { type LibraryEntry, type Sort, SUBJECT_LABEL, SUBJECTS } from '@/lib/paperFilters'
+import { type PaperResult, RESULT_LABEL, RESULTS } from '@/lib/paperResult'
+import { type Arrangement, arrangeBlooms, arrangeYears, FIELD, nextSpot, spotAt } from './bloom'
 import styles from './EvidenceField.module.scss'
+import ResultMark, { RESULT_SHAPE } from './ResultMark'
+import SubjectMark from './SubjectMark'
 
 interface Props {
   entries: LibraryEntry[]
   matching: ReadonlySet<string>
-  active: Subject | ''
-  hrefFor: (subject: Subject) => string
-  onPick: (subject: Subject) => void
+  /** Decides the question the marks answer: who was studied, what was found, or when. */
+  sort: Sort
+  /** The heap that is filtered for, if any. */
+  active: string[]
+  onPick: (heap: string) => void
+  /** The paper the reader has reached in the list. */
+  here: string | null
 }
 
-type Kind = 'null' | 'safety' | 'other'
-const KINDS: Kind[] = ['safety', 'null', 'other']
-const kindOf = ({ tags }: LibraryEntry): Kind =>
-  tags.includes('safety') ? 'safety' : tags.includes('null') ? 'null' : 'other'
+type Question = 'who' | 'found' | 'when'
+const questionOf = (sort: Sort): Question =>
+  sort === 'found' ? 'found' : sort === 'newest' || sort === 'oldest' ? 'when' : 'who'
 
-const SHAPE: Record<Kind, React.ReactNode> = {
-  // Heavier strokes than ResultMark, because these are seen from further away.
-  safety: <path d="M0-.44.45.36H-.45z" strokeLinejoin="round" strokeWidth="0.08" stroke="currentColor" />,
-  null: <circle r="0.33" fill="none" stroke="currentColor" strokeWidth="0.17" />,
-  other: <circle r="0.415" />,
-}
+/** Papers were rare before this, so the earlier ones share a heap. */
+const FIRST_YEAR = 2010
 
-/** Which place each paper takes: papers that match fill the middle, the rest drift to the rim as specks. */
-function places(row: LibraryEntry[], matching: ReadonlySet<string>): Map<string, number> {
-  const order = [...row].sort((a, b) => Number(matching.has(b.id)) - Number(matching.has(a.id)))
-  return new Map(order.map(({ id }, index) => [id, index]))
-}
+const at = ([x, y]: [number, number], scale: number) => ({ transform: `translate(${x}px, ${y}px) scale(${scale})` })
 
 /**
- * Every paper as one mark, packed into one bloom per kind of study. A bloom's area is the number of papers.
- * Pressing a bloom filters the library. With a mouse, each mark also names its paper and opens it.
+ * Every paper as one mark. The marks walk to new places when the question changes: who was studied, what was found,
+ * when it was published. Papers that do not match the filters shrink to specks, so a search is seen against the whole.
+ * One stop for the keyboard: arrows move from mark to mark, Enter opens the paper. A tap shows the paper first.
  */
-export default function EvidenceField({ entries, matching, active, hrefFor, onPick }: Props) {
-  const [pointed, setPointed] = useState<LibraryEntry | null>(null)
-  const pick = (subject: Subject) => (event: MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    onPick(subject)
+export default function EvidenceField({ entries, matching, sort, active, onPick, here }: Props) {
+  const router = useRouter()
+  const id = useId()
+  const field = useRef<SVGSVGElement>(null)
+  const touch = useRef(false)
+  const [picked, setPicked] = useState<{ id: string; tap: boolean } | null>(null)
+  const question = questionOf(sort)
+
+  const layout: Arrangement = useMemo(() => {
+    // Safety and "no effect" sit in the middle of a bloom, where nobody can miss them.
+    const byResult = [...entries].sort((a, b) => RESULTS.indexOf(a.result) - RESULTS.indexOf(b.result))
+    if (question === 'when') {
+      return arrangeYears(byResult, FIRST_YEAR, Math.max(...entries.map(({ year }) => year ?? 0)))
+    }
+    // Matches take the middle, the rest drift to the rim.
+    const inside = byResult.sort((a, b) => Number(matching.has(b.id)) - Number(matching.has(a.id)))
+    const heaps = question === 'who' ? SUBJECTS : RESULTS
+    return arrangeBlooms(
+      heaps.map((key) => ({
+        key,
+        ids: inside.filter((entry) => (question === 'who' ? entry.subject : entry.result) === key).map((entry) => entry.id),
+      })),
+    )
+  }, [entries, matching, question])
+
+  /** Only matching marks can be reached. */
+  const reachable = useMemo(() => new Map([...layout.spots].filter(([key]) => matching.has(key))), [layout, matching])
+  const shown = picked && reachable.has(picked.id) ? entries.find((entry) => entry.id === picked.id) : undefined
+  const spot = shown && layout.spots.get(shown.id)
+  const reading = here && matching.has(here) ? layout.spots.get(here) : undefined
+
+  const near = (event: { clientX: number; clientY: number }) => {
+    const box = field.current?.getBoundingClientRect()
+    if (!box) return null
+    return spotAt(
+      reachable,
+      ((event.clientX - box.left) / box.width) * FIELD.width,
+      ((event.clientY - box.top) / box.height) * FIELD.height,
+    )
   }
+  const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    const next = near(event)
+    if (next !== (picked?.id ?? null)) setPicked(next ? { id: next, tap: false } : null)
+  }
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') return setPicked(null)
+    if ((event.key === 'Enter' || event.key === ' ') && shown) {
+      event.preventDefault()
+      return router.push(`/research/${shown.id}`)
+    }
+    if (!event.key.startsWith('Arrow')) return
+    event.preventDefault()
+    const first = [...reachable.keys()][0]
+    const next = shown ? nextSpot(reachable, shown.id, event.key) : first
+    if (next) setPicked({ id: next, tap: true })
+  }
+
+  const count = (key: string) =>
+    entries.filter((entry) => matching.has(entry.id) && (question === 'who' ? entry.subject : entry.result) === key).length
+
   return (
-    <div className={styles.field}>
-      <ul onPointerLeave={() => setPointed(null)}>
-        {SUBJECTS.map((subject) => {
-          // Safety and "no effect" sit in the middle, where nobody can miss them.
-          const row = KINDS.flatMap((kind) => entries.filter((entry) => entry.subject === subject && kindOf(entry) === kind))
-          if (row.length === 0) return null
-          const at = places(row, matching)
-          const radius = bloomRadius(row.length)
-          const hits = row.filter(({ id }) => matching.has(id))
-          const nulls = hits.filter(({ tags }) => tags.includes('null')).length
-          const safety = hits.filter(({ tags }) => tags.includes('safety')).length
-          return (
-            <li key={subject} data-subject={subject} style={{ '--r': radius } as CSSProperties}>
-              <svg viewBox={`${-radius} ${-radius} ${radius * 2} ${radius * 2}`} fill="currentColor" aria-hidden="true">
-                {row.map((entry) => {
-                  const index = at.get(entry.id)!
-                  const [x, y] = seedAt(index)
-                  const on = matching.has(entry.id)
-                  return (
-                    <Link
-                      key={entry.id}
-                      href={`/research/${entry.id}`}
-                      tabIndex={-1}
-                      prefetch={false}
-                      onPointerEnter={() => setPointed(entry)}
-                      data-off={!on || undefined}
-                      data-pointed={pointed?.id === entry.id || undefined}
-                      style={{
-                        transform: `translate(${x}px, ${y}px) scale(${on ? 1 : 0.3})`,
-                        transitionDelay: `${Math.min(index * 6, 260)}ms`,
-                      }}
-                    >
-                      {SHAPE[kindOf(entry)]}
-                    </Link>
-                  )
-                })}
-              </svg>
-              <a href={hrefFor(subject)} onClick={pick(subject)} aria-current={active === subject || undefined}>
-                <b>{hits.length}</b>
-                <span>
-                  <SubjectMark subject={subject} size={20} />
-                  {SUBJECT_LABEL[subject]}
-                </span>
-                <span className={styles.spoken}>
-                  {`: ${hits.length} of ${row.length} papers, ${nulls} found no effect, ${safety} about safety. ${active === subject ? 'Show all papers' : 'Show only these'}`}
-                </span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-      <p className={styles.caption} aria-hidden="true" data-on={pointed ? true : undefined}>
-        {pointed ? `${pointed.title}${pointed.year ? `, ${pointed.year}` : ''}` : ''}
-      </p>
-      <p className={styles.key}>
-        <span>One mark is one paper:</span>
-        <span>
-          <ResultMark tags={['safety']} size={16} /> about safety
-        </span>
-        <span>
-          <ResultMark tags={['null']} size={16} /> found no effect
-        </span>
-        <span>
-          <ResultMark tags={[]} size={16} /> any other finding
-        </span>
-      </p>
+    <div className={styles.box}>
+      <div className={styles.field} style={{ '--w': FIELD.width, '--h': FIELD.height } as CSSProperties} data-question={question}>
+        <svg
+          ref={field}
+          viewBox={`0 0 ${FIELD.width} ${FIELD.height}`}
+          fill="currentColor"
+          role="listbox"
+          tabIndex={0}
+          aria-label="Every paper as one mark. Move with the arrow keys, open with Enter."
+          aria-activedescendant={shown ? `${id}-${shown.id}` : undefined}
+          data-tap={shown ? true : undefined}
+          onPointerDown={(event) => {
+            touch.current = event.pointerType !== 'mouse'
+          }}
+          onPointerMove={onPointerMove}
+          onPointerLeave={(event) => event.pointerType === 'mouse' && setPicked(null)}
+          onClick={(event) => {
+            const next = near(event)
+            if (next && !touch.current) router.push(`/research/${next}`)
+            else setPicked(next ? { id: next, tap: true } : null)
+          }}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(':focus-visible') && !shown) setPicked({ id: [...reachable.keys()][0] ?? '', tap: true })
+          }}
+          onBlur={() => setPicked(null)}
+          onKeyDown={onKeyDown}
+        >
+          {entries.map((entry, index) => {
+            const on = matching.has(entry.id)
+            return (
+              <g
+                key={entry.id}
+                id={`${id}-${entry.id}`}
+                role="option"
+                aria-selected={shown?.id === entry.id}
+                aria-hidden={!on || undefined}
+                aria-label={`${entry.title}${entry.year ? `, ${entry.year}` : ''}. ${RESULT_LABEL[entry.result]}.`}
+                className={styles.mark}
+                data-off={!on || undefined}
+                style={{
+                  ...at(layout.spots.get(entry.id) ?? [0, 0], layout.scale * (on ? 1 : 0.28)),
+                  transitionDelay: `${(index * 7) % 260}ms`,
+                }}
+              >
+                {RESULT_SHAPE[entry.result]}
+              </g>
+            )
+          })}
+          {reading && <circle className={styles.here} r="0.72" style={at(reading, layout.scale)} />}
+          {spot && <circle className={styles.ring} r="0.72" style={at(spot, layout.scale)} />}
+        </svg>
+
+        {question === 'when' ? (
+          <ul className={styles.years} aria-hidden="true">
+            {layout.labels
+              .filter(({ key }, index, all) => key === 'early' || index === all.length - 1 || (Number(key) % 5 === 0 && index < all.length - 3))
+              .map(({ key, x, y }) => (
+                <li key={key} style={place(x, y)}>
+                  {key === 'early' ? 'Earlier' : key}
+                </li>
+              ))}
+          </ul>
+        ) : (
+          <ul className={styles.names}>
+            {layout.labels.map(({ key, x, y }) => (
+              <li key={key} style={place(x, y)}>
+                <button type="button" aria-pressed={active.includes(key)} onClick={() => onPick(key)}>
+                  <b>{count(key)}</b>
+                  <span>
+                    {question === 'who' ? (
+                      <SubjectMark subject={key as (typeof SUBJECTS)[number]} size={16} />
+                    ) : (
+                      <ResultMark result={key as PaperResult} size={14} />
+                    )}
+                    {question === 'who' ? SUBJECT_LABEL[key as (typeof SUBJECTS)[number]] : SHORT[key as PaperResult]}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {shown && spot && (
+          <div
+            className={styles.card}
+            data-tap={picked?.tap || undefined}
+            data-below={spot[1] < FIELD.height * 0.5 || undefined}
+            // Shifted by its own share of the width, so the card never leaves the field.
+            style={{ ...place(spot[0], spot[1]), '--shift': `${(-spot[0] / FIELD.width) * 100}%` } as CSSProperties}
+          >
+            <p>
+              <ResultMark result={shown.result} size={14} /> {RESULT_LABEL[shown.result]}
+              {shown.year && `, ${shown.year}`}
+            </p>
+            <p>{shown.finding}</p>
+            {picked?.tap && (
+              // The pointer is down on the chart when the card appears, so the press must not blur it first.
+              <Link href={`/research/${shown.id}`} tabIndex={-1} onPointerDown={(event) => event.preventDefault()}>
+                Open this paper
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
+
+const SHORT: Record<PaperResult, string> = {
+  safety: 'Safety',
+  null: 'No effect',
+  mixed: 'Mixed',
+  effect: 'An effect',
+  measured: 'Measured',
+}
+
+const place = (x: number, y: number): CSSProperties => ({
+  left: `${(x / FIELD.width) * 100}%`,
+  top: `${(y / FIELD.height) * 100}%`,
+})

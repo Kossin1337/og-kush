@@ -1,6 +1,18 @@
 @use '../../../styles/tokens' as *;
 @use './figure' as *;
 
+.run {
+  @include run;
+}
+
+.picture {
+  @include sticky($mist);
+}
+
+.steps {
+  @include steps;
+}
+
 .reader {
   table {
     width: 100%;
@@ -73,28 +85,21 @@
   }
 
   .reader .track {
-    height: 1.6rem;
+    height: 1.1rem;
   }
 }
 
-.controls {
-  display: grid;
-  gap: 1rem 2rem;
-
-  @include from($bp-lg) {
-    grid-template-columns: 20rem minmax(0, 1fr);
-    align-items: end;
-  }
-
-  label {
-    font-weight: 650;
-  }
+.choose {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+  font-weight: 650;
 
   select {
-    display: block;
-    width: 100%;
-    min-height: 3rem;
-    margin-top: 0.35rem;
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
     padding: 0 2.75rem 0 1.3rem;
     border: 0;
     border-radius: 99rem;
@@ -105,48 +110,13 @@
     font-weight: 500;
     cursor: pointer;
   }
-
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  button {
-    @include control;
-
-    span {
-      font-weight: 800;
-    }
-
-    &[aria-current] {
-      @include chosen;
-    }
-  }
-}
-
-.explain {
-  @include display;
-  max-width: 44ch;
-  min-height: 5.2em;
-  margin: 2rem 0 1rem;
-  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
-  letter-spacing: -0.018em;
-  line-height: 1.16;
-
-  @media (max-width: 47.99rem) {
-    min-height: 9.5em;
-  }
 }
 
 .track {
   position: relative;
   display: flex;
   align-items: center;
-  height: clamp(2rem, 3.4vw, 3rem);
+  height: clamp(1rem, 3.6svh, 2.6rem);
 }
 
 .bar {
@@ -156,7 +126,7 @@
 
 .range {
   position: absolute;
-  height: 1.4rem;
+  height: 1.1rem;
   border: solid $leaf;
   border-width: 0 4px;
 
@@ -173,15 +143,24 @@
 
 .blanks {
   display: grid;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
 
   @include from($bp-md) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  // Only asked for at the last step, so the bars have the room until then.
+  @media (max-width: 67.99rem) {
+    &:not([data-on]) {
+      display: none;
+    }
+  }
+
   > div {
     @include card;
+    padding: 0.8rem 1.1rem 0.9rem;
+    line-height: 1.35;
     transition: background 0.3s, color 0.3s;
   }
 

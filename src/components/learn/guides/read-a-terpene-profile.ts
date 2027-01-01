@@ -27,7 +27,7 @@ export const readATerpeneProfile: Guide = {
       ],
     },
     {
-      heading: 'A missing terpene is not always absent',
+      heading: 'Ask what the lab looked for',
       blocks: [
         {
           type: 'text',
@@ -62,7 +62,7 @@ export const readATerpeneProfile: Guide = {
       ],
     },
     {
-      heading: 'An order is not an amount',
+      heading: 'Some sources give only the order',
       blocks: [
         {
           type: 'text',
@@ -74,13 +74,13 @@ export const readATerpeneProfile: Guide = {
       ],
     },
     {
-      heading: 'A profile is not a prediction',
+      heading: 'What it says about effects',
       blocks: [
         {
           type: 'text',
           pull: [0, 0],
           items: [
-            { note: 'We never turn a strain’s terpene profile into an expected effect. Strain pages show the chemistry and stop there.' },
+            { note: 'Nothing we can use. Our strain pages show the chemistry and stop there.' },
             {
               text: 'When volunteers rated blinded cannabis, a pleasant smell went with pleasant effects. Terpene content did not. At least two of the authors worked with a company that sells terpenes.',
               cites: ['plumb-2022-nose-knows'],

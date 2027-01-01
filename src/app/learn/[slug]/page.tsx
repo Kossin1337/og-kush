@@ -9,6 +9,7 @@ import GuidePanel from '@/components/learn/GuidePanel'
 import GuidePicture, { toneOf } from '@/components/learn/GuidePicture'
 import Statements, { StatementText } from '@/components/learn/Statements'
 import { type Block, type FigureId, sentencesOf, type Statement } from '@/components/learn/types'
+import CheckBadge from '@/components/research/CheckBadge'
 import { shortCite } from '@/components/research/paperInfo'
 import SubjectMark from '@/components/research/SubjectMark'
 import { EVIDENCE_LABEL } from '@/lib/data'
@@ -59,6 +60,17 @@ function Pull({ item, sentence }: { item: Statement; sentence?: number }) {
   )
 }
 
+/** One of our own rules: what it is stands large, what follows from it below. */
+function Rule({ text }: { text: string }) {
+  const [what, ...rest] = sentencesOf(text)
+  return (
+    <>
+      <strong>{what}</strong>
+      <p>{rest.join(' ')}</p>
+    </>
+  )
+}
+
 function GuideBlock({ block }: { block: Exclude<Block, { type: 'figure' }> }) {
   switch (block.type) {
     case 'text':
@@ -79,9 +91,13 @@ function GuideBlock({ block }: { block: Exclude<Block, { type: 'figure' }> }) {
                   <SubjectMark subject={subjectOf(getPaper(item.cites[0]))} size={48} />
                 </span>
               )}
-              <p>
-                <StatementText item={item} />
-              </p>
+              {isSourced(item) ? (
+                <p>
+                  <StatementText item={item} />
+                </p>
+              ) : (
+                <Rule text={item.note} />
+              )}
             </li>
           ))}
         </ul>
@@ -118,8 +134,6 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound()
 
   const cited = citedIds(guide).map(getPaper)
-  const opened = cited.filter(({ verification }) => verification === 'full-text').length
-  const excerpts = cited.filter(({ verification }) => verification === 'search-snippet').length
   const sorted = sortEntries(cited.map(toLibraryEntry), 'evidence').map(({ id }) => getPaper(id))
   const next = guide.next.flatMap((id) => guides.find((item) => item.slug === id) ?? [])
 
@@ -174,13 +188,7 @@ export default async function GuidePage({ params }: Props) {
 
       <section className={styles.papers}>
         <h2>{cited.length} papers behind this guide</h2>
-        <p>
-          {opened === cited.length
-            ? 'We opened all of them and checked the tables or passages we cite, not every page.'
-            : `We checked these against their published abstracts and ${opened === 0 ? 'have read none in full' : `opened ${opened} to check the passages we cite`}.`}
-          {excerpts > 0 && ` ${excerpts === 1 ? 'One' : excerpts} of them we have seen only in a search excerpt.`}
-          {opened < cited.length && ' Follow the links before you rely on a number.'}
-        </p>
+        <CheckBadge papers={cited} />
         <ul>
           {sorted.map((paper) => (
             <li key={paper.id}>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AROMA_FAMILIES, familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, leadFinding, studiedInPeople } from '@/components/terpenes/findings'
+import { findingsFor, leadFinding, humanReach } from '@/components/terpenes/findings'
 import { filtersToQuery, matches, parseFilters } from '@/components/terpenes/indexFilters'
 import { contrast, inkOn } from '@/components/terpenes/ink'
 import { leadsIn, occurrence } from '@/components/terpenes/occurrence'
@@ -165,12 +165,30 @@ describe('findings', () => {
     expect(new Set(findings.map((f) => f.text)).size).toBe(findings.length)
     const lastHuman = findings.map((f) => f.subject).lastIndexOf('people')
     expect(findings.slice(0, lastHuman + 1).every((f) => f.subject === 'people')).toBe(true)
-    if (studiedInPeople(findings)) expect(leadFinding(findings)?.subject).toBe('people')
+    if (humanReach(findings) !== 'none') expect(leadFinding(findings)?.subject).toBe('people')
     // Markers are for labels, never for readers.
     expect(findings.filter((f) => /^(safety signal|null result|safety\b|supports entourage)/i.test(f.text))).toEqual([])
     for (const claim of terpene.evidence.filter((e) => /^safety signal/i.test(e.claim))) {
       expect(findings.some((f) => f.outcome === 'safety' && claim.claim.toLowerCase().endsWith(f.text.slice(-40).toLowerCase()))).toBe(true)
     }
+  })
+})
+
+describe('humanReach', () => {
+  const reachOf = (id: string) => {
+    const terpene = terpenes.find((item) => item.id === id)
+    if (!terpene) throw new Error(id)
+    return humanReach(findingsFor(terpene, papers))
+  }
+  it('asks whether people got the terpene itself, not a mix with it', () => {
+    const given = (subject: 'people' | 'animals', mixture: boolean) => ({ subject, mixture })
+    expect(humanReach([given('people', true), given('people', false)])).toBe('alone')
+    expect(humanReach([given('people', true), given('animals', false)])).toBe('mixture')
+    expect(humanReach([given('animals', false)])).toBe('none')
+    expect(humanReach([])).toBe('none')
+  })
+  it('puts a six-terpene medicine in the middle, and a skin test with the pure terpene in front', () => {
+    expect([reachOf('camphene'), reachOf('geraniol'), reachOf('ocimene')]).toEqual(['mixture', 'alone', 'none'])
   })
 })
 
@@ -220,11 +238,11 @@ describe('strains with a terpene', () => {
 
 describe('terpene index', () => {
   it('filters survive a round trip through the URL and ignore nonsense', () => {
-    const filters = { aroma: 'pine and wood', evidence: 'people' } as const
+    const filters = { aroma: 'pine and wood', evidence: 'mixture' } as const
     expect(parseFilters(`?${filtersToQuery(filters)}`)).toEqual(filters)
     expect(parseFilters('?aroma=petrol&studied=maybe')).toEqual({ aroma: '', evidence: 'all' })
-    expect(matches({ families: ['citrus'], people: false }, { aroma: 'citrus', evidence: 'none' })).toBe(true)
-    expect(matches({ families: ['citrus'], people: false }, { aroma: 'citrus', evidence: 'people' })).toBe(false)
+    expect(matches({ families: ['citrus'], human: 'none' }, { aroma: 'citrus', evidence: 'none' })).toBe(true)
+    expect(matches({ families: ['citrus'], human: 'mixture' }, { aroma: 'citrus', evidence: 'alone' })).toBe(false)
   })
 
   it('puts every aroma in a family', () => {

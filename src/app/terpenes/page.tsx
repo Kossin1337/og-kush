@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
 import { familiesOf } from '@/components/terpenes/aromaFamilies'
-import { findingsFor, leadFinding, studiedInPeople } from '@/components/terpenes/findings'
+import { findingsFor, humanReach, leadFinding } from '@/components/terpenes/findings'
 import { reach } from '@/components/terpenes/indexFilters'
 import { litProps } from '@/components/terpenes/lit'
 import TerpeneIndex, { type TerpeneRow } from '@/components/terpenes/TerpeneIndex'
@@ -23,7 +23,7 @@ const rows: TerpeneRow[] = terpenes.map((terpene) => {
     name: terpene.name,
     aroma: terpene.aroma,
     families: familiesOf(terpene.aroma),
-    people: studiedInPeople(findings),
+    human: humanReach(findings),
     reach: reach(findings),
     lead: lead ? { text: lead.text, outcome: lead.outcome } : null,
     safety: findings.find(({ outcome }) => outcome === 'safety')?.text ?? null,

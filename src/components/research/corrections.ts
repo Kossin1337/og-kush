@@ -13,6 +13,48 @@ export interface Correction {
 /** Changes of substance, taken from docs/research/03- and 06- to 08-*.md. Newest first; nothing is removed. */
 export const CORRECTIONS: Correction[] = [
   {
+    date: '2027-01-01',
+    what: 'Limonene and THC in the blood',
+    before: 'Said that limonene did not change how much THC reached the blood, as the abstract does.',
+    after: 'The results section reports more THC in the blood with 15 mg of limonene. We now state both.',
+    paperIds: ['spindle-2024-limonene-thc'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'How strong the pain relief in mice was',
+    before: 'Said that five terpenes relieved nerve pain about as well as morphine.',
+    after: 'Over the whole test only geraniol clearly beat the dummy injection, and the relief was gone by day 4 of daily use.',
+    paperIds: ['schwarz-2024-terpenes-pain'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Who ran the lavender oil trials',
+    before: 'Said that one author worked for the maker.',
+    after: 'The maker ran all five trials and paid for the analysis. 52% responded, against 39% on placebo.',
+    paperIds: ['dold-2023-silexan-meta'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Camphene and blood fats in rats',
+    before: 'Said that camphene lowered high blood fats.',
+    after: 'Camphene was given before the substance that raises them, so it prevented a rise.',
+    paperIds: ['vallianou-2011-camphene-lipids'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'Blinding in the medical card trial',
+    before: 'Said that the abstract does not tell who was kept unaware of their group.',
+    after: 'Everyone knew their group, and 186 of the 269 people were analysed.',
+    paperIds: ['gilman-2022-card-trial'],
+  },
+  {
+    date: '2027-01-01',
+    what: 'How many compounds are known in cannabis',
+    before: 'Said that more than 6,000 cannabis compounds are reported.',
+    after: '891 have been detected. Another 6,331 are only predicted.',
+    paperIds: ['wishart-2024-commercial-cannabis'],
+  },
+  {
     date: '2026-12-31',
     what: 'The order of sessions in the limonene trial',
     before: 'Did not say when the 15 mg limonene session took place.',
@@ -93,7 +135,7 @@ export const CORRECTIONS: Correction[] = [
     before: 'Dated them to around 2014 and after about 2014.',
     after:
       'Sunset Sherbet is dated 2012, though some accounts say 2014. Gelato is dated June 2014. Both dates come from an interview with the breeder.',
-    link: { href: '/history?strain=gelato#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=gelato', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
@@ -101,7 +143,7 @@ export const CORRECTIONS: Correction[] = [
     before: 'Said that it was made with DNA Genetics by 2011.',
     after:
       'The Crockett family says it bred Tangie on its farm by 2006 to 2008. DNA Genetics sold the seeds later.',
-    link: { href: '/history?strain=tangie#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=tangie', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
@@ -109,7 +151,7 @@ export const CORRECTIONS: Correction[] = [
     before: 'Said only that Ken Estes got it in Mendocino.',
     after:
       'Shows two versions. Estes says it came from Pomo growers in Humboldt County, and LA Weekly says Mendocino.',
-    link: { href: '/history?strain=granddaddy-purple#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=granddaddy-purple', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
@@ -117,7 +159,7 @@ export const CORRECTIONS: Correction[] = [
     before: 'Dated it “by 2020” and gave its parents as certain.',
     after:
       'It was first seen in December 2017. Its parents are widely held to be Zkittlez and Gelato, but that is hard to confirm.',
-    link: { href: '/history?strain=runtz#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=runtz', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
@@ -155,14 +197,14 @@ export const CORRECTIONS: Correction[] = [
     what: 'The parents of Bruce Banner',
     before: 'Said that Jason Holck disagreed with the listed parents.',
     after: 'Holck is the breeder and names a different parent, so the OG Kush link is now marked as disputed.',
-    link: { href: '/history?strain=bruce-banner#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=bruce-banner', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
     what: 'Where the Chemdog seeds came from',
     before: 'Said that 13 seeds were in the bag bought at the 1991 show.',
     after: 'The most detailed accounts say they came in an ounce mailed later. Both versions are shown.',
-    link: { href: '/history?strain=chemdog#atlas', label: 'Family tree' },
+    link: { href: '/history/family?strain=chemdog', label: 'Family tree' },
   },
   {
     date: '2026-12-31',
@@ -201,9 +243,9 @@ export const CORRECTIONS: Correction[] = [
   },
   {
     date: '2026-12-31',
-    what: 'Beta-caryophyllene oxide and THC-like effects',
-    before: 'Said that neither the terpene nor its oxide had THC-like effects in mice.',
-    after: 'Only the result for the oxide is reported in the abstract.',
+    what: 'Beta-caryophyllene, its oxide and THC-like effects',
+    before: 'Said that neither had THC-like effects in mice. Then, going by the abstract, that only the oxide was tested.',
+    after: 'The full text, read on 1 January 2027, tested both. Neither was THC-like at up to 30 mg/kg.',
     paperIds: ['wiley-2024-minor-cannabinoids-terpenes'],
   },
   {
@@ -211,7 +253,7 @@ export const CORRECTIONS: Correction[] = [
     what: 'Durban Poison as a parent of Girl Scout Cookies',
     before: 'Listed as widely reported.',
     after: 'Marked as disputed. The breeder Sherbinski told Leafly that “Durb” was not Durban Poison.',
-    link: { href: '/history?strain=girl-scout-cookies', label: 'Family tree' },
+    link: { href: '/history/family?strain=girl-scout-cookies', label: 'Family tree' },
   },
 ]
 

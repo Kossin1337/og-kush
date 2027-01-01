@@ -1,41 +1,37 @@
 @use '../../styles/tokens' as *;
 
-/* The best evidence for people comes first and is set largest. */
+/* One band under the other across the whole page. The further from people, the less light and the smaller the name. */
 .ladder {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
+  --bands: 7;
+
+  margin: 0 calc(-1 * var(--gutter)) -5rem;
   padding: 0;
   list-style: none;
 
   li {
+    // 1 for the first band, 0 for the last.
+    --light: calc(1 - var(--i) / (var(--bands) - 1));
+
     display: grid;
-    gap: 0.75rem 2.5rem;
-    align-items: center;
-    padding: 1.4rem clamp(1.4rem, 3vw, 2.25rem);
-    border-radius: 1.75rem;
-    background: $trichome;
+    gap: 0.5rem 3rem;
+    align-items: end;
+    padding: calc(1.4rem + 1.4rem * var(--light)) var(--gutter);
+    background: color-mix(in oklab, $limegreen calc(100% * var(--light)), $trichome);
 
     @include from($bp-lg) {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
     }
 
     &:first-child {
-      @include stage(80%, 30%, 80% 160%);
-    }
-
-    &:nth-child(2) {
-      background: $limegreen;
+      @include stage(80%, 30%, 60% 160%);
     }
   }
 
   h3 {
     margin: 0;
-    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
-
-    li:nth-child(-n + 2) & {
-      font-size: clamp(1.8rem, 3.2vw, 3rem);
-    }
+    font-size: calc(clamp(1.35rem, 1.9vw, 1.9rem) + clamp(0.9rem, 3.2vw, 3.6rem) * var(--light));
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   a {
@@ -47,6 +43,7 @@
 
   p {
     margin: 0;
+    padding-bottom: 0.55rem;
     line-height: 1.45;
   }
 }

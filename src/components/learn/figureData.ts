@@ -40,7 +40,7 @@ export const ENTOURAGE_TESTS: EntourageTest[] = [
   {
     paperId: 'carey-2024-terpenes-thc-rats',
     verdict: 'none',
-    text: 'In rats trained to recognize THC, linalool, limonene and humulene did not make THC more potent. Humulene made it less potent.',
+    text: 'In rats trained to recognize THC, linalool, limonene and humulene did not make THC more potent. Humulene made it slightly less potent at one dose.',
   },
   {
     paperId: 'mcdougall-2022-myrcene-arthritis',
@@ -60,7 +60,7 @@ export const ENTOURAGE_TESTS: EntourageTest[] = [
   {
     paperId: 'schwarz-2024-terpenes-pain',
     verdict: 'open',
-    text: 'In mice with nerve pain, five terpenes eased pain, but through an adenosine receptor. Blocking CB1, the receptor THC acts on, did not stop them.',
+    text: 'In mice with nerve pain, injected terpenes eased pain for a while, but through an adenosine receptor. Blocking CB1, the receptor THC acts on, changed nothing.',
   },
   {
     paperId: 'raz-2023-cb1-synergy',

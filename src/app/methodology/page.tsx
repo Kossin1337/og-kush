@@ -1,15 +1,14 @@
 import timeline from '@data/timeline.json'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
-import EvidenceLadder from '@/components/learn/EvidenceLadder'
 import { getPaper } from '@/components/learn/Cite'
 import { shortCite } from '@/components/research/paperInfo'
 import { type Correction, CORRECTIONS, EXCERPT_CHECK, PUBMED_CHECK } from '@/components/research/corrections'
+import PaperWall from '@/components/research/PaperWall'
 import ResultMark from '@/components/research/ResultMark'
 import { VERIFICATION_ORDER } from '@/components/research/studyTypes'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
-import { parseFinding, subjectOf } from '@/lib/paperFilters'
+import { subjectOf, toLibraryEntry } from '@/lib/paperFilters'
 import type { Source, Verification } from '@/lib/types'
 import styles from './page.module.scss'
 
@@ -54,9 +53,6 @@ const LEVEL: Record<Verification, string> = {
   'search-snippet': 'seen only in a search excerpt',
 }
 
-/** How far down each drawn page is filled. A picture of the level, not a measurement. */
-const DEPTH: Record<Verification, number> = { 'full-text': 1, dataset: 1, abstract: 0.34, 'search-snippet': 0.12 }
-
 /** Corrections shown before the rest folds away. */
 const RECENT = 6
 
@@ -75,10 +71,12 @@ function CorrectionList({ items }: { items: Correction[] }) {
       {items.map(({ date, what, before, after, paperIds = [], link }) => (
         <li key={what}>
           <h3>{what}</h3>
-          <dl>
+          <dl className={styles.change}>
             <div>
               <dt>Before</dt>
-              <dd>{before}</dd>
+              <dd>
+                <del>{before}</del>
+              </dd>
             </div>
             <div>
               <dt>Now</dt>
@@ -105,48 +103,61 @@ export default function MethodologyPage() {
     items.filter(({ verification }) => verification === level).length
   const opened = count('full-text', papers)
   const excerptOnly = count('search-snippet', papers)
-  const people = papers.filter((paper) => subjectOf(paper) === 'people').length
-  const tagged = (tag: 'null' | 'safety') =>
-    papers.filter(({ finding }) => parseFinding(finding).tags.includes(tag)).length
+  const entries = papers.map(toLibraryEntry)
+  const found = (result: 'null' | 'safety') => entries.filter((entry) => entry.result === result).length
+  const people = entries.filter(({ subject }) => subject === 'people').length
   const abstracts = count('abstract', papers)
   const profiles = strains.flatMap(({ terpeneProfile }) => terpeneProfile ?? [])
-  const profilesOpened = count('full-text', profiles)
-
   const documented = lineage.edges.filter(({ confidence }) => confidence === 'documented').length
-  // The least checked papers come first, where they are easiest to see.
-  const pages = [...papers].sort((a, b) => DEPTH[a.verification] - DEPTH[b.verification])
+
+  const steps = [
+    {
+      title: 'Find it',
+      text: 'Titles, authors and numbers must appear in a page, a search result or a dataset that was opened during the research. Nothing is written from memory.',
+    },
+    {
+      title: 'Say who was studied',
+      text: 'Each paper gets a study type and its limits. A result in animals or cells is never worded as an effect in people.',
+    },
+    {
+      title: 'Compare the abstract',
+      text: `First we tried to disprove ${EXCERPT_CHECK.papers} papers with search excerpts, and corrected ${EXCERPT_CHECK.corrected} entries. Then we compared ${PUBMED_CHECK.papers} with PubMed, and corrected the wording or a number in ${PUBMED_CHECK.corrected}.`,
+    },
+    {
+      title: 'Open the full text',
+      text: `An abstract can leave out a caveat or a number in a table. ${opened === 0 ? 'No paper has been through this step yet.' : `So far we have opened ${opened} papers.`} Human trials and safety reports come first, because mistakes there matter most.`,
+    },
+    ...(opened < papers.length
+      ? [
+          {
+            title: `${papers.length - opened} to go`,
+            text: `${number(abstracts)} are compared with their abstract only.${excerptOnly > 0 ? ` ${number(excerptOnly)} we have seen only in search excerpts.` : ''} Many of them are not free to read. Follow the link to the original before you rely on one.`,
+          },
+        ]
+      : []),
+  ]
 
   return (
     <>
-      <header className={styles.stage}>
-        <h1>How we check facts</h1>
-        <p className={styles.lead}>
+      <PaperWall
+        papers={entries.map(({ id, subject }, index) => ({ id, subject, verification: papers[index]!.verification }))}
+        steps={steps}
+      >
+        <h1>
           {opened === 0
-            ? `We have not read any of our ${papers.length} papers in full yet.`
-            : `We have opened ${opened} of our ${papers.length} papers to check what we cite.`}
-        </p>
-        <div className={styles.pages} aria-hidden="true">
-          {pages.map(({ id, verification }) => (
-            <i key={id} style={{ '--depth': `${DEPTH[verification] * 100}%` } as CSSProperties} />
-          ))}
-        </div>
-        <p className={styles.caption}>
-          Each page is one paper, dark as far down as we got. {number(abstracts)} were compared with the abstract their
-          authors published. {excerptOnly > 0 && `${number(excerptOnly)} we have seen only in search excerpts.`}
-        </p>
-      </header>
+            ? `${number(papers.length)} papers, each compared with its abstract`
+            : `Full text opened for ${number(opened)} of ${number(papers.length)} papers`}
+        </h1>
+        <p>How we check facts, and how far we have come</p>
+      </PaperWall>
 
       <section className={styles.section}>
         <div className={styles.head}>
           <h2>Where we stand today</h2>
-          <div>
-            <p>
-              Every fact needs a source. When we cannot find one, we leave the space empty instead of guessing. An
-              abstract confirms the main result in the authors’ own words. It can still leave out a caveat in the methods
-              or a number in a table.
-            </p>
-            <p>So treat our entries as signposts, and read the original before you rely on one.</p>
-          </div>
+          <p>
+            Every fact needs a source. When we cannot find one, we leave the space empty instead of guessing. This is how
+            far the checking has come, for papers and for everything else.
+          </p>
         </div>
         <ul className={styles.records}>
           {RECORDS.map(({ label, items }) => {
@@ -184,46 +195,6 @@ export default function MethodologyPage() {
         </p>
       </section>
 
-      <section className={styles.how}>
-        <h2>How an entry is made</h2>
-        <ol>
-          <li>
-            <h3>Find it</h3>
-            <p>
-              Titles, authors, numbers and identifiers must appear in a page, a search result or a dataset that was
-              opened during the research. Nothing is written from memory.
-            </p>
-          </li>
-          <li>
-            <h3>Label it</h3>
-            <p>
-              Each paper gets a study type, its limits, and a note on how closely we checked it. A result in animals or
-              cells is never worded as an effect in people.
-            </p>
-          </li>
-          <li>
-            <h3>Check it again</h3>
-            <p>
-              First we tried to disprove {EXCERPT_CHECK.papers} papers using search excerpts, and corrected{' '}
-              {EXCERPT_CHECK.corrected} entries. Then we compared all {PUBMED_CHECK.papers} papers with PubMed, and
-              corrected the wording or a number in {PUBMED_CHECK.corrected}. Both checks were finished on{' '}
-              {longDate(PUBMED_CHECK.date)}.
-            </p>
-          </li>
-          <li>
-            <h3>Open the source</h3>
-            <p>
-              For {number(profilesOpened)} of {number(profiles.length)} measured strain profiles, we opened the paper and
-              compared our numbers with its tables. We also opened {number(count('full-text', HISTORY))} of {number(HISTORY.length)} history sources.{' '}
-              {opened === 0
-                ? 'No paper finding has been through this step yet.'
-                : `For findings, this is done for ${opened} papers.`}{' '}
-              Human trials and safety reports come first, because mistakes there matter most.
-            </p>
-          </li>
-        </ol>
-      </section>
-
       <section className={styles.never}>
         <h2>What we never do</h2>
         <ul>
@@ -236,40 +207,26 @@ export default function MethodologyPage() {
       </section>
 
       <section className={styles.evidence}>
-        <div className={styles.head}>
-          <h2>Medical evidence</h2>
+        <h2 className={styles.tally}>
+          <Link href="/research?who=people">{people} papers</Link> studied people.{' '}
+          <Link href="/research?tag=null">
+            <ResultMark result="null" />
+            {found('null')}
+          </Link>{' '}
+          found no effect.{' '}
+          <Link href="/research?tag=safety">
+            <ResultMark result="safety" />
+            {found('safety')}
+          </Link>{' '}
+          are about safety.
+        </h2>
+        <div>
           <p>
-            Findings are labelled by study type. This is the order we use, from most to least useful for people. A review
-            is only as good as what it collected, so we count a review as human evidence only when it covered studies in
-            people.
+            Every finding carries its study type, and studies in people come first. A review is only as good as what it
+            collected, so we count one as human evidence only when it covered studies in people.
           </p>
+          <Link href="/learn/how-solid-is-a-study">What each kind of study can show</Link>
         </div>
-        <EvidenceLadder />
-        <ul className={styles.counts}>
-          <li>
-            <Link href="/research?who=people">
-              <strong>{people}</strong> <span>papers in people</span>
-            </Link>
-          </li>
-          <li>
-            <Link href="/research?tag=null">
-              <strong>{tagged('null')}</strong>{' '}
-              <span>
-                <ResultMark tags={['null']} size={18} />
-                found no effect
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link href="/research?tag=safety">
-              <strong>{tagged('safety')}</strong>{' '}
-              <span>
-                <ResultMark tags={['safety']} size={18} />
-                about safety
-              </span>
-            </Link>
-          </li>
-        </ul>
       </section>
 
       <div className={styles.pair}>

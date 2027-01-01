@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import MoleculeSketch from '@/components/molecule/MoleculeSketch'
+import CheckBadge from '@/components/research/CheckBadge'
 import SourceList from '@/components/SourceList'
 import { displayWidth, widestPart } from '@/components/terpenes/displayWidth'
-import FindingList, { FindingMarks } from '@/components/terpenes/FindingList'
-import { findingsFor } from '@/components/terpenes/findings'
+import FindingList from '@/components/terpenes/FindingList'
+import { findingsFor, humanReach } from '@/components/terpenes/findings'
 import { litProps } from '@/components/terpenes/lit'
 import MoleculeHero from '@/components/terpenes/MoleculeHero'
 import { leadsIn, occurrence } from '@/components/terpenes/occurrence'
@@ -71,10 +72,9 @@ export default async function TerpenePage({ params }: Props) {
   const findings = findingsFor(terpene, papers)
   const count = (outcome: string) => findings.filter((finding) => finding.outcome === outcome).length
   const inPeople = findings.filter(({ subject }) => subject === 'people')
-  const human = inPeople.filter(({ mixture }) => !mixture).length
-  const cited = findings.flatMap((finding) => finding.papers)
-  const unread = cited.some(({ verification }) => verification !== 'full-text')
-  const excerpts = cited.some(({ verification }) => verification === 'search-snippet')
+  const mixed = inPeople.filter(({ mixture }) => mixture).length
+  const reach = humanReach(findings)
+  const cited = [...new Map(findings.flatMap((finding) => finding.papers).map((paper) => [paper.id, paper])).values()]
   const where = occurrence(terpene.id, strains)
   const leads = leadsIn(where)
   const listed = where.measured.length + where.ranked.length
@@ -113,30 +113,33 @@ export default async function TerpenePage({ params }: Props) {
         )}
       </header>
 
-      <section className={styles.section}>
-        <h2>What was found</h2>
-        {findings.length > 0 && <FindingMarks findings={findings} />}
-        {findings.length === 0 ? (
-          <p className={styles.nothing}>We have no sourced findings on this terpene yet. That is a gap in the research we hold, not a sign that it does nothing or that it is safe.</p>
-        ) : (
-          <div className={styles.summary}>
-            <p>
-              {plural(findings.length, 'finding')}, {human > 0 ? `${human} from studies in people` : inPeople.length > 0 ? 'in people only as part of a mixture' : 'none from studies in people'}.{' '}
-              {count('null') > 0 && `${count('null')} looked for an effect and found none. `}
-              {count('safety') > 0
-                ? `${count('safety')} ${count('safety') === 1 ? 'is' : 'are'} about safety. `
-                : 'Our library holds no safety finding on this terpene, which does not show that it is safe. '}
-              These findings are about the terpene, not about any strain that contains it.
+      <section>
+        <div className={styles.summary}>
+          <h2>What was found</h2>
+          {findings.length === 0 ? (
+            <p className={styles.nothing}>
+              We have no sourced findings on this terpene yet. That is a gap in the research we hold, not a sign that it
+              does nothing or that it is safe.
             </p>
-            {unread && (
+          ) : (
+            <div>
               <p>
-                We checked the papers on this page against their published abstracts and have not read them in full
-                {excerpts ? '. The ones marked below we have seen only in search excerpts.' : '.'}
+                {plural(findings.length, 'finding')},{' '}
+                {reach === 'none' ? 'none from studies in people' : `${inPeople.length} from studies in people`}
+                {reach === 'mixture'
+                  ? ', who got it only as part of a mixture'
+                  : mixed > 0 && `, ${mixed} of them with a mixture`}
+                . {count('null') > 0 && `${count('null')} looked for an effect and found none. `}
+                {count('safety') > 0
+                  ? `${count('safety')} ${count('safety') === 1 ? 'is' : 'are'} about safety. `
+                  : 'Our library holds no safety finding on this terpene, which does not show that it is safe. '}
+                These findings are about the terpene, not about any strain that contains it.
               </p>
-            )}
-          </div>
-        )}
-        {findings.length > 0 && <FindingList findings={findings} />}
+              <CheckBadge papers={cited} />
+            </div>
+          )}
+        </div>
+        {findings.length > 0 && <FindingList findings={findings} molecule={molecule} />}
       </section>
 
       <section className={styles.strains}>

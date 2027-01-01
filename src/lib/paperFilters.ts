@@ -1,3 +1,4 @@
+import { type PaperResult, RESULT_LABEL, resultOf, RESULTS } from './paperResult'
 import type { EvidenceLevel, Paper } from './types'
 
 /** `topics` is optional in the data. Everything here works without it. */
@@ -51,7 +52,7 @@ export const SUBJECT_NOTE: Record<Subject, string> = {
   reviews: 'These summarise other papers, mostly lab and animal work. We do not count them as human evidence.',
   animals: 'Mostly mice and rats, often at doses far above ordinary use. A lead, not proof for people.',
   cells: 'Cells or receptors in a dish. This shows what could happen, not what does happen in a body.',
-  chemistry: 'Measures of what is in the plant or its vapour. Nobody was given anything.',
+  chemistry: 'What labs measured in the plant or its vapour. This is chemistry, not effects.',
 }
 
 const SUBJECT_BY_LEVEL: Record<EvidenceLevel, Subject> = {
@@ -81,6 +82,7 @@ export interface LibraryEntry {
   terpenes: string[]
   topics: string[]
   tags: FindingTag[]
+  result: PaperResult
   finding: string
   limitations: string | null
 }
@@ -89,6 +91,7 @@ const authorText = (authors: Paper['authors']) => (Array.isArray(authors) ? auth
 
 export function toLibraryEntry(paper: Paper): LibraryEntry {
   const { text, tags } = parseFinding(paper.finding)
+  const subject = subjectOf(paper)
   return {
     id: paper.id,
     title: paper.title,
@@ -96,10 +99,11 @@ export function toLibraryEntry(paper: Paper): LibraryEntry {
     journal: paper.journal,
     year: paper.year,
     level: paper.evidenceLevel,
-    subject: subjectOf(paper),
+    subject,
     terpenes: paper.terpenes,
     topics: paper.topics ?? [],
     tags,
+    result: resultOf(paper, tags, subject),
     finding: text,
     limitations: paper.limitations,
   }
@@ -107,10 +111,11 @@ export function toLibraryEntry(paper: Paper): LibraryEntry {
 
 /* ---------- Filters and the URL ---------- */
 
-export type Sort = 'evidence' | 'newest' | 'oldest' | 'title'
+export type Sort = 'evidence' | 'found' | 'newest' | 'oldest' | 'title'
 
 export const SORT_LABEL: Record<Sort, string> = {
   evidence: 'Closest to people',
+  found: 'What they found',
   newest: 'Newest first',
   oldest: 'Oldest first',
   title: 'Title, A to Z',
@@ -124,8 +129,8 @@ export interface PaperFilters {
   topic: string
   /** Published in this year or later. */
   since: number | null
-  /** A paper matches when it has any of these. */
-  tags: FindingTag[]
+  /** A paper matches when it reports any of these. */
+  found: PaperResult[]
   sort: Sort
 }
 
@@ -136,7 +141,7 @@ export const NO_FILTERS: PaperFilters = {
   terpene: '',
   topic: '',
   since: null,
-  tags: [],
+  found: [],
   sort: 'evidence',
 }
 
@@ -145,7 +150,7 @@ const oneOf = <T extends string>(value: string | null, allowed: readonly T[]): T
 
 export function parseFilters(params: Pick<URLSearchParams, 'get' | 'getAll'>): PaperFilters {
   const since = params.get('since') ?? ''
-  const tags = params.getAll('tag')
+  const found = params.getAll('tag')
   return {
     q: params.get('q') ?? '',
     who: oneOf(params.get('who'), SUBJECTS) ?? '',
@@ -153,7 +158,7 @@ export function parseFilters(params: Pick<URLSearchParams, 'get' | 'getAll'>): P
     terpene: params.get('terpene') ?? '',
     topic: params.get('topic') ?? '',
     since: /^\d{4}$/.test(since) ? Number(since) : null,
-    tags: (Object.keys(TAG_LABEL) as FindingTag[]).filter((tag) => tags.includes(tag)),
+    found: RESULTS.filter((result) => found.includes(result)),
     sort: oneOf(params.get('sort'), Object.keys(SORT_LABEL) as Sort[]) ?? 'evidence',
   }
 }
@@ -167,7 +172,7 @@ export function filtersToQuery(filters: PaperFilters): string {
   if (filters.terpene) params.set('terpene', filters.terpene)
   if (filters.topic) params.set('topic', filters.topic)
   if (filters.since) params.set('since', String(filters.since))
-  for (const tag of filters.tags) params.append('tag', tag)
+  for (const result of filters.found) params.append('tag', result)
   if (filters.sort !== 'evidence') params.set('sort', filters.sort)
   return params.toString()
 }
@@ -199,6 +204,7 @@ export function matchesQuery(entry: LibraryEntry, query: string): boolean {
       ...entry.terpenes,
       ...entry.topics,
       ...entry.tags.map((tag) => TAG_LABEL[tag]),
+      RESULT_LABEL[entry.result],
     ].join(' '),
   )
   return words.every((word) => text.includes(word))
@@ -210,7 +216,8 @@ export const matchesFilters = (entry: LibraryEntry, filters: PaperFilters): bool
   (!filters.terpene || entry.terpenes.includes(filters.terpene)) &&
   (!filters.topic || entry.topics.includes(filters.topic)) &&
   (!filters.since || (entry.year ?? 0) >= filters.since) &&
-  (filters.tags.length === 0 || filters.tags.some((tag) => entry.tags.includes(tag))) &&
+  (filters.found.length === 0 ||
+    filters.found.some((result) => result === entry.result || entry.tags.some((tag) => tag === result))) &&
   matchesQuery(entry, filters.q)
 
 /** Human trials and pooled trials lead inside a group; narrative reviews follow. */
@@ -233,6 +240,7 @@ export function sortEntries(entries: LibraryEntry[], sort: Sort): LibraryEntry[]
       SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) ||
       LEVEL_RANK[a.level] - LEVEL_RANK[b.level] ||
       newestFirst(a, b),
+    found: (a, b) => RESULTS.indexOf(a.result) - RESULTS.indexOf(b.result) || compare.evidence(a, b),
     newest: newestFirst,
     // Papers without a year go last in both directions.
     oldest: (a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.title.localeCompare(b.title),
@@ -245,29 +253,31 @@ export interface EntryGroup {
   key: string
   heading: string
   subject?: Subject
+  result?: PaperResult
   entries: LibraryEntry[]
 }
 
-/** Groups already-sorted entries by who was studied, by year, or not at all, to match the sort. */
+const groupOf = ({ subject, result, year }: LibraryEntry, sort: Sort): Omit<EntryGroup, 'entries'> => {
+  switch (sort) {
+    case 'evidence':
+      return { key: subject, heading: SUBJECT_LABEL[subject], subject }
+    case 'found':
+      return { key: result, heading: RESULT_LABEL[result], result }
+    case 'title':
+      return { key: 'title', heading: 'All titles' }
+    default:
+      return year ? { key: String(year), heading: String(year) } : { key: 'none', heading: 'Year not recorded' }
+  }
+}
+
+/** Groups already-sorted entries to match the sort: by who was studied, by result, by year, or not at all. */
 export function groupEntries(entries: LibraryEntry[], sort: Sort): EntryGroup[] {
   const groups: EntryGroup[] = []
   for (const entry of entries) {
-    const key =
-      sort === 'evidence' ? entry.subject : sort === 'title' ? 'title' : entry.year ? String(entry.year) : 'none'
+    const group = groupOf(entry, sort)
     const last = groups.at(-1)
-    if (last?.key === key) {
-      last.entries.push(entry)
-      continue
-    }
-    const heading =
-      sort === 'evidence'
-        ? SUBJECT_LABEL[entry.subject]
-        : key === 'title'
-          ? 'All titles'
-          : key === 'none'
-            ? 'Year not recorded'
-            : key
-    groups.push({ key, heading, subject: sort === 'evidence' ? entry.subject : undefined, entries: [entry] })
+    if (last?.key === group.key) last.entries.push(entry)
+    else groups.push({ ...group, entries: [entry] })
   }
   return groups
 }

@@ -1,94 +1,95 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import { useState } from 'react'
+import { type CSSProperties, useRef } from 'react'
 import SubjectMark from '@/components/research/SubjectMark'
+import { useCrossing } from '@/components/research/useCrossing'
 import { type Subject, SUBJECT_LABEL } from '@/lib/paperFilters'
 import { type EntourageTest, type Verdict, VERDICT_LABEL } from '../figureData'
 import styles from './EntourageLedger.module.scss'
 
 export type LedgerTest = EntourageTest & { subject: Subject; cite: string }
 
-const VIEWS: { label: string; subjects: Subject[] }[] = [
-  { label: 'All tests', subjects: ['people', 'animals', 'cells'] },
-  { label: 'People and animals', subjects: ['people', 'animals'] },
-  { label: 'People only', subjects: ['people'] },
-]
-const VERDICTS = Object.keys(VERDICT_LABEL) as Verdict[]
+const VERDICTS: Verdict[] = ['found', 'none', 'open']
+/** From the ground up: what was done in people carries the rest. */
+const FLOORS: Subject[] = ['people', 'animals', 'cells']
 
+const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const word = (count: number) => WORDS[count] ?? String(count)
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/**
+ * All tests of the idea as balls in three tubes. The reader passes them one by one, and each lights up in its tube.
+ * At the end the tests in cells leave, then those in animals, and what is left is what we know about people.
+ */
 export default function EntourageLedger({ tests }: { tests: LedgerTest[] }) {
-  const [view, setView] = useState(0)
-  const reduceMotion = useReducedMotion()
-  const subjects = VIEWS[view]?.subjects ?? []
-  const count = (verdict: Verdict) =>
-    tests.filter((test) => test.verdict === verdict && subjects.includes(test.subject)).length
+  const root = useRef<HTMLDivElement>(null)
+  const at = useCrossing(root, '[data-step]')
+  const floors: Subject[] = at === 'only-people' ? ['people'] : at === 'no-cells' ? ['people', 'animals'] : FLOORS
+  const lit = tests.find(({ paperId }) => paperId === at)
+  const tube = (verdict: Verdict) =>
+    FLOORS.flatMap((subject) => tests.filter((test) => test.verdict === verdict && test.subject === subject))
+  const left = (verdict: Verdict, subjects: Subject[] = floors) => tube(verdict).filter(({ subject }) => subjects.includes(subject)).length
+  const count = (subject: Subject) => tests.filter((test) => test.subject === subject).length
 
   return (
-    <div className={styles.ledger}>
-      <p className={styles.intro}>
-        These studies tested terpenes with cannabinoids, or are often quoted as if they did. See what is left when you
-        only count work closer to people.
-      </p>
-      <fieldset className={styles.views}>
-        <legend>Count</legend>
-        {VIEWS.map(({ label }, index) => (
-          <label key={label}>
-            <input type="radio" name="ledger-view" checked={view === index} onChange={() => setView(index)} />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <p className={styles.tally} aria-live="polite">
+    <div ref={root} className={styles.run}>
+      <div className={styles.picture} aria-hidden="true" data-lit={lit ? true : undefined}>
         {VERDICTS.map((verdict) => (
-          <span key={verdict}>
-            <strong>{count(verdict)}</strong> {VERDICT_LABEL[verdict].toLowerCase()}
-          </span>
+          <div key={verdict} className={styles.tube} data-verdict={verdict}>
+            <ul>
+              {tube(verdict).map((test, index) => (
+                <li
+                  key={test.paperId}
+                  data-now={test.paperId === at || undefined}
+                  data-gone={!floors.includes(test.subject) || undefined}
+                  style={{ '--i': index } as CSSProperties}
+                >
+                  <SubjectMark subject={test.subject} size={40} />
+                </li>
+              ))}
+            </ul>
+            <p>
+              <b>{left(verdict)}</b> {VERDICT_LABEL[verdict].toLowerCase()}
+            </p>
+          </div>
         ))}
-      </p>
-      <AnimatePresence initial={false}>
-        {VIEWS[0]?.subjects
-          .filter((subject) => subjects.includes(subject))
-          .map((subject) => (
-            <motion.section
-              key={subject}
-              className={styles.row}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.35 }}
-            >
-              <h3>
-                <SubjectMark subject={subject} size={26} />
-                {SUBJECT_LABEL[subject]}
-              </h3>
-              <div className={styles.cells}>
-                {VERDICTS.map((verdict) => {
-                  const cell = tests.filter((test) => test.verdict === verdict && test.subject === subject)
-                  return (
-                    <div key={verdict} data-verdict={verdict}>
-                      <h4>{VERDICT_LABEL[verdict]}</h4>
-                      {cell.length === 0 ? (
-                        <p>No study here</p>
-                      ) : (
-                        <ul>
-                          {cell.map(({ paperId, what, cite }) => (
-                            <li key={paperId}>
-                              {what}. <Link href={`/research/${paperId}`}>{cite}</Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </motion.section>
-          ))}
-      </AnimatePresence>
-      <p className={styles.note}>
-        Counting studies is not the same as weighing them. The point is how few of them involved people.
-      </p>
+      </div>
+
+      <div className={styles.steps}>
+        <p data-step id="all-tests" className={styles.lead}>
+          {tests.length} studies tested terpenes with cannabinoids, or are often quoted as if they did.
+        </p>
+        {VERDICTS.map((verdict) => (
+          <section key={verdict} data-verdict={verdict}>
+            <h3>{VERDICT_LABEL[verdict]}</h3>
+            <ul>
+              {tube(verdict).map(({ paperId, text, subject, cite }) => (
+                <li key={paperId} id={paperId} data-step>
+                  <p>{text}</p>
+                  <Link href={`/research/${paperId}`}>
+                    <SubjectMark subject={subject} size={18} />
+                    {cite}, {SUBJECT_LABEL[subject].toLowerCase()}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p data-step id="no-cells" className={styles.lead}>
+          Now leave out the {word(count('cells'))} tests in cells.
+        </p>
+        <div data-step id="only-people" className={styles.lead}>
+          <p>And the {word(count('animals'))} in animals.</p>
+          <p>
+            In people, {word(left('found', ['people']))} found an interaction, {word(left('none', ['people']))} found none and{' '}
+            {word(left('open', ['people']))} cannot settle it. {capital(word(count('people')))} studies are all there is.
+          </p>
+          <p className={styles.note}>
+            Counting is not weighing, and our library may have missed one. The point is how few involved people.
+          </p>
+        </div>
+      </div>
     </div>
   )
 }

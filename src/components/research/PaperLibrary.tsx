@@ -2,9 +2,8 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  type FindingTag,
   filtersToQuery,
   groupEntries,
   type LibraryEntry,
@@ -18,13 +17,17 @@ import {
   type Subject,
   SUBJECT_LABEL,
   SUBJECT_NOTE,
+  SUBJECTS,
   TAG_LABEL,
   topicLabel,
 } from '@/lib/paperFilters'
+import { type PaperResult, RESULT_LABEL, RESULTS } from '@/lib/paperResult'
+import { resultSentence } from '@/lib/paperSentence'
 import EvidenceField from './EvidenceField'
-import FindingTags from './FindingTags'
+import ResultMark from './ResultMark'
 import SubjectMark from './SubjectMark'
 import styles from './PaperLibrary.module.scss'
+import { useCrossing } from './useCrossing'
 import { useUrlQuery } from './useUrlQuery'
 
 export interface Choice {
@@ -37,14 +40,34 @@ interface Props {
   /** Study types in evidence order. */
   types: Choice[]
   terpenes: Choice[]
-  /** The page's opening, so chart and filters share its light. */
+  /** Stands under the sentence, for example how the papers were checked. */
   children: ReactNode
 }
 
 /** Long groups start short. Every entry stays in the HTML, so search engines and no-script readers get all of it. */
 const FIRST = 8
 
-const papersText = (count: number) => (count === 1 ? '1 paper' : `${count} papers`)
+const QUESTIONS: { sort: Sort; also?: Sort; label: string; rest?: string }[] = [
+  { sort: 'evidence', also: 'title', label: 'Who', rest: ' was studied' },
+  { sort: 'found', label: 'What', rest: ' was found' },
+  { sort: 'newest', also: 'oldest', label: 'When' },
+]
+
+const KEY_LABEL: Record<PaperResult, string> = {
+  safety: 'Safety',
+  null: 'No effect',
+  mixed: 'Mixed',
+  effect: 'An effect',
+  measured: 'Measured',
+}
+
+const RESULT_NOTE: Record<PaperResult, string> = {
+  safety: 'Harm, or a sign of it. These count as much as any good news.',
+  null: 'Someone looked for an effect and did not see one.',
+  mixed: 'Better on one measure and not on another, or studies that disagree.',
+  effect: 'Something changed. In a dish or a mouse, that is not a benefit for people.',
+  measured: 'These describe plants, products, smells or uptake. They test no effect.',
+}
 
 function Select({
   label,
@@ -81,7 +104,8 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
   const [query, setQuery] = useUrlQuery()
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<string[]>([])
-  const filters = parseFilters(new URLSearchParams(query))
+  const list = useRef<HTMLDivElement>(null)
+  const filters = useMemo(() => parseFilters(new URLSearchParams(query)), [query])
 
   // Old links pointed at /research#paper-id. Those papers now have their own page.
   useEffect(() => {
@@ -89,10 +113,17 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
     if (id && entries.some((entry) => entry.id === id)) router.replace(`/research/${id}`)
   }, [entries, router])
 
-  const update = (change: Partial<PaperFilters>) => setQuery(filtersToQuery({ ...filters, ...change }))
-  const toggleTag = (tag: FindingTag) =>
-    update({ tags: filters.tags.includes(tag) ? filters.tags.filter((t) => t !== tag) : [...filters.tags, tag] })
-  const withSubject = (who: Subject): PaperFilters => ({ ...filters, who: filters.who === who ? '' : who })
+  const update = (change: Partial<PaperFilters>) => {
+    setQuery(filtersToQuery({ ...filters, ...change }))
+    // The list has changed, so start it from the top. Side by side, the page itself starts there.
+    const papers = list.current
+    if (papers && papers.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: window.matchMedia('(min-width: 68rem)').matches ? 0 : papers.offsetTop - 220, behavior: 'instant' })
+    }
+  }
+  const toggleSubject = (who: Subject) => update({ who: filters.who === who ? '' : who })
+  const toggleFound = (result: PaperResult) =>
+    update({ found: filters.found.includes(result) ? filters.found.filter((item) => item !== result) : [...filters.found, result] })
 
   const options = useMemo(() => {
     const count = (test: (entry: LibraryEntry) => boolean) => entries.filter(test).length
@@ -117,10 +148,15 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
     }
   }, [entries, types, terpenes])
 
-  const visible = entries.filter((entry) => matchesFilters(entry, filters))
+  const visible = useMemo(() => entries.filter((entry) => matchesFilters(entry, filters)), [entries, filters])
+  const matching = useMemo(() => new Set(visible.map(({ id }) => id)), [visible])
   const groups = groupEntries(sortEntries(visible, filters.sort), filters.sort)
+  // The chart shows where in the library the reader is.
+  const here = useCrossing(list, 'li[data-paper]', `${query} ${expanded.length}`, 30)
+
   const typeLabel = (id: string) => types.find((type) => type.id === id)?.label ?? id
   const terpeneLabel = (id: string) => terpenes.find((terpene) => terpene.id === id)?.label ?? id.replace(/-/g, ' ')
+  const sentence = resultSentence(visible, filters, terpeneLabel)
 
   const active: { key: string; label: string; clear: Partial<PaperFilters> }[] = [
     ...(filters.q.trim() ? [{ key: 'q', label: `“${filters.q.trim()}”`, clear: { q: '' } }] : []),
@@ -129,89 +165,47 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
     ...(filters.terpene ? [{ key: 'terpene', label: terpeneLabel(filters.terpene), clear: { terpene: '' } }] : []),
     ...(filters.topic ? [{ key: 'topic', label: topicLabel(filters.topic), clear: { topic: '' } }] : []),
     ...(filters.since ? [{ key: 'since', label: `${filters.since} or later`, clear: { since: null } }] : []),
-    ...filters.tags.map((tag) => ({
-      key: tag,
-      label: TAG_LABEL[tag],
-      clear: { tags: filters.tags.filter((t) => t !== tag) },
+    ...filters.found.map((result) => ({
+      key: result,
+      label: RESULT_LABEL[result],
+      clear: { found: filters.found.filter((item) => item !== result) },
     })),
   ]
   const inPanel = active.filter(({ key }) => ['type', 'terpene', 'topic', 'since'].includes(key)).length
 
   return (
-    <>
-      <div className={styles.stage}>
-        {children}
-        <EvidenceField
-          entries={entries}
-          matching={new Set(visible.map(({ id }) => id))}
-          active={filters.who}
-          hrefFor={(subject) => `/research?${filtersToQuery(withSubject(subject))}`}
-          onPick={(subject) => update({ who: withSubject(subject).who })}
-        />
+    <div className={styles.library} data-filtered={active.length > 0 || undefined}>
+      <div className={styles.desk}>
+        <header className={styles.intro}>
+          <h1 data-length={sentence.length < 32 ? 'short' : sentence.length < 56 ? 'medium' : 'long'}>{sentence}</h1>
+          <p className={styles.spoken} role="status">
+            {sentence}
+          </p>
+          {children}
+        </header>
+
         <form className={styles.controls} action="/research" role="search" onSubmit={(event) => event.preventDefault()}>
-          <div className={styles.top}>
-            <label className={styles.search}>
-              <span className={styles.spoken}>Search papers</span>
-              <input
-                type="search"
-                name="q"
-                value={filters.q}
-                placeholder="Search papers: “sleep”, “rats” or an author"
-                onChange={(event) => update({ q: event.target.value })}
-              />
-            </label>
-          </div>
-          <div className={styles.toggles}>
-            <label>
-              <input
-                type="checkbox"
-                name="who"
-                value="people"
-                checked={filters.who === 'people'}
-                onChange={() => update({ who: withSubject('people').who })}
-              />
-              Human evidence only
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="tag"
-                value="null"
-                checked={filters.tags.includes('null')}
-                onChange={() => toggleTag('null')}
-              />
-              No effect found
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="tag"
-                value="safety"
-                checked={filters.tags.includes('safety')}
-                onChange={() => toggleTag('safety')}
-              />
-              Safety findings
-            </label>
-            <button
-              type="button"
-              className={styles.more}
-              aria-expanded={open}
-              aria-controls="paper-filters"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? 'Fewer filters' : 'More filters'}
-              {inPanel > 0 && ` (${inPanel} on)`}
-            </button>
-          </div>
-          <div className={styles.panel} id="paper-filters" data-open={open || undefined}>
-            <Select
-              label="Study type"
-              name="type"
-              value={filters.type}
-              any="Any study type"
-              options={options.types}
-              onChange={(type) => update({ type })}
+          <label className={styles.search}>
+            <span className={styles.spoken}>Search papers</span>
+            <input
+              type="search"
+              name="q"
+              value={filters.q}
+              placeholder="Try “sleep”, “rats” or an author"
+              onChange={(event) => update({ q: event.target.value })}
             />
+          </label>
+          <button
+            type="button"
+            className={styles.more}
+            aria-expanded={open}
+            aria-controls="paper-filters"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? 'Close filters' : 'More filters'}
+            {inPanel > 0 && ` (${inPanel})`}
+          </button>
+          <div className={styles.panel} id="paper-filters" data-open={open || undefined}>
             <Select
               label="Terpene"
               name="terpene"
@@ -231,6 +225,14 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
               />
             )}
             <Select
+              label="Study type"
+              name="type"
+              value={filters.type}
+              any="Any study type"
+              options={options.types}
+              onChange={(type) => update({ type })}
+            />
+            <Select
               label="Published"
               name="since"
               value={filters.since ? String(filters.since) : ''}
@@ -239,58 +241,113 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
               onChange={(since) => update({ since: since ? Number(since) : null })}
             />
             <Select
-              label="Sort by"
+              label="List order"
               name="sort"
               value={filters.sort}
               options={Object.entries(SORT_LABEL).map(([id, label]) => ({ id, label }))}
               onChange={(sort) => update({ sort: sort as Sort })}
             />
           </div>
+
+          <fieldset className={styles.results}>
+            <legend className={styles.spoken}>Show only these papers</legend>
+            <label>
+              <input
+                type="checkbox"
+                name="who"
+                value="people"
+                checked={filters.who === 'people'}
+                onChange={() => toggleSubject('people')}
+              />
+              <SubjectMark subject="people" size={16} />
+              In people
+            </label>
+            {RESULTS.map((result) => (
+              <label key={result}>
+                <input
+                  type="checkbox"
+                  name="tag"
+                  value={result}
+                  checked={filters.found.includes(result)}
+                  onChange={() => toggleFound(result)}
+                />
+                <ResultMark result={result} size={17} />
+                {KEY_LABEL[result]}
+              </label>
+            ))}
+          </fieldset>
           <noscript>
             <button type="submit">Apply filters</button>
           </noscript>
         </form>
+
+        <div className={styles.chart}>
+          <fieldset className={styles.questions}>
+            <legend className={styles.spoken}>Sort the papers by</legend>
+            {QUESTIONS.map(({ sort, also, label, rest }) => (
+              <label key={sort}>
+                <input
+                  type="radio"
+                  name="question"
+                  checked={filters.sort === sort || filters.sort === also}
+                  onChange={() => update({ sort })}
+                />
+                <span>
+                  {label}
+                  {rest && <span>{rest}</span>}?
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <div className={styles.marks}>
+            <EvidenceField
+              entries={entries}
+              matching={matching}
+              sort={filters.sort}
+              active={filters.sort === 'found' ? filters.found : [filters.who]}
+              onPick={(key) =>
+                filters.sort === 'found'
+                  ? toggleFound(key as PaperResult)
+                  : toggleSubject(SUBJECTS.find((subject) => subject === key) ?? 'people')
+              }
+              here={here}
+            />
+          </div>
+        </div>
       </div>
 
-      <div className={styles.body}>
-        <div className={styles.status}>
-          <p aria-live="polite">
-            {visible.length === entries.length
-              ? `All ${papersText(entries.length)}`
-              : `${visible.length} of ${papersText(entries.length)}`}
-          </p>
-          {active.length > 0 && (
-            <ul>
-              {active.map(({ key, label, clear }) => (
-                <li key={key}>
-                  <button type="button" onClick={() => update(clear)} aria-label={`Remove filter: ${label}`}>
-                    {label}
-                    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                      <path d="M1 1l8 8M9 1L1 9" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                  </button>
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  className={styles.clear}
-                  onClick={() => setQuery(filtersToQuery({ ...NO_FILTERS, sort: filters.sort }))}
-                >
-                  Clear all
+      <div className={styles.body} id="papers" ref={list}>
+        {active.length > 0 && (
+          <ul className={styles.active} aria-label="Filters in use">
+            {active.map(({ key, label, clear }) => (
+              <li key={key}>
+                <button type="button" onClick={() => update(clear)} aria-label={`Remove filter: ${label}`}>
+                  {label}
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1 1l8 8M9 1L1 9" stroke="currentColor" strokeWidth="2" />
+                  </svg>
                 </button>
               </li>
-            </ul>
-          )}
-        </div>
+            ))}
+            <li>
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={() => setQuery(filtersToQuery({ ...NO_FILTERS, sort: filters.sort }))}
+              >
+                Clear all
+              </button>
+            </li>
+          </ul>
+        )}
 
         {visible.length === 0 && (
           <div className={styles.empty}>
-            <h2>No papers match</h2>
+            <h2>A gap</h2>
             <p>
-              That can mean nobody has studied it, or that we have not added the study yet.
-              {filters.who === 'people' && ' Many terpenes have never been tested in people.'} Remove a filter above to
-              widen the search.
+              Perhaps nobody has studied it, or we have not added the study yet.
+              {filters.who === 'people' && ' Many terpenes have never been tested in people.'} Remove a filter to widen
+              the search.
             </p>
           </div>
         )}
@@ -302,26 +359,34 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
             <section key={group.key} className={styles.group}>
               <header>
                 <h2>
-                  {group.subject && <SubjectMark subject={group.subject} size={56} />}
+                  {group.subject && <SubjectMark subject={group.subject} size={40} />}
+                  {group.result && <ResultMark result={group.result} size={34} />}
                   {group.heading}
+                  <span>{group.entries.length}</span>
                 </h2>
                 {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
+                {group.result && <p>{RESULT_NOTE[group.result]}</p>}
               </header>
               <ul>
                 {group.entries.map((entry, index) => (
                   <li
                     key={entry.id}
                     id={entry.id}
+                    data-paper
+                    data-morph="field"
                     hidden={folded && index >= FIRST}
-                    data-result={entry.tags.find((tag) => tag !== 'entourage')}
+                    data-result={entry.result}
                   >
-                    <div className={styles.meta}>
-                      <strong>
-                        {!group.subject && <SubjectMark subject={entry.subject} size={18} />}
+                    <span className={styles.shape}>
+                      <ResultMark result={entry.result} size={56} />
+                    </span>
+                    <p className={styles.meta}>
+                      <strong>{RESULT_LABEL[entry.result]}</strong>{' '}
+                      <span>
                         {typeLabel(entry.level)}
-                      </strong>
-                      <FindingTags tags={entry.tags} />
-                    </div>
+                        {entry.tags.includes('entourage') && `, ${TAG_LABEL.entourage.toLowerCase()}`}
+                      </span>
+                    </p>
                     <p className={styles.finding}>{entry.finding}</p>
                     {entry.limitations && (
                       <p className={styles.limits}>
@@ -344,6 +409,6 @@ export default function PaperLibrary({ entries, types, terpenes, children }: Pro
           )
         })}
       </div>
-    </>
+    </div>
   )
 }

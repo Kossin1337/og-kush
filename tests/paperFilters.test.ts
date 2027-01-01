@@ -72,7 +72,7 @@ describe('filters in the URL', () => {
       terpene: 'alpha-pinene',
       topic: 'sleep',
       since: 2015,
-      tags: ['null' as const, 'safety' as const],
+      found: ['safety' as const, 'null' as const],
       sort: 'newest' as const,
     }
     expect(parseFilters(new URLSearchParams(filtersToQuery(filters)))).toEqual(filters)
@@ -92,8 +92,8 @@ describe('matching', () => {
   })
   it('treats tags as alternatives and other filters as requirements', () => {
     const nullTrial = entry({ evidenceLevel: 'rct', finding: 'NULL RESULT. None.' })
-    expect(matchesFilters(nullTrial, { ...NO_FILTERS, tags: ['null', 'safety'] })).toBe(true)
-    expect(matchesFilters(nullTrial, { ...NO_FILTERS, tags: ['null'], who: 'animals' })).toBe(false)
+    expect(matchesFilters(nullTrial, { ...NO_FILTERS, found: ['null', 'safety'] })).toBe(true)
+    expect(matchesFilters(nullTrial, { ...NO_FILTERS, found: ['null'], who: 'animals' })).toBe(false)
   })
   it('works without topics, and with them', () => {
     expect(matchesFilters(entry({}), { ...NO_FILTERS, topic: 'sleep' })).toBe(false)
@@ -122,9 +122,10 @@ describe('sorting and grouping', () => {
     expect(ids(sortEntries(list, 'title'))).toEqual(['c', 'a', 'b'])
   })
   it('groups to match the sort', () => {
-    const headings = (sort: 'evidence' | 'newest' | 'title') =>
+    const headings = (sort: 'evidence' | 'found' | 'newest' | 'title') =>
       groupEntries(sortEntries(list, sort), sort).map(({ heading }) => heading)
     expect(headings('evidence')).toEqual(['People', 'Cells'])
+    expect(headings('found')).toEqual(['Found an effect'])
     expect(headings('newest')).toEqual(['2024', '2010', 'Year not recorded'])
     expect(headings('title')).toEqual(['All titles'])
   })

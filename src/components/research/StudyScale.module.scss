@@ -1,44 +1,41 @@
 @use '../../styles/tokens' as *;
 
-/* Five steps towards a person. The step this study stands on is lit and stands taller. */
+/* Five figures on one ground, a person at the end of the line. Only the one this study is about is filled with light. */
 .scale {
   display: flex;
   align-items: end;
-  gap: clamp(0.25rem, 0.8vw, 0.75rem);
-  margin: 2.5rem 0;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 
   li {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    justify-items: center;
     gap: 0.6rem;
     min-width: 0;
-    height: clamp(6.5rem, 15vw, 12rem);
-    border-radius: clamp(1rem, 2vw, 1.75rem);
-    background: $mist;
-    font-size: clamp(0.78rem, 1.5vw, 1.12rem);
+    color: rgba($leaf, 0.72);
+    font-size: clamp(0.8rem, 1.4vw, 1.05rem);
     font-weight: 600;
     line-height: 1.15;
     text-align: center;
 
     svg {
-      width: clamp(1.6rem, 4.5vw, 4rem);
+      width: clamp(1.75rem, 6vw, 5.5rem);
       height: auto;
+      opacity: 0.45;
     }
 
     &[aria-current] {
-      @include stage(50%, 35%, 80% 80%);
-      flex-grow: 1.5;
-      height: clamp(8.5rem, 21vw, 17rem);
-      font-size: clamp(0.85rem, 2.2vw, 1.75rem);
+      color: $leaf;
+      font-size: clamp(0.95rem, 2vw, 1.6rem);
       font-weight: 700;
 
       svg {
-        width: clamp(2.4rem, 8vw, 7rem);
+        width: clamp(6rem, 24vw, 22rem);
+        color: #1fa12f;
+        opacity: 1;
       }
     }
   }

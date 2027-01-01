@@ -1,9 +1,12 @@
 import { EVIDENCE_ORDER } from '@/lib/data'
-import { type LibraryPaper, parseFinding, type Subject, subjectOf, SUBJECTS } from '@/lib/paperFilters'
+import { type LibraryPaper, type Subject, subjectOf, SUBJECTS, toLibraryEntry } from '@/lib/paperFilters'
 import type { ClaimOutcome, EvidenceLevel, Terpene } from '@/lib/types'
 
-/** `safety` = harm or a sign of it, `null` = looked for an effect and found none, `mixed` = results conflict, `untested` = no study to report. */
-export type Outcome = ClaimOutcome | 'untested'
+/**
+ * `safety` = harm or a sign of it, `null` = looked for an effect and found none, `mixed` = results conflict,
+ * `measured` = described without testing an effect, `untested` = no study to report.
+ */
+export type Outcome = ClaimOutcome | 'measured' | 'untested'
 
 export interface Finding {
   text: string
@@ -48,13 +51,12 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
   const rest = papers
     .filter((paper) => paper.terpenes.includes(terpene.id) && !used.has(paper.id))
     .map((paper): Finding => {
-      const { text, tags } = parseFinding(paper.finding)
+      const { finding, result, subject } = toLibraryEntry(paper)
       return {
-        text,
+        text: finding,
         level: paper.evidenceLevel,
-        subject: subjectOf(paper),
-        // Papers carry their own markers, set by whoever recorded them.
-        outcome: tags.includes('safety') ? 'safety' : tags.includes('null') ? 'null' : 'effect',
+        subject,
+        outcome: result,
         mixture: false,
         papers: [paper],
       }
@@ -63,9 +65,17 @@ export function findingsFor(terpene: Terpene, papers: LibraryPaper[]): Finding[]
   return [...claims, ...rest].sort((a, b) => rank(a) - rank(b))
 }
 
-/** On its own, not only as part of a mix. */
-export const studiedInPeople = (findings: Finding[]): boolean =>
-  findings.some(({ subject, mixture }) => subject === 'people' && !mixture)
+/**
+ * How far research on a terpene has reached people. `alone`: at least one study gave or showed people the terpene
+ * itself. `mixture`: people only ever got it inside a mix, such as an essential oil, so the result is not about the
+ * terpene alone. Every count on the site uses this one rule.
+ */
+export type HumanReach = 'alone' | 'mixture' | 'none'
+
+export function humanReach(findings: Pick<Finding, 'subject' | 'mixture'>[]): HumanReach {
+  const inPeople = findings.filter(({ subject }) => subject === 'people')
+  return inPeople.length === 0 ? 'none' : inPeople.some(({ mixture }) => !mixture) ? 'alone' : 'mixture'
+}
 
 /** The one to show in a list: what people experienced, not only a safety note, when there is a choice. */
 export const leadFinding = (findings: Finding[]): Finding | undefined =>

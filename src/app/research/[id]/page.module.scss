@@ -18,7 +18,13 @@
   overflow: hidden;
 
   @include from($bp-md) {
-    min-height: min(100svh, 62rem);
+    min-height: 100svh;
+  }
+
+  // The finding stays where it is while its limits slide over it. Only where the whole finding fits the window.
+  @media (min-width: $bp-md) and (min-height: 46rem) {
+    position: sticky;
+    top: 0;
   }
 }
 
@@ -72,7 +78,18 @@
   }
 
   > span {
+    gap: 0.5rem;
     background: $trichome;
+
+    &[data-result='null'] {
+      background: $leaf;
+      color: $trichome;
+    }
+
+    &[data-result='safety'] {
+      background: #7a2708;
+      color: #fff;
+    }
   }
 }
 
@@ -152,29 +169,66 @@
 }
 
 .limits {
+  position: relative;
   display: grid;
-  gap: 1.5rem 4rem;
-  padding: 5.5rem var(--gutter);
+  gap: 2.5rem 4rem;
+  min-height: 90svh;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  border-radius: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.5rem) 0 0;
   background: $leaf;
   color: $trichome;
 
+  // The stage shows behind the round shoulders.
+  @media (max-width: 47.99rem), (max-height: 45.99rem) {
+    margin-top: -2rem;
+  }
+
   @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   }
 
   h2 {
     margin: 0;
     color: $limegreen;
-    font-size: clamp(2.75rem, 5.4vw, 5rem);
+    font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+
+    @include from($bp-lg) {
+      position: sticky;
+      top: 6.5rem;
+      align-self: start;
+    }
   }
 
-  p {
-    max-width: 40ch;
-    margin: 0.4rem 0 0;
-    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
-    font-weight: 500;
-    line-height: 1.4;
+  ul {
+    display: grid;
+    align-content: start;
+    gap: clamp(1.75rem, 4.5vw, 4rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  > p {
+    @include display;
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.5rem, 3.3vw, 3.25rem);
+    letter-spacing: -0.024em;
+    line-height: 1.1;
+    overflow-wrap: break-word;
     text-wrap: pretty;
+  }
+
+  // Each limit lights up as it reaches the middle of the window.
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      li {
+        animation: light-up linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 38%;
+      }
+    }
   }
 
   :focus-visible {
@@ -182,77 +236,57 @@
   }
 }
 
+@keyframes light-up {
+  from {
+    opacity: 0.5;
+  }
+}
+
 .studied {
-  padding: 5.5rem var(--gutter) 3rem;
+  position: relative;
+  padding: 5rem var(--gutter) 5.5rem;
+  background: $trichome;
+
+  > div {
+    display: grid;
+    gap: 1.25rem 4rem;
+    align-items: start;
+    margin-top: 2.5rem;
+
+    @include from($bp-lg) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+  }
 
   h2 {
     margin: 0;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
-  }
-}
-
-.type {
-  display: grid;
-  gap: 1rem;
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 1rem 4rem;
+    font-size: clamp(2.1rem, 4.2vw, 4rem);
   }
 
-  > p {
-    margin: 0;
+  p {
+    margin: 0 0 1.25rem;
     font-size: 1.2rem;
   }
 
-  dl {
-    display: grid;
-    gap: 1rem;
-    margin: 0;
+  a {
+    @include pill;
 
-    @include from($bp-md) {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    > div {
-      padding: 1.6rem 1.75rem 1.8rem;
-      border-radius: 1.75rem;
-      background: $mist;
-
-      & + div {
-        background: $leaf;
-        color: $trichome;
-      }
+    &:hover {
+      background: $limegreen;
+      color: $leaf;
     }
   }
-
-  dt {
-    margin-bottom: 0.5rem;
-    font-weight: 650;
-  }
-
-  dd {
-    @include display;
-    margin: 0;
-    font-size: clamp(1.25rem, 1.6vw, 1.55rem);
-    letter-spacing: -0.012em;
-    line-height: 1.22;
-  }
-}
-
-.more {
-  @include pill;
-  margin-top: 1.75rem;
 }
 
 .details {
-  padding: 2rem var(--gutter) 5rem;
+  position: relative;
+  padding: 0 0 5rem;
+  background: $mist;
 }
 
 .terpenes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -266,10 +300,9 @@
     @include display;
     display: flex;
     align-items: end;
-    min-height: 7rem;
-    padding: 1rem 1.4rem 1.1rem;
-    border-radius: 1.75rem;
-    font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+    min-height: clamp(8rem, 15vw, 14rem);
+    padding: 1.25rem var(--gutter) 1.4rem;
+    font-size: clamp(1.7rem, 3.6vw, 3.5rem);
     letter-spacing: -0.025em;
     line-height: 1;
     text-decoration: none;
@@ -288,8 +321,8 @@
 
 .columns {
   display: grid;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 3rem 4rem;
+  padding: 4.5rem var(--gutter) 0;
 
   @include from($bp-md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,9 +334,6 @@
 
   > section {
     min-width: 0;
-    padding: 1.6rem 1.75rem 1.8rem;
-    border-radius: 1.75rem;
-    background: $mist;
   }
 
   h2 {
@@ -378,6 +408,7 @@
 }
 
 .used {
+  position: relative;
   padding: 5.5rem var(--gutter);
   background: $leaf;
   color: $trichome;
@@ -434,7 +465,9 @@
 }
 
 .related {
+  position: relative;
   padding: 5.5rem var(--gutter);
+  background: $trichome;
 
   h2 {
     margin: 0;
@@ -442,49 +475,63 @@
   }
 
   > ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   > ul > li {
     position: relative;
-    display: flex;
-    flex: 1 1 min(100%, 20rem);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 1.5rem 1.6rem 1.6rem;
-    border-radius: 1.75rem;
-    background: $mist;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.1rem 0;
 
-    &[data-result='null'] {
-      background: $leaf;
-      color: $trichome;
+    @include from($bp-md) {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: 2rem;
+    }
 
-      li {
-        background: $trichome;
-        color: $leaf;
+    > span {
+      color: #1d8a2c;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.5s $ease;
       }
     }
 
-    &[data-result='safety'] {
-      background: #fbdccd;
-      color: #4d1804;
+    &[data-result='null'] > span,
+    &[data-result='mixed'] > span {
+      color: $leaf;
+    }
+
+    &[data-result='safety'] > span {
+      color: #c4410f;
+    }
+
+    &[data-result='measured'] > span {
+      color: #7d9684;
+    }
+
+    &:hover > span svg {
+      transform: scale(1.18);
     }
 
     p {
-      margin: 0;
+      margin: 0.35rem 0 0;
     }
   }
 
   h3 {
-    margin: 0.4rem 0 auto;
-    font-size: clamp(1.2rem, 1.5vw, 1.4rem);
-    line-height: 1.2;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+    line-height: 1.12;
     overflow-wrap: anywhere;
     text-wrap: pretty;
 
@@ -494,12 +541,12 @@
       &::after {
         position: absolute;
         inset: 0;
-        border-radius: 1.75rem;
         content: '';
       }
 
       &:hover {
         text-decoration: underline;
+        text-decoration-thickness: 0.07em;
       }
 
       &:focus-visible {
@@ -508,15 +555,9 @@
         &::after {
           outline: 3px solid $leaf;
           outline-offset: 3px;
+          border-radius: 1rem;
         }
       }
     }
   }
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
 }

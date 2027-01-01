@@ -4,7 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useSyncExternalStore } from 'react'
 import { AROMA_FAMILIES, type AromaFamily } from './aromaFamilies'
-import type { Outcome } from './findings'
+import type { HumanReach, Outcome } from './findings'
 import { type Evidence, filtersToQuery, type IndexFilters, matches, NO_FILTERS, parseFilters } from './indexFilters'
 import OutcomeTag from './OutcomeTag'
 import styles from './TerpeneIndex.module.scss'
@@ -14,7 +14,7 @@ export interface TerpeneRow {
   name: string
   aroma: string[]
   families: AromaFamily[]
-  people: boolean
+  human: HumanReach
   reach: string
   lead: { text: string; outcome: Outcome } | null
   /** First safety finding, shown next to the lead so neither hides the other. */
@@ -25,10 +25,26 @@ export interface TerpeneRow {
   sketch: ReactNode
 }
 
+const GROUPS: { value: HumanReach; title: string; note: string }[] = [
+  {
+    value: 'alone',
+    title: 'Studied in people',
+    note: 'People were given or exposed to the terpene itself at least once. That does not mean it did any good, so read what each study reported.',
+  },
+  {
+    value: 'mixture',
+    title: 'Only in a mixture',
+    note: 'People got it together with other substances. Nobody can tell which one did the work.',
+  },
+  {
+    value: 'none',
+    title: 'Not studied in people',
+    note: 'Our library holds no human study of these. Results in animals or cells do not show that the same happens in people.',
+  },
+]
 const EVIDENCE: { value: Evidence; label: string }[] = [
   { value: 'all', label: 'All' },
-  { value: 'people', label: 'Studied in people' },
-  { value: 'none', label: 'Not studied in people' },
+  ...GROUPS.map(({ value, title }) => ({ value, label: title })),
 ]
 
 const EASE = { type: 'spring', duration: 0.5, bounce: 0.1 } as const
@@ -61,7 +77,7 @@ function Tile({ row }: { row: TerpeneRow }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={EASE}
-      className={row.people ? styles.wide : styles.tile}
+      className={row.human === 'none' ? styles.tile : styles.wide}
       {...row.lit}
     >
       <motion.div layout="position" transition={EASE} className={styles.inside}>
@@ -72,7 +88,7 @@ function Tile({ row }: { row: TerpeneRow }) {
           {row.aroma.length > 0 && <p>Smells {row.aroma.join(', ')}</p>}
         </div>
         <div className={styles.drawing}>{row.sketch}</div>
-        {row.people && row.lead ? (
+        {row.human !== 'none' && row.lead ? (
           <div className={styles.found}>
             <Finding outcome={row.lead.outcome} text={row.lead.text} />
             {row.safety && row.lead.outcome !== 'safety' && <Finding outcome="safety" text={row.safety} />}
@@ -165,16 +181,9 @@ export default function TerpeneIndex({ rows, children }: { rows: TerpeneRow[]; c
       <p className={styles.status} role="status">
         {shown.length === rows.length ? `${rows.length} terpenes` : `${shown.length} of ${rows.length} terpenes`}
       </p>
-      <Group
-        title="Studied in people"
-        note="At least one study here involved people. That does not mean it found a benefit, so read what each one reported."
-        rows={shown.filter((row) => row.people)}
-      />
-      <Group
-        title="Not studied in people"
-        note="Our library holds no human study of these on their own. Results in animals or cells do not show that the same happens in people."
-        rows={shown.filter((row) => !row.people)}
-      />
+      {GROUPS.map(({ value, title, note }) => (
+        <Group key={value} title={title} note={note} rows={shown.filter((row) => row.human === value)} />
+      ))}
       {shown.length === 0 && (
         <div className={styles.empty}>
           <p>No terpene fits both filters.</p>

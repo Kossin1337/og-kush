@@ -1,0 +1,204 @@
+@use '../../styles/tokens' as *;
+
+.run {
+  --length: 85svh;
+
+  position: relative;
+  height: calc(100svh + (var(--steps) - 1) * var(--length));
+
+  @media (scripting: none) {
+    height: auto;
+  }
+}
+
+.mark {
+  position: absolute;
+  top: calc(var(--at) * var(--length));
+  left: 0;
+  width: 1px;
+  height: var(--length);
+}
+
+.stage {
+  @include stage(50%, 70%, 70% 60%);
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  height: 100svh;
+  min-height: 34rem;
+  padding: 5.25rem var(--gutter) 1.5rem;
+  overflow: hidden;
+
+  @include from($bp-lg) {
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  @media (scripting: none) {
+    position: static;
+    height: auto;
+  }
+}
+
+/* ---------- Words ---------- */
+
+/* All steps lie on the same place. Only one can be seen, all can be read by a screen reader. */
+.words {
+  display: grid;
+
+  ol {
+    display: contents;
+    list-style: none;
+  }
+
+  header,
+  li {
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.25s,
+      transform 0.5s $ease;
+
+    &[data-now] {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.2s;
+    }
+  }
+
+  @media (scripting: none) {
+    header,
+    li {
+      grid-area: auto;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3.2rem, min(10.4vw, 17svh), 11rem);
+    letter-spacing: -0.042em;
+    line-height: 0.88;
+  }
+
+  h1 + p {
+    max-width: none;
+    margin: clamp(1.25rem, 3.4svh, 2.5rem) 0 0;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.4rem, 2.8vw, 2.75rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  li {
+    display: grid;
+    gap: 0.75rem 4rem;
+    align-items: end;
+
+    @include from($bp-lg) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, min(7.4vw, 13svh), 7.5rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  li p {
+    margin: 0;
+    font-size: clamp(1.08rem, 1.5vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.42;
+  }
+}
+
+/* ---------- The wall ---------- */
+
+.wall {
+  --c: var(--narrow);
+  --r: var(--rows-narrow);
+  --room: calc(100vw - 2 * var(--gutter));
+  // A page is as large as the width or the height allows.
+  --page: min(var(--room) / var(--c), 42svh / var(--r) / 1.3);
+
+  position: relative;
+  width: calc(var(--page) * var(--c));
+  height: calc(var(--page) * 1.3 * var(--r));
+  margin: 0 auto;
+
+  @include from($bp-lg) {
+    --c: var(--wide);
+    --r: var(--rows-wide);
+    --page: min(var(--room) / var(--c), 44svh / var(--r) / 1.3);
+  }
+
+  i {
+    --depth: 0%;
+    --x: var(--cn);
+    --y: var(--rn);
+
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    place-items: center;
+    width: calc(var(--page) * 0.86);
+    height: calc(var(--page) * 1.3 * 0.9);
+    overflow: hidden;
+    border-radius: 12%;
+    background: $trichome;
+    transform: translate(calc(var(--x) * var(--page)), calc(var(--y) * var(--page) * 1.3));
+    transition: transform 0.9s var(--wait) cubic-bezier(0.6, 0, 0.1, 1);
+
+    @include from($bp-lg) {
+      --x: var(--cw);
+      --y: var(--rw);
+    }
+
+    // The part that has been read.
+    &::before {
+      position: absolute;
+      inset: 0;
+      background: $leaf;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.6s var(--wait) $ease;
+      content: '';
+    }
+
+    svg {
+      position: relative;
+      width: 62%;
+      height: auto;
+      opacity: 0;
+      transition: opacity 0.4s var(--wait);
+    }
+  }
+
+  [data-state='labelled'] svg {
+    opacity: 1;
+  }
+
+  [data-state='abstract']::before {
+    transform: scaleY(0.3);
+  }
+
+  [data-state='opened']::before {
+    transform: scaleY(1);
+  }
+
+  // Seen only in a search excerpt: a torn corner of a page.
+  [data-state='excerpt'] {
+    background: repeating-linear-gradient(115deg, rgba($leaf, 0.5) 0 2px, transparent 2px 6px) $glow;
+  }
+}

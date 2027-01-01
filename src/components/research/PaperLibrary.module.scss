@@ -1,9 +1,14 @@
 @use '../../styles/tokens' as *;
 
-.stage {
-  @include stage(30%, 44%, 62% 62%);
-  padding: 6.5rem var(--gutter) 2.5rem;
-  overflow: hidden;
+/*
+ * A desk and a stack of papers. The desk holds the question, the search and the chart and never leaves the window;
+ * the papers pass beside it. On small screens the desk comes first and only its search stays.
+ */
+.library {
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
 }
 
 .spoken {
@@ -14,16 +19,57 @@
   clip-path: inset(50%);
 }
 
-/* ---------- Filters ---------- */
-
-.controls {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 2rem;
+.desk {
+  @include stage(50%, 62%, 70% 48%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 5.25rem var(--gutter) 1.75rem;
 
   @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) auto;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 34rem;
+    padding-right: clamp(1.5rem, 2.6vw, 3rem);
   }
+}
+
+.intro {
+  h1 {
+    display: grid;
+    align-items: end;
+    margin: 0;
+    font-size: clamp(2.9rem, 5.3vw, 5.75rem);
+    line-height: 0.94;
+
+    &[data-length='medium'] {
+      font-size: clamp(2.3rem, 4vw, 4.4rem);
+    }
+
+    &[data-length='long'] {
+      font-size: clamp(1.9rem, 2.9vw, 3.2rem);
+      line-height: 1;
+    }
+
+    // Keeps the search still while the sentence above it changes.
+    @include from($bp-lg) {
+      min-height: clamp(6.25rem, 10vw, 10.8rem);
+    }
+  }
+
+  > a {
+    margin-top: 0.25rem;
+  }
+}
+
+/* ---------- Search and filters ---------- */
+
+.controls {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 0.5rem;
 
   input[type='search'],
   select {
@@ -39,7 +85,106 @@
 
   input[type='search'] {
     min-height: 3.5rem;
-    font-size: 1.12rem;
+    font-size: 1.15rem;
+  }
+
+  ::placeholder {
+    color: rgba($leaf, 0.78);
+    opacity: 1;
+  }
+
+  @include from(36rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.more,
+.results label {
+  @include pill($glow, $leaf);
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  white-space: nowrap;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $trichome;
+  }
+}
+
+.more {
+  justify-content: center;
+
+  @include from(36rem) {
+    min-height: 3.5rem;
+    padding: 0 1.4rem;
+  }
+
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  // Even rows, so no pill is left alone.
+  @include from(36rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  label {
+    padding: 0 0.8rem;
+
+    justify-content: center;
+
+    @include from($bp-lg) {
+      padding: 0 clamp(0.55rem, 0.8vw, 1rem);
+      font-size: clamp(0.95rem, 1.12vw, 1.0625rem);
+    }
+
+    &:has(:checked) {
+      background: $leaf;
+      color: $trichome;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid $leaf;
+      outline-offset: 3px;
+    }
+  }
+
+  // The pill itself shows the state.
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @include from(36rem) {
+    grid-column: 1 / -1;
+  }
+}
+
+.panel {
+  display: none;
+  gap: 0.75rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+  border-radius: 1.75rem;
+  background: $glow;
+
+  &[data-open] {
+    display: grid;
+  }
+
+  label {
+    font-weight: 600;
   }
 
   select {
@@ -53,115 +198,131 @@
     cursor: pointer;
   }
 
-  ::placeholder {
-    color: rgba($leaf, 0.78);
-    opacity: 1;
+  // Opens over the chart, so nothing below it moves.
+  @include from(36rem) {
+    position: absolute;
+    inset: calc(100% + 0.5rem) 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    box-shadow: 0 1.5rem 4rem rgba($leaf, 0.35);
+  }
+
+  @media (scripting: none) {
+    position: static;
+    display: grid;
+    grid-column: 1 / -1;
   }
 }
 
-.toggles {
+/* ---------- Chart ---------- */
+
+.chart {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.questions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-
-  label,
-  .more {
-    @include pill($glow, $leaf);
-    gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0 1.2rem;
-    transition: background 0.2s;
-
-    &:hover {
-      background: $trichome;
-    }
-  }
+  gap: 0.25rem 1.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
 
   label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+
+    // Phones: "Who? What? When?" on one line. The rest is still read out.
+    @media (max-width: 35.99rem) {
+      font-size: 1.5rem;
+
+      span > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    &:hover {
+      text-decoration-color: rgba($leaf, 0.5);
+    }
+
     &:has(:checked) {
-      background: $leaf;
-      color: $trichome;
+      text-decoration: underline 4px $leaf;
     }
 
     &:has(:focus-visible) {
       outline: 3px solid $leaf;
-      outline-offset: 3px;
+      outline-offset: 2px;
+      border-radius: 0.5rem;
     }
   }
 
   input {
-    width: 1.1rem;
-    height: 1.1rem;
-    margin: 0;
-    accent-color: $limegreen;
-    outline: none;
-  }
-
-  .more {
-    @include from($bp-md) {
-      display: none;
-    }
-
-    @media (scripting: none) {
-      display: none;
-    }
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
-.panel {
-  display: none;
-  gap: 0.75rem;
+.marks {
+  min-height: 0;
+}
 
-  &[data-open] {
-    display: grid;
+@media (max-width: 67.99rem) {
+  .marks {
+    // As tall as the full width asks for, but never more than most of the window.
+    height: min(calc((100vw - 2 * var(--gutter)) * 0.78), 60svh);
   }
 
-  @media (scripting: none) {
-    display: grid;
+  // Once something is asked, the answers matter more than the map.
+  .library[data-filtered] .chart {
+    display: none;
   }
 
-  @include from($bp-md) {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  .desk {
+    position: relative;
   }
 
-  @include from($bp-lg) {
-    grid-column: 1 / -1;
-  }
-
-  label {
-    font-weight: 600;
+  .controls {
+    position: sticky;
+    top: var(--header-room);
   }
 }
 
-/* ---------- List ---------- */
+/* ---------- Papers ---------- */
 
 .body {
-  padding: 2rem var(--gutter) 5rem;
+  min-width: 0;
+  padding: 1.5rem var(--gutter) 5rem;
+
+  @include from($bp-lg) {
+    padding: 5.25rem var(--gutter) 6rem clamp(2rem, 4vw, 4.5rem);
+  }
 }
 
-.status {
+.active {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.25rem;
-  min-height: 2.75rem;
-
-  p {
-    margin: 0;
-    font-size: 1.12rem;
-    font-weight: 650;
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
 
   button {
     @include pill($mist, $leaf);
@@ -182,107 +343,120 @@
 }
 
 .empty {
-  max-width: 52rem;
-  padding: 4rem 0;
+  padding: 2rem 0;
 
   h2 {
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-size: clamp(4rem, 9vw, 9rem);
   }
 
   p {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 }
 
 .group {
-  padding-top: 3.5rem;
+  & + & {
+    margin-top: 5rem;
+  }
 
   > header {
-    display: grid;
-    gap: 0.75rem 4rem;
-    align-items: end;
-    margin-bottom: 1.75rem;
-
-    @include from($bp-lg) {
-      grid-template-columns: auto minmax(0, 1fr);
-    }
+    margin-bottom: 2.25rem;
 
     p {
-      max-width: 52ch;
-      margin: 0 0 0.35rem;
+      max-width: 46ch;
+      margin: 0;
     }
   }
 
   h2 {
     display: flex;
     align-items: center;
-    gap: 0.25em;
-    margin: 0;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    gap: 0.35em;
+    margin: 0 0 0.6rem;
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
 
     svg {
-      width: 0.8em;
-      height: 0.8em;
+      flex: none;
+      width: 0.85em;
+      height: 0.85em;
+    }
+
+    span {
+      font-weight: 500;
+      font-variant-numeric: lining-nums;
+      opacity: 0.75;
     }
   }
 
   > ul {
     display: grid;
-    gap: 1rem;
+    gap: 3.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
-
-    @include from($bp-md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
-  // The colour of a card is its result, as on the terpene pages.
+  /* No card: the mark in the margin is the result, and it is the same size for every kind of news. */
   > ul > li {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem 1.6rem 1.6rem;
-    border-radius: 1.75rem;
-    background: $mist;
-    scroll-margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0 1rem;
+    scroll-margin-top: 6rem;
+
+    @include from($bp-md) {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: 0 1.75rem;
+    }
 
     &[hidden] {
       display: none;
 
       @media (scripting: none) {
-        display: flex;
+        display: grid;
       }
     }
 
-    &[data-result='null'] {
-      background: $leaf;
-      color: $trichome;
+    > * {
+      grid-column: 2;
+    }
 
-      .meta li {
-        background: $trichome;
-        color: $leaf;
-      }
+    .shape {
+      grid-row: 1 / span 4;
+      grid-column: 1;
+      color: #1d8a2c;
 
-      :focus-visible {
-        outline-color: $trichome;
+      svg {
+        width: 100%;
+        height: auto;
+        transition: transform 0.5s $ease;
       }
     }
 
-    &[data-result='safety'] {
-      background: #fbdccd;
-      color: #4d1804;
+    &:hover .shape svg {
+      transform: scale(1.18);
+    }
+
+    &[data-result='null'] .shape,
+    &[data-result='mixed'] .shape {
+      color: $leaf;
+    }
+
+    &[data-result='safety'] .shape {
+      color: #c4410f;
+    }
+
+    &[data-result='measured'] .shape {
+      color: #7d9684;
     }
   }
 
   h3 {
-    margin: auto 0 0;
-    padding-top: 1.1rem;
+    margin: 0.9rem 0 0;
     font-family: var(--font-body), sans-serif;
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     font-weight: 600;
     letter-spacing: 0;
-    line-height: 1.4;
+    line-height: 1.45;
     text-wrap: pretty;
 
     a {
@@ -296,45 +470,46 @@
 }
 
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  min-height: 2.1rem;
+  margin: 0;
 
   strong {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+    margin-right: 0.5rem;
+  }
+
+  [data-result='safety'] & strong {
+    color: #9a2f07;
   }
 }
 
 .finding {
-  max-width: none;
-  margin: 0.9rem 0 0;
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  max-width: 34em;
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.25rem, 1.75vw, 1.6rem);
   font-weight: 600;
-  letter-spacing: -0.008em;
-  line-height: 1.38;
+  letter-spacing: -0.012em;
+  line-height: 1.34;
   text-wrap: pretty;
 }
 
 .limits {
-  max-width: none;
-  margin: 0.8rem 0 0;
-  line-height: 1.45;
+  max-width: 62ch;
+  margin: 0.75rem 0 0;
+  line-height: 1.5;
 }
 
 .expand {
   @include pill;
   min-height: 3.5rem;
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
   padding: 0 2rem;
 
   &:hover {
     background: $limegreen;
     color: $leaf;
+  }
+
+  @include from($bp-md) {
+    margin-left: 5.25rem;
   }
 
   @media (scripting: none) {

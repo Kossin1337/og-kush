@@ -1,0 +1,236 @@
+@use '../../styles/tokens' as *;
+
+.run {
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+}
+
+/* One colour per result. `--on` is the ink on it. */
+.panel {
+  --ground: var(--field);
+  --on: var(--ink);
+
+  position: sticky;
+  top: var(--header-room);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  height: 8.5rem;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--on);
+  transition:
+    background 0.45s,
+    color 0.45s;
+
+  &[data-result='null'],
+  &[data-result='none'] {
+    --ground: #{$leaf};
+    --on: #{$trichome};
+  }
+
+  &[data-result='safety'] {
+    --ground: #b93a0b;
+    --on: #fff;
+  }
+
+  // The lamp behind the figure.
+  &::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(46% 42% at 50% 42%, rgba(#fff, 0.34), transparent);
+    content: '';
+  }
+
+  // Two colours at once, like the mark for a mixed result.
+  &::after {
+    position: absolute;
+    inset: 100% 0 0;
+    background: $leaf;
+    content: '';
+    transition: inset 0.6s $ease;
+  }
+
+  &[data-result='mixed'] {
+    &::after {
+      inset: 0 0 0 calc(var(--gutter) + 8rem);
+
+      @include from($bp-lg) {
+        inset: 77% 0 0;
+      }
+    }
+
+    .where,
+    .marks {
+      color: $trichome;
+    }
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @include from($bp-lg) {
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding: 0;
+  }
+}
+
+.view {
+  position: relative;
+  height: 7.5rem;
+
+  @include from($bp-lg) {
+    position: absolute;
+    inset: 11svh 6% 24svh;
+    height: auto;
+  }
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.1, 1),
+    opacity 0.5s;
+
+  svg {
+    height: 100%;
+    width: 100%;
+  }
+
+  // The molecule takes the place of the nucleus.
+  &[data-item='cells'] circle + circle {
+    display: none;
+  }
+
+  // Coming closer: what was all around is left behind, what comes next starts small.
+  &[data-at='past'] {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+
+  &[data-at='next'] {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+.molecule {
+  --size: 0.34;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ground);
+  transform: translateY(24%) scale(var(--size));
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.1, 1),
+    color 0.45s;
+
+  svg {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1;
+  }
+
+  [data-subject='reviews'] & {
+    transform: translate(-10%, 10%) scale(0.34);
+  }
+
+  [data-subject='animals'] & {
+    transform: translate(-3%, 13%) scale(0.33);
+  }
+
+  [data-subject='cells'] & {
+    color: var(--on);
+    transform: scale(0.62);
+  }
+
+  [data-subject='chemistry'] & {
+    color: var(--on);
+    transform: scale(1);
+  }
+}
+
+.where {
+  margin: 0;
+
+  strong {
+    display: block;
+    font-family: var(--font-display), serif;
+    font-size: clamp(1.5rem, 3.6vw, 3.5rem);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    font-weight: 650;
+  }
+
+  @include from($bp-lg) {
+    position: absolute;
+    inset: auto var(--gutter) 5.75rem;
+
+    span {
+      min-height: 1.6em;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.marks {
+  display: none;
+
+  @include from($bp-lg) {
+    position: absolute;
+    inset: auto var(--gutter) 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    opacity: 0.45;
+    transition:
+      transform 0.4s $ease,
+      opacity 0.4s;
+
+    &[data-now] {
+      opacity: 1;
+      transform: scale(1.45);
+    }
+  }
+}
+
+.list {
+  min-width: 0;
+  padding: 2.5rem var(--gutter) 5rem;
+
+  @include from($bp-lg) {
+    padding: 12svh var(--gutter) 30svh clamp(2rem, 5vw, 5.5rem);
+  }
+}

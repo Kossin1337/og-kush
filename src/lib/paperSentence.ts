@@ -1,0 +1,61 @@
+import { type LibraryEntry, NO_FILTERS, type PaperFilters, type Subject, topicLabel } from './paperFilters'
+import { type PaperResult, RESULT_VERB, RESULTS } from './paperResult'
+import type { EvidenceLevel } from './types'
+
+const TYPE: Record<EvidenceLevel, [one: string, many: string]> = {
+  'systematic-review': ['systematic review', 'systematic reviews'],
+  rct: ['human trial', 'human trials'],
+  observational: ['observational study', 'observational studies'],
+  review: ['narrative review', 'narrative reviews'],
+  animal: ['animal study', 'animal studies'],
+  'in-vitro': ['lab study in cells', 'lab studies in cells'],
+  chemistry: ['chemical analysis', 'chemical analyses'],
+}
+
+/** Reviews and chemistry are not done "in" anyone, so there the kind of paper changes instead. */
+const IN: Record<Subject, string> = { people: ' in people', animals: ' in animals', cells: ' in cells', reviews: '', chemistry: '' }
+const KIND: Partial<Record<Subject, string>> = { reviews: 'other review', chemistry: 'chemistry paper' }
+
+const isType = (type: string): type is EvidenceLevel => type in TYPE
+
+/** Lower-cases the first letter, but leaves THC and CBD alone. */
+const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label)
+
+const join = (parts: string[], word: string) =>
+  parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} ${word} ${parts.at(-1)}`
+
+/** The filters and their result as one plain sentence: "2 papers on sleep found no effect". */
+export function resultSentence(
+  shown: LibraryEntry[],
+  filters: PaperFilters,
+  terpeneName: (id: string) => string = (id) => id.replace(/-/g, ' '),
+): string {
+  const count = shown.length
+  const one = count === 1
+  const plain = { ...filters, sort: NO_FILTERS.sort }
+  const unfiltered = Object.entries(plain).every(([key, value]) =>
+    Array.isArray(value) ? value.length === 0 : (typeof value === 'string' ? value.trim() : value) === NO_FILTERS[key as keyof PaperFilters],
+  )
+  if (unfiltered) return `${count} papers, ${shown.filter(({ subject }) => subject === 'people').length} in people`
+
+  const words = filters.q.trim()
+  const about = [filters.terpene && inSentence(terpeneName(filters.terpene)), filters.topic && inSentence(topicLabel(filters.topic))].filter(Boolean)
+  const kind = isType(filters.type)
+    ? TYPE[filters.type][one ? 0 : 1]
+    : `${(filters.who && KIND[filters.who]) || 'paper'}${one ? '' : 's'}`
+  const where = filters.who && !isType(filters.type) ? IN[filters.who] : ''
+  const subject = [
+    count === 0 ? 'No' : count,
+    ` ${kind}`,
+    about.length > 0 ? ` on ${join(about, 'and')}` : '',
+    where,
+    filters.since ? ` from ${filters.since} on` : '',
+  ].join('')
+  const found = join(filters.found.map((result) => RESULT_VERB[result][one ? 0 : 1]), 'or')
+  if (words && found) return `${subject} with “${words}” ${found}`
+  if (words) return `${subject} ${one ? 'mentions' : 'mention'} “${words}”`
+  return found ? `${subject} ${found}` : subject
+}
+
+export const countResults = (entries: LibraryEntry[]): { result: PaperResult; count: number }[] =>
+  RESULTS.map((result) => ({ result, count: entries.filter((entry) => entry.result === result).length }))

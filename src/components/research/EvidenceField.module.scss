@@ -1,170 +1,174 @@
 @use '../../styles/tokens' as *;
 
+/* Takes the room it gets and keeps the drawing whole inside it. */
+.box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+}
+
 .field {
   position: relative;
+  width: min(100cqw, 100cqh * var(--w) / var(--h));
+  aspect-ratio: var(--w) / var(--h);
 
-  // One unit for every bloom, so sizes can be compared.
-  ul {
-    --unit: 6.3vw;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-around;
-    gap: 1.75rem 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    @include from($bp-md) {
-      --unit: min(1.9vw, 4.7svh);
-
-      flex-wrap: nowrap;
-      justify-content: space-between;
-    }
-
-    @include from($bp-lg) {
-      --unit: min(2.45vw, 4.7svh);
-    }
-  }
-
-  li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: end;
-
-    // People first, on a line of their own where the screen is narrow.
-    &:first-child {
-      flex-basis: 100%;
-
-      @include from($bp-md) {
-        flex-basis: auto;
-      }
-    }
-  }
-
-  li > svg {
+  svg[role='listbox'] {
     display: block;
-    width: calc(var(--r) * 2 * var(--unit));
+    width: 100%;
+    height: 100%;
     overflow: visible;
-  }
+    cursor: crosshair;
 
-  // Marks answer to a mouse only. On touch the whole bloom is one large button.
-  svg a {
-    pointer-events: none;
-    transition: transform 0.7s $ease, opacity 0.5s;
-
-    @media (hover: hover) and (pointer: fine) {
-      z-index: 1;
-      pointer-events: auto;
+    &[data-tap] {
       cursor: pointer;
     }
 
-    &[data-off] {
-      opacity: 0.55;
-    }
-
-    &[data-pointed] {
-      color: $trichome;
+    &:focus-visible {
+      outline-offset: 0.75rem;
+      border-radius: 1rem;
     }
   }
 }
 
-.field li > a {
-  display: grid;
-  justify-items: center;
-  margin-top: 0.75rem;
-  padding: 0.5rem 0.75rem 0.65rem;
-  border-radius: 1.5rem;
-  text-align: center;
-  text-decoration: none;
-  transition: background 0.2s;
+.mark {
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.1, 1),
+    opacity 0.4s;
 
-  @include from($bp-lg) {
-    padding-inline: 1.3rem;
+  &[data-off] {
+    opacity: 0.6;
   }
+}
 
-  // The bloom belongs to the button.
-  &::before {
+.ring,
+.here {
+  fill: none;
+  stroke: $leaf;
+  stroke-width: 0.13;
+  pointer-events: none;
+}
+
+.here {
+  stroke: $trichome;
+  stroke-width: 0.2;
+  transition: transform 0.5s $ease;
+}
+
+.names,
+.years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
     position: absolute;
-    inset: 0;
-    content: '';
+    transform: translateX(-50%);
+  }
+}
 
-    @media (hover: hover) and (pointer: fine) {
-      inset: auto;
+.years {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+
+  li {
+    padding-top: 0.4rem;
+
+    &:first-child {
+      // Starts at the edge, so it stays clear of the first year.
+      left: 0 !important;
+      transform: none;
     }
   }
+}
+
+.names button {
+  display: grid;
+  justify-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.15rem 0.5rem 0.3rem;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  cursor: pointer;
 
   &:hover {
-    background: rgba($trichome, 0.45);
+    background: rgba($trichome, 0.5);
   }
 
-  &[aria-current] {
+  &[aria-pressed='true'] {
     background: $leaf;
     color: $trichome;
   }
 
   b {
     font-family: var(--font-display), serif;
-    font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    font-size: 1.75rem;
     font-weight: 900;
+    font-variant-numeric: lining-nums;
     font-variation-settings: 'SOFT' 100;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    line-height: 1;
   }
 
   span {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    font-weight: 650;
-    white-space: nowrap;
-  }
-}
-
-.caption {
-  display: none;
-
-  @media (hover: hover) and (pointer: fine) {
-    display: block;
-    min-height: 1.6em;
-    margin: 1rem 0 0;
-    overflow: hidden;
-    max-width: none;
+    gap: 0.35rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    text-align: center;
-    text-overflow: ellipsis;
+    line-height: 1.3;
     white-space: nowrap;
   }
 }
 
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 1.5rem;
-  max-width: none;
-  margin: 1.25rem 0 0;
+.card {
+  position: absolute;
+  z-index: 2;
+  width: min(22rem, 86%);
+  padding: 1rem 1.2rem 1.1rem;
+  border-radius: 1.25rem;
+  background: $trichome;
+  box-shadow: 0 1rem 3rem rgba($leaf, 0.35);
+  transform: translate(var(--shift), calc(-100% - 1.1rem));
+  pointer-events: none;
 
-  @include from($bp-md) {
-    margin-top: 0.25rem;
+  &[data-below] {
+    transform: translate(var(--shift), 1.1rem);
   }
 
-  span {
-    display: inline-flex;
+  &[data-tap] {
+    pointer-events: auto;
+
+    // Phones: always whole and within reach of the thumb, wherever the mark is.
+    @media (max-width: 47.99rem) {
+      position: fixed;
+      inset: auto var(--gutter) 1rem !important;
+      z-index: 20;
+      width: auto;
+      transform: none;
+    }
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.38;
+  }
+
+  p:first-child {
+    display: flex;
     align-items: center;
     gap: 0.45rem;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
   }
-}
 
-/* For screen readers: what the bloom shows by eye. */
-.field li > a > .spoken {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: -0.5rem;
+    font-weight: 650;
+  }
 }

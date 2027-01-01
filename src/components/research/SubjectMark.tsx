@@ -14,11 +14,15 @@ const SHAPES: Record<Subject, React.ReactNode> = {
       <path d="M3 7h13v15H3z" />
     </>
   ),
+  // A mouse, looking right.
   animals: (
     <>
-      <path d="M1.800 20.500C.2 14.500 3.500 12.800 5 14.200" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" />
-      <path d="M4 20.500C4 14 7.800 10 13 10c4.800 0 7.700 3.400 10 8.400.5 1.200-.2 2.100-1.500 2.100z" />
-      <circle cx="13.500" cy="8" r="4" />
+      <path d="M4.600 19.400C.4 19.400.7 14.200 2.900 12.700" fill="none" stroke="currentColor" strokeWidth="1.500" strokeLinecap="round" />
+      <path
+        fillRule="evenodd"
+        d="M4 20.300C2.300 13.400 6.700 9 12 9.300c3.100.2 5.700 1.700 7.700 4.100l3.100 3.700c1.100 1.300.3 3.200-1.400 3.200zM18.400 13.800a.95.95 0 1 0 0 1.900.95.95 0 0 0 0-1.900z"
+      />
+      <circle cx="14.300" cy="8.100" r="3.300" />
     </>
   ),
   cells: (
