@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { searchSite, type SearchEntry } from '@/lib/siteSearch'
+import { editDistance } from '@/lib/search'
+import { groupHits, searchSite, type SearchEntry } from '@/lib/siteSearch'
 
 const entry = (kind: SearchEntry['kind'], title: string, keywords = ''): SearchEntry => ({ kind, title, keywords, href: title })
 const entries = [
@@ -24,5 +25,27 @@ describe('searchSite', () => {
   })
   it('returns nothing for an empty query', () => {
     expect(titles('  ')).toEqual([])
+  })
+  it('forgives spelling slips, but only when nothing matches as typed', () => {
+    expect(titles('limonine')).toEqual(['Limonene', 'Limonene and THC anxiety'])
+    expect(titles('og kosh')).toEqual(['OG Kush'])
+    expect(titles('zzzz')).toEqual([])
+  })
+  it('says which other name matched', () => {
+    const cookies = { ...entry('Strain', 'Girl Scout Cookies'), aliases: ['GSC', 'Cookies'] }
+    expect(searchSite([cookies], 'gsc')[0]?.knownAs).toBe('GSC')
+    expect(searchSite([cookies], 'girl')[0]?.knownAs).toBeUndefined()
+  })
+  it('groups by kind, best match first, and counts all of them', () => {
+    expect(groupHits(searchSite(entries, 'limonene')).map(({ kind, total }) => [kind, total])).toEqual([
+      ['Terpene', 1],
+      ['Paper', 1],
+    ])
+  })
+})
+
+describe('editDistance', () => {
+  it('counts changed, added, dropped and swapped letters', () => {
+    expect(['limonine', 'limonee', 'limonenee', 'limnoene', 'limonene'].map((word) => editDistance(word, 'limonene'))).toEqual([1, 1, 1, 1, 0])
   })
 })

@@ -29,6 +29,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    line-height: 1.15;
     font-size: 1.15rem;
     font-weight: 600;
     text-decoration: none;
@@ -45,7 +46,8 @@
 
 .columns {
   display: grid;
-  gap: 2.5rem clamp(3rem, 8vw, 9rem);
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(1rem, 8vw, 9rem);
   padding: 0 var(--gutter);
 
   @include from($bp-md) {
@@ -59,8 +61,28 @@
   }
 }
 
+.about {
+  grid-column: 1 / -1;
+
+  @include from($bp-md) {
+    grid-column: auto;
+  }
+}
+
+.tagline {
+  max-width: 15ch;
+  margin: 0 0 1.5rem;
+  color: $trichome;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
 .notice {
-  max-width: 40ch;
+  max-width: 44ch;
   margin: 0;
 }
 
@@ -76,5 +98,30 @@
   letter-spacing: -0.05em;
   line-height: 0.95;
   text-align: center;
-  white-space: nowrap;
+  white-space: pre;
+
+  // Each letter grows out of the ground as the page ends.
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      view-timeline: --ground block;
+
+      > span {
+        display: inline-block;
+        animation: sprout linear both;
+        animation-timeline: --ground;
+
+        @for $i from 1 through 7 {
+          &:nth-child(#{$i}) {
+            animation-range: entry #{$i * 4%} entry #{34% + $i * 5%};
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes sprout {
+  from {
+    transform: translateY(85%) rotate(5deg);
+  }
 }

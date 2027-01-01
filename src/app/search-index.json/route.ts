@@ -13,8 +13,11 @@ const PAGES: SearchEntry[] = [
 /** Loaded the first time someone opens search, so ordinary page views do not pay for it. */
 export function GET() {
   const strainIds = new Set(strains.map(({ id }) => id))
+  const popular = new Set(
+    [...strains].sort((a, b) => (b.terpeneProfile?.n ?? 0) - (a.terpeneProfile?.n ?? 0)).slice(0, 5).map(({ id }) => id),
+  )
   const entries: SearchEntry[] = [
-    ...strains.map((s) => ({ kind: 'Strain' as const, title: s.name, href: `/strains/${s.id}`, keywords: s.aliases.join(' ') })),
+    ...strains.map((s) => ({ kind: 'Strain' as const, title: s.name, href: `/strains/${s.id}`, aliases: s.aliases, keywords: '', ...(popular.has(s.id) && { popular: true as const }) })),
     ...terpenes.map((t) => ({ kind: 'Terpene' as const, title: t.name, href: `/terpenes/${t.id}`, keywords: t.aroma.join(' ') })),
     ...PAGES,
     ...guides.map((g) => ({ kind: 'Page' as const, title: g.title, href: `/learn/${g.slug}`, keywords: `guide ${g.question}` })),
