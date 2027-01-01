@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import StrainExplorer from '@/components/StrainExplorer'
 import LabelNote from '@/components/strains/LabelNote'
+import NameNote from '@/components/strains/NameNote'
 import { strains, terpenes } from '@/lib/data'
 import { toRow } from '@/lib/strainFilters'
 import styles from './page.module.scss'
@@ -19,8 +20,8 @@ export default async function StrainsPage({ searchParams }: Props) {
   await searchParams
   return (
     <>
-      <StrainExplorer rows={strains.map((strain) => toRow(strain, terpenes))} />
-      <aside id="shop-labels" className={styles.after}>
+      <StrainExplorer rows={strains.map((strain) => toRow(strain, terpenes))} note={<NameNote />} />
+      <aside id="shop-labels" className={styles.after} tabIndex={-1}>
         <h2>What a strain name tells you</h2>
         <p>
           Each entry describes samples sold under that name, not a fixed product. The same name can test differently

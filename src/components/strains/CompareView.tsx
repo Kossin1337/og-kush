@@ -142,7 +142,7 @@ export default function CompareView({
   /** Messages and pairs to try. */
   children?: ReactNode
 }) {
-  const { columns, rows, pairs, finding } = model
+  const { columns, rows, pairs, finding, lead } = model
   const router = useRouter()
   const reduceMotion = useReducedMotion()
   const [pending, startTransition] = useTransition()
@@ -280,14 +280,16 @@ export default function CompareView({
     >
       <header className={styles.intro} style={{ '--light': lit } as CSSProperties}>
         <div className={styles.head}>
-          {finding ? (
+          {lead ? (
             <>
-              <h1 className={styles.finding} aria-live="polite">
+              <h1 aria-live="polite" data-long={lead.big.length > 15 ? '' : undefined}>
                 <span>Compare strains: </span>
-                {finding.headline}
+                {lead.big}
               </h1>
-              {example && <p className={styles.example}>An example. Change either side.</p>}
-              {finding.detail && <p>{finding.detail}</p>}
+              <div>
+                {example && <p>An example. Change either side.</p>}
+                <p>{lead.text}</p>
+              </div>
             </>
           ) : (
             <>
@@ -307,7 +309,15 @@ export default function CompareView({
             picker={(slot) => picker(slot, 'Choose one')}
             more={columns.length < MAX && columns.length > 1 && <div className={styles.third}>{picker(2, 'Add a strain')}</div>}
           />
-          {finding && hint}
+          {finding && (
+            <div className={styles.finding}>
+              <h2>{finding.headline}</h2>
+              <div>
+                {finding.detail && <p>{finding.detail}</p>}
+                {hint}
+              </div>
+            </div>
+          )}
           <noscript>
             <button type="submit" className={styles.send}>
               Compare

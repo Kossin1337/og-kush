@@ -243,6 +243,15 @@ export default function PetalFall({
         const room = window.innerHeight
         const near = top < size.page && top + room > 0
         if (!near) {
+          // Who jumped past the chart, as a link to a later section does, finds it filled on the way back.
+          if (top >= size.page) {
+            for (const target of targets) {
+              target.called = true
+              target.progress = 1
+              target.element.parentElement?.style.setProperty('--fill', '1')
+            }
+            fresh = true
+          }
           last = 0
           return
         }
@@ -281,7 +290,8 @@ export default function PetalFall({
           const above = targets[place - 1]
           const waits = target.called && target.progress === 0 && above && above.progress < NEXT
           const step = waits ? 0 : Math.min(0.1, passed) / FALL
-          const next = target.called ? Math.min(1, target.progress + step) : Math.max(0, target.progress - step)
+          const passedBy = y + target.box.height < 0
+          const next = passedBy ? 1 : target.called ? Math.min(1, target.progress + step) : Math.max(0, target.progress - step)
           if (next !== (target.called ? 1 : 0)) moving = true
           const changed = next !== target.progress || fresh
           target.progress = next

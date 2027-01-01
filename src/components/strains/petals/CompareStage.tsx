@@ -530,9 +530,6 @@ export default function CompareStage({
 
       {score !== null && (
         <div className={styles.join}>
-          <p>
-            <strong>{percentText(score)}</strong> <span>of the two terpene profiles is the same</span>
-          </p>
           {canDraw && (
             <Together
               key={key}

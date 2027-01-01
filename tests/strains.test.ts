@@ -1,6 +1,7 @@
 import { buildComparison } from '@/app/compare/model'
 import { distinctCaveats, otherNames, shortName } from '@/components/strains/facts'
 import { MORE_COUNTS, researchFor } from '@/components/strains/research/studies'
+import { NAME_CHECK } from '@/components/strains/NameNote'
 import { sharedTop } from '@/components/strains/shared'
 import { buildGalaxy } from '@/lib/galaxy'
 import { evidenceOf, UNCHECKED } from '@/lib/strainEvidence'
@@ -512,6 +513,17 @@ describe('research on the main terpenes of a strain', () => {
       return !new RegExp(`\\b${count}\\b`).test(entry)
     })
     expect(wrong).toEqual([])
+  })
+  it('takes the numbers on strain names from the paper', () => {
+    const { finding } = papers.find(({ id }) => id === NAME_CHECK.paper)!
+    expect(finding).toContain(`${NAME_CHECK.samples} commercial samples`)
+    expect(finding).toContain(`Most of the ${NAME_CHECK.names} strain names`)
+  })
+  it('keeps what was only measured out of the results, but names it', () => {
+    const { bands, papers: cited } = researchFor(['limonene'])
+    expect(bands[0]!.people.map(({ outcome }) => outcome)).not.toContain('measured')
+    expect(bands[0]!.measured).toHaveLength(1)
+    expect(cited.map(({ id }) => id)).toContain('falk-filipsson-1993-limonene-inhalation')
   })
   it('shows a null result and a safety finding in people like any other', () => {
     const verdicts = (id: string) => researchFor([id]).bands[0]!.people.map(({ outcome }) => outcome)

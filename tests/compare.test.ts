@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildComparison, EXAMPLE, findingFor } from '@/app/compare/model'
-import { findingOf } from '@/components/strains/finding'
+import { findingOf, leadOf } from '@/components/strains/finding'
 import { lightOf, litStage, STAGE_INK } from '@/components/strains/light'
 import { contrast } from '@/components/terpenes/ink'
 import { strains } from '@/lib/data'
@@ -37,6 +37,28 @@ describe('findings', () => {
   it('has one for every pair with terpene data', () => {
     const known = strains.filter((s) => s.terpeneProfile || s.dominantTerpenes?.length).slice(0, 40)
     for (const a of known) for (const b of known) if (a !== b) expect(findingFor([a, b])?.headline).toMatch(/\.$/)
+  })
+})
+
+describe('the first line', () => {
+  const led = (name: string, ids: string[]) => ({ name, terpenes: ids.map((id) => ({ id, name: id })) })
+  const big = (...ids: string[][]) => leadOf(ids.map((one, index) => led(String(index), one)), null)?.big
+  it('is the overlap where there is one', () => {
+    expect(buildComparison(EXAMPLE).lead?.big).toMatch(/^\d+% the same$/)
+  })
+  it('counts the top three where there are no amounts', () => {
+    expect(big(['a', 'b', 'c'], ['c', 'd', 'a'])).toBe('2 of 3 the same')
+    expect(big(['a', 'b', 'c'], ['d', 'e', 'f'])).toBe('0 of 3 the same')
+    expect(big(['a', 'b', 'c'], ['a', 'e', 'f'], ['a', 'c', 'f'])).toBe('1 of 3 the same')
+  })
+  it('does not guess which pinene a source means', () => {
+    expect(big(['pinene', 'a', 'b'], ['alpha-pinene', 'a', 'c'])).toBe('At least 1 of 3 the same')
+    expect(big(['pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('Perhaps 1 of 3 the same')
+    expect(big(['alpha-pinene', 'a', 'b'], ['beta-pinene', 'd', 'c'])).toBe('0 of 3 the same')
+  })
+  it('names the leader where a source stops before three', () => {
+    expect(big(['a', 'b'], ['a', 'c', 'd'])).toBe('a leads both')
+    expect(big(['a', 'b'], ['b', 'a', 'd'])).toBe('Different leaders')
   })
 })
 

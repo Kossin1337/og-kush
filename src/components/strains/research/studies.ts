@@ -53,8 +53,10 @@ export interface Band {
   /** How many papers studied people. */
   inPeople: number
   people: Study[]
-  /** "4 studies in animals and 3 in cells". Empty without any. */
-  elsewhere: string
+  /** Only measured something in people, such as how much is taken up. That is no result for or against anything. */
+  measured: Study[]
+  /** "4 in animals", "3 in cells". */
+  elsewhere: string[]
   /** Where nobody tested people: the finding that comes closest, which names its species. */
   closest: { text: string; papers: StudyPaper[] } | null
 }
@@ -65,7 +67,6 @@ export interface Warning extends Study {
 }
 
 export const PINENE_FORMS = ['alpha-pinene', 'beta-pinene']
-const listed = new Intl.ListFormat('en-GB')
 
 const toPaper = (paper: Paper): StudyPaper => ({ id: paper.id, cite: shortCite(paper), type: EVIDENCE_LABEL[paper.evidenceLevel] })
 const countOf = ({ id }: Paper) => TOOK_PART[id] ?? (MORE_COUNTS[id] ? { count: MORE_COUNTS[id], of: 'people' as const } : undefined)
@@ -81,7 +82,7 @@ function sizeOf(cited: Paper[]): Pick<Study, 'count' | 'of' | 'size'> {
   }
   const pooled = counts[0]?.count
   if (pooled) return { count: pooled, of: 'studies', size: `${pooled} pooled studies` }
-  return { count: null, of: 'people', size: 'We do not know how many people' }
+  return { count: null, of: 'people', size: 'Number of people unknown' }
 }
 
 function toStudy(finding: Finding, index: number): Study {
@@ -106,12 +107,11 @@ const IN: [Subject, string][] = [
   ['chemistry', 'of its chemistry'],
 ]
 
-function elsewhereOf(findings: Finding[]): string {
-  const parts = IN.flatMap(([subject, where]) => {
+function elsewhereOf(findings: Finding[]): string[] {
+  return IN.flatMap(([subject, where]) => {
     const ids = new Set(findings.filter((one) => one.subject === subject).flatMap((one) => one.papers.map(({ id }) => id)))
-    return ids.size > 0 ? [{ count: ids.size, where }] : []
+    return ids.size > 0 ? [`${ids.size} ${where}`] : []
   })
-  return listed.format(parts.map(({ count, where }, index) => `${count}${index === 0 ? (count === 1 ? ' study' : ' studies') : ''} ${where}`))
 }
 
 export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]; papers: Paper[] } {
@@ -128,7 +128,9 @@ export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]
       if (known) known.terpenes.push(terpene.id)
       else warnings.set(key, { ...toStudy(finding, warnings.size), terpenes: [terpene.id] })
     }
-    const people = findings.filter(({ subject, outcome }) => subject === 'people' || outcome === 'untested').map(toStudy)
+    const shown = findings.filter(({ subject, outcome }) => subject === 'people' || outcome === 'untested').map(toStudy)
+    const people = shown.filter(({ outcome }) => outcome !== 'measured')
+    const measured = shown.filter(({ outcome }) => outcome === 'measured')
     const reach = humanReach(findings)
     for (const study of people) if (study.outcome === 'untested') study.verdict = reach === 'none' ? 'Not tested in people' : 'Unproven in people'
     const short = forms.find((terpene) => terpene.short)?.short
@@ -139,6 +141,7 @@ export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]
       reach,
       inPeople: new Set(findings.filter(({ subject }) => subject === 'people').flatMap((one) => one.papers.map((paper) => paper.id))).size,
       people,
+      measured,
       elsewhere: elsewhereOf(findings),
       closest:
         reach === 'none' && short
@@ -147,7 +150,7 @@ export function researchFor(ids: string[]): { bands: Band[]; warnings: Warning[]
     }
   })
   const cited = new Set([
-    ...bands.flatMap(({ people, closest }) => [...people.flatMap((study) => study.papers), ...(closest?.papers ?? [])]),
+    ...bands.flatMap(({ people, measured, closest }) => [...[...people, ...measured].flatMap((study) => study.papers), ...(closest?.papers ?? [])]),
     ...[...warnings.values()].flatMap((warning) => warning.papers),
   ].map(({ id }) => id))
   return { bands, warnings: [...warnings.values()], papers: papers.filter(({ id }) => cited.has(id)) }

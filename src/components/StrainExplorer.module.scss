@@ -1049,6 +1049,57 @@
   }
 }
 
+/* A note across all columns. Cards fill the rows around it, so it always stands below whole rows: 3 on a phone, else 2. */
+.grid > .band {
+  display: grid;
+  grid-row: 16;
+  grid-column: 1 / -1;
+  grid-template-rows: none;
+  gap: 0.9rem 4rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1.4rem 1rem;
+  border-radius: 1.75rem;
+  background: $leaf;
+  color: $mist;
+
+  @include from($bp-md) {
+    grid-row: 11;
+    margin-bottom: 3rem;
+    padding: 2.25rem 2.5rem;
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  h3 {
+    margin: 0;
+    color: $limegreen;
+    font-size: clamp(2.1rem, 4.4vw, 4rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+
+  div > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline-color: $trichome;
+  }
+}
+
 /* A plus on the picture. It says what it does when pointed at or focused, and turns into a tick. */
 .add {
   position: absolute;

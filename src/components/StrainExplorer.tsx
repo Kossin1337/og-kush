@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { memo, type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ANY_PINENE,
   askedSmell,
@@ -225,7 +225,10 @@ function Bloom({ id, className, size = 440 }: { id: string; className?: string; 
   return <img className={className} src={`/blooms/${id}.webp`} alt="" width={size} height={size} />
 }
 
-export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
+/** The note stands below this many cards: three rows on a phone, about two elsewhere. */
+const BEFORE_NOTE = 6
+
+export default function StrainExplorer({ rows, note }: { rows: StrainRow[]; /** A band between the first cards. */ note?: ReactNode }) {
   const params = useSearchParams()
   const reduceMotion = useReducedMotion()
   const [filters, setFilters] = useState<StrainFilters>(() => parseFilters(params))
@@ -360,7 +363,12 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
   const grid = (shown: StrainRow[], eager: number) => (
     <ul className={styles.grid} data-card-grid>
       <AnimatePresence initial={false}>
-        {shown.map((row, index) => (
+        {shown.flatMap((row, index) => [
+          index === BEFORE_NOTE && eager > 0 && note && !anyFilter && (
+            <li key="note" className={styles.band}>
+              {note}
+            </li>
+          ),
           <motion.li
             key={row.id}
             layout={reduceMotion ? false : 'position'}
@@ -379,8 +387,8 @@ export default function StrainExplorer({ rows }: { rows: StrainRow[] }) {
               evidence={notes.get(row.id)}
             />
             {pick(row, styles.add)}
-          </motion.li>
-        ))}
+          </motion.li>,
+        ])}
       </AnimatePresence>
     </ul>
   )

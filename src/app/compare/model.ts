@@ -1,6 +1,6 @@
 import { VERIFICATION_LABEL } from '@/components/SourceList'
 import { shortName } from '@/components/strains/facts'
-import { type Finding, findingOf } from '@/components/strains/finding'
+import { type Finding, findingOf, type Lead, leadOf } from '@/components/strains/finding'
 import { lineage, strains, terpenes } from '@/lib/data'
 import { parentsOf } from '@/lib/lineage'
 import { acidOnly, potencyOf, ratioOf, testedText } from '@/lib/potency'
@@ -9,6 +9,7 @@ import { type Evidence, evidenceOf } from '@/lib/strainEvidence'
 import {
   BASIS_LABEL,
   measurement,
+  percentText,
   terpeneLabel,
   terpeneStatus,
   terpeneWeights,
@@ -65,16 +66,31 @@ export interface CompareModel {
   pairs: ComparePair[]
   /** The same over everything on the page. */
   finding: Finding | null
+  lead: Lead | null
 }
 
+const ledBy = (chosen: Strain[]) =>
+  chosen.map((strain) => ({
+    name: shortName(strain.name),
+    terpenes: terpeneWeights(strain)?.weights.map(({ id }) => ({ id, name: terpeneLabel(terpenes, id) })) ?? [],
+  }))
+
 /** What stands out between these strains, in words. */
-export const findingFor = (chosen: Strain[]): Finding | null =>
-  findingOf(
-    chosen.map((strain) => ({
-      name: shortName(strain.name),
-      terpenes: terpeneWeights(strain)?.weights.map(({ id }) => ({ id, name: terpeneLabel(terpenes, id) })) ?? [],
-    })),
-  )
+export const findingFor = (chosen: Strain[]): Finding | null => findingOf(ledBy(chosen))
+
+const NO_PERCENTAGE = {
+  'not-measured': 'There is no percentage, because we do not have amounts for both.',
+  'different-basis': 'There is no percentage, because the labs measured in different ways.',
+  'too-little-in-common': 'There is no percentage, because the two labs tested for different terpenes.',
+}
+
+/** What the page says first and largest. */
+function leadFor(chosen: Strain[], pairs: ComparePair[]): Lead | null {
+  const [only] = pairs.length === 1 ? pairs : []
+  if (!only) return leadOf(ledBy(chosen), null)
+  const { result } = only
+  return result.score === null ? leadOf(ledBy(chosen), null, NO_PERCENTAGE[result.reason]) : leadOf(ledBy(chosen), percentText(result.score))
+}
 
 export const FACT_ROWS = [
   'THC',
@@ -194,5 +210,5 @@ export function buildComparison(ids: string[]): CompareModel {
       facts: facts(strain, measured),
     }
   })
-  return { columns, rows, pairs, finding: findingFor(chosen) }
+  return { columns, rows, pairs, finding: findingFor(chosen), lead: leadFor(chosen, pairs) }
 }

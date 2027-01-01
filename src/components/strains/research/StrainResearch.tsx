@@ -11,14 +11,18 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 function Papers({ papers }: { papers: StudyPaper[] }) {
   return (
     <p className={styles.papers}>
-      {papers.map(({ id, cite, type }) => (
-        <span key={id}>
-          <Link href={`/research/${id}`}>{cite}</Link> {type.toLowerCase()}
-        </span>
+      {papers.map(({ id, cite }) => (
+        <Link key={id} href={`/research/${id}`}>
+          {cite}
+        </Link>
       ))}
     </p>
   )
 }
+
+/** "Case report and systematic review". */
+const typesOf = (papers: StudyPaper[]) =>
+  capital(listed.format([...new Set(papers.map(({ type }) => type.toLowerCase()))]))
 
 /** The facts of one study: verdict first, then who, what and where it was published. */
 function Result({ study, title }: { study: Study; title?: string }) {
@@ -28,7 +32,10 @@ function Result({ study, title }: { study: Study; title?: string }) {
         {!title && study.outcome !== 'untested' && <ResultMark result={study.outcome} faint={study.faint} size={20} />}
         {title ?? study.verdict}
       </p>
-      {study.size && study.subject === 'people' && <p className={styles.size}>{study.size}</p>}
+      <p className={styles.size}>
+        {study.size && study.subject === 'people' && `${study.size}. `}
+        {typesOf(study.papers)}
+      </p>
       <p>{study.text}</p>
       {/* Some claims say it in their own words. */}
       {study.mixture && study.outcome !== 'untested' && !/not evidence/.test(study.text) && <p className={styles.mixture}>A mixture, not this terpene alone.</p>}
@@ -40,25 +47,29 @@ function Result({ study, title }: { study: Study; title?: string }) {
 const Empty = () => <span className={styles.empty} aria-hidden="true" />
 
 function Terpene({ band }: { band: Band }) {
-  const { id, name, links, reach, inPeople, people, elsewhere, closest } = band
+  const { id, name, links, reach, inPeople, people, measured, elsewhere, closest } = band
   const unnamed = id === 'pinene'
   const shown = people.length > 0
   return (
     <section className={styles.band}>
       <header>
-        <h3>{name}</h3>
+        <h3>{links.length === 1 ? <Link href={`/terpenes/${links[0]!.id}`}>{name}</Link> : name}</h3>
         {unnamed && <p>The source does not say which pinene. We show what was tested with either form.</p>}
         <p>
-          {reach === 'none'
-            ? 'We have no study of it in people.'
-            : `${inPeople} ${inPeople === 1 ? 'study' : 'studies'} in people${reach === 'mixture' ? ', all with a mixture that holds it' : ''}.`}
-          {elsewhere && ` ${reach === 'none' ? 'There' : 'We also have'}${reach === 'none' ? (/^1 study( |$)(?!.*\d)/.test(elsewhere) ? ' is' : ' are') : ''} ${elsewhere}.`}
+          {listed.format([
+            reach === 'none'
+              ? 'No study in people'
+              : `${inPeople} ${inPeople === 1 ? 'study' : 'studies'} in people${reach === 'mixture' ? ' (only of a mixture that holds it)' : ''}`,
+            ...elsewhere,
+          ])}
+          .
         </p>
-        {links.map((link) => (
-          <Link key={link.id} href={`/terpenes/${link.id}`}>
-            Everything on {link.name.toLowerCase()}
-          </Link>
-        ))}
+        {links.length > 1 &&
+          links.map((link) => (
+            <Link key={link.id} href={`/terpenes/${link.id}`}>
+              Everything on {link.name.toLowerCase()}
+            </Link>
+          ))}
       </header>
       <ul data-count={Math.max(1, people.length)}>
         {people.map((study) => (
@@ -77,19 +88,30 @@ function Terpene({ band }: { band: Band }) {
           <li>
             <Empty />
             <div>
-              <p className={styles.verdict}>Not tested in people</p>
+              <p className={styles.verdict}>{measured.length > 0 ? 'No result in people' : 'Not tested in people'}</p>
               {closest ? (
                 <>
+                  <p className={styles.size}>{typesOf(closest.papers)}</p>
                   <p>The closest we have: {closest.text.charAt(0).toLowerCase() + closest.text.slice(1)}</p>
                   <Papers papers={closest.papers} />
                 </>
               ) : (
-                <p>{elsewhere ? 'What we have is from animals or the lab.' : 'We have no study of it at all.'}</p>
+                <p>{elsewhere.length > 0 ? 'What we have is from animals or the lab.' : 'We have no study of it at all.'}</p>
               )}
             </div>
           </li>
         )}
       </ul>
+      {measured.map(({ key, text, papers }) => (
+        <p key={key} className={styles.measured}>
+          Also measured in people: {text.charAt(0).toLowerCase() + text.slice(1)}{' '}
+          {papers.map((paper) => (
+            <Link key={paper.id} href={`/research/${paper.id}`}>
+              {paper.cite}
+            </Link>
+          ))}
+        </p>
+      ))}
     </section>
   )
 }

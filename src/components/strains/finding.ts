@@ -11,6 +11,12 @@ export interface Finding {
   detail: string
 }
 
+/** The line a comparison opens with: a number if there is an honest one. */
+export interface Lead {
+  big: string
+  text: string
+}
+
 const TOP = 3
 const listed = new Intl.ListFormat('en-GB')
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -64,4 +70,52 @@ export function findingOf(strains: Led[]): Finding | null {
       )}.`
   // The place comes first, because "only A has limonene" alone would read as if B had none at all.
   return { headline, detail: [own.length > 0 ? `In the top three, ${listed.format(own)}.` : '', lead].filter(Boolean).join(' ') }
+}
+
+const FORMS = ['alpha-pinene', 'beta-pinene']
+const formsOf = (id: string) => (id === 'pinene' ? FORMS : [id])
+
+/** Terpenes that every strain has among `tops`. Where a source only says "pinene", it may or may not be the same one. */
+function matches(tops: string[][]): { sure: number; maybe: boolean } {
+  const [first = [], ...others] = tops
+  const sure = first.filter((id) => id !== 'pinene' && others.every((top) => top.includes(id))).length
+  const alike = FORMS.filter((form) => tops.every((top) => top.some((id) => formsOf(id).includes(form))))
+  const named = alike.filter((form) => tops.every((top) => top.includes(form)))
+  return { sure, maybe: alike.length > named.length }
+}
+
+/**
+ * How much is the same, as large as it can honestly be said: the overlap of two measured profiles, otherwise how many of
+ * the top three match, otherwise who leads.
+ */
+export function leadOf(strains: Led[], score: string | null, why = ''): Lead | null {
+  if (strains.length < 2 || strains.some(({ terpenes }) => terpenes.length === 0)) return null
+  if (score !== null)
+    return {
+      big: `${score} the same`,
+      text: 'That share of the two terpene profiles matches, counting what both labs tested for.',
+    }
+  const tops = strains.map(({ terpenes }) => terpenes.slice(0, TOP).map(({ id }) => id))
+  if (tops.every(({ length }) => length === TOP)) {
+    const { sure, maybe } = matches(tops)
+    const inOrder = !maybe && sure === TOP && tops.every((top) => top.join() === tops[0]!.join())
+    return {
+      big: `${maybe ? (sure > 0 ? 'At least ' : 'Perhaps ') : ''}${maybe && sure === 0 ? 1 : sure} of ${TOP} the same`,
+      text: [
+        `That counts their top three terpenes${inOrder ? ', which even stand in the same order' : ''}.`,
+        maybe ? 'Not every source says which pinene it means.' : '',
+        why,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    }
+  }
+  const leaders = tops.map((top) => top[0]!)
+  const everywhere = strains.length === 2 ? 'both' : 'all three'
+  const same = leaders[0] !== 'pinene' && leaders.every((id) => id === leaders[0])
+  const pinene = FORMS.some((form) => leaders.every((id) => formsOf(id).includes(form)))
+  return {
+    big: same ? `${strains[0]!.terpenes[0]!.name} leads ${everywhere}` : pinene ? `Pinene leads ${everywhere}` : 'Different leaders',
+    text: 'Not every source names three terpenes here, so there is nothing more to count.',
+  }
 }
