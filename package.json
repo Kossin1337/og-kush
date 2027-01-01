@@ -21,6 +21,7 @@
     "postprocessing": "^6.36.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
     "three": "^0.188.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"

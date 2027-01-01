@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Family from '@/components/history/Family'
-import { lineage } from '@/lib/data'
+import { lineage, strains } from '@/lib/data'
 import { layoutGenealogy, shortName } from '@/lib/genealogy'
 import { chosenStrain, profiles, slim, terpeneNames, type StrainQuery } from '../data'
 
@@ -14,6 +14,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: chosen ? `${shortName(chosen.name)} family tree` : 'Strain family tree',
     description: `The parents and offspring of ${slim.nodes.length} cannabis strains in one family tree, with a source for every link.`,
     alternates: { canonical: '/history/family' },
+    // A shared family shows its strain's poster.
+    ...(chosen && strains.some(({ id }) => id === chosen.id) && { openGraph: { images: `/strains/${chosen.id}/opengraph-image` } }),
   }
 }
 
