@@ -254,9 +254,27 @@ test('the law map: search flies to a country, its panel links to the official pa
   await expect(page).toHaveURL(/place=de$/)
   await expect(panel.getByRole('link', { name: /^Read the law/ })).toHaveAttribute('href', /^https:\/\/www\.gesetze-im-internet\.de/)
   await expect(panel.getByText('Jail for having it')).toBeVisible()
+  // The keyboard goes on in the panel, and Back closes it like Escape does.
+  await expect(panel.getByRole('button', { name: 'Close Germany' })).toBeFocused()
+  await page.goBack()
+  await expect(panel).toBeHidden()
+  await expect(page).toHaveURL(/\/laws$/)
+  await page.goForward()
+  await expect(panel).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
   await expect(page).toHaveURL(/\/laws$/)
+})
+
+test('the law map: with a country open, the patients mode answers for patients', async ({ page, isMobile }) => {
+  await page.goto('/laws?place=pl')
+  const panel = page.getByRole('complementary', { name: 'Poland' })
+  await expect(panel.getByText('Illegal, milder for a little')).toBeVisible()
+  // On a phone the modes make room for the open country.
+  if (isMobile) return expect(page.getByRole('button', { name: 'Patients' })).toBeHidden()
+  await page.getByRole('button', { name: 'Patients' }).click()
+  await expect(panel.getByText('Legal for patients')).toBeVisible()
+  await expect(panel.getByText('For everyone else')).toBeVisible()
 })
 
 test('the law map: a click on the land opens the country under it', async ({ page, isMobile }) => {

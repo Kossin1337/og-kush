@@ -1,5 +1,8 @@
 @use '../../styles/tokens' as *;
 
+/* Solid, so that no land shows through or melts into it. */
+$tray: #0b1730;
+
 .map {
   position: relative;
   height: 100svh;
@@ -97,6 +100,21 @@
   }
 }
 
+.wheel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  padding: 0.8rem 1.4rem;
+  border-radius: 99rem;
+  background: $tray;
+  font-size: 1.1rem;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: words 0.2s;
+}
+
 .failed {
   position: absolute;
   top: 50%;
@@ -124,7 +142,9 @@
     text-wrap: wrap;
   }
 
-  [data-open] & {
+  /* It belongs to the whole world, and would lie on whatever the reader went to look at. */
+  [data-open] &,
+  [data-away] & {
     opacity: 0;
   }
 
@@ -170,7 +190,7 @@
   justify-self: start;
   padding: 0.25rem;
   border-radius: 99rem;
-  background: rgb(6 14 32 / 0.55);
+  background: $tray;
 
   button {
     min-height: 2.75rem;
@@ -215,6 +235,9 @@
   left: var(--gutter);
   display: flex;
   gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: 1.75rem;
+  background: $tray;
   transition: right 0.5s $ease;
 
   button {
@@ -271,11 +294,11 @@
       right: 31rem;
 
       button {
-        padding-inline: 0.8rem;
+        padding-inline: clamp(0.5rem, 0.9vw, 0.8rem);
       }
 
       span {
-        font-size: 0.9rem;
+        font-size: clamp(0.78rem, 1.1vw, 0.9rem);
       }
 
       @include short;
@@ -283,8 +306,14 @@
   }
 
   @media (max-width: #{$bp-lg - 0.01rem}) {
-    bottom: 1rem;
+    right: calc(var(--gutter) - 0.35rem);
+    bottom: 0.75rem;
+    left: calc(var(--gutter) - 0.35rem);
     flex-wrap: wrap;
+
+    [data-open] & {
+      visibility: hidden;
+    }
 
     @include short;
 
@@ -322,6 +351,21 @@
   left: var(--gutter);
   display: grid;
   gap: 0.75rem;
+  transition: right 0.5s $ease;
+
+  [data-open] & {
+    @include from($bp-lg) {
+      right: 31rem;
+    }
+
+    @media (max-width: #{$bp-lg - 0.01rem}) {
+      visibility: hidden;
+    }
+
+    strong {
+      font-size: clamp(3rem, 5vw, 5rem);
+    }
+  }
 
   p {
     display: flex;
@@ -329,6 +373,7 @@
     align-items: end;
     justify-content: end;
     margin: 0;
+    max-width: none;
     font-size: 1.15rem;
     font-weight: 600;
     text-align: right;
@@ -354,6 +399,9 @@
     grid-template-columns: auto 1fr;
     gap: 0.5rem 1rem;
     align-items: center;
+    padding: 0.6rem 1.25rem 0.8rem 0.6rem;
+    border-radius: 1.75rem;
+    background: $tray;
   }
 
   button {
@@ -367,6 +415,7 @@
 
   small {
     grid-column: 1 / -1;
+    padding-left: 0.6rem;
     font-size: 0.95rem;
     font-weight: 500;
   }
@@ -412,6 +461,16 @@
 
 .zoom {
   display: none;
+
+  /* On a small window only once the map has been moved: the way back to the world. */
+  [data-away] & {
+    @media (max-width: #{$bp-lg - 0.01rem}) {
+      position: absolute;
+      right: 0;
+      bottom: 10.75rem;
+      display: block;
+    }
+  }
 
   @include from($bp-lg) {
     position: absolute;

@@ -421,7 +421,7 @@
    "since": null,
    "summary": "A small amount for yourself is an administrative offence with a fine. Sources disagree on the limit. Above it the criminal code applies, with prison.",
    "limit": "Sources differ: up to 2.5 g or up to 5 g of dried cannabis",
-   "fine": "200 to 400 times the minimum wage for a small amount",
+   "fine": "200,000 to 400,000 AMD for a small amount, 400,000 to 800,000 AMD for a repeat within a year",
    "jail": "None for a small amount. Above it prison is possible",
    "jailMonths": null,
    "supply": null,
@@ -429,7 +429,8 @@
    "grow": null,
    "medicalNote": "Not allowed.",
    "notes": [
-    "The limit is low and disputed. Anything above it is a crime, also without intent to sell."
+    "The limit is low and disputed. Anything above it is a crime, also without intent to sell.",
+    "A bill of May 2026 would double the fines. We found no adoption."
    ],
    "law": "Criminal Code of 2021, article 396, and Code of Administrative Offences",
    "official": {
@@ -467,6 +468,12 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Illegal for recreation and for medicine."
+    },
+    {
+     "title": "PanArmenian, 11 May 2026",
+     "url": "https://panarmenian.net/m/eng/news/333146/",
+     "verification": "search-snippet",
+     "says": "A bill in second reading would double the fines for small amounts from 200,000-400,000 to 400,000-800,000 drams. Repeat within a year now 400,000-800,000 drams."
     }
    ],
    "confidence": "low"
@@ -543,7 +550,7 @@
    "medicalNote": "Legal since 2016 with a prescription from a doctor.",
    "notes": [
     "In the ACT, adults have been allowed cannabis at home since 31 January 2020. Selling it and using it in public stay forbidden, and national law still applies on paper.",
-    "Queensland changed its rules in 2026: police can give a fine notice for a minor drug offence, and a treatment talk stays possible for minor cannabis offences.",
+    "Since 14 December 2026 Queensland police can offer a treatment talk for a minor cannabis offence (up to 50 g) only once in a lifetime. They can also give a fine notice for a minor drug offence.",
     "Driving with THC in the body is an offence. New South Wales passed a reform for medical patients in 2026."
    ],
    "law": "Criminal Code Act 1995 (Commonwealth), and a drug law in each state and territory",
@@ -600,6 +607,24 @@
      "url": "https://www.nsw.gov.au/ministerial-releases/minns-labor-governments-medicinal-cannabis-driving-reforms-pass-nsw-parliament",
      "verification": "search-snippet",
      "says": "The reform for medical patients passed in 2026."
+    },
+    {
+     "title": "Police drug diversion, Queensland Police",
+     "url": "https://www.police.qld.gov.au/node/463",
+     "verification": "search-snippet",
+     "says": "Describes the changed diversion rules for minor drug offences."
+    },
+    {
+     "title": "Act 2026 No. 7, Queensland legislation",
+     "url": "https://www.legislation.qld.gov.au/view/whole/html/asmade/act-2026-007",
+     "verification": "search-snippet",
+     "says": "The act that changed the rules."
+    },
+    {
+     "title": "Drug possession laws in Queensland, George Criminal Lawyers",
+     "url": "https://georgecriminallawyers.com.au/relaxed-drug-possession-laws-in-queensland/",
+     "verification": "search-snippet",
+     "says": "Explains the new rules and the limit to one diversion."
     }
    ],
    "confidence": "high"
@@ -3423,7 +3448,7 @@
      "title": "Criminal Code of Ethiopia, WIPO Lex",
      "url": "https://www.wipo.int/wipolex/en/text/492652",
      "verification": "search-snippet",
-     "says": "Text of the code, which names simple imprisonment or a fine for use."
+     "says": "Text of the code. The snippet did not clearly show the penalty for use."
     },
     {
      "title": "Cannabis in Ethiopia, Wikipedia",
@@ -3609,9 +3634,9 @@
    "status": "fine",
    "medical": "limited",
    "since": 2020,
-   "summary": "A crime with up to 1 year in prison and 3,750 EUR. In most simple cases adults get a fixed fine of 200 EUR, which goes on the criminal record.",
+   "summary": "A crime with up to 1 year in prison and 3,750 EUR. In most simple cases adults get a fixed fine of 500 EUR, which goes on the criminal record. It was 200 EUR until August 2026.",
    "limit": "No legal amount",
-   "fine": "Fixed fine of 200 EUR, 150 EUR if paid fast, 450 EUR if late. A court can go up to 3,750 EUR",
+   "fine": "Fixed fine of 500 EUR, 400 EUR if paid fast, 1,000 EUR if late. A court can go up to 3,750 EUR",
    "jail": "Up to 1 year",
    "jailMonths": 12,
    "supply": "Dealing brings long prison terms, far above those for use.",
@@ -3651,6 +3676,30 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_France",
      "verification": "full-text",
      "says": "Fixed fine of 200 EUR for use since 1 September 2020."
+    },
+    {
+     "title": "Loi RIPOST, French interior ministry",
+     "url": "https://www.interieur.gouv.fr/actualites/actualites-du-ministere/loi-ripost-avancee-majeure-pour-securite-des-francais",
+     "verification": "search-snippet",
+     "says": "The law was promulgated on 18 August 2026. The fixed fine for drug use goes from 200 to 500 EUR."
+    },
+    {
+     "title": "Law 2026-798 of 18 August 2026, Legifrance",
+     "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054707332",
+     "verification": "search-snippet",
+     "says": "Official text of the law. The search result names 400 EUR (reduced) and 1,000 EUR (raised)."
+    },
+    {
+     "title": "Drug trafficking and use, Gendarmerie nationale",
+     "url": "https://www.gendarmerie.interieur.gouv.fr/gendelus/accompagnement-des-elus-dans-les-differentes-atteintes/atteintes-a-la-tranquilite-et-salubrite-publique/le-narcotrafic-et-la-consommation-de-drogues",
+     "verification": "search-snippet",
+     "says": "The law raises the fixed fine to 500 EUR. Every such fine is in the criminal record (bulletin 2) for 3 years."
+    },
+    {
+     "title": "Law of 18 August 2026: what changes in criminal law, Bruguiere law firm",
+     "url": "https://www.bruguiere-avocat.com/actualites/loi-ripost-18-aout-2026-ce-qui-change-penal",
+     "verification": "search-snippet",
+     "says": "Fine was 200 EUR before. The law mostly applies since 20 August 2026."
     }
    ],
    "confidence": "high"
@@ -4567,7 +4616,7 @@
    "jailMonths": 84,
    "supply": "Up to life in prison and a fine of HK$5 million.",
    "deathPenalty": false,
-   "grow": "Forbidden.",
+   "grow": "Forbidden. Up to 15 years in prison and a fine of HK$100,000.",
    "medicalNote": "Medical use is forbidden too.",
    "notes": [
     "CBD oil, drinks, food and skin care are illegal, with the same penalties as other dangerous drugs. This also applies to what visitors bring along.",
@@ -4603,6 +4652,18 @@
      "url": "https://www.police.gov.hk/ppp_en/04_crime_matters/drug/law_pen.html",
      "verification": "search-snippet",
      "says": "Lists the penalties for possession, use and trafficking."
+    },
+    {
+     "title": "Press release, Hong Kong Customs",
+     "url": "https://customs.gov.hk/en/customs-announcement/press-release/index_id_3097.html",
+     "verification": "search-snippet",
+     "says": "Growing cannabis plants: fine of HK$100,000 and 15 years in prison."
+    },
+    {
+     "title": "Cultivation of cannabis plant, Community Legal Information Centre",
+     "url": "https://clic.org.hk/en/topics/offences_related_to_dangerous_drugs/dangerous-drugs-offences/cultivation-of-and-dealing-in-cannabis-plant-and-opium-poppy",
+     "verification": "search-snippet",
+     "says": "Explains the offence and the penalty."
     }
    ],
    "confidence": "high"
@@ -4727,7 +4788,7 @@
    "notes": [
     "Bhang, a drink or paste from the leaves, is outside the national ban. States decide: some license it, others forbid it.",
     "The death penalty is possible only for a second conviction with very large amounts. The table names 20 kg of hashish, not ganja.",
-    "A court ordered a review of the law in January 2026. Nothing had been decriminalised."
+    "In January 2026 the Delhi High Court refused to decriminalise ganja but asked the government to review the law. Nothing had changed by the end of 2026."
    ],
    "law": "Narcotic Drugs and Psychotropic Substances Act 1985",
    "official": {
@@ -4771,6 +4832,18 @@
      "url": "https://www.deltabotanicals.in/post/cannabis-laws-in-india-ndps-act-bhang-hemp-cbd-and-medical-cannabis-explained",
      "verification": "search-snippet",
      "says": "Describes licensed medicines and the court order of January 2026 to review the law."
+    },
+    {
+     "title": "Delhi High Court refuses to decriminalise ganja, LiveLaw",
+     "url": "https://www.livelaw.in/high-court/delhi-high-court/delhi-high-court-refuses-to-decriminalise-ganja-asks-centre-to-review-ndps-act-521782",
+     "verification": "search-snippet",
+     "says": "The court refused and asked the government to review the act."
+    },
+    {
+     "title": "Judgment in W.P.(C) 7608/2019, Delhi High Court",
+     "url": "https://delhihighcourt.nic.in/app/showFileJudgment/75523012026CW76082019_121930.pdf",
+     "verification": "search-snippet",
+     "says": "The judgment itself."
     }
    ],
    "confidence": "high"
@@ -5196,7 +5269,7 @@
    "grow": "Not clearly allowed. The top court ruled in 2019 that very small home growing for yourself is not a crime.",
    "medicalNote": "Legal on prescription.",
    "notes": [
-    "The documents can be taken for 1 month to 1 year, and a driving licence for longer according to one prefecture.",
+    "For cannabis the documents can be taken for 1 to 3 months. The law allows up to 3 years for a driving licence.",
     "A first light case can end with a formal warning."
    ],
    "law": "Presidential Decree 309/1990, article 75",
@@ -5229,6 +5302,24 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Possession decriminalised, home growing of small amounts legal after a court ruling of 2019, medical use legal, sale punished with prison even in small amounts."
+    },
+    {
+     "title": "Drugs, prefecture of Palermo",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/palermo/droga",
+     "verification": "search-snippet",
+     "says": "1 to 3 months for light drugs, 2 months to 1 year for others."
+    },
+    {
+     "title": "Article 75 DPR 309/1990, Brocardi",
+     "url": "https://www.brocardi.it/testo-unico-stupefacenti/titolo-viii/capo-i/art75.html",
+     "verification": "search-snippet",
+     "says": "Driving licence: suspension for up to 3 years. Tables I and III: 2 months to 1 year."
+    },
+    {
+     "title": "Article 75, leggeinchiaro.it",
+     "url": "https://leggeinchiaro.it/articolo-75-stupefacenti/",
+     "verification": "search-snippet",
+     "says": "Tables II and IV, which include cannabis: 1 to 3 months."
     }
    ],
    "confidence": "high"
@@ -8669,8 +8760,8 @@
    ],
    "law": "Codigo Penal, article 299",
    "official": {
-    "title": "Law 30681 on medical cannabis (Congress of Peru)",
-    "url": "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ley_30681.pdf",
+    "title": "Ruling 02415-2010-HC, Constitutional Court of Peru",
+    "url": "https://www.tc.gob.pe/jurisprudencia/2012/02415-2010-HC.html",
     "what": "law"
    },
    "sources": [
@@ -8697,6 +8788,12 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Peru",
      "verification": "full-text",
      "says": "Under 8 g not punished; growing and selling 8 to 15 years; a few plants may be treated as trafficking."
+    },
+    {
+     "title": "Ruling 02415-2010-HC, Constitutional Court",
+     "url": "https://www.tc.gob.pe/jurisprudencia/2012/02415-2010-HC.html",
+     "verification": "search-snippet",
+     "says": "Page of the Constitutional Court on article 299. Rulings of the court quote possession for own immediate use of at most 8 g of marijuana as not punishable."
     }
    ],
    "confidence": "high"
@@ -8789,15 +8886,15 @@
    "supply": "Large amounts bring up to 10 years, dealing in large amounts up to 12 years.",
    "deathPenalty": false,
    "grow": "Growing is a crime.",
-   "medicalNote": "Legal on prescription since 2018.",
+   "medicalNote": "Legal on prescription since 1 November 2017.",
    "notes": [
     "A bill of March 2026 would allow 15 g and one plant. We found no adoption."
    ],
    "law": "Act of 29 July 2005 on counteracting drug addiction, articles 62 and 62a",
    "official": {
-    "title": "Document on drug law, Polish government",
-    "url": "https://www.gov.pl/attachment/d572f979-b484-414e-8909-8cba90695b1b",
-    "what": "ministry"
+    "title": "Act on counteracting drug addiction, consolidated text 2023, Journal of Laws",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1939/text.html",
+    "what": "law"
    },
    "sources": [
     {
@@ -8823,6 +8920,24 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Poland",
      "verification": "full-text",
      "says": "Since 2011 prosecutors may drop small cases. Large amounts up to 10 years, dealing up to 12 years. Medical use legal since 2018."
+    },
+    {
+     "title": "Act of 7 July 2017, Journal of Laws 2017 item 1458",
+     "url": "https://eli.gov.pl/api/acts/DU/2017/1458/text.html",
+     "verification": "search-snippet",
+     "says": "Adds articles 33a to 33d: cannabis can be a pharmaceutical raw material for medicines made in a pharmacy. In force 3 months after publication."
+    },
+    {
+     "title": "Legal status of medical marijuana in Poland from 1 November 2017, prawo.pl",
+     "url": "https://www.prawo.pl/zdrowie/status-prawny-medycznej-marihuany-w-polsce-od-1-listopada-2017-r,238377.html",
+     "verification": "search-snippet",
+     "says": "The title gives 1 November 2017 as the start."
+    },
+    {
+     "title": "Act on counteracting drug addiction, consolidated text, Journal of Laws 2023 item 1939",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1939/text.html",
+     "verification": "search-snippet",
+     "says": "Article 62: possession up to 3 years. A significant amount: 1 to 10 years."
     }
    ],
    "confidence": "high"
@@ -9130,9 +9245,9 @@
    ],
    "law": "Code of Administrative Offences, article 6.8, and Criminal Code, article 228",
    "official": {
-    "title": "Criminal Code, article 228, base.garant.ru",
-    "url": "https://base.garant.ru/10108000/e105bca11c9907fc3c0b2c78485b46b1/",
-    "what": "law"
+    "title": "Liability for use, possession and trade of drugs, Staraya Mayna municipality",
+    "url": "https://starayamajna-r73.gosweb.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/novosti-193_3547.html",
+    "what": "ministry"
    },
    "sources": [
     {
@@ -9170,6 +9285,12 @@
      "url": "https://kommersant.ru/doc/3999368",
      "verification": "search-snippet",
      "says": "Explains the penalties of article 228 by size of the amount."
+    },
+    {
+     "title": "Administrative and criminal liability, municipal page on gosuslugi.ru",
+     "url": "https://starayamajna-r73.gosweb.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/novosti-193_3547.html",
+     "verification": "search-snippet",
+     "says": "Official municipal page on liability for use, possession and trade of drugs."
     }
    ],
    "confidence": "high"
@@ -9815,7 +9936,7 @@
    "notes": [
     "Citizens and permanent residents who use drugs abroad face the same penalties as at home.",
     "From 330 g possession brings at least 10 years and caning, from 500 g at least 20 years.",
-    "Two people were hanged for cannabis in 2023. Singapore carried out 15 drug executions in 2025."
+    "Singapore hanged two people for cannabis in 2023 and one on 16 April 2026. It carried out 15 drug executions in 2025 and at least 16 in 2026 by August."
    ],
    "law": "Misuse of Drugs Act 1973",
    "official": {
@@ -9865,6 +9986,18 @@
      "url": "https://en.wikipedia.org/wiki/Capital_punishment_for_drug_trafficking",
      "verification": "full-text",
      "says": "15 executions for drug offences in Singapore in 2025."
+    },
+    {
+     "title": "Execution of a convicted drug importer, Central Narcotics Bureau",
+     "url": "https://www.cnb.gov.sg/mediaroom/news/execution-of-a-convicted-drug-importer---16-april-2026",
+     "verification": "search-snippet",
+     "says": "Executed on 16 April 2026 for importing not less than 1,009.1 g of cannabis."
+    },
+    {
+     "title": "UN News, August 2026",
+     "url": "https://news.un.org/en/story/2026/08/1168159",
+     "verification": "search-snippet",
+     "says": "At least 16 executions for drugs in 2026 so far."
     }
    ],
    "confidence": "high"
@@ -10248,8 +10381,8 @@
    ],
    "law": "Narcotics Control Act",
    "official": {
-    "title": "Narcotics Control Act in English (Korea Legislation Research Institute)",
-    "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=27517",
+    "title": "Narcotics Control Act (National Law Information Center, Korean)",
+    "url": "https://www.law.go.kr/lsInfoP.do?lsiSeq=291351",
     "what": "law"
    },
    "sources": [
@@ -10288,6 +10421,12 @@
      "url": "https://en.wikipedia.org/wiki/Capital_punishment_for_drug_trafficking",
      "verification": "full-text",
      "says": "South Korea keeps the death penalty for drug offences in law. The last execution was in 1997."
+    },
+    {
+     "title": "Narcotics Control Act, law.go.kr",
+     "url": "https://www.law.go.kr/lsInfoP.do?lsiSeq=291351",
+     "verification": "search-snippet",
+     "says": "Act 22098 of 20 October 2026, in force on 21 April 2027."
     }
    ],
    "confidence": "high"
@@ -10350,7 +10489,7 @@
    "since": null,
    "summary": "Having and using it in private is not punished. In public it is a serious administrative offence with a fine from 601 EUR.",
    "limit": "No amount in the law. Up to about 100 g is often read as personal use",
-   "fine": "Public possession or use: from 601 EUR. Wikipedia names up to 30,000 EUR for this class of offence",
+   "fine": "Public possession or use: 601 to 30,000 EUR",
    "jail": "None for your own use",
    "jailMonths": 0,
    "supply": "Selling cannabis brings 1 to 3 years in prison, more in serious cases.",
@@ -10396,6 +10535,12 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Spain",
      "verification": "full-text",
      "says": "Private use allowed, up to 100 g seen as reasonable, fines of 601 to 30,000 EUR for plants visible from the street, clubs in a grey area."
+    },
+    {
+     "title": "Organic Law 4/2015: contents, Noticias Juridicas",
+     "url": "https://noticias.juridicas.com/actualidad/noticias/9281-contenido-y-novedades-de-la-ley-organica-4-2015-de-30-de-marzo-de-proteccion-de-la-seguridad-ciudadana-/",
+     "verification": "search-snippet",
+     "says": "Gives the same range for serious offences under article 36."
     }
    ],
    "confidence": "high"
@@ -10615,7 +10760,7 @@
    "region": "Europe",
    "status": "decriminalised",
    "medical": "legal",
-   "since": 2012,
+   "since": 2013,
    "summary": "Up to 10 g for yourself is not punished. Using it brings a fine of 100 CHF. Cannabis with 1% THC or more is banned.",
    "limit": "Up to 10 g for your own use",
    "fine": "100 CHF for using it",
@@ -10666,6 +10811,18 @@
      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Switzerland",
      "verification": "full-text",
      "says": "Minor possession reduced to a fine in 2012; the narcotics act allows up to 3 years in prison."
+    },
+    {
+     "title": "Smoking cannabis and the consequences, Beobachter",
+     "url": "https://www.beobachter.ch/gesetze-recht/kiffen-und-die-konsequenzen-282808",
+     "verification": "search-snippet",
+     "says": "Fine of 100 CHF when a person has at most 10 g with them."
+    },
+    {
+     "title": "New fine model for cannabis use, spectra (Federal Office of Public Health)",
+     "url": "https://www.spectra-online.ch/en/spectra/news/Neues Ordnungsbussenmodell bei Cannabiskonsum-81-29.html",
+     "verification": "search-snippet",
+     "says": "Report on the new fine model. The search summary gives 1 October 2013 as the start."
     }
    ],
    "confidence": "high"
@@ -10806,7 +10963,7 @@
    "jailMonths": 36,
    "supply": "Making, transporting or selling: life or at least 10 years in prison, and a fine of up to NT$15 million.",
    "deathPenalty": false,
-   "grow": null,
+   "grow": "Forbidden. 1 to 7 years in prison and a fine of up to NT$1 million in minor cases for your own use, at least 5 years otherwise.",
    "medicalNote": "Medical use is forbidden too.",
    "notes": [
     "First-time users go to an observation centre for up to 2 months, or get a conditional stop of the case with treatment.",
@@ -10854,6 +11011,18 @@
      "url": "https://en.wikipedia.org/wiki/Capital_punishment_for_drug_trafficking",
      "verification": "full-text",
      "says": "Taiwan is listed among the countries with the death penalty for drug offences. The last execution was in 2002."
+    },
+    {
+     "title": "Narcotics Hazard Prevention Act, Taipei City law database",
+     "url": "https://laws.gov.taipei/law/LawSearch/LawExport/FL001431?type=2",
+     "verification": "search-snippet",
+     "says": "Article 12 with the rule for minor cases for own use."
+    },
+    {
+     "title": "Interpretation 790, Constitutional Court",
+     "url": "https://cons.judicial.gov.tw/download/download.aspx?id=353178",
+     "verification": "search-snippet",
+     "says": "The court asked for a milder rule for small cases of growing for own use."
     }
    ],
    "confidence": "high"
@@ -11330,7 +11499,7 @@
    "fine": null,
    "jail": "2 to 5 years, suspended in a first case while the person is on probation",
    "jailMonths": 60,
-   "supply": "Selling brings many years in prison, making or smuggling at least 10 years.",
+   "supply": "Selling brings at least 10 years in prison. Making it or taking it across the border brings 20 to 30 years.",
    "deathPenalty": false,
    "grow": "Growing without a licence is a crime.",
    "medicalNote": "Since July 2025 pharmacies can sell products with little THC on prescription.",
@@ -11368,6 +11537,24 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Products with less than 0.3% THC legal as medicine since 2025. Sale 5 to 10 years, production or trafficking at least 10 years."
+    },
+    {
+     "title": "TCK 188, tahanci.av.tr",
+     "url": "https://www.tahanci.av.tr/uyusturucu-veya-uyarici-madde-imal-ve-ticareti-sucu-ve-cezalari-tck-188/",
+     "verification": "search-snippet",
+     "says": "Making, import and export: 20 to 30 years. Selling in the country: at least 10 years."
+    },
+    {
+     "title": "TCK article 188, barandogan.av.tr",
+     "url": "https://barandogan.av.tr/blog/mevzuat/tck-madde-188-uyusturucu-veya-uyarici-madde-imal-ve-ticareti-sucu.html",
+     "verification": "search-snippet",
+     "says": "Page on article 188 with the same terms."
+    },
+    {
+     "title": "Use and trafficking, hukukcularevi.com",
+     "url": "https://hukukcularevi.com/uyusturucu-kullanma-ve-ticareti-ayrimi-yargitay-kararlari/",
+     "verification": "search-snippet",
+     "says": "The 12th judicial package and a law of August 2026 left the text of articles 188 and 191 as it was."
     }
    ],
    "confidence": "high"
@@ -11605,7 +11792,7 @@
    "since": null,
    "summary": "Forbidden. Up to 5 g without intent to sell is an administrative offence with a fine, community work or up to 15 days of arrest. More is a crime.",
    "limit": "Up to 5 g is treated as a small amount",
-   "fine": "Up to 5 g: 25 to 50 tax-free minimum incomes. Above: 1,000 to 3,000 tax-free minimum incomes",
+   "fine": "Up to 5 g: 25 to 50 tax-free minimum incomes, 850 UAH at most. Above: 1,000 to 3,000 tax-free minimum incomes",
    "jail": "Up to 5 g: arrest of up to 15 days. Above: restriction of liberty of up to 5 years",
    "jailMonths": 0.5,
    "supply": null,
@@ -11645,6 +11832,18 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Medical cannabis law signed on 15 February 2024."
+    },
+    {
+     "title": "Court ruling 644/11958/25, court register",
+     "url": "https://od.reyestr.court.gov.ua/files/66/2c9fa8f17b6a00ebf01cb232c2fa0948.rtf",
+     "verification": "search-snippet",
+     "says": "Fine of 50 tax-free minimum incomes, 850 UAH."
+    },
+    {
+     "title": "Court ruling 159/289/26, court register",
+     "url": "https://od.reyestr.court.gov.ua/files/66/687df7587e3fef43bba71de6c7885a57.rtf",
+     "verification": "search-snippet",
+     "says": "The same sum in a second court."
     }
    ],
    "confidence": "medium"
@@ -11666,7 +11865,7 @@
    "grow": null,
    "medicalNote": "A law of December 2025 allows hemp with at most 0.3 percent THC in licensed medical products. Personal use of hemp stays banned.",
    "notes": [
-    "Food, drinks and other products with THC that a traveller carries for personal use are taken away and destroyed the first time they are found at an entry point. This does not cover use in the country.",
+    "Food, drinks and other products with THC that a traveller carries for personal use are destroyed at the entry point the first time. Visitors found with drugs for their own use there can face a fine of AED 5,000 to 20,000, or from AED 50,000 for some.",
     "Foreigners convicted of drug crimes face deportation. The rules were tightened in December 2025.",
     "Except for repeat offences, the court can order treatment in a rehabilitation unit instead of the penalty."
    ],
@@ -11730,6 +11929,18 @@
      "url": "https://hri.global/wp-content/uploads/2026/03/HRI-GO-Death-penalty-drugs-2025-FINAL.pdf",
      "verification": "search-snippet",
      "says": "The UAE is among the countries with the death penalty for drug offences. Executions in 2025 were not for drugs."
+    },
+    {
+     "title": "Cabinet Decision 43 of 2024, UAE Legislation",
+     "url": "https://uaelegislation.gov.ae/en/legislations/2369/download",
+     "verification": "search-snippet",
+     "says": "Sets fines for foreigners who do not live in the UAE and are caught at entry with drugs for own use."
+    },
+    {
+     "title": "UAE drug rules for travellers, Legal 500",
+     "url": "https://www.legal500.com/developments/?p=44834",
+     "verification": "search-snippet",
+     "says": "AED 5,000 to 20,000 the first time, at least AED 50,000 for some substances. Entry can be refused until it is paid."
     }
    ],
    "confidence": "high"
@@ -11788,9 +11999,9 @@
    "status": "jail",
    "medical": "limited",
    "since": null,
-   "summary": "Possession is still a federal crime, with up to 1 year in prison for a first offence. Many states allow adults to have cannabis, but federal law has not followed.",
+   "summary": "Possession is still a federal crime, with up to 1 year in prison for a first offence. A civil fine or probation without a conviction is also possible. Many states allow adults to have cannabis.",
    "limit": null,
-   "fine": "At least $1,000 for a first offence, $2,500 with one earlier drug conviction, $5,000 with two or more",
+   "fine": "At least $1,000 for a first offence, $2,500 with one earlier drug conviction, $5,000 with two or more. For a personal use amount a civil penalty of up to $10,000 is possible instead",
    "jail": "Up to 1 year for a first offence; 15 days to 2 years with one earlier drug conviction; 90 days to 3 years with two or more",
    "jailMonths": 12,
    "supply": null,
@@ -11838,6 +12049,18 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis",
      "verification": "full-text",
      "says": "Cannabis is legal for adults in 24 states, 3 territories and DC, but illegal at the federal level."
+    },
+    {
+     "title": "21 U.S.C. 844a, US House of Representatives",
+     "url": "https://uscode.house.gov/us/usc/119-124/t21/s844a/",
+     "verification": "search-snippet",
+     "says": "Civil penalty of at most $10,000 per violation for a personal use amount. Not for people with an earlier drug conviction, and at most twice."
+    },
+    {
+     "title": "18 U.S.C. 3607, govinfo",
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2021-title18/pdf/USCODE-2021-title18-partII-chap229-subchapA-sec3607.pdf",
+     "verification": "search-snippet",
+     "says": "For a first offence under section 844 a court can order up to 1 year of probation without a conviction and then dismiss the case."
     }
    ],
    "confidence": "high"
@@ -12135,18 +12358,18 @@
    "status": "severe",
    "medical": "illegal",
    "since": null,
-   "summary": "Using cannabis and having less than the criminal amount bring a fine. From 1 g of resin or 1 kg of plant parts it is a crime with prison. Trafficking can bring the death penalty.",
+   "summary": "Using cannabis and having less than the criminal amount bring a fine. From 1 g of resin or 1 kg of plant parts it is a crime with prison. Making drugs can bring the death penalty.",
    "limit": "Below 1 g of resin or 1 kg of leaves and other plant parts it is not a crime but still fined",
    "fine": "1 to 2 million dong or a warning for use. 2 to 5 million dong for keeping less than the criminal amount",
-   "jail": "1 to 5 years from 1 g of resin or 1 kg of plant parts, more for larger amounts",
+   "jail": "3 to 5 years from 1 g of resin or 1 kg of plant parts, more for larger amounts",
    "jailMonths": 60,
-   "supply": "Trafficking and production can bring life in prison or the death penalty.",
+   "supply": "Trafficking can bring life in prison. Illegal production can still bring the death penalty.",
    "deathPenalty": true,
    "grow": null,
    "medicalNote": "Medical use is forbidden too.",
    "notes": [
     "Since 1 July 2025 a new article punishes drug use during or after treatment with 2 to 3 years in prison.",
-    "The same reform ended the death penalty for transporting drugs. It stays for trafficking and production."
+    "A new Penal Code was passed on 20 November 2026 and starts on 1 March 2027. It ends the death penalty for drug trafficking but not for production. Courts already stopped using it for trafficking."
    ],
    "law": "Penal Code 2015 (article 249), amended by Law 86/2025/QH15, and Decree 282/2025 on fines",
    "official": {
@@ -12196,6 +12419,42 @@
      "url": "https://hri.global/flagship-research/death-penalty/the-death-penalty-for-drug-offences-global-overview-2025/",
      "verification": "search-snippet",
      "says": "Vietnam keeps the death penalty for drug offences. Executions are assumed, as numbers are secret."
+    },
+    {
+     "title": "Drug offences and penalty ranges, Unilaw",
+     "url": "https://unilaw.vn/binh-luan-an/ban-an/toi-ma-tuy-khung-hinh-phat.html",
+     "verification": "search-snippet",
+     "says": "The first range of article 249 is now 3 to 5 years. Cites consolidated text 135/VBHN-VPQH."
+    },
+    {
+     "title": "Cannabis law in Vietnam 2026, Asian Nabis",
+     "url": "https://asiannabis.com/t/cannabis-law-in-vietnam-2026-narcotics-list-penal-code-thresholds-and-the-2027-reform/2039?tl=vi",
+     "verification": "search-snippet",
+     "says": "3 to 5 years for 1 kg to under 10 kg of plant parts."
+    },
+    {
+     "title": "Vietnam abolishes death penalty for six offences, VietNamNet",
+     "url": "https://vietnamnet.vn/en/vietnam-abolishes-death-penalty-for-six-offences-under-revised-penal-code-2577386.html",
+     "verification": "search-snippet",
+     "says": "The revised Penal Code ends the death penalty for six offences, drug trafficking among them."
+    },
+    {
+     "title": "National Assembly ends death penalty for 6 offences from 1 March 2027, VTC News",
+     "url": "https://vtcnews.vn/quoc-hoi-chot-bo-tu-hinh-voi-6-toi-tu-1-3-2027-ar1052615.html",
+     "verification": "search-snippet",
+     "says": "Adopted on 20 November 2026, in force on 1 March 2027. Four offences keep the death penalty, among them illegal production of drugs."
+    },
+    {
+     "title": "Death penalty for drug trafficking ended, Luat Long Phan law firm",
+     "url": "https://luatlongphan.vn/?p=92864",
+     "verification": "search-snippet",
+     "says": "Under Resolution 54/2026/QH16 courts stop giving the death penalty for trafficking from the day the code is announced, and sentences already given are not carried out."
+    },
+    {
+     "title": "Vietnam, November 2026, International IDEA",
+     "url": "https://www.idea.int/democracytracker/report/vietnam/november-2026",
+     "verification": "search-snippet",
+     "says": "Reports the revised code and the end of the death penalty for six offences."
     }
    ],
    "confidence": "high"
@@ -14054,7 +14313,7 @@
    "summary": "A first offence with 1 ounce or less is an infraction with a fine of $300. Repeated offences are crimes. Voters allowed medical cannabis in 2024.",
    "limit": "1 oz, first offence only",
    "fine": "$300 for a first offence",
-   "jail": "None for a first offence. Third offence: up to 7 days",
+   "jail": "None for a first offence. Second offence: up to 5 days. Third offence: up to 7 days",
    "jailMonths": 0,
    "supply": "Making or selling it is a felony.",
    "deathPenalty": false,
@@ -14118,6 +14377,12 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction",
      "verification": "full-text",
      "says": "Measures 437 and 438 were approved on 5 November 2024."
+    },
+    {
+     "title": "Nebraska marijuana laws and penalties, University of Nebraska-Lincoln",
+     "url": "https://crec.unl.edu/alcohol-and-other-drug-education/nebraska-marijuana-laws-and-penalties",
+     "verification": "search-snippet",
+     "says": "1 oz or less, second offence: Class IV misdemeanor, 5 days, $500."
     }
    ],
    "confidence": "high"
@@ -14203,9 +14468,9 @@
    ],
    "law": "New Hampshire Revised Statutes, section 318-B:2-c",
    "official": {
-    "title": "Protections and prohibitions for patients, New Hampshire Department of Health and Human Services",
-    "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents/2021-11/tcp-protectionspatient.pdf",
-    "what": "ministry"
+    "title": "Personal Possession of Marijuana, RSA 318-B:2-c",
+    "url": "https://gc.nh.gov/rsa/html/xxx/318-b/318-b-2-c.htm",
+    "what": "law"
    },
    "sources": [
     {
@@ -14249,6 +14514,12 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction",
      "verification": "full-text",
      "says": "Signed on 18 July 2017. Patients: 2 oz."
+    },
+    {
+     "title": "RSA 318-B:2-c, New Hampshire General Court",
+     "url": "https://gc.nh.gov/rsa/html/xxx/318-b/318-b-2-c.htm",
+     "verification": "search-snippet",
+     "says": "The section on personal possession of marijuana."
     }
    ],
    "confidence": "medium"
@@ -14386,7 +14657,7 @@
    "supply": "Unlawful sale costs up to $250. Selling more than 3 oz is a misdemeanor, and there are higher steps.",
    "deathPenalty": false,
    "grow": "Up to three mature and three immature plants per adult, twelve per home.",
-   "medicalNote": "Certified patients may have a 60-day supply.",
+   "medicalNote": "Certified patients may have 3 oz and 24 g of concentrate, or a 60-day supply if that is more.",
    "notes": [],
    "law": "Marihuana Regulation and Taxation Act, 2021; Penal Law, article 222",
    "official": {
@@ -14424,6 +14695,18 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction",
      "verification": "full-text",
      "says": "Law signed on 31 March 2021. Patients: 60-day supply. Twelve plants per household."
+    },
+    {
+     "title": "Summary of medical bill amendments, New York Office of Cannabis Management",
+     "url": "https://cannabis.ny.gov/system/files/documents/2026/03/summary-of-medical-bill-amendments-pdf.pdf",
+     "verification": "search-snippet",
+     "says": "Describes the new limits for patients."
+    },
+    {
+     "title": "NY governor signs medical cannabis bill, Cannabis Business Times",
+     "url": "https://www.cannabisbusinesstimes.com/us-states/new-york/news/15772750/ny-governor-inks-bill-to-expand-medical-cannabis-program",
+     "verification": "search-snippet",
+     "says": "Reports the signature and the changes."
     }
    ],
    "confidence": "high"
@@ -14774,7 +15057,7 @@
    "medicalNote": "Registered patients may have up to a 90-day supply.",
    "notes": [
     "Philadelphia, Pittsburgh, Harrisburg and other cities only fine 30 g or less under local rules. State law still applies there.",
-    "The House passed a bill to legalise it in May 2025. The Senate had not agreed by the end of 2026, and new bills are announced for 2027.",
+    "The House passed a bill to legalise it in May 2025, but the Senate did not agree. Democrats won the Senate in November 2026. New bills are announced for 2027, but their Senate leader says it is not a top priority.",
     "A first offender can get probation instead of jail."
    ],
    "law": "Controlled Substance, Drug, Device and Cosmetic Act, 1972, section 13(a)(31)",
@@ -14819,6 +15102,18 @@
      "url": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction",
      "verification": "full-text",
      "says": "30 g or less: up to 30 days and up to $500. List of cities with local rules. Patients: 90-day supply."
+    },
+    {
+     "title": "Pennsylvania marijuana legalization after the election, WHYY",
+     "url": "https://whyy.org/articles/pennsylvania-marijuana-legalization-democrats-shapiro/",
+     "verification": "search-snippet",
+     "says": "Democrats won control of the Senate. New bills are planned."
+    },
+    {
+     "title": "Legalizing marijuana is not a high priority for 2027, Marijuana Moment",
+     "url": "https://www.marijuanamoment.net/legalizing-marijuana-in-pennsylvania-is-not-a-high-priority-for-2027-top-senate-democrat-says/",
+     "verification": "search-snippet",
+     "says": "The incoming Senate leader says it is not a top priority."
     }
    ],
    "confidence": "medium"

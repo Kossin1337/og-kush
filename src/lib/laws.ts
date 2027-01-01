@@ -93,6 +93,7 @@ const plain = (text: string) =>
 export const ALSO: Record<string, string[]> = {
   us: ['usa', 'america', 'united states of america'], gb: ['uk', 'england', 'scotland', 'wales', 'northern ireland', 'great britain'], nl: ['holland', 'amsterdam'],
   ae: ['uae', 'dubai', 'abu dhabi'], cz: ['czech republic', 'prague'], kr: ['korea', 'seoul'], cn: ['prc'], mm: ['burma'], 'us-dc': ['washington dc', 'dc'],
+  'us-ca': ['kalifornien', 'kalifornia', 'californie', 'los angeles', 'san francisco'], 'us-fl': ['floryda', 'miami'], 'us-ny': ['nowy jork', 'nueva york'], 'us-nv': ['las vegas'], 'us-il': ['chicago'],
   es: ['ibiza', 'mallorca', 'canary islands', 'barcelona'], id: ['bali'], th: ['bangkok', 'phuket'], de: ['berlin'], tr: ['turkiye'], sz: ['swaziland'], cv: ['cabo verde'], ci: ['cote d ivoire'],
 }
 
@@ -105,7 +106,8 @@ export function findPlaces<T extends { id: string; name: string }>(places: T[], 
     if (text === wanted) return own ? 0 : 1
     if (text.startsWith(wanted)) return own ? 2 : 3
     if (own && text.split(' ').some((word) => word.startsWith(wanted))) return 4
-    return wanted.length > 3 && text.includes(wanted) ? 5 : 9
+    // Inside a word only for the name itself, or "bali" would also find a place whose Arabic name has it.
+    return own && wanted.length > 3 && text.includes(wanted) ? 5 : 9
   }
   return places
     .map((place) => ({ place, rank: Math.min(score(place.name, true), ...[...(ALSO[place.id] ?? []), ...(spoken[place.id] ?? [])].map((name) => score(name, false))) }))

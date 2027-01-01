@@ -1,5 +1,9 @@
 @use '../../styles/tokens' as *;
 
+/* The words stand under the picture. BuildStory asks the same question. */
+$upright: 'all and (max-aspect-ratio: 1/1)';
+$low: 'all and (min-aspect-ratio: 1/1) and (max-height: 33.75rem)';
+
 @property --lamp {
   syntax: '<color>';
   inherits: true;
@@ -43,11 +47,29 @@
       min-height: 100svh;
     }
 
-    @include from($bp-md) {
+    @media (min-aspect-ratio: 1/1) {
       align-content: center;
 
       &:first-of-type {
         padding-bottom: 8rem;
+      }
+    }
+
+    @media #{$upright} {
+      min-height: 92svh;
+
+      &:first-of-type {
+        min-height: 190svh;
+      }
+    }
+
+    @media #{$low} {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+
+      &:first-of-type {
+        min-height: 190svh;
+        padding-bottom: 5rem;
       }
     }
 
@@ -66,6 +88,11 @@
       font-size: 1.15rem;
       font-weight: 500;
       line-height: 1.4;
+
+      @media #{$low} {
+        max-width: 34vw;
+        font-size: 1.05rem;
+      }
     }
   }
 
@@ -75,6 +102,11 @@
     font-size: clamp(3.2rem, 8.6vw, 8.4rem);
     line-height: 0.88;
     text-wrap: wrap;
+
+    @media #{$low} {
+      max-width: 40vw;
+      font-size: 2.9rem;
+    }
   }
 }
 
@@ -113,11 +145,21 @@
   pointer-events: none;
   transition: opacity 0.4s;
 
-  @media (max-width: #{$bp-md - 0.01rem}) {
+  @media #{$upright} {
     top: 5.5rem;
     left: 0;
     width: 100%;
     height: 46%;
+
+    [data-titled] & {
+      top: 44%;
+      height: 40%;
+    }
+  }
+
+  @media #{$low} {
+    top: 3.75rem;
+    height: calc(100% - 9rem);
   }
 
   [data-ready] & {
@@ -141,11 +183,31 @@
     display: none;
   }
 
+  @media #{$low} {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  /* Two molecules side by side on a small phone: their names take two lines. */
+  @media (max-width: 30rem) and (max-height: 44rem) {
+    max-width: 9.2rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
   small {
     margin-left: 0.3rem;
     font-size: 0.85em;
     font-weight: 500;
     opacity: 0.85;
+
+    @media #{$low}, (max-width: 30rem) and (max-height: 44rem) {
+      display: none;
+    }
   }
 }
 
@@ -189,6 +251,12 @@
   color: $leaf;
   transform: translateX(-50%);
 
+  @media #{$low} {
+    right: var(--gutter);
+    left: auto;
+    transform: none;
+  }
+
   div {
     display: grid;
     justify-items: center;
@@ -215,6 +283,11 @@
         padding-inline: 0.5rem;
         font-size: 0.82rem;
       }
+
+      @media (max-width: 24rem) {
+        padding-inline: 0.25rem;
+        font-size: 0.78rem;
+      }
     }
 
     span {
@@ -225,8 +298,8 @@
   span button {
     display: grid;
     place-items: center;
-    width: 1.55rem;
-    height: 1.55rem;
+    width: 1.5rem;
+    height: 1.5rem;
     padding: 0;
     border: 0;
     background: none;
@@ -258,14 +331,25 @@
   transition: opacity 0.35s;
 
   article:not([data-active]) & {
-    opacity: 0.25;
+    @media (min-aspect-ratio: 1/1) {
+      opacity: 0.25;
+    }
   }
 
-  @include from($bp-md) {
+  @media #{$upright} {
+    max-width: 40rem;
+
+    article & {
+      opacity: var(--seen, 1);
+      transition: none;
+    }
+  }
+
+  @media (min-aspect-ratio: 1/1) {
     max-width: min(30rem, 36vw);
 
     article:first-of-type & {
-      max-width: 26rem;
+      max-width: min(26rem, 36vw);
     }
   }
 
@@ -280,8 +364,17 @@
     }
   }
 
-  article:first-of-type & h2 {
-    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  @media (min-aspect-ratio: 1/1) and (min-height: 33.76rem) {
+    article:first-of-type & h2 {
+      font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+    }
+  }
+
+  @media #{$low} {
+    h2,
+    h2[data-long] {
+      font-size: 1.9rem;
+    }
   }
 
   p {

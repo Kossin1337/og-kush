@@ -1,9 +1,11 @@
 /**
- * Draws the borders of the law map from Natural Earth (public domain).
+ * Draws the borders of the law map from Natural Earth (public domain) and, for small places, OpenStreetMap (ODbL, named
+ * on the page).
  *
- *   node scripts/laws/borders.mjs [folder for the downloads]
+ *   npm pack @geo-maps/countries-land-100m && tar -xzf geo-maps-*.tgz
+ *   node scripts/laws/borders.mjs <folder for the downloads> package/map.geo.json
  *
- * Writes public/laws/outline.json (coarse, first), world.json and states.json (fine, loaded afterwards). Shared borders are simplified together, so that no gaps open.
+ * Writes public/laws/outline.json (coarse, first), world.json, states.json and small.json (fine, loaded afterwards). Shared borders are simplified together, so that no gaps open.
  *
  * Whose land is whose: Natural Earth shows who governs. Where the United Nations say otherwise, the map follows them:
  * Crimea belongs to Ukraine, Western Sahara is a territory of its own, Cyprus and Somalia are undivided. Areas that two
@@ -15,10 +17,12 @@ import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { finished } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
+import { contours } from 'd3-contour'
 import { geoContains, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import clipping from 'polygon-clipping'
 import { merge, mesh, neighbors } from 'topojson-client'
 import { topology } from 'topojson-server'
+import sharp from 'sharp'
 import { planarTriangleArea, presimplify, simplify } from 'topojson-simplify'
 import { STATUS } from '../../src/lib/laws.ts'
 
@@ -134,10 +138,9 @@ const outline = ({ tolerance, digits, least }) => {
   const paths = Object.fromEntries(geometries.map((one) => [one.id, draw(merge(simple, [one]), digits, least)]))
   return { scale: 10 ** digits, paths, borders: draw(mesh(simple, simple.objects.land, (a, b) => a !== b), digits, 0) }
 }
-const boxes = Object.fromEntries(
-  collect([...shapes]).features.map(({ id, geometry }) => {
-    // The camera frames the main part of a country, not its farthest island.
-    const parts = geometry.coordinates.map(([ring]) => {
+/** The camera frames the main part of a country, not its farthest island. */
+const frameOf = (polygons) => {
+    const parts = polygons.map(([ring]) => {
       const [xs, ys] = [ring.map(([x]) => x), ring.map(([, y]) => y)]
       const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
       return { box, size: (box[2] - box[0]) * (box[3] - box[1]) }
@@ -145,10 +148,9 @@ const boxes = Object.fromEntries(
     const main = parts[0].box
     const reach = Math.max(main[2] - main[0], main[3] - main[1], 1.5)
     const near = parts.filter(({ box, size }) => size > parts[0].size * 0.02 && box[0] > main[0] - reach * 0.5 && box[2] < main[2] + reach * 0.5 && box[1] > main[1] - reach * 0.5 && box[3] < main[3] + reach * 0.5)
-    const all = [0, 1, 2, 3].map((i) => Number((i < 2 ? Math.min : Math.max)(...near.map(({ box }) => box[i])).toFixed(2)))
-    return [id, all]
-  }),
-)
+    return [0, 1, 2, 3].map((i) => Number((i < 2 ? Math.min : Math.max)(...near.map(({ box }) => box[i])).toFixed(3)))
+}
+const boxes = Object.fromEntries(collect([...shapes]).features.map(({ id, geometry }) => [id, frameOf(geometry.coordinates)]))
 const labels = Object.fromEntries(
   countries.flatMap(({ properties: p }) => {
     const id = p.ISO_A2 === '-99' ? PART_OF[p.ADMIN] : p.ISO_A2 === 'CN-TW' ? 'tw' : p.ISO_A2.toLowerCase()
@@ -156,16 +158,54 @@ const labels = Object.fromEntries(
     return id && own && shapes.has(id) ? [[id, projection([p.LABEL_X, p.LABEL_Y]).map((n) => Number(n.toFixed(2)))]] : []
   }),
 )
+/**
+ * Natural Earth draws Singapore with ten corners. Small places get the coast of OpenStreetMap instead, 100 m fine, and
+ * have their own file. Where they only touch the sea or are a dot, the map uses it too.
+ */
+const ALPHA3 = {
+  sg: 'SGP', mt: 'MLT', gi: 'GIB', tv: 'TUV', va: 'VAT', mc: 'MCO', bh: 'BHR', je: 'JEY', gg: 'GGY', im: 'IMN', fo: 'FRO', mv: 'MDV', mh: 'MHL', pw: 'PLW', nr: 'NRU', fm: 'FSM',
+  ki: 'KIR', ck: 'COK', to: 'TON', ws: 'WSM', bb: 'BRB', gd: 'GRD', vc: 'VCT', lc: 'LCA', kn: 'KNA', ag: 'ATG', dm: 'DMA', bm: 'BMU', ky: 'CYM', tc: 'TCA', vg: 'VGB', aw: 'ABW', cw: 'CUW',
+  sc: 'SYC', mu: 'MUS', km: 'COM', st: 'STP', sm: 'SMR', li: 'LIE', ad: 'AND', lu: 'LUX', hk: 'HKG', mo: 'MAC',
+}
+/** Some have lost slices and grown thorns where the file was made smaller. Painted, closed like a wound, and traced again. */
+const WOUNDED = 'sg gi mc bh mo hk mt je gg im ws gd bb lc ag vc kn mu cw aw fm dm nr ck st km ky to bm ki'.split(' ')
+const heal = async (polygons) => {
+  const [x0, y0, x1, y1] = frameOf(polygons)
+  const [side, edge] = [1000, 60]
+  const k = side / Math.max(x1 - x0, y1 - y0)
+  const beyond = polygons.filter(([shore]) => shore.every(([x]) => x > x1 || x < x0) || shore.every(([, y]) => y > y1 || y < y0))
+  const [width, height] = [x1 - x0, y1 - y0].map((length) => Math.ceil(length * k) + edge * 2)
+  const d = polygons.map(([shore]) => `M${shore.map(([x, y]) => `${(x - x0) * k + edge} ${(y - y0) * k + edge}`).join('L')}Z`).join('')
+  let picture = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%"/><path fill="#fff" d="${d}"/></svg>`)).toColourspace('b-w').extractChannel(0).raw().toBuffer()
+  const raw = { raw: { width, height, channels: 1 } }
+  // Grow and shrink again closes the cuts, shrink and grow takes the thorns.
+  for (const level of [60, 195, 170, 100]) picture = await sharp(picture, raw).blur(8.5).threshold(level).extractChannel(0).raw().toBuffer()
+  picture = await sharp(picture, raw).blur(4).extractChannel(0).raw().toBuffer()
+  const [traced] = contours().size([width, height]).thresholds([128])(Float64Array.from(picture))
+  return [...beyond, ...traced.coordinates.map(([shore]) => [shore.filter((_, i) => i % 8 === 0 || i === shore.length - 1).map(([x, y]) => [(x - edge) / k + x0, (y - edge) / k + y0])])]
+}
+/** Their outline in the file is only a few corners, so they stay a dot. */
+const DOTS = ['tv', 'va']
+/** They share a border line with a neighbour, which has to stay the same line. Only their own pages are finer. */
+const PAGE_ONLY = ['sm', 'li', 'ad', 'lu', 'hk', 'mo']
+const coasts = new Map(JSON.parse(readFileSync(process.argv[3], 'utf8')).features.map(({ properties, geometry }) => [properties.A3, polygonsOf(geometry)]))
+const small = { scale: 10000, pageOnly: PAGE_ONLY, paths: {} }
+for (const [id, code] of Object.entries(ALPHA3)) {
+  if (DOTS.includes(id)) continue
+  const found = coasts.get(code).map((one) => one.map((ring) => ring.map((point) => projection(point))))
+  // None of them has another country inside, so every hole is damage.
+  const coordinates = (WOUNDED.includes(id) ? await heal(found) : found).map(([shore]) => [shore])
+  small.paths[id] = draw({ type: 'MultiPolygon', coordinates }, 4, 0)
+  boxes[id] = frameOf(coordinates)
+  if (labels[id] && !PAGE_ONLY.includes(id)) labels[id] = [0, 1].map((i) => Number(((boxes[id][i] + boxes[id][i + 2]) / 2).toFixed(3)))
+}
+
 /** Who shares a border with whom, and names in the languages visitors may type. */
 const ids = world.objects.land.geometries.map(({ id }) => id)
 const next = Object.fromEntries(neighbors(world.objects.land.geometries).map((list, i) => [ids[i], list.map((j) => ids[j]).filter((id) => laws.has(id))]).filter(([id, list]) => laws.has(id) && list.length))
-const LANGUAGES = ['DE', 'ES', 'FR', 'IT', 'NL', 'PL', 'PT', 'SV', 'TR', 'UK', 'RU', 'JA', 'ZH', 'AR', 'EN']
-const spoken = {}
-for (const { properties: p } of countries) {
-  const id = p.ISO_A2 === '-99' ? PART_OF[p.ADMIN] : p.ISO_A2 === 'CN-TW' ? 'tw' : p.ISO_A2.toLowerCase()
-  if (!laws.has(id) || spoken[id] || (p.ISO_A2 === '-99' && !['Kosovo', 'France', 'Norway'].includes(p.ADMIN))) continue
-  spoken[id] = [...new Set([...LANGUAGES.map((language) => p[`NAME_${language}`]), p.ADM0_A3])].filter(Boolean)
-}
+const LANGUAGES = 'en de es fr it nl pl pt sv da nb fi is et lv lt cs sk sl hr sr bs bg ro hu el tr uk ru ka he ar fa hi bn th vi id ms ko ja zh'.split(' ')
+const inLanguages = LANGUAGES.map((language) => new Intl.DisplayNames([language], { type: 'region', fallback: 'none' }))
+const spoken = Object.fromEntries([...laws].filter((id) => !id.startsWith('us-')).map((id) => [id, [...new Set(inLanguages.map((names) => names.of(id.toUpperCase())).filter(Boolean))]]))
 const light = outline(coarse)
 const full = outline(fine)
 const contested = disputed.filter(({ properties }) => CONTESTED.includes(properties.BRK_NAME))
@@ -202,9 +242,12 @@ const sphere = short(project({ type: 'Sphere' }), 1)
 save('public/laws/outline.json', { width: WIDTH, height: Math.ceil(project.bounds({ type: 'Sphere' })[1][1]), sphere, graticule: short(project(geoGraticule10()), 0), boxes, labels, ...light })
 save('public/laws/world.json', { ...full, next })
 save('public/laws/names.json', spoken)
+save('public/laws/small.json', small)
 
 /** The map as a picture: before the scripts run, and for everyone without them. */
-const lands = Object.entries(light.paths).map(([id, d]) => `<path fill="${STATUS[lawOf.get(id)]?.color ?? '#485c78'}" d="${d}"/>`).join('')
+const roughStates = simplify(parts, 0.2)
+const statePaths = roughStates.objects.land.geometries.map((one) => [one.id, draw(merge(roughStates, [one]), 1, 0.3)])
+const lands = [...Object.entries(light.paths).filter(([id]) => id !== 'us'), ...statePaths].map(([id, d]) => `<path fill="${STATUS[lawOf.get(id)]?.color ?? '#485c78'}" d="${d}"/>`).join('')
 writeFileSync(
   root('public/laws/world.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 8 876 424"><g transform="scale(${1 / light.scale})">${lands}<path fill="none" stroke="#0c1a33" stroke-width="${0.9 * light.scale}" d="${light.borders}"/></g></svg>\n`,

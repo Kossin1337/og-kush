@@ -33,6 +33,8 @@ export interface BuildSceneProps {
   /** The step the visitor is at. Between two whole numbers the atoms are on their way. */
   progressRef: RefObject<number>
   room: (width: number, height: number) => Room
+  /** How much the title still needs the top of the picture: 1 at the very start, 0 from the first step on. */
+  introRef: RefObject<number>
   still: boolean
   visible: boolean
   /** The names of the parts, which follow them. */
@@ -101,7 +103,7 @@ function buildParts(steps: PathStep[], molecules: PathMolecule[]) {
   }
 }
 
-function Molecules({ steps, molecules, progressRef, room, still, visible, labelsRef, onReady, viewRef }: Omit<BuildSceneProps, 'askRef' | 'className'> & { viewRef: RefObject<View> }) {
+function Molecules({ steps, molecules, progressRef, introRef, room, still, visible, labelsRef, onReady, viewRef }: Omit<BuildSceneProps, 'askRef' | 'className'> & { viewRef: RefObject<View> }) {
   const { invalidate, gl } = useThree()
   const built = useMemo(() => buildParts(steps, molecules), [steps, molecules])
   const slow = useMemo(() => drawnByProcessor(gl), [gl])
@@ -275,7 +277,7 @@ function Molecules({ steps, molecules, progressRef, room, still, visible, labels
     labelsRef.current.forEach((label, i) => {
       if (!label) return
       const mid = rest.middles[i]
-      label.style.opacity = mid ? String(calm) : '0'
+      label.style.opacity = mid ? String(calm * (1 - introRef.current)) : '0'
       if (!mid) return
       a.set(mid[0], mid[1] - plan.parts[i]!.high, mid[2]).project(camera)
       label.style.transform = `translate(${((a.x + 1) / 2) * size.width}px, ${((1 - a.y) / 2) * size.height}px) translate(-50%, 0.2rem)`

@@ -12,6 +12,7 @@ const read = (name: string) => JSON.parse(readFileSync(join(process.cwd(), 'publ
 const coarse = read('outline.json')
 const world = read('world.json')
 const states = read('states.json')
+const small = read('small.json')
 /** A longer path than this would weigh more than the rest of its page. */
 const HEAVY = 14_000
 
@@ -24,7 +25,7 @@ export interface PlaceShape {
 
 /** The outline of a country or state for its own page, or null where the map only has a dot. */
 export function placeShape(id: string): PlaceShape | null {
-  const [file, boxes] = isState(id) ? [states, states.boxes] : [(world.paths[id]?.length ?? 0) > HEAVY ? coarse : world, coarse.boxes]
+  const [file, boxes] = isState(id) ? [states, states.boxes] : [small.paths[id] ? small : (world.paths[id]?.length ?? 0) > HEAVY ? coarse : world, coarse.boxes]
   const path = file.paths[id]
   const box = boxes[id]
   if (!path || !box) return null

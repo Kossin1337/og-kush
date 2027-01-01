@@ -1,6 +1,9 @@
 import { type LawPlace, MEDICAL, prisonTime, STATUS } from '@/lib/laws'
 import styles from './PlaceFacts.module.scss'
 
+/** Keeps "20 g" and "5 years" on one line. */
+export const tidy = (text: string) => text.replace(/(\d) (?=(?:g|kg|oz|mg|EUR|GBP|CHF|CZK|AED|AUD|AMD|UAH|ounces?|ounce|grams?|years?|months?|days?|plants?|million)\b)/g, '$1\u00a0')
+
 const OFFICIAL = { law: 'Read the law', ministry: 'Official page', portal: 'Official law portal' }
 const SURE = {
   high: 'An official or legal source says it.',
@@ -27,9 +30,19 @@ function Months({ months }: { months: number }) {
 }
 
 /** What the law says in one place. The same on the map and on the page of the place. */
-export default function PlaceFacts({ place, checked }: { place: LawPlace; checked: string }) {
+export default function PlaceFacts({ place, checked, patients }: { place: LawPlace; checked: string; patients?: boolean }) {
   const { limit, fine, jail, jailMonths, supply, grow, medical, medicalNote, notes, law, official, sources, confidence, status, deathPenalty } = place
   const opened = sources.filter(({ verification }) => verification === 'full-text').length
+  const medicine = (
+    <div>
+      <dt>As a medicine</dt>
+      <dd>
+        {/* Many notes begin with the answer themselves. */}
+        {!/^(Not |Legal|Limited|Very limited|Forbidden)/.test(medicalNote ?? '') && <strong>{MEDICAL[medical].label}. </strong>}
+        {medicalNote && tidy(medicalNote)}
+      </dd>
+    </div>
+  )
   return (
     <div className={styles.facts}>
       {official ? (
@@ -41,27 +54,35 @@ export default function PlaceFacts({ place, checked }: { place: LawPlace; checke
         <p className={styles.without}>We found no government page about this.</p>
       )}
       <dl>
+        {patients && (
+          <div>
+            <dt>For everyone else</dt>
+            <dd>
+              <strong>{STATUS[status].label}.</strong> {tidy(place.summary)}
+            </dd>
+          </div>
+        )}
         {limit && (
           <div>
             <dt>{status === 'legal' || status === 'tolerated' ? 'How much' : 'What counts as a little'}</dt>
-            <dd>{limit}</dd>
+            <dd>{tidy(limit)}</dd>
           </div>
         )}
         <div>
           <dt>Fine for having it</dt>
-          <dd>{fine ?? <em>We found no amount</em>}</dd>
+          <dd>{fine ? tidy(fine) : <em>We found no amount</em>}</dd>
         </div>
         <div>
           <dt>Jail for having it</dt>
           <dd>
-            {jail ?? <em>We found no answer</em>}
+            {jail ? tidy(jail) : <em>We found no answer</em>}
             {jailMonths ? <Months months={jailMonths} /> : null}
           </dd>
         </div>
         {supply && (
           <div>
             <dt>Selling</dt>
-            <dd>{supply}</dd>
+            <dd>{tidy(supply)}</dd>
           </div>
         )}
         {deathPenalty !== false && (
@@ -73,22 +94,17 @@ export default function PlaceFacts({ place, checked }: { place: LawPlace; checke
         {grow && (
           <div>
             <dt>Growing at home</dt>
-            <dd>{grow}</dd>
+            <dd>{tidy(grow)}</dd>
           </div>
         )}
-        <div>
-          <dt>As a medicine</dt>
-          <dd>
-            <strong>{MEDICAL[medical].label}.</strong> {medicalNote}
-          </dd>
-        </div>
+        {!patients && medicine}
       </dl>
       {notes.length > 0 && (
         <section>
           <h3>Good to know</h3>
           <ul>
             {notes.map((note) => (
-              <li key={note}>{note}</li>
+              <li key={note}>{tidy(note)}</li>
             ))}
           </ul>
         </section>

@@ -19,6 +19,12 @@ export interface Outline extends PathFile {
   labels: Record<string, [number, number]>
 }
 export type Shapes = PathFile
+/** Fine coasts of small places. Some are only for their own pages, because their borders are shared with a neighbour. */
+export interface SmallShapes {
+  scale: number
+  paths: Record<string, string>
+  pageOnly: string[]
+}
 
 interface Land {
   id: string
@@ -84,7 +90,7 @@ function measure(d: string, scale: number): Pick<Land, 'box' | 'longest'> {
   return { box, longest }
 }
 
-const landsOf = ({ paths, scale }: PathFile): Map<string, Land> => new Map(Object.entries(paths).filter(([, d]) => d).map(([id, d]) => [id, { id, path: new Path2D(d), scale, ...measure(d, scale) }]))
+const landsOf = ({ paths, scale }: Pick<PathFile, 'paths' | 'scale'>): Map<string, Land> => new Map(Object.entries(paths).filter(([, d]) => d).map(([id, d]) => [id, { id, path: new Path2D(d), scale, ...measure(d, scale) }]))
 
 export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names: Map<string, string>, still: boolean) {
   const context = canvas.getContext('2d')!
@@ -318,8 +324,9 @@ export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names
       const [half, tall] = [name.length * pixels * 0.29, pixels * 0.6]
       const [cx, cy] = [x * view.k + view.x, y * view.k + view.y]
       if (written.some(([a, b, c, d]) => cx - half < c && cx + half > a && cy - tall < d && cy + tall > b)) continue
-      written.push([cx - half, cy - tall, cx + half, cy + tall])
       const { color, alpha } = colorNow(id, now)
+      if (alpha < 0.55) continue
+      written.push([cx - half, cy - tall, cx + half, cy + tall])
       write(name, x * view.k + view.x, y * view.k + view.y, pixels, color, Math.min(1, (room - 0.92) * 9) * alpha)
     }
     frame = moving && !frame ? requestAnimationFrame(draw) : frame
@@ -327,8 +334,9 @@ export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names
 
   return {
     /** The finer shapes, once they have arrived. */
-    refine(world: Shapes, us: Shapes) {
+    refine(world: Shapes, us: Shapes, small: SmallShapes) {
       lands = landsOf(world)
+      for (const [id, land] of landsOf(small)) if (!small.pageOnly.includes(id)) lands.set(id, land)
       borders = { path: new Path2D(world.borders), scale: world.scale }
       contested = world.contested ? { path: new Path2D(world.contested), scale: world.scale } : null
       states = { lands: landsOf(us), borders: new Path2D(us.borders), scale: us.scale }
@@ -371,15 +379,17 @@ export function createPainter(canvas: HTMLCanvasElement, outline: Outline, names
     /** The place under a point of the canvas. `reach` is how far beside a small one still counts, in px. */
     at(x: number, y: number, reach: number): string | null {
       const [mx, my] = [(x - view.x) / view.k, (y - view.y) / view.k]
+      // Seen from far away the United States are one country. The states open once it is open, or close enough to read their names.
+      const apart = view.k > STATES_AT || chosen?.id.startsWith('us')
       const small = [...spots]
-        .filter(([id, { width, height }]) => names.has(id) && Math.max(width, height) * view.k < 26)
+        .filter(([id, { width, height }]) => names.has(id) && (apart || !id.startsWith('us-')) && Math.max(width, height) * view.k < 26)
         .map(([id, spot]) => ({ id, far: Math.hypot(spot.x - mx, spot.y - my) * view.k }))
         .sort((a, b) => a.far - b.far)[0]
       if (small && small.far < Math.max(MARK * 1.5, reach * 0.5)) return small.id
       context.setTransform(1, 0, 0, 1, 0, 0)
       const inside = ({ box, path, scale }: Land) => mx >= box[0] && mx <= box[2] && my >= box[1] && my <= box[3] && context.isPointInPath(path, mx * scale, my * scale)
       const state = states && [...states.lands.values()].find(inside)
-      if (state) return state.id
+      if (state) return apart ? state.id : 'us'
       const land = [...lands.values()].find(inside)
       if (land && names.has(land.id)) return land.id
       return small && small.far < reach ? small.id : null

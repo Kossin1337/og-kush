@@ -49,7 +49,7 @@ export default function LawsPage() {
           We looked at every place in {date}. For {official} of {lawPlaces.length} we link an official page. Most laws we could only read through search results and not in full, and for {unsure} places our sources are old, thin or contradict each other. Each page says which.
         </p>
         <p>
-          “{STATUS.severe.label}” goes by what the law allows, not by what happens to somebody with a little. Borders come from Natural Earth, corrected to follow the maps of the United Nations. Disputed areas are hatched on the map. This is not legal advice, and it can be out of date tomorrow: check the official page before you rely on it.
+          “{STATUS.severe.label}” goes by what the law allows, not by what happens to somebody with a little. Borders come from Natural Earth, corrected to follow the maps of the United Nations, and for small islands and states from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Disputed areas are hatched on the map. This is not legal advice, and it can be out of date tomorrow: check the official page before you rely on it.
         </p>
       </section>
     </>

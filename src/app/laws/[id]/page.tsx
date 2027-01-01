@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
-import PlaceFacts from '@/components/laws/PlaceFacts'
+import PlaceFacts, { tidy } from '@/components/laws/PlaceFacts'
 import StatusBands from '@/components/laws/StatusBands'
 import { lawPlace, lawPlaces, lawsChecked } from '@/lib/lawData'
 import { isState, lawHref, STATUS } from '@/lib/laws'
@@ -39,6 +39,7 @@ export default async function PlacePage({ params }: Props) {
   return (
     <article className={styles.place} style={{ '--color': color, '--ink': ink } as CSSProperties}>
       <header className={styles.top} data-law="" data-shape={shape ? '' : undefined}>
+        {!shape && <i className={styles.dot} aria-hidden="true" />}
         {shape && (
           <svg viewBox={shape.viewBox} aria-hidden="true">
             {Array.from({ length: 7 }, (_, i) => (
@@ -56,7 +57,7 @@ export default async function PlacePage({ params }: Props) {
             <span>?</span>
           </h1>
           <p className={styles.verdict}>{label}</p>
-          <p className={styles.summary}>{place.summary}</p>
+          <p className={styles.summary}>{tidy(place.summary)}</p>
         </div>
       </header>
       <div className={styles.body}>

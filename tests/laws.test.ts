@@ -4,7 +4,7 @@ import { lawPlaces } from '@/lib/lawData'
 import { findPlaces, isState, legalSince, MEDICAL, prisonTime, slimPlace, STATUS } from '@/lib/laws'
 
 const json = (name: string) => JSON.parse(readFileSync(`public/laws/${name}.json`, 'utf8'))
-const [outline, world, states, names] = ['outline', 'world', 'states', 'names'].map(json)
+const [outline, world, states, names, small] = ['outline', 'world', 'states', 'names', 'small'].map(json)
 const named = (place: (typeof lawPlaces)[number]) => `${place.id} ${place.name}`
 
 const luminance = (hex: string) => {
@@ -56,8 +56,8 @@ describe('cannabis laws', () => {
 
   it('has a shape or a dot for every place', () => {
     for (const { id, name } of lawPlaces) expect((isState(id) ? states : outline).boxes[id], name).toHaveLength(4)
-    // Only what is smaller than a line on the closest map goes without a shape: a rock, a few atolls and one city.
-    expect(lawPlaces.filter(({ id }) => !(isState(id) ? states : world).paths[id]).map(({ id }) => id)).toEqual(['gi', 'tv', 'va'])
+    // A few atolls and one city have no outline that is good enough, and stay a dot.
+    expect(lawPlaces.filter(({ id }) => !(isState(id) ? states : world).paths[id] && !small.paths[id]).map(({ id }) => id)).toEqual(['tv', 'va'])
     // One shape turned inside out would paint the sea.
     for (const [id, [x0, y0, x1, y1]] of Object.entries(outline.boxes as Record<string, [number, number, number, number]>)) expect((x1 - x0) * (y1 - y0), id).toBeLessThan(120_000)
   })
@@ -65,7 +65,8 @@ describe('cannabis laws', () => {
   it('shows the law of today in the picture for visitors without scripts', () => {
     const picture = readFileSync('public/laws/world.svg', 'utf8')
     for (const { id, status, name } of lawPlaces) {
-      if (isState(id) || !outline.paths[id]) continue
+      // The United States are drawn as their states, which have laws of their own.
+      if (isState(id) || id === 'us' || !outline.paths[id]) continue
       expect(picture.includes(`<path fill="${STATUS[status].color}" d="${outline.paths[id]}"/>`), `${name}: run scripts/laws/borders.mjs`).toBe(true)
     }
     expect(existsSync('public/laws/world.svg')).toBe(true)

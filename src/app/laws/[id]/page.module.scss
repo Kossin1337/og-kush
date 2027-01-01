@@ -5,6 +5,24 @@
   color: $leaf;
 }
 
+/* Too small for an outline: the dot it is on the map. */
+.dot {
+  display: none;
+
+  @include from($bp-lg) {
+    position: absolute;
+    top: 50%;
+    right: 14vw;
+    display: block;
+    width: 20vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color) 62%, white);
+    box-shadow: 0 1.6rem 0 color-mix(in srgb, var(--color) 78%, black);
+    transform: translateY(-50%);
+  }
+}
+
 /* The country itself, in the colour of its law, cut out of the page. */
 .top {
   position: relative;
@@ -136,6 +154,10 @@
   h2 {
     margin: 0 0 1.5rem;
     font-size: clamp(2.2rem, 4vw, 3.8rem);
+  }
+
+  .place > div + & {
+    padding-top: clamp(3rem, 6vw, 5rem);
   }
 
   ul {

@@ -8,8 +8,8 @@ import { useStill } from '../history/useStill'
 import { useViewport } from '../history/useViewport'
 import ZoomButtons from '../history/ZoomButtons'
 import styles from './LawMap.module.scss'
-import { createPainter, type Look, type Outline, type Painter, type Shapes } from './painter'
-import PlaceFacts from './PlaceFacts'
+import { createPainter, type Look, type Outline, type Painter, type Shapes, type SmallShapes } from './painter'
+import PlaceFacts, { tidy } from './PlaceFacts'
 import PlaceField from './PlaceField'
 
 interface Props {
@@ -31,7 +31,10 @@ const LARGE = 1088
 const PANEL = 448
 const STEP = 1100
 const QUIET = '#3a4d6e'
-const MAX_ZOOM = 90
+const MAX_ZOOM = 320
+/** Closer than this the coast of an ordinary country shows its corners. Small ones have a finer coast. */
+const CLOSE = 60
+const CLOSEST = 260
 
 const openArea = (size: Size, panel: boolean) => {
   const large = size.width >= LARGE
@@ -60,6 +63,10 @@ export default function LawMap({ places, checked }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const painter = useRef<Painter | null>(null)
   const panel = useRef<HTMLElement>(null)
+  const tools = useRef<HTMLDivElement>(null)
+  /** Whether the open place added a step to the browser's history. */
+  const stepped = useRef(false)
+  const fromField = useRef(false)
   const still = useStill()
   const [outline, setOutline] = useState<Outline | null>(null)
   const [states, setStates] = useState<Shapes | null>(null)
@@ -68,6 +75,7 @@ export default function LawMap({ places, checked }: Props) {
   const [only, setOnly] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [details, setDetails] = useState<Record<string, LawPlace> | null>(null)
+  const [hinted, setHinted] = useState<'no' | 'now' | 'done'>('no')
   const [pointed, setPointed] = useState<{ id: string; x: number; y: number } | null>(null)
   const byId = useMemo(() => new Map(places.map((place) => [place.id, place])), [places])
   const countries = useMemo(() => places.filter(({ id }) => !isState(id)), [places])
@@ -81,7 +89,7 @@ export default function LawMap({ places, checked }: Props) {
     const box = id && ((id.startsWith('us-') ? states?.boxes?.[id] : outline?.boxes[id]) as [number, number, number, number] | undefined)
     if (box) {
       const inset = Math.min(area.width, area.height) * 0.14
-      return fit({ x: box[0], y: box[1], width: box[2] - box[0], height: box[3] - box[1] }, { x: area.x + inset, y: area.y + inset, width: area.width - inset * 2, height: area.height - inset * 2 }, 60)
+      return fit({ x: box[0], y: box[1], width: box[2] - box[0], height: box[3] - box[1] }, { x: area.x + inset, y: area.y + inset, width: area.width - inset * 2, height: area.height - inset * 2 }, Math.max(box[2] - box[0], box[3] - box[1]) < 3 ? CLOSEST : CLOSE)
     }
     const view = fit(WORLD, { ...openArea(size, false), x: 16, width: size.width - 32 }, 6)
     // On an upright window the whole world would be a strip: it opens on the Atlantic, and a finger brings the rest.
@@ -107,9 +115,9 @@ export default function LawMap({ places, checked }: Props) {
       if (gone || !canvas.current) return
       painter.current = createPainter(canvas.current, coarse, names, still)
       setOutline(coarse)
-      const [world, us] = await Promise.all([get<Shapes>('/laws/world.json'), get<Shapes>('/laws/states.json')])
+      const [world, us, small] = await Promise.all([get<Shapes>('/laws/world.json'), get<Shapes>('/laws/states.json'), get<SmallShapes>('/laws/small.json')])
       if (gone) return
-      painter.current.refine(world, us)
+      painter.current.refine(world, us, small)
       setStates(us)
     }
     load().catch(() => !gone && !painter.current && setFailed(true))
@@ -124,7 +132,8 @@ export default function LawMap({ places, checked }: Props) {
   useEffect(() => {
     const read = () => {
       const wanted = new URLSearchParams(window.location.search).get('place')
-      if (wanted && byId.has(wanted)) setSelected(wanted)
+      stepped.current = false
+      setSelected(wanted && byId.has(wanted) ? wanted : null)
     }
     read()
     window.addEventListener('popstate', read)
@@ -153,13 +162,27 @@ export default function LawMap({ places, checked }: Props) {
     return () => clearTimeout(timer)
   }, [playing, year, years])
 
+  /** Opening a place is one step in the history, so that Back closes it. Going on to the next place is none. */
   const pick = (id: string | null) => {
+    const back = !id && stepped.current
     setSelected(id)
     setPointed(null)
+    if (back) {
+      stepped.current = false
+      return window.history.back()
+    }
     const address = new URL(window.location.href)
     if (id) address.searchParams.set('place', id)
     else address.searchParams.delete('place')
-    window.history.replaceState(window.history.state, '', address)
+    if (id && !selected) {
+      stepped.current = true
+      window.history.pushState(null, '', address)
+    } else window.history.replaceState(window.history.state, '', address)
+  }
+  const close = () => {
+    const inside = panel.current?.contains(document.activeElement)
+    pick(null)
+    if (inside && window.matchMedia('(pointer: fine)').matches) tools.current?.querySelector('input')?.focus({ preventScroll: true })
   }
   useEffect(() => {
     if (!selected) return
@@ -168,9 +191,15 @@ export default function LawMap({ places, checked }: Props) {
   }, [selected, details])
   useEffect(() => {
     if (!selected) return
-    const leave = (event: KeyboardEvent) => event.key === 'Escape' && pick(null)
+    const leave = (event: KeyboardEvent) => event.key === 'Escape' && close()
     window.addEventListener('keydown', leave)
     return () => window.removeEventListener('keydown', leave)
+  })
+  // Whoever searched with the keyboard goes on reading in the panel, and comes back to the field after it.
+  useEffect(() => {
+    if (!selected || !fromField.current) return
+    fromField.current = false
+    panel.current?.querySelector('button')?.focus({ preventScroll: true })
   }, [selected])
 
   const under = (event: { clientX: number; clientY: number }, reach: number) => {
@@ -194,6 +223,11 @@ export default function LawMap({ places, checked }: Props) {
   }
 
   const current = selected ? byId.get(selected) : undefined
+  const patients = mode === 'patients'
+  const look = current && (patients ? MEDICAL[current.medical] : STATUS[current.status])
+  const start = home(size, null)
+  /** The reader has moved the map away from the whole world. */
+  const away = !current && (Math.abs(view.k / start.k - 1) > 0.04 || Math.hypot(view.x - start.x, view.y - start.y) > 40)
   const hint = pointed && byId.get(pointed.id)
   const hintLook = hint && (mode === 'patients' ? MEDICAL[hint.medical] : STATUS[hint.status])
   const legend = mode === 'adults' ? STATUSES.map((id) => ({ id, ...STATUS[id], count: countries.filter(({ status }) => status === id).length })) : MEDICALS.map((id) => ({ id, ...MEDICAL[id], count: countries.filter(({ medical }) => medical === id).length }))
@@ -201,7 +235,7 @@ export default function LawMap({ places, checked }: Props) {
   const soFar = years.slice(0, year + 1).flatMap(({ places: list }) => list)
 
   return (
-    <section className={styles.map} data-night="" data-open={current ? '' : undefined}>
+    <section className={styles.map} data-night="" data-open={current ? '' : undefined} data-away={away || undefined}>
       <div
         ref={box}
         className={styles.sheet}
@@ -215,6 +249,11 @@ export default function LawMap({ places, checked }: Props) {
         onClick={(event) => {
           const { id } = under(event, 22)
           pick(id)
+        }}
+        onWheel={(event) => {
+          if (event.ctrlKey || event.metaKey || hinted !== 'no') return
+          setHinted('now')
+          setTimeout(() => setHinted('done'), 2200)
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- the same map as a drawing, until the canvas takes over */}
@@ -230,6 +269,7 @@ export default function LawMap({ places, checked }: Props) {
           </p>
         )}
       </div>
+      {hinted === 'now' && <p className={styles.wheel}>Hold {/Mac/.test(navigator.platform) ? 'Cmd' : 'Ctrl'} and scroll to zoom</p>}
       <p className={styles.failed} role="status">
         {failed && 'The map could not be loaded. Every country is in the list below.'}
       </p>
@@ -237,8 +277,14 @@ export default function LawMap({ places, checked }: Props) {
       <header className={styles.title}>
         <h1>Where is cannabis legal?</h1>
       </header>
-      <div className={styles.tools}>
-        <PlaceField places={places} onPick={pick} />
+      <div ref={tools} className={styles.tools}>
+        <PlaceField
+          places={places}
+          onPick={(id) => {
+            fromField.current = true
+            pick(id)
+          }}
+        />
         <div className={styles.modes} role="group" aria-label="What the colours show">
           {MODES.map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={mode === id} onClick={() => changeMode(id)}>
@@ -278,7 +324,8 @@ export default function LawMap({ places, checked }: Props) {
               }}
             />
             <small>
-              {count(soFar.filter(({ id }) => !isState(id)).length, 'country', 'countries')} and {count(soFar.filter(({ id }) => isState(id)).length, 'US state', 'US states')} where adults may have it today, by the year it became legal
+              {count(soFar.filter(({ id }) => !isState(id)).length, 'country', 'countries')} and {count(soFar.filter(({ id }) => isState(id) && id !== 'us-dc').length, 'US state', 'US states')}
+              {soFar.some(({ id }) => id === 'us-dc') && ' and Washington, D.C.,'} where adults may have it today, by the year it became legal
             </small>
           </div>
         </div>
@@ -315,19 +362,19 @@ export default function LawMap({ places, checked }: Props) {
         />
       </div>
 
-      <aside ref={panel} className={styles.panel} hidden={!current} aria-label={current?.name} style={current && ({ '--color': STATUS[current.status].color, '--ink': STATUS[current.status].ink } as CSSProperties)}>
+      <aside ref={panel} className={styles.panel} hidden={!current} aria-label={current?.name} style={look && ({ '--color': look.color, '--ink': look.ink } as CSSProperties)}>
         {current && (
           <div key={current.id}>
-            <button type="button" className={styles.close} onClick={() => pick(null)} aria-label={`Close ${current.name}`}>
+            <button type="button" className={styles.close} onClick={close} aria-label={`Close ${current.name}`}>
               <svg viewBox="0 0 24 24" aria-hidden>
                 <path d="m6 6 12 12M18 6 6 18" />
               </svg>
             </button>
-            <p className={styles.verdict}>{STATUS[current.status].label}</p>
+            <p className={styles.verdict}>{look!.label}</p>
             <h2 data-long={current.name.length > 11 || undefined}>{current.name}</h2>
-            <p className={styles.summary}>{current.summary}</p>
+            <p className={styles.summary}>{tidy(patients ? (details?.[current.id]?.medicalNote ?? look!.means) : current.summary)}</p>
             {current.id === 'us' && <p className={styles.summary}>The colours on the map are the states’ own laws. Press a state to open it.</p>}
-            {details?.[current.id] ? <PlaceFacts place={details[current.id]!} checked={checked} /> : <p>Loading the details…</p>}
+            {details?.[current.id] ? <PlaceFacts place={details[current.id]!} checked={checked} patients={patients} /> : <p>Loading the details…</p>}
             <Link href={lawHref(current.id)} className={styles.page}>
               {current.name} on its own page
             </Link>

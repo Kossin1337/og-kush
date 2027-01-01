@@ -11,7 +11,7 @@
   color: $trichome;
 
   @include from($bp-lg) {
-    min-height: min(100svh, 60vw);
+    min-height: min(100svh, 51vw);
   }
 
   ul {
@@ -74,8 +74,8 @@
   @include from($bp-lg) {
     position: absolute;
     top: 1.5rem;
-    right: -3vw;
-    width: min(78vw, 150svh);
+    right: 0;
+    width: min(74vw, 145svh);
     margin: 0;
   }
 

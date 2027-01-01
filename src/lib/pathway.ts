@@ -31,6 +31,8 @@ export interface PathStep {
 
 export interface PathSource {
   title: string
+  /** What it is about, in a word or two, where a step has more than one. */
+  about?: string
   year: number
   url: string
   verification: 'abstract' | 'full-text'
