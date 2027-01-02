@@ -44,11 +44,10 @@ const CONDITIONS: [asks: RegExp, name: string][] = [
   [/\b(tinnitus|ringing in my ears?)\b/, 'tinnitus'],
   [/\brestless legs?\b/, 'restless legs'],
   [/\b(snor(e|es|ing)|sleep apn(o)?ea|apn(o)?ea)\b/, 'snoring or sleep apnoea'],
-  [/\bkidney (stones?|disease|failure)\b/, 'kidney disease'],
+  [/\bkidney (disease|failure)\b/, 'kidney disease'],
   [/\b(hair loss|bald\w*|losing (my )?hair)\b/, 'hair loss'],
   [/\b(menopaus\w*|hot flush\w*|hot flash\w*)\b/, 'the menopause'],
   [/\bendometriosis\b/, 'endometriosis'],
-  [/\b(crohn\w*|colitis|ibd)\b/, 'inflammatory bowel disease'],
   [/\bhepatitis\b/, 'hepatitis'],
   [/\b(herpes|cold sores?)\b/, 'herpes'],
   [/\bhiccups?\b/, 'hiccups'],
@@ -70,7 +69,6 @@ export const GAPS: Gap[] = [
     asks: /\b(greening out|green(ed)? out|overdos\w*|whit(ey|eying)|too high|too much (weed|thc|cannabis)|poison(ed|ing)|emergency)\b/,
     text: 'We have no page on taking too much. If someone is unwell, call your local emergency number or poison centre.',
     instead: SAFETY,
-    none: true,
   },
   {
     asks: /\b(dogs?|cats?|pets?|pupp(y|ies)|kittens?|horses?|vets?)\b/,
@@ -89,7 +87,7 @@ export const GAPS: Gap[] = [
   },
   {
     asks: /\b(edibles?|gummy|gummies|brownies?|space cakes?)\b/,
-    text: 'We have no page on edibles.',
+    text: 'We have no page on how edibles work. If a child has swallowed one, call your local emergency number or poison centre.',
     instead: { title: 'Smoked or swallowed: how long it affects driving', href: '/research/about/driving' },
   },
   {
@@ -102,15 +100,16 @@ export const GAPS: Gap[] = [
   { asks: /\b(how to grow|growing (weed|cannabis)|grow (weed|cannabis|my|your)|germinat\w*|hydroponic\w*|fertili[sz]er)\b/, text: 'We have no page on growing.', instead: { title: 'Where strains come from', href: '/history' } },
   { asks: /\b(strongest|most potent|(most|highest|high|higher|strong|stronger|max\w*) (\w+ ){0,2}thc|thc (\w+ )?(strongest|highest)|thc (rich|heavy))\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
   { asks: /\b(fertil\w*|infertil\w*|sperm\w*|testosterone|impoten\w*|erectile|sex drive|libido)\b/, text: nothingOn('fertility or sex'), none: true },
-  { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: nothingOn('cannabis with alcohol'), instead: OTHER_MEDICINES, none: true },
+  { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: 'We hold no study on cannabis and alcohol at the same time. That does not mean it is safe.', instead: OTHER_MEDICINES },
   { asks: /\b(covid\w*|corona(virus)?|flu|common cold)\b/, text: nothingOn('infections such as covid'), none: true },
-  { asks: /\bparkinson\w*\b/, text: nothingOn('Parkinson’s disease'), instead: ALL_TOPICS, none: true },
   { asks: /\b(dementia|alzheimer\w*)\b/, text: nothingOn('dementia'), instead: { title: 'Cannabis and memory', href: '/research/about/memory' } },
   { asks: /\bglaucoma\b/, text: nothingOn('glaucoma'), instead: ALL_TOPICS, none: true },
-  { asks: /\btourette\w*\b/, text: nothingOn('Tourette syndrome'), instead: ALL_TOPICS, none: true },
   { asks: /\b(fibromyalg\w*)\b/, text: nothingOn('fibromyalgia'), none: true },
-  { asks: /\b(diabet\w*|blood sugar)\b/, text: nothingOn('diabetes'), instead: ALL_TOPICS, none: true },
-  { asks: /\b(weight (loss|gain)|lose weight|diet|munchies|hungry|hunger|appetite)\b/, text: 'We have no page on weight or appetite.', instead: ALL_TOPICS },
+  {
+    asks: /\bkidney stones?\b/,
+    text: 'We hold no study on cannabis and kidney stones. Two trials we hold tested a medicine of six terpenes after shock waves, and they disagree.',
+    instead: { title: 'The terpene camphene', href: '/terpenes/camphene' },
+  },
 ]
 
 /** What we have to admit about a question, if anything. */

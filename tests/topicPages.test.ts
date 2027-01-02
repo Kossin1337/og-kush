@@ -57,6 +57,7 @@ describe('participants', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
+      'glickman-2024-bowel-disease-outcomes',
       'morrison-2019-cbd-epilepsy-medicines',
       'leung-2020-cud',
       'braun-2024-asco-guideline',
@@ -112,6 +113,10 @@ describe('who looks treated', () => {
       'spindle-2024-limonene-thc',
       'gilman-2022-card-trial',
       'ricci-2022-geraniol-ibs',
+      'schuster-2026-acute-migraine',
+      'jetly-2015-nabilone-nightmares',
+      'trauner-2026-autism-boys',
+      'parrella-2026-autism-cbd',
     ]
     const trials = drawn.filter((id) => known.get(id)!.evidenceLevel === 'rct' && !(id in UNTREATED))
     expect(trials.filter((id) => !NONE.includes(id))).toEqual([])
@@ -136,9 +141,11 @@ const WHOLE_REVIEW = [
   'braun-2024-asco-guideline',
   'dold-2023-silexan-meta',
   'donelli-2019-lavender-meta',
+  'guo-2020-aromatherapy-surgery-meta',
   'han-2024-cbd-anxiety',
   'leung-2020-cud',
   'rogeberg-2016-crash-risk',
+  'shen-2026-lavender-sleep-meta',
   'zhang-2015-cannabis-lung-cancer',
 ]
 

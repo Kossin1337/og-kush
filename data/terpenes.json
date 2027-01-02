@@ -86,6 +86,15 @@
           "alayoubi-2025-myrcene-neuropathic",
           "schwarz-2025-terpene-blends"
         ]
+      },
+      {
+        "claim": "In 40 women with lasting vulvar pain, a gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. Myrcene was not tested alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "murina-2025-cbd-myrcene-gel"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -203,6 +212,57 @@
         "paperIds": [
           "ntp-1990-limonene-tr347"
         ]
+      },
+      {
+        "claim": "Capsules of limonene, eucalyptol and pinene, added to a steroid nose spray for long-lasting sinus inflammation, did better than placebo at 4 weeks but not clearly at 8 weeks, the main test. This is not evidence for limonene alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "hu-2025-cineole-chronic-sinusitis"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Across 20 trials with 1,717 adults waiting for surgery, citrus and other plant oils were linked to lower anxiety scores. No single terpene was tested.",
+        "outcome": "effect",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "guo-2020-aromatherapy-surgery-meta"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 486 dental patients, orange oil (about 95% limonene) and other plant oils in the air did not clearly lower anxiety compared with water. The oils were pooled, so this does not test limonene alone.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "czakert-2024-citrus-pine"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: in people with advanced cancer, very large swallowed doses caused nausea, vomiting and diarrhoea. There was no comparison group, and tumours hardly ever responded.",
+        "outcome": "safety",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "vigushin-1998-limonene-cancer-phase1"
+        ]
+      },
+      {
+        "claim": "Safety signal: 10 men blinked 17% more often and felt weak eye irritation when one eye was exposed to what limonene forms with ozone in the air.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "nojgaard-2005-limonene-ozone-eyes"
+        ]
+      },
+      {
+        "claim": "Safety signal: 3.1% of 5,511 skin patients reacted to limonene that had been exposed to air. Most reactions were weak, and some may be irritation, not allergy.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "schubert-2023-terpene-patch-tests"
+        ]
       }
     ],
     "sources": [
@@ -309,6 +369,14 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
+        ]
+      },
+      {
+        "claim": "In 14 elite freedivers, one capsule of 200 mg was followed by breath-holds 11.72% longer than after placebo. How it could work is unresolved, and no other group has confirmed it.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "ho-2026-bcp-breath-hold"
         ]
       }
     ],
@@ -417,6 +485,76 @@
           "hawkins-2020-lavender-endocrine"
         ],
         "mixture": true
+      },
+      {
+        "claim": "In 498 adults with mild or moderate depression, oral lavender oil (Silexan) lowered depression scores 2.17 points more than placebo over 8 weeks. The maker paid for the trial. This is not evidence for linalool alone or for cannabis.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "kasper-2025-silexan-depression"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Oral lavender oil did not make healthy volunteers swerve more than placebo in a driving simulator, while a sedative did worse than the oil. It was not tested together with cannabis.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "moller-2021-silexan-driving"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "People who use sedating drugs for fun liked single doses of oral lavender oil about as much as placebo, and it did not sedate them. The maker paid for the study.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "seifritz-2021-silexan-abuse"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Across 11 trials with 628 adults, lavender oil on the skin or as a smell was linked to better sleep ratings. Only 4 trials used a placebo, and results varied a lot.",
+        "outcome": "effect",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "shen-2026-lavender-sleep-meta"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Across 20 trials with 1,717 adults waiting for surgery, lavender and other plant oils were linked to lower anxiety scores. Placebo, usual care and no treatment were pooled as one comparison.",
+        "outcome": "effect",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "guo-2020-aromatherapy-surgery-meta"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 93 women waiting for breast surgery, negative feelings fell after lavender oil and after an unscented oil. Positive feelings rose slightly more with lavender, but that oil held very little of the two main lavender compounds.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "franco-2016-lavender-unscented"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people got linalool, once, and nobody knows if the relief lasts.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "you-2024-shingles-pain"
+        ]
+      },
+      {
+        "claim": "Safety signal: 8.8% of 5,511 skin patients reacted to linalool that had been exposed to air. Most reactions were weak, and some may be irritation, not allergy.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "schubert-2023-terpene-patch-tests"
+        ]
       }
     ],
     "sources": [
@@ -544,6 +682,23 @@
           "okey-2023-indica-sativa-effects"
         ],
         "mixture": true
+      },
+      {
+        "claim": "Safety signal: 8 men who breathed turpentine vapour, a mix of pinenes and carene, felt discomfort in the throat and airways. They took up 62% of the alpha-pinene.",
+        "outcome": "safety",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "filipsson-1996-turpentine-inhalation"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: vaping aerosol with alpha-pinene became more reactive after an hour in air with ozone. Aerosol without terpenes did too.",
+        "outcome": "safety",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "woo-2024-terpene-vape-aging"
+        ]
       }
     ],
     "sources": [
@@ -591,10 +746,9 @@
       "rosemary"
     ],
     "short": {
-      "text": "High injected doses eased pain in mice for a short time.",
+      "text": "Men who breathed turpentine vapour, rich in it, felt discomfort in the throat.",
       "paperIds": [
-        "lavigne-2021-cannabimimetic",
-        "schwarz-2024-terpenes-pain"
+        "filipsson-1996-turpentine-inhalation"
       ]
     },
     "evidence": [
@@ -617,6 +771,23 @@
           "finlay-2020-no-entourage",
           "lavigne-2021-cannabimimetic"
         ]
+      },
+      {
+        "claim": "In a survey of 953 people in the US, higher blood levels of beta-pinene, alpha-pinene and limonene went with signs of fatty liver. It was measured once, so it does not show that terpenes caused it.",
+        "outcome": "safety",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "xiao-2025-pinene-blood-liver"
+        ]
+      },
+      {
+        "claim": "Safety signal: 8 men who breathed turpentine vapour, a mix of pinenes and carene, felt discomfort in the throat and airways. They took up 66% of the beta-pinene.",
+        "outcome": "safety",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "filipsson-1996-turpentine-inhalation"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -699,6 +870,14 @@
         "paperIds": [
           "carey-2024-terpenes-thc-rats"
         ]
+      },
+      {
+        "claim": "In slices of human liver, humulene barely changed the amounts of enzymes that break down medicines. Nobody has tested it together with a medicine in people.",
+        "outcome": "null",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "sadibolova-2019-sesquiterpenes-liver-enzymes"
+        ]
       }
     ],
     "sources": [
@@ -764,6 +943,14 @@
         "evidenceLevel": "chemistry",
         "paperIds": [
           "isaacson-2025-aroma-lexicon"
+        ]
+      },
+      {
+        "claim": "Eased nerve pain in mice caused by a cancer medicine. Our search found no human studies.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "acha-2025-terpinolene-nerve-pain"
         ]
       }
     ],
@@ -831,6 +1018,14 @@
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
         ]
+      },
+      {
+        "claim": "Mice that breathed it behaved more anxiously, above all females. Our search found no human studies.",
+        "outcome": "safety",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "lan-2026-ocimene-anxiety"
+        ]
       }
     ],
     "sources": [
@@ -881,9 +1076,9 @@
       "German chamomile"
     ],
     "short": {
-      "text": "It calms inflammation in cells and animals.",
+      "text": "Some children with eczema react to it in skin creams.",
       "paperIds": [
-        "eddin-2022-bisabolol-review"
+        "jacob-2011-bisabolol-allergy-children"
       ]
     },
     "evidence": [
@@ -893,6 +1088,22 @@
         "evidenceLevel": "review",
         "paperIds": [
           "eddin-2022-bisabolol-review"
+        ]
+      },
+      {
+        "claim": "Injected at the spine, it eased pain in mice for a short time. This is far from smoking or swallowing it.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "gadotti-2021-camphene-bisabolol-pain"
+        ]
+      },
+      {
+        "claim": "Safety signal: four of seven children who could not tolerate a moisturizer reacted to bisabolol, one of its ingredients, in skin patch tests.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "jacob-2011-bisabolol-allergy-children"
         ]
       }
     ],
@@ -931,9 +1142,9 @@
     "boilingPointC": null,
     "alsoFoundIn": [],
     "short": {
-      "text": "It calmed mice without making them clumsy.",
+      "text": "A spray of it with other plant oils did no better than placebo on the cervix.",
       "paperIds": [
-        "goel-2016-nerolidol"
+        "baleka-mutombo-2019-terpene-spray-cervix"
       ]
     },
     "evidence": [
@@ -952,6 +1163,23 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "dvorakova-2022-neurons"
+        ]
+      },
+      {
+        "claim": "A spray of nerolidol, geraniol and two other plant oils did no better than placebo for early changes on the cervix in 327 women. It was used once, and many women were lost to follow-up. This is not evidence on nerolidol alone.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "baleka-mutombo-2019-terpene-spray-cervix"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In slices of human liver, nerolidol barely changed the amounts of enzymes that break down medicines. Nobody has tested it together with a medicine in people.",
+        "outcome": "null",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "sadibolova-2019-sesquiterpenes-liver-enzymes"
         ]
       }
     ],
@@ -1074,6 +1302,23 @@
         "paperIds": [
           "hagvall-2018-oxidized-geraniol"
         ]
+      },
+      {
+        "claim": "A spray of geraniol, nerolidol and two other plant oils did no better than placebo for early changes on the cervix in 327 women. It was used once, and many women were lost to follow-up. This is not evidence on geraniol alone.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "baleka-mutombo-2019-terpene-spray-cervix"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: vaping aerosol with geraniol became more reactive after an hour in air with ozone. Aerosol without terpenes did too.",
+        "outcome": "safety",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "woo-2024-terpene-vape-aging"
+        ]
       }
     ],
     "sources": [
@@ -1132,6 +1377,48 @@
           "worth-2009-cineole-copd",
           "juergens-2003-cineole-asthma"
         ]
+      },
+      {
+        "claim": "Capsules eased an acute sinus infection faster than placebo in 152 people: after a week the symptom score was 3.0 points against 9.2. Both groups improved.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "kehrl-2004-cineole-sinusitis"
+        ]
+      },
+      {
+        "claim": "In 242 adults with acute bronchitis, it meant somewhat fewer coughing fits than placebo after 4 days. After 10 days there was no clear difference. A drug company paid for the trial.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "fischer-2013-cineole-bronchitis"
+        ]
+      },
+      {
+        "claim": "Added to normal asthma treatment for 6 months in 247 people, it did better than placebo on lung function, symptoms and quality of life, judged together. The abstract does not say by how much.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "worth-2012-cineole-asthma"
+        ]
+      },
+      {
+        "claim": "Capsules of eucalyptol, limonene and pinene, added to a steroid nose spray for long-lasting sinus inflammation, did better than placebo at 4 weeks but not clearly at 8 weeks, the main test. This is not evidence for eucalyptol alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "hu-2025-cineole-chronic-sinusitis"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: one hospital saw 17 children who had a seizure soon after swallowing eucalyptus oil, mostly given for a cold. Eucalyptol is the main part of that oil. This is about swallowed oil, not about cannabis.",
+        "outcome": "safety",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "sai-chandar-2021-eucalyptus-seizures"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -1200,6 +1487,27 @@
         "paperIds": [
           "raz-2026-cb1-cb2-synergy"
         ]
+      },
+      {
+        "claim": "Given by drip after a stroke, together with the medicine edaravone, it helped more people recover well than edaravone alone: 67.18% against 58.97% of 1,165 patients. A review of eight trials of the pair agrees. This is not evidence for borneol alone or for cannabis.",
+        "outcome": "effect",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "tariq-2026-borneol-stroke-review",
+          "xu-2021-borneol-stroke"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "After shock waves for kidney stones, two trials of a medicine that mixes borneol with five other plant compounds disagree. In 222 people, 67.9% became stone free against 50.0% on placebo after 12 weeks. In 100 people there was no clear difference at 4 weeks. This is not evidence for borneol alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "romics-2011-terpenes-stone-fragments",
+          "djaladat-2009-terpenes-stone-fragments"
+        ],
+        "about": "kidney stones, across two trials",
+        "mixture": true
       }
     ],
     "sources": [
@@ -1231,9 +1539,10 @@
       "neroli"
     ],
     "short": {
-      "text": "A medicine of six terpenes, this one among them, helped people pass stones.",
+      "text": "Two trials of a medicine with it, for kidney stones, disagree.",
       "paperIds": [
-        "chua-2013-terpene-stones"
+        "romics-2011-terpenes-stone-fragments",
+        "djaladat-2009-terpenes-stone-fragments"
       ]
     },
     "evidence": [
@@ -1252,6 +1561,25 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "vallianou-2011-camphene-lipids"
+        ]
+      },
+      {
+        "claim": "After shock waves for kidney stones, two trials of a medicine that mixes camphene with five other plant compounds disagree. In 222 people, 67.9% became stone free against 50.0% on placebo after 12 weeks. In 100 people there was no clear difference at 4 weeks. This is not evidence for camphene alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "romics-2011-terpenes-stone-fragments",
+          "djaladat-2009-terpenes-stone-fragments"
+        ],
+        "about": "kidney stones, across two trials",
+        "mixture": true
+      },
+      {
+        "claim": "Injected at the spine, it eased pain in mice for a short time. This is far from smoking or swallowing it.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "gadotti-2021-camphene-bisabolol-pain"
         ]
       }
     ],
@@ -1308,6 +1636,14 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "turkez-2014-farnesene-neurons"
+        ]
+      },
+      {
+        "claim": "Safety signal: as a green apple flavour for e-cigarettes, it acted as a reward in mice, even without nicotine. It was injected, not vaped.",
+        "outcome": "safety",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "cooper-2020-farnesene-vaping-reward"
         ]
       }
     ],

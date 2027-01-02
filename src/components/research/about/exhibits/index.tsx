@@ -20,31 +20,12 @@ import {
   ROAD_TEXT,
   SEIZURES,
   SHARES,
+  STOPPING,
 } from './data'
+import { along, Field, From, Head, Key, RangeRows, type Scale, shown, vars } from './parts'
+import { Attacks, Children, Crohn, Spasms, Vaping } from './stories'
 import styles from './Exhibits.module.scss'
 
-/** The papers behind a drawing, and who has a stake in them. `cited` means that the drawing names them itself. */
-function From({ ids, cited }: { ids: readonly string[]; cited?: boolean }) {
-  const ties = ids.flatMap((id) => getPaper(id).interests ?? [])
-  if (cited && ties.length === 0) return null
-  return (
-    <div className={styles.from}>
-      {!cited && <Cite ids={ids} />}
-      {ties.length > 0 && <p>{ties.join(' ')}</p>}
-    </div>
-  )
-}
-
-function Head({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <figcaption className={styles.head}>
-      <h2>{title}</h2>
-      <p>{children}</p>
-    </figcaption>
-  )
-}
-
-const vars = (values: Record<string, number | string>) => values as React.CSSProperties
 const unique = (ids: string[]) => [...new Set(ids)]
 const SAID = { safety: 'worse', mixed: 'borderline', null: 'no clear difference', effect: 'better', measured: '' } as const
 
@@ -209,35 +190,6 @@ function Night() {
   )
 }
 
-/** Where a ratio stands between the two ends of a scale, in percent of the width. */
-type Scale = readonly [number, number]
-const SCALE: Scale = [0.5, 10]
-const along = (ratio: number, [from, to]: Scale = SCALE) => (Math.log(ratio / from) / Math.log(to / from)) * 100
-
-/** Two decimals, as in the abstracts, but 4.8 stays 4.8. */
-const shown = (ratio: number) => (ratio < 4 && ratio !== 2.4 ? ratio.toFixed(2) : String(ratio))
-
-/** What the marks of a range mean, drawn with the marks themselves. */
-function Key({ faint }: { faint?: string }) {
-  return (
-    <ul className={styles.key}>
-      <li>
-        <i data-line="" /> No difference
-      </li>
-      <li>
-        <i data-dot="" /> Best figure
-      </li>
-      <li>
-        <i data-bar="" /> Range the authors give
-      </li>
-      {faint && (
-        <li>
-          <i data-faint="" /> {faint}
-        </li>
-      )}
-    </ul>
-  )
-}
 
 /** What goes with cannabis in pregnancy. The harms have the whole width, so nothing else can look larger. */
 function Births() {
@@ -288,68 +240,13 @@ function Ranges() {
         may be no difference. These are links, not causes.
       </Head>
       <Key faint="No clear difference" />
-      <div className={styles.scale} aria-hidden="true">
-        {[0.5, 1, 2, 5, 10].map((tick) => (
-          <span key={tick} style={vars({ '--x': along(tick) })}>
-            <span>{tick === 1 ? 'No difference' : tick === 0.5 ? 'Half' : `${tick} times`}</span>
-            <span data-short>{tick === 1 ? 'Same' : tick === 0.5 ? 'Half' : `${tick}×`}</span>
-          </span>
-        ))}
-      </div>
-      {HEART.map(({ name, rows }) => (
-        <section key={name}>
-          <h3>{name}</h3>
-          <ul>
-            {rows.map(({ paperId, range, who }) => {
-              const { value, low, high } = getPaper(paperId).ranges![range]!
-              return (
-                <li key={paperId} data-clear={low > 1 || high < 1 || undefined}>
-                  <div className={styles.who}>
-                    <p>{who}</p>
-                    <Cite ids={[paperId]} />
-                  </div>
-                  <div className={styles.track} style={vars({ '--one': along(1) })}>
-                    <i style={vars({ '--x': along(low), '--w': along(high) - along(low) })} />
-                    <i data-dot="" style={vars({ '--x': along(value) })} />
-                    <span data-before={high > 5 || undefined} style={vars({ '--x': along(high > 5 ? low : high) })}>
-                      <b>{shown(value)}</b>{' '}
-                      <small>
-                        ({shown(low)} to {shown(high)})
-                      </small>
-                    </span>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ))}
+      <RangeRows groups={HEART} ticks={[0.5, 1, 2, 5, 10]} />
       <p className={styles.note}>
         The authors use three measures that are close but not the same: risk, odds and hazard ratios. A study that followed 5,113
         young adults for more than 25 years found no link either, but its abstract gives no figure to draw.{' '}
         <Cite ids={['reis-2017-cardia-heart']} />
       </p>
     </figure>
-  )
-}
-
-const HUNDRED = Array.from({ length: 100 }, (_, index) => index)
-
-/** A hundred seeds in rows of ten, the first ones filled. */
-function Field({ filled, unsure = filled, faint }: { filled: number; unsure?: number; faint?: number }) {
-  return (
-    <svg className={styles.field} viewBox="0 0 100 100" aria-hidden="true">
-      {HUNDRED.map((index) => (
-        <circle
-          key={index}
-          cx={(index % 10) * 10 + 5}
-          cy={95 - Math.floor(index / 10) * 10}
-          r="3.9"
-          data-on={index < filled ? '' : index < unsure ? 'unsure' : undefined}
-          data-best={faint !== undefined && index === faint - 1 ? '' : undefined}
-        />
-      ))}
-    </svg>
   )
 }
 
@@ -536,6 +433,25 @@ function Shares() {
         })}
       </ul>
       <From ids={[SHARES.paperId]} />
+      <h3 className={styles.second}>And when they stop: withdrawal symptoms</h3>
+      <ul>
+        {STOPPING.groups.map(({ range, who }) => {
+          const { value, low, high } = getPaper(STOPPING.paperId).ranges![range]!
+          return (
+            <li key={range}>
+              <Field filled={low} unsure={high} />
+              <h3>
+                <b>{value}</b> had them
+              </h3>
+              <p>
+                {who} It could be {low} to {high}.
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+      <p className={styles.note}>The studies on stopping differ very widely, so each figure is a rough one.</p>
+      <From ids={[STOPPING.paperId]} />
     </figure>
   )
 }
@@ -627,7 +543,12 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   driving: { Drawing: Road, place: 'beside' },
   sleep: { Drawing: Night, place: 'below' },
   heart: { Drawing: Ranges, place: 'below' },
+  headache: { Drawing: Attacks, place: 'below' },
+  'muscle-spasms': { Drawing: Spasms, place: 'below' },
   nausea: { Drawing: Versus, place: 'below' },
+  gut: { Drawing: Crohn, place: 'below' },
+  lungs: { Drawing: Vaping, place: 'below' },
+  'children-at-home': { Drawing: Children, place: 'below' },
   epilepsy: { Drawing: Months, place: 'below' },
   pregnancy: { Drawing: Births, place: 'below' },
   depression: { Drawing: NoTrial, place: 'beside' },

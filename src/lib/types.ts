@@ -148,6 +148,8 @@ export interface Strain {
   aliases: string[]
   type: string | null
   terpeneProfile: TerpeneProfile | null
+  /** The same name, measured by somebody else. */
+  otherProfiles?: (TerpeneProfile & { note: string })[]
   dominantTerpenes?: string[]
   dominantSources?: Source[]
   aromas?: string[]

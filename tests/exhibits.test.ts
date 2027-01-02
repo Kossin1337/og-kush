@@ -16,6 +16,15 @@ import {
   ROAD_TEXT,
   SEIZURES,
   SHARES,
+  ASKED,
+  ATTACKS,
+  BREATHING,
+  CALLS,
+  CROHN,
+  EXAMINED,
+  RECORDS,
+  STOPPING,
+  VAPING,
 } from '@/components/research/about/exhibits/data'
 import { EXHIBITS } from '@/components/research/about/exhibits'
 import { LOOK } from '@/components/research/about/look'
@@ -57,7 +66,8 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
   it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
-      ...HEART.flatMap(({ rows }) => rows),
+      ...[...HEART, ...RECORDS, ...BREATHING].flatMap(({ rows }) => rows),
+      ...STOPPING.groups.map(({ range }) => ({ paperId: STOPPING.paperId, range })),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
       ...BIRTH.rows.map(({ range }) => ({ paperId: BIRTH.paperId, range })),
@@ -73,6 +83,17 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     expect(all.filter(({ value, low, high }) => !(low < value && value < high))).toEqual([])
     // Nothing is held and not shown.
     expect(all.length).toBe(used.length)
+  })
+  it('headache, muscle spasms, the bowel, the lungs and children', () => {
+    const held: [string, number[]][] = [
+      [ATTACKS.paperId, ATTACKS.rows.flatMap(({ shares }) => [...shares])],
+      [ASKED.paperId, ASKED.rows.map(({ share }) => share)],
+      [EXAMINED.paperId, EXAMINED.rows.map(({ drop }) => drop)],
+      [CROHN.paperId, CROHN.lines.flatMap(({ from, to }) => [from, to])],
+      [VAPING.paperId, [VAPING.patients, VAPING.oil, VAPING.healthy]],
+      [CALLS.paperId, CALLS.years.flatMap(({ year, children }) => [year, children])],
+    ]
+    expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
   })
   it('pregnancy names the studies behind each figure', () => {
     const lo = entry(BIRTH.paperId)
@@ -128,9 +149,16 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
 })
 
+/** The word stands in the entry, but nobody got that medicine together with cannabis. */
+const NOT_TOGETHER: Record<string, string> = {
+  'jadoon-2016-type-2-diabetes': 'people with diabetes, and no word on their medicines',
+  'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, one after the other',
+  'lutge-2013-cochrane-hiv': 'people with HIV, and no word on their medicines',
+}
+
 it('names as missing only medicines that no paper is about, and says so where a search finds it', () => {
   const held = MISSING.flatMap(({ name, words }) =>
-    papers.filter((paper) => words.test(`${paper.title} ${paper.finding} ${paper.plain}`)).map(({ id }) => `${name}: ${id}`),
+    papers.filter((paper) => !NOT_TOGETHER[paper.id] && words.test(`${paper.title} ${paper.finding} ${paper.plain}`)).map(({ id }) => `${name}: ${id}`),
   )
   expect(held).toEqual([])
   const gaps = topicPage('other-medicines')!
@@ -149,7 +177,12 @@ it('shows only papers that the page itself explains', () => {
     nausea: [CAPSULE.paperId],
     epilepsy: [SEIZURES, ...FEWER].map(({ paperId }) => paperId),
     psychosis: [ODDS.paperId],
-    dependence: [SHARES.paperId],
+    dependence: [SHARES.paperId, STOPPING.paperId],
+    headache: [ATTACKS.paperId],
+    'muscle-spasms': [ASKED.paperId, EXAMINED.paperId],
+    gut: [CROHN.paperId, ...RECORDS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    lungs: [VAPING.paperId, ...BREATHING.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    'children-at-home': [CALLS.paperId],
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
   }
   for (const [slug, ids] of Object.entries(used)) {

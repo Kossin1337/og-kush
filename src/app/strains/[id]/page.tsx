@@ -8,6 +8,7 @@ import CompareWith from '@/components/strains/CompareWith'
 import FamilyTree from '@/components/strains/FamilyTree'
 import EvidenceChips from '@/components/strains/EvidenceChips'
 import { distinctCaveats, HISTORY_SUPPORT, otherNames, shortName } from '@/components/strains/facts'
+import OtherLabs from '@/components/strains/OtherLabs'
 import { terpeneField } from '@/components/strains/field'
 import { fitName, widthOf } from '@/components/strains/nameSize'
 import HeroBloom from '@/components/strains/petals/HeroBloom'
@@ -206,6 +207,7 @@ export default async function StrainPage({ params }: Props) {
       {data && <HeroBloom id={id} name={strain.name} data={data} listed={segments} twins={twins} className={styles.bloom} />}
       <div className={styles.legend}>
         {aliases.length > 0 && <p>Also called {listed.format(aliases)}.</p>}
+        {/fibre-type hemp/.test(strain.notes ?? '') && <p>A hemp variety grown for fibre, with hardly any THC.</p>}
         {ratio && (
           <div className={styles.ratio}>
             <p>
@@ -411,6 +413,8 @@ export default async function StrainPage({ params }: Props) {
           {chart}
         </>
       )}
+
+      <OtherLabs strain={strain} />
 
       {tiles.length > 0 && (
         <section className={styles.glance} aria-label="At a glance">

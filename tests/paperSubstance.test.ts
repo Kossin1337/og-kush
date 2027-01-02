@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { papers } from '@/lib/data'
 import { SUBSTANCE_IDS, substanceOf } from '@/lib/paperSubstance'
 
-const CANNABIS = /cannab|marijuana|hemp|\bTHC\b|tetrahydrocannabinol|nabiximols|\bCBD\b/i
+const CANNABIS = /cannab|marijuana|hemp|\bTHC\b|tetrahydrocannabinol|nabiximols|dronabinol|nabilone|EVALI|\bCBD\b/i
 const TERPENE =
-  /terpen|entourage|volatile|pinene|limonene|linalool|myrcene|caryophyllene|humulene|ocimene|bisabolol|nerolidol|guaiol|geraniol|cineol|eucalyptol|borneol|camphene|farnesene|terpinolene|lavender|silexan/i
+  /terpen|entourage|volatile|pinene|limonene|linalool|myrcene|caryophyllene|humulene|ocimene|bisabolol|nerolidol|guaiol|geraniol|cineol|eucalyptol|borneol|camphene|farnesene|terpinolene|lavender|silexan|eucalyptus oil/i
 const text = ({ title, finding }: { title: string; finding: string }) => `${title} ${finding}`
 
 describe('substanceOf', () => {

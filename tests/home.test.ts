@@ -15,7 +15,7 @@ describe('people in the trials on the home page', () => {
 
   it.each(Object.entries(PEOPLE))('%s: numbers stand in the entry', (id, { people, took, marked }) => {
     const { finding, limitations } = papers.find((paper) => paper.id === id)!
-    const stands = (number: number) => new RegExp(`\\b(${number}|${WORDS[number] ?? number})\\b`).test(`${finding} ${limitations}`)
+    const stands = (number: number) => new RegExp(`\\b(${number}|${WORDS[number] ?? number})\\b`).test(`${finding} ${limitations}`.replace(/(\d),(\d)/g, '$1$2'))
     const total = people.reduce((sum, group) => sum + group, 0)
     // "15 people per group" stands for both groups.
     expect(people.every(stands) && (people.length === 1 || stands(total) || people[0] !== people[1])).toBe(true)

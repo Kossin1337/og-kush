@@ -352,6 +352,7 @@ export default async function TopicRoute({ params }: Props) {
       {exhibit && split}
       <section className={styles.safety} aria-labelledby="safety">
         <h2 id="safety">Safety</h2>
+        {page.urgent && <p className={styles.urgent}>{page.urgent}</p>}
         <ul>
           {page.safety.map((line) => (
             <li key={line.text}>

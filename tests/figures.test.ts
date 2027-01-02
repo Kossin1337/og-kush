@@ -6,13 +6,18 @@ import { findingsFor } from '@/components/terpenes/findings'
 import { papers, terpenes } from '@/lib/data'
 import { type LibraryPaper, subjectOf } from '@/lib/paperFilters'
 
-const NUMBERS: Record<string, number> = { one: 1, three: 3, six: 6, eight: 8, ten: 10, eighty: 80 }
+const NUMBERS: Record<string, number> = { one: 1, three: 3, six: 6, seven: 7, four: 4, eight: 8, ten: 10, eighty: 80 }
 /** Two groups that the entry counts apart. */
 const SUMS: Record<string, [number, number]> = {
   'florian-2025-cbd-liver': [151, 50],
   'di-forti-2019-psychosis': [901, 1237],
   'jackson-2016-twins-iq': [789, 2277],
   'zhang-2015-cannabis-lung-cancer': [2159, 2985],
+  'blount-2020-evali-vitamin-e': [51, 99],
+  'bogenschutz-2026-cbd-alcohol-ptsd': [27, 30],
+  'moller-2021-silexan-driving': [50, 25],
+  'vigushin-1998-limonene-cancer-phase1': [32, 10],
+  'wachtel-2002-thc-vs-marijuana': [12, 13],
 }
 const numbersIn = (text: string) => [
   ...[...text.replace(/(\d),(\d{3})/g, '$1$2').matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)),

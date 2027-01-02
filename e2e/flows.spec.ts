@@ -83,12 +83,12 @@ test('the hero search admits what we do not hold, and repeats the question on th
   await field.press('Enter')
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText(/call a vet/)).toBeFocused()
-  await field.fill('does weed help with migraines')
+  await field.fill('does weed help with arthritis')
   await field.press('ArrowDown')
   await expect(page.getByRole('search').getByRole('link', { name: 'Cannabis and pain' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/research\/about\/pain$/)
-  await expect(page.getByText(/You asked .does weed help with migraines/)).toBeVisible()
+  await expect(page.getByText(/You asked .does weed help with arthritis/)).toBeVisible()
 })
 
 test('the hero search opens the matching strain', async ({ page }) => {

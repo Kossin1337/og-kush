@@ -440,8 +440,21 @@ describe('facts in words', () => {
       if (/\d parts? (CBD|THC)|THC:CBD|CBD:THC/.test(text)) expect(REPORTED_RATIOS, id).toHaveProperty(id)
     }
   })
+  it('keeps every further measurement with its own paper, apart from the one the page is built on', () => {
+    const again = strains.filter(({ otherProfiles }) => otherProfiles)
+    expect(again.length).toBeGreaterThan(3)
+    for (const { id, terpeneProfile, otherProfiles } of again) {
+      const ids = [terpeneProfile!, ...otherProfiles!].flatMap(({ sourceIds }) => sourceIds)
+      expect(new Set(ids).size, id).toBe(ids.length)
+      expect(ids.filter((source) => !papers.some((paper) => paper.id === source)), id).toEqual([])
+      for (const { values, note } of otherProfiles!) {
+        expect(note.length, id).toBeGreaterThan(20)
+        expect(Object.entries(values).filter(([terpene, value]) => !(value > 0) || !terpenes.some((entry) => entry.id === terpene)), id).toEqual([])
+      }
+    }
+  })
   it('marks more CBD than THC only where a source gives both', () => {
-    expect(strains.filter(leadsInCbd).map(({ id }) => id).sort()).toEqual(['acdc', 'bediol', 'bedrolite', 'canna-tsu', 'harlequin'])
+    expect(strains.filter(leadsInCbd).map(({ id }) => id).sort()).toEqual(['acdc', 'bediol', 'bedrolite', 'canna-tsu', 'harlequin', 'sweet-skunk-cbd', 'warlock-cbd'])
   })
   it('can leave out strains whose source was not opened', () => {
     const rows = strains.map((strain) => toRow(strain, terpenes))

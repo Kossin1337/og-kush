@@ -9,10 +9,16 @@ import { admission, searchSite, type SearchEntry } from '@/lib/siteSearch'
 const entries = (await GET().json()) as SearchEntry[]
 const first = (query: string) => searchSite(entries, query)[0]?.href
 
+/** The word stands in the entry, but the paper is not about it. */
+const NOT_ABOUT: Record<string, string> = {
+  'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, never together',
+  'ho-2026-bcp-breath-hold': 'divers who hold their breath on purpose',
+}
+
 describe('what we admit we do not hold', () => {
   it('is true: no paper is about it', () => {
     const wrong = GAPS.filter(({ none }) => none).flatMap(({ asks }) =>
-      papers.filter(({ title, finding }) => asks.test(normaliseText(`${title} ${finding}`))).map(({ id }) => `${asks} ${id}`),
+      papers.filter(({ id, title, finding }) => !NOT_ABOUT[id] && asks.test(normaliseText(`${title} ${finding}`))).map(({ id }) => `${asks} ${id}`),
     )
     expect(wrong).toEqual([])
   })
@@ -59,7 +65,7 @@ describe('medical words', () => {
 
 describe('echoOf', () => {
   it('names the word the page is not about', () => {
-    expect(echoOf(entries, 'does weed help with migraines', '/research/about/pain')).toMatchObject({ word: 'migraines' })
+    expect(echoOf(entries, 'does weed help with arthritis', '/research/about/pain')).toMatchObject({ word: 'arthritis' })
     expect(echoOf(entries, 'can i smoke after a heart bypass', '/research/about/heart')?.word).toBeUndefined()
     expect(echoOf(entries, 'what is the strongest thing for pain', '/research/about/pain')?.word).toBeUndefined()
     expect(echoOf(entries, 'will i fail a drug test at work', '/research/about/driving')?.gap).toMatch(/no page on drug tests/)

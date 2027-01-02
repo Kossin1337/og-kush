@@ -10,6 +10,8 @@ import type { SearchEntry, SearchHit } from './siteSearch'
 
 /** How people ask about each topic page. The first match leads. */
 const TOPICS: [slug: string, asks: RegExp][] = [
+  // Before pregnancy, so that "my baby ate a gummy" comes here first.
+  ['children-at-home', /\b(toddlers?|small (child|kid)\w*|poison(ed|ing)?|(child|kid|son|daughter|baby|toddler)s? (\w+ )?(ate|eaten|eat|swallow\w*|got into|found)|edibles? and (kids?|children)|child ?proof)\b/],
   ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|mothers? milk|bab(y|ies)|birth(?! control)\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
   ['driving', /\b(driv(e|es|er|ers|ing)|drove|cars?|traffic|crash\w*|behind the wheel)\b/],
   [
@@ -17,6 +19,13 @@ const TOPICS: [slug: string, asks: RegExp][] = [
     /\b(antidepress\w*|ssris?|prozac|fluoxetine|zoloft|sertraline|lexapro|cipralex|escitalopram|celexa|citalopram|effexor|venlafaxine|wellbutrin|lithium|xanax|alprazolam|ativan|diazepam|clobazam|valproate|methadone|opioids?|oxycodone|morphine|tramadol|blood thinners?|warfarin|coumadin|xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|tacrolimus|beta blockers?|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|birth control|contracepti\w*|insulin|metformin|antibiotics?|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
   ],
   ['heart', /\b(hearts?|coronary|arter(y|ies)|cardi\w*|afib|atrial|arrhythmia\w*|heartbeat|blood clots?|cardiovascular|strokes?|blood pressure|palpitations?|chest pains?)\b/],
+  ['lungs', /\b(lungs?|breath(e|ing|less\w*)?|cough\w*|asthma\w*|copd|bronchit\w*|emphysema|phlegm|vap(e|es|ing|ed|ou?rs?|ou?ri[sz]\w*)|inhaler|smok(e|ing) (or|vs|versus) vap\w*|evali|pneumothorax|collapsed lung)\b/],
+  ['autism', /\b(autis\w*|asperger\w*)\b/],
+  ['ptsd', /\b(ptsd|post ?traumatic\w*|trauma\w*|flashbacks?|nightmares?|veterans?)\b/],
+  ['muscle-spasms', /\b(multiple sclerosis|ms|spasm\w*|spastic\w*|stiff (muscles?|legs?)|parkinson\w*|tourette\w*|tics?|sativex|nabiximols)\b/],
+  ['headache', /\b(migraines?|head ?aches?|cluster headaches?)\b/],
+  ['gut', /\b(crohn\w*|colitis|ibd|ibs|irritable bowel|bowels?|gut|stomach aches?|digesti\w*)\b/],
+  ['appetite', /\b(appetite|munchies|hungry|hunger|weight|diet|diabet\w*|blood sugar|eat(ing)? more|cachexia|wasting)\b/],
   ['psychosis', /\b(psycho(sis|ses|tic)|schizo\w*|hallucinat\w*|delusion\w*)\b/],
   ['dependence', /\b(addict\w*|dependen\w*|withdraw\w*|quit(ting)?|hooked|tolerance|use disorder|stop (using|smoking))\b/],
   ['teenagers', /\b(teen\w*|adolescen\w*|young|youth|kids?|child(ren)?|under 18|growing brain)\b/],
@@ -24,10 +33,10 @@ const TOPICS: [slug: string, asks: RegExp][] = [
   ['cancer', /\b(cancers?|tumou?rs?|leuka?emia|glioblastoma|lymphoma|melanoma)\b/],
   ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|(feel\w*|felt|get\w*|got|being|makes? (me|you)) sick|queasy|chemo\w*|motion sick\w*)\b/],
   ['depression', /\b(depress\w*|low mood|sad(ness)?)\b/],
-  ['anxiety', /\b(anxi\w*|panic|stress(ed)?|nervous\w*|paranoi\w*|ptsd|worr(y|ied|ies)|calm( down)?)\b/],
+  ['anxiety', /\b(anxi\w*|panic|stress(ed)?|nervous\w*|paranoi\w*|worr(y|ied|ies)|calm( down)?)\b/],
   ['memory', /\b(memor\w*|forget\w*|concentrat\w*|iq|cognit\w*|think straight)\b/],
   ['inflammation', /\b(inflam\w*|swelling|swollen)\b/],
-  ['pain', /\b(pains?|painful|hurt(s|ing)?|sore(ness)?|cramps?|sciatica|painkillers?|aches?|aching|migraines?|(head|back)aches?|arthrit\w*|neuropath\w*|fibromyalg\w*)\b/],
+  ['pain', /\b(pains?|painful|hurt(s|ing)?|sore(ness)?|cramps?|sciatica|painkillers?|aches?|aching|backaches?|arthrit\w*|neuropath\w*|fibromyalg\w*)\b/],
   ['sleep', /\b(sleep\w*|asleep|insomnia\w*|nightmares?|dreaming|bedtime)\b/],
 ]
 
@@ -52,7 +61,7 @@ const asked = (rules: [string, RegExp][], query: string): string[] => {
 const SPELLING: [word: string, slug: string][] = [
   ['pregnant', 'pregnancy'], ['pregnancy', 'pregnancy'], ['breastfeeding', 'pregnancy'], ['anxiety', 'anxiety'], ['anxious', 'anxiety'], ['paranoia', 'anxiety'],
   ['depression', 'depression'], ['epilepsy', 'epilepsy'], ['seizures', 'epilepsy'], ['psychosis', 'psychosis'], ['schizophrenia', 'psychosis'], ['nausea', 'nausea'],
-  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'pain'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
+  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'headache'], ['headache', 'headache'], ['autism', 'autism'], ['asthma', 'lungs'], ['breathing', 'lungs'], ['appetite', 'appetite'], ['sclerosis', 'muscle-spasms'], ['parkinson', 'muscle-spasms'], ['tourette', 'muscle-spasms'], ['colitis', 'gut'], ['diabetes', 'appetite'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
   ['addiction', 'dependence'], ['addictive', 'dependence'], ['antidepressants', 'other-medicines'], ['medication', 'other-medicines'],
 ]
 

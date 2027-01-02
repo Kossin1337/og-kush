@@ -60,7 +60,15 @@
     "checkNote": "The abstract prints the two changes with inconsistent plus and minus signs, so read the full text before quoting them.",
     "verification": "abstract",
     "topics": [],
-    "plain": "Beta-caryophyllene lowered scores for food addiction slightly, a borderline result. Weight and appetite did not change."
+    "plain": "Beta-caryophyllene lowered scores for food addiction slightly, a borderline result. Weight and appetite did not change.",
+    "outcomes": [
+      {
+        "topic": "appetite",
+        "result": "null",
+        "about": "appetite and weight",
+        "participants": 52
+      }
+    ]
   },
   {
     "id": "spindle-2024-limonene-thc",
@@ -1781,6 +1789,14 @@
         "about": "nerve pain",
         "participants": 48,
         "certainty": "very-low"
+      },
+      {
+        "topic": "muscle-spasms",
+        "result": "effect",
+        "about": "stiff muscles",
+        "participants": 1143,
+        "studies": 5,
+        "certainty": "moderate"
       }
     ],
     "plain": "A THC and CBD spray probably eases stiff muscles in multiple sclerosis. For nerve pain it is uncertain."
@@ -2010,6 +2026,20 @@
         "result": "measured",
         "about": "a search for trials",
         "participants": null
+      },
+      {
+        "topic": "ptsd",
+        "result": "null",
+        "about": "PTSD",
+        "participants": null,
+        "certainty": "low"
+      },
+      {
+        "topic": "autism",
+        "result": "effect",
+        "about": "autism",
+        "participants": null,
+        "certainty": "low"
       }
     ],
     "unreadErratum": {
@@ -2159,6 +2189,12 @@
         "topic": "anxiety",
         "result": "null",
         "about": "PTSD",
+        "participants": 80
+      },
+      {
+        "topic": "ptsd",
+        "result": "null",
+        "about": "symptoms of PTSD",
         "participants": 80
       }
     ],
@@ -3071,6 +3107,12 @@
         "result": "effect",
         "about": "steroid tablets in asthma",
         "participants": 32
+      },
+      {
+        "topic": "lungs",
+        "result": "effect",
+        "about": "steroid tablets in asthma, with eucalyptol",
+        "participants": 32
       }
     ],
     "plain": "People with severe asthma could cut their steroid tablets by a third with eucalyptol, and hardly with placebo."
@@ -3100,6 +3142,12 @@
         "topic": "inflammation",
         "result": "effect",
         "about": "flare-ups of COPD",
+        "participants": 242
+      },
+      {
+        "topic": "lungs",
+        "result": "effect",
+        "about": "flare-ups of COPD, with eucalyptol",
         "participants": 242
       }
     ],
@@ -3549,6 +3597,12 @@
         "participants": null,
         "studies": 3,
         "certainty": "low"
+      },
+      {
+        "topic": "lungs",
+        "result": "mixed",
+        "about": "lung cancer",
+        "participants": null
       }
     ]
   },
@@ -3575,6 +3629,13 @@
     "outcomes": [
       {
         "topic": "cancer",
+        "result": "safety",
+        "about": "lung cancer",
+        "participants": null,
+        "studies": 2
+      },
+      {
+        "topic": "lungs",
         "result": "safety",
         "about": "lung cancer",
         "participants": null,
@@ -4301,5 +4362,2262 @@
         "participants": null
       }
     ]
+  },
+  {
+    "id": "kehrl-2004-cineole-sinusitis",
+    "title": "Therapy for acute nonpurulent rhinosinusitis with cineole: results of a double-blind, randomized, placebo-controlled trial",
+    "authors": "Kehrl W, Sonnemann U, Dethlefsen U",
+    "year": 2004,
+    "journal": "The Laryngoscope",
+    "doi": "10.1097/00005537-200404000-00027",
+    "pmid": "15064633",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15064633/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "152 people with an acute sinus infection without pus took two 100 mg capsules of eucalyptol three times daily, or placebo. Both groups started at 15.6 points on a symptom score. After 7 days the eucalyptol group was at 3.0 points and the placebo group at 9.2. Two people on eucalyptol had mild side effects, heartburn and a rash.",
+    "plain": "People with an acute sinus infection had fewer symptoms after a week on eucalyptol capsules than on placebo. Both groups got better.",
+    "limitations": "The treatment lasted one week only, and the placebo group improved a lot too. The score was defined for this study. Infections with pus were not studied. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "symptoms of a sinus infection",
+        "participants": 152
+      }
+    ]
+  },
+  {
+    "id": "fischer-2013-cineole-bronchitis",
+    "title": "Efficacy of cineole in patients suffering from acute bronchitis: a placebo-controlled double-blind trial",
+    "authors": "Fischer J, Dethlefsen U",
+    "year": 2013,
+    "journal": "Cough",
+    "doi": "10.1186/1745-9974-9-25",
+    "pmid": "24261680",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24261680/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "242 adults with acute bronchitis took 600 mg of eucalyptol a day or placebo for 10 days. After 4 days a symptom score had dropped by 3.55 points with eucalyptol and by 2.91 with placebo. Most of that gap came from fewer coughing fits. After 10 days the groups no longer differed clearly (6.82 against 6.52).",
+    "plain": "People with acute bronchitis had somewhat fewer coughing fits after 4 days on eucalyptol than on placebo. After 10 days there was no clear difference.",
+    "limitations": "The gap was small, less than one point on a score that started near 10. Breathlessness, mucus, chest pain and lung function did not differ on their own, and a second way of scoring the cough showed no clear difference. Bronchitis usually passes by itself. Not cannabis.",
+    "interests": "Paid for by a drug company, Cassella-med.",
+    "verification": "full-text",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect",
+    "effectSize": "small",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "coughing in bronchitis",
+        "participants": 242,
+        "effectSize": "small"
+      }
+    ]
+  },
+  {
+    "id": "worth-2012-cineole-asthma",
+    "title": "Patients with asthma benefit from concomitant therapy with cineole: a placebo-controlled, double-blind trial",
+    "authors": "Worth H, Dethlefsen U",
+    "year": 2012,
+    "journal": "Journal of Asthma",
+    "doi": "10.3109/02770903.2012.717657",
+    "pmid": "22978309",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22978309/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "247 people with asthma took 200 mg of eucalyptol three times a day or placebo for 6 months, on top of their normal treatment. Lung function, asthma symptoms and quality of life, judged together, improved more with eucalyptol than with placebo.",
+    "plain": "People with asthma who added eucalyptol to their usual treatment did better over 6 months than those who added placebo. The abstract does not say by how much.",
+    "limitations": "The abstract gives no sizes for the gains, only that they were statistically significant, and on quality of life only just. Added to usual treatment, so it says nothing about eucalyptol in its place. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "lung function and symptoms in asthma",
+        "participants": 247
+      }
+    ]
+  },
+  {
+    "id": "hu-2025-cineole-chronic-sinusitis",
+    "title": "Efficacy and safety of intranasal corticosteroids combined with mucoactive drugs for chronic rhinosinusitis",
+    "authors": "Hu L, Li H, Yang L, Zhao C, Tan G, Li H, Zheng G, Yu S, Xie L, Liu Y, Song X, Wang Q, et al",
+    "year": 2025,
+    "journal": "International Immunopharmacology",
+    "doi": "10.1016/j.intimp.2025.115341",
+    "pmid": "40911992",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40911992/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene"
+    ],
+    "finding": "291 people with long-lasting sinus inflammation used a steroid nose spray with capsules of eucalyptol, limonene and pinene, or with placebo capsules. At 8 weeks, the main test, the symptom score had improved by 4.37 points against 3.85, a gap that could be chance. At 4 weeks the gap was clear (4.24 against 3.51). Some single symptoms, such as a blocked nose, improved in more people on the capsules.",
+    "plain": "Capsules of eucalyptol, limonene and pinene, added to a steroid nose spray, helped sinus symptoms more than placebo at 4 weeks, but not clearly at 8 weeks.",
+    "limitations": "A mixture, so no single terpene can be credited, and the abstract does not say which form of pinene it held. The main test was not met. Scans and a rating scale did not differ at 8 weeks. Everyone used the steroid spray. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "mixed",
+        "about": "symptoms of sinus inflammation",
+        "participants": 291
+      }
+    ]
+  },
+  {
+    "id": "sai-chandar-2021-eucalyptus-seizures",
+    "title": "Eucalyptus Oil-Induced Seizures in Children: A Single-Center Prospective Study",
+    "authors": "Sai Chandar D, Prashanthi M, Laxman Kumar C, Amith Kumar C",
+    "year": 2021,
+    "journal": "Cureus",
+    "doi": "10.7759/cureus.14109",
+    "pmid": "33927923",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33927923/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "SAFETY. In two years, one hospital in South India saw 17 children who had a seizure soon after swallowing eucalyptus oil, usually as a home remedy for a cold. The seizure came after a median of 20 minutes. For 16 of them it was the first ever. None had another in 6 to 9 months of follow-up.",
+    "plain": "One hospital in India saw 17 children who had a seizure after swallowing eucalyptus oil, mostly given for a cold. Eucalyptol is the main part of that oil.",
+    "limitations": "One hospital and no comparison group, so it cannot say how often this happens. The oil was swallowed, in amounts from 5 drops to 5 mL. Eucalyptus oil is a mixture, and its eucalyptol was not measured. It says nothing about eucalyptol capsules or about cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "xu-2021-borneol-stroke",
+    "title": "Edaravone Dexborneol Versus Edaravone Alone for the Treatment of Acute Ischemic Stroke: A Phase III, Randomized, Double-Blind, Comparative Trial",
+    "authors": "Xu J, Wang A, Meng X, Yalkun G, Xu A, Gao Z, Chen H, Ji Y, Xu J, Geng D, Zhu R, Liu B, et al",
+    "year": 2021,
+    "journal": "Stroke",
+    "doi": "10.1161/STROKEAHA.120.031197",
+    "pmid": "33588596",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33588596/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "1,165 people with a stroke caused by a blocked vessel got a drip for 14 days: the medicine edaravone together with borneol, or edaravone alone. After 90 days, 67.18% of those on the combination had little or no disability, against 58.97% on edaravone alone (odds ratio 1.42, range 1.12 to 1.81).",
+    "plain": "After a stroke, more people recovered well on a drip of the medicine edaravone with borneol than on edaravone alone.",
+    "limitations": "A hospital drip given within 48 hours of a stroke, always with edaravone, so it says nothing about borneol alone, breathed in or in cannabis. All hospitals were in China. The gain looked larger in women than in men.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "tariq-2026-borneol-stroke-review",
+    "title": "Edaravone dexborneol in acute ischemic stroke: a systematic review and meta-analysis of randomized trials with clinical and thrombectomy-specific subgroup analyses",
+    "authors": "Tariq E, Ahmed H, Qazi TI, Muhaimin A, Malik AA, Soomro J, Qureshi R, Murtaza Z, Khan SA, Komal W, Tanveer H, Ameer R, et al",
+    "year": 2026,
+    "journal": "Naunyn-Schmiedeberg's Archives of Pharmacology",
+    "doi": "10.1007/s00210-026-05439-x",
+    "pmid": "42165867",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42165867/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "Eight randomized trials with 4,197 people tested edaravone with borneol after a stroke caused by a blocked vessel. People on the combination more often had an excellent recovery at 90 days (risk ratio 1.14, range 1.07 to 1.20). Bleeding into the damaged area was less common (0.55, range 0.38 to 0.81). Deaths and side effects did not rise.",
+    "plain": "Across eight trials, people more often recovered very well from a stroke on a medicine that pairs edaravone with borneol. Borneol was never tested alone.",
+    "limitations": "Edaravone was part of the treatment every time, so borneol alone cannot be credited. The gain in excellent recovery was weaker in people whose clot was removed through a catheter. The authors ask for caution because of limits in the trials and in who took part. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "romics-2011-terpenes-stone-fragments",
+    "title": "A special terpene combination (Rowatinex®) improves stone clearance after extracorporeal shockwave lithotripsy in urolithiasis patients: results of a placebo-controlled randomised controlled trial",
+    "authors": "Romics I, Siller G, Kohnen R, Mavrogenis S, Varga J, Holman E",
+    "year": 2011,
+    "journal": "Urologia Internationalis",
+    "doi": "10.1159/000320999",
+    "pmid": "21135532",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21135532/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "camphene",
+      "borneol",
+      "eucalyptol"
+    ],
+    "finding": "222 people whose kidney or ureter stones had been broken up with shock waves took a medicine made of six terpenes, or placebo, for 12 weeks. At the end 67.9% of the terpene group were free of stones, against 50.0% on placebo. Half were clear by 56 days instead of 85. Seven mild to moderate side effects were put down to the terpenes, two to placebo.",
+    "plain": "After shock waves broke up their kidney stones, more people became stone free on a medicine of six terpenes than on placebo.",
+    "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Only after shock wave treatment. A smaller trial in Iran found no clear gain at 4 weeks. The abstract does not say who paid. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "djaladat-2009-terpenes-stone-fragments",
+    "title": "Effect of Rowatinex on calculus clearance after extracorporeal shock wave lithotripsy",
+    "authors": "Djaladat H, Mahouri K, Khalifeh Shooshtary F, Ahmadieh A",
+    "year": 2009,
+    "journal": "Urology Journal",
+    "doi": null,
+    "pmid": "19241334",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19241334/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "camphene",
+      "borneol",
+      "eucalyptol"
+    ],
+    "finding": "NULL RESULT. 100 people with kidney stones of 10 to 20 mm had them broken up with shock waves and then took a medicine made of six terpenes, or placebo. After 2 weeks 9 people on the terpenes were free of stones, against 2 on placebo. By 4 weeks there was no significant difference between the groups.",
+    "plain": "After shock waves for kidney stones, a medicine of six terpenes cleared more stones than placebo at 2 weeks, but made no clear difference by 4 weeks.",
+    "limitations": "Small, and followed for 4 weeks only, where a larger trial of the same medicine ran for 12 weeks and did find a gain. A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil. The abstract does not say whether people knew what they got. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "baleka-mutombo-2019-terpene-spray-cervix",
+    "title": "Impact of antiviral AV2 in the topical treatment of HPV-associated lesions of the cervix: Results of a phase III randomized placebo-controlled trial",
+    "authors": "Baleka Mutombo A, Tozin R, Kanyiki H, Van Geertruyden JP, Jacquemyn Y",
+    "year": 2019,
+    "journal": "Contemporary Clinical Trials Communications",
+    "doi": "10.1016/j.conctc.2019.100377",
+    "pmid": "31193477",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31193477/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "nerolidol",
+      "geraniol"
+    ],
+    "finding": "NULL RESULT. In Kinshasa, 327 women with early changes on the cervix got one treatment with a spray of nerolidol, geraniol, carvone and eugenol in olive oil, or a placebo spray. After 2 months the changes had shrunk or gone in 89.4% on the spray and 91.6% on placebo. The virus behind them, HPV, had cleared in about a third of both groups.",
+    "plain": "A spray with nerolidol, geraniol and two other plant oils did no better than placebo for early changes on the cervix.",
+    "limitations": "A single treatment with a mixture, so it cannot speak for nerolidol or geraniol alone. 54 women were not seen again at 2 months and 138 at 6 months. The placebo held citrus ingredients that may not have been inactive. The changes were judged by eye, and most women had no HPV. Not cannabis.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "murina-2025-cbd-myrcene-gel",
+    "title": "Efficacy and Safety of Topical 5% Cannabidiol Plus Myrcene for the Treatment of Vestibulodynia: A Multi-Centric Randomized Controlled Trial",
+    "authors": "Murina F, Ettore G, Fochesato C, Castiglione MG, Caruso M, Fonti I, Savasi V",
+    "year": 2025,
+    "journal": "Biomedicines",
+    "doi": "10.3390/biomedicines13102440",
+    "pmid": "41153723",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41153723/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "40 women with lasting pain at the entrance of the vagina used a gel with 5% CBD and myrcene, or a gel without them, for 60 days. Both groups improved. Pain during sex fell by 3.3 points on a 10-point scale with the active gel and by 1.2 with placebo. General pain (2.8 against 2.1) and pain on touch did not differ clearly.",
+    "plain": "In 40 women, a gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. Myrcene was not tested alone.",
+    "limitations": "Small, with 20 women in each group. The active group had more pain during sex at the start, so it had more room to improve. Measured as a percentage of the starting score, nothing differed clearly, not even pain during sex. The paper also gives a second pair of figures for pain during sex (3.1 against 1.6) without explaining it. There was no group with CBD alone or myrcene alone.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "pain during sex",
+        "participants": 40
+      }
+    ]
+  },
+  {
+    "id": "jacob-2011-bisabolol-allergy-children",
+    "title": "Compositae-associated allergic contact dermatitis from bisabolol",
+    "authors": "Jacob SE, Matiz C, Herro EM",
+    "year": 2011,
+    "journal": "Dermatitis",
+    "doi": null,
+    "pmid": "21504695",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21504695/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "SAFETY. 7 children, 6 of them with eczema, had not tolerated a common moisturizer and were given skin patch tests. 4 of the 7 reacted both to the moisturizer and to bisabolol, one of its ingredients. The authors name bisabolol as a possible cause of skin allergy in children with eczema who do not tolerate a moisturizer.",
+    "plain": "Four of seven children who could not tolerate a moisturizer turned out to react to bisabolol, one of its ingredients.",
+    "limitations": "Seven selected children at one clinic, looked up in old records. It shows that the allergy exists, not how common it is. Skin contact only.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "xiao-2025-pinene-blood-liver",
+    "title": "The association between serum pinenes and non-alcoholic fatty liver disease based on the NHANES 2013-2014",
+    "authors": "Xiao T, Xing X, Sun L, Shang J",
+    "year": 2025,
+    "journal": "Ecotoxicology and Environmental Safety",
+    "doi": "10.1016/j.ecoenv.2025.118712",
+    "pmid": "40737848",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40737848/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene",
+      "limonene"
+    ],
+    "finding": "SAFETY. In 953 people from a US health survey, higher blood levels of alpha-pinene, beta-pinene and limonene went with fatty liver, which 444 of them had by an index score. Higher levels also went with higher liver enzymes. The typical level was tiny: 0.09 nanograms per millilitre for each pinene.",
+    "plain": "In a US survey, people with more pinene and limonene in their blood more often had signs of fatty liver. That does not show that terpenes caused it.",
+    "limitations": "Blood level and liver were measured once, at the same time, so it cannot show which came first or that terpenes did any harm. The terpenes may have come from food, scented products or the air. Fatty liver was judged by a score, not by a scan. Nobody was given anything, and the abstract does not mention cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "gadotti-2021-camphene-bisabolol-pain",
+    "title": "The terpenes camphene and alpha-bisabolol inhibit inflammatory and neuropathic pain via Cav3.2 T-type calcium channels",
+    "authors": "Gadotti VM, Huang S, Zamponi GW",
+    "year": 2021,
+    "journal": "Molecular Brain",
+    "doi": "10.1186/s13041-021-00876-6",
+    "pmid": "34775970",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34775970/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "camphene",
+      "bisabolol"
+    ],
+    "finding": "In mice, camphene or bisabolol injected at the spine eased pain from inflammation, and in part the oversensitivity after a nerve injury. In the one pain test followed over time the effect was fading after about 90 minutes and gone after 3 hours. It was missing in mice without a certain calcium channel (Cav3.2), so the terpenes seem to work through that channel.",
+    "plain": "In mice, camphene and bisabolol injected at the spine eased pain for a short time. Nothing was tested in people.",
+    "limitations": "Mice only, in small groups, with injections straight into the space around the spinal cord. That is far from smoking or swallowing a terpene. The nerve injury test used male mice.",
+    "verification": "full-text",
+    "topics": [
+      "pain"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "lan-2026-ocimene-anxiety",
+    "title": "Different effects of two types of Chimonanthus praecox scents on anxiety: β-Ocimene might be the key component causing the differences",
+    "authors": "Lan XY, Qiayimazi N, Yao L, Zhang N",
+    "year": 2026,
+    "journal": "Life Sciences",
+    "doi": "10.1016/j.lfs.2025.124095",
+    "pmid": "41260387",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41260387/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "ocimene"
+    ],
+    "finding": "SAFETY. Mice that breathed beta-ocimene behaved more anxiously in several tests, above all females. They spent less time in the bright part of a box (97.10 seconds against 143.04) and less often chose the company of another mouse (45% against 63%). Of two wintersweet flower scents, the one rich in linalool made mice less anxious, and the one rich in ocimene made them less sociable.",
+    "plain": "In mice, breathing beta-ocimene went with more anxious behaviour, not less, above all in females.",
+    "limitations": "Mice only. The flower scents were mixtures. The abstract does not give the amounts breathed in, so they cannot be compared with cannabis. We found no human study of ocimene.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "cooper-2020-farnesene-vaping-reward",
+    "title": "Green Apple e-Cigarette Flavorant Farnesene Triggers Reward-Related Behavior by Promoting High-Sensitivity nAChRs in the Ventral Tegmental Area",
+    "authors": "Cooper SY, Akers AT, Henderson BJ",
+    "year": 2020,
+    "journal": "eNeuro",
+    "doi": "10.1523/ENEURO.0172-20.2020",
+    "pmid": "32747456",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32747456/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "farnesene"
+    ],
+    "finding": "SAFETY. Farnesene is used as a green apple flavour in e-cigarettes. Mice given it by injection came to prefer the place where they got it, a sign of reward, even without nicotine. At 0.1 mg/kg this happened in both sexes. Together with nicotine, the preference was clearly stronger than with nicotine alone only in females.",
+    "plain": "In mice, farnesene, a green apple flavour used in e-cigarettes, acted as a reward on its own, even without nicotine.",
+    "limitations": "Mice only, injected rather than vaping. In males the two higher doses had no such effect. With nicotine added, the preference was no stronger than with farnesene alone. How much farnesene reaches the brain of a person who vapes is unknown. Cannabis was not tested.",
+    "verification": "full-text",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "acha-2025-terpinolene-nerve-pain",
+    "title": "Terpinolene alleviates paclitaxel-induced neuropathic pain in mice: Possible involvement of opioid and serotoninergic systems and L-arginine/nitric oxide pathway",
+    "authors": "Acha BT, Pimentel VD, de Sousa Cavalcante ML, Silva IS, Ferreira PMP, de Sousa DP, de Castro Almeida FR, Dittz D",
+    "year": 2025,
+    "journal": "Toxicology and Applied Pharmacology",
+    "doi": "10.1016/j.taap.2025.117402",
+    "pmid": "40447115",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40447115/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "terpinolene"
+    ],
+    "finding": "In mice with nerve pain caused by the cancer medicine paclitaxel, terpinolene lowered the oversensitivity to touch, cold and heat. Further tests in mice pointed to the body's opioid and serotonin systems. In breast cancer cells in a dish, terpinolene added to the growth-slowing effect of paclitaxel.",
+    "plain": "In mice, terpinolene eased nerve pain caused by a cancer medicine. Nothing was tested in people.",
+    "limitations": "Mice and cells only. The abstract gives no doses, group sizes or sizes of effect. We found no human study of terpinolene.",
+    "verification": "abstract",
+    "topics": [
+      "pain",
+      "cancer-lab"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "sadibolova-2019-sesquiterpenes-liver-enzymes",
+    "title": "Sesquiterpenes Are Agonists of the Pregnane X Receptor but Do Not Induce the Expression of Phase I Drug-Metabolizing Enzymes in the Human Liver",
+    "authors": "Šadibolová M, Zárybnický T, Smutný T, Pávek P, Šubrt Z, Matoušková P, Skálová L, Boušová I",
+    "year": 2019,
+    "journal": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms20184562",
+    "pmid": "31540101",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31540101/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "nerolidol",
+      "humulene",
+      "beta-caryophyllene"
+    ],
+    "finding": "NULL RESULT. Thin slices of liver from 10 patients were bathed in nerolidol, humulene, beta-caryophyllene or related compounds. The amounts of four enzymes that break down medicines changed little or not at all. In a simpler test on lab-grown liver cells, all of them did switch on a sensor that can raise one of these enzymes. The authors think a clear effect on other medicines is unlikely.",
+    "plain": "In slices of human liver, nerolidol, humulene and beta-caryophyllene hardly changed the amounts of enzymes that break down medicines.",
+    "limitations": "Liver tissue in a dish for one day. Each terpene was tested on only five livers, and single livers reacted quite differently. It measured how much enzyme there was, not how fast it worked: earlier laboratory work found that humulene and beta-caryophyllene slowed one of them, CYP3A. No one took the terpenes together with a medicine.",
+    "verification": "full-text",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "kasper-2025-silexan-depression",
+    "title": "Lavender oil preparation Silexan is effective in mild-to-moderate major depression: a randomized, placebo- and reference-controlled trial",
+    "authors": "Kasper S, Volz HP, Möller HJ, Schläfke S, Klement S, Anghelescu IG, Seifritz E",
+    "year": 2025,
+    "journal": "European Archives of Psychiatry and Clinical Neuroscience",
+    "doi": "10.1007/s00406-024-01783-2",
+    "pmid": "38558147",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38558147/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "498 adults with mild or moderate depression took oral lavender oil (Silexan 80 mg a day), the antidepressant sertraline (50 mg a day) or placebo for 8 weeks. Depression scores fell 2.17 points more with the oil than with placebo (95% CI 0.58 to 3.76), and 2.59 points more with sertraline. Scores at least halved in 53.5% on the oil, 54.0% on sertraline and 41.5% on placebo. Burping was the most common side effect of the oil (16.5%).",
+    "plain": "Oral lavender oil eased mild to moderate depression somewhat more than placebo over 8 weeks. Many people on placebo improved too, and the oil made some people burp.",
+    "limitations": "The gap to placebo is only just above the 2 points that the authors call meaningful. Eight weeks, one trial. People with severe depression or suicidal thoughts were left out. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the trial and its publication and employs two of the authors. Most of the others have received fees or grants from it.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "seifritz-2021-silexan-abuse",
+    "title": "No Abuse Potential of Silexan in Healthy Recreational Drug Users: A Randomized Controlled Trial",
+    "authors": "Seifritz E, Möller HJ, Volz HP, Müller WE, Hopyan T, Wacker A, Schläfke S, Kasper S",
+    "year": 2021,
+    "journal": "International Journal of Neuropsychopharmacology",
+    "doi": "10.1093/ijnp/pyaa064",
+    "pmid": "33300578",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33300578/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "NULL RESULT. 40 healthy people who used sedating drugs for fun were tested, and 34 could be analysed. Each got single doses of oral lavender oil (Silexan, 80 and 640 mg), the sedative lorazepam (2 and 4 mg) and placebo. They rated liking the oil about the same as placebo at both doses, and it did not sedate them. They liked lorazepam more.",
+    "plain": "People who use sedatives for fun liked a lavender oil capsule no more than placebo, even at a high dose. They did like a real sedative.",
+    "limitations": "Single doses only, so it says nothing about long use. People rated how they felt; nobody was offered more of the drug to see if they would take it. Lavender oil, not linalool alone.",
+    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the study and for the writer of the first draft, and employs two of the authors. At least four of the others have received fees or grants from it.",
+    "verification": "full-text",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "moller-2021-silexan-driving",
+    "title": "Silexan does not affect driving performance after single and multiple dose applications: Results from a double-blind, placebo and reference-controlled study in healthy volunteers",
+    "authors": "Möller HJ, Volz HP, Seifritz E, Müller H, Kenntner-Mabiala R, Kaussner Y, Schoch S, Kasper S",
+    "year": 2021,
+    "journal": "Journal of Psychiatric Research",
+    "doi": "10.1016/j.jpsychires.2020.10.028",
+    "pmid": "33221027",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33221027/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "NULL RESULT. In a driving simulator, 50 healthy volunteers kept their lane as well after oral lavender oil (Silexan 80 mg) as after placebo, both after one dose and after 7 days. In a second part with 25 people, single doses of 160 and 320 mg were compared with 1 mg of the sedative lorazepam. They swerved less with the oil than with lorazepam, by somewhere between 5.42 and 8.65 cm.",
+    "plain": "In a driving simulator, a lavender oil capsule did not make healthy people swerve more than placebo. A sedative did worse.",
+    "limitations": "A simulator, not a road. Healthy volunteers, not people with anxiety, and no longer than 7 days. The higher doses were given only once. Not tested together with cannabis or alcohol. Lavender oil, not linalool alone.",
+    "interests": "One author works for the maker of the oil, Dr. Willmar Schwabe. The abstract does not say who paid.",
+    "verification": "abstract",
+    "topics": [
+      "driving",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "shen-2026-lavender-sleep-meta",
+    "title": "The Sleep-Enhancing Effect of Lavender Essential Oil in Adults: A Systematic Review and Meta-Analysis",
+    "authors": "Shen H, Zhang LJ, Zhu WY",
+    "year": 2026,
+    "journal": "Holistic Nursing Practice",
+    "doi": "10.1097/HNP.0000000000000734",
+    "pmid": "40600743",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40600743/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Pooling 11 randomized trials with 628 adults, people given lavender oil to smell or on the skin scored better for sleep quality than people who were not (standardized mean difference -0.56, 95% CI -0.96 to -0.17). Results varied a lot between trials. In the 5 trials of no more than 2 weeks the difference was not significant.",
+    "plain": "People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. Most of the trials had no placebo.",
+    "limitations": "Sleep was rated on questionnaires. Most trials did not say clearly whether anyone was blinded, and only 4 of the 11 used a placebo; the rest compared with usual care or nothing. Lavender has a smell that people recognize. Whole lavender oil, not linalool alone.",
+    "verification": "full-text",
+    "topics": [
+      "sleep",
+      "aroma"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "guo-2020-aromatherapy-surgery-meta",
+    "title": "The effectiveness of aromatherapy on preoperative anxiety in adults: A systematic review and meta-analysis of randomized controlled trials",
+    "authors": "Guo P, Li P, Zhang X, Liu N, Wang J, Yang S, Yu L, Zhang W",
+    "year": 2020,
+    "journal": "International Journal of Nursing Studies",
+    "doi": "10.1016/j.ijnurstu.2020.103747",
+    "pmid": "32861206",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32861206/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [
+      "linalool",
+      "limonene"
+    ],
+    "finding": "Pooling 20 randomized trials with 1,717 adults waiting for surgery, aromatherapy was linked to lower anxiety scores than placebo, usual care or nothing (standardized mean difference -0.57, 95% CI -0.75 to -0.39). Lavender oil, citrus preparations and rose oil were used most, and each was linked to lower anxiety.",
+    "plain": "Adults waiting for surgery had lower anxiety scores with lavender, citrus or other plant oils. The comparison was often no placebo at all.",
+    "limitations": "Placebo, usual care and no treatment were pooled as one comparison, so expectation and extra attention may explain part of the gap. The main figure mixes smelling, massage and swallowing. Essential oils are mixtures, and no single terpene was tested. Nothing here is about cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "franco-2016-lavender-unscented",
+    "title": "Both lavender fleur oil and unscented oil aromatherapy reduce preoperative anxiety in breast surgery patients: a randomized trial",
+    "authors": "Franco L, Blanck TJ, Dugan K, Kline R, Shanmugam G, Galotti A, von Bergen Granell A, Wajda M",
+    "year": 2016,
+    "journal": "Journal of Clinical Anesthesia",
+    "doi": "10.1016/j.jclinane.2016.02.032",
+    "pmid": "27555173",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27555173/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "93 women waiting for breast surgery smelled lavender oil or an unscented oil, without knowing which was which. Negative feelings fell after both. Positive feelings rose after both, slightly more with lavender. Blood pressure and other vital signs did not differ. The authors think a placebo effect from the extra attention played a part.",
+    "plain": "Before breast surgery, an oil without any scent eased negative feelings too. Lavender lifted good feelings only slightly more.",
+    "limitations": "The lavender oil was tested after the trial and held very little of the two main lavender compounds, so this says little about linalool. One hospital, one session. The abstract gives no figures for the size of the changes.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "czakert-2024-citrus-pine",
+    "title": "Scenting serenity: influence of essential-oil vaporization on dental anxiety - a cluster-randomized, controlled, single-blinded study (AROMA_dent)",
+    "authors": "Czakert J, Kandil FI, Boujnah H, Tavakolian P, Blakeslee SB, Stritter W, Dommisch H, Seifert G",
+    "year": 2024,
+    "journal": "Scientific Reports",
+    "doi": "10.1038/s41598-024-63657-w",
+    "pmid": "38898054",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38898054/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "NULL RESULT. Four dental practices in Berlin filled the air with orange oil (about 95% limonene), Swiss pine oil, one of two oil blends, or plain water, a week at a time. Among 486 patients, anxiety scores were 38.4 with the oils and 40.7 with water, a difference that could be chance (p = 0.080). Pain ratings did not differ. Women, and people who were anxious by nature, scored a little lower with the oils.",
+    "plain": "Orange, pine and other plant oils in the air of dental practices did not clearly make patients less anxious than plain water did.",
+    "limitations": "The findings for women and for anxious people come from looking back at subgroups, and the authors say the gap is too small to matter in practice. Only 69% of the planned number took part, and everyone wore a mask. The oils were pooled for the main comparison, so it does not test limonene alone.",
+    "interests": "Primavera, a company whose oils and diffusers were used, supported the study with money and equipment. The paper says that it had no role in the design, analysis or writing.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "vigushin-1998-limonene-cancer-phase1",
+    "title": "Phase I and pharmacokinetic study of D-limonene in patients with advanced cancer. Cancer Research Campaign Phase I/II Clinical Trials Committee",
+    "authors": "Vigushin DM, Poon GK, Boddy A, English J, Halbert GW, Pagonis C, Jarman M, Coombes RC",
+    "year": 1998,
+    "journal": "Cancer Chemotherapy and Pharmacology",
+    "doi": "10.1007/s002800050793",
+    "pmid": "9654110",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9654110/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "SAFETY. 32 people with advanced cancer swallowed limonene in rising doses, from 0.5 to 12 g per square metre of body surface a day. Nausea, vomiting and diarrhoea set the limit at 8 g. One person with breast cancer had a partial response that lasted 11 months, but none of the 10 further breast cancer patients treated at 8 g responded.",
+    "plain": "Very large doses of swallowed limonene caused nausea, vomiting and diarrhoea in people with advanced cancer. Tumours hardly ever responded.",
+    "limitations": "No comparison group, very large doses and people who were seriously ill. It was built to find the highest bearable dose, not to show a benefit. Grams swallowed every day cannot be compared with inhaling cannabis. This is not evidence that limonene treats cancer.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cancer-lab"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "nojgaard-2005-limonene-ozone-eyes",
+    "title": "The effect on human eye blink frequency of exposure to limonene oxidation products and methacrolein",
+    "authors": "Nøjgaard JK, Christensen KB, Wolkoff P",
+    "year": 2005,
+    "journal": "Toxicology Letters",
+    "doi": "10.1016/j.toxlet.2004.11.013",
+    "pmid": "15737487",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15737487/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "SAFETY. Limonene reacts with ozone in indoor air. 10 men had one eye exposed for 20 minutes to the products of that reaction. They blinked 17% more often than in clean air and felt weak eye irritation. The mixture had started with 92 parts per billion of limonene and 101 of ozone, close to the high end of what is measured indoors.",
+    "plain": "When limonene in the air reacts with ozone, the products can irritate the eyes. 10 men blinked 17% more often than in clean air.",
+    "limitations": "Ten men, one short exposure, and only the eye was tested, not the lungs. The men were blinded, the researchers were not. It is about what limonene turns into when it meets ozone, not about fresh limonene or cannabis vapour.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "schubert-2023-terpene-patch-tests",
+    "title": "Patch testing hydroperoxides of limonene and linalool in consecutive patients-Results of the IVDK 2018-2020",
+    "authors": "Schubert S, Geier J, Brans R, Heratizadeh A, Kränke B, Schnuch A, Bauer A, Dickel H, Buhl T, Vieluf D, Wagner N, Worm M",
+    "year": 2023,
+    "journal": "Contact Dermatitis",
+    "doi": "10.1111/cod.14332",
+    "pmid": "37177844",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37177844/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "limonene",
+      "linalool"
+    ],
+    "finding": "SAFETY. Skin clinics patch-tested 5,511 patients in a row with limonene and linalool that had reacted with air. 3.1% reacted to the limonene products and 8.8% to the linalool products. Most of these reactions were weak: 134 of 170 and 429 of 483. Doubtful reactions were even more frequent, so the authors warn that some positive tests may be irritation and not allergy.",
+    "plain": "Of 5,511 skin patients, 3.1% reacted to air-exposed limonene and 8.8% to air-exposed linalool. Most reactions were weak, and some may be irritation, not allergy.",
+    "limitations": "Patients of skin clinics, so the share in the general public is likely to be lower. It concerns skin contact with terpenes that were exposed to air, not breathing them in. It did not check how many reactions cause trouble in daily life.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "filipsson-1996-turpentine-inhalation",
+    "title": "Short term inhalation exposure to turpentine: toxicokinetics and acute effects in men",
+    "authors": "Filipsson AF",
+    "year": 1996,
+    "journal": "Occupational and Environmental Medicine",
+    "doi": "10.1136/oem.53.2.100",
+    "pmid": "8777445",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8777445/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene"
+    ],
+    "finding": "SAFETY. 8 men breathed turpentine vapour, a mix of alpha-pinene, beta-pinene and 3-carene, for 2 hours at 450 mg per cubic metre while doing light exercise. They took up 62% of the alpha-pinene and 66% of the beta-pinene. They felt more discomfort in the throat and airways than at control levels, and their airway resistance was raised afterwards.",
+    "plain": "Men who breathed turpentine vapour, mostly pinene and carene, felt discomfort in the throat and airways. They took up more than half of the pinene.",
+    "limitations": "Eight men, one exposure, and no group that got a dummy vapour; airway resistance was compared with exposures to 3-carene. The mix holds 3-carene too, so the discomfort cannot be pinned on pinene. Turpentine in room air, not smoke or vapour from cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "ho-2026-bcp-breath-hold",
+    "title": "Acute beta-caryophyllene supplementation improves static apnea duration in elite divers: a double-blind crossover trial",
+    "authors": "Ho CC, Shiu YJ, Tsou YC, Chen CH, Zhuang HY, Chiu CH",
+    "year": 2026,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "doi": "10.1080/15502783.2026.2779919",
+    "pmid": "43241472",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43241472/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "14 elite freedivers took one 200 mg capsule of beta-caryophyllene and, separately, a placebo. After the capsule they held their breath 11.72% longer and rated the effort lower. Oxygen levels in the blood did not differ. The authors say how it could work is still unresolved.",
+    "plain": "14 top freedivers held their breath longer after one beta-caryophyllene capsule than after placebo. It is one small trial, and nobody knows why.",
+    "limitations": "Fourteen elite divers, one dose and one breath-hold each time, so it says little about other people. How long someone holds their breath depends on will as well as on the body. No other group has confirmed it. A swallowed capsule, not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "you-2024-shingles-pain",
+    "title": "Alleviating effect of lavender (Lavandula angustifolia) and its major components on postherpetic pain: a randomized blinded controlled trial",
+    "authors": "You J, Shin YK, Seol GH",
+    "year": 2024,
+    "journal": "BMC Complementary Medicine and Therapies",
+    "doi": "10.1186/s12906-024-04362-z",
+    "pmid": "38267936",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38267936/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "64 people with lasting nerve pain after shingles smelled lavender oil, linalool, linalyl acetate or plain almond oil once, for 5 minutes, and 58 were analysed. About 15 minutes later, pain on a 100 mm line had dropped by 23.20 mm in the 15 people who got linalool and by 3.64 mm with almond oil. Lavender oil did about as well (19.40 mm).",
+    "plain": "Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once.",
+    "limitations": "Very small groups, with 14 people on almond oil, one session and one measurement the same day, so nobody knows if the relief lasts. Almond oil has no flowery scent, so people could notice what they got, and the researcher who handed it out knew. The trial was registered only afterwards. Most people also took pain medicine.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "aroma"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "wachtel-2002-thc-vs-marijuana",
+    "title": "Comparison of the subjective effects of Delta(9)-tetrahydrocannabinol and marijuana in humans",
+    "authors": "Wachtel SR, ElSohly MA, Ross SA, Ambre J, de Wit H",
+    "year": 2002,
+    "journal": "Psychopharmacology",
+    "doi": "10.1007/s00213-002-1033-2",
+    "pmid": "12073159",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12073159/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. Cannabis users got whole-plant marijuana, pure THC with the same amount of THC, or placebo, without knowing which. 12 people ate it in brownies and 13 smoked it. Marijuana and pure THC felt much the same, with only minor differences, and THC in the blood was similar too. The authors conclude that the high comes mainly from THC.",
+    "plain": "Whole marijuana and pure THC at the same strength did not feel much different to cannabis users, whether they ate it or smoked it.",
+    "limitations": "Two small studies, so a modest difference could have been missed. The participants were healthy cannabis users, not patients, and medical effects were not tested. The abstract does not say which terpenes or other cannabinoids the marijuana held.",
+    "verification": "abstract",
+    "topics": [
+      "entourage"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "pamplona-2018-cbd-extract-vs-pure",
+    "title": "Potential Clinical Benefits of CBD-Rich Cannabis Extracts Over Purified CBD in Treatment-Resistant Epilepsy: Observational Data Meta-analysis",
+    "authors": "Pamplona FA, da Silva LR, Coan AC",
+    "year": 2018,
+    "journal": "Frontiers in Neurology",
+    "doi": "10.3389/fneur.2018.00759",
+    "pmid": "30258398",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30258398/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "Pooling 11 observational studies with 670 people whose epilepsy resisted medicines, improvement was reported more often with CBD-rich cannabis extracts (71%) than with purified CBD (46%). By the usual standard, seizures cut by at least half, there was no difference: 37% against 42%. Side effects were reported less often with extracts, which were used at lower doses.",
+    "plain": "Improvement was reported more often with CBD-rich extracts than with pure CBD. By the usual measure, seizures cut by half, there was no difference.",
+    "limitations": "People on extracts and people on pure CBD came from different studies and were never compared side by side. Three of the studies asked parents through online questionnaires. The extracts were not standardized. The authors' idea that other plant compounds explain the difference was not tested.",
+    "interests": "All three authors have ties to companies with cannabis products: one develops them at Entourage Phytolab, one was paid by that company for advice, and one works at Bedrocan.",
+    "verification": "full-text",
+    "topics": [
+      "entourage",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "unreadErratum": {
+      "pmid": "30687209",
+      "title": "Corrigendum: Potential Clinical Benefits of CBD-Rich Cannabis Extracts Over Purified CBD in Treatment-Resistant Epilepsy: Observational Data Meta-analysis"
+    }
+  },
+  {
+    "id": "woo-2024-terpene-vape-aging",
+    "title": "Ozonolysis of Terpene Flavor Additives in Vaping Emissions: Elevated Production of Reactive Oxygen Species and Oxidative Stress",
+    "authors": "Woo W, Tian L, Lum M, Canchola A, Chen K, Lin YH",
+    "year": 2024,
+    "journal": "Chemical Research in Toxicology",
+    "doi": "10.1021/acs.chemrestox.4c00051",
+    "pmid": "38776470",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38776470/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "alpha-pinene",
+      "geraniol"
+    ],
+    "finding": "SAFETY. In a test chamber, vaping aerosol stood for an hour in air with ozone, at a level found in polluted cities. The particles became 2 to 11 times as reactive as fresh ones. The liquids held alpha-pinene, geraniol, a commercial mix of terpenes or no terpenes at all, and all four changed this way. Human airway cells given the aged particles with the terpene mix switched on genes that respond to oxidative stress.",
+    "plain": "In cells, exhaled-type vapour with terpenes set off stress signals after it had stood in air with ozone. Liquid without terpenes became more reactive too.",
+    "limitations": "A chamber and cells in a dish, not people. The cell test used only the terpene mix. The liquid without terpenes aged too, so not all of the change comes from terpenes. It concerns exhaled vapour left standing in a room. The liquids held no THC.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "zajicek-2003-cams-spasticity",
+    "title": "Cannabinoids for treatment of spasticity and other symptoms related to multiple sclerosis (CAMS study): multicentre randomised placebo-controlled trial",
+    "authors": "Zajicek J, Fox P, Sanders H, Wright D, Vickery J, Nunn A, Thompson A, UK MS Research Group",
+    "year": 2003,
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(03)14738-1",
+    "pmid": "14615106",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14615106/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In 630 people with multiple sclerosis and stiff muscles, 15 weeks of cannabis extract or THC by mouth did not lower muscle tone more than placebo, as scored by examiners. That was the main question. Asked for their own view, more people said that their stiffness had improved: 61% on the extract, 60% on THC and 46% on placebo.",
+    "plain": "In a large trial, cannabis capsules did not loosen muscles in multiple sclerosis by examiners' scores, though more patients felt less stiff than with placebo.",
+    "limitations": "Many people on the active capsules could tell what they were taking, which may have raised their own ratings. It tested capsules, not inhaled cannabis. 213 of the 630 got placebo.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "zajicek-2013-cupid-progression",
+    "title": "Effect of dronabinol on progression in progressive multiple sclerosis (CUPID): a randomised, placebo-controlled trial",
+    "authors": "Zajicek J, Ball S, Wright D, Vickery J, Nunn A, Miller D, Cano MG, McManus D, Mallik S, Hobart J, CUPID investigator group",
+    "year": 2013,
+    "journal": "The Lancet Neurology",
+    "doi": "10.1016/S1474-4422(13)70159-5",
+    "pmid": "23856559",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23856559/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In 493 people with progressive multiple sclerosis, three years of dronabinol, a THC medicine, did not slow the loss of function compared with placebo (hazard ratio 0.92, range 0.68 to 1.23). Dizziness was reported by 32% on dronabinol and 7% on placebo, and trouble with thinking or perception by 30% and 4%.",
+    "plain": "Three years of a THC medicine did not slow progressive multiple sclerosis. Dizziness and trouble with thinking were far more common than with placebo.",
+    "limitations": "It asked whether the disease got worse, not whether stiff muscles eased. 164 of the people got placebo. The disease advanced more slowly than expected and more people dropped out of the dronabinol group, so an effect could have been missed.",
+    "interests": "Public funders and multiple sclerosis charities in the United Kingdom paid. A maker of cannabinoid medicines, Insys Therapeutics, supplied the capsules.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "bethoux-2024-nabiximols-muscle-tone",
+    "title": "A randomized, double-blind, placebo-controlled trial to evaluate the effect of nabiximols oromucosal spray on clinical measures of spasticity in patients with multiple sclerosis",
+    "authors": "Bethoux FA, Farrell R, Checketts D, Sahr N, Berwaerts J, Alexander JK, Skobieranda F",
+    "year": 2024,
+    "journal": "Multiple Sclerosis and Related Disorders",
+    "doi": "10.1016/j.msard.2024.105740",
+    "pmid": "39106541",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39106541/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 68 people with multiple sclerosis and stiff legs got three weeks of nabiximols, a mouth spray with THC and CBD, and three weeks of placebo, in random order. Muscle tone in the legs, as scored by examiners, fell by 0.23 with the spray and 0.26 with placebo, which is no real difference.",
+    "plain": "A THC and CBD mouth spray did not loosen stiff leg muscles more than placebo when examiners scored them.",
+    "limitations": "Short. Everyone was already on another medicine for stiff muscles. Earlier trials asked patients to rate their own stiffness. This one counted examiners' scores, which may miss what patients feel.",
+    "interests": "Most of the authors work or worked for the maker of the spray, Jazz Pharmaceuticals, or have been paid by it. Several hold its shares.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "hamm-buiar-2026-spasticity-review",
+    "title": "Efficacy and safety of cannabinoids in the treatment of spasticity in multiple sclerosis: A systematic review of randomized clinical trials",
+    "authors": "Hamm-Buiar L, Gorski D, Kagueiama MH, Wiens A",
+    "year": 2026,
+    "journal": "British Journal of Clinical Pharmacology",
+    "doi": "10.1002/bcp.70719",
+    "pmid": "42543771",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42543771/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "In 7 pooled trials, extracts with THC and CBD lowered the stiffness that people with multiple sclerosis reported by 0.82 points more than placebo on a rating scale. The authors call the improvement modest. Muscle tone scored by examiners often did not change, and most trials showed no steady gain in walking or daily tasks. The review covers 27 studies with more than 3,000 people.",
+    "plain": "Extracts with THC and CBD eased stiffness a little in multiple sclerosis, by patients' own ratings. Examiners' scores often did not change, and certainty is low.",
+    "limitations": "The authors rate the certainty as low. Patients may have guessed what they got, and 15 of the 27 studies were paid for or supplied, at least in part, by drug companies. Trials lasted from 2 weeks to 36 months. Only one tested smoked cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "certainty": "low",
+    "effectSize": "small",
+    "outcomes": [
+      {
+        "topic": "muscle-spasms",
+        "result": "effect",
+        "about": "stiffness as patients rate it",
+        "participants": null,
+        "studies": 7,
+        "certainty": "low",
+        "effectSize": "small"
+      }
+    ]
+  },
+  {
+    "id": "fernandes-2026-parkinson-review",
+    "title": "Safety and efficacy of cannabinoid-based interventions in Parkinson's disease: A frequentist and bayesian meta-analysis of randomized controlled trials",
+    "authors": "Fernandes JVA, Tudella GCN, Klostermann AU, Menegucci G, de Almeida KJS",
+    "year": 2026,
+    "journal": "Revue Neurologique",
+    "doi": "10.1016/j.neurol.2026.10.009",
+    "pmid": "42966680",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42966680/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. In 7 randomized trials in adults with Parkinson's disease, cannabinoid medicines showed no clear difference from placebo in any measure of benefit, such as movement, thinking, mood and quality of life. Confusion was 4.44 times as likely as with placebo, and dizziness 2.78 times.",
+    "plain": "In trials for Parkinson's disease, cannabinoid medicines showed no clear benefit over placebo. Confusion and dizziness were more common.",
+    "limitations": "Few trials, few people and short follow-up, with different cannabinoids in each. The ranges are wide, so a small benefit cannot be ruled out. The abstract does not say how many people took part.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "muscle-spasms",
+        "result": "null",
+        "about": "symptoms of Parkinson's disease",
+        "participants": null,
+        "studies": 7
+      }
+    ]
+  },
+  {
+    "id": "muller-vahl-2023-tics",
+    "title": "CANNA-TICS: Efficacy and safety of oral treatment with nabiximols in adults with chronic tic disorders - Results of a prospective, multicenter, randomized, double-blind, placebo controlled, phase IIIb superiority study",
+    "authors": "Müller-Vahl KR, Pisarenko A, Szejko N, Haas M, Fremer C, Jakubovski E, Musil R, Münchau A, Neuner I, Huys D, van Elst LT, Schröder C, et al",
+    "year": 2023,
+    "journal": "Psychiatry Research",
+    "doi": "10.1016/j.psychres.2023.115135",
+    "pmid": "36878177",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36878177/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 97 adults with Tourette syndrome or other lasting tics got nabiximols, a mouth spray with THC and CBD, or placebo for 13 weeks. Tics fell by at least 25% in 21.9% of people on the spray (14 of 64) and in 9.1% on placebo (3 of 33). The trial could not show that the spray works better.",
+    "plain": "A THC and CBD spray was not proven to work better than placebo for tics, though more people on it improved.",
+    "limitations": "Small, with 33 people on placebo, so a real difference could have been missed. Gains in men and in people with severe tics came from extra analyses, which cannot prove anything on their own.",
+    "interests": "A public German research fund paid. The first author has had research support or fees from many cannabis companies, GW and Tilray among them, and holds shares in one.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "mosley-2023-tourette",
+    "title": "Tetrahydrocannabinol and Cannabidiol in Tourette Syndrome",
+    "authors": "Mosley PE, Webb L, Suraev A, Hingston L, Turnbull T, Foster K, Ballard E, Gomes L, Mohan A, Sachdev PS, Kevin R, Gordon R, et al",
+    "year": 2023,
+    "journal": "NEJM Evidence",
+    "doi": "10.1056/EVIDoa2300012",
+    "pmid": "38320199",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38320199/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 22 people with severe Tourette syndrome, six weeks of an oil with THC and CBD lowered tic scores by 8.9 points on a scale of 0 to 50, against 2.5 points with placebo. Everyone had both, in random order. While on the oil, 8 people had trouble with thinking, such as slowed thoughts, memory lapses and poor concentration.",
+    "plain": "In a small trial, an oil with THC and CBD lowered tics more than placebo in severe Tourette syndrome. Some people had trouble with memory and concentration.",
+    "limitations": "Very small and short, and only severe cases. People who notice the effects of THC can guess what they got, which may lift their scores. It cannot show whether the gain lasts.",
+    "interests": "Paid for by an Australian medical research institute and a cannabinoid research group at the University of Sydney that lives on donations.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "schuster-2026-acute-migraine",
+    "title": "Vaporized cannabis versus placebo for acute migraine: A randomized, double-blind, placebo-controlled crossover trial",
+    "authors": "Schuster NM, Wallace MS, Marcotte TD, Buse DC, Lee E, Liu L, Sexton M",
+    "year": 2026,
+    "journal": "Headache",
+    "doi": "10.1111/head.70025",
+    "pmid": "41469488",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41469488/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial that enrolled 92 adults with migraine, 73 treated at least one attack with vaporized cannabis or placebo. Two hours later pain had eased in 67.2% of attacks with THC and CBD together, 68.9% with THC and 46.6% with placebo. The pain was gone in 34.5% with THC and CBD and 15.5% with placebo. Cannabis rich in CBD alone did not beat placebo after two hours.",
+    "plain": "In one trial, inhaled cannabis with THC and CBD eased more migraine attacks within two hours than placebo. CBD alone did not.",
+    "limitations": "Each kind was used for one attack, so it says nothing about regular use, overuse headache or dependence. An hour after use, 29% felt euphoric with THC and CBD, 36% with THC and 7% with placebo, so some may have guessed. The cannabis held no terpenes and only 6% THC, less than most on sale in the United States.",
+    "interests": "A migraine charity, the university and public funds paid. The first author has been paid by several drug companies. A maker of vaporizers gave the devices.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "costa-oliveira-2026-migraine-review",
+    "title": "Efficacy and Safety of Cannabinoid-Based Interventions for Low Back Pain and Migraine: A Systematic Review of Randomized Controlled Trials",
+    "authors": "Costa-Oliveira CD, Castro MJ, Silvério LAL, Brandão MFBO, Ramos YJ, Mazzola PG",
+    "year": 2026,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1177/25785125261490003",
+    "pmid": "42773786",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42773786/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review found only 5 randomized trials, with 1,072 people, on low back pain, migraine, overuse headache and other long-term pain. For an acute migraine attack, vaporized THC with CBD did better than placebo after two hours, and cannabis rich in CBD showed no clear benefit. For headache from overuse of painkillers, the THC-like medicine nabilone looked favourable, but that is very uncertain.",
+    "plain": "Inhaled THC with CBD did better than placebo for a migraine attack. For headache from too many painkillers, the evidence is very uncertain.",
+    "limitations": "Too few trials to pool, and they cover very different kinds of pain, so little evidence stands behind each one. THC caused more mental side effects, so people may have known what they got. The authors ask for larger trials, and for studies of repeated use and long-term safety.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "headache",
+        "result": "effect",
+        "about": "an acute migraine attack",
+        "participants": null,
+        "certainty": "moderate"
+      }
+    ]
+  },
+  {
+    "id": "zhang-2021-overuse-headache",
+    "title": "Medication overuse headache in patients with chronic migraine using cannabis: A case-referent study",
+    "authors": "Zhang N, Woldeamanuel YW",
+    "year": 2021,
+    "journal": "Headache",
+    "doi": "10.1111/head.14195",
+    "pmid": "34370866",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34370866/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the records of 368 adults with chronic migraine, 81% of the 150 who used cannabis also had headache from overusing migraine medicines, against 41% of the 218 who did not. After other factors were counted in, the odds were 6.3 times as high (range 3.56 to 11.1). Cannabis use also went with opioid use.",
+    "plain": "Among people with chronic migraine, those who used cannabis far more often had headache from overusing medicines. That does not show the cause.",
+    "limitations": "It looks back at records from headache clinics, so it cannot show which came first. People with the worst headaches may be more likely to use both cannabis and more painkillers.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "pini-2012-nabilone-overuse-headache",
+    "title": "Nabilone for the treatment of medication overuse headache: results of a preliminary double-blind, active-controlled, randomized trial",
+    "authors": "Pini LA, Guerzoni S, Cainazzo MM, Ferrari A, Sarchielli P, Tiraferri I, Ciccarese M, Zappaterra M",
+    "year": 2012,
+    "journal": "The Journal of Headache and Pain",
+    "doi": "10.1007/s10194-012-0490-1",
+    "pmid": "23070400",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23070400/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "30 people with long-standing headache from overusing painkillers took nabilone, a THC-like medicine, for 8 weeks and the painkiller ibuprofen for 8 weeks, in random order. Both helped compared with before. Nabilone lowered pain and the daily use of painkillers more than ibuprofen did.",
+    "plain": "In a small trial, a THC-like medicine lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers. Nobody got placebo.",
+    "limitations": "Small and preliminary, and 26 people finished. There was no placebo, only ibuprofen, itself a painkiller. The authors ask for larger studies.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "kafil-2018-cochrane-crohns",
+    "title": "Cannabis for the treatment of Crohn's disease",
+    "authors": "Kafil TS, Nguyen TM, MacDonald JK, Chande N",
+    "year": 2018,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD012853.pub2",
+    "pmid": "30407616",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30407616/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This Cochrane review found 3 small trials with 93 people with active Crohn's disease and calls the effects uncertain. With cannabis cigarettes 5 of 11 people had hardly any symptoms after eight weeks, against 1 of 10 on placebo, which could be chance. With an oil of CBD it was 4 of 10 against 3 of 9. In a third trial, an oil with CBD and some THC lowered symptom scores.",
+    "plain": "Whether cannabis helps in Crohn's disease is uncertain. The trials were few, small and did not agree.",
+    "limitations": "Three small trials that were too different to pool. The certainty is very low for the cigarettes and the CBD oil, and low for the oil with THC. Nobody has tested whether cannabis keeps the disease quiet. Side effects were 4.09 times as likely with the cigarettes, and mild.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "gut",
+        "result": "mixed",
+        "about": "Crohn's disease",
+        "participants": 93,
+        "certainty": "very-low"
+      }
+    ]
+  },
+  {
+    "id": "kafil-2018-cochrane-colitis",
+    "title": "Cannabis for the treatment of ulcerative colitis",
+    "authors": "Kafil TS, Nguyen TM, MacDonald JK, Chande N",
+    "year": 2018,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD012954.pub2",
+    "pmid": "30406638",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30406638/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This Cochrane review found 2 trials with 92 people with active ulcerative colitis and calls the effects uncertain. After 10 weeks of CBD capsules with a little THC, 24% had hardly any symptoms, against 26% on placebo. Everyone on the capsules had side effects, against 77% on placebo. In the other trial, cannabis cigarettes lowered a symptom score, but inflammation in the blood did not differ.",
+    "plain": "CBD capsules did not calm ulcerative colitis more often than placebo. Smoked cannabis lowered a symptom score, but the evidence is uncertain.",
+    "limitations": "Two small trials. The result on remission is of low certainty. The trial of cigarettes was known only from a short summary, and people could probably tell what they smoked. Neither shows whether cannabis prevents new flares.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed",
+    "certainty": "low",
+    "outcomes": [
+      {
+        "topic": "gut",
+        "result": "mixed",
+        "about": "ulcerative colitis",
+        "participants": 92,
+        "certainty": "low"
+      }
+    ]
+  },
+  {
+    "id": "naftali-2021-crohns-oil",
+    "title": "Oral CBD-rich Cannabis Induces Clinical but Not Endoscopic Response in Patients with Crohn's Disease, a Randomised Controlled Trial",
+    "authors": "Naftali T, Bar-Lev Schleider L, Almog S, Meiri D, Konikoff FM",
+    "year": 2021,
+    "journal": "Journal of Crohn's and Colitis",
+    "doi": "10.1093/ecco-jcc/jjab069",
+    "pmid": "33858011",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33858011/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In 56 people with Crohn's disease, eight weeks of an oil with CBD and some THC lowered a symptom score from 282 to 166. With placebo it went from 264 to 237. Quality of life improved more as well. The bowel itself did not look better than with placebo, and signs of inflammation did not change.",
+    "plain": "An oil with CBD and THC eased symptoms of Crohn's disease more than placebo, but the inflammation in the bowel did not improve.",
+    "limitations": "One small trial, 26 people of whom were on placebo, for eight weeks. Feeling better without less inflammation may mean that the oil masks symptoms while the disease goes on. The authors say that such treatment belongs only in trials until more is known.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "null",
+        "about": "inflammation in the bowel",
+        "participants": 56
+      }
+    ]
+  },
+  {
+    "id": "van-orten-luiten-2022-cbd-gum-ibs",
+    "title": "Effects of Cannabidiol Chewing Gum on Perceived Pain and Well-Being of Irritable Bowel Syndrome Patients: A Placebo-Controlled Crossover Exploratory Intervention Study with Symptom-Driven Dosing",
+    "authors": "van Orten-Luiten AB, de Roos NM, Majait S, Witteman BJM, Witkamp RF",
+    "year": 2022,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2020.0087",
+    "pmid": "33998882",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33998882/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 32 women with irritable bowel syndrome used chewing gum with CBD and placebo gum, in random order, when they had pain. Pain scores did not differ between the two, and neither did the number of gums they used.",
+    "plain": "Chewing gum with CBD did not ease pain more than placebo gum in women with irritable bowel syndrome.",
+    "limitations": "Small, and only women. They chose when to chew and used less gum than expected, so they got little CBD. Results varied widely from person to person. It does not say anything about THC.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "glickman-2024-bowel-disease-outcomes",
+    "title": "The Impact of Cannabis Use on Clinical Outcomes in Inflammatory Bowel Disease: A Population-based Longitudinal Cohort Study",
+    "authors": "Glickman D, Dalessio S, Raup-Konsavage WM, Vrana KE, Coates MD",
+    "year": 2024,
+    "journal": "Inflammatory Bowel Diseases",
+    "doi": "10.1093/ibd/izad151",
+    "pmid": "37580878",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37580878/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US health records, people with inflammatory bowel disease who used cannabis were 2.143 times as likely as similar patients to visit an emergency department and 1.925 times as likely to be admitted to hospital. They were also more likely to get opioids (1.35 times) and steroids (1.095 times). Bowel surgery and death were not more common.",
+    "plain": "People with bowel disease who used cannabis went to hospital more often than similar patients. Whether cannabis is the cause is not clear.",
+    "limitations": "It looks back at records, so it shows a link, not a cause. People who feel worse may turn to cannabis. The authors say it is not clear what drives the risks. The abstract does not say how many people were compared.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "emergency visits, in bowel disease",
+        "unit": "times",
+        "value": 2.143,
+        "low": 2.034,
+        "high": 2.257
+      },
+      {
+        "of": "hospital stays, in bowel disease",
+        "unit": "times",
+        "value": 1.925,
+        "low": 1.783,
+        "high": 2.079
+      },
+      {
+        "of": "opioid use, in bowel disease",
+        "unit": "times",
+        "value": 1.35,
+        "low": 1.14,
+        "high": 1.6
+      }
+    ]
+  },
+  {
+    "id": "mbachi-2019-crohns-hospital",
+    "title": "Association Between Cannabis Use and Complications Related to Crohn's Disease: A Retrospective Cohort Study",
+    "authors": "Mbachi C, Attar B, Wang Y, Paintsil I, Mba B, Fugar S, Agrawal R, Simons-Linares RC, Jaiswal P, Trick W, Kotwal V",
+    "year": 2019,
+    "journal": "Digestive Diseases and Sciences",
+    "doi": "10.1007/s10620-019-05556-z",
+    "pmid": "30825109",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30825109/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "Among people in US hospitals with Crohn's disease, 615 cannabis users had fewer complications than similar patients who did not use it. 11.5% had a fistula or an abscess, against 15.9%, and 3.7% had the large bowel removed, against 7.5%.",
+    "plain": "In US hospital records, cannabis users with Crohn's disease had fewer complications than similar patients. That does not show that cannabis was the reason.",
+    "limitations": "It counts hospital stays from records, where cannabis use may not be written down. Users and non-users may differ in ways the records do not show. It shows a link, not a cause.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "linkOnly": true,
+    "ranges": [
+      {
+        "of": "a fistula or abscess, in Crohn's disease",
+        "unit": "times",
+        "value": 0.68,
+        "low": 0.49,
+        "high": 0.94
+      },
+      {
+        "of": "removal of the large bowel, in Crohn's disease",
+        "unit": "times",
+        "value": 0.48,
+        "low": 0.29,
+        "high": 0.8
+      }
+    ]
+  },
+  {
+    "id": "beal-1995-dronabinol-aids",
+    "title": "Dronabinol as a treatment for anorexia associated with weight loss in patients with AIDS",
+    "authors": "Beal JE, Olson R, Laubenstein L, Morales JO, Bellman P, Yangco B, Lefkowitz L, Plasse TF, Shepard KV",
+    "year": 1995,
+    "journal": "Journal of Pain and Symptom Management",
+    "doi": "10.1016/0885-3924(94)00117-4",
+    "pmid": "7730690",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7730690/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "139 people with AIDS who had lost weight and appetite took dronabinol, a THC medicine, or placebo. Among the 88 who could be assessed, appetite rose by 38% with dronabinol and by 8% with placebo. Weight did not clearly differ: 22% gained 2 kg or more, against 10.5% on placebo, which could be chance.",
+    "plain": "A THC medicine raised appetite more than placebo in people with AIDS who had lost weight. Whether it also added weight was not clear.",
+    "limitations": "From before modern HIV treatment. More than a third of the people could not be assessed. Feeling high, dizziness and unclear thinking were the main side effects, so some will have known what they took. The abstract does not say how many got placebo.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "lutge-2013-cochrane-hiv",
+    "title": "The medical use of cannabis for reducing morbidity and mortality in patients with HIV/AIDS",
+    "authors": "Lutge EE, Gray A, Siegfried N",
+    "year": 2013,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD005175.pub3",
+    "pmid": "23633327",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23633327/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. This Cochrane review of 7 trials in people with HIV or AIDS found too little evidence that cannabis or THC medicines lower illness or death. In one trial with 139 people, those on dronabinol gained 0.1 kg on average, while those on placebo lost 0.4 kg. The chance of gaining 2 kg or more did not clearly differ.",
+    "plain": "A review found no good evidence that cannabis or THC medicines keep people with HIV healthier. The trials were small and short.",
+    "limitations": "All trials were small and short, from 21 to 84 days. The key trial on weight is from before modern HIV treatment, and only 88 of its 139 people could be assessed. The search for trials ended in July 2012.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "appetite",
+        "result": "null",
+        "about": "weight in people with HIV",
+        "participants": 139
+      }
+    ]
+  },
+  {
+    "id": "strasser-2006-cancer-appetite",
+    "title": "Comparison of orally administered cannabis extract and delta-9-tetrahydrocannabinol in treating patients with cancer-related anorexia-cachexia syndrome: a multicenter, phase III, randomized, double-blind, placebo-controlled clinical trial from the Cannabis-In-Cachexia-Study-Group",
+    "authors": "Cannabis-In-Cachexia-Study-Group, Strasser F, Luftner D, Possinger K, Ernst G, Ruhstaller T, Meissner W, Ko YD, Schnelle M, Reif M, Cerny T",
+    "year": 2006,
+    "journal": "Journal of Clinical Oncology",
+    "doi": "10.1200/JCO.2005.05.1847",
+    "pmid": "16849753",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16849753/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 243 people with advanced cancer who had lost weight took cannabis extract, THC or placebo for six weeks. Appetite rose in 73% with the extract, 58% with THC and 69% with placebo. Neither appetite nor quality of life differed between the groups.",
+    "plain": "Neither cannabis extract nor THC raised appetite more than placebo in people with advanced cancer. Appetite improved in most people in every group but did not differ.",
+    "limitations": "Stopped early, because the groups differed too little. Only 164 people finished. 48 of the 243 were on placebo. It tested one fixed amount of each, so it cannot speak for others. Neither beat placebo, so it cannot show whether a plant extract adds something to a dose that works.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "entourage"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "spanagel-2021-appetite-sleep-review",
+    "title": "Approved cannabinoids for medical purposes - Comparative systematic review and meta-analysis for sleep and appetite",
+    "authors": "Spanagel R, Bilbao A",
+    "year": 2021,
+    "journal": "Neuropharmacology",
+    "doi": "10.1016/j.neuropharm.2021.108680",
+    "pmid": "34181977",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34181977/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. In trials of approved cannabinoid medicines, less appetite was a more common side effect with CBD than with a comparison treatment (2.46 times the odds, range 1.74 to 4.01). THC medicines, nabilone and dronabinol, did not change appetite. The appetite part covers 15 trials with 1,974 people.",
+    "plain": "Less appetite was a side effect of CBD medicine in pooled trials. THC medicines did not change appetite.",
+    "limitations": "It counted less appetite as an unwanted effect and did not test whether these medicines help people who eat too little. The abstract does not say how many people took CBD, or which illnesses they had.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "certainty": "moderate",
+    "outcomes": [
+      {
+        "topic": "appetite",
+        "result": "safety",
+        "about": "less appetite with CBD",
+        "participants": null,
+        "certainty": "moderate"
+      }
+    ]
+  },
+  {
+    "id": "alshaarawy-2019-body-weight",
+    "title": "Are cannabis users less likely to gain weight? Results from a national 3-year prospective study",
+    "authors": "Alshaarawy O, Anthony JC",
+    "year": 2019,
+    "journal": "International Journal of Epidemiology",
+    "doi": "10.1093/ije/dyz044",
+    "pmid": "30879064",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30879064/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "About 33,000 US adults were asked twice, three years apart, about cannabis and body weight. Weight for height rose in every group, but less in people who used cannabis than in those who never had. In those who used it both times the rise was smallest. They were only 2% of the people asked.",
+    "plain": "US adults who used cannabis gained slightly less weight over three years than those who never had. That does not show that cannabis was the reason.",
+    "limitations": "People reported their own weight and use. Users may differ in age, tobacco, food or health, and no study like this can fully remove that. It shows a link, not that cannabis keeps weight down.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect",
+    "linkOnly": true
+  },
+  {
+    "id": "jadoon-2016-type-2-diabetes",
+    "title": "Efficacy and Safety of Cannabidiol and Tetrahydrocannabivarin on Glycemic and Lipid Parameters in Patients With Type 2 Diabetes: A Randomized, Double-Blind, Placebo-Controlled, Parallel Group Pilot Study",
+    "authors": "Jadoon KA, Ratcliffe SH, Barrett DA, Thomas EL, Stott C, Bell JD, O'Sullivan SE, Tan GD",
+    "year": 2016,
+    "journal": "Diabetes Care",
+    "doi": "10.2337/dc16-0650",
+    "pmid": "27573936",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27573936/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 62 people with type 2 diabetes took CBD, the cannabinoid THCV, one of two mixtures of both, or placebo for 13 weeks. The main measure, a type of cholesterol called HDL, did not change. CBD did no better than placebo. Blood sugar before breakfast fell by 1.2 mmol/L more with THCV than with placebo.",
+    "plain": "CBD did no better than placebo in type 2 diabetes. A rare cannabinoid, THCV, lowered blood sugar in one small trial that needs repeating.",
+    "limitations": "A pilot with five small groups. The drop in blood sugar was one of many extra measures, so it may be chance, and it was not seen when THCV was mixed with CBD. It did not test THC or smoked cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "ghasemiesfe-2018-cannabis-lungs",
+    "title": "Marijuana Use, Respiratory Symptoms, and Pulmonary Function: A Systematic Review and Meta-analysis",
+    "authors": "Ghasemiesfe M, Ravi D, Vali M, Korenstein D, Arjomandi M, Frank J, Austin PC, Keyhani S",
+    "year": 2018,
+    "journal": "Annals of Internal Medicine",
+    "doi": "10.7326/M18-0522",
+    "pmid": "29971337",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29971337/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 22 studies. In 2 studies that followed people over time, cannabis use went with about twice the risk of cough (2.04, range 1.02 to 4.06) and nearly four times the risk of bringing up phlegm (3.84, range 1.62 to 9.07). Wheezing was more common too. For lung function and lasting narrowing of the airways, the data were not sufficient.",
+    "plain": "People who smoked cannabis had more cough, phlegm and wheezing. Whether it lastingly narrows the airways could not be told from these studies.",
+    "limitations": "The authors call the evidence low-strength. Few studies had a low risk of bias, the people were mostly young and had not used much cannabis, and use was recorded in different ways. The studies show links, not causes.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "certainty": "low",
+    "outcomes": [
+      {
+        "topic": "lungs",
+        "result": "safety",
+        "about": "cough and phlegm",
+        "participants": null,
+        "studies": 2,
+        "certainty": "low"
+      }
+    ]
+  },
+  {
+    "id": "pletcher-2012-lung-function",
+    "title": "Association between marijuana exposure and pulmonary function over 20 years",
+    "authors": "Pletcher MJ, Vittinghoff E, Kalhan R, Richman J, Safford M, Sidney S, Lin F, Kertesz S",
+    "year": 2012,
+    "journal": "JAMA",
+    "doi": "10.1001/jama.2011.1961",
+    "pmid": "22235088",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22235088/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "This study measured the lung function of 5,115 US adults again and again over 20 years. Tobacco went with steadily worse lung function. Cannabis did not at low use: the air blown out in one second was even slightly higher. Above 20 times a month it went down again, by 3.2 mL for each extra time. With very heavy use it was about the same as in people who did not smoke cannabis.",
+    "plain": "Smoking cannabis now and then did not go with worse lung function over 20 years. With heavy use the picture was less clear.",
+    "limitations": "Observational. Most people smoked little cannabis, 2 to 3 times a month in the middle of the group, so the figures for heavy use rest on few people. The abstract does not report cough, phlegm or lung disease.",
+    "interests": "Paid for by US government institutes. The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "hancox-2022-lung-function",
+    "title": "Differential Effects of Cannabis and Tobacco on Lung Function in Mid-Adult Life",
+    "authors": "Hancox RJ, Gray AR, Zhang X, Poulton R, Moffitt TE, Caspi A, Sears MR",
+    "year": 2022,
+    "journal": "American Journal of Respiratory and Critical Care Medicine",
+    "doi": "10.1164/rccm.202109-2058OC",
+    "pmid": "35073503",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35073503/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. A group of 1,037 people was asked about cannabis and tobacco from age 18 to 45, and the lungs of 881 were measured at 45. With tobacco allowed for, more cannabis over the years went with overfilled lungs, more resistance in the large airways and poorer transfer of gas into the blood. The pattern was not the one seen with tobacco.",
+    "plain": "People who had smoked more cannabis by age 45 had overfilled lungs and passed less gas into the blood. Tobacco leaves a different mark.",
+    "limitations": "Observational, and use was reported by the people themselves. Most of the lung tests used here were done only once, at age 45. The abstract does not give the size of the differences, or say whether anyone felt ill. People who quit showed no change in simple lung tests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "rustagi-2026-asthma-copd",
+    "title": "Inhaled Cannabis, Asthma, and Chronic Obstructive Pulmonary Disease: A Population-Based Cross-Sectional Study of n = 379,049",
+    "authors": "Rustagi AS, Jeffers AM, Graham FJ, Cohen BE, Slatore CG, Byers AL, Glantz SA, Keyhani S",
+    "year": 2026,
+    "journal": "Journal of General Internal Medicine",
+    "doi": "10.1007/s11606-025-09833-8",
+    "pmid": "40906010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40906010/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US surveys of 379,049 adults, 23,035 had inhaled cannabis in the past month. Daily use went with higher odds of asthma (1.44, range 1.26 to 1.63) and of the lung disease COPD (1.27, range 1.10 to 1.46). Among people who had never smoked tobacco the link with asthma held (1.51, range 1.18 to 1.93). For COPD it was not clear (1.54, range 0.92 to 2.57).",
+    "plain": "Adults who inhaled cannabis daily reported asthma and the lung disease COPD more often. Among those who never smoked tobacco, only the link with asthma was clear.",
+    "limitations": "A survey at one moment: it cannot show which came first, the cannabis or the illness. The diagnoses were reported by the people themselves, not checked in medical records. The abstract does not tell smoke and vapour apart.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "COPD, never smoked tobacco",
+        "unit": "times",
+        "value": 1.54,
+        "low": 0.92,
+        "high": 2.57
+      },
+      {
+        "of": "asthma, never smoked tobacco",
+        "unit": "times",
+        "value": 1.51,
+        "low": 1.18,
+        "high": 1.93
+      },
+      {
+        "of": "asthma",
+        "unit": "times",
+        "value": 1.44,
+        "low": 1.26,
+        "high": 1.63
+      },
+      {
+        "of": "COPD",
+        "unit": "times",
+        "value": 1.27,
+        "low": 1.1,
+        "high": 1.46
+      }
+    ]
+  },
+  {
+    "id": "stefani-2020-collapsed-lung",
+    "title": "Secondary spontaneous pneumothorax and bullous lung disease in cannabis and tobacco smokers: A case-control study",
+    "authors": "Stefani A, Aramini B, Baraldi C, Pellesi L, Della Casa G, Morandi U, Guerzoni S",
+    "year": 2020,
+    "journal": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0230419",
+    "pmid": "32226050",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32226050/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study looked back at 112 people who had an operation for a collapsed lung: 39 smoked cannabis, 23 smoked only tobacco and 50 did not smoke. Those who smoked cannabis had more severe lasting lung symptoms and more large air blisters in the lung than both other groups. After the operation their lung collapsed again more often than in people who did not smoke.",
+    "plain": "Among people operated on for a collapsed lung, those who smoked cannabis had more damaged lungs. It does not show how often cannabis leads to one.",
+    "limitations": "Everyone here already had a collapsed lung, so it cannot tell how much cannabis raises the risk of one. Few people, and one look back. Many smoked tobacco as well, so the two cannot be fully separated.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "blount-2020-evali-vitamin-e",
+    "title": "Vitamin E Acetate in Bronchoalveolar-Lavage Fluid Associated with EVALI",
+    "authors": "Blount BC, Karwowski MP, Shields PG, Morel-Espinosa M, Valentin-Blasini L, Gardner M, Braselton M, Brosius CR, Caron KT, Chambers D, Corstvet J, Cowan E, et al.",
+    "year": 2020,
+    "journal": "The New England Journal of Medicine",
+    "doi": "10.1056/NEJMoa1916433",
+    "pmid": "31860793",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31860793/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the 2019 outbreak of lung injury from vaping in the US, researchers tested fluid from the lungs of 51 patients. Vitamin E acetate, an oil, was in 48 of them (94%) and in none of 99 healthy people. Of 50 patients with data, 47 had traces of THC or said that they had vaped it, and 30 of 47 had traces of nicotine. Limonene turned up in 1 patient.",
+    "plain": "Nearly all patients in the 2019 vaping outbreak had vitamin E acetate, an oil, in their lungs. Healthy people had none. Most had vaped THC.",
+    "limitations": "The patients were those whose samples were at hand, not a random pick. The study shows that the oil was there, not that it caused the injury: it could be a marker of something else. It does not tell how often vaping THC leads to such an injury, or where the products came from.",
+    "interests": "Funded by the US National Cancer Institute and others.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "abrams-2007-vapour-smoke",
+    "title": "Vaporization as a smokeless cannabis delivery system: a pilot study",
+    "authors": "Abrams DI, Vizoso HP, Shade SB, Jay C, Kelly ME, Benowitz NL",
+    "year": 2007,
+    "journal": "Clinical Pharmacology & Therapeutics",
+    "doi": "10.1038/sj.clpt.6100200",
+    "pmid": "17429350",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17429350/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a pilot study, 18 healthy adults inhaled cannabis as smoke or as vapour from a heating device, on 6 days at three strengths. THC in the blood was about the same with both. Carbon monoxide in the breath was lower after vapour. No side effects were recorded.",
+    "plain": "Vapour gave about as much THC in the blood as smoke, and less carbon monoxide in the breath. Whether it spares the lungs was not tested.",
+    "limitations": "Very small and short: one day for each kind. It did not test coughing, lung function or illness, so it cannot say whether vapour is kinder to the lungs over time. The cannabis held at most 6.8% THC. It tested dried cannabis in one device, not vape cartridges with oil.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "aran-2021-autism",
+    "title": "Cannabinoid treatment for autism: a proof-of-concept randomized trial",
+    "authors": "Aran A, Harel M, Cassuto H, Polyansky L, Schnapp A, Wattad N, Shmueli D, Golan D, Castellanos FX",
+    "year": 2021,
+    "journal": "Molecular Autism",
+    "doi": "10.1186/s13229-021-00420-2",
+    "pmid": "33536055",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33536055/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial of 150 children and young people aged 5 to 21 with autism, CBD with a little THC was tested against placebo for 12 weeks. On one of two main measures, a list filled in by parents, there was no difference. On the other, a doctor's rating of behaviour, 49% improved with the whole plant extract and 21% of 47 with placebo. Purified CBD and THC gave 38%, not clearly more than placebo. Extract and pure compounds did not differ significantly from each other. Sleepiness (28% against 8%) and less appetite (25% against 15%) were more common with the extract.",
+    "plain": "Children with autism who got a CBD extract behaved better by a doctor's rating, but not by the list their parents filled in. More of them were sleepy.",
+    "limitations": "The two main measures disagree, and the authors call the evidence mixed and insufficient. The same doctor rated every participant. The trial was not built to compare the extract with the pure compounds. The second half of the trial could not be used, because the order of the treatments changed the results. Ages and abilities varied widely, and the children kept their other medicines. Liver values were not tested.",
+    "interests": "Paid for in part by BOL Pharma, which makes the extract. Two authors declare fees and stock options from that company.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "entourage"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "silva-junior-2024-autism",
+    "title": "Evaluation of the efficacy and safety of cannabidiol-rich cannabis extract in children with autism spectrum disorder: randomized, double-blind, and placebo-controlled clinical trial",
+    "authors": "Silva EAD, Medeiros WMB, Santos JPMD, Sousa JMM, Costa FBD, Pontes KM, Borges TC, Espínola C, Andrade E Silva AH, Nunes ELG, Alves NT, Rosa MDD, et al.",
+    "year": 2024,
+    "journal": "Trends in Psychiatry and Psychotherapy",
+    "doi": "10.47626/2237-6089-2021-0396",
+    "pmid": "35617670",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35617670/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial in Brazil, 60 children with autism aged 5 to 11 got a CBD-rich cannabis extract (31) or placebo (29) for 12 weeks. In an interview with the parents, social contact, anxiety and restlessness improved more with the extract. On the two standard autism scales in the results, the total scores did not differ. Three children on the extract (9.7%) had side effects, such as dizziness, sleeplessness or colic.",
+    "plain": "Parents saw calmer, more social children with a CBD extract than with placebo. Standard autism scales showed no difference.",
+    "limitations": "The improvements come from an interview that the authors wrote themselves, and the abstract leaves out that the standard scales showed no difference. Small and short, and the pandemic changed the children's routine halfway. Blood tests were not repeated at the end, so effects on the liver are unknown. Children with hard-to-treat epilepsy were left out.",
+    "interests": "The association that supplies the extract, ABRACE, gave it for free. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "trauner-2026-autism-boys",
+    "title": "Cannabidiol (CBD) Treatment for Severe Problem Behaviors in Autistic Boys: A Randomized Clinical Trial",
+    "authors": "Trauner D, Umlauf A, Grelotti DJ, Fitzgerald R, Hannawi A, Marcotte TD, Knight C, Smith L, Paez G, Crowhurst J, Brown A, Suhandynata RT, et al.",
+    "year": 2026,
+    "journal": "Journal of Autism and Developmental Disorders",
+    "doi": "10.1007/s10803-025-06884-y",
+    "pmid": "40410546",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40410546/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In a trial of 39 boys aged 7 to 14 with autism and severe behaviour problems, each was to get purified CBD for 8 weeks and placebo for 8 weeks. None of the three main measures was better with CBD than with placebo, and behaviour scores improved with both. Doctors who did not know the treatment saw improvement with CBD in 68% of those who finished. Side effects were about as many: 59 reports with CBD, 49 with placebo.",
+    "plain": "Purified CBD did not beat placebo on the main measures in boys with autism and severe behaviour problems. Both groups improved.",
+    "limitations": "Only 30 boys finished, which is few for finding a modest difference. No girls, no mild autism and one dose only. Diarrhoea and raised liver values were more common with CBD and may have shown who got it. The trial ran during the pandemic, with masks and closed schools.",
+    "interests": "GW Pharmaceuticals gave the CBD and the placebo, but had no say in the research. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "parrella-2026-autism-cbd",
+    "title": "Effects of Cannabidiol on Social Relating, Anxiety, and Parental Stress in Autistic Children: A Randomized Controlled Crossover Trial",
+    "authors": "Parrella NF, Hill AT, Enticott PG, Botha T, Catchlove S, Downey L, Ford TC",
+    "year": 2026,
+    "journal": "Autism Research",
+    "doi": "10.1002/aur.70159",
+    "pmid": "41452412",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41452412/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In a trial, 29 children with autism aged 5 to 12 took CBD oil with terpenes and placebo oil, 12 weeks each. The main measure, a score for social behaviour, did not differ clearly. Some of the other measures were better with CBD: social contact, anxiety and the stress of the parents. Skills of daily life were not. Two children had stomach trouble on CBD.",
+    "plain": "CBD oil with terpenes did not clearly improve social behaviour, the main measure, in 29 children with autism. Anxiety scores were lower.",
+    "limitations": "A small pilot. When the main measure fails, gains on some of many others may be chance. The abstract does not say which terpenes were in the oil, and the trial cannot tell whether they did anything. It gives the number of children who finished, not how many started.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "autism",
+        "result": "null",
+        "about": "social behaviour, the main measure",
+        "participants": 29
+      }
+    ],
+    "unreadErratum": {
+      "pmid": "42861636",
+      "title": "Correction to \"Effects of Cannabidiol on Social Relating, Anxiety, and Parental Stress in Autistic Children: A Randomized Controlled Crossover Trial\""
+    }
+  },
+  {
+    "id": "keating-2026-autism",
+    "title": "NTI164, a novel medicinal cannabis extract, improves core symptoms of autism spectrum disorder: Results from a double-blind, randomised, controlled trial (The Harmony study)",
+    "authors": "Keating BA, Ogru Y, Isikgel E, Sharma K, El-Sukkari D, Fahey MC",
+    "year": 2026,
+    "journal": "Neurotherapeutics",
+    "doi": "10.1016/j.neurot.2026.e01033",
+    "pmid": "42561512",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561512/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial of 61 children with moderate to severe autism, 54 finished 8 weeks on a cannabis extract with almost no THC (26) or on placebo (28). On a 7-point scale of severity rated by doctors, the extract did better by 1.65 points (range 1.01 to 2.29). Daily skills and anxiety improved more as well. The total score for social behaviour just missed a clear difference, and sleep hardly changed. All side effects were mild.",
+    "plain": "Children with autism were rated as less severely affected on a cannabis extract than on placebo. The trial was small and paid for by the companies behind it.",
+    "limitations": "One hospital, 8 weeks and few children. The results count only those who finished, not the 7 who stopped. The study did not check whether parents had guessed the treatment. The extract holds mainly CBDA, the raw form of CBD, so the result says nothing certain about other products.",
+    "interests": "Paid for by the companies behind the extract, Fenix Innovation Group and Neurotech International. Four of the authors declare ties to them.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "autism",
+        "result": "effect",
+        "about": "severity rated by doctors",
+        "participants": 54
+      }
+    ]
+  },
+  {
+    "id": "riera-2025-autism-review",
+    "title": "Therapeutic Use of Cannabis Derivatives and Their Analogs for Autism Spectrum Disorder: A Systematic Review",
+    "authors": "Riera R, de Toledo IP, Farinasso CM, Pacheco RL, Silva RB, Colpani V, Martimbianco ALC, Cruz CM, Parreira PDCS, Latorraca COC",
+    "year": 2025,
+    "journal": "The Journal of Clinical Pharmacology",
+    "doi": "10.1002/jcph.70068",
+    "pmid": "40605143",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40605143/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review looked for randomized trials of cannabis medicines for autism. It found 11, of which 4 had results, all in children and teenagers. One trial pointed to better overall symptoms with a whole plant extract. For everything else the results were uncertain, and none of the trials measured quality of life.",
+    "plain": "Of 11 trials of cannabis medicines for autism, 4 had results. They are too few and too uncertain to say whether the medicines help.",
+    "limitations": "Each comparison rests on very few trials of different products, so they could not be added up. The authors rate the certainty as low or very low and say that it is difficult to draw conclusions.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "autism",
+        "result": "mixed",
+        "about": "symptoms of autism",
+        "participants": null,
+        "studies": 4,
+        "certainty": "very-low"
+      }
+    ]
+  },
+  {
+    "id": "tadesse-2024-pregnancy-autism",
+    "title": "Prenatal cannabis use and the risk of attention deficit hyperactivity disorder and autism spectrum disorder in offspring: A systematic review and meta-analysis",
+    "authors": "Tadesse AW, Dachew BA, Ayano G, Betts K, Alati R",
+    "year": 2024,
+    "journal": "Journal of Psychiatric Research",
+    "doi": "10.1016/j.jpsychires.2024.01.045",
+    "pmid": "38281464",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38281464/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. Pooling 4 studies, children whose mothers used cannabis in pregnancy had a slightly higher risk of autism (1.30, range 1.03 to 1.64). A diagnosis of attention deficit hyperactivity disorder was a little more common too (1.13, range 1.01 to 1.26). The review covers 14 studies in all.",
+    "plain": "Children whose mothers used cannabis in pregnancy had autism slightly more often. Four studies show a link, not a cause.",
+    "limitations": "The studies show a link, not a cause. Only 4 looked at autism, and the range comes close to no difference. Family traits, tobacco and living conditions may explain part of it. The abstract does not say how the studies allowed for them.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "autism",
+        "result": "safety",
+        "about": "cannabis in pregnancy",
+        "participants": null,
+        "studies": 4
+      },
+      {
+        "topic": "pregnancy",
+        "result": "safety",
+        "about": "autism in the child",
+        "participants": null,
+        "studies": 4
+      }
+    ]
+  },
+  {
+    "id": "jetly-2015-nabilone-nightmares",
+    "title": "The efficacy of nabilone, a synthetic cannabinoid, in the treatment of PTSD-associated nightmares: A preliminary randomized, double-blind, placebo-controlled cross-over design study",
+    "authors": "Jetly R, Heber A, Fraser G, Boisvert D",
+    "year": 2015,
+    "journal": "Psychoneuroendocrinology",
+    "doi": "10.1016/j.psyneuen.2014.11.002",
+    "pmid": "25467221",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25467221/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial of 10 Canadian soldiers with PTSD whose nightmares had not gone away with usual treatment, nabilone, a man-made relative of THC, was compared with placebo for 7 weeks each. The nightmare score fell by 3.6 points with nabilone and by 1.0 with placebo. Half of them (5 of 10) were much improved on nabilone, against 1 of 9 on placebo. Side effects were about as common with both.",
+    "plain": "Nabilone, a man-made relative of THC, eased nightmares more than placebo in 10 soldiers with PTSD. The trial is very small.",
+    "limitations": "Only 10 people, all of them men in the military. The authors call it preliminary and say that it must be repeated in a larger group. Nabilone is a prescription medicine, so this says little about cannabis flower.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "ptsd",
+        "result": "effect",
+        "about": "nightmares",
+        "participants": 10
+      }
+    ]
+  },
+  {
+    "id": "aviram-2026-ptsd-review",
+    "title": "Efficacy, effectiveness and safety of medical cannabis in PTSD: a scoping review",
+    "authors": "Aviram J, Belobrov R, Grinapol S, Fruchter E",
+    "year": 2026,
+    "journal": "Journal of Cannabis Research",
+    "doi": "10.1186/s42238-026-00451-7",
+    "pmid": "42210342",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42210342/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review gathered 26 studies with 3,598 people with PTSD who were given cannabis medicines or used cannabis. Of 7 published randomized trials, only one clearly beat placebo: nabilone, for nightmares. The others found no clear difference in symptoms. Studies without a control group often reported better sleep, fewer nightmares and a better quality of life.",
+    "plain": "Of 7 trials of cannabis medicines for PTSD, only one beat placebo: nabilone, for nightmares. Good news comes mainly from studies without a control group.",
+    "limitations": "A scoping review: it maps the studies and does not add up their results. The good news comes mostly from studies with a high risk of bias, without control groups, in which people rated themselves. The authors say that the trials do not suffice to support medical use.",
+    "interests": "One author is affiliated with Syqe Medical, which develops devices for medical cannabis, and another used to work there.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "ptsd",
+        "result": "mixed",
+        "about": "symptoms of PTSD",
+        "participants": null,
+        "studies": 7
+      }
+    ]
+  },
+  {
+    "id": "wilkinson-2015-ptsd-veterans",
+    "title": "Marijuana use is associated with worse outcomes in symptom severity and violent behavior in patients with posttraumatic stress disorder",
+    "authors": "Wilkinson ST, Stefanovics E, Rosenheck RA",
+    "year": 2015,
+    "journal": "The Journal of Clinical Psychiatry",
+    "doi": "10.4088/JCP.14m09475",
+    "pmid": "26455669",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26455669/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study followed 2,276 US veterans from admission to a PTSD programme until 4 months after they left. Those who started cannabis after treatment had worse symptoms than those who never used it, by 0.34 standard deviations, and the most violent behaviour. Those who never used it and those who stopped had the fewest symptoms.",
+    "plain": "Veterans who started using cannabis after PTSD treatment had worse symptoms than those who never did or who stopped. It may not be the cause.",
+    "limitations": "Observational: people with worse symptoms may turn to cannabis, rather than cannabis making them worse. The data are from 1992 to 2011, before today's strong products. 4 months is short.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "ptsd",
+        "result": "safety",
+        "about": "symptoms after treatment",
+        "participants": 2276
+      }
+    ]
+  },
+  {
+    "id": "metrik-2022-ptsd-veterans",
+    "title": "Cannabis use and posttraumatic stress disorder: prospective evidence from a longitudinal study of veterans",
+    "authors": "Metrik J, Stevens AK, Gunn RL, Borsari B, Jackson KM",
+    "year": 2022,
+    "journal": "Psychological Medicine",
+    "doi": "10.1017/S003329172000197X",
+    "pmid": "32546286",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32546286/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study followed 361 US veterans for 12 months. Those who used more cannabis at the start had more intrusive memories of trauma 6 months later. The reverse link, from memories to later use, was about half as strong. PTSD at the start went with cannabis use disorder a year later, but cannabis use disorder did not clearly go with later PTSD.",
+    "plain": "Veterans who used more cannabis had more intrusive memories of trauma 6 months later. It did not clearly go with a later diagnosis of PTSD.",
+    "limitations": "Observational, so it cannot prove a cause. It measured intrusive memories over time, not all symptoms of PTSD. Everyone had been deployed to war, so it may not hold for other people with trauma.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "ptsd",
+        "result": "safety",
+        "about": "intrusive memories",
+        "participants": 361
+      }
+    ]
+  },
+  {
+    "id": "bogenschutz-2026-cbd-alcohol-ptsd",
+    "title": "Effects of cannabidiol in alcohol use disorder patients with and without co-occurring post-traumatic stress disorder: Tolerability but no evidence for efficacy in two randomized proof-of-concept trials",
+    "authors": "Bogenschutz MP, Blessing E, Dgheim D, Cho D, Zhang J, Laska EM, Marmar CR",
+    "year": 2026,
+    "journal": "Alcohol: Clinical and Experimental Research",
+    "doi": "10.1111/acer.70212",
+    "pmid": "41312717",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41312717/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. Two small trials gave CBD or placebo to people with alcohol use disorder: 27 people in one, and 30 who also had PTSD or some of its symptoms in the other. In the second trial, 6 weeks of CBD did not ease PTSD symptoms more than placebo. Neither trial found less drinking, craving or anxiety than with placebo. Of 31 people on CBD, 7 (22.6%) had side effects that limited the dose.",
+    "plain": "CBD did not ease PTSD symptoms or drinking more than placebo in two small trials of people with alcohol problems.",
+    "limitations": "Both trials were built to test tolerance and had few people, so a modest effect could be missed. Drinking fell a lot in every group, which leaves little room to see a difference. The dose may have been too low. The people were still drinking, so it may not hold for PTSD alone.",
+    "interests": "A cannabis company, Tilray, supplied the medicine. Two authors have had funding from it.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "ptsd",
+        "result": "null",
+        "about": "symptoms of PTSD",
+        "participants": 30
+      }
+    ]
+  },
+  {
+    "id": "myran-2023-edibles-children",
+    "title": "Pediatric Hospitalizations for Unintentional Cannabis Poisonings and All-Cause Poisonings Associated With Edible Cannabis Product Legalization and Sales in Canada",
+    "authors": "Myran DT, Tanuseputro P, Auger N, Konikoff L, Talarico R, Finkelstein Y",
+    "year": 2023,
+    "journal": "JAMA Health Forum",
+    "doi": "10.1001/jamahealthforum.2022.5041",
+    "pmid": "36637814",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36637814/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In four Canadian provinces with 3.4 million children aged 0 to 9, 581 children were admitted to hospital for cannabis poisoning from 2015 to 2021. Where edibles went on sale in 2020, the share of hospital stays for poisoning that were due to cannabis more than doubled (2.16 times, range 1.68 to 2.80), to about one in three. In the province that did not allow them, it did not clearly rise (1.18 times, range 0.71 to 1.97).",
+    "plain": "After cannabis edibles went on sale in Canada, the share of child poisonings in hospital due to cannabis doubled. Where they were not sold, it did not clearly rise.",
+    "limitations": "It compares places and periods, so other differences may play a part, such as the pandemic, which began at about the same time. Only one province served for comparison. It counts children ill enough for hospital, not all who swallowed cannabis, and the abstract does not say where the products came from.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "tweet-2023-edibles-children",
+    "title": "Pediatric Edible Cannabis Exposures and Acute Toxicity: 2017-2021",
+    "authors": "Tweet MS, Nemanich A, Wahl M",
+    "year": 2023,
+    "journal": "Pediatrics",
+    "doi": "10.1542/peds.2022-057761",
+    "pmid": "36594224",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36594224/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. US poison centers were called about 7,043 children under 6 who had swallowed cannabis edibles from 2017 to 2021. There were 207 cases in 2017 and 3,054 in 2021. Nearly all (97.7%) happened in a home. Of those followed to the end, 70% were drowsy or less alert than normal. 22.7% of all were admitted to hospital.",
+    "plain": "US calls about small children who swallowed cannabis edibles rose from 207 in 2017 to 3,054 in 2021. More than one in five were admitted to hospital.",
+    "limitations": "It counts calls to poison centers, not all children who swallowed edibles, and people may have become quicker to call. Calls do not show how much THC a child had taken. The last two years fell in the pandemic, when children were at home more.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "richards-2017-children-ingestion",
+    "title": "Unintentional Cannabis Ingestion in Children: A Systematic Review",
+    "authors": "Richards JR, Smith NE, Moulin AK",
+    "year": 2017,
+    "journal": "The Journal of Pediatrics",
+    "doi": "10.1016/j.jpeds.2017.07.005",
+    "pmid": "28888560",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28888560/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review gathered 44 reports on 3,582 children up to 12 years old who took in cannabis by accident. In the 114 children described one by one, who were 25.2 months old on average, unusual sleepiness was the most common sign (71%), then unsteady movement (14%). 18% needed intensive care and 7 of them (6%) a breathing tube.",
+    "plain": "Small children who swallowed cannabis by accident mostly became very sleepy. In published case reports, 18% needed intensive care.",
+    "limitations": "The details come from single case reports, which tend to describe the worst cases, so these shares do not hold for all children. The review found no high-quality studies. It is from 2017, before most of today's edibles came on the market.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "children-at-home",
+        "result": "safety",
+        "about": "signs after swallowing cannabis",
+        "participants": 114
+      }
+    ]
+  },
+  {
+    "id": "cohen-2023-severe-children",
+    "title": "Severe outcomes following pediatric cannabis intoxication: a prospective cohort study of an international toxicology surveillance registry",
+    "authors": "Cohen N, Mathew M, Brent J, Wax P, Davis AL, Obilom C, Burns MM, Canning J, Baumgartner K, Koons AL, Wiegand TJ, Judge B, et al.",
+    "year": 2023,
+    "journal": "Clinical Toxicology",
+    "doi": "10.1080/15563650.2023.2238121",
+    "pmid": "37603042",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37603042/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study followed 138 people under 18 who came to an emergency department with cannabis poisoning from 2017 to 2020, half of them 14 or older. 52 (38%) needed intensive care, and one of them died. Edibles went with higher odds of a severe course (5.5, range 1.9 to 15.9). All children of 10 and younger had eaten edibles.",
+    "plain": "Among young people in hospital with cannabis poisoning, edibles went with a more severe course. All children of 10 and younger had eaten edibles.",
+    "limitations": "The hospitals belong to a network of poisoning experts, which probably sees more severe cases than others, so 38% may be too high for children in general. The abstract does not say how old the one who died was, or what else they had taken. In older children, severe cases mostly involved other drugs as well.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "children-at-home",
+        "result": "safety",
+        "about": "severe poisoning, all under 18",
+        "participants": 138
+      }
+    ]
+  },
+  {
+    "id": "schmidt-2025-california-children",
+    "title": "Characteristics and Trends in Child Cannabis Exposures During Legalization in California",
+    "authors": "Schmidt LA, Jacobs LM, Matthay EC, Roake J, Lewis J, Ho R, Apollonio DE",
+    "year": 2025,
+    "journal": "American Journal of Preventive Medicine",
+    "doi": "10.1016/j.amepre.2025.107963",
+    "pmid": "40602693",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40602693/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study read 1,695 reports to the poison centers of California about children and teenagers harmed by cannabis from 2010 to 2020. After legalization the monthly rate went up, most of all in children under 5. Nearly all cases happened at home (94.0%), and most involved edibles (83.5%). Many of the edibles named in the files looked like popular sweets and snacks. 14% needed critical care.",
+    "plain": "Reports of children harmed by cannabis rose in California after legalization. Most ate edibles at home, often packed like well-known sweets.",
+    "limitations": "Only moderate and severe cases that someone reported are counted. It covers one state, which had allowed medical cannabis long before. It compares before and after, so other changes may play a part. It did not test whether plainer packaging prevents poisoning.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "labels"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "children-at-home",
+        "result": "safety",
+        "about": "poisoning from age 0 to 17",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "spiga-2025-cochrane-medicines-dependence",
+    "title": "Pharmacotherapies for cannabis use disorder",
+    "authors": "Spiga F, Parkhouse T, Tang VM, Savović J, Le Foll B, Nielsen S",
+    "year": 2025,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD008940.pub4",
+    "pmid": "41025421",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41025421/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. This review covers 37 trials of medicines for cannabis use disorder, with 3,201 people. With medicines that contain THC, people were no more likely to have quit at the end than with placebo (1.04 times, range 0.71 to 1.52; 4 trials, 290 people). CBD may not help either (2.23 times, range 0.54 to 9.32), but that is one trial with 68 people.",
+    "plain": "No medicine tested so far has been shown to help people quit cannabis. Those with THC did not beat placebo, and CBD was hardly tested.",
+    "limitations": "The trials tested many different medicines and measured different things, so little could be added up. It counts whether people had quit, and says less on whether they used less. Certainty is moderate for THC medicines and low for CBD. The authors call all of these medicines experimental.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "certainty": "moderate",
+    "outcomes": [
+      {
+        "topic": "dependence",
+        "result": "null",
+        "about": "quitting with THC medicines",
+        "participants": 290,
+        "studies": 4,
+        "certainty": "moderate"
+      }
+    ]
+  },
+  {
+    "id": "lintzeris-2019-nabiximols-dependence",
+    "title": "Nabiximols for the Treatment of Cannabis Dependence: A Randomized Clinical Trial",
+    "authors": "Lintzeris N, Bhardwaj A, Mills L, Dunlop A, Copeland J, McGregor I, Bruno R, Gugusheff J, Phung N, Montebello M, Chan T, Kirby A, et al.",
+    "year": 2019,
+    "journal": "JAMA Internal Medicine",
+    "doi": "10.1001/jamainternmed.2019.1993",
+    "pmid": "31305874",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31305874/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "In a trial in Australia, 128 people who were dependent on cannabis and wanted treatment got nabiximols, a mouth spray with THC and CBD (61), or placebo (67) for 12 weeks. All got counselling too. They reported using cannabis on 35.0 days with the spray and on 53.1 days with placebo. Health improved about equally in both groups. Side effects were few.",
+    "plain": "People dependent on cannabis used it on fewer days with a THC and CBD mouth spray than with placebo. Their health improved about the same.",
+    "limitations": "Days of use were counted by the people themselves. About half of each group had stopped treatment before the end. The spray itself holds THC, so this is less use of other cannabis, not life without THC. People with another addiction or a severe mental illness were left out.",
+    "interests": "GW Pharmaceuticals gave the spray for free, with no say in the study. One author declares patents, and grants from a cannabis research centre, the Lambert Initiative.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "unreadErratum": {
+      "pmid": "37812434",
+      "title": "Errors in Supplement 1"
+    }
+  },
+  {
+    "id": "bahji-2020-withdrawal",
+    "title": "Prevalence of Cannabis Withdrawal Symptoms Among People With Regular or Dependent Use of Cannabinoids: A Systematic Review and Meta-analysis",
+    "authors": "Bahji A, Stephenson C, Tyo R, Hawken ER, Seitz DP",
+    "year": 2020,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2020.2370",
+    "pmid": "32271390",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32271390/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. Across 47 studies with 23,518 people who used cannabis regularly or were dependent on it, 47% had withdrawal symptoms when they stopped (range 41% to 52%). It was 17% in studies of the general population, 54% among people in outpatient treatment and 87% among those in hospital treatment. Daily use and tobacco went with more withdrawal.",
+    "plain": "Nearly half of people who used cannabis regularly had withdrawal symptoms when they stopped. In the general population it was about one in six.",
+    "limitations": "The studies differ very widely (I² 99.2%), so the average of 47% says little about any one person. It counts how many had withdrawal, not how bad it was or how long it lasted. Most of the people were men.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "dependence",
+        "result": "safety",
+        "about": "withdrawal",
+        "participants": 23518,
+        "studies": 47
+      }
+    ],
+    "ranges": [
+      {
+        "of": "withdrawal, in hospital treatment",
+        "unit": "percent",
+        "value": 87,
+        "low": 79,
+        "high": 94
+      },
+      {
+        "of": "withdrawal, in outpatient treatment",
+        "unit": "percent",
+        "value": 54,
+        "low": 48,
+        "high": 59
+      },
+      {
+        "of": "withdrawal, general population",
+        "unit": "percent",
+        "value": 17,
+        "low": 13,
+        "high": 21
+      }
+    ]
+  },
+  {
+    "id": "gates-2016-cochrane-talking-treatment",
+    "title": "Psychosocial interventions for cannabis use disorder",
+    "authors": "Gates PJ, Sabioni P, Copeland J, Le Foll B, Gowing L",
+    "year": 2016,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD005336.pub4",
+    "pmid": "27149547",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27149547/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review covers 23 trials of talking treatments for cannabis use disorder, with 4,045 people. At the first check, after about four months, people who got one used cannabis on 5.67 fewer days than people who got little or nothing (range 3.08 to 8.26; 6 trials, 1,144 people). More of them had quit (2.55 times, range 1.34 to 4.83), but only about a quarter were not using at the last check.",
+    "plain": "Talking treatments went with fewer days of cannabis use than little or no treatment. About a quarter of people were not using at the last check.",
+    "limitations": "The abstract does not say over what period the days were counted. People knew whether they got treatment, and only half of the trials checked what they said with tests or other people. The certainty is moderate for days of use and low for quitting. In three trials in psychiatric clinics it did no better than usual care. The search ended in 2015.",
+    "interests": "Two of the authors have received free nabiximols, a cannabis medicine, from GW Pharma.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "effect",
+    "certainty": "moderate",
+    "outcomes": [
+      {
+        "topic": "dependence",
+        "result": "effect",
+        "about": "days of cannabis use",
+        "participants": 1144,
+        "studies": 6,
+        "certainty": "moderate"
+      }
+    ]
+  },
+  {
+    "id": "pavlovic-2019-alpine-hemp",
+    "title": "Phytochemical and Ecological Analysis of Two Varieties of Hemp (Cannabis sativa L.) Grown in a Mountain Environment of Italian Alps",
+    "authors": "Pavlovic R, Panseri S, Giupponi L, Leoni V, Citti C, Cattaneo C, Cavaletto M, Giorgi A",
+    "year": 2019,
+    "journal": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2019.01265",
+    "pmid": "31708938",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31708938/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Two fibre-type hemp varieties, Finola and Futura 75, were grown in the Italian Alps in 2018. Finola flowers held more ocimene and terpinolene, while Futura 75 was led by myrcene and the two pinenes. Both held less than 0.1% THC.",
+    "limitations": "One mountain area and one season, with five samples of each variety. The terpenes were estimated from the air above the flowers, so the amounts are rough. Chemistry only, not effects.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ],
+    "plain": "Two hemp varieties grown side by side in the Alps had different main terpenes.",
+    "outcome": "measured"
+  },
+  {
+    "id": "pellati-2018-hemp-methods",
+    "title": "New Methods for the Comprehensive Analysis of Bioactive Compounds in Cannabis sativa L. (hemp)",
+    "authors": "Pellati F, Brighenti V, Sperlea J, Marchetti L, Bertelli D, Benvenuti S",
+    "year": 2018,
+    "journal": "Molecules",
+    "doi": "10.3390/molecules23102639",
+    "pmid": "30322208",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30322208/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Developed lab methods for cannabinoids, flavonoids and scent compounds and tried them on flowers of six hemp varieties. Myrcene and caryophyllene were the major terpenes, and the test picked out 44 scent compounds in all.",
+    "limitations": "One sample of each variety, so it says nothing about how much a variety differs from plant to plant. Terpenes are given as shares of the signal, not as amounts. Chemistry only, not effects.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ],
+    "plain": "In flowers of six hemp varieties, myrcene and caryophyllene were the main terpenes.",
+    "outcome": "measured"
   }
 ]

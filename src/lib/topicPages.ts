@@ -36,6 +36,8 @@ export interface TopicPage {
   lab: TopicStudy[]
   gaps: Line[]
   safety: Cited[]
+  /** What to do at once, before anything else on the page. Never about treatment, only whom to call. */
+  urgent?: string
   /** What is known here is mostly harm, so that comes first. */
   harmsFirst?: true
   /** Topics worth reading next. */
@@ -48,6 +50,7 @@ export interface TopicPage {
  * instead. Every number stands in the paper's entry.
  */
 export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies' | 'reports' | 'reviews' }> = {
+  'alizadeh-2022-bcp-food-addiction': { count: 52, of: 'people' },
   'aminilari-2022-sleep': { count: 5100, of: 'people' },
   'anderson-2021-cbd-citalopram': { count: 6, of: 'people' },
   'arkell-2020-driving': { count: 26, of: 'people' },
@@ -122,6 +125,69 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'wilson-2026-mental-health': { count: 2477, of: 'people' },
   'worth-2009-cineole-copd': { count: 242, of: 'people' },
   'zhang-2015-cannabis-lung-cancer': { count: 5144, of: 'people' },
+  'shen-2026-lavender-sleep-meta': { count: 628, of: 'people' },
+  'schuster-2026-acute-migraine': { count: 73, of: 'people' },
+  'murina-2025-cbd-myrcene-gel': { count: 40, of: 'people' },
+  'you-2024-shingles-pain': { count: 58, of: 'people' },
+  'costa-oliveira-2026-migraine-review': { count: 1072, of: 'people' },
+  'pini-2012-nabilone-overuse-headache': { count: 30, of: 'people' },
+  'zhang-2021-overuse-headache': { count: 368, of: 'people' },
+  'hamm-buiar-2026-spasticity-review': { count: 27, of: 'studies' },
+  'zajicek-2003-cams-spasticity': { count: 630, of: 'people' },
+  'bethoux-2024-nabiximols-muscle-tone': { count: 68, of: 'people' },
+  'zajicek-2013-cupid-progression': { count: 493, of: 'people' },
+  'fernandes-2026-parkinson-review': { count: 7, of: 'studies' },
+  'muller-vahl-2023-tics': { count: 97, of: 'people' },
+  'mosley-2023-tourette': { count: 22, of: 'people' },
+  'guo-2020-aromatherapy-surgery-meta': { count: 1717, of: 'people' },
+  'franco-2016-lavender-unscented': { count: 93, of: 'people' },
+  'czakert-2024-citrus-pine': { count: 486, of: 'people' },
+  'kasper-2025-silexan-depression': { count: 498, of: 'people' },
+  'aviram-2026-ptsd-review': { count: 3598, of: 'people' },
+  'bogenschutz-2026-cbd-alcohol-ptsd': { count: 57, of: 'people' },
+  'jetly-2015-nabilone-nightmares': { count: 10, of: 'people' },
+  'wilkinson-2015-ptsd-veterans': { count: 2276, of: 'people' },
+  'metrik-2022-ptsd-veterans': { count: 361, of: 'people' },
+  'kafil-2018-cochrane-crohns': { count: 93, of: 'people' },
+  'naftali-2021-crohns-oil': { count: 56, of: 'people' },
+  'kafil-2018-cochrane-colitis': { count: 92, of: 'people' },
+  'mbachi-2019-crohns-hospital': { count: 615, of: 'people' },
+  'van-orten-luiten-2022-cbd-gum-ibs': { count: 32, of: 'people' },
+  'beal-1995-dronabinol-aids': { count: 139, of: 'people' },
+  'lutge-2013-cochrane-hiv': { count: 7, of: 'studies' },
+  'strasser-2006-cancer-appetite': { count: 243, of: 'people' },
+  'spanagel-2021-appetite-sleep-review': { count: 1974, of: 'people' },
+  'alshaarawy-2019-body-weight': { count: 33000, of: 'people' },
+  'jadoon-2016-type-2-diabetes': { count: 62, of: 'people' },
+  'riera-2025-autism-review': { count: 4, of: 'studies' },
+  'aran-2021-autism': { count: 150, of: 'people' },
+  'keating-2026-autism': { count: 54, of: 'people' },
+  'silva-junior-2024-autism': { count: 60, of: 'people' },
+  'trauner-2026-autism-boys': { count: 39, of: 'people' },
+  'parrella-2026-autism-cbd': { count: 29, of: 'people' },
+  'tadesse-2024-pregnancy-autism': { count: 14, of: 'studies' },
+  'moller-2021-silexan-driving': { count: 75, of: 'people' },
+  'ghasemiesfe-2018-cannabis-lungs': { count: 22, of: 'studies' },
+  'rustagi-2026-asthma-copd': { count: 379049, of: 'people' },
+  'hancox-2022-lung-function': { count: 881, of: 'people' },
+  'pletcher-2012-lung-function': { count: 5115, of: 'people' },
+  'stefani-2020-collapsed-lung': { count: 112, of: 'people' },
+  'blount-2020-evali-vitamin-e': { count: 150, of: 'people' },
+  'abrams-2007-vapour-smoke': { count: 18, of: 'people' },
+  'bahji-2020-withdrawal': { count: 23518, of: 'people' },
+  'spiga-2025-cochrane-medicines-dependence': { count: 37, of: 'studies' },
+  'lintzeris-2019-nabiximols-dependence': { count: 128, of: 'people' },
+  'gates-2016-cochrane-talking-treatment': { count: 23, of: 'studies' },
+  'myran-2023-edibles-children': { count: 581, of: 'people' },
+  'tweet-2023-edibles-children': { count: 7043, of: 'people' },
+  'richards-2017-children-ingestion': { count: 3582, of: 'people' },
+  'cohen-2023-severe-children': { count: 138, of: 'people' },
+  'schmidt-2025-california-children': { count: 1695, of: 'people' },
+  'kehrl-2004-cineole-sinusitis': { count: 152, of: 'people' },
+  'fischer-2013-cineole-bronchitis': { count: 242, of: 'people' },
+  'worth-2012-cineole-asthma': { count: 247, of: 'people' },
+  'hu-2025-cineole-chronic-sinusitis': { count: 291, of: 'people' },
+  'vigushin-1998-limonene-cancer-phase1': { count: 42, of: 'people' },
 }
 
 /**
@@ -139,6 +205,20 @@ export const UNTREATED: Record<string, { count: number; rest?: number } | null> 
   'filippini-2022-cochrane-ms': null,
   'han-2024-cbd-anxiety': null,
   'wang-2017-borneol-analgesia': null,
+  'murina-2025-cbd-myrcene-gel': { count: 20 },
+  'franco-2016-lavender-unscented': null,
+  'alizadeh-2022-bcp-food-addiction': null,
+  'you-2024-shingles-pain': { count: 14 },
+  'guo-2020-aromatherapy-surgery-meta': null,
+  'czakert-2024-citrus-pine': null,
+  'naftali-2021-crohns-oil': { count: 26 },
+  'aran-2021-autism': { count: 47 },
+  'keating-2026-autism': { count: 28 },
+  'silva-junior-2024-autism': { count: 29 },
+  'bogenschutz-2026-cbd-alcohol-ptsd': null,
+  'beal-1995-dronabinol-aids': null,
+  'strasser-2006-cancer-appetite': { count: 48 },
+  'jadoon-2016-type-2-diabetes': null,
 }
 
 /** Drawn with users and non-users alike, because the entry does not say how many used cannabis. The page says so. */
@@ -151,6 +231,10 @@ export const ADDED_UP: Record<string, number[]> = {
   'jackson-2016-twins-iq': [789, 2277],
   'salcedo-2026-cbd-citalopram': [20, 20],
   'zhang-2015-cannabis-lung-cancer': [2159, 2985],
+  'blount-2020-evali-vitamin-e': [51, 99],
+  'bogenschutz-2026-cbd-alcohol-ptsd': [27, 30],
+  'moller-2021-silexan-driving': [50, 25],
+  'vigushin-1998-limonene-cancer-phase1': [32, 10],
 }
 
 export const TOPIC_PAGES: TopicPage[] = [
@@ -193,6 +277,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'wang-2025-cbd-terpenes-sleep',
         text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, which is very little. People did not sleep longer. Nobody got CBD alone, so the terpenes cannot take the credit.',
       },
+      { id: 'shen-2026-lavender-sleep-meta', text: 'People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. Only 4 of the 11 trials used a placebo, and lavender has a smell that people recognize.' },
     ],
     lab: [
       { id: 'do-vale-2002-myrcene', text: 'Myrcene and limonene lengthened sleep in mice that had been given a barbiturate. The doses were high.' },
@@ -272,6 +357,9 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'baron-2018-headache-strains',
         text: 'A quarter of the medical cannabis patients in an online survey used it for headache. Nobody was compared with them, so it cannot show that it helps.',
       },
+      { id: 'schuster-2026-acute-migraine', text: 'Inhaled THC eased pain in more migraine attacks than placebo, 68.9% against 46.6% after two hours. Each kind was used for a single attack.' },
+      { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. 40 women took part, and nobody got myrcene alone.' },
+      { id: 'you-2024-shingles-pain', text: 'Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once, and people could notice the scent.' },
     ],
     lab: [
       {
@@ -296,9 +384,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'alayoubi-2025-myrcene-neuropathic',
         text: 'Myrcene eased nerve pain in mice at high doses. Female mice came to avoid the place where they got it, a sign of an unpleasant effect.',
       },
+      { id: 'gadotti-2021-camphene-bisabolol-pain', text: 'Camphene and bisabolol eased pain in mice for a short time. They were injected at the spine.' },
+      { id: 'acha-2025-terpinolene-nerve-pain', text: 'Terpinolene eased nerve pain in mice caused by a cancer medicine. The abstract gives no doses.' },
     ],
     gaps: [
-      { note: 'Whether any terpene in cannabis eases pain when a person inhales it.' },
+      { text: 'Whether any terpene in cannabis eases pain when a person inhales it. In the one trial we hold of an inhaled terpene, people smelled it once, and nobody got cannabis.', cites: ['you-2024-shingles-pain'] },
       { note: 'Whether one kind of cannabis flower works better for pain than another. No trial in our library compares them.' },
       { text: 'How smoked or vaporized flower compares. The largest review of trials says little about it.', cites: ['wang-2021-chronic-pain'] },
     ],
@@ -309,7 +399,63 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { text: 'For nerve pain, THC-rich medicines may cause more side effects of the nervous system. The review calls that low certainty.', cites: ['ates-2026-cochrane-neuropathic'] },
     ],
-    next: ['sleep', 'inflammation', 'other-medicines'],
+    next: ['headache', 'muscle-spasms', 'sleep'],
+  },
+  {
+    slug: 'headache',
+    name: 'headache and migraine',
+    answer: [
+      { text: 'In one trial, inhaled cannabis with THC and CBD eased more migraine attacks than placebo within two hours. CBD alone did not.', cites: ['schuster-2026-acute-migraine'] },
+      { text: 'Regular use is another matter. Among people with chronic migraine, those who used cannabis more often had headache from overusing medicines, and nobody knows which came first.', cites: ['zhang-2021-overuse-headache'] },
+    ],
+    people: [
+      { id: 'schuster-2026-acute-migraine', text: 'Pain eased within two hours in 67.2% of attacks with THC and CBD, and in 46.6% with placebo. It was gone in 34.5% against 15.5%. Each kind was used for a single attack.' },
+      { id: 'costa-oliveira-2026-migraine-review', text: 'A review found only 5 randomized trials on migraine, overuse headache and other pain. It is moderately sure about inhaled THC with CBD for a migraine attack, and very unsure about the THC-like medicine nabilone for overuse headache.' },
+      { id: 'pini-2012-nabilone-overuse-headache', text: 'Nabilone lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers. 26 people finished, and nobody got placebo.' },
+      { id: 'zhang-2021-overuse-headache', text: '81% of cannabis users with chronic migraine also had headache from overusing medicines, against 41% of the others. Clinic records cannot show whether cannabis was the cause.' },
+      { id: 'baron-2018-headache-strains', text: 'A quarter of the medical cannabis patients in an online survey used it for headache. Nobody was compared with them, so it cannot show that it helps.' },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'What repeated use does to migraine over months. The trial of attacks did not study it.', cites: ['schuster-2026-acute-migraine'] },
+      { note: 'Whether cannabis prevents migraine attacks. Our library holds no trial of that.' },
+      { note: 'What it does for other kinds of headache, such as cluster headache. We hold no study of it yet.' },
+    ],
+    safety: [
+      { text: 'An hour after inhaling THC, 36% felt euphoric. With THC and CBD together it was 29%, and with placebo 7%.', cites: ['schuster-2026-acute-migraine'] },
+      { text: 'Among people with chronic migraine, the odds of overuse headache were 6.3 times as high in cannabis users. The true figure could lie anywhere from 3.56 to 11.1.', cites: ['zhang-2021-overuse-headache'] },
+    ],
+    next: ['pain', 'dependence', 'muscle-spasms'],
+  },
+  {
+    slug: 'muscle-spasms',
+    name: 'multiple sclerosis and muscle spasms',
+    answer: [
+      { text: 'Medicines with THC and CBD eased muscle stiffness in multiple sclerosis a little, when patients rated it themselves. When examiners scored the muscles, they often found no difference from placebo.', cites: ['hamm-buiar-2026-spasticity-review', 'zajicek-2003-cams-spasticity', 'bethoux-2024-nabiximols-muscle-tone'] },
+      { text: 'A THC medicine did not slow the disease itself.', cites: ['zajicek-2013-cupid-progression'] },
+    ],
+    people: [
+      { id: 'filippini-2022-cochrane-ms', text: 'The mouth spray nabiximols probably eases stiff muscles in the short term. That rests on 5 trials with 1,143 people.' },
+      { id: 'hamm-buiar-2026-spasticity-review', text: 'The newest review puts the gain at 0.82 points on patients’ own rating scale and calls it modest. It rates the certainty as low, and most trials showed no steady gain in walking or daily tasks.' },
+      { id: 'zajicek-2003-cams-spasticity', text: 'By examiners’ scores, cannabis extract and THC did no better than placebo in 630 people. By their own account, 61% and 60% felt less stiff, against 46% on placebo. Many could tell what they were taking.' },
+      { id: 'bethoux-2024-nabiximols-muscle-tone', text: 'Three weeks of nabiximols did not lower muscle tone in the legs more than placebo, as examiners scored it. The trial did not count how stiff people felt as its main result.' },
+      { id: 'zajicek-2013-cupid-progression', text: 'Three years of a THC medicine did not slow progressive multiple sclerosis. It was not a test of stiff muscles.' },
+      { id: 'fernandes-2026-parkinson-review', text: 'This is about Parkinson’s disease. In 7 trials, cannabinoid medicines showed no clear benefit for movement, thinking or mood. The trials were few and short.' },
+      { id: 'muller-vahl-2023-tics', text: 'This is about tics. 21.9% of people on nabiximols had clearly fewer tics, against 9.1% on placebo, too small a difference to prove that it works in a trial of 97 people.' },
+      { id: 'mosley-2023-tourette', text: 'This is about severe Tourette syndrome. An oil with THC and CBD lowered tic scores by 8.9 points, against 2.5 with placebo. Only 22 people took part.' },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'Whether smoked or vaporized cannabis eases stiff muscles. The newest review found only one trial of smoked cannabis.', cites: ['hamm-buiar-2026-spasticity-review'] },
+      { note: 'Whether the gain that patients feel lasts for years. Our library holds no trial that followed stiff muscles for that long.' },
+      { note: 'Whether any terpene plays a part. No study we hold tested that in people with multiple sclerosis.' },
+    ],
+    safety: [
+      { text: 'Over three years of a THC medicine, 32% reported dizziness, against 7% on placebo. Trouble with thinking or perception was reported by 30%, against 4%.', cites: ['zajicek-2013-cupid-progression'] },
+      { text: 'In Parkinson’s disease, confusion was 4.44 times as likely with cannabinoid medicines as with placebo, and dizziness 2.78 times.', cites: ['fernandes-2026-parkinson-review'] },
+      { text: 'In a small trial in Tourette syndrome, 8 of 22 people had trouble with thinking while they took THC and CBD.', cites: ['mosley-2023-tourette'] },
+    ],
+    next: ['pain', 'headache', 'driving'],
   },
   {
     slug: 'anxiety',
@@ -363,12 +509,16 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'dold-2023-silexan-meta',
         text: 'Lavender oil by mouth helped 52% of patients, against 39% on placebo. It is not evidence for linalool alone or for cannabis.',
       },
+      { id: 'guo-2020-aromatherapy-surgery-meta', text: 'Before surgery, people had lower anxiety scores with lavender, citrus or other plant oils. Placebo, usual care and nothing at all were pooled as one comparison, so attention may explain part of it.' },
+      { id: 'franco-2016-lavender-unscented', text: 'Before breast surgery, an oil without any scent eased negative feelings too. Lavender raised positive feelings only slightly more.' },
+      { id: 'czakert-2024-citrus-pine', text: 'Orange, pine and other plant oils in the air of dental practices did not clearly make 486 patients less anxious than plain water did.' },
     ],
     lab: [
       { id: 'myrcene-1991-neurobehavioral', text: 'Myrcene by mouth changed no anxiety-related behaviour in rats and mice.' },
       { id: 'do-vale-2002-myrcene', text: 'Neither myrcene nor limonene calmed mice. Higher doses looked slightly anxiogenic.' },
       { id: 'harada-2018-linalool-odor', text: 'The smell of linalool calmed mice, but not mice that could not smell.' },
       { id: 'goel-2016-nerolidol', text: 'Nerolidol reduced anxiety-like behaviour in mice. How it works was not tested.' },
+      { id: 'lan-2026-ocimene-anxiety', text: 'Mice that breathed ocimene behaved more anxiously, above all females.' },
     ],
     gaps: [
       { note: 'Whether cannabis flower helps with an anxiety disorder. The one trial of smoked cannabis we hold was in PTSD.' },
@@ -389,7 +539,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['petrilli-2022-potency'],
       },
     ],
-    next: ['depression', 'sleep', 'psychosis'],
+    next: ['ptsd', 'depression', 'sleep'],
   },
   {
     slug: 'depression',
@@ -412,11 +562,12 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'gobbi-2019-adolescent',
         text: 'Teenagers who used cannabis had higher odds of depression (1.37) and suicidal thoughts (1.50) as young adults. Other causes cannot be ruled out.',
       },
+      { id: 'kasper-2025-silexan-depression', text: 'No cannabis here: an oral lavender oil lowered depression scores 2.17 points more than placebo over 8 weeks, just above what its authors call meaningful. The maker of the oil paid. It is not evidence for linalool alone.' },
     ],
     lab: [],
     gaps: [
       { text: 'Whether any cannabis medicine treats depression. No trial was found.', cites: ['wilson-2026-mental-health'] },
-      { note: 'Whether any terpene changes mood in people with depression.' },
+      { text: 'Whether any single terpene changes mood in people with depression. The one trial we hold tested a whole lavender oil.', cites: ['kasper-2025-silexan-depression'] },
     ],
     safety: [
       {
@@ -428,7 +579,35 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['solmi-2023-umbrella'],
       },
     ],
-    next: ['anxiety', 'teenagers', 'psychosis'],
+    next: ['anxiety', 'ptsd', 'teenagers'],
+  },
+  {
+    slug: 'ptsd',
+    name: 'post-traumatic stress',
+    answer: [
+      { text: 'In trials, cannabis and CBD have not clearly eased post-traumatic stress more than placebo.', cites: ['aviram-2026-ptsd-review', 'bonn-miller-2021-ptsd', 'bogenschutz-2026-cbd-alcohol-ptsd'] },
+      { text: 'The one exception is nabilone, a man-made relative of THC, which eased nightmares in a trial of 10 soldiers.', cites: ['jetly-2015-nabilone-nightmares'] },
+    ],
+    people: [
+      { id: 'aviram-2026-ptsd-review', text: 'Of 7 published trials, only one clearly beat placebo. Studies without a control group often report improvement, but most have a high risk of bias.' },
+      { id: 'bonn-miller-2021-ptsd', text: 'Three kinds of smoked cannabis did no better than placebo in 80 veterans over three weeks. Every group improved.' },
+      { id: 'bogenschutz-2026-cbd-alcohol-ptsd', text: 'In 30 people who also had an alcohol problem, 6 weeks of CBD did not ease symptoms more than placebo. The trial was small, and the dose may have been too low.' },
+      { id: 'jetly-2015-nabilone-nightmares', text: 'The nightmare score fell by 3.6 points with nabilone and by 1.0 with placebo. With 10 people, all men, it needs repeating.' },
+      { id: 'wilson-2026-mental-health', text: 'A review of trials on many conditions found no significant benefit of cannabinoids for PTSD.' },
+      { id: 'wilkinson-2015-ptsd-veterans', text: 'Among 2,276 veterans, those who started cannabis after treatment had worse symptoms than those who never used it or stopped. Worse symptoms may also lead people to cannabis.' },
+      { id: 'metrik-2022-ptsd-veterans', text: 'Veterans who used more cannabis had more intrusive memories 6 months later. It did not clearly go with a later diagnosis of PTSD.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether nabilone still eases nightmares in a larger trial, and in women. We hold only one small trial of it.' },
+      { note: 'Most studies here are of soldiers and veterans. What holds for people with other kinds of trauma is hardly known.' },
+    ],
+    safety: [
+      { text: 'PTSD at the start went with cannabis use disorder a year later in veterans who were followed.', cites: ['metrik-2022-ptsd-veterans'] },
+      { text: 'Of 31 people on CBD in two trials, 7 had side effects that limited the dose.', cites: ['bogenschutz-2026-cbd-alcohol-ptsd'] },
+      { text: 'Veterans who started cannabis after treatment also showed the most violent behaviour. This is a link, not proof of a cause.', cites: ['wilkinson-2015-ptsd-veterans'] },
+    ],
+    next: ['anxiety', 'sleep', 'dependence'],
   },
   {
     slug: 'nausea',
@@ -481,7 +660,64 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['smith-2015-cochrane-cinv'],
       },
     ],
-    next: ['cancer', 'pregnancy', 'other-medicines'],
+    next: ['appetite', 'gut', 'pregnancy'],
+  },
+  {
+    slug: 'gut',
+    name: 'bowel disease',
+    answer: [
+      { text: 'Some people with Crohn’s disease felt better with cannabis than with placebo in small trials, but the inflammation in the bowel did not improve. Reviews call the effects uncertain.', cites: ['naftali-2021-crohns-oil', 'kafil-2018-cochrane-crohns'] },
+      { text: 'CBD capsules did not calm ulcerative colitis more often than placebo.', cites: ['kafil-2018-cochrane-colitis'] },
+    ],
+    people: [
+      { id: 'kafil-2018-cochrane-crohns', text: 'In Crohn’s disease, a Cochrane review found only 3 small trials with 93 people. Remission with cannabis cigarettes or CBD oil could not be told apart from chance.' },
+      { id: 'naftali-2021-crohns-oil', text: 'An oil with CBD and THC lowered a symptom score in Crohn’s disease from 282 to 166, and placebo from 264 to 237. The bowel looked no better than with placebo.' },
+      { id: 'kafil-2018-cochrane-colitis', text: 'In ulcerative colitis, 24% had hardly any symptoms after CBD capsules, and 26% after placebo. Smoked cannabis lowered a symptom score in a small trial where people could probably tell what they got.' },
+      { id: 'glickman-2024-bowel-disease-outcomes', text: 'People with bowel disease who used cannabis were 1.925 times as likely to be admitted to hospital as similar patients. They may have been sicker to begin with.' },
+      { id: 'mbachi-2019-crohns-hospital', text: 'In another set of hospital records, cannabis users with Crohn’s disease had fewer complications, such as a fistula or an abscess in 11.5% against 15.9%. Such records show links, not causes.' },
+      { id: 'van-orten-luiten-2022-cbd-gum-ibs', text: 'In irritable bowel syndrome, chewing gum with CBD eased pain no more than placebo gum. Only 32 women took part, and they used little of it.' },
+      { id: 'ricci-2022-geraniol-ibs', text: 'More people with irritable bowel syndrome responded to capsules of ginger with some of the terpene geraniol than to placebo. It was not cannabis, and nobody can say which part worked.' },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'Whether cannabis keeps Crohn’s disease or ulcerative colitis quiet once it has calmed down. The reviews found no trial of that.', cites: ['kafil-2018-cochrane-crohns', 'kafil-2018-cochrane-colitis'] },
+      { text: 'Why records disagree on whether users with bowel disease fare worse or better. Neither study can show cause.', cites: ['glickman-2024-bowel-disease-outcomes', 'mbachi-2019-crohns-hospital'] },
+      { note: 'Whether feeling better hides a disease that goes on. The trials we hold lasted weeks.' },
+    ],
+    safety: [
+      { text: 'Everyone on CBD capsules with a little THC had side effects in a trial in ulcerative colitis, against 77% on placebo.', cites: ['kafil-2018-cochrane-colitis'] },
+      { text: 'People with bowel disease who used cannabis were 2.143 times as likely to visit an emergency department as similar patients. That is a link, not proof of harm.', cites: ['glickman-2024-bowel-disease-outcomes'] },
+      { text: 'Some people who use cannabis get attacks of severe vomiting. In the reported cases, 96.8% recovered after stopping.', cites: ['sorensen-2017-chs'] },
+    ],
+    next: ['inflammation', 'nausea', 'appetite'],
+  },
+  {
+    slug: 'appetite',
+    name: 'appetite and weight',
+    answer: [
+      { text: 'A THC medicine raised appetite more than placebo in people with AIDS, before modern HIV treatment. But in a larger trial in advanced cancer neither THC nor cannabis extract did.', cites: ['beal-1995-dronabinol-aids', 'strasser-2006-cancer-appetite'] },
+      { text: 'CBD medicine goes the other way. Less appetite is one of its side effects.', cites: ['spanagel-2021-appetite-sleep-review'] },
+    ],
+    people: [
+      { id: 'beal-1995-dronabinol-aids', text: 'In people with AIDS who were losing weight, appetite rose by 38% with a THC medicine and 8% with placebo. Weight did not clearly differ, and only 88 of 139 people could be assessed.' },
+      { id: 'lutge-2013-cochrane-hiv', text: 'A Cochrane review on HIV found the evidence lacking. In its key trial, weight rose by 0.1 kg with a THC medicine and fell by 0.4 kg with placebo. That trial is from before modern HIV treatment, and all of them were short.' },
+      { id: 'strasser-2006-cancer-appetite', text: 'In advanced cancer, appetite rose in 73% with cannabis extract, 58% with THC and 69% with placebo. The trial was stopped early because the groups differed too little.' },
+      { id: 'spanagel-2021-appetite-sleep-review', text: 'In pooled trials, the odds of less appetite were 2.46 times as high with CBD medicine. THC medicines did not change appetite. Those trials did not set out to help people who eat too little.' },
+      { id: 'alshaarawy-2019-body-weight', text: 'In about 33,000 US adults asked twice, people who used cannabis gained less weight over three years than those who never had. Other differences between them may explain it.' },
+      { id: 'jadoon-2016-type-2-diabetes', text: 'In type 2 diabetes, CBD did no better than placebo. A rarer cannabinoid, THCV, lowered blood sugar in a pilot with 62 people, a side result that needs repeating.' },
+      { id: 'alizadeh-2022-bcp-food-addiction', text: 'The terpene beta-caryophyllene did not change appetite or body shape in 52 women with obesity and food addiction. It was a capsule, not cannabis.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether smoked or vaporized cannabis helps people who are ill regain weight. Our library holds no trial of that.' },
+      { text: 'Why people who used cannabis gained less weight in a US survey. It could not show the reason.', cites: ['alshaarawy-2019-body-weight'] },
+      { note: 'What years of use do to diabetes. The only trial we hold lasted weeks.' },
+    ],
+    safety: [
+      { text: 'In people with AIDS, the THC medicine made some feel high, dizzy or unclear in their thinking.', cites: ['beal-1995-dronabinol-aids'] },
+      { text: 'Less appetite was among the most common side effects when people with a severe epilepsy took purified CBD.', cites: ['devinsky-2018-lennox-gastaut'] },
+    ],
+    next: ['nausea', 'cancer', 'gut'],
   },
   {
     slug: 'epilepsy',
@@ -586,7 +822,36 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['miller-2020-dravet'],
       },
     ],
-    next: ['other-medicines', 'pain'],
+    next: ['autism', 'other-medicines', 'pain'],
+  },
+  {
+    slug: 'autism',
+    name: 'autism',
+    answer: [
+      { text: 'It is uncertain whether CBD or extracts rich in CBD help children with autism. Trials are small and disagree, and a review of them rates the certainty as low or very low.', cites: ['riera-2025-autism-review', 'aran-2021-autism', 'trauner-2026-autism-boys', 'keating-2026-autism'] },
+      { text: 'Children often improved on placebo too, so stories of success without a comparison say little.', cites: ['trauner-2026-autism-boys'] },
+    ],
+    people: [
+      { id: 'riera-2025-autism-review', text: 'The review found 11 trials, but only 4 had results. One pointed to better overall symptoms with a whole plant extract. The rest was uncertain.' },
+      { id: 'aran-2021-autism', text: 'The largest trial here, with 150 children and young people. A doctor saw improvement in 49% on the extract and 21% on placebo, but the list filled in by parents showed no difference.' },
+      { id: 'keating-2026-autism', text: 'Doctors rated children on the extract as less severely affected than children on placebo, by 1.65 points on a 7-point scale. It lasted 8 weeks, and the companies behind the extract paid for it.' },
+      { id: 'silva-junior-2024-autism', text: 'Parents reported better social contact and less anxiety with the extract than with placebo. The standard autism scales showed no difference.' },
+      { id: 'trauner-2026-autism-boys', text: 'Purified CBD did not beat placebo on any of the main measures in boys with severe behaviour problems. Only 30 finished, so a modest effect could be missed.' },
+      { id: 'parrella-2026-autism-cbd', text: 'CBD oil with terpenes did not clearly improve the main measure, social behaviour. Anxiety and the stress of parents did improve, but these were side measures in 29 children.' },
+      { id: 'wilson-2026-mental-health', text: 'A review of trials on many conditions found low-certainty evidence of benefit for autism.' },
+      { id: 'tadesse-2024-pregnancy-autism', text: 'Another question: children whose mothers used cannabis in pregnancy had autism slightly more often (1.30). It is a link from 4 studies, not proof of a cause.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'What years of treatment do to a growing child. The trials we hold lasted weeks or a few months.' },
+      { note: 'Whether CBD helps adults with autism. Our library holds no trial of it.' },
+    ],
+    safety: [
+      { text: 'Sleepiness and less appetite were more common with an extract of CBD and a little THC than with placebo: 28% against 8%, and 25% against 15%.', cites: ['aran-2021-autism'] },
+      { text: 'In boys with autism, diarrhoea and raised liver values were more common with CBD than with placebo.', cites: ['trauner-2026-autism-boys'] },
+      { text: 'CBD can change the level of other medicines in the blood, which many of these children take.', cites: ['nachnani-2024-interactions', 'aran-2021-autism'] },
+    ],
+    next: ['epilepsy', 'anxiety', 'other-medicines'],
   },
   {
     slug: 'memory',
@@ -688,6 +953,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'johnson-2023-myrcene-driving',
         text: 'After a capsule of myrcene alone, people made more errors when dividing their attention in a simulator. Their speed control was worse too, a borderline result. It was a pilot in men only.',
       },
+      { id: 'moller-2021-silexan-driving', text: 'An oral lavender oil did not make healthy people weave more than placebo in a simulator. A sedative did worse. Nobody got cannabis, so it does not show what linalool does together with THC.' },
     ],
     lab: [],
     gaps: [
@@ -787,7 +1053,40 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['nachnani-2024-interactions'],
       },
     ],
-    next: ['other-medicines', 'dependence', 'pregnancy'],
+    next: ['lungs', 'other-medicines', 'pregnancy'],
+  },
+  {
+    slug: 'lungs',
+    name: 'the lungs',
+    harmsFirst: true,
+    answer: [
+      { text: 'People who smoke cannabis have more cough and phlegm. Whether it lastingly narrows the airways is not settled: studies disagree, above all about heavy use.', cites: ['ghasemiesfe-2018-cannabis-lungs', 'pletcher-2012-lung-function', 'hancox-2022-lung-function', 'rustagi-2026-asthma-copd'] },
+      { text: 'In the outbreak of vaping injury in 2019, nearly every patient tested had an oil called vitamin E acetate in the lungs, and most had vaped THC.', cites: ['blount-2020-evali-vitamin-e'] },
+    ],
+    people: [
+      { id: 'ghasemiesfe-2018-cannabis-lungs', text: 'Cannabis use went with about twice the risk of cough and nearly four times the risk of bringing up phlegm. The authors call the evidence low-strength, and for lasting lung disease there was too little.' },
+      { id: 'rustagi-2026-asthma-copd', text: 'Adults who inhaled cannabis daily had higher odds of asthma (1.44) and COPD (1.27). Among those who never smoked tobacco, only the link with asthma was clear. A survey cannot show which came first.' },
+      { id: 'hancox-2022-lung-function', text: 'People who had used more cannabis by age 45 had overfilled lungs and passed less gas into the blood. The abstract does not say how large the differences were.' },
+      { id: 'pletcher-2012-lung-function', text: 'Over 20 years, light use did not go with worse lung function. Few people smoked a lot, so the figures for heavy use are less sure.' },
+      { id: 'stefani-2020-collapsed-lung', text: 'Of 112 people operated on for a collapsed lung, 39 smoked cannabis. They had more damaged lungs than the others. The study cannot tell how much cannabis raises the risk of a collapsed lung.' },
+      { id: 'blount-2020-evali-vitamin-e', text: 'Vitamin E acetate was in the lungs of 48 of 51 patients with vaping injury and in none of 99 healthy people. That points to the oil, but does not prove that it was the cause.' },
+      { id: 'abrams-2007-vapour-smoke', text: 'Vapour from dried cannabis left less carbon monoxide in the breath than smoke, with about the same THC in the blood. The trial had 18 people and did not test the lungs themselves.' },
+      { id: 'zhang-2015-cannabis-lung-cancer', text: 'Once tobacco was allowed for, habitual cannabis smokers had no clearly higher odds of lung cancer (0.96). Few people had smoked a lot, so harm from heavy use cannot be ruled out.' },
+      { id: 'ghasemiesfe-2019-cannabis-cancer', text: 'This review found mixed results for lung cancer. Few people in its studies smoked cannabis without tobacco.' },
+      { id: 'karimi-2026-cannabis-lung-cancer', text: 'Two studies that followed people found about twice the risk of lung cancer (2.06). Four that looked back found no clear link (1.16).' },
+      { id: 'worth-2009-cineole-copd', text: 'No cannabis here: with eucalyptol, a terpene, on top of normal treatment, 28.2% of people with COPD had flare-ups in winter, against 45.5% with placebo.' },
+      { id: 'juergens-2003-cineole-asthma', text: 'No cannabis here either: people with severe asthma could cut their steroid tablets by 36% with eucalyptol, against 7% with placebo. It was a trial of 32 people.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether people who switch from smoke to vapour keep healthier lungs over the years. Our library holds no study that followed them.' },
+      { text: 'What cannabis without tobacco does over decades. In most studies people smoked both, which makes the two hard to separate.', cites: ['ghasemiesfe-2019-cannabis-cancer', 'stefani-2020-collapsed-lung'] },
+    ],
+    safety: [
+      { text: 'Of 50 patients with vaping injury, 47 had traces of THC or said that they had vaped it. The study does not tell where the products came from.', cites: ['blount-2020-evali-vitamin-e'] },
+      { text: 'Heated terpenes break down too. In a simulated dab, adding about 10% terpenes to THC gave about four times the methacrolein and ten times the benzene. The modelled risk was still far lower than for smoking.', cites: ['meehan-atrash-2019-aerosol'] },
+    ],
+    next: ['cancer', 'heart', 'children-at-home'],
   },
   {
     slug: 'pregnancy',
@@ -829,6 +1128,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'nidey-2026-breastfed-development',
         text: 'This does not show that cannabis in breast milk is harmless. All of these babies had been exposed before birth, and the abstract does not say whether their mothers went on using cannabis. Among them, developmental delay was not clearly more or less common in those who were breastfed. The authors see it as support for guidance that using cannabis is no reason against breastfeeding.',
       },
+      { id: 'tadesse-2024-pregnancy-autism', text: 'Children whose mothers used cannabis in pregnancy had a slightly higher risk of autism (1.30). It is a link from 4 studies, and family traits or tobacco may explain part of it.' },
     ],
     lab: [],
     gaps: [
@@ -919,6 +1219,10 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'leung-2020-cud',
         text: 'About 13% of people who use cannabis meet the criteria for dependence. Among young people who use it weekly or daily, the risk is about 33%.',
       },
+      { id: 'bahji-2020-withdrawal', text: 'Withdrawal symptoms were found in 47% of people who used cannabis regularly and stopped: 17% in the general population and 87% among people in hospital treatment. The studies differ very widely.' },
+      { id: 'spiga-2025-cochrane-medicines-dependence', text: 'No medicine tested so far has clearly helped people quit. Those with THC did no better than placebo (1.04 times as likely), and CBD rests on one trial with 68 people.' },
+      { id: 'lintzeris-2019-nabiximols-dependence', text: 'With a mouth spray of THC and CBD, people reported using cannabis on 35.0 days in 12 weeks, against 53.1 days with placebo. The spray holds THC itself, and about half stopped treatment early.' },
+      { id: 'gates-2016-cochrane-talking-treatment', text: 'People who got a talking treatment used cannabis on 5.67 fewer days than people who got little or nothing. Only about a quarter were not using at the last check.' },
     ],
     lab: [],
     gaps: [
@@ -928,7 +1232,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     safety: [
       { text: 'The risk of dependence among young people who use cannabis weekly or daily could lie anywhere from 22% to 44%.', cites: ['leung-2020-cud'] },
     ],
-    next: ['heart', 'teenagers', 'psychosis'],
+    next: ['teenagers', 'psychosis', 'headache'],
   },
   {
     slug: 'teenagers',
@@ -974,13 +1278,40 @@ export const TOPIC_PAGES: TopicPage[] = [
     safety: [
       { text: 'The twin study may have missed a small effect, and it does not show that heavy teenage use is safe.', cites: ['jackson-2016-twins-iq'] },
     ],
-    next: ['depression', 'psychosis', 'memory'],
+    next: ['children-at-home', 'depression', 'psychosis'],
+  },
+  {
+    slug: 'children-at-home',
+    name: 'small children at home',
+    harmsFirst: true,
+    urgent: 'If a child has swallowed cannabis, call your local emergency number or poison centre right away.',
+    answer: [
+      { text: 'Small children who find cannabis edibles at home swallow them by accident, and some end up in hospital. Reported cases in the US rose from 207 in 2017 to 3,054 in 2021.', cites: ['tweet-2023-edibles-children'] },
+      { text: 'Where edibles went on sale in Canada, the share of child poisonings in hospital that were due to cannabis more than doubled. Where they were not sold, it did not clearly rise.', cites: ['myran-2023-edibles-children'] },
+    ],
+    people: [
+      { id: 'myran-2023-edibles-children', text: 'The share of hospital stays for poisoning that were due to cannabis rose 2.16 times once edibles were sold, and 1.18 times, which could be chance, where they were not. The pandemic began at about the same time.' },
+      { id: 'tweet-2023-edibles-children', text: 'Of 7,043 reported cases in children under 6, 97.7% happened in a home and 22.7% led to hospital admission. Calls to poison centers miss cases that nobody reports.' },
+      { id: 'richards-2017-children-ingestion', text: 'Unusual sleepiness was the most common sign, then unsteady movement. In published case reports 18% needed intensive care, but such reports tend to describe the worst cases.' },
+      { id: 'cohen-2023-severe-children', text: 'Edibles went with higher odds of a severe course (5.5). All children of 10 and younger in this study had eaten edibles. It covers teenagers as well, and probably more severe cases than usual.' },
+      { id: 'schmidt-2025-california-children', text: 'After legalization in California, reports went up most of all in children under 5. Many edibles looked like popular sweets. The study did not test whether plainer packaging helps.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether plain or child-proof packaging prevents poisoning. Our library holds no study that tested it.' },
+      { note: 'Whether a poisoning leaves any lasting mark. None of the studies here followed the children for long.' },
+    ],
+    safety: [
+      { text: 'In children described one by one, 71% were unusually sleepy, 14% moved unsteadily and 6% needed a breathing tube.', cites: ['richards-2017-children-ingestion'] },
+      { text: 'Nearly all cases happened at home: 97.7% in US reports, and 94.0% in reports from California.', cites: ['tweet-2023-edibles-children', 'schmidt-2025-california-children'] },
+    ],
+    next: ['teenagers', 'pregnancy', 'lungs'],
   },
   {
     slug: 'inflammation',
     name: 'inflammation',
     answer: [
-      { note: 'Our library holds no trial of cannabis or CBD for an inflammatory disease in people. What follows is about terpenes, plant oils and mixtures.' },
+      { text: 'In Crohn’s disease, an oil with CBD and THC eased symptoms, but not the inflammation itself. It was a small trial.', cites: ['naftali-2021-crohns-oil'] },
       {
         text: 'Several terpenes calm inflammation in animals and cells.',
         cites: ['fernandes-2007-humulene', 'gertsch-2008-bcp-cb2', 'mcdougall-2022-myrcene-arthritis'],
@@ -1009,6 +1340,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         beside: true,
         text: 'People with severe asthma could cut their steroid tablets by 36% with eucalyptol, against 7% with placebo. It was a small trial.',
       },
+      { id: 'naftali-2021-crohns-oil', text: 'An oil with CBD and THC eased the symptoms of Crohn’s disease, but the bowel looked no better than with placebo, and signs of inflammation did not change.' },
+      { id: 'kehrl-2004-cineole-sinusitis', beside: true, text: 'People with an acute sinus infection had fewer symptoms after a week on eucalyptol than on placebo. Both groups improved.' },
+      { id: 'fischer-2013-cineole-bronchitis', beside: true, text: 'People with acute bronchitis coughed somewhat less after 4 days on eucalyptol. After 10 days there was no clear difference.' },
+      { id: 'worth-2012-cineole-asthma', beside: true, text: 'Eucalyptol on top of normal treatment did better than placebo over 6 months in asthma. The abstract does not say by how much.' },
+      { id: 'hu-2025-cineole-chronic-sinusitis', beside: true, text: 'Capsules of eucalyptol, limonene and pinene helped sinus symptoms more than placebo at 4 weeks, but not clearly at 8 weeks, the main test.' },
     ],
     lab: [
       { id: 'fernandes-2007-humulene', text: 'Humulene and beta-caryophyllene reduced swelling in mice and rats.' },
@@ -1027,7 +1363,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles found no clinical study of humulene.' },
     ],
     gaps: [
-      { note: 'Whether cannabis or CBD eases an inflammatory disease in people. Trials may exist that we have not added.' },
+      { text: 'Whether cannabis or CBD calms inflammation in people. The trial we hold in Crohn’s disease lasted eight weeks and saw no change in it.', cites: ['naftali-2021-crohns-oil'] },
       { note: 'Whether the amounts of terpenes in cannabis are enough to do anything to inflammation.' },
     ],
     safety: [
@@ -1037,7 +1373,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { text: 'The asthma trial is no reason to change asthma medicine without a doctor.', cites: ['juergens-2003-cineole-asthma'] },
     ],
-    next: ['pain', 'cancer'],
+    next: ['gut', 'pain', 'lungs'],
   },
   {
     slug: 'cancer',
@@ -1094,6 +1430,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'miller-2013-limonene-breast',
         text: 'Limonene taken before breast surgery built up in breast tissue. There was no placebo group, and nobody measured whether anyone did better.',
       },
+      { id: 'vigushin-1998-limonene-cancer-phase1', text: 'Very large swallowed doses of limonene caused nausea, vomiting and diarrhoea in people with advanced cancer. One person had a partial response, and none of 10 more treated afterwards did.' },
     ],
     lab: [
       {

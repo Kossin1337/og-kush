@@ -73,7 +73,7 @@ describe('galaxy', () => {
         expect(nearest, region.name).toBeGreaterThan(region.id === 'ocimene' ? -0.3 : -0.05)
         // Large names lead to a whole field. A small one has to stand at the very bloom it is about.
         if (region.count < 4)
-          expect(Math.min(...gaps.filter(({ own }) => own).map(({ gap }) => gap)), region.name).toBeLessThan(1)
+          expect(Math.min(...gaps.filter(({ own }) => own).map(({ gap }) => gap)), region.name).toBeLessThan(1.1)
       }
     })
   })

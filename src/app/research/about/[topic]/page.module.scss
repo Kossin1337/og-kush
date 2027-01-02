@@ -64,6 +64,75 @@
     --deep-head: #c6e37a;
   }
 
+  // The edge of a migraine aura.
+  &[data-topic='headache'] {
+    --day: conic-gradient(from 210deg at 78% 46%, #ffcf5c 0 3deg, #c13b8f 9deg, #7a2a9c 34deg, #3a1260 92deg, #230a3f 200deg, #3a1260 330deg, #c13b8f 356deg, #ffcf5c) #230a3f;
+    --deep: #230a3f;
+    --deep-head: #ffcf5c;
+  }
+
+  // A muscle drawn tight, in cool blue.
+  &[data-topic='muscle-spasms'] {
+    --day: linear-gradient(165deg, #8fd0ff, #d6eeff 72%) #b4dfff;
+    --day-ink: #04243f;
+    --day-cite: #{$trichome};
+    --deep: #04243f;
+    --deep-head: #9fd6ff;
+  }
+
+  // Night watch.
+  &[data-topic='ptsd'] {
+    --day: radial-gradient(40% 54% at 74% 50%, #6b7f2f, #33421a 58%, #141c0a) #141c0a;
+    --deep: #141c0a;
+    --deep-head: #dcec92;
+  }
+
+  &[data-topic='autism'] {
+    --day: linear-gradient(20deg, #b9bfff, #e6e8ff 70%) #d0d4ff;
+    --day-ink: #15163f;
+    --day-cite: #{$trichome};
+    --seed-above: #15163f;
+    --deep: #15163f;
+    --deep-head: #c3c8ff;
+  }
+
+  &[data-topic='gut'] {
+    --day: linear-gradient(200deg, #ffb6c9, #ffe0e7 75%) #ffd0dc;
+    --day-ink: #3d0a1e;
+    --day-cite: #{$trichome};
+    --deep: #3d0a1e;
+    --deep-head: #ffb6c9;
+  }
+
+  // A warm kitchen.
+  &[data-topic='appetite'] {
+    --day: radial-gradient(56% 70% at 76% 48%, #fff0b3, #ffd35c 62%, #f7bd2f) #ffd35c;
+    --day-ink: #2e1e00;
+    --day-cite: #fff3cc;
+    --seed-above: #2e1e00;
+    --seed-aboveTerpene: #5a2bc4;
+    --deep: #2e1e00;
+    --deep-head: #ffd35c;
+  }
+
+  // Smoke.
+  &[data-topic='lungs'] {
+    --day: linear-gradient(190deg, #a9b7bd, #dfe7e8 46%, #f3f6f4 82%) #dfe7e8;
+    --day-ink: #141f25;
+    --day-cite: #{$trichome};
+    --deep: #141f25;
+    --deep-head: #cfe0e6;
+  }
+
+  // The colours of sweets, which is the danger.
+  &[data-topic='children-at-home'] {
+    --day: linear-gradient(100deg, #ffc9e2, #fff0b0 48%, #bff5d3) #fff0b0;
+    --day-ink: #2c0a3f;
+    --day-cite: #{$trichome};
+    --deep: #2c0a3f;
+    --deep-head: #ffc9e2;
+  }
+
   // The one topic with a medicine that works: the lamp is on.
   &[data-topic='epilepsy'] {
     --day: radial-gradient(62% 78% at 74% 46%, #{$glow} 0%, #82ec4c 30%, #{$limegreen} 62%, #1fae2e 118%) #{$limegreen};
@@ -199,6 +268,13 @@
     line-height: 1.35;
     text-wrap: pretty;
   }
+}
+
+.page .urgent {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.25;
 }
 
 .split {

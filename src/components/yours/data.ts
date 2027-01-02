@@ -9,7 +9,7 @@ import type { LabStrain } from './jar'
 /** Server only: what the browser needs to know about strains and terpenes, and no more. */
 
 /** Every unit that amounts in flower are published in, as parts of one percent. */
-const TO_PERCENT: Record<string, number> = { 'mg/g': 0.1, 'µg/mg': 0.1, 'µg/g': 0.0001, '% dry weight': 1 }
+const TO_PERCENT: Record<string, number> = { 'mg/g': 0.1, 'µg/mg': 0.1, 'µg/g': 0.0001, '% dry weight': 1, '% by weight': 1 }
 
 export const labStrains: LabStrain[] = strains.flatMap((strain) => {
   const data = measurement(strain)

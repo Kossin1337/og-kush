@@ -1,0 +1,317 @@
+@use '../../../../styles/tokens' as *;
+
+/* Drawings of the pages on headache, muscle spasms, the bowel, the lungs and children. What they share is in Exhibits.module.scss. */
+
+/* ---------- Headache ---------- */
+
+.attacks {
+  section + section {
+    margin-top: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  section ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(0.9rem, 4vw, 4.5rem);
+  }
+
+  h3 {
+    max-width: 22em;
+    margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+    color: var(--mark);
+    font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  li p {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: clamp(2.2rem, 7.5vw, 7rem);
+    line-height: 0.9;
+  }
+
+  // Placebo is white, whatever it is compared with.
+  li:first-child {
+    --mark: #{$trichome};
+  }
+}
+
+/* ---------- Muscle spasms: two halves of the page ---------- */
+
+.sides {
+  display: grid;
+  gap: 4rem clamp(3rem, 7vw, 7.5rem);
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    color: var(--deep-head);
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    line-height: 1;
+  }
+
+  section > p {
+    max-width: 28em;
+    margin: 0 0 1.75rem;
+    font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+    line-height: 1.4;
+  }
+
+  ul {
+    --mark: var(--seed-effect);
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(0.9rem, 2.5vw, 2.5rem);
+  }
+
+  li[data-placebo] {
+    --mark: #{$trichome};
+  }
+
+  li p {
+    margin: 0.8rem 0 0;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: clamp(2.4rem, 5.2vw, 5rem);
+    line-height: 0.9;
+  }
+
+  ul.springs {
+    --tall: clamp(9rem, 17vw, 16.5rem);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // Both hang from the same line, as far as the score fell.
+  .springs li {
+    display: grid;
+    grid-template-rows: var(--tall) auto;
+    border-top: 4px solid var(--deep-head);
+
+    i {
+      display: block;
+      width: 100%;
+      height: calc(var(--drop) * 100%);
+      border-radius: 0 0 1.5rem 1.5rem;
+      background: var(--mark);
+    }
+  }
+
+  .verdict {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 1.5rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+}
+
+/* ---------- The bowel ---------- */
+
+.crohn .slopes {
+  display: grid;
+  gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+
+  > div:first-child {
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
+    path {
+      fill: none;
+      stroke: var(--seed-effect);
+      stroke-width: 9;
+      stroke-linecap: round;
+    }
+
+    circle {
+      fill: var(--seed-effect);
+    }
+
+    [data-placebo] {
+      path {
+        stroke: $trichome;
+      }
+
+      circle {
+        fill: $trichome;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem clamp(2rem, 5vw, 5rem);
+      margin-top: 1.75rem;
+    }
+
+    li {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      color: var(--seed-effect);
+
+      &[data-placebo] {
+        color: $trichome;
+      }
+    }
+
+    strong {
+      display: block;
+      font-weight: 650;
+    }
+
+    b {
+      font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+      line-height: 1;
+    }
+  }
+
+  // One drawing in two parts: on the left it moves, on the right it stands still.
+  .same {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1.75rem;
+    background: #{rgba($trichome, 0.1)};
+
+    > p {
+      margin: 1.25rem 0 0;
+      font-family: var(--font-display), serif;
+      font-size: clamp(1.4rem, 2.1vw, 2rem);
+      font-weight: 800;
+      font-variation-settings: 'SOFT' 100;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+  }
+}
+
+/* ---------- The lungs ---------- */
+
+.tested {
+  display: grid;
+  gap: 3rem clamp(2.5rem, 7vw, 7rem);
+  align-items: end;
+
+  // Both groups have marks of one size, so the wider one holds more people.
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 17fr);
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, clamp(1.35rem, 2.6vw, 2.4rem));
+    gap: clamp(0.35rem, 0.6vw, 0.6rem);
+  }
+
+  i {
+    aspect-ratio: 1;
+    border: 2px solid #{rgba($trichome, 0.55)};
+    border-radius: 50%;
+
+    &[data-oil] {
+      border-color: var(--seed-safety);
+      background: var(--seed-safety);
+    }
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+    line-height: 1.05;
+  }
+
+  b {
+    font-size: clamp(3rem, 6.5vw, 6.25rem);
+    line-height: 0.85;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  }
+}
+
+/* ---------- Children ---------- */
+
+.calls {
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 5vw, 6rem);
+    align-items: end;
+    max-width: 76rem;
+  }
+
+  p {
+    margin: 1rem 0 0;
+    font-size: clamp(1.0625rem, 1.9vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.15;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    line-height: 0.9;
+  }
+
+  li:last-child b {
+    color: var(--seed-safety);
+  }
+}
+
+.pile {
+  --across: 28;
+  --rows: var(--slim);
+  --rest: var(--slim-rest);
+
+  container-type: inline-size;
+
+  @include from($bp-md) {
+    --across: 54;
+    --rows: var(--wide);
+    --rest: var(--wide-rest);
+  }
+
+  i {
+    display: block;
+    height: calc(var(--rows) * 100cqi / var(--across));
+    background: radial-gradient(circle closest-side, var(--seed-safety) 74%, transparent 82%) 0 0 / calc(100cqi / var(--across)) calc(100cqi / var(--across));
+  }
+
+  // The row on top that is not full.
+  i:first-child {
+    width: calc(var(--rest) * 100cqi / var(--across));
+    height: calc(100cqi / var(--across));
+  }
+}

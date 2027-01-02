@@ -1,9 +1,10 @@
 /**
  * Saves the figures beside the evidence on the terpene pages to public/figures: one toy for every person who took part,
  * the animals, the cells and the papers. The numbers are in src/components/research/crowds.ts. Needs no running site:
- *   node scripts/blooms/figures.mjs
+ *   node scripts/blooms/figures.mjs             all of them, a few minutes
+ *   node scripts/blooms/figures.mjs --missing   only those that are not there yet
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
@@ -31,7 +32,9 @@ const pages = await Promise.all(
     return page
   }),
 )
-rmSync(out, { recursive: true, force: true })
+const missing = process.argv.includes('--missing')
+const there = (name) => missing && existsSync(`${out}/${name}.webp`)
+if (!missing) rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 let bytes = 0
 const save = async (name, url, side = SIZE) => {
@@ -45,8 +48,8 @@ const save = async (name, url, side = SIZE) => {
 }
 const { crowds, things } = await pages[0].evaluate(() => ({ crowds: window.figures.crowds, things: Object.keys(window.figures.things) }))
 const jobs = [
-  ...things.map((name) => async (page) => save(name, await page.evaluate(([name, size]) => window.figures.things[name](size), [name, SIZE * 2]))),
-  ...crowds.map((one) => async (page) => {
+  ...things.filter((name) => !there(name)).map((name) => async (page) => save(name, await page.evaluate(([name, size]) => window.figures.things[name](size), [name, SIZE * 2]))),
+  ...crowds.filter(({ file }) => !there(file)).map((one) => async (page) => {
     const url = await page.evaluate(([one, size]) => window.figures.crowd(one, size), [one, SIZE * 2])
     return save(one.file, url, one.figures > 90 ? 720 : SIZE)
   }),
@@ -57,4 +60,4 @@ await Promise.all(
   }),
 )
 await browser.close()
-console.log(`${things.length + crowds.length} pictures, ${Math.round(bytes / 1024)} KB`)
+console.log(`Up to ${things.length + crowds.length} pictures, ${Math.round(bytes / 1024)} KB`)

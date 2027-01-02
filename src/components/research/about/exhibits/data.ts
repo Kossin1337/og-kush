@@ -92,7 +92,12 @@ export const NIGHT = {
 
 /* ---------- The heart: sizes of risk. The figures are `ranges` in the data, picked by paper and position. ---------- */
 
-export const HEART: { name: string; rows: { paperId: string; range: number; who: string }[] }[] = [
+/** `range` is the place of the range in the paper's entry. */
+export interface RangeGroup {
+  name: string
+  rows: { paperId: string; range: number; who: string }[]
+}
+export const HEART: RangeGroup[] = [
   {
     name: 'Heart attack',
     rows: [
@@ -192,6 +197,102 @@ export const SHARES = {
     { range: 0, what: 'have a cannabis use disorder', who: 'People who use cannabis.' },
     { range: 1, what: 'are dependent', who: 'People who use cannabis.' },
     { range: 2, what: 'become dependent', who: 'Young people who use it weekly or daily.' },
+  ],
+}
+
+/** People who had used cannabis regularly and stopped. */
+export const STOPPING = {
+  paperId: 'bahji-2020-withdrawal',
+  groups: [
+    { range: 2, who: 'In the general population.' },
+    { range: 1, who: 'In outpatient treatment.' },
+    { range: 0, who: 'In hospital treatment.' },
+  ],
+}
+
+/* ---------- Headache: out of a hundred attacks ---------- */
+
+export const ATTACKS = {
+  paperId: 'schuster-2026-acute-migraine',
+  columns: ['Placebo', 'THC', 'THC and CBD'],
+  rows: [
+    { name: 'Attacks in which pain had eased after two hours', shares: [46.6, 68.9, 67.2], result: 'effect' },
+    { name: 'Times people felt euphoric, an hour after use', shares: [7, 36, 29], result: 'safety' },
+  ],
+} as const
+
+/* ---------- Muscle spasms: asked, and examined ---------- */
+
+export const ASKED = {
+  paperId: 'zajicek-2003-cams-spasticity',
+  rows: [
+    { name: 'Placebo', share: 46 },
+    { name: 'THC', share: 60 },
+    { name: 'Cannabis extract', share: 61 },
+  ],
+}
+export const EXAMINED = {
+  paperId: 'bethoux-2024-nabiximols-muscle-tone',
+  rows: [
+    { name: 'Placebo', drop: 0.26 },
+    { name: 'THC and CBD spray', drop: 0.23 },
+  ],
+}
+
+/* ---------- The bowel: a score that fell, and records that disagree ---------- */
+
+export const CROHN = {
+  paperId: 'naftali-2021-crohns-oil',
+  lines: [
+    { name: 'Placebo', from: 264, to: 237 },
+    { name: 'CBD and THC oil', from: 282, to: 166 },
+  ],
+}
+export const RECORDS: RangeGroup[] = [
+  {
+    name: 'One set of records: more trouble',
+    rows: [
+      { paperId: 'glickman-2024-bowel-disease-outcomes', range: 0, who: 'Visits to an emergency department' },
+      { paperId: 'glickman-2024-bowel-disease-outcomes', range: 1, who: 'Stays in hospital' },
+      { paperId: 'glickman-2024-bowel-disease-outcomes', range: 2, who: 'Prescribed opioids' },
+    ],
+  },
+  {
+    name: 'Another set: fewer complications',
+    rows: [
+      { paperId: 'mbachi-2019-crohns-hospital', range: 0, who: 'A fistula or an abscess' },
+      { paperId: 'mbachi-2019-crohns-hospital', range: 1, who: 'The large bowel removed' },
+    ],
+  },
+]
+
+/* ---------- The lungs: what was in the fluid of each person, and what daily users report ---------- */
+
+export const VAPING = { paperId: 'blount-2020-evali-vitamin-e', patients: 51, oil: 48, healthy: 99 }
+export const BREATHING: RangeGroup[] = [
+  {
+    name: 'Asthma',
+    rows: [
+      { paperId: 'rustagi-2026-asthma-copd', range: 2, who: 'All adults asked' },
+      { paperId: 'rustagi-2026-asthma-copd', range: 1, who: 'Those who never smoked tobacco' },
+    ],
+  },
+  {
+    name: 'COPD, a lasting lung disease',
+    rows: [
+      { paperId: 'rustagi-2026-asthma-copd', range: 3, who: 'All adults asked' },
+      { paperId: 'rustagi-2026-asthma-copd', range: 0, who: 'Those who never smoked tobacco' },
+    ],
+  },
+]
+
+/* ---------- Small children: one dot for every child ---------- */
+
+export const CALLS = {
+  paperId: 'tweet-2023-edibles-children',
+  years: [
+    { year: 2017, children: 207 },
+    { year: 2021, children: 3054 },
   ],
 }
 

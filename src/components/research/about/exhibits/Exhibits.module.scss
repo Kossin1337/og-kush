@@ -585,6 +585,10 @@
     color: var(--seed-safety);
   }
 
+  [data-clear='less'] & {
+    color: var(--seed-effect);
+  }
+
   // The line of no difference.
   &::before {
     position: absolute;
@@ -996,6 +1000,14 @@
 }
 
 /* ---------- Dependence: three fields of the same seeds, side by side at every width ---------- */
+
+/* A second question in the same drawing. */
+.exhibit .second {
+  margin: clamp(3rem, 6vw, 5.5rem) 0 clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--deep-head);
+  font-size: clamp(1.6rem, 2.9vw, 2.75rem);
+  line-height: 1.02;
+}
 
 .shares {
   ul {

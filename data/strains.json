@@ -374,6 +374,84 @@
       ],
       "verification": "full-text"
     },
+    "otherProfiles": [
+      {
+        "unit": "% by weight",
+        "n": null,
+        "method": null,
+        "values": {
+          "alpha-pinene": 0.369,
+          "myrcene": 0.612,
+          "limonene": 0.023,
+          "linalool": 0.021,
+          "beta-caryophyllene": 0.132,
+          "humulene": 0.039,
+          "nerolidol": 0.046,
+          "bisabolol": 0.013
+        },
+        "sourceIds": [
+          "baron-2018-headache-strains"
+        ],
+        "sources": [
+          {
+            "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "Measured by the company that grows it. It tested for eight terpenes only, and terpinolene was not one of them."
+      },
+      {
+        "unit": "% peak area",
+        "n": 1,
+        "method": "HS-SPME-GC-MS",
+        "values": {
+          "alpha-pinene": 2.17,
+          "camphene": 0.11,
+          "beta-pinene": 2.65,
+          "myrcene": 3.76,
+          "limonene": 4.07,
+          "ocimene": 4.7,
+          "terpinolene": 13.82,
+          "linalool": 0.72,
+          "beta-caryophyllene": 10.82,
+          "humulene": 4.26,
+          "nerolidol": 0.07,
+          "bisabolol": 0.14,
+          "selina-3-7-11-diene": 11.0
+        },
+        "spread": {
+          "alpha-pinene": 0.08,
+          "camphene": 0.01,
+          "beta-pinene": 0.08,
+          "myrcene": 0.36,
+          "limonene": 0.28,
+          "ocimene": 0.71,
+          "terpinolene": 1.46,
+          "linalool": 0.06,
+          "beta-caryophyllene": 0.57,
+          "humulene": 2.24,
+          "nerolidol": 0.05,
+          "bisabolol": 0.08,
+          "selina-3-7-11-diene": 0.82
+        },
+        "sourceIds": [
+          "janta-2024-volatilomics"
+        ],
+        "sources": [
+          {
+            "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "One flower sample supplied in Thailand. A share of the signal, not an amount."
+      }
+    ],
     "aromas": [
       "earthy",
       "hashy",
@@ -615,6 +693,36 @@
       ],
       "verification": "full-text"
     },
+    "otherProfiles": [
+      {
+        "unit": "% by weight",
+        "n": null,
+        "method": null,
+        "values": {
+          "alpha-pinene": 0.045,
+          "myrcene": 0.168,
+          "limonene": 0.192,
+          "linalool": 0.203,
+          "beta-caryophyllene": 0.353,
+          "humulene": 0.169,
+          "nerolidol": 0.039,
+          "bisabolol": 0.13
+        },
+        "sourceIds": [
+          "baron-2018-headache-strains"
+        ],
+        "sources": [
+          {
+            "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "Measured by the company that grows it. It tested for eight terpenes only, and terpinolene was not one of them."
+      }
+    ],
     "aromas": [
       "earthy",
       "citrus"
@@ -1009,6 +1117,84 @@
       ],
       "verification": "full-text"
     },
+    "otherProfiles": [
+      {
+        "unit": "% by weight",
+        "n": null,
+        "method": null,
+        "values": {
+          "alpha-pinene": 0.032,
+          "myrcene": 0.093,
+          "limonene": 0.195,
+          "linalool": 0.006,
+          "beta-caryophyllene": 0.106,
+          "humulene": 0.032,
+          "nerolidol": 0.034,
+          "bisabolol": 0.051
+        },
+        "sourceIds": [
+          "baron-2018-headache-strains"
+        ],
+        "sources": [
+          {
+            "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "Measured by the company that grows it. It tested for eight terpenes only, and terpinolene was not one of them."
+      },
+      {
+        "unit": "% peak area",
+        "n": 1,
+        "method": "HS-SPME-GC-MS",
+        "values": {
+          "alpha-pinene": 3.37,
+          "camphene": 0.21,
+          "beta-pinene": 4.69,
+          "myrcene": 4.61,
+          "limonene": 3.78,
+          "ocimene": 3.32,
+          "terpinolene": 12.92,
+          "linalool": 1.14,
+          "beta-caryophyllene": 15.51,
+          "humulene": 6.22,
+          "nerolidol": 0.05,
+          "bisabolol": 0.06,
+          "selina-3-7-11-diene": 1.8
+        },
+        "spread": {
+          "alpha-pinene": 0.1,
+          "camphene": 0.05,
+          "beta-pinene": 0.16,
+          "myrcene": 0.22,
+          "limonene": 0.2,
+          "ocimene": 0.16,
+          "terpinolene": 0.52,
+          "linalool": 0.05,
+          "beta-caryophyllene": 0.32,
+          "humulene": 0.17,
+          "nerolidol": 0.01,
+          "bisabolol": 0.01,
+          "selina-3-7-11-diene": 0.11
+        },
+        "sourceIds": [
+          "janta-2024-volatilomics"
+        ],
+        "sources": [
+          {
+            "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "One flower sample supplied in Thailand. A share of the signal, not an amount."
+      }
+    ],
     "aromas": [
       "spicy",
       "woody",
@@ -1584,20 +1770,33 @@
     "name": "Cannatonic",
     "aliases": [],
     "type": "hybrid",
-    "terpeneProfile": null,
-    "dominantTerpenes": [
-      "myrcene",
-      "pinene",
-      "beta-caryophyllene"
-    ],
-    "dominantSources": [
-      {
-        "title": "Leafly: Cannatonic",
-        "url": "https://www.leafly.com/strains/cannatonic",
-        "sourceType": "community",
-        "verification": "full-text"
-      }
-    ],
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.059,
+        "myrcene": 0.152,
+        "limonene": 0.038,
+        "linalool": 0.022,
+        "beta-caryophyllene": 0.099,
+        "humulene": 0.032,
+        "nerolidol": 0.015,
+        "bisabolol": 0.035
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
     "aromas": [
       "strawberry",
       "cherry",
@@ -1646,7 +1845,7 @@
         }
       ]
     },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. Plants in a light trial held 7 to 11% CBD (PMC10004775). The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. Plants in a light trial held 7 to 11% CBD (PMC10004775). The THC and CBD figures come from the same table. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "haze",
@@ -2403,20 +2602,31 @@
       "Berry Blue"
     ],
     "type": "indica",
-    "terpeneProfile": null,
-    "dominantTerpenes": [
-      "myrcene",
-      "beta-caryophyllene",
-      "pinene"
-    ],
-    "dominantSources": [
-      {
-        "title": "Leafly: Blueberry",
-        "url": "https://www.leafly.com/strains/blueberry",
-        "sourceType": "community",
-        "verification": "full-text"
-      }
-    ],
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "myrcene": 0.333,
+        "linalool": 0.052,
+        "beta-caryophyllene": 0.324,
+        "humulene": 0.089,
+        "nerolidol": 0.021,
+        "bisabolol": 0.023
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
     "aromas": [
       "berry",
       "sweet",
@@ -2453,7 +2663,7 @@
         }
       ]
     },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. The THC and CBD figures come from the Canadian producer that grows and sells it. Type is Leafly's label, not a chemical class."
+    "notes": "Not detected: alpha-pinene, limonene. The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. The THC and CBD figures come from the same table. Type is Leafly's label, not a chemical class."
   },
   {
     "id": "hindu-kush",
@@ -2519,20 +2729,33 @@
       "Afghanistan"
     ],
     "type": "indica",
-    "terpeneProfile": null,
-    "dominantTerpenes": [
-      "terpinolene",
-      "myrcene",
-      "pinene"
-    ],
-    "dominantSources": [
-      {
-        "title": "Leafly: Afghani",
-        "url": "https://www.leafly.com/strains/afghani",
-        "sourceType": "community",
-        "verification": "full-text"
-      }
-    ],
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.024,
+        "myrcene": 0.101,
+        "limonene": 0.036,
+        "linalool": 0.033,
+        "beta-caryophyllene": 0.132,
+        "humulene": 0.055,
+        "nerolidol": 0.032,
+        "bisabolol": 0.066
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
     "aromas": [
       "earthy",
       "sweet",
@@ -2566,7 +2789,7 @@
         }
       ]
     },
-    "notes": "Ranking only, from Leafly's strain page (products tested in Leafly-certified labs; no amounts or sample count seen). Leafly does not say which form of pinene. A Canadian producer measured 15.6% THC in the version it sells (PMC5968020). Type is Leafly's label, not a chemical class."
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. Leafly lists terpinolene first, but this table did not test for it. The same table gives 15.6% THC (PMC5968020). Type is Leafly's label, not a chemical class."
   },
   {
     "id": "cheese",
@@ -3901,6 +4124,84 @@
       ],
       "verification": "full-text"
     },
+    "otherProfiles": [
+      {
+        "unit": "% by weight",
+        "n": null,
+        "method": null,
+        "values": {
+          "alpha-pinene": 0.037,
+          "myrcene": 0.217,
+          "limonene": 0.208,
+          "linalool": 0.159,
+          "beta-caryophyllene": 0.319,
+          "humulene": 0.149,
+          "nerolidol": 0.024,
+          "bisabolol": 0.11
+        },
+        "sourceIds": [
+          "baron-2018-headache-strains"
+        ],
+        "sources": [
+          {
+            "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "Measured by the company that grows it. It tested for eight terpenes only, and terpinolene was not one of them."
+      },
+      {
+        "unit": "% peak area",
+        "n": 1,
+        "method": "HS-SPME-GC-MS",
+        "values": {
+          "alpha-pinene": 1.91,
+          "camphene": 0.22,
+          "beta-pinene": 1.08,
+          "myrcene": 5.2,
+          "limonene": 5.97,
+          "ocimene": 0.5,
+          "terpinolene": 1.19,
+          "linalool": 3.8,
+          "beta-caryophyllene": 10.53,
+          "nerolidol": 0.23,
+          "guaiol": 0.05,
+          "bisabolol": 0.32,
+          "selina-3-7-11-diene": 24.38
+        },
+        "spread": {
+          "alpha-pinene": 0.15,
+          "camphene": 0.02,
+          "beta-pinene": 0.57,
+          "myrcene": 0.38,
+          "limonene": 0.42,
+          "ocimene": 0.05,
+          "terpinolene": 0.09,
+          "linalool": 0.29,
+          "beta-caryophyllene": 0.48,
+          "nerolidol": 0.04,
+          "guaiol": 0.0,
+          "bisabolol": 0.06,
+          "selina-3-7-11-diene": 0.9
+        },
+        "sourceIds": [
+          "janta-2024-volatilomics"
+        ],
+        "sources": [
+          {
+            "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+            "sourceType": "academic",
+            "verification": "full-text"
+          }
+        ],
+        "verification": "full-text",
+        "note": "One flower sample supplied in Thailand. A share of the signal, not an amount."
+      }
+    ],
     "aromas": [
       "spicy",
       "herbal",
@@ -4692,19 +4993,33 @@
     "name": "Pink Kush",
     "aliases": [],
     "type": null,
-    "terpeneProfile": null,
-    "dominantTerpenes": [
-      "beta-caryophyllene",
-      "limonene"
-    ],
-    "dominantSources": [
-      {
-        "title": "Comprehensive Profiling of Terpenes and Terpenoids in Different Cannabis Strains Using GC × GC-TOFMS",
-        "url": "https://www.mdpi.com/2297-8739/10/9/500",
-        "sourceType": "academic",
-        "verification": "search-snippet"
-      }
-    ],
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.019,
+        "myrcene": 0.187,
+        "limonene": 0.178,
+        "linalool": 0.148,
+        "beta-caryophyllene": 0.317,
+        "humulene": 0.093,
+        "nerolidol": 0.058,
+        "bisabolol": 0.124
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
     "aromas": [
       "sweet",
       "floral",
@@ -4751,26 +5066,40 @@
         }
       ]
     },
-    "notes": "Ranking only, from one study that reports each terpene as a share of the signal. Caryophyllene was 15.8%, limonene 1.8% and alpha-pinene 0.3%. Myrcene and beta-pinene could not be told apart and came to 1.35% together. We could not see the humulene value, so it may belong ahead of limonene. The THC and CBD figures come from the Canadian producer that grows and sells it."
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. Another study gives shares of the signal instead of amounts. Caryophyllene led there too, with 15.8%. The THC and CBD figures come from the same table."
   },
   {
     "id": "headband",
     "name": "Headband",
     "aliases": [],
     "type": null,
-    "terpeneProfile": null,
-    "dominantTerpenes": [
-      "limonene",
-      "myrcene"
-    ],
-    "dominantSources": [
-      {
-        "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
-        "sourceType": "academic",
-        "verification": "full-text"
-      }
-    ],
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.028,
+        "myrcene": 0.238,
+        "limonene": 0.23,
+        "linalool": 0.138,
+        "beta-caryophyllene": 0.318,
+        "humulene": 0.094,
+        "nerolidol": 0.065,
+        "bisabolol": 0.124
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
     "aromas": [
       "lemon",
       "diesel"
@@ -4816,7 +5145,7 @@
         }
       ]
     },
-    "notes": "Ranking only, from the chemical groups in Fischedick 2017. The study places it with OG Kush types that hold about twice as much limonene as myrcene. No amounts for this name were seen. The THC and CBD figures come from the Canadian producer that grows and sells it."
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. Another study, Fischedick 2017, places it with OG Kush types that hold about twice as much limonene as myrcene. Here the two are about equal. The THC and CBD figures come from the same table."
   },
   {
     "id": "animal-cookies",
@@ -5986,5 +6315,1118 @@
     ],
     "cannabinoids": null,
     "notes": "Ranking only, from Leafly's strain page (no amounts or sample count seen)."
+  },
+  {
+    "id": "og-shark",
+    "name": "OG Shark",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.022,
+        "myrcene": 0.194,
+        "limonene": 0.191,
+        "linalool": 0.136,
+        "beta-caryophyllene": 0.263,
+        "humulene": 0.078,
+        "nerolidol": 0.023,
+        "bisabolol": 0.107
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": {
+      "thc": {
+        "min": 21.4,
+        "max": 21.4,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 22.8,
+        "max": 22.8,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too."
+  },
+  {
+    "id": "lemon-sour-diesel",
+    "name": "Lemon Sour Diesel",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.127,
+        "myrcene": 0.235,
+        "limonene": 0.037,
+        "linalool": 0.026,
+        "beta-caryophyllene": 0.169,
+        "humulene": 0.067,
+        "nerolidol": 0.022,
+        "bisabolol": 0.026
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": {
+      "thc": {
+        "min": 18.3,
+        "max": 18.3,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 19.9,
+        "max": 19.9,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too."
+  },
+  {
+    "id": "jean-guy",
+    "name": "Jean Guy",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.031,
+        "myrcene": 0.066,
+        "limonene": 0.069,
+        "linalool": 0.063,
+        "beta-caryophyllene": 0.156,
+        "humulene": 0.047,
+        "nerolidol": 0.05,
+        "bisabolol": 0.052
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": {
+      "thc": {
+        "min": 17.3,
+        "max": 17.3,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 0,
+        "max": 0,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 18.1,
+        "max": 18.1,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 0.1,
+        "max": 0.1,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too."
+  },
+  {
+    "id": "black-tuna",
+    "name": "Black Tuna",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.026,
+        "myrcene": 0.139,
+        "limonene": 0.149,
+        "linalool": 0.077,
+        "beta-caryophyllene": 0.267,
+        "humulene": 0.088,
+        "nerolidol": 0.033,
+        "bisabolol": 0.054
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too. THC and CBD are left out: the table prints THCA 21.8 but THC 0.2, CBDA 0.1, CBD 0. Every other strain with a THCA figure has a THC figure close to it, so 0.2 looks like a printing error."
+  },
+  {
+    "id": "warlock-cbd",
+    "name": "Warlock CBD",
+    "aliases": [
+      "CBD Warlock"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.05,
+        "myrcene": 0.298,
+        "limonene": 0.199,
+        "linalool": 0.051,
+        "beta-caryophyllene": 0.173,
+        "humulene": 0.102,
+        "nerolidol": 0.023,
+        "bisabolol": 0.032
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": {
+      "thc": {
+        "min": 11,
+        "max": 11,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 11.4,
+        "max": 11.4,
+        "unit": "% by weight"
+      },
+      "thca": {
+        "min": 11.4,
+        "max": 11.4,
+        "unit": "% by weight"
+      },
+      "cbda": {
+        "min": 12.6,
+        "max": 12.6,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too."
+  },
+  {
+    "id": "sweet-skunk-cbd",
+    "name": "Sweet Skunk CBD",
+    "aliases": [
+      "CBD Sweet Skunk"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% by weight",
+      "n": null,
+      "method": null,
+      "values": {
+        "alpha-pinene": 0.054,
+        "myrcene": 0.162,
+        "limonene": 0.042,
+        "linalool": 0.014,
+        "beta-caryophyllene": 0.051,
+        "humulene": 0.019,
+        "nerolidol": 0.015,
+        "bisabolol": 0.028
+      },
+      "sourceIds": [
+        "baron-2018-headache-strains"
+      ],
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": {
+      "thc": {
+        "min": 9.1,
+        "max": 9.1,
+        "unit": "% by weight"
+      },
+      "cbd": {
+        "min": 11.2,
+        "max": 11.2,
+        "unit": "% by weight"
+      },
+      "basis": null,
+      "n": null,
+      "method": "Not described in the paper, which does not say whether THC includes THCA; tested by the company that grows it",
+      "sources": [
+        {
+          "title": "Patterns of medicinal cannabis use, strain analysis, and substitution effect among patients with migraine, headache, arthritis, and chronic pain in a medicinal cannabis cohort",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ]
+    },
+    "notes": "The Canadian producer that grows and sells it did the measuring. The paper names no lab method and no number of samples. It tested for eight terpenes, so others such as terpinolene and ocimene may be there too."
+  },
+  {
+    "id": "thin-mints",
+    "name": "Thin Mints",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 6,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "beta-pinene": 0.6,
+        "myrcene": 2.2,
+        "limonene": 3.3,
+        "linalool": 1.5,
+        "beta-caryophyllene": 7.1,
+        "humulene": 3.4,
+        "bisabolol": 0.4
+      },
+      "spread": {
+        "beta-pinene": 0.1,
+        "myrcene": 1.1,
+        "limonene": 0.9,
+        "linalool": 0.7,
+        "beta-caryophyllene": 2.5,
+        "humulene": 1.1,
+        "bisabolol": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Thin Mints is often described as a cut of Girl Scout Cookies; the paper lists the two as separate cultivars (16 and 6 samples) with very similar profiles."
+  },
+  {
+    "id": "fortune-cookies",
+    "name": "Fortune Cookies",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 5,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "beta-pinene": 0.6,
+        "myrcene": 1.6,
+        "limonene": 3.6,
+        "linalool": 1.8,
+        "beta-caryophyllene": 8.2,
+        "humulene": 4.0,
+        "bisabolol": 0.6
+      },
+      "spread": {
+        "beta-pinene": 0.1,
+        "myrcene": 0.5,
+        "limonene": 1.0,
+        "linalool": 0.4,
+        "beta-caryophyllene": 1.9,
+        "humulene": 0.9,
+        "bisabolol": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: alpha-pinene, ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
+  },
+  {
+    "id": "crown-og",
+    "name": "Crown OG",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 5,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 1.0,
+        "myrcene": 7.6,
+        "limonene": 5.1,
+        "linalool": 1.7,
+        "beta-caryophyllene": 2.7,
+        "humulene": 1.1
+      },
+      "spread": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 0.2,
+        "myrcene": 5.7,
+        "limonene": 1.6,
+        "linalool": 0.3,
+        "beta-caryophyllene": 0.8,
+        "humulene": 0.3
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
+  },
+  {
+    "id": "superman-og",
+    "name": "Superman OG",
+    "aliases": [
+      "Superman OG Kush"
+    ],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 7,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.5,
+        "beta-pinene": 1.2,
+        "myrcene": 6.4,
+        "limonene": 6.3,
+        "linalool": 1.8,
+        "beta-caryophyllene": 3.5,
+        "humulene": 1.3
+      },
+      "spread": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 0.3,
+        "myrcene": 1.6,
+        "limonene": 1.7,
+        "linalool": 0.3,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Below limit of quantification (<0.4 mg/g): bisabolol. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. The table prints the name as \"Superman Og Kush\"."
+  },
+  {
+    "id": "triple-o",
+    "name": "Triple O",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 7,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.5,
+        "beta-pinene": 1.0,
+        "myrcene": 3.0,
+        "limonene": 6.7,
+        "linalool": 2.2,
+        "beta-caryophyllene": 3.5,
+        "humulene": 1.4,
+        "bisabolol": 0.4
+      },
+      "spread": {
+        "alpha-pinene": 0.2,
+        "beta-pinene": 0.2,
+        "myrcene": 5.5,
+        "limonene": 1.4,
+        "linalool": 0.4,
+        "beta-caryophyllene": 0.5,
+        "humulene": 0.2,
+        "bisabolol": 0.3
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol. Myrcene varied so much between samples that its average says little."
+  },
+  {
+    "id": "gas",
+    "name": "Gas",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "mg/g",
+      "n": 6,
+      "method": "GC-FID (peak identity confirmed by GC-MS)",
+      "values": {
+        "alpha-pinene": 0.5,
+        "beta-pinene": 1.1,
+        "myrcene": 6.0,
+        "limonene": 5.9,
+        "linalool": 2.0,
+        "beta-caryophyllene": 4.0,
+        "humulene": 1.5,
+        "bisabolol": 0.4
+      },
+      "spread": {
+        "alpha-pinene": 0.3,
+        "beta-pinene": 0.3,
+        "myrcene": 1.3,
+        "limonene": 1.7,
+        "linalool": 0.3,
+        "beta-caryophyllene": 0.6,
+        "humulene": 0.2,
+        "bisabolol": 0.2
+      },
+      "sourceIds": [
+        "fischedick-2017"
+      ],
+      "sources": [
+        {
+          "title": "Identification of Terpenoid Chemotypes Among High (−)-trans-Δ9-Tetrahydrocannabinol-Producing Cannabis sativa L. Cultivars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "All samples came from one California dispensary. Not detected: ocimene, terpinolene. Ocimene here means trans-ocimene. The study did not report nerolidol or guaiol."
+  },
+  {
+    "id": "green-crack-punch",
+    "name": "Green Crack Punch",
+    "aliases": [],
+    "type": "sativa",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 6.76,
+        "camphene": 1.01,
+        "beta-pinene": 6.33,
+        "myrcene": 6.5,
+        "limonene": 21.45,
+        "ocimene": 3.6,
+        "terpinolene": 0.46,
+        "linalool": 2.96,
+        "beta-caryophyllene": 12.02,
+        "humulene": 5.28,
+        "nerolidol": 0.03,
+        "guaiol": 0.81,
+        "selina-3-7-11-diene": 11.27
+      },
+      "spread": {
+        "alpha-pinene": 0.21,
+        "camphene": 0.18,
+        "beta-pinene": 0.21,
+        "myrcene": 0.32,
+        "limonene": 0.94,
+        "ocimene": 0.22,
+        "terpinolene": 0.1,
+        "linalool": 0.18,
+        "beta-caryophyllene": 0.13,
+        "humulene": 0.19,
+        "nerolidol": 0.01,
+        "guaiol": 0.27,
+        "selina-3-7-11-diene": 0.27
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol, bisabolol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. It is a cross name; not the same as Green Crack. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "frisian-duck",
+    "name": "Frisian Duck",
+    "aliases": [],
+    "type": "hybrid",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 9.97,
+        "camphene": 0.27,
+        "beta-pinene": 5.28,
+        "myrcene": 6.08,
+        "limonene": 3.14,
+        "ocimene": 0.02,
+        "terpinolene": 0.08,
+        "linalool": 0.21,
+        "beta-caryophyllene": 34.72,
+        "humulene": 14.94,
+        "nerolidol": 0.73,
+        "guaiol": 0.08,
+        "selina-3-7-11-diene": 0.58
+      },
+      "spread": {
+        "alpha-pinene": 0.18,
+        "camphene": 0.07,
+        "beta-pinene": 0.14,
+        "myrcene": 0.48,
+        "limonene": 0.24,
+        "ocimene": 0.01,
+        "terpinolene": 0.01,
+        "linalool": 0.02,
+        "beta-caryophyllene": 0.25,
+        "humulene": 0.31,
+        "nerolidol": 0.19,
+        "guaiol": 0.02,
+        "selina-3-7-11-diene": 0.04
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol, bisabolol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "dulce-de-fresa",
+    "name": "Dulce de Fresa",
+    "aliases": [],
+    "type": "hybrid",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 1.76,
+        "camphene": 0.36,
+        "beta-pinene": 1.52,
+        "myrcene": 9.48,
+        "limonene": 11.58,
+        "ocimene": 0.13,
+        "terpinolene": 0.64,
+        "linalool": 5.75,
+        "beta-caryophyllene": 18.05,
+        "humulene": 7.62,
+        "nerolidol": 0.27,
+        "guaiol": 0.88,
+        "selina-3-7-11-diene": 14.55
+      },
+      "spread": {
+        "alpha-pinene": 0.21,
+        "camphene": 0.04,
+        "beta-pinene": 0.15,
+        "myrcene": 0.83,
+        "limonene": 1.0,
+        "ocimene": 0.01,
+        "terpinolene": 0.04,
+        "linalool": 0.55,
+        "beta-caryophyllene": 0.4,
+        "humulene": 0.16,
+        "nerolidol": 0.05,
+        "guaiol": 0.18,
+        "selina-3-7-11-diene": 1.18
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol, bisabolol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "critical-purple-kush",
+    "name": "Critical Purple Kush",
+    "aliases": [],
+    "type": "hybrid",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 5.65,
+        "camphene": 0.17,
+        "beta-pinene": 1.99,
+        "myrcene": 4.81,
+        "limonene": 3.4,
+        "ocimene": 0.12,
+        "terpinolene": 0.51,
+        "linalool": 4.38,
+        "beta-caryophyllene": 15.04,
+        "humulene": 8.2,
+        "nerolidol": 0.19,
+        "selina-3-7-11-diene": 14.91
+      },
+      "spread": {
+        "alpha-pinene": 0.46,
+        "camphene": 0.02,
+        "beta-pinene": 0.19,
+        "myrcene": 0.5,
+        "limonene": 0.34,
+        "ocimene": 0.01,
+        "terpinolene": 0.06,
+        "linalool": 0.18,
+        "beta-caryophyllene": 0.12,
+        "humulene": 0.3,
+        "nerolidol": 0.05,
+        "selina-3-7-11-diene": 0.62
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol, guaiol, bisabolol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Not the same as Purple Kush. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "pure-michigan",
+    "name": "Pure Michigan",
+    "aliases": [],
+    "type": "indica",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 1.22,
+        "camphene": 0.36,
+        "beta-pinene": 2.12,
+        "myrcene": 3.5,
+        "limonene": 9.97,
+        "ocimene": 0.04,
+        "terpinolene": 0.28,
+        "linalool": 3.43,
+        "beta-caryophyllene": 17.64,
+        "humulene": 10.01,
+        "nerolidol": 0.08,
+        "bisabolol": 0.15,
+        "selina-3-7-11-diene": 14.73
+      },
+      "spread": {
+        "alpha-pinene": 0.07,
+        "camphene": 0.05,
+        "beta-pinene": 0.12,
+        "myrcene": 0.16,
+        "limonene": 0.32,
+        "ocimene": 0.0,
+        "terpinolene": 0.03,
+        "linalool": 0.15,
+        "beta-caryophyllene": 0.31,
+        "humulene": 0.11,
+        "nerolidol": 0.02,
+        "bisabolol": 0.06,
+        "selina-3-7-11-diene": 0.3
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: eucalyptol, guaiol. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Where we say not detected, the study's table shows only a dash. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "skunk-haze",
+    "name": "Skunk Haze",
+    "aliases": [],
+    "type": "sativa",
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME-GC-MS",
+      "values": {
+        "alpha-pinene": 1.35,
+        "camphene": 0.06,
+        "beta-pinene": 0.56,
+        "myrcene": 4.61,
+        "limonene": 3.17,
+        "eucalyptol": 0.39,
+        "ocimene": 3.29,
+        "terpinolene": 10.61,
+        "linalool": 3.06,
+        "beta-caryophyllene": 16.16,
+        "humulene": 7.07,
+        "nerolidol": 0.43,
+        "guaiol": 1.32,
+        "bisabolol": 0.32,
+        "selina-3-7-11-diene": 10.7
+      },
+      "spread": {
+        "alpha-pinene": 0.07,
+        "camphene": 0.01,
+        "beta-pinene": 0.03,
+        "myrcene": 0.34,
+        "limonene": 0.23,
+        "eucalyptol": 0.17,
+        "ocimene": 0.24,
+        "terpinolene": 0.99,
+        "linalool": 0.04,
+        "beta-caryophyllene": 0.57,
+        "humulene": 0.55,
+        "nerolidol": 0.03,
+        "guaiol": 0.12,
+        "bisabolol": 0.04,
+        "selina-3-7-11-diene": 0.47
+      },
+      "sourceIds": [
+        "janta-2024-volatilomics"
+      ],
+      "sources": [
+        {
+          "title": "Chemical profiling and clustering of various dried cannabis flowers revealed by volatilomics and chemometric processing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means the cis form. One flower sample was tested five times, so the spread shows how repeatable the test is, not how plants differ. Not the same as CBD Skunk Haze. Type is the class under which the study lists the flower, taken from commercial data, not a chemical class."
+  },
+  {
+    "id": "finola",
+    "name": "Finola",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 5,
+      "method": "HS-SPME-GC-MS, internal standard, air-dried flower tops",
+      "values": {
+        "alpha-pinene": 1536.72,
+        "camphene": 39.72,
+        "beta-pinene": 546.61,
+        "myrcene": 5809.47,
+        "limonene": 360.68,
+        "ocimene": 2971.8,
+        "terpinolene": 6493.32,
+        "beta-caryophyllene": 5003.84,
+        "humulene": 1537.92,
+        "selina-3-7-11-diene": 120.23,
+        "nerolidol": 2.11,
+        "bisabolol": 2.45,
+        "linalool": 18.81
+      },
+      "spread": {
+        "alpha-pinene": 47.82,
+        "camphene": 9.76,
+        "beta-pinene": 44.02,
+        "myrcene": 241.91,
+        "limonene": 34.53,
+        "ocimene": 200.55,
+        "terpinolene": 655.84,
+        "beta-caryophyllene": 981.42,
+        "humulene": 379.28,
+        "selina-3-7-11-diene": 19.38,
+        "nerolidol": 0.76,
+        "bisabolol": 1.2,
+        "linalool": 3.89
+      },
+      "sourceIds": [
+        "pavlovic-2019-alpine-hemp"
+      ],
+      "sources": [
+        {
+          "title": "Phytochemical and Ecological Analysis of Two Varieties of Hemp (Cannabis sativa L.) Grown in a Mountain Environment of Italian Alps",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6822994/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "A fibre-type hemp variety with very little THC (under 0.1% in this study). Five samples from one mountain area in northern Italy, grown in 2018 and air-dried for two weeks. The amounts are estimates from the air above the sample, set against one added reference compound, so compare proportions, not amounts. The study does not say which form of ocimene or nerolidol it measured."
+  },
+  {
+    "id": "futura-75",
+    "name": "Futura 75",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "ug/g",
+      "n": 5,
+      "method": "HS-SPME-GC-MS, internal standard, air-dried flower tops",
+      "values": {
+        "alpha-pinene": 2985.65,
+        "camphene": 99.55,
+        "beta-pinene": 1272.66,
+        "myrcene": 7834.47,
+        "limonene": 1261.26,
+        "ocimene": 1001.7,
+        "terpinolene": 2425.0,
+        "beta-caryophyllene": 1126.71,
+        "humulene": 523.43,
+        "selina-3-7-11-diene": 240.13,
+        "nerolidol": 2.65,
+        "linalool": 17.98
+      },
+      "spread": {
+        "alpha-pinene": 568.01,
+        "camphene": 18.19,
+        "beta-pinene": 179.66,
+        "myrcene": 770.81,
+        "limonene": 126.56,
+        "ocimene": 77.63,
+        "terpinolene": 234.94,
+        "beta-caryophyllene": 194.4,
+        "humulene": 78.85,
+        "selina-3-7-11-diene": 56.96,
+        "nerolidol": 0.78,
+        "linalool": 4.11
+      },
+      "sourceIds": [
+        "pavlovic-2019-alpine-hemp"
+      ],
+      "sources": [
+        {
+          "title": "Phytochemical and Ecological Analysis of Two Varieties of Hemp (Cannabis sativa L.) Grown in a Mountain Environment of Italian Alps",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6822994/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "Not detected: bisabolol. A fibre-type hemp variety with very little THC (under 0.1% in this study). Five samples from one mountain area in northern Italy, grown in 2018 and air-dried for two weeks. The amounts are estimates from the air above the sample, set against one added reference compound, so compare proportions, not amounts. The study does not say which form of ocimene or nerolidol it measured."
+  },
+  {
+    "id": "carmagnola",
+    "name": "Carmagnola",
+    "aliases": [],
+    "type": null,
+    "terpeneProfile": {
+      "unit": "% peak area",
+      "n": 1,
+      "method": "HS-SPME with GC-MS and GC-FID",
+      "values": {
+        "alpha-pinene": 26.7,
+        "camphene": 0.5,
+        "beta-pinene": 6.9,
+        "myrcene": 36.9,
+        "limonene": 1.6,
+        "ocimene": 6.1,
+        "terpinolene": 7.9,
+        "linalool": 0.1,
+        "beta-caryophyllene": 5.2,
+        "humulene": 1.3,
+        "selina-3-7-11-diene": 0.6
+      },
+      "spread": {
+        "beta-pinene": 0.1,
+        "myrcene": 0.2,
+        "ocimene": 0.2,
+        "terpinolene": 0.1,
+        "beta-caryophyllene": 0.1
+      },
+      "sourceIds": [
+        "pellati-2018-hemp-methods"
+      ],
+      "sources": [
+        {
+          "title": "New Methods for the Comprehensive Analysis of Bioactive Compounds in Cannabis sativa L. (hemp)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6222702/",
+          "sourceType": "academic",
+          "verification": "full-text"
+        }
+      ],
+      "verification": "full-text"
+    },
+    "cannabinoids": null,
+    "notes": "A fibre-type hemp variety with under 0.2% of THC. This is a share of the detected signal, not an amount in the flower, so it cannot be compared with mg/g values. Ocimene here means trans-ocimene. One dried sample was tested three times. Where no spread is given, the paper says it was below 0.05."
   }
 ]

@@ -44,6 +44,32 @@ export const entourageEffect: Guide = {
       ],
     },
     {
+      heading: 'Whole plant or pure compound?',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            {
+              text: 'Cannabis users could hardly tell whole marijuana from pure THC of the same strength, eaten or smoked.',
+              cites: ['wachtel-2002-thc-vs-marijuana'],
+            },
+            {
+              text: 'In 243 people with advanced cancer, neither a cannabis extract nor THC raised appetite more than placebo.',
+              cites: ['strasser-2006-cancer-appetite'],
+            },
+            {
+              text: 'In children with autism, a whole plant extract did better than placebo on one of two main measures. It did not clearly differ from purified CBD and THC.',
+              cites: ['aran-2021-autism'],
+            },
+            {
+              text: 'In a migraine trial, THC eased more attacks than placebo, and the cannabis held no terpenes.',
+              cites: ['schuster-2026-acute-migraine'],
+            },
+          ],
+        },
+      ],
+    },
+    {
       heading: 'What the reviewers conclude',
       blocks: [
         {

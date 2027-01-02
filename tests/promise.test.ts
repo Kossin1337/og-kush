@@ -37,9 +37,9 @@ describe('what the search promises', () => {
   })
   it('knows MS from the lab method', () => {
     const review = papers.find(({ id }) => id === 'filippini-2022-cochrane-ms')!
-    expect(searchSite(index, 'my mum has MS').map(({ title }) => title)).toEqual([expect.stringContaining('multiple sclerosis')])
-    expect(papersIn(searchSite(index, 'my mum has MS'), 'my mum has MS')).toEqual({ count: 1, words: 'multiple sclerosis' })
-    expect(library.filter(readSearch('ms', questions, names).matches).map(({ id }) => id)).toEqual([review.id])
+    expect(searchSite(index, 'my mum has MS').map(({ title }) => title)).toSatisfy((titles: string[]) => titles.length > 3 && titles.every((title) => /multiple sclerosis/i.test(title)))
+    expect(papersIn(searchSite(index, 'my mum has MS'), 'my mum has MS')).toMatchObject({ words: 'multiple sclerosis' })
+    expect(library.filter(readSearch('ms', questions, names).matches).map(({ id }) => id)).toContain(review.id)
     expect(searchSite(index, 'GC-MS').length).toBeGreaterThan(0)
   })
   it('takes "hurts" and "sick" for what they mean', () => {
