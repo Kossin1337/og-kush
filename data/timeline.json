@@ -315,6 +315,12 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41402137/",
         "sourceType": "academic",
         "verification": "abstract"
+      },
+      {
+        "title": "Marihuana Tax Act of 1937 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marihuana_Tax_Act_of_1937",
+        "sourceType": "community",
+        "verification": "full-text"
       }
     ]
   },
@@ -346,6 +352,12 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/33162765/",
         "sourceType": "academic",
         "verification": "abstract"
+      },
+      {
+        "title": "Raphael Mechoulam - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Raphael_Mechoulam",
+        "sourceType": "community",
+        "verification": "full-text"
       }
     ]
   },
@@ -891,6 +903,12 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/1470919/",
         "sourceType": "academic",
         "verification": "abstract"
+      },
+      {
+        "title": "Cannabinoid receptor - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabinoid_receptor",
+        "sourceType": "community",
+        "verification": "full-text"
       }
     ]
   },
@@ -1118,7 +1136,7 @@
         "title": "The draft genome and transcriptome of Cannabis sativa",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3359589",
         "sourceType": "academic",
-        "verification": "abstract"
+        "verification": "full-text"
       }
     ]
   },
@@ -1316,6 +1334,12 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/32839652/",
         "sourceType": "academic",
         "verification": "abstract"
+      },
+      {
+        "title": "Cannabidiol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cannabidiol",
+        "sourceType": "community",
+        "verification": "full-text"
       }
     ]
   },
@@ -1449,7 +1473,7 @@
         "title": "Domesticated cannabinoid synthases amid a wild mosaic cannabis pangenome (Nature)",
         "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12286863/",
         "sourceType": "academic",
-        "verification": "abstract"
+        "verification": "full-text"
       },
       {
         "title": "Cannabis pangenome reveals potential for medicinal and industrial use (Salk Institute)",
@@ -1503,6 +1527,12 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42521587/",
         "sourceType": "academic",
         "verification": "abstract"
+      },
+      {
+        "title": "Removal of cannabis from Schedule I - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Removal_of_cannabis_from_Schedule_I_of_the_Controlled_Substances_Act",
+        "sourceType": "community",
+        "verification": "full-text"
       }
     ]
   }

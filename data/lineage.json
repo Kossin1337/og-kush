@@ -1379,7 +1379,8 @@
           "title": "A trio-binning approach for genome assembly: Punto Rojo and Cherry Pie",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12869074",
           "sourceType": "academic",
-          "verification": "abstract"
+          "verification": "full-text",
+          "states": false
         }
       ]
     },
@@ -10237,6 +10238,13 @@
       "child": "starfighter",
       "confidence": "widely-reported",
       "sources": [
+        {
+          "title": "Leafly strain page: Starfighter",
+          "url": "https://www.leafly.com/strains/starfighter",
+          "sourceType": "community",
+          "verification": "full-text",
+          "states": false
+        },
         {
           "title": "SeedFinder: Starfighter (Alien Genetics)",
           "url": "https://seedfinder.eu/en/strain-info/starfighter/alien-genetics",

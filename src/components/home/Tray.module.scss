@@ -46,6 +46,21 @@
       padding-block: 0.7rem;
       font-weight: 600;
     }
+
+    // Beside the heading, because the name of the strain hangs right below it.
+    @include wide {
+      flex-wrap: nowrap;
+      align-items: flex-start;
+
+      h2 {
+        flex: none;
+      }
+
+      p {
+        flex: 0 1 34rem;
+        margin-top: 0.35rem;
+      }
+    }
   }
 }
 

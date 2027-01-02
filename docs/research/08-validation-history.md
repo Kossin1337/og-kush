@@ -1,6 +1,22 @@
 # Independent fact-check of history and lineage
 
-**In short:** the timeline and the family tree hold up well. 427 of 497 claims rest on an opened page that says so itself, 14 on an abstract and 56 only on search excerpts. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+**In short:** the timeline and the family tree hold up well. 434 of 497 claims rest on an opened page that says so itself, 6 on an abstract and 57 only on search excerpts. A first round through search excerpts and a second round of opening the pages (both 31 December 2026) led to changes in 10 events and 12 strain entries, then in 11 events and 30 strain entries. Some of these are additions, not errors. The clearest errors were a breeder presented as an outside critic of their own strain, a US law entry already out of date, and a claim about Harry Anslinger that a 2026 study rejects.
+
+## Round 6: opening what was still closed
+
+2 January 2027. We tried to open a source for every claim that rested on an abstract or a search excerpt.
+
+| | Total | Source opened | Abstract at best | Search excerpts only |
+|---|---|---|---|---|
+| Events | 40 | 38 | 2 | 0 |
+| Strains and landraces | 187 | 164 | 4 | 19 |
+| Links | 270 | 232 | 0 | 38 |
+| Together | 497 | 434 | 6 | 57 |
+
+- **Seven events now rest on an opened page.** The draft genome (2011) and the pangenome: the papers themselves, in full. The US tax act, THC, the two receptors, Epidiolex and the US move to Schedule III: Wikipedia, which confirms the date and the main point of each. The judge's advice of 18 December 2026 and the 2026 study on Anslinger are not on those pages and still rest on the sources named before.
+- **Punto Rojo moved down.** The genome paper was read in full. It supports the last sentence of the story, not the place the plant comes from, so it no longer counts for the strain.
+- **Tahoe OG to Starfighter stays unopened.** Leafly names "Alien Tahoe OG" as the parent, a step in between. The page is listed as related.
+- Most of the other open claims rest on sites that refuse automated reading. We did not try to get around that.
 
 ## Round 5: does the page itself say it?
 

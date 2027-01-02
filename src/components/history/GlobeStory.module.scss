@@ -589,7 +589,8 @@
     width: 44vw;
 
     h3 {
-      font-size: clamp(4rem, min(15vw, 27svh), 20rem);
+      // "Cookies" is 3.3 times as wide as the letters are high, and there are three lines above the facts.
+      font-size: clamp(3.5rem, min(13vw, 17svh), 18rem);
     }
   }
 
