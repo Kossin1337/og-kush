@@ -113,13 +113,21 @@ export interface RelatedPaper {
   reason: string
 }
 
-/** Papers worth reading next, each with the reason it is listed. Direct mentions come first. */
+/** Our pages on a question, with the papers each one holds. */
+export interface PaperGroup {
+  name: string
+  ids: string[]
+}
+
+/** Papers worth reading next, each with the reason it is listed. Direct mentions come first, then papers on the same question. */
 export function relatedPapers(
   paper: Paper,
   papers: Paper[],
   terpenes: Terpene[],
+  questions: PaperGroup[] = [],
   limit = 5,
 ): RelatedPaper[] {
+  const asked = questions.filter(({ ids }) => ids.includes(paper.id))
   const mentioned = (from: Paper) =>
     new Set(splitMentions(`${from.finding} ${from.limitations ?? ''}`, papers, from.id).flatMap((m) => m.paperId ?? []))
   const own = mentioned(paper)
@@ -133,6 +141,7 @@ export function relatedPapers(
         evidence.some(({ paperIds }) => paperIds.includes(paper.id) && paperIds.includes(other.id)),
       )
       const shared = other.terpenes.filter((id) => paper.terpenes.includes(id))
+      const sharedQuestions = asked.filter(({ ids }) => ids.includes(other.id))
       const topics = (other.topics ?? []).filter((topic) => paper.topics?.includes(topic))
       const tags = parseFinding(other.finding).tags.filter((tag) => ownTags.includes(tag))
       const sameSubject = subjectOf(other) === subjectOf(paper)
@@ -140,6 +149,7 @@ export function relatedPapers(
         [own.has(other.id), 100, 'Named in this entry'],
         [mentioned(other).has(paper.id), 90, 'Its entry names this paper'],
         [Boolean(claim), 40, `Cited for the same claim about ${name(claim?.id ?? '')}`],
+        [sharedQuestions.length > 0, 25 + 5 * Math.min(sharedQuestions.length, 3), `Also on our page about ${sharedQuestions[0]?.name}`],
         [shared.length > 0, 8 * Math.min(shared.length, 3), `Also looks at ${shared.slice(0, 2).map(name).join(' and ')}`],
         [topics.length > 0, 6 * Math.min(topics.length, 3), 'Covers the same topic'],
         [tags.length > 0 && tags[0] !== 'null', 5, `Same kind of result: ${tags[0] ? TAG_LABEL[tags[0]].toLowerCase() : ''}`],

@@ -116,7 +116,7 @@ export default function MethodologyPage() {
     },
     {
       title: 'Compare the abstract',
-      text: `First we tried to disprove ${EXCERPT_CHECK.papers} papers with search excerpts, and corrected ${EXCERPT_CHECK.corrected} entries. Then we compared ${PUBMED_CHECK.papers} with PubMed, and corrected the wording or a number in ${PUBMED_CHECK.corrected}. A script fetched the 176 papers we added last a second time, and compared titles, years, authors and numbers.`,
+      text: `First we tried to disprove ${EXCERPT_CHECK.papers} papers with search excerpts, and corrected ${EXCERPT_CHECK.corrected} entries. Then we compared ${PUBMED_CHECK.papers} with PubMed, and corrected the wording or a number in ${PUBMED_CHECK.corrected}. A script fetched the 177 papers we added last a second time, and compared titles, years, authors and numbers.`,
     },
     {
       title: 'Open the full text',

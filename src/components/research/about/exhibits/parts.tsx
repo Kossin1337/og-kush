@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Cite, { getPaper } from '@/components/learn/Cite'
+import { shortCite } from '@/components/research/paperInfo'
 import type { RangeGroup } from './data'
 import styles from './Exhibits.module.scss'
 
@@ -7,12 +8,17 @@ import styles from './Exhibits.module.scss'
 
 /** The papers behind a drawing, and who has a stake in them. `cited` means that the drawing names them itself. */
 export function From({ ids, cited }: { ids: readonly string[]; cited?: boolean }) {
-  const ties = ids.flatMap((id) => getPaper(id).interests ?? [])
+  const ties = ids.map(getPaper).filter(({ interests }) => interests)
   if (cited && ties.length === 0) return null
   return (
     <div className={styles.from}>
       {!cited && <Cite ids={ids} />}
-      {ties.length > 0 && <p>{ties.join(' ')}</p>}
+      {ties.map((paper) => (
+        <p key={paper.id}>
+          {ids.length > 1 && <strong>{shortCite(paper)}: </strong>}
+          {paper.interests}
+        </p>
+      ))}
     </div>
   )
 }

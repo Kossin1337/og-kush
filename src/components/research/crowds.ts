@@ -32,7 +32,7 @@ export const CROWDS: Record<string, Crowd> = {
   'miller-2013-limonene-breast': { n: 43, who: 'women' },
   'falk-filipsson-1993-limonene-inhalation': { n: null },
   'falk-1990-pinene-uptake': { n: null },
-  'morrison-2019-cbd-epilepsy-medicines': { n: null },
+  'morrison-2019-cbd-epilepsy-medicines': { n: 77 },
   'audrain-2014-oxidized-terpenes-allergy': { n: 4731, share: { limonene: 5, linalool: 5.9 }, ...SKIN },
   'hagvall-2018-oxidized-geraniol': { n: 1476, share: 8, ...SKIN },
   'alizadeh-2022-bcp-food-addiction': { n: 52, who: 'women' },
@@ -83,7 +83,7 @@ export const CROWDS: Record<string, Crowd> = {
   'meier-2012-iq': { n: 1037 },
   'jackson-2016-twins-iq': { n: 3066, who: 'twins' },
   'zhang-2015-cannabis-lung-cancer': { n: 5144, marked: 2159, did: 'with lung cancer' },
-  'hadid-2024-immunotherapy': { n: 106 },
+  'hadid-2024-immunotherapy': { n: 105 },
   'coschi-2025-immunotherapy': { n: 684, marked: 65, who: 'patients', did: 'took cannabinoids' },
   'keyhani-2025-veterans-heart': { n: 4285, who: 'veterans' },
   'reis-2017-cardia-heart': { n: 5113, who: 'young adults' },
@@ -187,7 +187,7 @@ export const CROWDS: Record<string, Crowd> = {
   'lindner-2026-dronabinol-eye-blood-flow': { n: 23 },
   'herrmann-2019-nabilone-alzheimer': { n: 39 },
   'rosenberg-2026-dronabinol-alzheimer': { n: 75 },
-  'ishrat-2026-dementia-risk': { n: 79573 },
+  'ishrat-2026-dementia-risk': { n: 64847 },
   'myran-2025-cannabis-hospital-dementia': { n: 16275 },
   'ding-2026-memory-complaints-women': { n: 15378, who: 'women' },
   'gundersen-2015-sperm-young-men': { n: 1215, who: 'men' },
@@ -198,7 +198,7 @@ export const CROWDS: Record<string, Crowd> = {
   'mumford-2021-trying-after-loss': { n: 1228, who: 'women' },
   'harlow-2021-fathers-miscarriage': { n: 3070 },
   'nassan-2019-fertility-treatment': { n: 421, who: 'women' },
-  'duval-2025-thc-eggs': { n: 186 },
+  'duval-2025-thc-eggs': { n: 152 },
   'potnuru-2023-surgery-complications': { n: 12422 },
   'goel-2020-surgery-heart-attack': { n: 27206 },
   'zhang-2021-surgery-outcomes': { n: 1676 },
@@ -229,6 +229,7 @@ export const CROWDS: Record<string, Crowd> = {
   'hatav-2025-pain-prediction': { n: 329 },
   'gulluni-2018-hemp-oil-brain': { n: 5 },
   'andersen-2006-bisabolol-skin': { n: null },
+  'sidney-1997-cannabis-cancer': { n: 64855 },
 }
 
 const numbers = new Intl.NumberFormat('en-GB')

@@ -251,6 +251,17 @@
     text-wrap: pretty;
   }
 
+  // The first ones carry the weight. A long list goes on in a size that can be read at a glance.
+  li:nth-child(n + 5) {
+    font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+  }
+
+  li:nth-child(n + 6) {
+    margin-top: clamp(-2.25rem, -2vw, -0.75rem);
+  }
+
   // Each limit lights up as it reaches the middle of the window.
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

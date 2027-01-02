@@ -417,3 +417,26 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Michalsen 2024 and Rizzello 2018 | Trials without a control group, and labelled so |
 | Greiss 2024 and Raz 2026 | Their abstracts do not name the terpenes, so they are not filed under any |
 | Papers on terpenes alone that fit no question | Filed under a new one: "What else do terpenes do on their own?" |
+
+## Fourteenth round: 61 papers read in full
+
+**In short:** 61 of the 246 papers that we knew only from an abstract or an excerpt are open in full in PubMed Central. Five agents read them, 12 or 13 each, and compared every sentence of ours with the paper. 153 papers in the library have now been read in full. 2 January 2027.
+
+**How it was checked:** each proposed change came with an exact quote. A script confirmed that the quotes stand in the papers, and every change was read before it went in.
+
+**What came out:** 10 summaries had something wrong, and nearly all the others lacked a number, a side effect, a limit or a sponsor. The changes of substance stand on the page "What we corrected".
+
+| Paper | What was wrong |
+|---|---|
+| Hatav 2025 | The two terpenes that counted most were lower in people who got relief, not higher |
+| Karimi 2026 | The review lists a risk of 10.3 and 9.8 for lung cancer from Sidney 1997. The abstract of Sidney 1997 says that lung cancer was not associated. Now mixed, and Sidney 1997 was added |
+| Duval 2025 | Errors when eggs divide: 48% against 39% is not a clear difference, although the abstract reads that way |
+| Ishrat 2026 | Memory was tested only in the UK data, and the numbers of people belonged to another comparison |
+| Gulluni 2018 | The abstract and the tables disagree. We now follow the tables |
+| Metrik 2022 | Use and use disorder were mixed up |
+| Vaughn 2021 | The model was given the slower clearance, and the reports cover THC as well as CBD |
+| VanLandingham 2020 | The result rests on 10 people with CBD and 3 with placebo, not on 20 |
+| Greiss 2024 | Inflammation was not tested with THC |
+| Heger-Mahn 2014 | The maker paid and employs two authors, and 22 women were analysed |
+
+**Lesson:** an abstract can be wrong about its own paper. At least two of the ten errors came from copying an abstract correctly.

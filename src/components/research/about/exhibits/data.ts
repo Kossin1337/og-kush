@@ -442,14 +442,15 @@ export const KNOWN: MedicineGroup[] = [
         bars: [
           {
             times: 2.6,
-            who: '20 people with epilepsy, compared with placebo',
+            who: '10 people with epilepsy, and 3 on placebo',
             paperId: 'vanlandingham-2020-cbd-clobazam',
             range: 0,
           },
           {
             times: 3.4,
-            who: 'Healthy adults, no placebo. The abstract gives no range',
+            who: '12 healthy adults, no placebo',
             paperId: 'morrison-2019-cbd-epilepsy-medicines',
+            range: 0,
           },
           {
             times: 6,
@@ -468,13 +469,15 @@ export const KNOWN: MedicineGroup[] = [
         bars: [
           {
             times: 1.3,
-            who: '14 people with epilepsy, 2 of them on placebo. The abstract gives no range',
+            who: '9 people with epilepsy, no comparison with placebo worked out',
             paperId: 'ben-menachem-2020-stiripentol-valproate',
+            range: 0,
           },
           {
             times: 1.6,
-            who: 'Healthy adults, no placebo. The abstract gives no range',
+            who: '12 healthy adults, no placebo',
             paperId: 'morrison-2019-cbd-epilepsy-medicines',
+            range: 1,
           },
         ],
         paperIds: ['ben-menachem-2020-stiripentol-valproate', 'morrison-2019-cbd-epilepsy-medicines'],
@@ -509,8 +512,8 @@ export const KNOWN: MedicineGroup[] = [
     medicines: [
       {
         name: 'citalopram',
-        text: 'After 12 days of CBD, 20 healthy adults were exposed to 43% more of it.',
-        bars: [{ times: 1.43, who: '20 healthy adults, no placebo', paperId: 'salcedo-2026-cbd-citalopram', range: 0 }],
+        text: 'While taking CBD, 19 healthy adults were exposed to 43% more of it.',
+        bars: [{ times: 1.43, who: '19 healthy adults, no placebo', paperId: 'salcedo-2026-cbd-citalopram', range: 0 }],
         paperIds: ['salcedo-2026-cbd-citalopram'],
         result: 'safety',
       },

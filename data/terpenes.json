@@ -97,7 +97,7 @@
         "mixture": true
       },
       {
-        "claim": "5 healthy people who breathed in hemp oil, mostly myrcene and beta-caryophyllene, said that they felt calmer and more energetic. Their pulse went up. Five people who knew what they smelled prove nothing.",
+        "claim": "5 healthy people breathed in hemp oil, with myrcene and beta-caryophyllene as its largest parts. Four said that they felt calmer, and three felt less energetic. Their pulse did not clearly change. Five people prove nothing.",
         "outcome": "mixed",
         "evidenceLevel": "reaction-test",
         "paperIds": [
@@ -407,7 +407,7 @@
         ]
       },
       {
-        "claim": "A powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium made sore muscles bother 40 trained people a little less. Measured recovery did not differ. This is not evidence for the terpene alone.",
+        "claim": "A powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium did not clearly lower soreness in a trial with 40 trained people. Sore muscles got a little less in the way of daily life on one day. Measured recovery did not differ. This is not evidence for the terpene alone.",
         "outcome": "mixed",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -631,7 +631,7 @@
         "mixture": true
       },
       {
-        "claim": "Lavender oil capsules changed neither the hormones of a contraceptive pill in 24 women nor, in any relevant way, how the liver breaks down test medicines in 16 people.",
+        "claim": "Lavender oil capsules did not change, in any relevant way, the hormones of a contraceptive pill in 22 women or how the liver breaks down test medicines in 16 people.",
         "outcome": "null",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -1305,7 +1305,7 @@
         ]
       },
       {
-        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Bisabolol and eucalyptol counted most. That is a weak forecast, not proof of an effect.",
+        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Among the compounds, bisabolol and eucalyptol counted most, but people who got relief had less of them, not more. That is a weak forecast, not proof of an effect.",
         "outcome": "mixed",
         "evidenceLevel": "observational",
         "paperIds": [
@@ -1347,7 +1347,7 @@
         ]
       },
       {
-        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol, but only when a carrier helped them into the body. For another kind of itch only camphene worked.",
+        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol was injected, but only with a carrier that encloses oily substances. For another kind of itch only camphene worked.",
         "outcome": "mixed",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -1431,7 +1431,7 @@
         ]
       },
       {
-        "claim": "Swallowed before a drug that causes seizures, it made them come later in mice.",
+        "claim": "Given before a drug that causes seizures, it made them come later in mice, but did not prevent them.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -1501,7 +1501,7 @@
         ]
       },
       {
-        "claim": "Slowed tumours in laboratory animals and drew in immune cells. Our search found no study in people.",
+        "claim": "Injections slowed tumours in mice, 5 in each group, and drew in immune cells. Our search found no study in people.",
         "outcome": "effect",
         "evidenceLevel": "animal",
         "paperIds": [
@@ -1601,7 +1601,7 @@
         ]
       },
       {
-        "claim": "Symptoms of irritable bowel eased in 19 people who swallowed it for four weeks. There was no comparison group.",
+        "claim": "Symptoms of irritable bowel eased in 19 people who swallowed it for four weeks. The gain faded after they stopped, and there was no comparison group.",
         "outcome": "mixed",
         "evidenceLevel": "uncontrolled",
         "paperIds": [
@@ -1719,7 +1719,7 @@
         "mixture": true
       },
       {
-        "claim": "Of 329 people with a cold, those who started it within 12 hours were well after 8.9 days, against 10.7 days for the latest. Nobody went without, and the maker paid the authors.",
+        "claim": "Of 308 people with a cold, those who started it within 12 hours were nearly free of it after 8.9 days, against 10.7 days for those who started after more than 24 hours. Nobody went without, and the maker paid the authors.",
         "outcome": "mixed",
         "evidenceLevel": "uncontrolled",
         "paperIds": [
@@ -1727,7 +1727,7 @@
         ]
       },
       {
-        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Bisabolol and eucalyptol counted most. That is a weak forecast, not proof of an effect.",
+        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Among the compounds, bisabolol and eucalyptol counted most, but people who got relief had less of them, not more. That is a weak forecast, not proof of an effect.",
         "outcome": "mixed",
         "evidenceLevel": "observational",
         "paperIds": [
@@ -1906,7 +1906,7 @@
         ]
       },
       {
-        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol, but only when a carrier helped them into the body. For another kind of itch only camphene worked.",
+        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol was injected, but only with a carrier that encloses oily substances. For another kind of itch only camphene worked.",
         "outcome": "mixed",
         "evidenceLevel": "animal",
         "paperIds": [

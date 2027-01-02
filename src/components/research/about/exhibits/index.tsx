@@ -495,8 +495,7 @@ function Medicines() {
     <figure className={`${styles.exhibit} ${styles.medicines}`}>
       <Head title="Medicine by medicine">
         Where somebody measured it, a dot shows how much was in the blood once people also took CBD. The white line is the usual
-        amount. A bar is full up to the least the authors expect and striped up to the most. A thin line means that we know no
-        range.
+        amount. A bar is full up to the least the authors expect and striped up to the most.
       </Head>
       {KNOWN.map(({ name, medicines }) => (
         <section key={name}>

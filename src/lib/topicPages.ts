@@ -76,7 +76,8 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'gilman-2022-card-trial': { count: 186, of: 'people' },
   'gobbi-2019-adolescent': { count: 23317, of: 'people' },
   'grimison-2024-cinv': { count: 147, of: 'people' },
-  'hadid-2024-immunotherapy': { count: 106, of: 'people' },
+  'morrison-2019-cbd-epilepsy-medicines': { count: 77, of: 'people' },
+  'hadid-2024-immunotherapy': { count: 105, of: 'people' },
   'han-2024-cbd-anxiety': { count: 316, of: 'people' },
   'hindley-2020-thc-symptoms': { count: 331, of: 'people' },
   'hoferl-2006-linalool-stress': { count: 24, of: 'people' },
@@ -86,6 +87,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'johnson-2023-myrcene-driving': { count: 10, of: 'people' },
   'juergens-2003-cineole-asthma': { count: 32, of: 'people' },
   'karimi-2026-cannabis-lung-cancer': { count: 6, of: 'studies' },
+  'sidney-1997-cannabis-cancer': { count: 64855, of: 'people' },
   'keyhani-2025-veterans-heart': { count: 4285, of: 'people' },
   'lin-2022-heart-rhythm': { count: 23561884, of: 'people' },
   'lo-2025-pregnancy': { count: 51, of: 'studies' },
@@ -202,7 +204,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'bosnjak-kuharic-2021-cochrane-dementia': { count: 126, of: 'people' },
   'herrmann-2019-nabilone-alzheimer': { count: 39, of: 'people' },
   'rosenberg-2026-dronabinol-alzheimer': { count: 75, of: 'people' },
-  'ishrat-2026-dementia-risk': { count: 79573, of: 'people' },
+  'ishrat-2026-dementia-risk': { count: 64847, of: 'people' },
   'myran-2025-cannabis-hospital-dementia': { count: 16275, of: 'people' },
   'ding-2026-memory-complaints-women': { count: 15378, of: 'people' },
   'gundersen-2015-sperm-young-men': { count: 1215, of: 'people' },
@@ -214,7 +216,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'mumford-2021-trying-after-loss': { count: 1228, of: 'people' },
   'harlow-2021-fathers-miscarriage': { count: 3070, of: 'people' },
   'nassan-2019-fertility-treatment': { count: 421, of: 'people' },
-  'duval-2025-thc-eggs': { count: 186, of: 'people' },
+  'duval-2025-thc-eggs': { count: 152, of: 'people' },
   'potnuru-2023-surgery-complications': { count: 12422, of: 'people' },
   'goel-2020-surgery-heart-attack': { count: 27206, of: 'people' },
   'zhang-2021-surgery-outcomes': { count: 1676, of: 'people' },
@@ -243,7 +245,7 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
 export const UNTREATED: Record<string, { count: number; rest?: number } | null> = {
   'shim-2019-bcp-hpylori': { count: 33 },
   'twelves-2021-nabiximols-glioblastoma': { count: 9 },
-  'hadid-2024-immunotherapy': { count: 78, rest: 28 },
+  'hadid-2024-immunotherapy': { count: 77, rest: 28 },
   'coschi-2025-immunotherapy': { count: 619, rest: 65 },
   'bonn-miller-2021-ptsd': null,
   'donelli-2019-lavender-meta': null,
@@ -282,8 +284,8 @@ export const ADDED_UP: Record<string, number[]> = {
   'bogenschutz-2026-cbd-alcohol-ptsd': [27, 30],
   'moller-2021-silexan-driving': [50, 25],
   'vigushin-1998-limonene-cancer-phase1': [32, 10],
-  'duval-2025-thc-eggs': [62, 124],
-  'ishrat-2026-dementia-risk': [18975, 60598],
+  'duval-2025-thc-eggs': [51, 101],
+  'ishrat-2026-dementia-risk': [15841, 49006],
   'harlow-2021-fathers-miscarriage': [1535, 1535],
   'subbaraman-2018-alcohol-treatment': [206, 999],
   'potnuru-2023-surgery-complications': [6211, 6211],
@@ -417,8 +419,8 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. 40 women took part, and nobody got myrcene alone.' },
       { id: 'you-2024-shingles-pain', text: 'Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once, and people could notice the scent.' },
       { id: 'walitt-2016-cochrane-fibromyalgia', text: 'This is about fibromyalgia. Two small trials of nabilone, a THC-like medicine, do not show convincingly that it helps. The review found no study of cannabis itself.' },
-      { id: 'peters-2023-cbd-cbg-soreness', text: 'A powder with CBD, CBG, beta-caryophyllene and more made sore muscles bother trained people a little less. Measured recovery did not differ.' },
-      { id: 'hatav-2025-pain-prediction', text: 'Knowing what was in the cannabis helped a computer a little to guess who got relief. It was a weak forecast, not a test of a terpene.' },
+      { id: 'peters-2023-cbd-cbg-soreness', text: 'A powder with CBD, CBG, beta-caryophyllene and more did not clearly lower soreness in trained people. Sore muscles got a little less in the way of daily life on one day. Measured recovery did not differ.' },
+      { id: 'hatav-2025-pain-prediction', text: 'Knowing what was in the cannabis helped a computer a little to guess who got relief. People who got relief had less bisabolol and eucalyptol, not more. It was a weak forecast, not a test of a terpene.' },
     ],
     lab: [
       {
@@ -471,7 +473,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     people: [
       { id: 'schuster-2026-acute-migraine', text: 'Pain eased within two hours in 67.2% of attacks with THC and CBD, and in 46.6% with placebo. It was gone in 34.5% against 15.5%. Each kind was used for a single attack.' },
       { id: 'costa-oliveira-2026-migraine-review', text: 'A review found only 5 randomized trials on migraine, overuse headache and other pain. It is moderately sure about inhaled THC with CBD for a migraine attack, and very unsure about the THC-like medicine nabilone for overuse headache.' },
-      { id: 'pini-2012-nabilone-overuse-headache', text: 'Nabilone lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers. 26 people finished, and nobody got placebo.' },
+      { id: 'pini-2012-nabilone-overuse-headache', text: 'Nabilone lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers, but headache days did not clearly differ. 26 people finished, and nobody got placebo.' },
       { id: 'zhang-2021-overuse-headache', text: '81% of cannabis users with chronic migraine also had headache from overusing medicines, against 41% of the others. Clinic records cannot show whether cannabis was the cause.' },
       { id: 'baron-2018-headache-strains', text: 'A quarter of the medical cannabis patients in an online survey used it for headache. Nobody was compared with them, so it cannot show that it helps.' },
     ],
@@ -654,13 +656,13 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'The one exception is nabilone, a man-made relative of THC, which eased nightmares in a trial of 10 soldiers.', cites: ['jetly-2015-nabilone-nightmares'] },
     ],
     people: [
-      { id: 'aviram-2026-ptsd-review', text: 'Of 7 published trials, only one clearly beat placebo. Studies without a control group often report improvement, but most have a high risk of bias.' },
+      { id: 'aviram-2026-ptsd-review', text: 'Of 7 published trials, only one clearly beat placebo, and it had 10 people. Studies without a control group often report improvement, but most have a high risk of bias.' },
       { id: 'bonn-miller-2021-ptsd', text: 'Three kinds of smoked cannabis did no better than placebo in 80 veterans over three weeks. Every group improved.' },
-      { id: 'bogenschutz-2026-cbd-alcohol-ptsd', text: 'In 30 people who also had an alcohol problem, 6 weeks of CBD did not ease symptoms more than placebo. The trial was small, and the dose may have been too low.' },
+      { id: 'bogenschutz-2026-cbd-alcohol-ptsd', text: 'In 30 people who also had an alcohol problem, 6 weeks of CBD did not ease symptoms more than placebo. The trial was small, and it is not clear if the dose was right.' },
       { id: 'jetly-2015-nabilone-nightmares', text: 'The nightmare score fell by 3.6 points with nabilone and by 1.0 with placebo. With 10 people, all men, it needs repeating.' },
       { id: 'wilson-2026-mental-health', text: 'A review of trials on many conditions found no significant benefit of cannabinoids for PTSD.' },
       { id: 'wilkinson-2015-ptsd-veterans', text: 'Among 2,276 veterans, those who started cannabis after treatment had worse symptoms than those who never used it or stopped. Worse symptoms may also lead people to cannabis.' },
-      { id: 'metrik-2022-ptsd-veterans', text: 'Veterans who used more cannabis had more intrusive memories 6 months later. It did not clearly go with a later diagnosis of PTSD.' },
+      { id: 'metrik-2022-ptsd-veterans', text: 'Veterans who used cannabis more often had more intrusive memories 6 months later. In the next 6 months the link was not clear.' },
     ],
     lab: [],
     gaps: [
@@ -829,7 +831,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'vanlandingham-2020-cbd-clobazam',
-        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
+        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount, in 10 people. Clobazam itself hardly changed. Placebo changed neither, in 3 people.',
       },
       {
         id: 'geffrey-2015-clobazam-children',
@@ -851,7 +853,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     lab: [
       { id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' },
       { id: 'nazarinia-2023-bisabolol-seizures', text: 'Rats that swallowed a large dose of bisabolol beforehand had milder seizures.' },
-      { id: 'hojjat-2026-nerolidol-seizures', text: 'Nerolidol, swallowed beforehand, made seizures come later in mice.' },
+      { id: 'hojjat-2026-nerolidol-seizures', text: 'Nerolidol, given beforehand, made seizures come later in mice, but did not prevent them.' },
     ],
     gaps: [
       { note: 'Whether cannabis flower changes how often people have seizures. Our library holds no trial of it, which does not mean that none exists.' },
@@ -901,7 +903,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'Children often improved on placebo too, so stories of success without a comparison say little.', cites: ['trauner-2026-autism-boys'] },
     ],
     people: [
-      { id: 'riera-2025-autism-review', text: 'The review found 11 trials, but only 4 had results. One pointed to better overall symptoms with a whole plant extract. The rest was uncertain.' },
+      { id: 'riera-2025-autism-review', text: 'The review found 11 trials, but only 4 had results, with 351 children and young people. One pointed to better overall symptoms with a whole plant extract. The rest was uncertain.' },
       { id: 'aran-2021-autism', text: 'The largest trial here, with 150 children and young people. A doctor saw improvement in 49% on the extract and 21% on placebo, but the list filled in by parents showed no difference.' },
       { id: 'keating-2026-autism', text: 'Doctors rated children on the extract as less severely affected than children on placebo, by 1.65 points on a 7-point scale. It lasted 8 weeks, and the companies behind the extract paid for it.' },
       { id: 'silva-junior-2024-autism', text: 'Parents reported better social contact and less anxiety with the extract than with placebo. The standard autism scales showed no difference.' },
@@ -927,7 +929,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     name: 'dementia',
     answer: [
       { text: 'THC medicines may calm agitation in Alzheimer’s disease a little, but trials are small and their results uncertain. They made more people sleepy.', cites: ['bosnjak-kuharic-2021-cochrane-dementia', 'herrmann-2019-nabilone-alzheimer', 'rosenberg-2026-dronabinol-alzheimer'] },
-      { text: 'Does cannabis lead to dementia? People who went to hospital because of cannabis got the diagnosis more often. Studies of people who had simply used it found no clear link. None of them can show a cause.', cites: ['myran-2025-cannabis-hospital-dementia', 'ishrat-2026-dementia-risk'] },
+      { text: 'Does cannabis lead to dementia? People who went to hospital because of cannabis got the diagnosis more often. US veterans with a cannabis use disorder did not clearly get it more often, but were followed for only about 4 years. Neither study can show a cause.', cites: ['myran-2025-cannabis-hospital-dementia', 'ishrat-2026-dementia-risk'] },
     ],
     people: [
       { id: 'bosnjak-kuharic-2021-cochrane-dementia', text: 'A Cochrane review found 4 small trials with 126 people. Behaviour and thinking changed little or not at all, and the certainty is low.' },
@@ -935,8 +937,8 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'herrmann-2019-nabilone-alzheimer', text: 'Nabilone, a THC-like medicine, lowered agitation by 4 points on its scale. 45% were sleepy, against 16% on placebo.' },
       { id: 'cury-2025-low-dose-alzheimer', text: 'After 26 weeks on a very low dose of THC and CBD, one test of memory was better than with placebo, and nothing else. The abstract does not say how many people took part.' },
       { id: 'myran-2025-cannabis-hospital-dementia', text: '5.0% of people who went to hospital because of cannabis had a diagnosis of dementia within 5 years, against 3.6% of other hospital patients. Early dementia may itself lead to cannabis use.' },
-      { id: 'ishrat-2026-dementia-risk', text: 'In large health data from the UK and the US, people who had used cannabis did not lose memory faster. That may not hold for heavy users.' },
-      { id: 'ding-2026-memory-complaints-women', text: 'Older women who had smoked cannabis, mostly when young, more often said that their memory was getting worse. Nobody tested it.' },
+      { id: 'ishrat-2026-dementia-risk', text: 'In large health data from the UK, people who had used cannabis did not lose memory faster. That may not hold for heavy users.' },
+      { id: 'ding-2026-memory-complaints-women', text: 'Older women who had smoked cannabis, mostly when young, more often said that their memory and thinking had got worse. Nobody tested it.' },
     ],
     lab: [
       { id: 'laws-2024-terpenes-nerve-cells', text: 'Two pinenes protected nerve-like cells from a protein seen in Alzheimer’s disease. None of twelve terpenes protected them from another stress.' },
@@ -1019,8 +1021,8 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'hartman-2015-cannabis-alcohol-weaving', text: 'The effects of cannabis and alcohol on weaving added up, in 18 people in a simulator.' },
       { id: 'dubois-2015-alcohol-cannabis-crash', text: 'Among US drivers in fatal crashes, those with both alcohol and THC were more likely to have made an error than those with only one. THC in the blood does not show when it was used.' },
       { id: 'hartman-2015-thc-blood-alcohol', text: 'After the same strong cannabis vapour, the peak of THC in the blood was 67.5 μg/L with alcohol and 42.2 without. With an edible, a later trial did not see this.' },
-      { id: 'metrik-2026-cannabis-drinking', text: '157 heavy drinkers drank 19% to 27% less in a laboratory right after smoking cannabis. Their craving hardly changed, and these were single sessions.' },
-      { id: 'subbaraman-2018-alcohol-treatment', text: 'People in treatment for alcohol who used cannabis 12 times a month or more had 1.44 times as many physical problems from alcohol a year later. They may have differed from the start.' },
+      { id: 'metrik-2026-cannabis-drinking', text: '138 people who drink heavily at times drank 19% to 27% less in a laboratory right after smoking cannabis. The main measure of their craving did not change, and these were single sessions.' },
+      { id: 'subbaraman-2018-alcohol-treatment', text: 'People in treatment for alcohol who used cannabis 12 times a month or more had 1.44 times as many physical problems from alcohol a year later, but not more problems overall. They were only 51 people, and may have differed from the start.' },
       { id: 'dunn-2019-cutting-down-both', text: 'People who cut down on cannabis in treatment did not start to drink more. Only 27 of them had a problem with alcohol as well.' },
       { id: 'bogenschutz-2026-cbd-alcohol-ptsd', text: 'CBD did not lower drinking or craving more than placebo in two small trials in people with alcohol use disorder.' },
     ],
@@ -1198,7 +1200,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'In the outbreak of vaping injury in 2019, nearly every patient tested had an oil called vitamin E acetate in the lungs, and most had vaped THC.', cites: ['blount-2020-evali-vitamin-e'] },
     ],
     people: [
-      { id: 'ghasemiesfe-2018-cannabis-lungs', text: 'Cannabis use went with about twice the risk of cough and nearly four times the risk of bringing up phlegm. The authors call the evidence low-strength, and for lasting lung disease there was too little.' },
+      { id: 'ghasemiesfe-2018-cannabis-lungs', text: 'People who smoked cannabis had more cough, phlegm and wheezing. The authors call the evidence low-strength, and for lasting lung disease there was too little.' },
       { id: 'rustagi-2026-asthma-copd', text: 'Adults who inhaled cannabis daily had higher odds of asthma (1.44) and COPD (1.27). Among those who never smoked tobacco, only the link with asthma was clear. A survey cannot show which came first.' },
       { id: 'hancox-2022-lung-function', text: 'People who had used more cannabis by age 45 had overfilled lungs and passed less gas into the blood. The abstract does not say how large the differences were.' },
       { id: 'pletcher-2012-lung-function', text: 'Over 20 years, light use did not go with worse lung function. Few people smoked a lot, so the figures for heavy use are less sure.' },
@@ -1207,7 +1209,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'abrams-2007-vapour-smoke', text: 'Vapour from dried cannabis left less carbon monoxide in the breath than smoke, with about the same THC in the blood. The trial had 18 people and did not test the lungs themselves.' },
       { id: 'zhang-2015-cannabis-lung-cancer', text: 'Once tobacco was allowed for, habitual cannabis smokers had no clearly higher odds of lung cancer (0.96). Few people had smoked a lot, so harm from heavy use cannot be ruled out.' },
       { id: 'ghasemiesfe-2019-cannabis-cancer', text: 'This review found mixed results for lung cancer. Few people in its studies smoked cannabis without tobacco.' },
-      { id: 'karimi-2026-cannabis-lung-cancer', text: 'Two studies that followed people found about twice the risk of lung cancer (2.06). Four that looked back found no clear link (1.16).' },
+      { id: 'karimi-2026-cannabis-lung-cancer', text: 'This review pooled two studies that followed people and reports about twice the risk of lung cancer (2.06), but one of them had itself found no link. Four that looked back found no clear link (1.16).' },
       { id: 'worth-2009-cineole-copd', text: 'No cannabis here: with eucalyptol, a terpene, on top of normal treatment, 28.2% of people with COPD had flare-ups in winter, against 45.5% with placebo.' },
       { id: 'juergens-2003-cineole-asthma', text: 'No cannabis here either: people with severe asthma could cut their steroid tablets by 36% with eucalyptol, against 7% with placebo. It was a trial of 32 people.' },
     ],
@@ -1234,12 +1236,12 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'mumford-2021-trying-after-loss', text: 'Women who had lost a pregnancy before got pregnant less often if they used cannabis (0.59). That rests on 62 women who used it.' },
       { id: 'harlow-2021-fathers-miscarriage', text: 'If the man had used cannabis every week before, a miscarriage was 2.0 times as likely, even if the woman did not use it. It cannot show a cause.' },
       { id: 'nassan-2019-fertility-treatment', text: 'In fertility treatment, women who smoked cannabis lost more pregnancies, but that rests on 9 women. Couples in which the man smoked it did better, which may be chance.' },
-      { id: 'duval-2025-thc-eggs', text: 'Women in fertility treatment with THC around their eggs had fewer embryos with the normal number of chromosomes, 60% against 67%.' },
+      { id: 'duval-2025-thc-eggs', text: 'Women in fertility treatment with THC around their eggs had a smaller share of embryos with the normal number of chromosomes, 60% against 67%.' },
       { id: 'gundersen-2015-sperm-young-men', text: 'Young Danish men who smoked cannabis more than once a week had 28% fewer sperm. It was one sample per man.' },
       { id: 'nassan-2019-sperm-fertility-clinic', text: 'At a US fertility clinic, men who had ever smoked cannabis had more sperm, not fewer. Most had stopped smoking it.' },
       { id: 'belladelli-2022-infertile-men', text: 'Infertile men who had used cannabis had less testosterone and more sperm with an unusual shape. Their number of sperm did not differ.' },
       { id: 'thistle-2017-testosterone', text: 'Testosterone was the same in US men who had ever used cannabis and those who never had.' },
-      { id: 'pizzol-2019-erectile-dysfunction', text: 'Men who smoked cannabis had trouble with erections more often: 69.1% against 34.7%. The five studies differ so much that this is uncertain.' },
+      { id: 'pizzol-2019-erectile-dysfunction', text: 'Men who smoked cannabis had trouble with erections more often: on average across five studies 69.1% against 34.7%. The studies differ so much that this is uncertain.' },
     ],
     lab: [
       { id: 'payne-2019-male-fertility', text: 'This review of studies in men and animals says that most point to fewer and weaker sperm. Results for testosterone do not agree.' },
@@ -1251,7 +1253,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       { text: 'When the man used cannabis at least once a week before, 2.0 times as many pregnancies were lost (range 1.2 to 3.1).', cites: ['harlow-2021-fathers-miscarriage'] },
-      { text: 'In the laboratory, THC made more human eggs divide with errors.', cites: ['duval-2025-thc-eggs'] },
+      { text: 'In the laboratory, a high dose of THC gave more human eggs a spindle with an unusual shape. Errors when they divided were not clearly more common.', cites: ['duval-2025-thc-eggs'] },
     ],
     next: ['pregnancy', 'dependence', 'depression'],
   },
@@ -1386,7 +1388,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'leung-2020-cud',
         text: 'About 13% of people who use cannabis meet the criteria for dependence. Among young people who use it weekly or daily, the risk is about 33%.',
       },
-      { id: 'bahji-2020-withdrawal', text: 'Withdrawal symptoms were found in 47% of people who used cannabis regularly and stopped: 17% in the general population and 87% among people in hospital treatment. The studies differ very widely.' },
+      { id: 'bahji-2020-withdrawal', text: 'On average across studies, withdrawal symptoms were found in 47% of people who used cannabis regularly: 17% among users outside of clinics and 87% among people in hospital treatment. The studies differ very widely.' },
       { id: 'spiga-2025-cochrane-medicines-dependence', text: 'No medicine tested so far has clearly helped people quit. Those with THC did no better than placebo (1.04 times as likely), and CBD rests on one trial with 68 people.' },
       { id: 'lintzeris-2019-nabiximols-dependence', text: 'With a mouth spray of THC and CBD, people reported using cannabis on 35.0 days in 12 weeks, against 53.1 days with placebo. The spray holds THC itself, and about half stopped treatment early.' },
       { id: 'gates-2016-cochrane-talking-treatment', text: 'People who got a talking treatment used cannabis on 5.67 fewer days than people who got little or nothing. Only about a quarter were not using at the last check.' },
@@ -1454,14 +1456,14 @@ export const TOPIC_PAGES: TopicPage[] = [
     urgent: 'If a child has swallowed cannabis, call your local emergency number or poison centre right away.',
     answer: [
       { text: 'Small children who find cannabis edibles at home swallow them by accident, and some end up in hospital. Reported cases in the US rose from 207 in 2017 to 3,054 in 2021.', cites: ['tweet-2023-edibles-children'] },
-      { text: 'Where edibles went on sale in Canada, the share of child poisonings in hospital that were due to cannabis more than doubled. Where they were not sold, it did not clearly rise.', cites: ['myran-2023-edibles-children'] },
+      { text: 'Where edibles went on sale in Canada, the share of child poisonings in hospital that were due to cannabis more than doubled. Where they were not sold, it did not clearly rise further.', cites: ['myran-2023-edibles-children'] },
     ],
     people: [
-      { id: 'myran-2023-edibles-children', text: 'The share of hospital stays for poisoning that were due to cannabis rose 2.16 times once edibles were sold, and 1.18 times, which could be chance, where they were not. The pandemic began at about the same time.' },
+      { id: 'myran-2023-edibles-children', text: 'The share of hospital stays for poisoning that were due to cannabis rose to 2.16 times the earlier share once edibles were sold, and to 1.18 times, which could be chance, where they were not. The pandemic began at about the same time.' },
       { id: 'tweet-2023-edibles-children', text: 'Of 7,043 reported cases in children under 6, 97.7% happened in a home and 22.7% led to hospital admission. Calls to poison centers miss cases that nobody reports.' },
       { id: 'richards-2017-children-ingestion', text: 'Unusual sleepiness was the most common sign, then unsteady movement. In published case reports 18% needed intensive care, but such reports tend to describe the worst cases.' },
       { id: 'cohen-2023-severe-children', text: 'Edibles went with higher odds of a severe course (5.5). All children of 10 and younger in this study had eaten edibles. It covers teenagers as well, and probably more severe cases than usual.' },
-      { id: 'schmidt-2025-california-children', text: 'After legalization in California, reports went up most of all in children under 5. Many edibles looked like popular sweets. The study did not test whether plainer packaging helps.' },
+      { id: 'schmidt-2025-california-children', text: 'Reports in California were already rising before legalization and rose faster afterwards, most of all in children under 5. Many edibles looked like popular sweets. The study did not test whether plainer packaging helps.' },
     ],
     lab: [],
     gaps: [
@@ -1485,10 +1487,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'dhivagaran-2026-eye-pressure-review', text: 'The newest review found only 5 studies. THC lowered the pressure, but not clearly more than in the comparison groups.' },
       { id: 'tomida-2006-eye-pressure', text: 'Two hours after THC under the tongue the pressure was 23.5, against 27.3 after placebo. After four hours that was gone. Only 6 people took part.' },
       { id: 'flach-2002-thc-glaucoma-program', text: 'The pressure fell in all nine people at first, and four reached the goal. It did not last. Nobody was compared with them.' },
-      { id: 'lindner-2026-dronabinol-eye-blood-flow', text: 'A single dose of a THC medicine raised blood flow at the optic nerve, but did not change the pressure. Nobody knows yet whether that protects sight.' },
+      { id: 'lindner-2026-dronabinol-eye-blood-flow', text: 'A single 10 mg dose of a THC medicine raised blood flow at the optic nerve, but did not change the pressure. 5 mg did nothing. Nobody knows yet whether more blood flow protects sight.' },
     ],
     lab: [
-      { id: 'miller-2018-thc-cbd-eye-pressure-mice', text: 'In mice, THC on the eye lowered the pressure, and CBD kept it from doing so.' },
+      { id: 'miller-2018-thc-cbd-eye-pressure-mice', text: 'In mice, THC on the eye lowered the pressure. CBD kept it from doing so, and CBD alone raised the pressure.' },
     ],
     gaps: [
       { note: 'Whether cannabis protects sight. No study in our library measured that.' },
@@ -1561,7 +1563,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'rogerio-2009-humulene-airways', text: 'Humulene calmed allergic airways in mice. Beta-caryophyllene at the same dose did not.' },
       { id: 'yeo-2021-humulene-stomach', text: 'Humulene protected the stomachs of rats from acid and alcohol.' },
       { id: 'nam-2014-pinene-hay-fever', text: 'Alpha-pinene eased signs of hay fever in mice.' },
-      { id: 'greiss-2024-terpenes-lung-cells', text: 'Two mixes of cannabis terpenes did not calm immune cells from mouse lungs, with or without THC.' },
+      { id: 'greiss-2024-terpenes-lung-cells', text: 'Two mixes of cannabis terpenes did not calm inflammation in immune cells from mouse lungs.' },
     ],
     gaps: [
       { text: 'Whether cannabis or CBD calms inflammation in people. The trial we hold in Crohn’s disease lasted eight weeks and saw no change in it.', cites: ['naftali-2021-crohns-oil'] },
@@ -1586,14 +1588,14 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['braun-2024-asco-guideline'],
       },
       {
-        text: 'Whether smoking cannabis causes cancer is open too. Two studies that followed people found about twice the risk of lung cancer, and pooled studies that looked back found no clear link. For testicular cancer, a link with long use rests on three studies.',
-        cites: ['zhang-2015-cannabis-lung-cancer', 'karimi-2026-cannabis-lung-cancer', 'ghasemiesfe-2019-cannabis-cancer'],
+        text: 'Whether smoking cannabis causes cancer is open too. Pooled studies that looked back found no clear link with lung cancer. A review from 2026 reports twice the risk, but one study it counts had itself found no link. For testicular cancer, a link with long use rests on three studies.',
+        cites: ['zhang-2015-cannabis-lung-cancer', 'karimi-2026-cannabis-lung-cancer', 'sidney-1997-cannabis-cancer', 'ghasemiesfe-2019-cannabis-cancer'],
       },
     ],
     people: [
       {
         id: 'twelves-2021-nabiximols-glioblastoma',
-        text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it. Vomiting, dizziness and tiredness were common, but its abstract does not say how common.',
+        text: 'With chemotherapy and a THC and CBD spray, 83% of people with a returning brain tumour were alive after a year, against 44% with placebo. Two on placebo died within the first 40 days, and the trial was far too small to settle it. After two years the difference was no longer clear. 9 of 12 vomited with the spray, and 1 of 9 with placebo.',
       },
       {
         id: 'braun-2024-asco-guideline',
@@ -1601,7 +1603,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'hadid-2024-immunotherapy',
-        text: 'In the records of one centre, people on immunotherapy who used cannabis or a THC medicine lived for a median of 6.7 months, against 17.3 for the rest. Only 28 of them used it, and people who felt worse may have been more likely to.',
+        text: 'In the records of one centre, people on immunotherapy who used cannabis or a THC medicine lived for a median of 6.7 months, against 17.3 for the rest. Only 28 of the 105 used it, and people who felt worse may have been more likely to.',
       },
       {
         id: 'coschi-2025-immunotherapy',
@@ -1621,11 +1623,15 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'ghasemiesfe-2019-cannabis-cancer',
-        text: 'In three pooled studies that looked back, more than 10 years of use went with higher odds of testicular cancer (1.36). The authors call the evidence low-strength. Any use was not linked with cancers of the head, neck or mouth.',
+        text: 'In three pooled studies that looked back, more than 10 years of use went with higher odds of testicular cancer (1.36). The authors call the evidence low-strength. Having ever used it was not clearly linked with cancers of the head, neck or mouth.',
       },
       {
         id: 'karimi-2026-cannabis-lung-cancer',
-        text: 'Two studies that followed people over time found about twice the risk of lung cancer in those who smoked cannabis. They differ widely, and the true figure could be close to no difference. Four that looked back found no clear link.',
+        text: 'This review pooled two studies that followed people and reports about twice the risk of lung cancer. One of the two, from 1997, had itself found no link. Four that looked back found no clear link.',
+      },
+      {
+        id: 'sidney-1997-cannabis-cancer',
+        text: 'Followed for 8.6 years on average, people who had used cannabis did not get cancer more often, and lung cancer was not linked with it. They were 15 to 49 at the start, and cancer can take longer.',
       },
       {
         id: 'miller-2013-limonene-breast',
@@ -1650,7 +1656,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'ntp-1990-limonene-tr347',
         text: 'Limonene caused kidney tumours in male rats, but no cancer in female rats or in mice. The cause is linked to a protein specific to male rats.',
       },
-      { id: 'yang-2023-guaiol-lung-tumours', text: 'Guaiol slowed tumours in laboratory animals and drew in immune cells.' },
+      { id: 'yang-2023-guaiol-lung-tumours', text: 'Guaiol injections slowed tumours in a few mice and drew in immune cells.' },
       { id: 'zhao-2018-pinene-prostate', text: 'Alpha-pinene slowed human prostate tumours planted in mice. Breathed in for two years, it caused cancer in other tests.' },
     ],
     gaps: [
@@ -1748,7 +1754,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'salcedo-2026-cbd-citalopram',
-        text: 'After 12 days of CBD, healthy adults were exposed to 43% more of the antidepressant citalopram. It was a single dose, so nobody knows from this whether side effects increase. Morphine hardly changed in another 20 people.',
+        text: 'While taking CBD, healthy adults were exposed to 43% more of the antidepressant citalopram. It was a single dose, so nobody knows from this whether side effects increase. Morphine hardly changed in another 20 people.',
       },
       {
         id: 'anderson-2021-cbd-citalopram',
@@ -1756,11 +1762,11 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'vaughn-2021-antidepressants-thc',
-        text: 'Computer models predict that THC and CBD raise the levels of sertraline, citalopram and escitalopram in teenagers. For sertraline that disagrees with a lab test, and nobody has measured it here. Reports of side effects link CBD together with antidepressants like citalopram to more cough, diarrhoea, dizziness and tiredness. Such reports cannot show a cause.',
+        text: 'A computer model predicts that THC or CBD raises the levels of sertraline and escitalopram in teenagers, because it was told that the body clears them more slowly. For sertraline that disagrees with a lab test. In 421 reports from people who took such an antidepressant with CBD, THC or both, cough, diarrhoea, dizziness and tiredness were named more often. Such reports cannot show a cause.',
       },
       {
         id: 'vanlandingham-2020-cbd-clobazam',
-        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount. Clobazam itself hardly changed. Placebo changed neither.',
+        text: 'CBD raised the active substance the body makes from clobazam, an epilepsy medicine, to 2.6 times the amount, in 10 people. Clobazam itself hardly changed. Placebo changed neither, in 3 people.',
       },
       {
         id: 'geffrey-2015-clobazam-children',
@@ -1776,7 +1782,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'miller-2020-dravet',
-        text: 'Liver values rose in 16 children who took CBD, and all of them also took valproate. The abstract does not say how many children took both without that.',
+        text: 'Liver values rose in 16 children who took CBD, and all of them also took valproate. In all, 91 children took both.',
       },
       {
         id: 'parihar-2022-tamoxifen',

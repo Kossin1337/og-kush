@@ -59,7 +59,6 @@ describe('participants', () => {
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
       'woelk-2010-silexan-lorazepam',
       'glickman-2024-bowel-disease-outcomes',
-      'morrison-2019-cbd-epilepsy-medicines',
       'cury-2025-low-dose-alzheimer',
       'dubois-2015-alcohol-cannabis-crash',
       'leung-2020-cud',

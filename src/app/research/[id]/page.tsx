@@ -62,7 +62,12 @@ export default async function PaperPage({ params }: Props) {
   const checked = VERIFICATION_NOTE[paper.verification]
   const { names, more } = authorNames(paper.authors)
   const words = glossaryFor(`${text} ${paper.limitations ?? ''}`)
-  const related = relatedPapers(paper, papers, terpenes)
+  const related = relatedPapers(
+    paper,
+    papers,
+    terpenes,
+    TOPIC_PAGES.map(({ name, people, lab }) => ({ name, ids: [...people, ...lab].map(({ id }) => id) })),
+  )
   const claims = terpenes.flatMap((terpene) =>
     terpene.evidence.filter(({ paperIds }) => paperIds.includes(paper.id)).map(({ claim }) => ({ terpene, claim })),
   )

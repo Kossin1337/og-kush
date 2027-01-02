@@ -1875,10 +1875,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32119035/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In 198 children aged 2 to 18 with Dravet syndrome, purified CBD added to their other medicines cut convulsive seizures by 48.7% (10 mg/kg/day) and 45.7% (20 mg/kg/day), against 26.9% with placebo. Liver values rose in 16 children on CBD, 3 at the lower dose and 13 at the higher one. All of them also took valproate.",
-    "limitations": "One epilepsy and a prescription-grade medicine, for 14 weeks. Less appetite, diarrhoea, sleepiness, fever and tiredness were the most common side effects. The abstract does not say how common, or whether liver values rose with placebo. 5 children at the higher dose stopped because of side effects.",
-    "interests": "Three of its authors worked at GW Research and Greenwich Biosciences. GW makes the medicine. The abstract does not say who paid for the trial.",
-    "verification": "abstract",
+    "finding": "In 198 children aged 2 to 18 with Dravet syndrome, purified CBD added to their other medicines cut convulsive seizures by 48.7% (10 mg/kg/day) and 45.7% (20 mg/kg/day), against 26.9% with placebo. Compared with placebo that is about 30% fewer (range 8% to 46%) and 26% fewer (range 3% to 43%). Liver values rose in 16 children on CBD, 3 at the lower dose and 13 at the higher one, and in none on placebo. All 16 also took valproate, as 91 of the children on CBD did.",
+    "limitations": "One epilepsy and a prescription-grade medicine, for 14 weeks. The authors say that the results do not carry over to other CBD products. Side effects were common in every group, about 9 in 10 children, also with placebo. At the higher dose 29% ate less, 26% had diarrhoea and 22% were tired, against 17%, 12% and 11% with placebo. Serious side effects occurred in 17 children at the higher dose, 13 at the lower dose and 10 on placebo. 5 children at the higher dose stopped because of side effects. Sleep, quality of life and thinking did not clearly differ from placebo.",
+    "interests": "Paid for by GW Research, which makes the medicine. It designed and ran the trial and took part in the analysis and the writing. Three authors worked at GW Research or Greenwich Biosciences, and the other authors report ties to GW.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -1888,7 +1888,7 @@
         "topic": "other-medicines",
         "result": "safety",
         "about": "valproate and the liver",
-        "participants": 198
+        "participants": 91
       }
     ],
     "checkNote": "In 2020 the journal corrected the name of a collaborator. That does not touch the results."
@@ -1904,10 +1904,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33346789/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In 224 people aged 1 to 56 with tuberous sclerosis and epilepsy that other medicines had not stopped, purified CBD cut seizures by 48.6% (25 mg/kg/day) and 47.5% (50 mg/kg/day), against 26.5% with placebo.",
-    "limitations": "One condition and a prescription-grade medicine at high doses, for 16 weeks. 201 of the 224 finished. Diarrhoea came up in 31% and 56% with CBD, against 25% with placebo, and sleepiness in 13% and 26%, against 9%. 18 people stopped CBD because of side effects, and 2 stopped placebo. Liver values rose in 28 people on CBD (18.9%) and in nobody on placebo.",
-    "interests": "Three of its authors worked at GW Research and Greenwich Biosciences. GW makes the medicine. The abstract does not say who paid for the trial.",
-    "verification": "abstract",
+    "finding": "In 224 people aged 1 to 56 with tuberous sclerosis and epilepsy that other medicines had not stopped, purified CBD cut seizures by 48.6% (25 mg/kg/day) and 47.5% (50 mg/kg/day), against 26.5% with placebo. Compared with placebo that is 30.1% and 28.5% fewer seizures. The higher dose did not work better, and it had more side effects.",
+    "limitations": "One condition and a prescription-grade medicine at high doses, for 16 weeks, on top of other epilepsy medicines. 201 of the 224 finished. Only 39 of 73 in the high-dose group were on that dose at the end. Diarrhoea came up in 31% and 56% with CBD, against 25% with placebo, and sleepiness in 13% and 26%, against 9%. Serious side effects hit 26 people on CBD and 2 on placebo. 18 people stopped CBD because of side effects, and 2 stopped placebo. Liver values rose in 28 people on CBD (18.9%) and in nobody on placebo. Most of those 28 also took valproate.",
+    "interests": "Paid for by GW Research, which makes the medicine and was responsible for the design, the analysis and the decision to publish. Three authors worked at GW companies. Most of the others had been paid or supported by GW.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -3535,11 +3535,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33623076/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial of 21 people whose brain cancer had come back, all on chemotherapy, 12 got nabiximols and 9 placebo. A third in both the nabiximols and the placebo group had no growth of the tumour at 6 months. After a year, 83% were alive with nabiximols and 44% with placebo (p = 0.042).",
+    "finding": "In a trial of 21 people whose brain cancer had come back, all on chemotherapy, 12 got nabiximols and 9 placebo. A third in both the nabiximols and the placebo group had no growth of the tumour at 6 months. After a year, 83% were alive with nabiximols and 44% with placebo (p = 0.042). After two years it was 50% and 22%, which was no longer a clear difference (p = 0.134).",
     "plain": "More people with a returning brain tumour were alive after a year with a THC and CBD spray than with placebo. The trial was far too small to show that the spray was the reason.",
-    "limitations": "Built to test safety, and far too small to show that the spray prolongs life. Two people on placebo died within the first 40 days. A larger trial, ARISTOCRAT, was designed to test survival. Our search found no results from it yet. Vomiting, dizziness, tiredness, nausea and headache were the most common side effects. The abstract does not say how many people had them.",
-    "interests": "Three of the authors worked for the maker and hold share options.",
-    "verification": "abstract",
+    "limitations": "Built to test safety, and far too small to show that the spray prolongs life. Two people on placebo died within the first 40 days. The groups differed: 42% were men with the spray and 89% with placebo, and details of the tumours were not recorded. Side effects were more common with the spray: vomiting in 9 of 12 against 1 of 9 with placebo, and dizziness in 8 against 2. Only 4 of the 21 finished the year of treatment. A larger trial, ARISTOCRAT, was designed to test survival. Our search found no results from it yet.",
+    "interests": "Paid for by GW Research, the maker of the spray. Three of the authors worked for the maker and hold share options. The maker also helped to fund the post of a fourth.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ]
@@ -3555,10 +3555,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/24947688/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "NULL RESULT. Six studies compared 2,159 people with lung cancer and 2,985 without. Allowing for tobacco, people who smoked cannabis habitually had no clearly higher odds of lung cancer: 0.96 (range 0.66 to 1.38).",
+    "finding": "NULL RESULT. Six studies compared 2,159 people with lung cancer and 2,985 without. Allowing for tobacco, people who smoked cannabis habitually had no clearly higher odds of lung cancer: 0.96 (range 0.66 to 1.38). Habitual meant at least as much as one joint a day for a year. Among people who never smoked tobacco the odds were 1.03 (range 0.51 to 2.08).",
     "plain": "People who smoked cannabis habitually did not clearly get lung cancer more often, once tobacco was allowed for. Harm from heavy use cannot be ruled out.",
-    "limitations": "Observational: it compares people with and without lung cancer and looks back. Few people had smoked a lot of cannabis, so the authors cannot exclude harm from heavy use. For one type, adenocarcinoma, the odds were higher (1.73), but the range ran from 0.75 to 4.00.",
-    "verification": "abstract",
+    "limitations": "Observational: it compares people with and without lung cancer and looks back, and people reported their own use. Few people had smoked a lot of cannabis, so the authors cannot exclude harm from heavy use. One of the six studies, from New Zealand, did find higher odds (2.17). It was left out of the pooled figures for heavy use because it differed too much from the others. For one type, adenocarcinoma, the odds were higher in people who smoked at least one joint a day (1.73), but the range ran from 0.75 to 4.00. Only 11 people with lung cancer smoked cannabis habitually and never tobacco.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -3577,10 +3577,10 @@
     "reviewCovers": "people",
     "terpenes": [],
     "certainty": "low",
-    "finding": "SAFETY. Pooling three case-control studies, more than 10 years of cannabis use went with higher odds of testicular cancer (1.36, range 1.03 to 1.81). Any use was not linked with cancers of the head, neck or mouth. Findings for lung cancer were mixed.",
-    "plain": "In three pooled studies, long-term cannabis use went with more testicular cancer. No link was seen with cancers of the head and neck, and results for lung cancer were mixed.",
-    "limitations": "The figure for testicular cancer rests on 3 studies that looked back, not on all 25 studies in the review. The authors call the evidence low-strength: only 2 of the 25 had a low risk of bias. Use was low and poorly recorded, and few people smoked cannabis without tobacco. The studies show links, not causes.",
-    "verification": "abstract",
+    "finding": "SAFETY. Pooling three case-control studies, more than 10 years of cannabis use went with higher odds of testicular cancer (1.36, range 1.03 to 1.81). Having ever used it did not clearly (1.11, range 0.81 to 1.53). Ever using it was not clearly linked with cancers of the head and neck (1.26, range 0.88 to 1.80) or mouth (1.22, range 0.95 to 1.56). Findings for lung cancer were mixed and could not be pooled.",
+    "plain": "In three pooled studies, long-term cannabis use went with more testicular cancer. For lung, head and neck cancer the studies are too weak or too mixed to tell.",
+    "limitations": "The figure for testicular cancer rests on 3 studies that looked back, not on all 25 studies in the review. The authors call the evidence low-strength: only 2 of the 25 had a low risk of bias. For other cancers they call it insufficient. Use was low and poorly recorded, and few people smoked cannabis without tobacco. Many people studied were young, so cancers that take decades could be missed. The studies show links, not causes.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -3604,7 +3604,8 @@
         "about": "lung cancer",
         "participants": null
       }
-    ]
+    ],
+    "interests": "Paid for by US government institutes. One author's spouse advises two drug companies."
   },
   {
     "id": "karimi-2026-cannabis-lung-cancer",
@@ -3618,10 +3619,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Pooling 2 studies that followed people over time, cannabis smoking went with about twice the risk of lung cancer (2.06, range 1.04 to 4.07). Four studies that looked back found no clear link (1.16, range 0.71 to 1.88).",
-    "plain": "It is uncertain whether smoking cannabis raises the risk of lung cancer. Two studies over time point to it, four looking back do not clearly.",
-    "limitations": "In our view the title, which says that cannabis increases the risk, claims more than the results support. Of only 6 studies, two followed people over time. Their results differ widely (I² 75%), and the range starts at 1.04, close to no difference. The four that looked back differ widely too (I² 82%). All show links, not causes. The abstract does not say how the studies separated cannabis from tobacco, and gives no rating of certainty.",
-    "verification": "abstract",
+    "finding": "Pooling 2 studies that followed people over time, this review reports about twice the risk of lung cancer with cannabis smoking (2.06, range 1.04 to 4.07). In the authors' own check, leaving out any one of the results tested made the link unclear. It also takes a tenfold risk from a study of 1997, whose own summary reports no link with lung cancer. Four studies that looked back found no clear link (1.16, range 0.71 to 1.88).",
+    "plain": "It is uncertain whether smoking cannabis raises the risk of lung cancer. This review says that it does, but one study it counts had found no link.",
+    "limitations": "In our view the title, which says that cannabis increases the risk, claims more than the results support. For one of the two studies over time, Sidney 1997, it uses a risk of 10.3 times in men and 9.8 times in women. The summary of that study, from 1997, says that it found no link with lung cancer, and another review gives 0.9 and 1.1 for it. We could not tell where the higher figures come from. Of only 6 studies, two followed people over time, and their 7 results were pooled as if they were separate. The results differ widely in both groups (I² 75% and 82%). People were compared with people who smoked nothing at all, and not every study allowed for tobacco. All show links, not causes. The review gives no rating of certainty.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -3629,19 +3630,22 @@
     "outcomes": [
       {
         "topic": "cancer",
-        "result": "safety",
+        "result": "mixed",
         "about": "lung cancer",
         "participants": null,
         "studies": 2
       },
       {
         "topic": "lungs",
-        "result": "safety",
+        "result": "mixed",
         "about": "lung cancer",
         "participants": null,
         "studies": 2
       }
-    ]
+    ],
+    "interests": "The authors paid for it themselves and declare no conflict of interest.",
+    "outcome": "mixed",
+    "checkNote": "We looked up the study of 1997 on PubMed. Its summary lists lung among the cancers that cannabis was not associated with."
   },
   {
     "id": "braun-2024-asco-guideline",
@@ -3655,10 +3659,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "A guideline by an expert panel tells doctors to recommend against cannabis or cannabinoids as a treatment for the cancer itself, unless in a clinical trial. Added to standard drugs, they may ease chemotherapy nausea that those drugs do not stop. Whether they help with anything else in cancer care is uncertain.",
-    "limitations": "The panel rated the certainty of most outcomes as low or very low. It drew on 13 systematic reviews and five further studies, found by a search up to January 2023. Newer studies are not in it. A guideline is the judgement of experts, not a new test.",
-    "interests": "Some of the authors have advised cannabis companies.",
-    "verification": "abstract",
+    "finding": "A guideline by an expert panel advises doctors against cannabis or cannabinoids as a treatment for the cancer itself, unless in a clinical trial. Added to standard drugs, the medicines dronabinol and nabilone or a tested oral THC and CBD extract may ease chemotherapy nausea that those drugs do not stop. The panel advises against 300 mg or more of CBD a day for symptoms, because a benefit is not proven and liver values can rise. It also urges caution during immunotherapy. For cancer pain and other symptoms the evidence is not enough to decide.",
+    "limitations": "The panel rated the certainty of most outcomes as low or very low. It drew on 13 systematic reviews and five further studies. The search ran up to January 2023, and two later reviews were added. Most of the nausea trials date from the 1970s and 1980s, before modern nausea drugs. The warning about immunotherapy rests on small observational studies. A guideline is the judgement of experts, not a new test.",
+    "interests": "The American Society of Clinical Oncology paid for the guideline. One author advised GW Pharmaceuticals, a maker of cannabis medicines. Another advised Cannabotech and holds shares in Cannformatics.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine",
       "safety"
@@ -3677,9 +3681,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39737331/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In the records of 106 people with cancer on immunotherapy at one centre, the 28 who used cannabis or a cannabinoid medicine lived for a median of 6.7 months, against 17.3 months for the rest (hazard ratio 1.78, range 1.06 to 2.97).",
-    "limitations": "It looks back at records, so it cannot show that cannabis was the cause. People who felt worse may have been more likely to take it. Most users (82%) took dronabinol, a THC medicine, so it says little about cannabis itself. One centre and few users. One of the 106 people was left out of the analysis.",
-    "verification": "abstract",
+    "finding": "SAFETY. In the records of 105 people with cancer on immunotherapy at one centre, the 28 who used cannabis or a cannabinoid medicine lived for a median of 6.7 months, against 17.3 months for the rest (hazard ratio 1.78, range 1.06 to 2.97). After taking age, sex, race, kind of tumour and a tumour marker into account, the link remained (2.25, range 1.25 to 4.05). The cancer was also under control less often in users, 11% against 38%.",
+    "limitations": "It looks back at records, so it cannot show that cannabis was the cause. People who felt worse may have been more likely to take it, and the authors could not account for that. Most users (82%) took dronabinol, a THC medicine, at 5 to 10 mg a day, so it says little about cannabis itself. Almost all users had smoked tobacco (96% against 74%). Use was taken from prescriptions and doctors' notes, so some use may have been missed. Only people with at least 2 months of immunotherapy were counted. One centre and few users. One of the 106 people was left out of the analysis.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -3689,7 +3693,7 @@
         "topic": "cancer",
         "result": "safety",
         "about": "survival on immunotherapy",
-        "participants": 106
+        "participants": 105
       }
     ],
     "plain": "In one centre’s records, people on immunotherapy who used cannabis or a THC medicine died sooner. That does not show that cannabis was the cause."
@@ -3782,9 +3786,9 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "NULL RESULT. Cannabis use was not clearly linked with heart attack (odds 1.29, range 0.80 to 2.08), stroke (1.35, range 0.74 to 2.47) or heart and vessel trouble overall (1.47, range 0.98 to 2.20). The review covers 20 studies in all.",
-    "limitations": "The ranges are wide, so the result does not rule out a higher risk. The studies only observed people and differ a lot, and the authors ask for caution.",
-    "verification": "abstract",
+    "finding": "NULL RESULT. Cannabis use was not clearly linked with heart attack (odds 1.29, range 0.80 to 2.08, 10 studies), stroke (1.35, range 0.74 to 2.47, 13 studies) or heart and vessel trouble overall (1.47, range 0.98 to 2.20, 20 studies). The review covers 20 studies in all.",
+    "limitations": "The ranges are wide, so the result does not rule out a higher risk. The studies only observed people and differ a lot, and the authors ask for caution. Any use counted, and most studies did not say how much people used or in what form. Only 4 of the 20 studies followed people forward in time. For heart and vessel trouble overall there are signs that some results were never published.",
+    "verification": "full-text",
     "topics": [
       "heart",
       "cannabis-harms"
@@ -3834,8 +3838,8 @@
     "evidenceLevel": "observational",
     "terpenes": [],
     "finding": "NULL RESULT. 4,285 older veterans with heart disease were followed for 3.3 years on average. Those who had smoked cannabis in the past 30 days did not have clearly more heart attacks, strokes or deaths from heart disease (hazard ratio 0.87, range 0.61 to 1.24). Nor did those who used it in any form.",
-    "limitations": "They were 66 to 68 years old and only 2% were women. They reported their own use, once. The range is wide, so a modest higher risk is possible.",
-    "verification": "abstract",
+    "limitations": "They were 66 to 68 years old and only 2% were women. They reported their own use, once. 1,015 of them had smoked cannabis in the past 30 days. The range is wide, so a modest higher risk is possible. Over 90% had smoked tobacco at some time, and tobacco was not linked to these events here either. So this group may hide a harm that would show in others. Some events may have been missed during the COVID-19 pandemic.",
+    "verification": "full-text",
     "topics": [
       "heart",
       "cannabis-harms"
@@ -3882,14 +3886,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38415581/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In a survey of 434,104 US adults, daily cannabis use went with higher odds of having had a heart attack (1.25) or a stroke (1.42). More days of use went with higher odds. Among people who never smoked tobacco the odds were higher too, 1.49 and 2.16.",
-    "limitations": "People were asked once, so it cannot tell which came first. People reported their own use and their own illness. It shows a link, not a cause.",
-    "verification": "abstract",
+    "finding": "SAFETY. In a survey of 434,104 US adults, daily cannabis use went with higher odds of having had a heart attack (1.25) or a stroke (1.42), after taking age, tobacco and other differences into account. For coronary heart disease there was no clear link (1.16, range 0.98 to 1.38). More days of use went with higher odds. Among people who never smoked tobacco the odds of a heart attack and a stroke were higher too, 1.49 and 2.16.",
+    "limitations": "People were asked once, so it cannot tell which came first. People reported their own use and their own illness. Before the adjustment, daily users and non-users had had a heart attack about equally often (3.6% and 3.7%). Blood pressure and cholesterol were not known. In people who used neither tobacco nor e-cigarettes, only the link with stroke was clear, not the one with heart attack. It shows a link, not a cause.",
+    "verification": "full-text",
     "topics": [
       "heart",
       "cannabis-harms"
     ],
-    "plain": "In a large US survey, people who used cannabis daily were more likely to report a past heart attack or stroke, also if they never smoked tobacco.",
+    "plain": "In a large US survey, daily cannabis use went with higher odds of a past heart attack or stroke, once age and tobacco were taken into account. That is a link, not proof.",
     "ranges": [
       {
         "of": "a past heart attack, in daily users",
@@ -4046,9 +4050,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41622700/",
     "evidenceLevel": "uncontrolled",
     "terpenes": [],
-    "finding": "SAFETY. In 20 healthy adults, 12 days of CBD raised the amount of citalopram, an antidepressant, that the body was exposed to by 43%. In another 20 adults, CBD hardly changed morphine.",
-    "limitations": "Open-label and without a placebo group. Healthy people got single doses of citalopram, so it says nothing about symptoms or side effects in people who take it daily. The CBD amounts were typical of unregulated CBD products. It did not test THC.",
-    "verification": "abstract",
+    "finding": "SAFETY. 20 healthy adults took one dose of citalopram, an antidepressant, without CBD and again while taking CBD twice a day, about 350 mg a day in all. CBD raised the amount of citalopram that the body was exposed to by 43% (range 34% to 52%), and the peak by 12%. In another 20 adults, CBD hardly changed morphine, though one of its breakdown products rose by 26%.",
+    "limitations": "Open-label and without a placebo group. Healthy people aged 18 to 55 got single doses of citalopram, so it says nothing about symptoms or side effects in people who take it daily. One of the 20 was left out of the analysis, so it rests on 19. The authors call the CBD dose typical of unregulated products, but also say that most users take 100 mg a day or less. They say that the effect may be larger in people who are ill, older or on several medicines. It did not test THC.",
+    "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-medicine"
@@ -4059,7 +4063,7 @@
         "topic": "other-medicines",
         "result": "safety",
         "about": "citalopram",
-        "participants": 20
+        "participants": 19
       }
     ],
     "ranges": [
@@ -4105,14 +4109,14 @@
     "evidenceLevel": "review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Computer models predict that CBD, THC or both raise the levels of the antidepressants sertraline, citalopram and escitalopram in teenagers. In reports of side effects, CBD together with antidepressants of the citalopram kind went with more cough, diarrhoea, dizziness and tiredness.",
-    "limitations": "Models, not measurements in people. Reports of side effects are sent in by choice and cannot show a cause. The abstract does not say how many reports there were.",
-    "verification": "abstract",
+    "finding": "SAFETY. A computer model predicts that THC or a low dose of CBD raises the levels of the antidepressants escitalopram and sertraline in teenagers by about a third. The authors had told the model that the body clears these medicines 25% more slowly, so this is an assumption worked out, not a measurement. In 421 reports of side effects from people who took such an antidepressant together with CBD, THC or both, cough, diarrhoea, dizziness and tiredness were named about 3 to 5 times as often as with the antidepressant alone.",
+    "limitations": "Models, not measurements in people. Nobody has studied in teenagers what cannabis does to these antidepressants, the authors say. Reports of side effects are sent in by choice and cannot show a cause. Only 421 reports named both, against 427,932 for the antidepressants alone. The paper does not say that they came from teenagers, and it puts THC and CBD in one group.",
+    "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-harms"
     ],
-    "plain": "Computer models predict that THC and CBD raise the levels of common antidepressants in teenagers. Reports link CBD with more side effects, but cannot prove it.",
+    "plain": "A computer model predicts that THC or CBD raises the levels of two common antidepressants in teenagers. It was not measured. Reports of side effects cannot prove a cause.",
     "outcomes": [
       {
         "topic": "other-medicines",
@@ -4120,7 +4124,8 @@
         "about": "antidepressants",
         "participants": null
       }
-    ]
+    ],
+    "interests": "Paid for by the US National Institutes of Health. One author has had research money from the drug companies Allergan, Otsuka and Neuronetics and advised Myriad Genetics. Another has advised BTG Specialty Pharmaceuticals."
   },
   {
     "id": "bertrand-2018-breast-milk",
@@ -4259,27 +4264,27 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32652616/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. In 20 people with epilepsy who took clobazam, CBD hardly changed clobazam itself, but raised the active substance the body makes from it to 2.6 times the amount. Placebo changed neither.",
-    "limitations": "Twenty people, and a range from 2.0 to 3.6 times. It measured blood levels first of all, not whether seizures or sleepiness changed. One person had a cluster of seizures and stopped CBD, and one left because of side effects.",
+    "finding": "SAFETY. 20 people with epilepsy who took clobazam joined, and 16 of them got CBD at 20 mg per kg of body weight a day. Blood levels could be compared in 10 people on CBD and 3 on placebo. CBD hardly changed clobazam itself, but raised the active substance the body makes from it to 2.6 times the amount. Placebo changed neither.",
+    "limitations": "Very small: 20 people joined, and blood levels were analysed in only 13, with a range from 2.0 to 3.6 times. It measured blood levels first of all, not whether seizures or sleepiness changed. 13 of 16 people on CBD had side effects, most often diarrhea. Two had raised liver values. One person had a cluster of seizures and stopped CBD, and one left because of side effects.",
     "interests": "The maker of the CBD medicine sponsored the trial. Four authors worked for it, and three of them own share options.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-medicine"
     ],
-    "plain": "In 20 people with epilepsy, CBD raised the active substance that the body makes from the medicine clobazam. Clobazam itself hardly changed.",
+    "plain": "In 10 people with epilepsy, CBD raised the active substance that the body makes from the medicine clobazam to 2.6 times the amount. Clobazam itself hardly changed.",
     "outcomes": [
       {
         "topic": "other-medicines",
         "result": "safety",
         "about": "clobazam",
-        "participants": 20
+        "participants": 13
       },
       {
         "topic": "epilepsy",
         "result": "safety",
         "about": "clobazam",
-        "participants": 20
+        "participants": 13
       }
     ],
     "ranges": [
@@ -4304,15 +4309,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32350749/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. In 34 people with epilepsy, CBD was added to a medicine they already took. Stiripentol rose by 30% over the hours after a dose, to 1.3 times the amount in the blood. Valproate hardly changed: it fell by 17%. Two people stopped CBD because of serious side effects, one with a rash and one with raised liver values.",
-    "limitations": "Very few people: 14 took stiripentol, of whom 2 got placebo, and 20 took valproate, of whom 4 got placebo. The abstract gives no range. The authors do not know whether the rise in stiripentol matters, and say that people who take both should be monitored.",
-    "interests": "Six authors worked for the makers of the CBD medicine and own shares or share options. The other four have been paid by them or ran trials for them.",
-    "verification": "abstract",
+    "finding": "SAFETY. 34 people with epilepsy who already took stiripentol or valproate got CBD (28 people, 20 mg per kg of body weight a day) or placebo (6 people). Stiripentol rose by 30% over the hours after a dose, to 1.3 times the amount in the blood (90% range 1.09 to 1.55), but not in everyone. Valproate hardly changed: it fell by 17%. Diarrhoea hit 5 of 12 on CBD with stiripentol and 11 of 16 on CBD with valproate, and nobody on placebo. Two people stopped CBD because of serious side effects, one with a rash and one with raised liver values. One more on CBD with valproate ended with a liver value 12 times the upper limit of normal.",
+    "limitations": "Very few people: 14 took stiripentol, of whom 2 got placebo, and 20 took valproate, of whom 4 got placebo. The change in the blood was worked out from only 9 people for stiripentol and 10 for valproate. CBD at the full dose lasted two weeks. Nearly all took other epilepsy medicines too, which may have changed the result. The authors do not know whether the rise in stiripentol matters, and say that people who take both should be monitored. It did not test whether CBD helped against seizures.",
+    "interests": "Paid for by GW Research, the maker of the CBD medicine. Six authors worked for the maker or its sister company and own shares or share options. The other four have been paid by them or ran trials for them.",
+    "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-medicine"
     ],
-    "plain": "In people with epilepsy, CBD raised the medicine stiripentol a little. Valproate hardly changed.",
+    "plain": "In people with epilepsy, CBD raised the medicine stiripentol a little. Valproate hardly changed. Diarrhoea was common, and some had raised liver values.",
     "outcomes": [
       {
         "topic": "other-medicines",
@@ -4325,6 +4330,16 @@
         "result": "safety",
         "about": "stiripentol and valproate",
         "participants": 34
+      }
+    ],
+    "ranges": [
+      {
+        "of": "stiripentol in the blood with CBD",
+        "unit": "times",
+        "value": 1.3,
+        "low": 1.09,
+        "high": 1.55,
+        "level": 90
       }
     ]
   },
@@ -4339,10 +4354,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30791225/",
     "evidenceLevel": "uncontrolled",
     "terpenes": [],
-    "finding": "SAFETY. In healthy adults, CBD raised the active breakdown product of clobazam 3.4-fold, and clobazam itself only 1.2-fold. Stiripentol rose 1.6-fold. Valproate did not change in a way that matters for patients.",
-    "limitations": "Healthy volunteers, without placebo and not blinded. The abstract does not say how many took part. It measured blood levels, not seizures. It tested one prescription CBD medicine.",
-    "interests": "Two authors work for GW Research, a maker of CBD medicine. Two others have been paid by GW companies.",
-    "verification": "abstract",
+    "finding": "SAFETY. Healthy adults took 750 mg of CBD twice a day with one of three epilepsy medicines, 12 people per medicine, 36 in all. CBD raised the active breakdown product of clobazam 3.4-fold (90% range 2.62 to 4.36), and clobazam itself only 1.2-fold. Stiripentol rose 1.6-fold (90% range 1.42 to 1.69). Valproate did not change in a way that matters for patients.",
+    "limitations": "Healthy volunteers, without placebo and not blinded. 77 people were treated in six small groups, and 70 finished. 9 people got a rash and 5 of them had to stop. The trial was paused, and no new rash was reported once the CBD dose was raised more slowly. It measured blood levels, not seizures. It tested one prescription CBD medicine at a high dose.",
+    "interests": "Paid for by GW Research, the maker of the CBD medicine. Two authors work there. Two others have been paid by GW companies.",
+    "verification": "full-text",
     "topics": [
       "safety",
       "cannabis-medicine"
@@ -4353,13 +4368,31 @@
         "topic": "other-medicines",
         "result": "safety",
         "about": "clobazam, stiripentol and valproate",
-        "participants": null
+        "participants": 36
       },
       {
         "topic": "epilepsy",
         "result": "safety",
         "about": "clobazam, stiripentol and valproate",
-        "participants": null
+        "participants": 36
+      }
+    ],
+    "ranges": [
+      {
+        "of": "the active breakdown product of clobazam with CBD",
+        "unit": "times",
+        "value": 3.4,
+        "low": 2.62,
+        "high": 4.36,
+        "level": 90
+      },
+      {
+        "of": "stiripentol with CBD",
+        "unit": "times",
+        "value": 1.6,
+        "low": 1.42,
+        "high": 1.69,
+        "level": 90
       }
     ]
   },
@@ -5432,10 +5465,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/23070400/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "30 people with long-standing headache from overusing painkillers took nabilone, a THC-like medicine, for 8 weeks and the painkiller ibuprofen for 8 weeks, in random order. Both helped compared with before. Nabilone lowered pain and the daily use of painkillers more than ibuprofen did.",
-    "plain": "In a small trial, a THC-like medicine lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers. Nobody got placebo.",
-    "limitations": "Small and preliminary, and 26 people finished. There was no placebo, only ibuprofen, itself a painkiller. The authors ask for larger studies.",
-    "verification": "abstract",
+    "finding": "30 people with long-standing headache from overusing painkillers took nabilone, a THC-like medicine, at 0.5 mg a day for 8 weeks and the painkiller ibuprofen for 8 weeks, in random order. Both helped compared with before. On a pain scale of 10, pain fell from 7.9 to 5.7 with nabilone and to 6.6 with ibuprofen. Daily painkillers fell from 2.1 to 0.9 with nabilone and to 1.3 with ibuprofen. The number of headache days and the hours of pain did not clearly differ between the two.",
+    "plain": "In a small trial, a THC-like medicine lowered pain and painkiller use more than ibuprofen in headache from overusing painkillers. Headache days did not clearly differ.",
+    "limitations": "Small and preliminary, and 26 people finished. There was no placebo, only ibuprofen, itself a painkiller. Everyone had stopped the overused medicines just before, which may help by itself. Ibuprofen helped only when it was taken first, so the order of the two medicines may have affected the result. One person stopped nabilone because of trouble with memory and concentration. The authors ask for larger studies.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -5786,10 +5819,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. This review covers 22 studies. In 2 studies that followed people over time, cannabis use went with about twice the risk of cough (2.04, range 1.02 to 4.06) and nearly four times the risk of bringing up phlegm (3.84, range 1.62 to 9.07). Wheezing was more common too. For lung function and lasting narrowing of the airways, the data were not sufficient.",
+    "finding": "SAFETY. This review covers 22 studies. In studies that asked people once, those who smoked cannabis had more cough (4.37 times, range 1.71 to 11.19), phlegm (3.40, range 1.99 to 5.79) and wheezing (2.83, range 1.89 to 4.23). In 2 studies that followed people over time, the risk was also higher for cough (2.04, range 1.02 to 4.06) and phlegm (3.84, range 1.62 to 9.07), but not clearly so after a correction for having so few studies. For lung function and lasting narrowing of the airways, the data were not sufficient.",
     "plain": "People who smoked cannabis had more cough, phlegm and wheezing. Whether it lastingly narrows the airways could not be told from these studies.",
-    "limitations": "The authors call the evidence low-strength. Few studies had a low risk of bias, the people were mostly young and had not used much cannabis, and use was recorded in different ways. The studies show links, not causes.",
-    "verification": "abstract",
+    "limitations": "The authors call the evidence low-strength. Few studies had a low risk of bias, the people were mostly young and had not used much cannabis, and use was recorded in different ways. One of the 2 studies that followed people lost about half of them (49%). The results of the studies that asked people once differed a lot. The studies show links, not causes.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -5818,11 +5851,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/22235088/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "This study measured the lung function of 5,115 US adults again and again over 20 years. Tobacco went with steadily worse lung function. Cannabis did not at low use: the air blown out in one second was even slightly higher. Above 20 times a month it went down again, by 3.2 mL for each extra time. With very heavy use it was about the same as in people who did not smoke cannabis.",
+    "finding": "This study measured the lung function of US adults up to five times over 20 years. 5,115 joined and 5,016 were analysed. Tobacco went with steadily worse lung function. Cannabis did not at low use: the air blown out in one second was even slightly higher. Above 20 times a month it went down, by 3.2 mL for each extra time a month. With very heavy use it fell below the level of people who did not smoke cannabis, but that could be chance.",
     "plain": "Smoking cannabis now and then did not go with worse lung function over 20 years. With heavy use the picture was less clear.",
-    "limitations": "Observational. Most people smoked little cannabis, 2 to 3 times a month in the middle of the group, so the figures for heavy use rest on few people. The abstract does not report cough, phlegm or lung disease.",
-    "interests": "Paid for by US government institutes. The authors declare no conflicts of interest.",
-    "verification": "abstract",
+    "limitations": "Observational. Most people smoked little cannabis, 2 to 3 times a month in the middle of the group, so the figures for heavy use rest on few people. Only 91 people had smoked a lot of cannabis over their life and never tobacco. People reported their own smoking, and 69% were still taking part at year 20. The study gives no results on cough, phlegm or lung disease.",
+    "interests": "Paid for by US government institutes. One author had worked as a consultant for drug companies and received grants from them. The authors declare no other conflicts.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -5861,10 +5894,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40906010/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In US surveys of 379,049 adults, 23,035 had inhaled cannabis in the past month. Daily use went with higher odds of asthma (1.44, range 1.26 to 1.63) and of the lung disease COPD (1.27, range 1.10 to 1.46). Among people who had never smoked tobacco the link with asthma held (1.51, range 1.18 to 1.93). For COPD it was not clear (1.54, range 0.92 to 2.57).",
+    "finding": "SAFETY. In US surveys of 379,049 adults, 23,035 had inhaled cannabis in the past month. Daily use went with higher odds of asthma (1.44, range 1.26 to 1.63) and of the lung disease COPD (1.27, range 1.10 to 1.46). Among people who had never smoked tobacco, 7,277 of whom used cannabis, the link with asthma held (1.51, range 1.18 to 1.93). For COPD it was not clear (1.54, range 0.92 to 2.57).",
     "plain": "Adults who inhaled cannabis daily reported asthma and the lung disease COPD more often. Among those who never smoked tobacco, only the link with asthma was clear.",
-    "limitations": "A survey at one moment: it cannot show which came first, the cannabis or the illness. The diagnoses were reported by the people themselves, not checked in medical records. The abstract does not tell smoke and vapour apart.",
-    "verification": "abstract",
+    "limitations": "A survey at one moment: it cannot show which came first, the cannabis or the illness. The diagnoses were reported by the people themselves, not checked in medical records. It asked only about the past 30 days, not about use over a lifetime. Smoke, vapour and dabs were counted together. The link with COPD was clear in adults under 50, but not in older ones.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -5912,10 +5945,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32226050/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. This study looked back at 112 people who had an operation for a collapsed lung: 39 smoked cannabis, 23 smoked only tobacco and 50 did not smoke. Those who smoked cannabis had more severe lasting lung symptoms and more large air blisters in the lung than both other groups. After the operation their lung collapsed again more often than in people who did not smoke.",
+    "finding": "SAFETY. This study looked back at 112 people aged up to 40 who had an operation for a collapsed lung: 39 smoked cannabis, 23 smoked only tobacco and 50 did not smoke. Severe air blisters in the lung were seen in 90% of those who smoked cannabis, 35% of those who smoked only tobacco and 8% of those who did not smoke. Lasting lung symptoms were reported by 56%, 17% and 4%. After the operation the lung collapsed again in 7 of 39 who smoked cannabis and 2 of 50 who did not smoke, but so few cases prove little.",
     "plain": "Among people operated on for a collapsed lung, those who smoked cannabis had more damaged lungs. It does not show how often cannabis leads to one.",
-    "limitations": "Everyone here already had a collapsed lung, so it cannot tell how much cannabis raises the risk of one. Few people, and one look back. Many smoked tobacco as well, so the two cannot be fully separated.",
-    "verification": "abstract",
+    "limitations": "Everyone here already had a collapsed lung, so it cannot tell how much cannabis raises the risk of one. Few people, and one look back. Of the 39 who smoked cannabis, 37 also smoked tobacco, so the two cannot be fully separated. People told the researchers themselves how much they had smoked, and were asked when looking back. The scores for blisters and for cannabis use have not been tested by others.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -5933,11 +5966,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31860793/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In the 2019 outbreak of lung injury from vaping in the US, researchers tested fluid from the lungs of 51 patients. Vitamin E acetate, an oil, was in 48 of them (94%) and in none of 99 healthy people. Of 50 patients with data, 47 had traces of THC or said that they had vaped it, and 30 of 47 had traces of nicotine. Limonene turned up in 1 patient.",
+    "finding": "SAFETY. In the 2019 outbreak of lung injury from vaping in the US, researchers tested fluid from the lungs of 51 patients. Vitamin E acetate, an oil, was in 48 of them (94%) and in none of 99 healthy people. Of 50 patients with data, 47 had traces of THC or said that they had vaped it, and 30 of 47 had traces of nicotine. Limonene turned up in 1 of 39 patients tested for it, who reported vaping flavoured nicotine and no THC.",
     "plain": "Nearly all patients in the 2019 vaping outbreak had vitamin E acetate, an oil, in their lungs. Healthy people had none. Most had vaped THC.",
-    "limitations": "The patients were those whose samples were at hand, not a random pick. The study shows that the oil was there, not that it caused the injury: it could be a marker of something else. It does not tell how often vaping THC leads to such an injury, or where the products came from.",
-    "interests": "Funded by the US National Cancer Institute and others.",
-    "verification": "abstract",
+    "limitations": "The patients were those whose samples were at hand, not a random pick. None of the 99 healthy people said that they vaped THC, and only 18 of them vaped at all, so they were not a like for like comparison. The study shows that the oil was there, not that it caused the injury: it could be a marker of something else. It does not tell how often vaping THC leads to such an injury, or where the products came from.",
+    "interests": "Funded by the US National Cancer Institute, the tobacco centre of the US Food and Drug Administration and Ohio State University. Most of the authors work at the US health agency CDC.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6101,10 +6134,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "This review looked for randomized trials of cannabis medicines for autism. It found 11, of which 4 had results, all in children and teenagers. One trial pointed to better overall symptoms with a whole plant extract. For everything else the results were uncertain, and none of the trials measured quality of life.",
+    "finding": "This review looked for randomized trials of cannabis medicines for autism. It found 11. Only 4 had results, with 351 children and young people. In one trial, overall symptoms got much better about 2.3 times as often with a whole plant extract as with placebo (range 1.23 to 4.30, 92 people). Another trial, of pure CBD, showed no clear difference (72 people). For everything else the results were uncertain, and the review has no results on quality of life.",
     "plain": "Of 11 trials of cannabis medicines for autism, 4 had results. They are too few and too uncertain to say whether the medicines help.",
-    "limitations": "Each comparison rests on very few trials of different products, so they could not be added up. The authors rate the certainty as low or very low and say that it is difficult to draw conclusions.",
-    "verification": "abstract",
+    "limitations": "Each comparison rests on one trial, and the products differed, so they could not be added up. The authors see a high risk of bias in all four trials. Parents could raise the dose and also judged the result. One trial gave no usable results on symptoms. The authors rate the certainty as low or very low and say that it is difficult to draw conclusions.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -6116,7 +6149,7 @@
         "result": "mixed",
         "about": "symptoms of autism",
         "participants": null,
-        "studies": 4,
+        "studies": 3,
         "certainty": "very-low"
       }
     ]
@@ -6199,11 +6232,11 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "This review gathered 26 studies with 3,598 people with PTSD who were given cannabis medicines or used cannabis. Of 7 published randomized trials, only one clearly beat placebo: nabilone, for nightmares. The others found no clear difference in symptoms. Studies without a control group often reported better sleep, fewer nightmares and a better quality of life.",
-    "plain": "Of 7 trials of cannabis medicines for PTSD, only one beat placebo: nabilone, for nightmares. Good news comes mainly from studies without a control group.",
-    "limitations": "A scoping review: it maps the studies and does not add up their results. The good news comes mostly from studies with a high risk of bias, without control groups, in which people rated themselves. The authors say that the trials do not suffice to support medical use.",
-    "interests": "One author is affiliated with Syqe Medical, which develops devices for medical cannabis, and another used to work there.",
-    "verification": "abstract",
+    "finding": "This review gathered 26 studies with 3,598 people with PTSD who were given cannabis medicines or used cannabis. Of 7 published randomized trials, only one clearly beat placebo: nabilone, for nightmares, in just 10 people. Only 3 of the 7 rated PTSD symptoms with the standard interview. The largest, with 80 people who smoked cannabis or placebo, found no difference. Most studies without random groups reported better sleep, fewer nightmares and a better quality of life.",
+    "plain": "Of 7 trials of cannabis medicines for PTSD, only one beat placebo: nabilone, for nightmares, in 10 people. Good news comes mainly from studies without a control group.",
+    "limitations": "A scoping review: it maps the studies and does not add up their results. The good news comes mostly from studies with a high risk of bias, without control groups, in which people rated themselves. The trials were short, from a single dose to 7 weeks, and people could often guess what they got. Only 2 of the 7 trials recorded side effects in a systematic way. Most people studied were men, often from the military. The authors say that the trials do not suffice to support medical use.",
+    "interests": "One author is affiliated with Syqe Medical, which develops devices for medical cannabis, and another used to work there. The company paid for the open-access publication.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -6214,7 +6247,7 @@
         "result": "mixed",
         "about": "symptoms of PTSD",
         "participants": null,
-        "studies": 7
+        "studies": 3
       }
     ]
   },
@@ -6229,10 +6262,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26455669/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. This study followed 2,276 US veterans from admission to a PTSD programme until 4 months after they left. Those who started cannabis after treatment had worse symptoms than those who never used it, by 0.34 standard deviations, and the most violent behaviour. Those who never used it and those who stopped had the fewest symptoms.",
+    "finding": "SAFETY. This study followed 2,276 US veterans from admission to a PTSD programme until 4 months after they left. Those who started cannabis after treatment had worse symptoms than those who never used it, by 0.34 standard deviations, or about 2 points on a scale from 11 to 55. They also had the most violent behaviour and the most alcohol problems. Those who never used it and those who stopped had the fewest symptoms.",
     "plain": "Veterans who started using cannabis after PTSD treatment had worse symptoms than those who never did or who stopped. It may not be the cause.",
-    "limitations": "Observational: people with worse symptoms may turn to cannabis, rather than cannabis making them worse. The data are from 1992 to 2011, before today's strong products. 4 months is short.",
-    "verification": "abstract",
+    "limitations": "Observational: people with worse symptoms may turn to cannabis, rather than cannabis making them worse. Those who started cannabis also had more alcohol problems afterwards, and had been more violent before treatment than those who never used it. Cannabis use was self-reported, without a test, and its strength is not known. Almost all were men (97%), with an average age of 52. The results at 4 months cover 2,036 of the 2,276 people. The data are from 1992 to 2011, before today's strong products. 4 months is short.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6243,9 +6276,10 @@
         "topic": "ptsd",
         "result": "safety",
         "about": "symptoms after treatment",
-        "participants": 2276
+        "participants": 2036
       }
-    ]
+    ],
+    "interests": "The authors declare no conflict of interest. One author received a small grant paid by Janssen for a different project."
   },
   {
     "id": "metrik-2022-ptsd-veterans",
@@ -6258,10 +6292,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32546286/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. This study followed 361 US veterans for 12 months. Those who used more cannabis at the start had more intrusive memories of trauma 6 months later. The reverse link, from memories to later use, was about half as strong. PTSD at the start went with cannabis use disorder a year later, but cannabis use disorder did not clearly go with later PTSD.",
-    "plain": "Veterans who used more cannabis had more intrusive memories of trauma 6 months later. It did not clearly go with a later diagnosis of PTSD.",
-    "limitations": "Observational, so it cannot prove a cause. It measured intrusive memories over time, not all symptoms of PTSD. Everyone had been deployed to war, so it may not hold for other people with trauma.",
-    "verification": "abstract",
+    "finding": "SAFETY. This study followed 361 US veterans for 12 months. Those who used cannabis on more days at the start had more intrusive memories and nightmares about trauma 6 months later. From month 6 to month 12 that link was no longer clear. The reverse link, from memories to later use, was about half as strong. PTSD at the start went with cannabis use disorder a year later. Cannabis use disorder did not clearly go with later PTSD, but that link was nearly as strong.",
+    "plain": "Veterans who used cannabis more often had more intrusive memories of trauma 6 months later. In the next 6 months the link was not clear.",
+    "limitations": "Observational, so it cannot prove a cause. It measured intrusive memories over time, not all symptoms of PTSD. All of them had used cannabis at least once in their life, 93% were men, and only 47 had PTSD at the start. How strong the cannabis was is not known. Everyone had been deployed to war, so it may not hold for other people with trauma.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6287,11 +6321,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41312717/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "NULL RESULT. Two small trials gave CBD or placebo to people with alcohol use disorder: 27 people in one, and 30 who also had PTSD or some of its symptoms in the other. In the second trial, 6 weeks of CBD did not ease PTSD symptoms more than placebo. Neither trial found less drinking, craving or anxiety than with placebo. Of 31 people on CBD, 7 (22.6%) had side effects that limited the dose.",
+    "finding": "NULL RESULT. Two small trials gave CBD or placebo to people with alcohol use disorder: 27 people in one, and 30 who also had PTSD or some of its symptoms in the other. In the second trial, 6 weeks of CBD (600 mg a day) did not ease PTSD symptoms more than placebo. Neither trial found less drinking, craving or anxiety than with placebo. Of 31 people assigned to CBD, 7 (22.6%) cut the dose or stopped because of side effects, and none on placebo did.",
     "plain": "CBD did not ease PTSD symptoms or drinking more than placebo in two small trials of people with alcohol problems.",
-    "limitations": "Both trials were built to test tolerance and had few people, so a modest effect could be missed. Drinking fell a lot in every group, which leaves little room to see a difference. The dose may have been too low. The people were still drinking, so it may not hold for PTSD alone.",
-    "interests": "A cannabis company, Tilray, supplied the medicine. Two authors have had funding from it.",
-    "verification": "abstract",
+    "limitations": "Both trials were built to test tolerance and had few people, so a modest effect could be missed. They had planned for 40 and 48 people. About 3 in 10 did not finish the treatment. Drinking fell a lot in every group, which leaves little room to see a difference. The authors say that the dose may have been too low, or too high. Side effects were more frequent with CBD, and one person on CBD with diabetes had a serious one that was possibly related. The people were still drinking, so it may not hold for PTSD alone.",
+    "interests": "Paid for by a US government institute. A cannabis company, Tilray, supplied the medicine and paid part of the blood analysis. Two authors have had funding from it.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -6316,10 +6350,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36637814/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In four Canadian provinces with 3.4 million children aged 0 to 9, 581 children were admitted to hospital for cannabis poisoning from 2015 to 2021. Where edibles went on sale in 2020, the share of hospital stays for poisoning that were due to cannabis more than doubled (2.16 times, range 1.68 to 2.80), to about one in three. In the province that did not allow them, it did not clearly rise (1.18 times, range 0.71 to 1.97).",
-    "plain": "After cannabis edibles went on sale in Canada, the share of child poisonings in hospital due to cannabis doubled. Where they were not sold, it did not clearly rise.",
-    "limitations": "It compares places and periods, so other differences may play a part, such as the pandemic, which began at about the same time. Only one province served for comparison. It counts children ill enough for hospital, not all who swallowed cannabis, and the abstract does not say where the products came from.",
-    "verification": "abstract",
+    "finding": "SAFETY. In four Canadian provinces with 3.4 million children aged 0 to 9, 581 children were admitted to hospital for cannabis poisoning from 2015 to 2021. After dried cannabis became legal in 2018, the share of hospital stays for poisoning that were due to cannabis rose two to three times in all four. Where edibles then went on sale in 2020, it more than doubled again (2.16 times, range 1.68 to 2.80), to about one in three. In the province that did not allow them, it did not clearly rise further (1.18 times, range 0.71 to 1.97).",
+    "plain": "After cannabis edibles went on sale in Canada, the share of child poisonings in hospital due to cannabis doubled. Where they were not sold, it did not clearly rise further.",
+    "limitations": "It compares places and periods, so other differences may play a part, such as the pandemic, which began at about the same time. Only one province served for comparison, with 27 cases before 2020 and 44 after. It counts children ill enough for hospital, not all who swallowed cannabis. The hospital records do not say whether the products were legal or what kind they were.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6417,10 +6451,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40602693/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. This study read 1,695 reports to the poison centers of California about children and teenagers harmed by cannabis from 2010 to 2020. After legalization the monthly rate went up, most of all in children under 5. Nearly all cases happened at home (94.0%), and most involved edibles (83.5%). Many of the edibles named in the files looked like popular sweets and snacks. 14% needed critical care.",
-    "plain": "Reports of children harmed by cannabis rose in California after legalization. Most ate edibles at home, often packed like well-known sweets.",
-    "limitations": "Only moderate and severe cases that someone reported are counted. It covers one state, which had allowed medical cannabis long before. It compares before and after, so other changes may play a part. It did not test whether plainer packaging prevents poisoning.",
-    "verification": "abstract",
+    "finding": "SAFETY. This study read 1,695 reports to the poison centers of California about children and teenagers harmed by cannabis from 2010 to 2020. The monthly rate was already rising slowly before legalization and rose much faster afterwards, most of all in children under 5. Nearly all cases happened at home (94.0%), and most involved edibles (83.5%). Many of the edibles named in the files looked like popular sweets and snacks. In children under 5 nearly all cases were accidents (99.2%), while most teenagers took it on purpose. 14% were admitted to critical or psychiatric care.",
+    "plain": "Reports of children harmed by cannabis rose faster in California after legalization. Most ate edibles at home, often packed like well-known sweets.",
+    "limitations": "Only moderate and severe cases that someone reported are counted. For 40% of them it is not known what care they got in the end. More than half of the teenagers had also taken other substances. It covers one state, which had allowed medical cannabis long before. It compares before and after, so other changes may play a part. It did not test whether plainer packaging prevents poisoning.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety",
@@ -6505,10 +6539,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. Across 47 studies with 23,518 people who used cannabis regularly or were dependent on it, 47% had withdrawal symptoms when they stopped (range 41% to 52%). It was 17% in studies of the general population, 54% among people in outpatient treatment and 87% among those in hospital treatment. Daily use and tobacco went with more withdrawal.",
-    "plain": "Nearly half of people who used cannabis regularly had withdrawal symptoms when they stopped. In the general population it was about one in six.",
-    "limitations": "The studies differ very widely (I² 99.2%), so the average of 47% says little about any one person. It counts how many had withdrawal, not how bad it was or how long it lasted. Most of the people were men.",
-    "verification": "abstract",
+    "finding": "SAFETY. This review covers 47 studies with 23,518 people who used cannabis regularly or were dependent on it. On average across the studies, 47% had withdrawal symptoms (range 41% to 52%). It was 17% among users found in the general population, 54% among people in outpatient treatment and 87% among those in hospital treatment. Studies with more daily users and more tobacco smokers found more withdrawal.",
+    "plain": "Across studies, on average nearly half of regular cannabis users had withdrawal symptoms. Outside of clinics it was 17%, in hospital treatment 87%.",
+    "limitations": "The studies differ very widely (I² 99.2%), so the average of 47% says little about any one person. Most of the studies took place in clinics, which pushes the average up. Most of the people came from studies outside of clinics, where it was 17%. The figure for hospital treatment rests on 357 people. Some studies asked about withdrawal ever in life (76%), others about the past year (31%). It counts how many had withdrawal, not how bad it was or how long it lasted. Most of the people were men.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6735,11 +6769,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26144593/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. 18 adults who use cannabis now and then drove the National Advanced Driving Simulator in Iowa after cannabis vapour, a little alcohol, both or neither. Both made them weave more, and the two added up. With 5 μg/L of THC in the blood and alcohol at 0.05% in the breath, they weaved about as much as with alcohol alone at 0.08%.",
+    "finding": "SAFETY. 18 adults who use cannabis now and then drove the National Advanced Driving Simulator in Iowa after cannabis vapour, a little alcohol, both or neither. The more THC in the blood or alcohol in the breath, the more they weaved, and the two added up. THC at 8.2 μg/L in the blood went with about as much weaving as alcohol at 0.05%, and 5 μg/L of THC plus alcohol at 0.05% with about as much as alcohol alone at 0.08%. Only alcohol made them leave their lane more often.",
     "plain": "In a driving simulator, cannabis and alcohol each made people weave more, and the two effects added up.",
-    "limitations": "18 people, 13 of them men, aged 21 to 37. The amounts in the blood were worked out for the time of the drive. Blood taken hours later says less.",
-    "interests": "Paid for by US government agencies. Two companies supplied devices.",
-    "verification": "abstract",
+    "limitations": "18 people, 13 of them men, aged 21 to 37. One more person was left out because they drove erratically in every session. The link comes from a model of the amounts in the blood, worked out for the time of the drive. A simple comparison of the cannabis doses showed no clear difference. Blood taken hours later says less. People who use cannabis often were not tested.",
+    "interests": "Paid for by US government agencies. Two companies supplied devices. The authors declare no personal conflicts of interest.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety",
@@ -6758,14 +6792,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41254853/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "157 adults who drink heavily and use cannabis at least twice a week smoked cannabis or placebo in a laboratory and could then choose to drink. After cannabis with 3.1% and 7.2% THC they drank 19% and 27% less than after placebo. The main measure of craving for alcohol did not change.",
-    "plain": "Heavy drinkers drank less in the laboratory right after smoking cannabis, but their craving hardly changed.",
-    "limitations": "Single sessions in a laboratory, after a night without cannabis. Everyone used cannabis regularly. 138 people completed two or more sessions. It does not show that cannabis helps anyone to drink less over time.",
-    "verification": "abstract",
+    "finding": "157 adults who sometimes drink heavily and use cannabis at least twice a week were to smoke cannabis and placebo on separate days in a laboratory and could then choose to drink. Results are from 138 of them. The main measure of craving for alcohol did not change. A single question on the urge to drink fell slightly after the stronger cannabis only. As a second outcome, they drank 19% less after cannabis with 3.1% THC and 27% less after 7.2% THC than after placebo.",
+    "plain": "People who drink heavily at times drank less in the laboratory right after smoking cannabis, but the main measure of craving did not change.",
+    "limitations": "Single sessions in a laboratory, after a night without cannabis. Everyone used cannabis regularly, and 76% had cannabis use disorder. 138 people completed two or more sessions. On the placebo day they went without cannabis, and the authors say that this may have made them drink more. Both strengths of cannabis also made people feel more anxious. It was not checked whether the staff could tell cannabis from placebo. It does not show that cannabis helps anyone to drink less over time.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms"
     ],
-    "outcome": "mixed"
+    "outcome": "mixed",
+    "interests": "Paid for by US public research grants. One author is a principal of Beam Diagnostics and has consulted for Clairvoyant Therapeutics."
   },
   {
     "id": "subbaraman-2018-alcohol-treatment",
@@ -6778,11 +6813,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30336390/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In a large US trial of treatments for alcohol use disorder, 206 people used cannabis during treatment and 999 did not. One year later, those who used it 12 times a month or more reported 1.44 times as many physical problems from alcohol as those who did not use it. Other problems from alcohol did not differ.",
-    "plain": "People who often used cannabis while in treatment for alcohol had more physical problems from alcohol a year later.",
-    "limitations": "Nobody was assigned to use cannabis, so people who used it may have differed from the start. Only one kind of problem differed, and only one year after treatment.",
+    "finding": "SAFETY. In a large US trial of treatments for alcohol use disorder, 206 people used cannabis during treatment and 999 did not. One year later, the 51 who used it 12 times a month or more reported 1.44 times as many physical problems from alcohol, such as hangovers, as those who did not use it (range 1.02 to 2.04). People who used it less often did not differ clearly. Other kinds of problems from alcohol, and the total of all problems, did not differ.",
+    "plain": "People who often used cannabis while in treatment for alcohol had more physical problems from alcohol a year later, but not more problems overall.",
+    "limitations": "Nobody was assigned to use cannabis, so people who used it may have differed from the start. Only one kind of problem differed, and only one year after treatment. Only 51 people were in the group with the most use, and many comparisons were made. People reported their own use and problems. How much cannabis they took, how strong it was, and whether they still used it a year later is not known.",
     "interests": "The authors declare no conflict of interest.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -6891,11 +6926,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40772417/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "23 people with treated glaucoma took a single dose of the THC medicine dronabinol, 5 or 10 mg, and placebo on another day. After 10 mg, blood flow at the optic nerve was higher than after placebo, by about 11%. The pressure in the eye did not change.",
-    "plain": "One dose of a THC medicine raised blood flow at the optic nerve, but it did not lower the pressure in the eye.",
-    "limitations": "A pilot with single doses. Nobody knows yet whether more blood flow protects sight. About half of the people also took medicines for blood pressure.",
+    "finding": "23 people with treated glaucoma took a single dose of the THC medicine dronabinol, and placebo on another day. In the 12 who got 10 mg, blood flow at the optic nerve rose by about 11% and stayed higher than after placebo for up to 4 hours. In the 11 who got 5 mg, and after placebo, it hardly changed. The pressure in the eye did not change with either dose. 9 of 25 people had mild or moderate side effects that may have come from the medicine.",
+    "plain": "One 10 mg dose of a THC medicine raised blood flow at the optic nerve for some hours. A 5 mg dose did not. Neither lowered the pressure in the eye.",
+    "limitations": "A pilot with single doses and very few people on each dose. The effect differed a lot from person to person, and two people were left out because their images were poor. Nobody knows yet whether more blood flow protects sight. About half of the people also took medicines for blood pressure. All of them already used medicines to lower the pressure, so it was not high to begin with.",
     "interests": "Paid for by the Austrian Science Fund.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -6912,10 +6947,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30550613/",
     "evidenceLevel": "animal",
     "terpenes": [],
-    "finding": "In mice, THC put on the eye lowered the pressure by about 28% for 8 hours in males, and less in females. CBD kept THC from lowering it.",
-    "plain": "In mice, THC on the eye lowered the pressure for some hours, more in males than in females. CBD blocked that.",
-    "limitations": "Mice, not people, and a single application. Eyes of mice are not eyes with glaucoma.",
-    "verification": "abstract",
+    "finding": "In mice, THC put on the eye lowered the pressure by about 28% for 8 hours in males. In females it lowered it less, and only at 4 hours. CBD alone raised the pressure at 1 and 4 hours. Given together with THC, CBD kept THC from lowering it.",
+    "plain": "In mice, THC on the eye lowered the pressure for some hours, more in males than in females. CBD alone raised the pressure, and it blocked the effect of THC.",
+    "limitations": "Mice, not people, and a single application. The mice had normal eye pressure, not glaucoma. Groups were small: THC and CBD together were tested in 7 male mice, for 4 hours. The pressure was measured under anaesthesia.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine"
     ],
@@ -6987,11 +7022,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41350162/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "75 people with Alzheimer's disease and agitation got the THC medicine dronabinol or placebo for 3 weeks. Agitation fell more with dronabinol on one of the two main scales, but not clearly on the other. Sleep, thinking and daily life did not differ. Sleepiness was more common.",
+    "finding": "75 people with Alzheimer's disease and agitation got the THC medicine dronabinol (37 people, up to 10 mg a day) or placebo (38 people) for 3 weeks. Agitation fell more with dronabinol on one of the two main scales (p = 0.015), but not clearly on the other (p = 0.094). A third agitation scale, sleep, thinking and daily life did not differ. Sleepiness was reported 7 times with dronabinol and 2 times with placebo.",
     "plain": "A THC medicine eased agitation in Alzheimer's disease on one of two main scales, and not clearly on the other.",
-    "limitations": "Three weeks only. Most people also took antidepressants or antipsychotics. The authors themselves call it effective, although one of their two main measures was not significant.",
-    "interests": "Paid for by the US National Institute on Aging. One author has advised companies that make cannabis products or medicines.",
-    "verification": "abstract",
+    "limitations": "Three weeks only, and 63 of the 75 finished. Most people also took antidepressants or antipsychotics. Nobody checked whether carers and staff could guess who got the medicine. There were 6 falls with dronabinol and 4 with placebo, 3 episodes of delirium against 1, and 3 serious side effects against none. These numbers are too small to compare. The authors themselves call it effective, although one of their two main measures was not significant.",
+    "interests": "Paid for by the US National Institute on Aging. One author has advised companies that make cannabis products or medicines. The lead author has received fees or grants from several drug companies.",
+    "verification": "full-text",
     "topics": [
       "cannabis-medicine",
       "safety"
@@ -7031,11 +7066,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41741130/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "NULL RESULT. In UK and US health data, memory and thinking did not decline faster in older adults who had ever used cannabis (up to 18,975 people) than in those who had not (up to 60,598). In US veterans, a diagnosis of cannabis use disorder did not clearly go with more dementia (1.11 times the risk, range 0.97 to 1.26).",
-    "plain": "In large health data, older adults who had used cannabis did not lose memory faster, and dementia was not clearly more common.",
-    "limitations": "It may not hold for heavy users: the authors say that high doses and long use remain uncertain. People in the UK data are healthier than average. People said themselves whether they had used it.",
+    "finding": "NULL RESULT. In UK health data, memory and thinking did not decline faster over about 7 years in people who had ever used cannabis (up to 15,841) than in those who had not (up to 49,006). In US veterans, a diagnosis of cannabis use disorder did not clearly go with more dementia. The risk was 1.11 times as high (range 0.97 to 1.26) in veterans of European ancestry and 0.97 times (range 0.79 to 1.20) in those of African ancestry.",
+    "plain": "In UK data, people who had used cannabis did not lose memory faster. In US veterans with a cannabis use disorder, dementia was not clearly more common.",
+    "limitations": "It may not hold for heavy users: the authors say that high doses and long use remain uncertain. \"Ever used\" could mean once or twice, and the strength was not recorded. People in the UK data are healthier than average, and said themselves whether they had used it. They were 58 to 62 years old on average at the first test. The veterans' records covered about 4 years on average, which is short for dementia. Heavier users may have dropped out, which can hide harm.",
     "interests": "Paid for by British charities and US government agencies. The authors declare no competing interests.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "memory"
@@ -7100,11 +7135,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41505373/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. 15,378 US women aged 65 or older were asked about their memory and thinking over several years. The 3,973 who had ever smoked cannabis, most of them in early adulthood, had higher odds of complaints (1.27, range 1.13 to 1.43). In those who had smoked it regularly the odds were 1.61 (range 1.31 to 1.98).",
+    "finding": "SAFETY. 15,378 US women aged 65 or older were asked about changes in their memory and thinking up to three times. The 3,973 who had ever smoked cannabis, most of them in early adulthood, had higher odds of complaints (1.27, range 1.13 to 1.43). In the 979 who had smoked it at least once a month for 6 months or longer the odds were 1.61 (range 1.31 to 1.98). The gap stayed about the same over the years and did not grow.",
     "plain": "Older women who had smoked cannabis, mostly when young, reported more trouble with memory and thinking.",
-    "limitations": "Women only, and only what they said about themselves. Nobody tested their memory or diagnosed dementia. People who smoked cannabis may differ in other ways.",
+    "limitations": "Women only, most of them white and college educated, and only what they said about themselves. Nobody tested their memory or diagnosed dementia. They were asked about cannabis once, years earlier, and some may not have admitted it. Women who had smoked cannabis also had more depression (27.5% against 19.4%) and had smoked tobacco more often. The authors allowed for this, but other differences may remain.",
     "interests": "The authors declare no competing interests.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety",
@@ -7133,10 +7168,10 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "mixed",
     "terpenes": [],
-    "finding": "SAFETY. This review read the studies on cannabis and male fertility. Most point to fewer sperm, more sperm with an unusual shape and sperm that swim less well. Results for testosterone do not agree. Smaller testicles and less sexual drive were seen in animals, not in people.",
-    "plain": "Most studies in this review link cannabis with fewer sperm that also swim less well. Results for testosterone do not agree.",
-    "limitations": "The abstract gives no numbers and does not say how many studies it read. Many of the findings come from animals. Links with sperm do not show that couples have fewer children.",
-    "verification": "abstract",
+    "finding": "SAFETY. This review read 48 studies, in people and animals, on cannabis and male fertility. Most point to fewer sperm, more sperm with an unusual shape and sperm that swim less well. In one study of 1,215 Danish men, those who used cannabis more than once a week had 28% fewer sperm per millilitre than men who never used it. Most studies in men saw no clear change in testosterone, while animal studies often saw a fall. Smaller testicles and less sexual drive were seen in animals, not in people.",
+    "plain": "Most studies in this review link cannabis with fewer sperm that also swim less well. Results for testosterone do not agree between people and animals.",
+    "limitations": "Many of the findings come from animals or from sperm in a dish, and some tested the body's own cannabinoids, not cannabis. Several of the studies in men were very small. The review searched one database, did not pool the results and does not report how good each study was. Links with sperm do not show that couples have fewer children.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -7149,7 +7184,8 @@
         "about": "sperm",
         "participants": null
       }
-    ]
+    ],
+    "interests": "Supported by the US National Institutes of Health and the Urology Care Foundation. One author declares a financial or other link with Endo Pharmaceuticals."
   },
   {
     "id": "gundersen-2015-sperm-young-men",
@@ -7225,11 +7261,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/28395129/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "In a survey of 1,577 US men, testosterone was the same in those who had ever used cannabis and those who never had (3.69 and 3.70 ng/mL). It was higher in men who had used it recently than in men who had stopped long ago.",
-    "plain": "Testosterone was the same in men who had ever used cannabis and men who never had, but higher after recent use.",
-    "limitations": "One blood sample per man, and men reported their use themselves. It cannot show what changes testosterone, or what it means for having children.",
+    "finding": "In a survey of 1,577 US men aged 18 to 59, testosterone was the same in those who had ever used cannabis and those who never had (3.69 and 3.70 ng/mL). In men who had once used it regularly, it was higher the more recent that use was. This was clearest in men under 30. Current users did not clearly differ from men who had never used it (3.96 and 3.70 ng/mL).",
+    "plain": "Testosterone was the same in men who had ever used cannabis and men who never had. In men who had used it regularly, it was higher if the use was more recent.",
+    "limitations": "One blood sample per man, and men reported their use themselves. Another 676 men did not answer the questions on cannabis and were left out. Many comparisons were made, and how often or how long men had used it showed no clear link. It cannot show what changes testosterone, or what it means for having children.",
     "interests": "The authors declare no conflicts of interest.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms"
     ],
@@ -7247,11 +7283,11 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. This review pooled 5 studies with 3,395 healthy men, 1,035 of whom smoked cannabis. 69.1% of them had trouble with erections, against 34.7% of the others. The odds were 3.83 times as high (range 1.30 to 11.28), but the studies differed so much that a new one could find no link.",
+    "finding": "SAFETY. This review pooled 5 studies with 3,395 men, 1,035 of whom smoked cannabis. On average across the studies, 69.1% of them had trouble with erections (range 38.0% to 89.1%), against 34.7% of the others (range 20.3% to 52.7%). The odds were 3.83 times as high (range 1.30 to 11.28). Without one unusual study they were 2.34 times as high (range 1.04 to 5.94). The studies differed so much that a new one could find no link.",
     "plain": "Men who smoked cannabis more often had trouble with erections, but the studies differ so much that this is uncertain.",
-    "limitations": "Five studies that compared men with and without the problem, looking back. They cannot show which came first.",
+    "limitations": "Five studies that compared men with and without the problem, looking back. They cannot show which came first. Most studies recruited men who already had the problem, so the percentages do not show how common it is. One study gave 2,485 of the 3,395 men, and the others were small. A test hinted that some studies were never published.",
     "interests": "The authors declare no conflicts of interest.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -7277,11 +7313,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/29273628/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "NULL RESULT. 4,194 women in North America who were trying for a baby were followed for up to a year, 1,125 of them with their partner. The chance of pregnancy in a month was about the same in women who used cannabis at least once a week as in those who did not (0.98 times, range 0.80 to 1.20). In men it was 1.24 times (range 0.90 to 1.70), which could be chance.",
+    "finding": "NULL RESULT. 4,194 women in North America who were trying for a baby were followed for up to a year, 1,125 of them with their partner. The chance of pregnancy in a month was about the same in the 213 women who used cannabis at least once a week as in women who did not use it (0.98 times, range 0.80 to 1.20). In the 69 men who used it weekly it was 1.24 times (range 0.90 to 1.70), which could be chance.",
     "plain": "Among couples trying for a baby, the chance of pregnancy did not clearly differ with and without cannabis.",
-    "limitations": "People reported their use themselves, once, at the start. They took part online and planned their pregnancy. It did not look at the health of the baby.",
-    "interests": "The authors declare no competing interests.",
-    "verification": "abstract",
+    "limitations": "Few people used cannabis every week. People reported their use themselves, for the last 2 months only, and men just once. How long they had used it, how much and in what way was not asked. About 20% dropped out of sight, more often those who used cannabis. They took part online and planned their pregnancy. It did not look at the health of the baby.",
+    "interests": "Paid for by US government institutes. The authors declare no competing interests.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms"
     ],
@@ -7352,11 +7388,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33165011/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. This study followed 1,535 couples who became pregnant, and 19% of the pregnancies were lost. If the man had used cannabis at least once a week before, a loss was 2.0 times as likely (range 1.2 to 3.1). With less use there was no clear difference. The link held when the woman did not use cannabis.",
+    "finding": "SAFETY. This study followed 1,535 couples who became pregnant, and 19% of the pregnancies were lost. If the man had used cannabis at least once a week before, 31% were lost, against 19% if he had not used it. After allowing for other differences, a loss was 2.0 times as likely (range 1.2 to 3.1). With less use there was no clear difference. The link held when the woman did not use cannabis.",
     "plain": "Couples lost a pregnancy more often if the man had used cannabis every week before, even if the woman did not use it.",
-    "limitations": "Only 8% of the men used it that often. Men reported their use themselves. It cannot show that cannabis was the cause.",
+    "limitations": "Only 8% of the men used it that often: 128 men, with 36 losses. About half of them used it every day. They also smoked tobacco more often (24% against 4%) and had lower incomes, which the authors allowed for as well as they could. Only 28% of the women had a partner who took part. Men reported their use themselves. It cannot show that cannabis was the cause.",
     "interests": "Paid for by the US National Institutes of Health. The authors report no conflicts of interest.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -7404,17 +7440,16 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40925892/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. In a fertility clinic, 62 women had THC in the fluid around their eggs. 60% of their embryos had the normal number of chromosomes, against 67% in 124 similar women without it. In the laboratory, THC made more human eggs divide with errors, and more of them had a spindle with an unusual shape.",
-    "plain": "Women with THC in the fluid around their eggs had fewer embryos with the normal number of chromosomes.",
-    "limitations": "All women were in fertility treatment. The abstract gives no numbers, so we took them from the first table of the open full text. It did not count pregnancies or births.",
-    "interests": "The authors declare no competing interests.",
-    "verification": "abstract",
+    "finding": "SAFETY. In a fertility clinic, 62 women had THC or its breakdown product in the fluid around their eggs. Among those with embryo tests, a median of 60% of embryos had the normal number of chromosomes, against 67% in similar women without it (51 and 101 women). The shares of eggs that ripened or were fertilized did not differ. In the laboratory, THC did not clearly raise chromosome errors in eggs (48% against 39%), but at a high dose more eggs had a spindle with an unusual shape (11 of 12 against 5 of 12).",
+    "plain": "Women with THC in the fluid around their eggs had a smaller share of embryos with the normal number of chromosomes.",
+    "limitations": "It looks back at records from one clinic, and all women were in fertility treatment or donating eggs. It does not know how much or how often they used cannabis, and other drugs were not tested for. Eggs for the laboratory part were unripe ones, with about 20 or fewer per group in the key tests. It did not report pregnancies or births.",
+    "interests": "The authors declare no competing interests. The fertility centre where the authors work paid for most of the study.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
     ],
-    "outcome": "safety",
-    "checkNote": "We read the abstract, and took the numbers from the first table of the open full text."
+    "outcome": "safety"
   },
   {
     "id": "potnuru-2023-surgery-complications",
@@ -7517,11 +7552,11 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. This review pooled 8 studies with 2,268 patients. Those who use cannabis needed more of the anaesthetic propofol, by 47.33 mg on average. For sedation during an endoscopy it was 53.02 mg more.",
+    "finding": "SAFETY. This review pooled 8 studies with 2,268 patients. Those who use cannabis needed more of the anaesthetic propofol, by 47.33 mg on average (range 27.58 to 67.08). For sedation during an endoscopy it was 53.02 mg more, and under general anaesthesia 30.57 mg more.",
     "plain": "People who use cannabis needed more of the anaesthetic propofol than others.",
-    "limitations": "The studies measured the need for the anaesthetic in different ways. Patients who used cannabis were younger and more often smoked tobacco, which may raise the need as well.",
+    "limitations": "The authors rate the certainty as low. Six of the 8 studies looked back at old records, and nearly all relied only on what patients said about their cannabis use. They measured the need for the anaesthetic in different ways. Patients who used cannabis were younger and more often smoked tobacco, which may raise the need as well. The study sizes in the paper's own table add up to more than the 2,268 it states.",
     "interests": "One author has advised two medical companies. The authors see no conflict with this study.",
-    "verification": "abstract",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety"
@@ -7601,15 +7636,16 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41131391/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "64 people had an operation in the belly because of cancer, 24 of them used cannabis every week. They had more pain and were given more opioids than the 40 who did not. Serious complications were about as common in both groups, and complications of any kind were fewer, 22% against 51%.",
+    "finding": "64 people had an operation in the belly because of cancer. 24 said that they used cannabis every week, and blood tests confirmed it in 23. These 23 had more pain than the other 41, for example 4.0 against 2.3 out of 10 after 24 hours. They were also prescribed more opioids and took more at home in the 30 days after surgery. Serious complications were about as common in both groups, and complications of any kind were fewer, 22% against 51%.",
     "plain": "People who used cannabis every week had more pain after cancer surgery and got more opioids, but not more complications.",
-    "limitations": "64 people in one clinic, fewer than planned. Blood tests showed that some had not reported their use correctly.",
-    "verification": "abstract",
+    "limitations": "64 people in one clinic, fewer than the 80 planned. Blood tests showed that some had not reported their use correctly. The two groups did not have the same operations: pancreas tumours were more common in people who did not use cannabis. The authors say that the result on complications is only a first hint. The study was not blinded, and doctors chose the opioid dose themselves. In hospital, the difference in opioids was not clear once age, sex and type of surgery were counted in. It shows a link, not a cause.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "pain"
     ],
-    "outcome": "mixed"
+    "outcome": "mixed",
+    "interests": "Paid for by the Institute of Cannabis Research at a state university in Colorado, a US government institute and a foundation. One author has received research money from Merck and Taiho and advised Merck."
   },
   {
     "id": "beaulieu-2006-nabilone-after-surgery",
@@ -7785,11 +7821,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38236599/",
     "evidenceLevel": "uncontrolled",
     "terpenes": [],
-    "finding": "SAFETY. 31 regular users of cannabis, 68.7 years old on average, drove a simulator before and after smoking their own cannabis, and on another day after resting. 30 minutes after smoking they weaved more and drove slower. After 180 minutes that was no longer seen, but they still felt the effects for 5 hours.",
+    "finding": "SAFETY. 31 regular users of cannabis, 68.7 years old on average, drove a simulator before and after smoking their own cannabis, and on another day after resting. 30 minutes after smoking they weaved about 2 cm more and drove about 3 km an hour slower than on the rest day. Reaction time did not change. After 180 minutes this was no longer seen, but they still felt less able to drive, and felt the effects for 5 hours.",
     "plain": "Older people weaved more in a driving simulator 30 minutes after smoking cannabis. After 3 hours that was no longer seen.",
-    "limitations": "No placebo, so everyone knew that they had smoked cannabis. A simulator may miss small changes. The abstract does not say how people drove later than 3 hours.",
-    "interests": "Paid for by Transport Canada. Some authors have received funding from cannabis companies.",
-    "verification": "abstract",
+    "limitations": "No placebo, so everyone knew that they had smoked cannabis. They had used it for 40 years on average, so newer users may react more strongly. Each person smoked as much as they liked, from 6 to 293 mg of THC. A simulator may miss small changes. Nobody drove later than 3 hours after smoking. Of the 31 people, 21 were men and 29 were White.",
+    "interests": "Paid for by Transport Canada. One author has received funding or products from cannabis companies.",
+    "verification": "full-text",
     "topics": [
       "cannabis-harms",
       "safety",
@@ -7808,11 +7844,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38562466/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "A laboratory tested 202 CBD products sold in the US: oils, gummies, vape products and creams. In 74% the amount of CBD was at least 10% off what the label said. 26% were not the type of product that the packaging claimed. Heavy metals were found in 44 of the 202 and pesticides in 30, and a few were above a legal limit.",
-    "plain": "Most of 202 CBD products sold in the US did not hold the amount of CBD on their label.",
-    "limitations": "Products from the US, bought at one time. It measured what is in them, not whether anyone was harmed.",
-    "interests": "Some authors have been paid by Jazz Pharmaceuticals, which makes a CBD medicine, or by cannabis companies.",
-    "verification": "abstract",
+    "finding": "A laboratory tested 202 CBD products sold in the US: oils, gummies, vape products and creams. In 74% the amount of CBD was at least 10% off what the label said: 46% held more and 28% held less. 26% were not the type of product that the packaging claimed. Heavy metals were found in 44 of the 202, pesticides in 30 and traces of solvents in 181. Lead was above a limit in 5 products.",
+    "plain": "Most of 202 CBD products sold in the US did not hold the amount of CBD on their label. More often they held too much than too little.",
+    "limitations": "Products from the US, bought online at the end of 2021 and not picked at random. Only one sample of each was tested, so differences between batches are unknown. The authors used their own strict definitions for the product types. It measured what is in them, not whether anyone was harmed.",
+    "interests": "Paid for by Jazz Pharmaceuticals, which makes a CBD medicine and took part in the design, the analysis and the writing. Two authors work there and one used to. Two others worked for the laboratory that did the tests, and one has been paid by cannabis companies.",
+    "verification": "full-text",
     "topics": [
       "labels",
       "safety",
@@ -7980,11 +8016,11 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "NULL RESULT. 24 healthy women took a common contraceptive pill, with 160 mg of lavender oil (Silexan) a day for one cycle and with placebo for another. The amounts of both hormones in the blood were nearly the same: 0.97 and 0.94 times those with placebo. Nothing suggested that the pill worked less well.",
-    "plain": "Lavender oil capsules did not change the hormones from a contraceptive pill in 24 women.",
-    "limitations": "One pill and 24 healthy women. It measured hormones and signs in the body, not pregnancies. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
-    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
-    "verification": "abstract",
+    "finding": "NULL RESULT. 24 healthy women took a common contraceptive pill, with 160 mg of lavender oil (Silexan) a day for one cycle and with placebo for another. In the 22 women who were analysed, the amounts of both hormones in the blood were nearly the same: 0.97 and 0.94 times those with placebo, within the limits set beforehand. The authors saw no sign that the pill worked less well. Stomach complaints that may come from the capsules, such as burping, occurred in 9 women with lavender oil and in none with placebo.",
+    "plain": "Lavender oil capsules did not change the hormones from a contraceptive pill in any relevant way in 22 women.",
+    "limitations": "One pill and 24 healthy women, with one cycle each on lavender oil and on placebo. It measured hormones and signs in the body, not pregnancies. Slightly larger egg follicles, which can be an early sign of ovary activity, were seen in 6 women with lavender oil and 1 with placebo, and the authors do not discuss this. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "Paid for by Dr. Willmar Schwabe, the maker of Silexan. Two of the five authors work for the company.",
+    "verification": "full-text",
     "topics": [
       "safety"
     ],
@@ -8067,11 +8103,11 @@
     "terpenes": [
       "beta-caryophyllene"
     ],
-    "finding": "40 trained people took a drink powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium, or placebo, for 3.5 days after hard exercise. Sore muscles got less in the way of daily life after 48 hours. Soreness after 72 hours was 1.33 points lower, a result that is only moderately sure. Recovery by measurement, sleep and mood did not differ.",
-    "plain": "A powder with CBD, CBG, beta-caryophyllene and other ingredients made sore muscles bother people a little less. Measured recovery did not differ.",
-    "limitations": "A small pilot of a few days. Five ingredients were given together, so nobody knows which one did anything.",
-    "interests": "The authors worked for the cannabis company Canopy Growth, and most of them held stock options.",
-    "verification": "abstract",
+    "finding": "40 trained people took a drink powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium, or placebo, for 3.5 days around a hard arm exercise. The main measure, average soreness, did not clearly differ from placebo at 24, 48 or 72 hours. The largest gap was 1.33 points out of 10 at 72 hours, and that could be chance. At 48 hours sore muscles got less in the way of daily life, by 1.8 points. Recovery by measurement, sleep and mood did not differ.",
+    "plain": "A powder with CBD, CBG, beta-caryophyllene and more did not clearly lower soreness in a small trial. Sore muscles got a little less in the way of daily life on one day.",
+    "limitations": "A small pilot of a few days with 20 people in each group, too small to show a clear difference. Many outcomes were tested at three time points without correction, so a chance finding is possible. Nobody checked whether people guessed what they got. The first dose came before the exercise. Five ingredients were given together, so nobody knows which one did anything.",
+    "interests": "The cannabis company Canopy Growth paid for the study. Six of the seven authors worked for it at the time and received stock options.",
+    "verification": "full-text",
     "topics": [
       "pain"
     ],
@@ -8098,13 +8134,13 @@
     "terpenes": [
       "geraniol"
     ],
-    "finding": "19 people with irritable bowel syndrome swallowed geraniol, at most 8 mg per kg of body weight a day, for four weeks. Symptoms eased, one marker of inflammation in the blood fell, and the mix of gut bacteria changed. Everyone knew what they took, and there was no comparison group.",
-    "plain": "Irritable bowel symptoms eased in 19 people who took geraniol for four weeks. Nobody was compared with them.",
-    "limitations": "In irritable bowel syndrome many people improve on placebo: the authors themselves put it at 37 to 47%. Small, and registered after the fact. A later trial with placebo used capsules that were mostly ginger. Not cannabis.",
-    "verification": "abstract",
+    "finding": "19 people with irritable bowel syndrome swallowed geraniol, at most 8 mg per kg of body weight a day, for four weeks. Their average symptom score fell from 310 to 216, from severe to moderate. Four weeks after stopping it was 261, no longer clearly better than at the start. One of 13 markers of inflammation tested in the blood fell, and two groups of gut bacteria rose. Everyone knew what they took, and there was no comparison group.",
+    "plain": "Irritable bowel symptoms eased in 19 people who took geraniol for four weeks. Nobody was compared with them, and the gain faded after they stopped.",
+    "limitations": "In irritable bowel syndrome many people improve on placebo: the authors themselves put it at 37 to 47%. Small, and registered after the fact. The overall mix of gut bacteria did not change clearly. The paper gives the highest dose as 8 mg per kg in the text, but as 10 in the dose table. The capsules were made to release geraniol in the gut, so other forms may act differently. A later trial with placebo used capsules that were mostly ginger. Not cannabis.",
+    "verification": "full-text",
     "topics": [],
     "outcome": "mixed",
-    "checkNote": "We read the abstract, and took the number of people and the remark on placebo from the open full text."
+    "interests": "The University of Bologna and the French firm Xeda International paid for the study. The authors declare no conflicts of interest."
   },
   {
     "id": "matthys-2000-terpenes-bronchitis",
@@ -8163,11 +8199,11 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "329 adults who caught a cold took 200 mg of eucalyptol three times a day. Those who started within 12 hours felt less ill, and were well after 8.9 days on average, against 10.7 days in those who started latest. Everyone took it, so nobody was compared with people who did not.",
+    "finding": "329 adults who caught a cold took 200 mg of eucalyptol three times a day, and 308 were compared. Those who started within 12 hours felt less ill, and their cold was nearly gone after 8.9 days on average, against 10.7 days in those who started after more than 24 hours. But the early starters took more sick leave: 1.5 days against 0.9. Everyone took it, so nobody was compared with people who did not. 14 people (4.3%) had stomach or gut trouble that may have come from it.",
     "plain": "People who took eucalyptol within 12 hours of catching a cold were well sooner than those who started later. Nobody went without.",
-    "limitations": "There was no placebo, and people chose when to start. People who start late may have a worse cold. Not cannabis.",
-    "interests": "The maker of the capsules, part of the Klosterfrau group, paid all the authors.",
-    "verification": "abstract",
+    "limitations": "There was no placebo, and people were not put into the early or late group by chance. People who start late may have a worse cold or differ in other ways. Everybody knew what they took and rated their own symptoms. The time groups were settled after a first look at part of the data. Not cannabis.",
+    "interests": "The study was paid for by Cassella-med, a company tied to the Klosterfrau group, which makes the capsules. It helped with the design, the analysis and the paper. All authors got money from these companies for this work, and one is listed at Klosterfrau.",
+    "verification": "full-text",
     "topics": [],
     "outcome": "mixed"
   },
@@ -8225,10 +8261,10 @@
       "bisabolol",
       "eucalyptol"
     ],
-    "finding": "Researchers followed 329 people with lasting pain who were prescribed cannabis, and measured about 200 compounds in it. Knowing the compounds helped a computer to guess who got relief, but only weakly: 0.63 on a scale where 0.5 is a coin toss. Without them it was 0.52. Bisabolol and eucalyptol helped the guess more than THC and CBD.",
-    "plain": "In 329 people with pain, a computer guessed relief a little better when it knew what was in their cannabis. Two terpenes counted most.",
-    "limitations": "A weak forecast, not a proof that these terpenes ease pain. There was no placebo group, and amounts of different compounds rise and fall together in a plant.",
-    "verification": "abstract",
+    "finding": "Researchers followed 329 people with lasting pain for one month on prescribed cannabis, and measured about 200 compounds in the plant varieties. Knowing the compounds helped a computer to guess who got relief, but only weakly: 0.63 on a scale where 0.5 is a coin toss. Without them it was 0.52. How bad the pain was at the start counted most. Among the compounds, bisabolol and eucalyptol counted more than THC and CBD, but people who got relief had less of these two terpenes, not more.",
+    "plain": "In 329 people with pain, a computer guessed relief a little better when it knew what was in their cannabis. Those who got relief had less of two terpenes, bisabolol and eucalyptol.",
+    "limitations": "A weak forecast, not a proof that any compound eases pain or prevents relief. There was no placebo group, and amounts of different compounds rise and fall together in a plant. 995 people started, and most were left out, often because they used more than one variety. The forecast also left out 54 people with minor relief. How much cannabis each person took, and how, was not included. Relief meant 20% less pain on people's own scores.",
+    "verification": "full-text",
     "topics": [
       "pain",
       "entourage"
@@ -8241,7 +8277,8 @@
         "about": "guessing who gets relief",
         "participants": 329
       }
-    ]
+    ],
+    "interests": "Paid for by the Evelyn Gruss Lipper Charitable Foundation, which had no role in the research. One author advises a cell therapy company."
   },
   {
     "id": "gulluni-2018-hemp-oil-brain",
@@ -8257,10 +8294,10 @@
       "myrcene",
       "beta-caryophyllene"
     ],
-    "finding": "5 healthy people breathed in the essential oil of hemp, mostly myrcene and beta-caryophyllene. Their pulse went up and the lower value of their blood pressure went down. They said that they felt more energetic, relaxed and calm. Their brain waves changed as well.",
-    "plain": "Five people who smelled the oil of hemp said that they felt calmer and more energetic, while their pulse went up.",
-    "limitations": "Five people, who knew what they smelled. Far too few to say anything about stress or mood. The oil held hardly any THC.",
-    "verification": "abstract",
+    "finding": "5 healthy people breathed in almond oil and then the essential oil of hemp for 5 minutes each. Myrcene and beta-caryophyllene were the largest parts of the hemp oil, about 42% together. After the hemp oil 4 of the 5 said that they felt calmer, but 3 felt less energetic and 2 more. Pulse and blood pressure did not clearly change. Skin temperature rose a little, and a few of the many brain wave measures changed.",
+    "plain": "Four of five people said that they felt calmer after smelling the oil of hemp. Their pulse did not clearly change. Five people are too few to prove anything.",
+    "limitations": "Five people are far too few to say anything about stress or mood. Everyone smelled almond oil first and hemp oil second, and the paper does not say that they were kept unaware of which was which. Mood was asked about only after the hemp oil, so there is nothing to compare it with. Only 3 of 40 brain wave measures changed clearly, which can happen by chance. The paper lists no THC in the oil.",
+    "verification": "full-text",
     "topics": [
       "entourage"
     ],
@@ -8384,10 +8421,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39958606/",
     "evidenceLevel": "in-vitro",
     "terpenes": [],
-    "finding": "NULL RESULT. Immune cells from mouse lungs were given two commercial mixes of cannabis terpenes. The mixes did not lower the signals of inflammation. The cells took up more coated beads, but no more bacteria. Adding THC changed nothing.",
-    "plain": "Two mixes of cannabis terpenes did not calm inflammation in immune cells from mouse lungs, with or without THC.",
-    "limitations": "One line of mouse cells, and mixes that are sold, so single terpenes were not tested.",
-    "verification": "abstract",
+    "finding": "NULL RESULT. Immune cells from mouse lungs were given two commercial mixes of cannabis terpenes. Neither mix lowered the signals of inflammation after the cells were provoked with a bacterial substance. One of the two mixes made the cells take up more coated beads, but neither made them take up more bacteria. THC together with the mixes did not change cell survival. With one mix the uptake of bacteria was tested too, and it did not change. Inflammation was not tested with THC.",
+    "plain": "Two mixes of cannabis terpenes did not calm inflammation in immune cells from mouse lungs.",
+    "limitations": "One line of mouse cells, and mixes that are sold, so single terpenes were not tested. The amount was low, 1 microgram per mL of each terpene. Other studies often used 10 to 500. The authors say that these cells lack a docking site on which some terpenes may act. Nothing was heated or smoked, as it is in real use.",
+    "verification": "full-text",
     "topics": [
       "inflammation",
       "entourage"
@@ -8407,10 +8444,10 @@
     "terpenes": [
       "guaiol"
     ],
-    "finding": "In lung cancer cells in a dish, guaiol set off a kind of cell death that alerts the immune system. In living animals with tumours, it slowed their growth, and more immune cells moved in.",
-    "plain": "Guaiol slowed lung tumours in laboratory animals and drew in immune cells. Nothing was tested in people.",
-    "limitations": "Cells and animals only. The abstract gives no doses or sizes of effect. Many substances do this in animals and fail in people.",
-    "verification": "abstract",
+    "finding": "In lung cancer cells in a dish, guaiol set off a kind of cell death that alerts the immune system. In mice with tumours, injections of guaiol three times a week slowed the growth, and more immune cells moved in. The tumours were clearly smaller only from day 25 of 28. In a second test, mice first got killed cancer cells treated with guaiol. All of them still grew tumours, but smaller ones.",
+    "plain": "Guaiol injections slowed tumours from lung cancer cells in a few mice and drew in immune cells. Nothing was tested in people.",
+    "limitations": "Cells and mice only, with 5 mice in each group. In the second test only 3 or 4 mice per group are in the results. Guaiol was injected into the belly (8 mg per kg of body weight), not inhaled or eaten. The tumours were mouse cancer cells placed under the skin, not in the lung. The paper does not say that the people who measured the tumours were kept from knowing which mice got guaiol. Many substances do this in animals and fail in people.",
+    "verification": "full-text",
     "topics": [
       "cancer-lab"
     ],
@@ -8452,10 +8489,10 @@
     "terpenes": [
       "terpinolene"
     ],
-    "finding": "Rats with a swollen paw got terpinolene together with the painkiller diclofenac, each in an amount too small to work alone. Together they eased pain and swelling over 10 days, without visible harm to the stomach.",
+    "finding": "Rats with a swollen paw got terpinolene together with the painkiller diclofenac by mouth, each in an amount too small to work alone. Together they eased pain over 10 days, about as well as a larger amount of diclofenac. Swelling went down only from day 5, by about 27%. No harm to the stomach was visible. In larger amounts, terpinolene also eased pain on its own.",
     "plain": "In rats, terpinolene and a painkiller eased pain and swelling together, in amounts too small to work alone.",
-    "limitations": "6 to 8 female rats in each group. We found no human study of terpinolene.",
-    "verification": "abstract",
+    "limitations": "6 to 8 female rats in each group. The paper does not say that the rats were put into groups by chance, or that the person who measured pain was kept unaware of the treatment. We found no human study of terpinolene.",
+    "verification": "full-text",
     "topics": [
       "pain",
       "inflammation"
@@ -8518,11 +8555,11 @@
       "camphene",
       "bisabolol"
     ],
-    "finding": "Mice scratched less after camphene or bisabolol when the itch came from histamine. When another substance caused it, only camphene helped. Dissolved in salt water, neither did anything; they needed a carrier. In mice without a certain calcium channel, neither worked.",
-    "plain": "Camphene and bisabolol made mice scratch less, but only with a carrier that helps them into the body.",
-    "limitations": "Mice only, and injected. It fits earlier work on pain by the same laboratory.",
-    "interests": "One author co-founded a company that works on such channels.",
-    "verification": "abstract",
+    "finding": "Mice scratched less after camphene or bisabolol when the itch came from histamine. Injected under the skin, only the highest dose did this. When another substance caused the itch, only camphene helped. Dissolved in salt water, neither did anything. They needed a carrier that encloses oily substances. In mice without a certain calcium channel, neither had a clear effect.",
+    "plain": "Camphene and bisabolol, injected with a special carrier, made mice with one kind of itch scratch less. Nothing was tested in people.",
+    "limitations": "Mice only, and injected, with 5 to 6 mice per group. The itch was brought on by an injection and watched for 30 minutes. Mice without the channel already scratched 60% less, so there was less left to reduce. It fits earlier work on pain by the same laboratory.",
+    "interests": "Paid for by public Canadian funds. One author co-founded the company Zymedyne Therapeutics and is its chief scientist.",
+    "verification": "full-text",
     "topics": [],
     "outcome": "mixed"
   },
@@ -8579,10 +8616,10 @@
     "terpenes": [
       "nerolidol"
     ],
-    "finding": "Male mice swallowed 25, 50 or 100 mg of nerolidol per kg of body weight, 30 minutes before a drug that causes seizures. The seizures came later than in mice that got only the drug.",
-    "plain": "Nerolidol delayed seizures in mice. Nothing was tested in people.",
-    "limitations": "Male mice only, given nerolidol before the seizures. The abstract does not say how much later they came.",
-    "verification": "abstract",
+    "finding": "Male mice got 25, 50 or 100 mg of nerolidol per kg of body weight, 30 minutes before a drug that causes seizures. The seizures came later than in mice that got only the drug, at all three doses. They were not prevented: every group that got the drug still had seizures.",
+    "plain": "Nerolidol delayed seizures in mice but did not prevent them. Nothing was tested in people.",
+    "limitations": "Male mice only, 10 per group, given one dose of nerolidol before the seizures. The text does not say how much later the seizures came. The summary says the mice swallowed nerolidol, but the methods call them injected. It was not compared with an epilepsy medicine. The paper does not say whether the observers knew which mice got what.",
+    "verification": "full-text",
     "topics": [],
     "outcome": "effect"
   },
@@ -8641,10 +8678,10 @@
     "terpenes": [
       "camphene"
     ],
-    "finding": "Rats got a single dose of camphene before their hearts were taken out and cut off from blood for a while. Less heart muscle died than without camphene.",
-    "plain": "A dose of camphene beforehand protected rat hearts from a lack of blood. Nothing was tested in people.",
-    "limitations": "Hearts outside the body, and the camphene came first. The abstract gives no doses or sizes of effect.",
-    "verification": "abstract",
+    "finding": "Rats got a single injection of camphene (30 mg per kg) 24 hours before their hearts were taken out. The supply to the hearts was then cut off for 30 minutes and restored. In those hearts 17% of the heart muscle died, against 29% without camphene.",
+    "plain": "A dose of camphene a day before protected rat hearts from a lack of blood. Nothing was tested in people.",
+    "limitations": "Hearts outside the body, and the camphene came first. Only 8 hearts per group were measured for dead muscle. How well the hearts pumped was not measured. One dose was tested, as an injection into the belly.",
+    "verification": "full-text",
     "topics": [],
     "outcome": "effect"
   },
@@ -8704,10 +8741,10 @@
     "terpenes": [
       "humulene"
     ],
-    "finding": "Humulene protected the stomachs of rats from acid and alcohol: they had less damage, and made less acid. In human immune cells in a dish, less histamine was released.",
-    "plain": "Humulene protected the stomachs of rats from acid and alcohol. Nothing was tested in people.",
-    "limitations": "Rats and cells only. The abstract gives no doses or sizes of effect.",
-    "verification": "abstract",
+    "finding": "Humulene given by mouth 30 minutes before acid and alcohol protected the stomachs of rats. At 100 mg per kg the damage was about 70% smaller, about as much as with the stomach medicine ranitidine (66%). In another test the same dose lowered how much stomach juice and acid the rats made. In human immune cells in a dish, less histamine was released.",
+    "plain": "Humulene given beforehand protected the stomachs of rats from acid and alcohol. Nothing was tested in people.",
+    "limitations": "Rats and cells only, with 8 male rats per group. Humulene was given before the injury, so this does not show that it heals a stomach that is already damaged. Each rat got one dose, and the stomachs were looked at after 1 hour. The paper does not say that the people who measured the damage were blinded.",
+    "verification": "full-text",
     "topics": [
       "inflammation"
     ],
@@ -8798,5 +8835,34 @@
       "chemistry"
     ],
     "outcome": "measured"
+  },
+  {
+    "id": "sidney-1997-cannabis-cancer",
+    "title": "Marijuana use and cancer incidence (California, United States)",
+    "authors": "Sidney S, Quesenberry CP Jr, Friedman GD, Tekawa IS",
+    "year": 1997,
+    "journal": "Cancer Causes & Control",
+    "doi": "10.1023/a:1018427320658",
+    "pmid": "9328194",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9328194/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 64,855 people in California, aged 15 to 49, filled in a form about smoking and were followed for 8.6 years on average. Cancer of all kinds was about as common in those who had used cannabis as in those who had used it less than seven times: 0.9 times in men and 1.0 in women. Lung cancer was not linked with it either. Among people who did not smoke tobacco, men who had used cannabis had 3.1 times the risk of prostate cancer (range 1.0 to 9.5).",
+    "plain": "People who had used cannabis did not get cancer more often over the next years. They were young, and cancer can take much longer.",
+    "limitations": "The people were young and cancer can take decades, so the years of follow-up are few. They reported their use themselves, once, at a health check between 1979 and 1985, when cannabis was weaker than today. The result on prostate cancer is one of several looked at and could be chance.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "cancer",
+        "result": "null",
+        "about": "cancer of all kinds",
+        "participants": 64855
+      }
+    ]
   }
 ]
