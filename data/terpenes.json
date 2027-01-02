@@ -95,6 +95,15 @@
           "murina-2025-cbd-myrcene-gel"
         ],
         "mixture": true
+      },
+      {
+        "claim": "5 healthy people who breathed in hemp oil, mostly myrcene and beta-caryophyllene, said that they felt calmer and more energetic. Their pulse went up. Five people who knew what they smelled prove nothing.",
+        "outcome": "mixed",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "gulluni-2018-hemp-oil-brain"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -263,6 +272,16 @@
         "paperIds": [
           "schubert-2023-terpene-patch-tests"
         ]
+      },
+      {
+        "claim": "A plant oil product with eucalyptol, limonene and alpha-pinene kept more people with bronchitis from getting worse than placebo did: 676 with an acute one, and 246 with a chronic one over a winter. A mixture, so this is not evidence for one terpene.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "matthys-2000-terpenes-bronchitis",
+          "meister-1999-terpenes-chronic-bronchitis"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -377,6 +396,31 @@
         "evidenceLevel": "rct",
         "paperIds": [
           "ho-2026-bcp-breath-hold"
+        ]
+      },
+      {
+        "claim": "From a capsule in the filter of a cigarette it reached the blood of 19 smokers. A measure of stiff arteries got better only in those who had them to begin with. Two companies with patents took part.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "yamada-2023-bcp-smokers"
+        ]
+      },
+      {
+        "claim": "A powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium made sore muscles bother 40 trained people a little less. Measured recovery did not differ. This is not evidence for the terpene alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "peters-2023-cbd-cbg-soreness"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In a dish, it did not protect nerve-like cells from stress, and made it worse at a high concentration. Humulene did the same.",
+        "outcome": "mixed",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "laws-2024-terpenes-nerve-cells"
         ]
       }
     ],
@@ -555,6 +599,54 @@
         "paperIds": [
           "schubert-2023-terpene-patch-tests"
         ]
+      },
+      {
+        "claim": "In single trials with 170 to 539 people, capsules of lavender oil (Silexan) eased anxiety 2 to 7 points more than placebo. Everyone improved a lot, on placebo too. This is not evidence for linalool alone or for cannabis.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "kasper-2014-silexan-paroxetine",
+          "kasper-2016-silexan-anxiety-depression",
+          "kasper-2015-silexan-restlessness",
+          "kasper-2010-silexan-anxiety-sleep"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Against the sedative lorazepam, lavender oil capsules were followed by the same drop in anxiety after 6 weeks. Nobody got a placebo. This is not evidence for linalool alone or for cannabis.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "woelk-2010-silexan-lorazepam"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "212 anxious people slept better on lavender oil capsules, but almost only because they were less anxious. This is not evidence for linalool alone or for cannabis.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "seifritz-2019-silexan-sleep"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Lavender oil capsules changed neither the hormones of a contraceptive pill in 24 women nor, in any relevant way, how the liver breaks down test medicines in 16 people.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "heger-mahn-2014-silexan-pill",
+          "doroshyenko-2013-silexan-enzymes"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Put on the skin of 14 healthy people who could not smell it, it lowered blood pressure. They did not feel any different.",
+        "outcome": "mixed",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "heuberger-2004-linalool-skin"
+        ]
       }
     ],
     "sources": [
@@ -699,6 +791,48 @@
         "paperIds": [
           "woo-2024-terpene-vape-aging"
         ]
+      },
+      {
+        "claim": "A plant oil product with eucalyptol, limonene and alpha-pinene kept more people with bronchitis from getting worse than placebo did: 676 with an acute one, and 246 with a chronic one over a winter. A mixture, so this is not evidence for one terpene.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "matthys-2000-terpenes-bronchitis",
+          "meister-1999-terpenes-chronic-bronchitis"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In a dish, alpha-pinene and beta-pinene protected nerve-like cells from a protein seen in Alzheimer’s disease. They did not protect them from another stress.",
+        "outcome": "mixed",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "laws-2024-terpenes-nerve-cells"
+        ]
+      },
+      {
+        "claim": "Eased signs of hay fever in mice.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "nam-2014-pinene-hay-fever"
+        ]
+      },
+      {
+        "claim": "Slowed human prostate tumours planted in mice. That is far from a treatment: in other tests, breathing it for two years caused cancer in rats and mice.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "zhao-2018-pinene-prostate"
+        ]
+      },
+      {
+        "claim": "Rats with signs of Huntington’s disease moved better when they got it.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "rahmani-2023-pinene-huntington"
+        ]
       }
     ],
     "sources": [
@@ -788,6 +922,14 @@
           "filipsson-1996-turpentine-inhalation"
         ],
         "mixture": true
+      },
+      {
+        "claim": "In a dish, alpha-pinene and beta-pinene protected nerve-like cells from a protein seen in Alzheimer’s disease. They did not protect them from another stress.",
+        "outcome": "mixed",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "laws-2024-terpenes-nerve-cells"
+        ]
       }
     ],
     "sources": [
@@ -878,6 +1020,30 @@
         "paperIds": [
           "sadibolova-2019-sesquiterpenes-liver-enzymes"
         ]
+      },
+      {
+        "claim": "Swallowed or breathed in, it calmed allergic airways in mice. Beta-caryophyllene at the same dose did not.",
+        "outcome": "mixed",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "rogerio-2009-humulene-airways"
+        ]
+      },
+      {
+        "claim": "Protected the stomachs of rats from acid and alcohol.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "yeo-2021-humulene-stomach"
+        ]
+      },
+      {
+        "claim": "Mice took up 18% of what they swallowed, and it left their blood within hours.",
+        "outcome": "measured",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "chaves-2008-humulene-uptake"
+        ]
       }
     ],
     "sources": [
@@ -952,6 +1118,22 @@
         "paperIds": [
           "acha-2025-terpinolene-nerve-pain"
         ]
+      },
+      {
+        "claim": "A review of 57 studies in cells, animals and computer models says that most are superficial, and that its effect in living bodies has hardly been tested.",
+        "outcome": "mixed",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "menezes-2021-terpinolene-review"
+        ]
+      },
+      {
+        "claim": "Together with a painkiller, each in an amount too small to work alone, it eased pain and swelling in rats.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "macedo-2016-terpinolene-diclofenac"
+        ]
       }
     ],
     "sources": [
@@ -1025,6 +1207,22 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "lan-2026-ocimene-anxiety"
+        ]
+      },
+      {
+        "claim": "Swallowed in large doses, it lowered swelling in rats with arthritis.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "laraib-2025-ocimene-arthritis"
+        ]
+      },
+      {
+        "claim": "Rats with signs of Parkinson’s disease moved more after large injected doses, and fewer protein clumps had formed in their brains.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "suresh-2024-ocimene-parkinson"
         ]
       }
     ],
@@ -1105,6 +1303,56 @@
         "paperIds": [
           "jacob-2011-bisabolol-allergy-children"
         ]
+      },
+      {
+        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Bisabolol and eucalyptol counted most. That is a weak forecast, not proof of an effect.",
+        "outcome": "mixed",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "hatav-2025-pain-prediction"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "After surgery of the mouth and jaw, a mouthwash with it did no better than the usual antiseptic in 30 people.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "amora-silva-2019-bisabolol-mouthwash"
+        ]
+      },
+      {
+        "claim": "A spray with it and oil treated with ozone closed leg wounds in 25% of people, an ordinary cream in none. Only 29 people took part. This is not evidence for bisabolol alone.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "solovastru-2015-bisabolol-ulcers"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Creams with it did not calm skin that had been irritated on purpose better than no treatment.",
+        "outcome": "null",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "andersen-2006-bisabolol-skin"
+        ]
+      },
+      {
+        "claim": "Rats that swallowed a large dose beforehand had milder seizures.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "nazarinia-2023-bisabolol-seizures"
+        ]
+      },
+      {
+        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol, but only when a carrier helped them into the body. For another kind of itch only camphene worked.",
+        "outcome": "mixed",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "antunes-2025-terpenes-itch"
+        ]
       }
     ],
     "sources": [
@@ -1181,6 +1429,30 @@
         "paperIds": [
           "sadibolova-2019-sesquiterpenes-liver-enzymes"
         ]
+      },
+      {
+        "claim": "Swallowed before a drug that causes seizures, it made them come later in mice.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "hojjat-2026-nerolidol-seizures"
+        ]
+      },
+      {
+        "claim": "Stressed mice behaved less as if depressed after it.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "zhang-2024-nerolidol-depression"
+        ]
+      },
+      {
+        "claim": "Lowered inflammation in the lungs of mice with asthma.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "wang-2024-nerolidol-asthma"
+        ]
       }
     ],
     "sources": [
@@ -1226,6 +1498,14 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "yang-2016-guaiol-lung-cells"
+        ]
+      },
+      {
+        "claim": "Slowed tumours in laboratory animals and drew in immune cells. Our search found no study in people.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "yang-2023-guaiol-lung-tumours"
         ]
       }
     ],
@@ -1318,6 +1598,14 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "woo-2024-terpene-vape-aging"
+        ]
+      },
+      {
+        "claim": "Symptoms of irritable bowel eased in 19 people who swallowed it for four weeks. There was no comparison group.",
+        "outcome": "mixed",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "rizzello-2018-geraniol-ibs"
         ]
       }
     ],
@@ -1419,6 +1707,33 @@
           "sai-chandar-2021-eucalyptus-seizures"
         ],
         "mixture": true
+      },
+      {
+        "claim": "A plant oil product with eucalyptol, limonene and alpha-pinene kept more people with bronchitis from getting worse than placebo did: 676 with an acute one, and 246 with a chronic one over a winter. A mixture, so this is not evidence for one terpene.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "matthys-2000-terpenes-bronchitis",
+          "meister-1999-terpenes-chronic-bronchitis"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Of 329 people with a cold, those who started it within 12 hours were well after 8.9 days, against 10.7 days for the latest. Nobody went without, and the maker paid the authors.",
+        "outcome": "mixed",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "michalsen-2024-cineole-cold"
+        ]
+      },
+      {
+        "claim": "In 329 people with pain, a computer guessed a little better who got relief when it knew what was in their cannabis. Bisabolol and eucalyptol counted most. That is a weak forecast, not proof of an effect.",
+        "outcome": "mixed",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "hatav-2025-pain-prediction"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -1508,6 +1823,14 @@
         ],
         "about": "kidney stones, across two trials",
         "mixture": true
+      },
+      {
+        "claim": "It calmed itching in mice. In patients it eased itching about as well as menthol, but the abstract does not say how many there were.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "luo-2024-borneol-itch"
+        ]
       }
     ],
     "sources": [
@@ -1581,6 +1904,30 @@
         "paperIds": [
           "gadotti-2021-camphene-bisabolol-pain"
         ]
+      },
+      {
+        "claim": "Mice with one kind of itch scratched less after camphene or bisabolol, but only when a carrier helped them into the body. For another kind of itch only camphene worked.",
+        "outcome": "mixed",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "antunes-2025-terpenes-itch"
+        ]
+      },
+      {
+        "claim": "A dose beforehand protected rat hearts, taken out of the body, from a lack of blood.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "stamatiou-2024-camphene-heart"
+        ]
+      },
+      {
+        "claim": "In the food of mice on a fatty diet, it kept their livers leaner.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "kim-2014-camphene-liver"
+        ]
       }
     ],
     "sources": [
@@ -1644,6 +1991,14 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "cooper-2020-farnesene-vaping-reward"
+        ]
+      },
+      {
+        "claim": "Kept human nerve-like cells in a dish alive that had been given a protein seen in Alzheimer’s disease.",
+        "outcome": "effect",
+        "evidenceLevel": "in-vitro",
+        "paperIds": [
+          "arslan-2021-farnesene-alzheimer"
         ]
       }
     ],

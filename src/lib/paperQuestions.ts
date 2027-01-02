@@ -1,4 +1,5 @@
 import type { Question } from './paperFilters'
+import { substanceOf } from './paperSubstance'
 import { isCited, TOPIC_PAGES, topicHref } from './topicPages'
 import type { Paper } from './types'
 
@@ -29,6 +30,9 @@ export function questionsFor(papers: Paper[]): Question[] {
     })),
   ]
   const filed = new Set(questions.flatMap(({ ids }) => ids))
+  const alone = papers.filter(({ id }) => !filed.has(id) && substanceOf({ id }) === 'terpene').map(({ id }) => id)
+  if (alone.length > 0) questions.push({ key: 'terpenes', heading: 'What else do terpenes do on their own?', ids: alone })
+  for (const id of alone) filed.add(id)
   const rest = papers.filter(({ id }) => !filed.has(id)).map(({ id }) => id)
   return rest.length > 0 ? [...questions, { key: 'rest', heading: 'More on safety and the body', ids: rest }] : questions
 }

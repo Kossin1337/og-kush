@@ -24,8 +24,10 @@ describe('the standard text about a kind of study', () => {
       'filipsson-1996-turpentine-inhalation',
       'flach-2002-thc-glaucoma-program',
       'geffrey-2015-clobazam-children',
+      'michalsen-2024-cineole-cold',
       'miller-2013-limonene-breast',
       'morrison-2019-cbd-epilepsy-medicines',
+      'rizzello-2018-geraniol-ibs',
       'salcedo-2026-cbd-citalopram',
       'vigushin-1998-limonene-cancer-phase1',
     ])

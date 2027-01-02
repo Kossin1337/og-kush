@@ -7819,5 +7819,984 @@
       "chemistry"
     ],
     "outcome": "measured"
+  },
+  {
+    "id": "woelk-2010-silexan-lorazepam",
+    "title": "A multi-center, double-blind, randomised study of the Lavender oil preparation Silexan in comparison to Lorazepam for generalized anxiety disorder",
+    "authors": "Woelk H, Schläfke S",
+    "year": 2010,
+    "journal": "Phytomedicine",
+    "doi": "10.1016/j.phymed.2009.10.006",
+    "pmid": "19962288",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19962288/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Adults with generalized anxiety disorder took lavender oil capsules (Silexan) or lorazepam, a sedative, for 6 weeks. Anxiety fell about equally in both groups: by 11.3 points with the oil and by 11.6 with lorazepam, from a score of 25. The authors saw no sedation from the oil.",
+    "plain": "In people with an anxiety disorder, lavender oil capsules and the sedative lorazepam were followed by the same drop in anxiety. Nobody got a placebo.",
+    "limitations": "The abstract does not say how many people took part. There was no placebo group, so nobody knows how much would have gone away by itself. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "kasper-2014-silexan-paroxetine",
+    "title": "Lavender oil preparation Silexan is effective in generalized anxiety disorder--a randomized, double-blind comparison to placebo and paroxetine",
+    "authors": "Kasper S, Gastpar M, Müller WE, Volz HP, Möller HJ, Schläfke S, Dienel A",
+    "year": 2014,
+    "journal": "International Journal of Neuropsychopharmacology",
+    "doi": "10.1017/S1461145714000017",
+    "pmid": "24456909",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24456909/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "539 adults with generalized anxiety disorder took lavender oil capsules (Silexan, 160 or 80 mg a day), the antidepressant paroxetine or placebo for 10 weeks. Anxiety scores fell by 14.1 points on the higher dose, 12.8 on the lower one, 11.3 on paroxetine and 9.5 on placebo. They at least halved in 60.3% on the higher dose and in 37.8% on placebo.",
+    "plain": "Lavender oil capsules eased an anxiety disorder more than placebo in 539 people. Many people on placebo improved too.",
+    "limitations": "Ten weeks, and a large change on placebo as well. Paroxetine itself did not clearly beat placebo in the main analysis. 135 of the people counted got placebo. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "kasper-2016-silexan-anxiety-depression",
+    "title": "Efficacy of Silexan in mixed anxiety-depression--A randomized, placebo-controlled trial",
+    "authors": "Kasper S, Volz HP, Dienel A, Schläfke S",
+    "year": 2016,
+    "journal": "European Neuropsychopharmacology",
+    "doi": "10.1016/j.euroneuro.2015.12.002",
+    "pmid": "26718792",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26718792/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "318 adults with a mix of anxiety and depression took 80 mg of lavender oil (Silexan) a day or placebo for 70 days. Anxiety scores fell by 10.8 points with the oil and by 8.4 with placebo. Depression scores fell by 9.2 and 6.1 points. Burping was clearly more common with the oil.",
+    "plain": "In 318 people with a mix of anxiety and depression, lavender oil capsules did somewhat better than placebo on both.",
+    "limitations": "The gap to placebo was 2 to 3 points, and both groups improved a lot. One trial of ten weeks. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "kasper-2015-silexan-restlessness",
+    "title": "Efficacy of orally administered Silexan in patients with anxiety-related restlessness and disturbed sleep--A randomized, placebo-controlled trial",
+    "authors": "Kasper S, Anghelescu I, Dienel A",
+    "year": 2015,
+    "journal": "European Neuropsychopharmacology",
+    "doi": "10.1016/j.euroneuro.2015.07.024",
+    "pmid": "26293583",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26293583/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "170 people with restlessness, anxiety and poor sleep took 80 mg of lavender oil (Silexan) a day or placebo for 10 weeks. Anxiety scores fell by 12.0 points with the oil and by 9.3 with placebo. They at least halved in 48.8% and 33.3%. Anxiety had gone in 31.4% and 22.6%, a gap that could be chance.",
+    "plain": "Lavender oil capsules calmed restless, anxious people somewhat more than placebo over ten weeks.",
+    "limitations": "One trial of ten weeks. About a third of both groups reported side effects. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "kasper-2010-silexan-anxiety-sleep",
+    "title": "Silexan, an orally administered Lavandula oil preparation, is effective in the treatment of 'subsyndromal' anxiety disorder: a randomized, double-blind, placebo controlled trial",
+    "authors": "Kasper S, Gastpar M, Müller WE, Volz HP, Möller HJ, Dienel A, Schläfke S",
+    "year": 2010,
+    "journal": "International Clinical Psychopharmacology",
+    "doi": "10.1097/YIC.0b013e32833b3242",
+    "pmid": "20512042",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20512042/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "221 adults with an anxiety disorder that fits no other diagnosis took 80 mg of lavender oil (Silexan) a day or placebo for 10 weeks. Anxiety scores fell by 16.0 points with the oil and by 9.5 with placebo. Scores for poor sleep fell by 5.5 and 3.8 points.",
+    "plain": "Lavender oil capsules eased anxiety and poor sleep more than placebo in 221 people.",
+    "limitations": "One trial of ten weeks in 27 practices, with people who had both anxiety and poor sleep. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety",
+      "sleep"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "seifritz-2019-silexan-sleep",
+    "title": "Beneficial effects of Silexan on sleep are mediated by its anxiolytic effect",
+    "authors": "Seifritz E, Schläfke S, Holsboer-Trachsler E",
+    "year": 2019,
+    "journal": "Journal of Psychiatric Research",
+    "doi": "10.1016/j.jpsychires.2019.04.013",
+    "pmid": "31121394",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31121394/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "This looks again at a trial in which 212 people with anxiety took lavender oil capsules (Silexan) or placebo for ten weeks. They slept better with the oil, but 98.4% of that came from being less anxious. A direct effect on sleep was not found.",
+    "plain": "Anxious people slept better on lavender oil capsules because they were less anxious. The oil itself did not seem to bring sleep.",
+    "limitations": "A later calculation with the data of one trial, which cannot prove what causes what. It says nothing about people who sleep badly without being anxious. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "sleep"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "mixed",
+        "about": "sleep in people with anxiety",
+        "participants": 212
+      }
+    ]
+  },
+  {
+    "id": "heger-mahn-2014-silexan-pill",
+    "title": "No interacting influence of lavender oil preparation silexan on oral contraception using an ethinyl estradiol/levonorgestrel combination",
+    "authors": "Heger-Mahn D, Pabst G, Dienel A, Schläfke S, Klipping C",
+    "year": 2014,
+    "journal": "Drugs in R&D",
+    "doi": "10.1007/s40268-014-0065-5",
+    "pmid": "25319228",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25319228/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "NULL RESULT. 24 healthy women took a common contraceptive pill, with 160 mg of lavender oil (Silexan) a day for one cycle and with placebo for another. The amounts of both hormones in the blood were nearly the same: 0.97 and 0.94 times those with placebo. Nothing suggested that the pill worked less well.",
+    "plain": "Lavender oil capsules did not change the hormones from a contraceptive pill in 24 women.",
+    "limitations": "One pill and 24 healthy women. It measured hormones and signs in the body, not pregnancies. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "doroshyenko-2013-silexan-enzymes",
+    "title": "Drug cocktail interaction study on the effect of the orally administered lavender oil preparation silexan on cytochrome P450 enzymes in healthy volunteers",
+    "authors": "Doroshyenko O, Rokitta D, Zadoyan G, Klement S, Schläfke S, Dienel A, Gramatté T, Lück H, Fuhr U",
+    "year": 2013,
+    "journal": "Drug Metabolism and Disposition",
+    "doi": "10.1124/dmd.112.050203",
+    "pmid": "23401474",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23401474/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "NULL RESULT. 16 healthy people took 160 mg of lavender oil (Silexan) or placebo for 11 days, and then five test medicines at once. The oil did not relevantly change how four of five liver enzymes work. For the fifth, which breaks down omeprazole, one of several measures was unclear.",
+    "plain": "Lavender oil capsules did not relevantly change how the liver breaks down five test medicines in 16 healthy people.",
+    "limitations": "Healthy volunteers and single doses of the test medicines. People who take several medicines were not tested. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The abstract does not say who paid. The maker of this oil ran all five trials in the largest review of it, and has paid for others.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "heuberger-2004-linalool-skin",
+    "title": "Transdermal absorption of (-)-linalool induces autonomic deactivation but has no impact on ratings of well-being in humans",
+    "authors": "Heuberger E, Redhammer S, Buchbauer G",
+    "year": 2004,
+    "journal": "Neuropsychopharmacology",
+    "doi": "10.1038/sj.npp.1300521",
+    "pmid": "15238993",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15238993/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "Linalool was put on the skin of 14 healthy people who wore breathing masks, so that they could not smell it. Their upper blood pressure and, less so, their skin temperature fell compared with a control group on placebo. They did not feel any different.",
+    "plain": "Linalool on the skin lowered blood pressure in healthy people who could not smell it, but they did not feel calmer.",
+    "limitations": "Very small, and healthy people only. The abstract does not say how large the fall was. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "yamada-2023-bcp-smokers",
+    "title": "Effects of inhaled β‑caryophyllene on vascular stiffness in smokers: A randomized, double‑blind, placebo‑controlled trial",
+    "authors": "Yamada K, Toyota K, Tsunoda Y, Matahira Y, Matsumura S, Yoshioka Y, Zaima N, Unno N",
+    "year": 2023,
+    "journal": "Experimental and Therapeutic Medicine",
+    "doi": "10.3892/etm.2022.11756",
+    "pmid": "36588810",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36588810/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "19 smokers smoked cigarettes with a flavour capsule in the filter, with beta-caryophyllene or without. It reached the blood. A measure of how stiff the arteries are got better only in those who had stiff arteries to begin with.",
+    "plain": "Beta-caryophyllene from a capsule in a cigarette filter reached the blood of 19 smokers. Only those with stiff arteries showed a change.",
+    "limitations": "Only 19 people in several groups, and the result rests on a part of them. Registered after the fact. It says nothing about heart attacks, and the cigarettes do their harm all the same. Not cannabis.",
+    "interests": "Two companies took part. They employ most of the authors and have applied for patents on this.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "peters-2023-cbd-cbg-soreness",
+    "title": "A randomized, double-blind, placebo-controlled, repeated-dose pilot study of the safety, tolerability, and preliminary effects of a cannabidiol (CBD)- and cannabigerol (CBG)-based beverage powder to support recovery from delayed onset muscle soreness (DOMS)",
+    "authors": "Peters EN, Yardley H, Harrison A, Eglit GML, Antonio J, Turcotte C, Bonn-Miller MO",
+    "year": 2023,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "doi": "10.1080/15502783.2023.2280113",
+    "pmid": "37947792",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37947792/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "40 trained people took a drink powder with CBD, CBG, beta-caryophyllene, amino acids and magnesium, or placebo, for 3.5 days after hard exercise. Sore muscles got less in the way of daily life after 48 hours. Soreness after 72 hours was 1.33 points lower, a result that is only moderately sure. Recovery by measurement, sleep and mood did not differ.",
+    "plain": "A powder with CBD, CBG, beta-caryophyllene and other ingredients made sore muscles bother people a little less. Measured recovery did not differ.",
+    "limitations": "A small pilot of a few days. Five ingredients were given together, so nobody knows which one did anything.",
+    "interests": "The authors worked for the cannabis company Canopy Growth, and most of them held stock options.",
+    "verification": "abstract",
+    "topics": [
+      "pain"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "sore muscles after exercise",
+        "participants": 40
+      }
+    ]
+  },
+  {
+    "id": "rizzello-2018-geraniol-ibs",
+    "title": "Dietary geraniol ameliorates intestinal dysbiosis and relieves symptoms in irritable bowel syndrome patients: a pilot study",
+    "authors": "Rizzello F, Ricci C, Scandella M, Cavazza E, Giovanardi E, Valerii MC, Campieri M, Comparone A, De Fazio L, Candela M, Turroni S, Spisni E",
+    "year": 2018,
+    "journal": "BMC Complementary and Alternative Medicine",
+    "doi": "10.1186/s12906-018-2403-6",
+    "pmid": "30567535",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30567535/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "geraniol"
+    ],
+    "finding": "19 people with irritable bowel syndrome swallowed geraniol, at most 8 mg per kg of body weight a day, for four weeks. Symptoms eased, one marker of inflammation in the blood fell, and the mix of gut bacteria changed. Everyone knew what they took, and there was no comparison group.",
+    "plain": "Irritable bowel symptoms eased in 19 people who took geraniol for four weeks. Nobody was compared with them.",
+    "limitations": "In irritable bowel syndrome many people improve on placebo: the authors themselves put it at 37 to 47%. Small, and registered after the fact. A later trial with placebo used capsules that were mostly ginger. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed",
+    "checkNote": "We read the abstract, and took the number of people and the remark on placebo from the open full text."
+  },
+  {
+    "id": "matthys-2000-terpenes-bronchitis",
+    "title": "Efficacy and tolerability of myrtol standardized in acute bronchitis. A multi-centre, randomised, double-blind, placebo-controlled parallel group clinical trial vs. cefuroxime and ambroxol",
+    "authors": "Matthys H, de Mey C, Carls C, Ryś A, Geib A, Wittig T",
+    "year": 2000,
+    "journal": "Arzneimittel-Forschung",
+    "doi": "10.1055/s-0031-1300276",
+    "pmid": "10994153",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10994153/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene",
+      "alpha-pinene"
+    ],
+    "finding": "676 adults with acute bronchitis took a mix of mainly eucalyptol, limonene and alpha-pinene (myrtol), an antibiotic, a cough medicine or placebo for 2 weeks. After the first week, 5.3% on the mix had got so much worse that they had to stop, against 20.9% on placebo. The three treatments hardly differed from each other.",
+    "plain": "In 676 people with acute bronchitis, capsules with three terpenes kept more people from getting worse than placebo did.",
+    "limitations": "Bronchitis usually passes by itself, and most people on placebo got better too. A mixture, so no single terpene takes the credit. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "meister-1999-terpenes-chronic-bronchitis",
+    "title": "Efficacy and tolerability of myrtol standardized in long-term treatment of chronic bronchitis. A double-blind, placebo-controlled study. Study Group Investigators",
+    "authors": "Meister R, Wittig T, Beuscher N, de Mey C",
+    "year": 1999,
+    "journal": "Arzneimittel-Forschung",
+    "doi": "10.1055/s-0031-1300426",
+    "pmid": "10337455",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10337455/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene",
+      "alpha-pinene"
+    ],
+    "finding": "246 people with chronic bronchitis took myrtol, a plant oil product with terpenes, or placebo through the winter. 72% on the capsules had no flare-up within 6 months, against 53% on placebo. Of those who had one, 51.6% and 61.2% needed antibiotics.",
+    "plain": "Over a winter, 72% of people with chronic bronchitis stayed free of flare-ups on terpene capsules, against 53% on placebo.",
+    "limitations": "215 of the 246 people could be counted for the result. An oil with several terpenes, so no single one takes the credit. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "michalsen-2024-cineole-cold",
+    "title": "The impact of cineole treatment timing on common cold duration and symptoms: Non-randomized exploratory clinical trial",
+    "authors": "Michalsen A, Goldenstein K, Kardos P, Klimek L, Palm J, Parganlija D, Stöckl J",
+    "year": 2024,
+    "journal": "PloS One",
+    "doi": "10.1371/journal.pone.0296482",
+    "pmid": "38236839",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38236839/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "329 adults who caught a cold took 200 mg of eucalyptol three times a day. Those who started within 12 hours felt less ill, and were well after 8.9 days on average, against 10.7 days in those who started latest. Everyone took it, so nobody was compared with people who did not.",
+    "plain": "People who took eucalyptol within 12 hours of catching a cold were well sooner than those who started later. Nobody went without.",
+    "limitations": "There was no placebo, and people chose when to start. People who start late may have a worse cold. Not cannabis.",
+    "interests": "The maker of the capsules, part of the Klosterfrau group, paid all the authors.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "amora-silva-2019-bisabolol-mouthwash",
+    "title": "Clinical efficacy of new α-bisabolol mouthwashes in postoperative complications of maxillofacial surgeries: a randomized, controlled, triple-blind clinical trial",
+    "authors": "Amora-Silva BF, Ribeiro SC, Vieira CL, Mendes FR, Vieira-Neto AE, Abdon APV, Costa FN, Campos AR",
+    "year": 2019,
+    "journal": "Clinical Oral Investigations",
+    "doi": "10.1007/s00784-018-2464-4",
+    "pmid": "29725846",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29725846/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "NULL RESULT. 30 people rinsed with one of three mouthwashes after surgery of the mouth and jaw: with the usual antiseptic, with bisabolol, or with both. Cleanliness, healing and pain did not differ. Adding bisabolol to the antiseptic brought nothing extra.",
+    "plain": "After jaw surgery, a mouthwash with bisabolol did no better and no worse than the usual antiseptic in 30 people.",
+    "limitations": "About 10 people in each group, too few to rule out a difference. Nobody rinsed with a mouthwash without either ingredient. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "solovastru-2015-bisabolol-ulcers",
+    "title": "Randomized, controlled study of innovative spray formulation containing ozonated oil and α-bisabolol in the topical treatment of chronic venous leg ulcers",
+    "authors": "Solovăstru LG, Stîncanu A, De Ascentii A, Capparé G, Mattana P, Vâţă D",
+    "year": 2015,
+    "journal": "Advances in Skin & Wound Care",
+    "doi": "10.1097/01.ASW.0000470155.29821.ed",
+    "pmid": "26280699",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26280699/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "29 people with open leg wounds from weak veins used a spray of bisabolol and oil treated with ozone, or an ordinary wound cream, every day for 30 days. The wounds had closed in 25% of those with the spray and in none of those with the cream.",
+    "plain": "A spray with bisabolol and an ozone-treated oil closed leg wounds in a quarter of people. An ordinary cream closed none.",
+    "limitations": "29 people. The spray also held oil treated with ozone, which the authors count on as well, so bisabolol cannot take the credit. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "hatav-2025-pain-prediction",
+    "title": "Machine-learning of medical cannabis chemical profiles reveals analgesia beyond placebo expectations",
+    "authors": "Hatav A, Vysotski Y, Shapira A, Procaccia S, Meiri D, Aran D",
+    "year": 2025,
+    "journal": "Communications Medicine",
+    "doi": "10.1038/s43856-025-00996-3",
+    "pmid": "40670615",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40670615/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "bisabolol",
+      "eucalyptol"
+    ],
+    "finding": "Researchers followed 329 people with lasting pain who were prescribed cannabis, and measured about 200 compounds in it. Knowing the compounds helped a computer to guess who got relief, but only weakly: 0.63 on a scale where 0.5 is a coin toss. Without them it was 0.52. Bisabolol and eucalyptol helped the guess more than THC and CBD.",
+    "plain": "In 329 people with pain, a computer guessed relief a little better when it knew what was in their cannabis. Two terpenes counted most.",
+    "limitations": "A weak forecast, not a proof that these terpenes ease pain. There was no placebo group, and amounts of different compounds rise and fall together in a plant.",
+    "verification": "abstract",
+    "topics": [
+      "pain",
+      "entourage"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "guessing who gets relief",
+        "participants": 329
+      }
+    ]
+  },
+  {
+    "id": "gulluni-2018-hemp-oil-brain",
+    "title": "Cannabis Essential Oil: A Preliminary Study for the Evaluation of the Brain Effects",
+    "authors": "Gulluni N, Re T, Loiacono I, Lanzo G, Gori L, Macchi C, Epifani F, Bragazzi N, Firenzuoli F",
+    "year": 2018,
+    "journal": "Evidence-Based Complementary and Alternative Medicine",
+    "doi": "10.1155/2018/1709182",
+    "pmid": "29576792",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29576792/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "myrcene",
+      "beta-caryophyllene"
+    ],
+    "finding": "5 healthy people breathed in the essential oil of hemp, mostly myrcene and beta-caryophyllene. Their pulse went up and the lower value of their blood pressure went down. They said that they felt more energetic, relaxed and calm. Their brain waves changed as well.",
+    "plain": "Five people who smelled the oil of hemp said that they felt calmer and more energetic, while their pulse went up.",
+    "limitations": "Five people, who knew what they smelled. Far too few to say anything about stress or mood. The oil held hardly any THC.",
+    "verification": "abstract",
+    "topics": [
+      "entourage"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "andersen-2006-bisabolol-skin",
+    "title": "Anti-irritants I: Dose-response in acute irritation",
+    "authors": "Andersen F, Hedegaard K, Petersen TK, Bindslev-Jensen C, Fullerton A, Andersen KE",
+    "year": 2006,
+    "journal": "Contact Dermatitis",
+    "doi": "10.1111/j.1600-0536.2006.00752.x",
+    "pmid": "16918613",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16918613/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "NULL RESULT. Healthy volunteers had their skin irritated on purpose. Creams with bisabolol, in three strengths, did not calm it better than no treatment. Only glycerol, a common moisturizer, seemed to help.",
+    "plain": "Creams with bisabolol did not calm irritated skin in healthy people. Plain glycerol did better.",
+    "limitations": "The abstract does not say how many people took part. Irritation made on purpose is not eczema. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "luo-2024-borneol-itch",
+    "title": "Borneol exerts its antipruritic effects by inhibiting TRPA1 and activating TRPM8",
+    "authors": "Luo M, He J, Yin L, Zhan P, Zhao Z, Xiong H, Mei Z",
+    "year": 2024,
+    "journal": "Journal of Ethnopharmacology",
+    "doi": "10.1016/j.jep.2023.117581",
+    "pmid": "38103845",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38103845/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "Borneol calmed short and lasting itch in mice. In mice without two sensors for cold and irritation, it no longer worked. In a small part of the study with patients, it eased itching about as well as menthol.",
+    "plain": "Borneol calmed itching in mice by way of two sensors in the skin. In patients it seemed to work about as well as menthol.",
+    "limitations": "The abstract does not say how many patients took part, how large the relief was or whether anyone got a placebo. Not cannabis.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "sonderskov-2024-cannabis-tea",
+    "title": "Medicinal cannabis tea contains variable doses of cannabinoids and no terpenes",
+    "authors": "Sønderskov MB, Hasselstrøm JB, Bahij R, Andersen CU",
+    "year": 2024,
+    "journal": "Basic & Clinical Pharmacology & Toxicology",
+    "doi": "10.1111/bcpt.14056",
+    "pmid": "39044312",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39044312/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "Danish researchers brewed tea from prescribed cannabis and measured what was in the cup. Terpenes were in the plant but not in the tea. A usual first amount of 0.2 litres held between 0.46 and 11.3 mg of THC, depending on the product. Creamer added before boiling raised THC 2.3 to 4.4 times.",
+    "plain": "Tea made from cannabis held THC in very different amounts, and no terpenes at all.",
+    "limitations": "Only a few products, each brewed three times. It measured the tea, not what it does to people.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry",
+      "labels"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "raz-2026-terpenes-cb1-cb2",
+    "title": "Selective activation of cannabinoid receptors by cannabis terpenes",
+    "authors": "Raz N, Eyal AM, Fahoum-Khalefa N, Tauber M, Ben-Chaim Y",
+    "year": 2026,
+    "journal": "Biochemical Pharmacology",
+    "doi": "10.1016/j.bcp.2025.117498",
+    "pmid": "41173057",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41173057/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [],
+    "finding": "In frog egg cells, 16 terpenes common in cannabis were tested on the two cannabinoid receptors. Many switched them on, at most 10 to 60% as strongly as THC does. Some did so at amounts as low as THC.",
+    "plain": "In frog egg cells, many cannabis terpenes switched on cannabinoid receptors, more weakly than THC does.",
+    "limitations": "Frog eggs with a receptor built in, not people. Other laboratories, which used other cells, found no such effect.",
+    "interests": "Three of the five authors work for a company that makes medical cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "entourage"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "laws-2024-terpenes-nerve-cells",
+    "title": "Characterizing cannabis-prevalent terpenes for neuroprotection reveal a role for α and β-pinenes in mitigating amyloid β-evoked neurotoxicity and aggregation in vitro",
+    "authors": "Laws JS, Smid SD",
+    "year": 2024,
+    "journal": "Neurotoxicology",
+    "doi": "10.1016/j.neuro.2023.12.004",
+    "pmid": "38070653",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38070653/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "alpha-pinene",
+      "beta-pinene",
+      "beta-caryophyllene",
+      "humulene"
+    ],
+    "finding": "Twelve cannabis terpenes were tested on nerve-like cells in a dish. Alpha-pinene and beta-pinene protected them from amyloid beta, a protein that builds up in Alzheimer's disease. None of the twelve protected them from another stress, and beta-caryophyllene and humulene made it worse.",
+    "plain": "In a dish, two pinenes protected nerve cells from a protein seen in Alzheimer's disease. Two other terpenes did harm in another test.",
+    "limitations": "Cells in a dish. Nobody knows whether pinene taken by a person does anything of the kind.",
+    "verification": "abstract",
+    "topics": [
+      "entourage"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "greiss-2024-terpenes-lung-cells",
+    "title": "The effect of cannabis-derived terpenes on alveolar macrophage function",
+    "authors": "Greiss PM, Rich JD, McKay GA, Nguyen D, Lefsrud MG, Eidelman DH, Baglole CJ",
+    "year": 2024,
+    "journal": "Frontiers in Toxicology",
+    "doi": "10.3389/ftox.2024.1504508",
+    "pmid": "39958606",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39958606/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [],
+    "finding": "NULL RESULT. Immune cells from mouse lungs were given two commercial mixes of cannabis terpenes. The mixes did not lower the signals of inflammation. The cells took up more coated beads, but no more bacteria. Adding THC changed nothing.",
+    "plain": "Two mixes of cannabis terpenes did not calm inflammation in immune cells from mouse lungs, with or without THC.",
+    "limitations": "One line of mouse cells, and mixes that are sold, so single terpenes were not tested.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation",
+      "entourage"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "yang-2023-guaiol-lung-tumours",
+    "title": "(-)-Guaiol triggers immunogenic cell death and inhibits tumor growth in non-small cell lung cancer",
+    "authors": "Yang X, Yang J, Gu X, Tao Y, Ji H, Miao X, Shen S, Zang H",
+    "year": 2023,
+    "journal": "Molecular and Cellular Biochemistry",
+    "doi": "10.1007/s11010-022-04613-y",
+    "pmid": "36441354",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36441354/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "guaiol"
+    ],
+    "finding": "In lung cancer cells in a dish, guaiol set off a kind of cell death that alerts the immune system. In living animals with tumours, it slowed their growth, and more immune cells moved in.",
+    "plain": "Guaiol slowed lung tumours in laboratory animals and drew in immune cells. Nothing was tested in people.",
+    "limitations": "Cells and animals only. The abstract gives no doses or sizes of effect. Many substances do this in animals and fail in people.",
+    "verification": "abstract",
+    "topics": [
+      "cancer-lab"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "menezes-2021-terpinolene-review",
+    "title": "Biological properties of terpinolene evidenced by in silico, in vitro and in vivo studies: A systematic review",
+    "authors": "Menezes IO, Scherf JR, Martins AOBPB, Ramos AGB, Quintans JSS, Coutinho HDM, Ribeiro-Filho J, de Menezes IRA",
+    "year": 2021,
+    "journal": "Phytomedicine",
+    "doi": "10.1016/j.phymed.2021.153768",
+    "pmid": "34634744",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34634744/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "animals-and-cells",
+    "terpenes": [
+      "terpinolene"
+    ],
+    "finding": "This review found 57 studies of terpinolene, in cells, animals and computer models. What stands out is that it protects from oxidation and kills insects. The authors say that most of the studies are superficial, and that its effect and safety in living bodies have hardly been tested.",
+    "plain": "A review of 57 studies found that terpinolene kills insects and protects from oxidation. Its effect in living bodies has hardly been tested.",
+    "limitations": "It covers studies up to June 2020. None of it shows an effect in people.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "macedo-2016-terpinolene-diclofenac",
+    "title": "Association of terpinolene and diclofenac presents antinociceptive and anti-inflammatory synergistic effects in a model of chronic inflammation",
+    "authors": "Macedo EM, Santos WC, Sousa BP, Lopes EM, Piauilino CA, Cunha FV, Sousa DP, Oliveira FA, Almeida FR",
+    "year": 2016,
+    "journal": "Brazilian Journal of Medical and Biological Research",
+    "doi": "10.1590/1414-431X20165103",
+    "pmid": "27332775",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27332775/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "terpinolene"
+    ],
+    "finding": "Rats with a swollen paw got terpinolene together with the painkiller diclofenac, each in an amount too small to work alone. Together they eased pain and swelling over 10 days, without visible harm to the stomach.",
+    "plain": "In rats, terpinolene and a painkiller eased pain and swelling together, in amounts too small to work alone.",
+    "limitations": "6 to 8 female rats in each group. We found no human study of terpinolene.",
+    "verification": "abstract",
+    "topics": [
+      "pain",
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "suresh-2024-ocimene-parkinson",
+    "title": "The Role of Ocimene in Decreasing α-Synuclein Aggregation using Rotenone-induced Rat Model",
+    "authors": "Suresh AS, Sood A, Vellapandian C",
+    "year": 2024,
+    "journal": "Central Nervous System Agents in Medicinal Chemistry",
+    "doi": "10.2174/0118715249283425240212111523",
+    "pmid": "38409725",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38409725/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "ocimene"
+    ],
+    "finding": "36 rats were given a poison that causes signs of Parkinson's disease, or not. Those that also got ocimene by injection moved more, and less of a protein called alpha-synuclein had clumped in their brains.",
+    "plain": "In rats with signs of Parkinson's disease, ocimene went with more movement and fewer protein clumps in the brain.",
+    "limitations": "Six rats in each group, and large injected doses. Nothing was tested in people.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "laraib-2025-ocimene-arthritis",
+    "title": "Ocimene mitigates pyroptosis through TLR4/NLRP3-mediated mechanisms in CFA-induced inflammation",
+    "authors": "Laraib I, Qasim S, Uttra AM, Ahmed SR",
+    "year": 2025,
+    "journal": "Inflammopharmacology",
+    "doi": "10.1007/s10787-025-01756-4",
+    "pmid": "40266533",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40266533/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "ocimene"
+    ],
+    "finding": "Rats with swollen joints swallowed 50, 100 or 200 mg of ocimene per kg of body weight. All doses lowered the swelling of the paw over 28 days. Several signals of inflammation fell as well.",
+    "plain": "Swallowed ocimene lowered swelling in rats with arthritis. Nothing was tested in people.",
+    "limitations": "Rats only, and very large doses. The abstract does not say how many animals there were.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "antunes-2025-terpenes-itch",
+    "title": "The terpenes alpha-bisabolol and camphene modulate pruritus via an action on Cav3.2 T-type calcium channels",
+    "authors": "Antunes FTT, Gadotti VM, Zamponi GW",
+    "year": 2025,
+    "journal": "Molecular Brain",
+    "doi": "10.1186/s13041-025-01196-9",
+    "pmid": "40102984",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40102984/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "camphene",
+      "bisabolol"
+    ],
+    "finding": "Mice scratched less after camphene or bisabolol when the itch came from histamine. When another substance caused it, only camphene helped. Dissolved in salt water, neither did anything; they needed a carrier. In mice without a certain calcium channel, neither worked.",
+    "plain": "Camphene and bisabolol made mice scratch less, but only with a carrier that helps them into the body.",
+    "limitations": "Mice only, and injected. It fits earlier work on pain by the same laboratory.",
+    "interests": "One author co-founded a company that works on such channels.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "nazarinia-2023-bisabolol-seizures",
+    "title": "(-)-α-bisabolol exerts neuroprotective effects against pentylenetetrazole-induced seizures in rats by targeting inflammation and oxidative stress",
+    "authors": "Nazarinia D, Moslehi A, Hashemi P",
+    "year": 2023,
+    "journal": "Physiology & Behavior",
+    "doi": "10.1016/j.physbeh.2023.114351",
+    "pmid": "37714321",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37714321/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "bisabolol"
+    ],
+    "finding": "Fifty male rats took part. Those that swallowed 100 mg of bisabolol per kg of body weight before a drug that causes seizures had milder ones than rats that got only the drug. They also did better in tests of memory.",
+    "plain": "Rats that swallowed a large dose of bisabolol had milder seizures. Nothing was tested in people.",
+    "limitations": "Male rats only, and the bisabolol came before the drug, so this shows prevention and not treatment.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "zhang-2024-nerolidol-depression",
+    "title": "Nerolidol reduces depression-like behavior in mice and suppresses microglia activation by down-regulating DNA methyltransferase 1",
+    "authors": "Zhang G, Zhou X, Feng Q, Ke W, Pan J, Zhang H, Luan Y, Lei B",
+    "year": 2024,
+    "journal": "Neuroreport",
+    "doi": "10.1097/WNR.0000000000002029",
+    "pmid": "38526920",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38526920/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "nerolidol"
+    ],
+    "finding": "Mice under weeks of stress behaved less as if depressed when they got nerolidol. Signals of inflammation in the brain fell as well.",
+    "plain": "Stressed mice behaved less as if depressed after nerolidol. Nothing was tested in people.",
+    "limitations": "Mice only. The abstract gives no doses or sizes of effect. Such tests in mice often do not hold in people.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "hojjat-2026-nerolidol-seizures",
+    "title": "Effect of nerolidol on seizure and oxidative brain damage induced by pentylenetetrazole in mice",
+    "authors": "Hojjat SH, Rasouli F, Shakeri F",
+    "year": 2026,
+    "journal": "Arquivos De Neuro-psiquiatria",
+    "doi": "10.1055/s-0046-1825524",
+    "pmid": "42447923",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42447923/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "nerolidol"
+    ],
+    "finding": "Male mice swallowed 25, 50 or 100 mg of nerolidol per kg of body weight, 30 minutes before a drug that causes seizures. The seizures came later than in mice that got only the drug.",
+    "plain": "Nerolidol delayed seizures in mice. Nothing was tested in people.",
+    "limitations": "Male mice only, given nerolidol before the seizures. The abstract does not say how much later they came.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "wang-2024-nerolidol-asthma",
+    "title": "Nerolidol attenuates airway inflammation and airway remodeling and alters gut microbes in ovalbumin-induced asthmatic mice",
+    "authors": "Wang T, Song G, Sun M, Zhang Y, Zhang B, Peng M, Li M",
+    "year": 2024,
+    "journal": "Cell Biochemistry and Function",
+    "doi": "10.1002/cbf.3899",
+    "pmid": "38088534",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38088534/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "nerolidol"
+    ],
+    "finding": "Mice with a kind of asthma got nerolidol in different doses. Fewer cells of inflammation moved into their lungs, and the walls of the airways thickened less.",
+    "plain": "Nerolidol lowered inflammation in the lungs of mice with asthma. Nothing was tested in people.",
+    "limitations": "Mice and cells only. The abstract gives no doses or sizes of effect.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "arslan-2021-farnesene-alzheimer",
+    "title": "In vitro neuroprotective effects of farnesene sesquiterpene on alzheimer's disease model of differentiated neuroblastoma cell line",
+    "authors": "Arslan ME, Türkez H, Mardinoğlu A",
+    "year": 2021,
+    "journal": "The International Journal of Neuroscience",
+    "doi": "10.1080/00207454.2020.1754211",
+    "pmid": "32308094",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32308094/",
+    "evidenceLevel": "in-vitro",
+    "terpenes": [
+      "farnesene"
+    ],
+    "finding": "Human nerve-like cells were given amyloid beta, a protein that builds up in Alzheimer's disease. With farnesene, fewer cells died: deaths of one kind were up to 3 times fewer.",
+    "plain": "In a dish, farnesene kept nerve cells alive that had been given a protein seen in Alzheimer's disease.",
+    "limitations": "Cells in a dish. We found no human study of farnesene.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "stamatiou-2024-camphene-heart",
+    "title": "Camphene as a Protective Agent in Myocardial Ischemia/Reperfusion Injury",
+    "authors": "Stamatiou R, Anagnostopoulou M, Ioannidou-Kabouri K, Rapti C, Lazou A",
+    "year": 2024,
+    "journal": "Antioxidants",
+    "doi": "10.3390/antiox13040405",
+    "pmid": "38671853",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38671853/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "camphene"
+    ],
+    "finding": "Rats got a single dose of camphene before their hearts were taken out and cut off from blood for a while. Less heart muscle died than without camphene.",
+    "plain": "A dose of camphene beforehand protected rat hearts from a lack of blood. Nothing was tested in people.",
+    "limitations": "Hearts outside the body, and the camphene came first. The abstract gives no doses or sizes of effect.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "kim-2014-camphene-liver",
+    "title": "Dietary camphene attenuates hepatic steatosis and insulin resistance in mice",
+    "authors": "Kim S, Choi Y, Choi S, Choi Y, Park T",
+    "year": 2014,
+    "journal": "Obesity",
+    "doi": "10.1002/oby.20554",
+    "pmid": "23818423",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23818423/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "camphene"
+    ],
+    "finding": "Mice ate a fatty diet for 10 weeks. With 0.2% camphene in the food, their livers gained less weight and held less fat, and signals of insulin worked better.",
+    "plain": "Camphene in the food kept the livers of mice on a fatty diet leaner. Nothing was tested in people.",
+    "limitations": "Male mice only. The abstract does not say how large the difference was.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "rogerio-2009-humulene-airways",
+    "title": "Preventive and therapeutic anti-inflammatory properties of the sesquiterpene alpha-humulene in experimental airways allergic inflammation",
+    "authors": "Rogerio AP, Andrade EL, Leite DF, Figueiredo CP, Calixto JB",
+    "year": 2009,
+    "journal": "British Journal of Pharmacology",
+    "doi": "10.1111/j.1476-5381.2009.00177.x",
+    "pmid": "19438512",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19438512/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene",
+      "beta-caryophyllene"
+    ],
+    "finding": "Mice with an allergy of the airways got humulene or beta-caryophyllene. Humulene, swallowed or breathed in, lowered inflammation in the lungs, whether given before or during the allergy. Beta-caryophyllene, swallowed at the same dose, did not lower the number of allergy cells.",
+    "plain": "Humulene calmed allergic airways in mice. Beta-caryophyllene did not.",
+    "limitations": "Female mice only. The abstract does not say how large the effect was.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "yeo-2021-humulene-stomach",
+    "title": "Humulene Inhibits Acute Gastric Mucosal Injury by Enhancing Mucosal Integrity",
+    "authors": "Yeo D, Hwang SJ, Song YS, Lee HJ",
+    "year": 2021,
+    "journal": "Antioxidants",
+    "doi": "10.3390/antiox10050761",
+    "pmid": "34064830",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34064830/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene"
+    ],
+    "finding": "Humulene protected the stomachs of rats from acid and alcohol: they had less damage, and made less acid. In human immune cells in a dish, less histamine was released.",
+    "plain": "Humulene protected the stomachs of rats from acid and alcohol. Nothing was tested in people.",
+    "limitations": "Rats and cells only. The abstract gives no doses or sizes of effect.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "nam-2014-pinene-hay-fever",
+    "title": "The therapeutic efficacy of α-pinene in an experimental mouse model of allergic rhinitis",
+    "authors": "Nam SY, Chung CK, Seo JH, Rah SY, Kim HM, Jeong HJ",
+    "year": 2014,
+    "journal": "International Immunopharmacology",
+    "doi": "10.1016/j.intimp.2014.09.010",
+    "pmid": "25242385",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25242385/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "Mice with a kind of hay fever rubbed their noses, eyes and ears less when they got alpha-pinene before, and also when they got it an hour after the trigger. Signs of the allergy in the nose fell as well.",
+    "plain": "Alpha-pinene eased hay fever in mice. Nothing was tested in people.",
+    "limitations": "Mice and cells only. The abstract gives no doses or sizes of effect.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "zhao-2018-pinene-prostate",
+    "title": "α-Pinene Inhibits Human Prostate Cancer Growth in a Mouse Xenograft Model",
+    "authors": "Zhao Y, Chen R, Wang Y, Yang Y",
+    "year": 2018,
+    "journal": "Chemotherapy",
+    "doi": "10.1159/000479863",
+    "pmid": "29069647",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29069647/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "Human prostate cancer cells were planted in mice. The tumours grew less in mice that got alpha-pinene than in others.",
+    "plain": "Alpha-pinene slowed human prostate tumours that had been planted in mice. Nothing was tested in people.",
+    "limitations": "Mice and one line of cells only. The abstract gives no doses or sizes of effect. Other tests found that breathing alpha-pinene for two years causes cancer in rats and mice.",
+    "verification": "abstract",
+    "topics": [
+      "cancer-lab"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "rahmani-2023-pinene-huntington",
+    "title": "Alpha-Pinene Alleviates Motor Activity in Animal Model of Huntington's Disease via Enhancing Antioxidant Capacity",
+    "authors": "Rahmani H, Moloudi MR, Hashemi P, Hassanzadeh K, Izadpanah E",
+    "year": 2023,
+    "journal": "Neurochemical Research",
+    "doi": "10.1007/s11064-023-03860-9",
+    "pmid": "36689085",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36689085/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "alpha-pinene"
+    ],
+    "finding": "32 male rats took part. Rats given a poison that causes signs of Huntington's disease moved better when they also got alpha-pinene.",
+    "plain": "Alpha-pinene helped rats with signs of Huntington's disease to move better. Nothing was tested in people.",
+    "limitations": "Male rats only, and a poison is not the inherited disease. The abstract gives no doses or sizes of effect.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "chaves-2008-humulene-uptake",
+    "title": "Pharmacokinetics and tissue distribution of the sesquiterpene alpha-humulene in mice",
+    "authors": "Chaves JS, Leal PC, Pianowisky L, Calixto JB",
+    "year": 2008,
+    "journal": "Planta Medica",
+    "doi": "10.1055/s-0028-1088307",
+    "pmid": "18951339",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18951339/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene"
+    ],
+    "finding": "Mice swallowed humulene or got it into a vein. 18% of what they swallowed reached the blood. The amount was highest after 15 minutes and had halved again about 17 minutes later. Much of it went to the liver.",
+    "plain": "Mice took up 18% of the humulene they swallowed, and it left their blood within hours.",
+    "limitations": "Mice only, at a very large dose. It shows where humulene goes, not what it does.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry"
+    ],
+    "outcome": "measured"
   }
 ]

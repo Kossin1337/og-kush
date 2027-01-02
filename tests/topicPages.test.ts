@@ -57,6 +57,7 @@ describe('participants', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
+      'woelk-2010-silexan-lorazepam',
       'glickman-2024-bowel-disease-outcomes',
       'morrison-2019-cbd-epilepsy-medicines',
       'cury-2025-low-dose-alzheimer',
@@ -111,6 +112,7 @@ describe('who looks treated', () => {
     /** Everyone took everything in turn, or nobody got placebo. Or the page draws one sheet. */
     const NONE = [
       'pinene-thc-2025-memory',
+      'woelk-2010-silexan-lorazepam',
       'suraev-2026-thc-cbd-sleep',
       'spindle-2024-limonene-thc',
       'gilman-2022-card-trial',
@@ -167,6 +169,9 @@ const LEFT_OUT: Record<string, string> = {
   'ikei-2016-pinene-hrv': 'measured the heart, not anxiety',
   'mccartney-2021-impairment': 'the entry gives driving skills, not memory',
   'lavigne-2021-cannabimimetic': 'the entry does not give pain on its own',
+  'kasper-2016-silexan-anxiety-depression': 'on the page about depression',
+  'kasper-2015-silexan-restlessness': 'one more trial of an oil that the page shows through a review',
+  'kasper-2010-silexan-anxiety-sleep': 'one more trial of an oil that the page shows through a review',
   // These have a page of their own.
   'bosnjak-kuharic-2021-cochrane-dementia': 'on the page about dementia',
   'cury-2025-low-dose-alzheimer': 'on the page about dementia',

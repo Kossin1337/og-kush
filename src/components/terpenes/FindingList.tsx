@@ -19,6 +19,9 @@ const HEADING: Record<Subject, string> = {
 }
 
 function FindingItem({ finding, id }: { finding: Finding; id: string }) {
+  const notes = new Set(finding.papers.map(({ interests }) => interests))
+  /** Several papers of one maker often carry the same note, which then stands once, under all of them. */
+  const shared = finding.papers.length > 1 && notes.size === 1 ? finding.papers[0]!.interests : undefined
   return (
     <li id={id} data-finding className={styles.item}>
       <p className={styles.kind}>
@@ -36,9 +39,14 @@ function FindingItem({ finding, id }: { finding: Finding; id: string }) {
               <span>
                 ({[paper.year, paper.verification === 'search-snippet' && VERIFICATION_LABEL[paper.verification]].filter(Boolean).join(', ')})
               </span>
-              {paper.interests && <p>{paper.interests}</p>}
+              {!shared && paper.interests && <p>{paper.interests}</p>}
             </li>
           ))}
+          {shared && (
+            <li>
+              <p>About all {finding.papers.length}: {shared}</p>
+            </li>
+          )}
         </ul>
       )}
     </li>

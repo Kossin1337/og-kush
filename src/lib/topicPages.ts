@@ -228,6 +228,11 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'walitt-2016-cochrane-fibromyalgia': { count: 72, of: 'people' },
   'cooper-2017-nabiximols-adhd': { count: 30, of: 'people' },
   'di-ciano-2024-older-drivers': { count: 31, of: 'people' },
+  'kasper-2014-silexan-paroxetine': { count: 539, of: 'people' },
+  'seifritz-2019-silexan-sleep': { count: 212, of: 'people' },
+  'kasper-2016-silexan-anxiety-depression': { count: 318, of: 'people' },
+  'peters-2023-cbd-cbg-soreness': { count: 40, of: 'people' },
+  'hatav-2025-pain-prediction': { count: 329, of: 'people' },
 }
 
 /**
@@ -259,6 +264,8 @@ export const UNTREATED: Record<string, { count: number; rest?: number } | null> 
   'beal-1995-dronabinol-aids': null,
   'strasser-2006-cancer-appetite': { count: 48 },
   'jadoon-2016-type-2-diabetes': null,
+  'kasper-2014-silexan-paroxetine': { count: 135 },
+  'peters-2023-cbd-cbg-soreness': null,
 }
 
 /** Drawn with users and non-users alike, because the entry does not say how many used cannabis. The page says so. */
@@ -326,6 +333,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, which is very little. People did not sleep longer. Nobody got CBD alone, so the terpenes cannot take the credit.',
       },
       { id: 'shen-2026-lavender-sleep-meta', text: 'People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. Only 4 of the 11 trials used a placebo, and lavender has a smell that people recognize.' },
+      { id: 'seifritz-2019-silexan-sleep', text: 'Anxious people slept better on lavender oil capsules, but almost only because they were less anxious.' },
     ],
     lab: [
       { id: 'do-vale-2002-myrcene', text: 'Myrcene and limonene lengthened sleep in mice that had been given a barbiturate. The doses were high.' },
@@ -409,6 +417,8 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. 40 women took part, and nobody got myrcene alone.' },
       { id: 'you-2024-shingles-pain', text: 'Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once, and people could notice the scent.' },
       { id: 'walitt-2016-cochrane-fibromyalgia', text: 'This is about fibromyalgia. Two small trials of nabilone, a THC-like medicine, do not show convincingly that it helps. The review found no study of cannabis itself.' },
+      { id: 'peters-2023-cbd-cbg-soreness', text: 'A powder with CBD, CBG, beta-caryophyllene and more made sore muscles bother trained people a little less. Measured recovery did not differ.' },
+      { id: 'hatav-2025-pain-prediction', text: 'Knowing what was in the cannabis helped a computer a little to guess who got relief. It was a weak forecast, not a test of a terpene.' },
     ],
     lab: [
       {
@@ -435,6 +445,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { id: 'gadotti-2021-camphene-bisabolol-pain', text: 'Camphene and bisabolol eased pain in mice for a short time. They were injected at the spine.' },
       { id: 'acha-2025-terpinolene-nerve-pain', text: 'Terpinolene eased nerve pain in mice caused by a cancer medicine. The abstract gives no doses.' },
+      { id: 'macedo-2016-terpinolene-diclofenac', text: 'Terpinolene and a painkiller, each in an amount too small to work alone, eased pain in rats together.' },
     ],
     gaps: [
       { text: 'Whether any terpene in cannabis eases pain when a person inhales it. In the one trial we hold of an inhaled terpene, people smelled it once, and nobody got cannabis.', cites: ['you-2024-shingles-pain'] },
@@ -561,6 +572,8 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'guo-2020-aromatherapy-surgery-meta', text: 'Before surgery, people had lower anxiety scores with lavender, citrus or other plant oils. Placebo, usual care and nothing at all were pooled as one comparison, so attention may explain part of it.' },
       { id: 'franco-2016-lavender-unscented', text: 'Before breast surgery, an oil without any scent eased negative feelings too. Lavender raised positive feelings only slightly more.' },
       { id: 'czakert-2024-citrus-pine', text: 'Orange, pine and other plant oils in the air of dental practices did not clearly make 486 patients less anxious than plain water did.' },
+      { id: 'kasper-2014-silexan-paroxetine', text: 'Lavender oil capsules eased an anxiety disorder more than placebo, and an antidepressant did so less clearly. Many people on placebo improved too.' },
+      { id: 'woelk-2010-silexan-lorazepam', text: 'After six weeks of lavender oil capsules or a sedative, anxiety had fallen about equally. Nobody got a placebo.' },
     ],
     lab: [
       { id: 'myrcene-1991-neurobehavioral', text: 'Myrcene by mouth changed no anxiety-related behaviour in rats and mice.' },
@@ -612,11 +625,14 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Teenagers who used cannabis had higher odds of depression (1.37) and suicidal thoughts (1.50) as young adults. Other causes cannot be ruled out.',
       },
       { id: 'kasper-2025-silexan-depression', text: 'No cannabis here: an oral lavender oil lowered depression scores 2.17 points more than placebo over 8 weeks, just above what its authors call meaningful. The maker of the oil paid. It is not evidence for linalool alone.' },
+      { id: 'kasper-2016-silexan-anxiety-depression', text: 'In people with a mix of anxiety and depression, depression scores fell by 9.2 points with lavender oil capsules and by 6.1 with placebo.' },
     ],
-    lab: [],
+    lab: [
+      { id: 'zhang-2024-nerolidol-depression', text: 'Stressed mice behaved less as if depressed after nerolidol.' },
+    ],
     gaps: [
       { text: 'Whether any cannabis medicine treats depression. No trial was found.', cites: ['wilson-2026-mental-health'] },
-      { text: 'Whether any single terpene changes mood in people with depression. The one trial we hold tested a whole lavender oil.', cites: ['kasper-2025-silexan-depression'] },
+      { text: 'Whether any single terpene changes mood in people with depression. Both trials we hold tested a whole lavender oil.', cites: ['kasper-2025-silexan-depression', 'kasper-2016-silexan-anxiety-depression'] },
     ],
     safety: [
       {
@@ -832,7 +848,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'CBD raised liver enzymes in some healthy adults within four weeks, at a lower dose per kilo than the epilepsy trials used.',
       },
     ],
-    lab: [{ id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' }],
+    lab: [
+      { id: 'myrcene-1991-neurobehavioral', text: 'Myrcene did not protect mice against seizures.' },
+      { id: 'nazarinia-2023-bisabolol-seizures', text: 'Rats that swallowed a large dose of bisabolol beforehand had milder seizures.' },
+      { id: 'hojjat-2026-nerolidol-seizures', text: 'Nerolidol, swallowed beforehand, made seizures come later in mice.' },
+    ],
     gaps: [
       { note: 'Whether cannabis flower changes how often people have seizures. Our library holds no trial of it, which does not mean that none exists.' },
       { note: 'Whether CBD helps with other kinds of epilepsy. The trials we hold tested Dravet syndrome, Lennox-Gastaut syndrome and tuberous sclerosis.' },
@@ -918,7 +938,10 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'ishrat-2026-dementia-risk', text: 'In large health data from the UK and the US, people who had used cannabis did not lose memory faster. That may not hold for heavy users.' },
       { id: 'ding-2026-memory-complaints-women', text: 'Older women who had smoked cannabis, mostly when young, more often said that their memory was getting worse. Nobody tested it.' },
     ],
-    lab: [],
+    lab: [
+      { id: 'laws-2024-terpenes-nerve-cells', text: 'Two pinenes protected nerve-like cells from a protein seen in Alzheimer’s disease. None of twelve terpenes protected them from another stress.' },
+      { id: 'arslan-2021-farnesene-alzheimer', text: 'Farnesene kept nerve-like cells alive that had been given the same protein.' },
+    ],
     gaps: [
       { note: 'Whether CBD alone helps people with dementia. Our library holds no trial of it.' },
       { text: 'How a THC medicine works over months. The newest trial of agitation lasted 3 weeks.', cites: ['rosenberg-2026-dronabinol-alzheimer'] },
@@ -1532,6 +1555,13 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'A review reports anti-inflammatory effects of bisabolol in cells and animals. The few trials in people used mixtures.',
       },
       { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles found no clinical study of humulene.' },
+      { id: 'macedo-2016-terpinolene-diclofenac', text: 'Terpinolene with a painkiller lowered swelling in the paws of rats.' },
+      { id: 'laraib-2025-ocimene-arthritis', text: 'Swallowed ocimene lowered swelling in rats with arthritis, at very large doses.' },
+      { id: 'wang-2024-nerolidol-asthma', text: 'Nerolidol lowered inflammation in the lungs of mice with asthma.' },
+      { id: 'rogerio-2009-humulene-airways', text: 'Humulene calmed allergic airways in mice. Beta-caryophyllene at the same dose did not.' },
+      { id: 'yeo-2021-humulene-stomach', text: 'Humulene protected the stomachs of rats from acid and alcohol.' },
+      { id: 'nam-2014-pinene-hay-fever', text: 'Alpha-pinene eased signs of hay fever in mice.' },
+      { id: 'greiss-2024-terpenes-lung-cells', text: 'Two mixes of cannabis terpenes did not calm immune cells from mouse lungs, with or without THC.' },
     ],
     gaps: [
       { text: 'Whether cannabis or CBD calms inflammation in people. The trial we hold in Crohn’s disease lasted eight weeks and saw no change in it.', cites: ['naftali-2021-crohns-oil'] },
@@ -1620,6 +1650,8 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'ntp-1990-limonene-tr347',
         text: 'Limonene caused kidney tumours in male rats, but no cancer in female rats or in mice. The cause is linked to a protein specific to male rats.',
       },
+      { id: 'yang-2023-guaiol-lung-tumours', text: 'Guaiol slowed tumours in laboratory animals and drew in immune cells.' },
+      { id: 'zhao-2018-pinene-prostate', text: 'Alpha-pinene slowed human prostate tumours planted in mice. Breathed in for two years, it caused cancer in other tests.' },
     ],
     gaps: [
       {

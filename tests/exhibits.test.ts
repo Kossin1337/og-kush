@@ -172,6 +172,10 @@ describe('every number in a drawing stands in the entry it comes from', () => {
 const NOT_TOGETHER: Record<string, string> = {
   'jadoon-2016-type-2-diabetes': 'people with diabetes, and no word on their medicines',
   'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, one after the other',
+  'kim-2014-camphene-liver': 'mice, and signals of insulin in the body',
+  'heger-mahn-2014-silexan-pill': 'lavender oil with the pill, no cannabis',
+  'matthys-2000-terpenes-bronchitis': 'terpenes against an antibiotic, no cannabis',
+  'meister-1999-terpenes-chronic-bronchitis': 'how many needed antibiotics, no cannabis',
   'lutge-2013-cochrane-hiv': 'people with HIV, and no word on their medicines',
 }
 

@@ -92,6 +92,21 @@ export const TOPIC: Record<string, string> = {
   'sai-chandar-2021-eucalyptus-seizures': 'Seizures after swallowing the oil',
   'woo-2024-terpene-vape-aging': 'Vapour that has met ozone',
   'baleka-mutombo-2019-terpene-spray-cervix': 'Changes on the cervix, in a mixture',
+  'kasper-2014-silexan-paroxetine,kasper-2016-silexan-anxiety-depression,kasper-2015-silexan-restlessness,kasper-2010-silexan-anxiety-sleep': 'Anxiety, with lavender oil, four trials',
+  'woelk-2010-silexan-lorazepam': 'Anxiety, lavender oil against a sedative',
+  'seifritz-2019-silexan-sleep': 'Sleep in anxious people, with lavender oil',
+  'heger-mahn-2014-silexan-pill,doroshyenko-2013-silexan-enzymes': 'Other medicines, with lavender oil',
+  'heuberger-2004-linalool-skin': 'Blood pressure, through the skin',
+  'yamada-2023-bcp-smokers': 'Stiff arteries in smokers',
+  'peters-2023-cbd-cbg-soreness': 'Sore muscles, in a mixture',
+  'rizzello-2018-geraniol-ibs': 'Irritable bowel, without comparison',
+  'matthys-2000-terpenes-bronchitis,meister-1999-terpenes-chronic-bronchitis': 'Bronchitis, in a mixture, two trials',
+  'michalsen-2024-cineole-cold': 'Colds, without comparison',
+  'hatav-2025-pain-prediction': 'Guessing who gets relief from pain',
+  'amora-silva-2019-bisabolol-mouthwash': 'Mouthwash after surgery',
+  'solovastru-2015-bisabolol-ulcers': 'Leg wounds, in a mixture',
+  'andersen-2006-bisabolol-skin': 'Irritated skin, in a cream',
+  'gulluni-2018-hemp-oil-brain': 'Mood and pulse, from hemp oil',
 }
 
 export interface StudyPaper {

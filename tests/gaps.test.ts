@@ -12,6 +12,10 @@ const first = (query: string) => searchSite(entries, query)[0]?.href
 /** The word stands in the entry, but the paper is not about it. */
 const NOT_ABOUT: Record<string, string> = {
   'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, never together',
+  'heger-mahn-2014-silexan-pill': 'lavender oil with the pill, no cannabis',
+  'kim-2014-camphene-liver': 'mice, and signals of insulin in the body',
+  'matthys-2000-terpenes-bronchitis': 'terpenes against an antibiotic, no cannabis',
+  'meister-1999-terpenes-chronic-bronchitis': 'how many needed antibiotics, no cannabis',
   'ho-2026-bcp-breath-hold': 'divers who hold their breath on purpose',
 }
 

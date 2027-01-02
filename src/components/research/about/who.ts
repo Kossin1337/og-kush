@@ -188,4 +188,10 @@ export const WHO: Record<string, string> = {
   'walitt-2016-cochrane-fibromyalgia': 'With fibromyalgia, in 2 trials',
   'cooper-2017-nabiximols-adhd': 'Adults with ADHD',
   'di-ciano-2024-older-drivers': 'Older people who use cannabis regularly',
+  'kasper-2014-silexan-paroxetine': 'Adults with an anxiety disorder',
+  'woelk-2010-silexan-lorazepam': 'Adults with an anxiety disorder',
+  'seifritz-2019-silexan-sleep': 'With anxiety and poor sleep',
+  'kasper-2016-silexan-anxiety-depression': 'With anxiety and depression together',
+  'peters-2023-cbd-cbg-soreness': 'Trained people after hard exercise',
+  'hatav-2025-pain-prediction': 'With lasting pain, on prescribed cannabis',
 }

@@ -28,7 +28,7 @@ export interface Trial {
 }
 
 /** Trials whose abstract does not say how many people took part, so they cannot be drawn. */
-export const NO_COUNT = ['cury-2025-low-dose-alzheimer']
+export const NO_COUNT = ['cury-2025-low-dose-alzheimer', 'woelk-2010-silexan-lorazepam']
 
 const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
 
@@ -125,6 +125,19 @@ export const PEOPLE: Record<
   'rosenberg-2026-dronabinol-alzheimer': { topic: 'THC for agitation in Alzheimer’s disease', people: [75] },
   'beaulieu-2006-nabilone-after-surgery': { topic: 'Nabilone after an operation', people: [41] },
   'cooper-2017-nabiximols-adhd': { topic: 'THC and CBD spray in ADHD', people: [30] },
+  'kasper-2014-silexan-paroxetine': { topic: 'Lavender oil in an anxiety disorder', people: [539] },
+  'kasper-2016-silexan-anxiety-depression': { topic: 'Lavender oil in anxiety with depression', people: [318] },
+  'kasper-2015-silexan-restlessness': { topic: 'Lavender oil in restlessness', people: [170] },
+  'kasper-2010-silexan-anxiety-sleep': { topic: 'Lavender oil in anxiety with poor sleep', people: [221] },
+  'seifritz-2019-silexan-sleep': { topic: 'Lavender oil, anxiety and sleep', people: [212] },
+  'heger-mahn-2014-silexan-pill': { topic: 'Lavender oil and the contraceptive pill', people: [24] },
+  'doroshyenko-2013-silexan-enzymes': { topic: 'Lavender oil and other medicines', people: [16] },
+  'yamada-2023-bcp-smokers': { topic: 'Beta-caryophyllene and stiff arteries', people: [19] },
+  'peters-2023-cbd-cbg-soreness': { topic: 'A CBD powder after hard exercise', people: [40] },
+  'matthys-2000-terpenes-bronchitis': { topic: 'Three terpenes in acute bronchitis', people: [676] },
+  'meister-1999-terpenes-chronic-bronchitis': { topic: 'Terpenes in chronic bronchitis', people: [246] },
+  'amora-silva-2019-bisabolol-mouthwash': { topic: 'Bisabolol mouthwash after surgery', people: [30] },
+  'solovastru-2015-bisabolol-ulcers': { topic: 'Bisabolol spray on leg wounds', people: [29] },
 }
 
 /** The order of the overview: what a reader could miss comes before what worked. */

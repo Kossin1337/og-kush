@@ -401,3 +401,19 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Gundersen 2015 and Nassan 2019 (sperm) | They point in opposite directions. The page shows both, side by side |
 | Payne 2019 (male fertility) | Covers men and animals together, so it stands with the laboratory work and not with the people |
 | Statements that we hold nothing on alcohol, glaucoma, dementia, fertility, fibromyalgia and anaesthetics | No longer true, and removed |
+
+## Thirteenth round: 44 papers on terpenes
+
+**In short:** the library grew from 294 to 338 papers, all about terpenes except one on cannabis tea. Most fill terpenes that had few: bisabolol, nerolidol, guaiol, terpinolene, ocimene, farnesene, camphene and humulene. 2 January 2027.
+
+**How they were checked:** like the round before. All were read as abstracts. For Rizzello 2018 (geraniol) the number of people comes from the open full text.
+
+| What | Decision |
+|---|---|
+| Lavender oil (Silexan) | Eight more trials. Their abstracts do not say who paid, and each entry says so, because the maker ran all five trials in the largest review. The pages on anxiety, sleep and depression show four of them, the others stand in the library |
+| Woelk 2010 (lavender oil against lorazepam) | Filed as mixed: both groups improved equally, and nobody got a placebo |
+| Amora-Silva 2019 and Andersen 2006 (bisabolol) | Null results. The authors of the first call the mouthwash effective, but it did not beat the usual antiseptic, and nobody rinsed without an active ingredient |
+| Hatav 2025 (which compounds go with relief) | Mixed: a forecast of 0.63, where 0.5 is a coin toss. Not worded as an effect of bisabolol or eucalyptol |
+| Michalsen 2024 and Rizzello 2018 | Trials without a control group, and labelled so |
+| Greiss 2024 and Raz 2026 | Their abstracts do not name the terpenes, so they are not filed under any |
+| Papers on terpenes alone that fit no question | Filed under a new one: "What else do terpenes do on their own?" |

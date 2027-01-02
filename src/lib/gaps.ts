@@ -99,7 +99,7 @@ export const GAPS: Gap[] = [
   { asks: /\b(legal\w*|illegal|laws?|police|arrest\w*|fly with|jail|prison|decriminali[sz]ed)\b/, text: LAW, instead: LAWS },
   { asks: /\b(how to grow|growing (weed|cannabis)|grow (weed|cannabis|my|your)|germinat\w*|hydroponic\w*|fertili[sz]er)\b/, text: 'We have no page on growing.', instead: { title: 'Where strains come from', href: '/history' } },
   { asks: /\b(strongest|most potent|(most|highest|high|higher|strong|stronger|max\w*) (\w+ ){0,2}thc|thc (\w+ )?(strongest|highest)|thc (rich|heavy))\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
-  { asks: /\b(covid\w*|corona(virus)?|flu|common cold)\b/, text: nothingOn('infections such as covid'), none: true },
+  { asks: /\b(covid\w*|corona(virus)?|flu)\b/, text: nothingOn('infections such as covid'), none: true },
   {
     asks: /\bkidney stones?\b/,
     text: 'We hold no study on cannabis and kidney stones. Two trials we hold tested a medicine of six terpenes after shock waves, and they disagree.',
