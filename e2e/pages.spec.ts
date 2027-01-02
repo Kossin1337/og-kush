@@ -108,9 +108,15 @@ test('every link in the sitemap works', async ({ request, page }) => {
     if (response.status() !== 200) broken.push(`${response.status()} ${path}`)
     return response.text()
   }
-  const html = await Promise.all(paths.map(check))
+  // A few at a time. Hundreds at once make the server drop connections, which says nothing about a page.
+  const checkAll = async (list: string[]) => {
+    const texts: string[] = []
+    for (let at = 0; at < list.length; at += 40) texts.push(...(await Promise.all(list.slice(at, at + 40).map(check))))
+    return texts
+  }
+  const html = await checkAll(paths)
   const internal = new Set(html.join('').match(/href="(\/[^"#?]*)/g)?.map((href) => href.slice(6)) ?? [])
-  await Promise.all([...internal].filter((path) => !path.startsWith('/_next')).map(check))
+  await checkAll([...internal].filter((path) => !path.startsWith('/_next')))
   expect(broken).toEqual([])
   expect(page.url()).toBe('about:blank')
 })

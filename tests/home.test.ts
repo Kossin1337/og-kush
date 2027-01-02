@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { noseData } from '@/components/home/noseData'
 import { planetData } from '@/components/home/planetData'
-import { humanTrials, isTiny, PEOPLE } from '@/components/home/trials'
+import { GROUPS, humanTrials, isTiny, PEOPLE } from '@/components/home/trials'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 
 const WORDS: Record<number, string> = { 80: 'Eighty' }
@@ -23,6 +23,11 @@ describe('people in the trials on the home page', () => {
     if (took) expect([1, people.length]).toContain(took.length)
   })
 
+  it('has a band for the result of every trial, in the order the canvas fills them', () => {
+    const order = humanTrials(papers).map(({ result }) => GROUPS.indexOf(result as (typeof GROUPS)[number]))
+    expect(order.filter((band) => band < 0)).toEqual([])
+    expect(order).toEqual([...order].sort())
+  })
   it('says under a trial only what its entry says people took', () => {
     const entry = (id: string) => papers.find((paper) => paper.id === id)!
     expect(entry('thiele-2018-lennox-gastaut').limitations).toMatch(/Side effects came up in 86% with CBD and 69% with placebo.*12 of 86.*1 of 85/)

@@ -283,6 +283,8 @@
     display: block;
     font-size: clamp(3rem, 9vw, 8.5rem);
     line-height: 0.9;
+    // Room for the comma.
+    margin-bottom: 0.14em;
   }
 
   li:last-child b {

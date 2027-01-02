@@ -370,3 +370,18 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Asbridge 2012, Rogeberg 2016, Gertsch 2008, Hillig 2004, Henley 2007, Meier 2012 | Later corrections and disputes only among the limits | In the headline |
 | Studies that do not say how many took part | One toy person | A stack of papers |
 | Henley 2007 with Hawkins 2020 | "3 boys" on one page, "11 people" on another | "3 boys, 11 reported children in all" on both |
+
+## Eleventh round: 87 more papers and eight more questions
+
+**In short:** the library grew from 162 to 249 papers, and the questions it answers from 16 to 24. New: headache, multiple sclerosis and muscle spasms, bowel disease, appetite, autism, post-traumatic stress, the lungs, and small children at home. 2 January 2027.
+
+**How they were checked:** agents searched PubMed and wrote the entries, each with the sentences it rests on. A separate script then fetched every record again and compared title, year, DOI, first author, retractions, corrections, those sentences and every number. Whatever it flagged was read by hand. The new strain profiles were compared cell by cell with the tables in the open articles by a second parser.
+
+**What to know:** most new papers were read as abstracts only, and each page says so. Three have a published correction that we could not open (Pamplona 2018, Parrella 2026, Lintzeris 2019), which their entries say.
+
+| What | Before | Now |
+|---|---|---|
+| Aran 2021 (autism) and Strasser 2006 (appetite) | Entered twice by two agents | One entry each |
+| Abrams 2007, vapour against smoke | Filed as a measurement, so the home page had no band for it and drew later trials in the wrong band | Mixed: the same THC in blood, less carbon monoxide. A test now checks that every trial has a band |
+| Statements that we hold nothing on Parkinson’s disease, Tourette syndrome, diabetes and bowel disease | True | No longer true, and removed |
+| Jack Herer, White Widow, Master Kush, Skywalker OG | One measurement | Two or three, by different labs, shown under each other. They differ |

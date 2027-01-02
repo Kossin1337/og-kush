@@ -1,22 +1,25 @@
 # Strain chemistry: what has been measured
 
-**Status (31 December 2026):** 40 of 55 profiles were checked cell by cell against the table in the open article (`full-text`). The other 15 still come from search excerpts (`search-snippet`): NCBI does not offer the text of Zager 2019 and Booth 2020 for download, and the Oswald 2023 values are in a supplement we could not open.
+**Status (2 January 2027):** 66 of 81 profiles were checked cell by cell against the table in the open article (`full-text`). The other 15 still come from search excerpts (`search-snippet`): NCBI does not offer the text of Zager 2019 and Booth 2020 for download, and the Oswald 2023 values are in a supplement we could not open.
 
-`data/strains.json` has 112 strains: 55 with numeric profiles and 57 with only a ranking of the main terpenes.
+`data/strains.json` has 133 strains: 81 with numeric profiles and 52 with only a ranking of the main terpenes.
 
 ## Studies that measured terpenes by strain name
 
 | Study | Material | Method, unit | Used for |
 |---|---|---|---|
-| [Fischedick 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/) | 233 samples, 30 cultivars, one California dispensary, one year | GC-FID, mg/g, mean ± SD of separate samples, LOQ 0.4 mg/g; weighed as bought, with 6–14% moisture | 24 profiles; group only for Headband |
+| [Fischedick 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5436332/) | 233 samples, 30 cultivars, one California dispensary, one year | GC-FID, mg/g, mean ± SD of separate samples, LOQ 0.4 mg/g; weighed as bought, with 6–14% moisture | 30 profiles |
 | [Zager 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6670104/) | Flower buds of nine strains | % of dry weight, mean ± spread; not seen: method, n, and whether the spread is SD | 8 profiles |
 | [Booth 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7479917/) | Flowers of six strains, three clones each (the survey of 32 seed sources measured leaves) | GC-MS, µg/g dry weight, SD of nine samples; mirror-image forms listed separately, added up here | 6 profiles |
 | [JAFC 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212042/) | Six commercial cultivars | GC-MS, mg/g; one sample per cultivar, tested three times; the table lists only the most abundant terpenes | 6 incomplete profiles |
-| [Janta 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/) | 19 dried flowers obtained in Thailand, one per name | HS-SPME-GC-MS, % of peak area; each flower tested five times, so ± is the SD of repeat tests | 7 profiles |
+| [Janta 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11622677/) | 19 dried flowers obtained in Thailand, one per name | HS-SPME-GC-MS, % of peak area; each flower tested five times, so ± is the SD of repeat tests | 13 profiles, and 3 further measurements |
 | [Lee 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10745826/) | Seven dried flower samples, one per strain | HS-GC/MS, µg/g; 26 terpenes detected, six given as amounts. The paper does not explain its ± or say whether weights are dry | 3 profiles |
 | [Oswald 2023](https://pubs.acs.org/doi/10.1021/acsomega.3c04496) | Rosin extracts of "exotic" cultivars | Supplement Table S12, µg/mg of extract | Pure Guava |
 | [Pereira Francisco 2024](https://hal.inrae.fr/hal-04725104v1) | Five Bedrocan medical varieties | GC-MS + GC-FID, µg/100 mg; one to three values each | 5 rankings |
-| [Kaur 2023](https://www.mdpi.com/2297-8739/10/9/500) | Six strains | GC×GC-TOFMS, relative % | Pink Kush ranking |
+| [Kaur 2023](https://www.mdpi.com/2297-8739/10/9/500) | Six strains | GC×GC-TOFMS, relative % | A note on Pink Kush |
+| [Baron 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5968020/) | 15 strains sold by the Canadian producer Tilray, which measured them itself | %, no method, number of samples or moisture given; eight terpenes only | 11 profiles, and 4 further measurements |
+| [Pavlovic 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6822994/) | Hemp: Finola and Futura 75, five samples each, Italian Alps | HS-SPME-GC-MS, µg/g against one added compound, so a rough amount | 2 profiles |
+| [Pellati 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6222702/) | Hemp: six varieties, one sample each | HS-SPME-GC-MS, % of peak area | Carmagnola |
 | [Satyal 2014](https://scholarworks.umass.edu/jmap/vol3/iss1/3/), [Kabdy 2024](https://iris.uniroma1.it/retrieve/46e25df1-4879-4797-bcf0-fa5a4691ff46/Kabdy_Chemical_2024.pdf) | Wild Nepalese plants; Moroccan Beldiya | % of distilled essential oil | Rankings for Nepalese and Moroccan Beldiya |
 | [Lewis, Russo & Smith 2018](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0043-122240) | Selected chemovars | HS-GC-MS, % | Note on Harlequin (one value) |
 
@@ -35,7 +38,16 @@ mg/g, % of dry weight, % of peak area and amounts in an extract answer different
 
 **When a study counts as a profile:** we need at least four terpene values. With fewer, shares would look far more complete than they are, so the strain is stored as a ranking and the values go in its notes.
 
+## Found and left out (January 2027)
+
+- **Mint Chocolate Chip** (Myers 2021): all terpenes together come to about 0.03% of the weight, some sixty times less than in other flower. It could be an error of scale.
+- **Chung Sam** (Lee 2023): six amounts only, and we cannot tell which variety is meant.
+- **Banana Glue and Geta Fix** (Janta 2024): the first is printed as "Banana Gule", and we could not tie either name to a known strain.
+- **THC of Black Tuna** (Baron 2018): the table prints 21.8% THCA next to 0.2% THC, which looks like a printing error.
+
 ## Optional fields
+
+- `otherProfiles`: the same name measured by another lab, each with its own paper and a `note`. Four strains have them. The page shows them under each other and never averages them.
 
 - `terpeneProfile.spread`: standard deviations as `{ terpeneId: sd }`, in the unit of the profile. Seven profiles have none, and five have gaps: mirror-image forms we added up, or a spread we could not see.
 - `terpeneProfile.sources`: the study as a source entry. `sourceIds` stays empty until the paper is in `papers.json`.
