@@ -17,10 +17,12 @@ describe('the standard text about a kind of study', () => {
     expect(papers.filter(({ evidenceLevel }) => evidenceLevel === 'uncontrolled').map(({ id }) => id).sort()).toEqual([
       'anderson-2021-cbd-citalopram',
       'baker-2018-breast-milk',
+      'di-ciano-2024-older-drivers',
       'engels-2007-cancer-drugs',
       'falk-1990-pinene-uptake',
       'falk-filipsson-1993-limonene-inhalation',
       'filipsson-1996-turpentine-inhalation',
+      'flach-2002-thc-glaucoma-program',
       'geffrey-2015-clobazam-children',
       'miller-2013-limonene-breast',
       'morrison-2019-cbd-epilepsy-medicines',

@@ -59,6 +59,8 @@ describe('participants', () => {
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
       'glickman-2024-bowel-disease-outcomes',
       'morrison-2019-cbd-epilepsy-medicines',
+      'cury-2025-low-dose-alzheimer',
+      'dubois-2015-alcohol-cannabis-crash',
       'leung-2020-cud',
       'braun-2024-asco-guideline',
       'vaughn-2021-antidepressants-thc',
@@ -165,6 +167,18 @@ const LEFT_OUT: Record<string, string> = {
   'ikei-2016-pinene-hrv': 'measured the heart, not anxiety',
   'mccartney-2021-impairment': 'the entry gives driving skills, not memory',
   'lavigne-2021-cannabimimetic': 'the entry does not give pain on its own',
+  // These have a page of their own.
+  'bosnjak-kuharic-2021-cochrane-dementia': 'on the page about dementia',
+  'cury-2025-low-dose-alzheimer': 'on the page about dementia',
+  'ishrat-2026-dementia-risk': 'on the page about dementia',
+  'myran-2025-cannabis-hospital-dementia': 'on the page about dementia',
+  'ding-2026-memory-complaints-women': 'on the page about dementia',
+  'dubois-2015-alcohol-cannabis-crash': 'on the page about alcohol',
+  'hartman-2015-cannabis-alcohol-weaving': 'on the page about alcohol',
+  'goel-2020-surgery-heart-attack': 'on the page about operations',
+  'king-2026-pain-after-surgery': 'on the page about operations',
+  'yee-2026-cancer-surgery': 'on the page about operations',
+  'beaulieu-2006-nabilone-after-surgery': 'on the page about operations',
   'andre-2024-entourage-review': 'about the entourage effect, the entry gives no result on pain',
 }
 

@@ -64,7 +64,7 @@ const tickShort = (tick: number) => (tick === 1 ? 'Same' : tick < 1 ? (tick === 
 /** Ranges of several studies under each other. The scale runs from the first tick to the last. */
 export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: number[] }) {
   const scale: Scale = [ticks[0]!, ticks.at(-1)!]
-  /** Past this the figure stands left of its bar, because there is no room on the right. One below the line stands behind the line. */
+  /** Past this the figure stands left of its bar, because a phone has no room on the right. One below the line stands behind the line. */
   const late = scale[1] / 2
   return (
     <>
@@ -76,14 +76,14 @@ export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: numb
           </span>
         ))}
       </div>
-      {groups.map(({ name, rows }) => (
+      {groups.map(({ name, lessIsWorse, rows }) => (
         <section key={name}>
           <h3>{name}</h3>
           <ul>
             {rows.map(({ paperId, range, who }, index) => {
               const { value, low, high } = getPaper(paperId).ranges![range]!
               return (
-                <li key={`${paperId}-${range}`} data-clear={low > 1 ? 'more' : high < 1 ? 'less' : undefined}>
+                <li key={`${paperId}-${range}`} data-clear={low > 1 ? (lessIsWorse ? 'less' : 'more') : high < 1 ? (lessIsWorse ? 'more' : 'less') : undefined}>
                   <div className={styles.who}>
                     <p>{who}</p>
                     {rows[index - 1]?.paperId !== paperId && <Cite ids={[paperId]} />}
@@ -91,7 +91,10 @@ export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: numb
                   <div className={styles.track} style={vars({ '--one': along(1, scale) })}>
                     <i style={vars({ '--x': along(low, scale), '--w': along(high, scale) - along(low, scale) })} />
                     <i data-dot="" style={vars({ '--x': along(value, scale) })} />
-                    <span data-before={high > late || undefined} style={vars({ '--x': along(high > late ? low : high < 1 ? 1 : high, scale) })}>
+                    <span
+                      data-before={high > scale[1] * 0.6 ? 'always' : high > late ? 'narrow' : undefined}
+                      style={vars({ '--x': along(high > late ? low : high < 1 ? 1 : high, scale), '--end': along(high, scale) })}
+                    >
                       <b>{shown(value)}</b>{' '}
                       <small>
                         ({shown(low)} to {shown(high)})

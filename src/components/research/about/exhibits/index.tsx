@@ -22,6 +22,7 @@ import {
   SHARES,
   STOPPING,
 } from './data'
+import { Diagnosed, Eyes, Fertility, Surgery, Swerves } from './everyday'
 import { along, Field, From, Head, Key, RangeRows, type Scale, shown, vars } from './parts'
 import { Attacks, Children, Crohn, Spasms, Vaping } from './stories'
 import styles from './Exhibits.module.scss'
@@ -541,6 +542,11 @@ function Medicines() {
 /** Topics whose data is best seen in a drawing of its own. `beside` stands next to the opening, `below` crosses the page under it. */
 export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside' | 'below' }> = {
   driving: { Drawing: Road, place: 'beside' },
+  alcohol: { Drawing: Swerves, place: 'below' },
+  glaucoma: { Drawing: Eyes, place: 'below' },
+  dementia: { Drawing: Diagnosed, place: 'below' },
+  fertility: { Drawing: Fertility, place: 'below' },
+  surgery: { Drawing: Surgery, place: 'below' },
   sleep: { Drawing: Night, place: 'below' },
   heart: { Drawing: Ranges, place: 'below' },
   headache: { Drawing: Attacks, place: 'below' },

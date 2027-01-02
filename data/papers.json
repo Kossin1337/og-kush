@@ -6619,5 +6619,1205 @@
     ],
     "plain": "In flowers of six hemp varieties, myrcene and caryophyllene were the main terpenes.",
     "outcome": "measured"
+  },
+  {
+    "id": "zamarripa-2026-edibles-alcohol",
+    "title": "Impact of Cannabis Edibles Combined With Alcohol on Driving, Field Sobriety Performance, and Subjective Effects: A Within-Participant Crossover Trial",
+    "authors": "Zamarripa CA, Lin S, Klausner M, Rastogi K, Roche DJO, Novak M, Antoine D, Wolinsky D, Marcotte TD, Weerts EM, Vandrey R, Spindle TR",
+    "year": 2026,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2026.9842",
+    "pmid": "42065887",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42065887/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 25 healthy adults ate a brownie with 0, 10 or 25 mg of THC and then drank alcohol or placebo, in seven sessions in random order. In a driving simulator, 25 mg of THC with alcohol at 0.05% in the breath gave the worst score (2.5), worse than alcohol alone at 0.08%, the legal limit in most US states (1.6). Alcohol at 0.05% alone gave 1.3, 25 mg of THC alone 1.5, and placebo 0.2. Driving was worst 3.5 hours after the brownie and back to normal by 7.5 hours.",
+    "plain": "A cannabis edible with a little alcohol made simulated driving worse than alcohol alone at the US legal limit.",
+    "limitations": "A simulator, not a road. 25 people finished, fewer than the 32 planned. They used cannabis about once a week and had all combined it with alcohol before, so heavy users and newcomers may differ. Only one kind of edible was tested, and alcohol always came an hour after it.",
+    "interests": "Paid for by the US National Institute on Drug Abuse. Some authors have been paid by cannabis companies for other work.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "simmons-2022-cannabis-alcohol-driving",
+    "title": "The effects of cannabis and alcohol on driving performance and driver behaviour: a systematic review and meta-analysis",
+    "authors": "Simmons SM, Caird JK, Sterzer F, Asbridge M",
+    "year": 2022,
+    "journal": "Addiction",
+    "doi": "10.1111/add.15770",
+    "pmid": "35083810",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35083810/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 57 driving experiments with 1,725 participants. Cannabis alone made people weave more and drive a little slower. Cannabis with alcohol made them weave more than either one alone. The effects of cannabis were similar to those of low amounts of alcohol.",
+    "plain": "In 57 driving experiments, cannabis and alcohol together made people weave more than either one alone.",
+    "limitations": "Experiments in simulators, on closed courses and on the road, not crashes. For some measures there were few data, and the studies differed.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "driving",
+        "result": "safety",
+        "about": "weaving with and without alcohol",
+        "participants": 1725
+      },
+      {
+        "topic": "alcohol",
+        "result": "safety",
+        "about": "driving after cannabis and alcohol",
+        "participants": 1725
+      }
+    ]
+  },
+  {
+    "id": "dubois-2015-alcohol-cannabis-crash",
+    "title": "The combined effects of alcohol and cannabis on driving: Impact on crash risk",
+    "authors": "Dubois S, Mullen N, Weaver B, Bédard M",
+    "year": 2015,
+    "journal": "Forensic Science International",
+    "doi": "10.1016/j.forsciint.2014.12.018",
+    "pmid": "25612879",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25612879/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study used records of US drivers in fatal crashes from 1991 to 2008 who had been tested for alcohol and drugs. Drivers who tested positive for both alcohol and THC had higher odds of an unsafe driving action, such as weaving, than drivers with only one of them. With THC alone the odds were 16% higher than with neither. The share with both rose from below 2% to above 10%.",
+    "plain": "Among drivers in fatal crashes, those with both alcohol and THC were more likely to have made an error than those with only one.",
+    "limitations": "It covers only drivers who were in a fatal crash and were tested. THC in the blood does not show when cannabis was used. The abstract does not give the number of drivers.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "hartman-2015-thc-blood-alcohol",
+    "title": "Controlled Cannabis Vaporizer Administration: Blood and Plasma Cannabinoids with and without Alcohol",
+    "authors": "Hartman RL, Brown TL, Milavetz G, Spurgin A, Gorelick DA, Gaffney G, Huestis MA",
+    "year": 2015,
+    "journal": "Clinical Chemistry",
+    "doi": "10.1373/clinchem.2015.238287",
+    "pmid": "26019183",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26019183/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 32 adults who use cannabis now and then inhaled cannabis vapour after a drink with a little alcohol or none, and 19 completed every session. After the stronger cannabis, the highest level of THC in the blood was 67.5 μg/L with alcohol and 42.2 μg/L without. After the weaker one it was 35.3 and 32.7. The authors say that this may explain why people do worse on both.",
+    "plain": "With a little alcohol, more THC reached the blood after inhaling the same cannabis.",
+    "limitations": "It measured blood, not how people felt or drove. The figures are medians and varied a lot between people. Only inhaled cannabis was tested. With an edible, a later trial found no such rise.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "checkNote": "The abstract does not say how the order of the sessions was chosen. The sister paper from the same study, which is free to read, says that it was random and that the study was blinded."
+  },
+  {
+    "id": "hartman-2015-cannabis-alcohol-weaving",
+    "title": "Cannabis effects on driving lateral control with and without alcohol",
+    "authors": "Hartman RL, Brown TL, Milavetz G, Spurgin A, Pierce RS, Gorelick DA, Gaffney G, Huestis MA",
+    "year": 2015,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2015.06.015",
+    "pmid": "26144593",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26144593/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 18 adults who use cannabis now and then drove the National Advanced Driving Simulator in Iowa after cannabis vapour, a little alcohol, both or neither. Both made them weave more, and the two added up. With 5 μg/L of THC in the blood and alcohol at 0.05% in the breath, they weaved about as much as with alcohol alone at 0.08%.",
+    "plain": "In a driving simulator, cannabis and alcohol each made people weave more, and the two effects added up.",
+    "limitations": "18 people, 13 of them men, aged 21 to 37. The amounts in the blood were worked out for the time of the drive. Blood taken hours later says less.",
+    "interests": "Paid for by US government agencies. Two companies supplied devices.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "metrik-2026-cannabis-drinking",
+    "title": "Acute Effects of Cannabis on Alcohol Craving and Consumption: A Randomized Controlled Crossover Trial",
+    "authors": "Metrik J, Aston ER, Gunn RL, Swift R, MacKillop J, Kahler CW",
+    "year": 2026,
+    "journal": "The American Journal of Psychiatry",
+    "doi": "10.1176/appi.ajp.20250115",
+    "pmid": "41254853",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41254853/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "157 adults who drink heavily and use cannabis at least twice a week smoked cannabis or placebo in a laboratory and could then choose to drink. After cannabis with 3.1% and 7.2% THC they drank 19% and 27% less than after placebo. The main measure of craving for alcohol did not change.",
+    "plain": "Heavy drinkers drank less in the laboratory right after smoking cannabis, but their craving hardly changed.",
+    "limitations": "Single sessions in a laboratory, after a night without cannabis. Everyone used cannabis regularly. 138 people completed two or more sessions. It does not show that cannabis helps anyone to drink less over time.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "subbaraman-2018-alcohol-treatment",
+    "title": "Cannabis use during alcohol treatment is associated with alcohol-related problems one-year post-treatment",
+    "authors": "Subbaraman MS, Metrik J, Patterson D, Stout RL",
+    "year": 2018,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2018.08.020",
+    "pmid": "30336390",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30336390/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In a large US trial of treatments for alcohol use disorder, 206 people used cannabis during treatment and 999 did not. One year later, those who used it 12 times a month or more reported 1.44 times as many physical problems from alcohol as those who did not use it. Other problems from alcohol did not differ.",
+    "plain": "People who often used cannabis while in treatment for alcohol had more physical problems from alcohol a year later.",
+    "limitations": "Nobody was assigned to use cannabis, so people who used it may have differed from the start. Only one kind of problem differed, and only one year after treatment.",
+    "interests": "The authors declare no conflict of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "dunn-2019-cutting-down-both",
+    "title": "Decreased drinking in adults with co-occurring cannabis and alcohol use disorders in a treatment trial for marijuana dependence: Evidence of a secondary benefit?",
+    "authors": "Dunn HK, Litt MD",
+    "year": 2019,
+    "journal": "Addictive Behaviors",
+    "doi": "10.1016/j.addbeh.2019.106051",
+    "pmid": "31487577",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31487577/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "Among 198 people in a trial of treatment for cannabis dependence, alcohol use did not rise when they cut down on cannabis. In the 27 who also had alcohol use disorder, it went down at the same time.",
+    "plain": "People who cut down on cannabis did not start to drink more instead.",
+    "limitations": "Only 27 people also had alcohol use disorder. Everyone was in treatment and wanted to change, so it says little about people who stop on their own.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "dhivagaran-2026-eye-pressure-review",
+    "title": "Intraocular pressure-lowering effects of tetrahydrocannabinol drugs: a systematic review and meta-analysis",
+    "authors": "Dhivagaran T, Butt F, Mathew D",
+    "year": 2026,
+    "journal": "Canadian Journal of Ophthalmology",
+    "doi": "10.1016/j.jcjo.2026.04.003",
+    "pmid": "42069343",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42069343/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review pooled 5 studies with 99 patients, 69 of them given THC. Pressure in the eye fell by 14.66% at its lowest point after THC (range 3.38 to 25.93). On its own, that was clear only for THC given into a vein. In the 4 studies that also had a comparison group, the fall was not clearly larger than in that group.",
+    "plain": "THC lowered the pressure in the eye for a while, but not clearly more than in the comparison groups.",
+    "limitations": "Very few studies and patients. It looked at the lowest point after a dose, not at how long the fall lasted or whether sight was kept.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "glaucoma",
+        "result": "mixed",
+        "about": "pressure in the eye",
+        "participants": 99
+      }
+    ]
+  },
+  {
+    "id": "tomida-2006-eye-pressure",
+    "title": "Effect of sublingual application of cannabinoids on intraocular pressure: a pilot study",
+    "authors": "Tomida I, Azuara-Blanco A, House H, Flint M, Pertwee RG, Robson PJ",
+    "year": 2006,
+    "journal": "Journal of Glaucoma",
+    "doi": "10.1097/01.ijg.0000212260.04488.60",
+    "pmid": "16988594",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16988594/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "6 people with high pressure in the eye or early glaucoma got a single dose of 5 mg THC, 20 mg CBD, 40 mg CBD or placebo under the tongue, on different days. Two hours after THC the pressure was lower than after placebo (23.5 against 27.3 mm Hg). After four hours that was gone. CBD did not lower it, and four hours after 40 mg of CBD it had risen from 23.2 to 25.9.",
+    "plain": "One dose of THC lowered the pressure in the eye for a few hours. CBD did not, and the higher dose raised it for a while.",
+    "limitations": "A pilot with 6 people and single doses. It says nothing about daily use or about keeping sight. One person had a mild reaction like panic after THC.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "flach-2002-thc-glaucoma-program",
+    "title": "Delta-9-tetrahydrocannabinol (THC) in the treatment of end-stage open-angle glaucoma",
+    "authors": "Flach AJ",
+    "year": 2002,
+    "journal": "Transactions of the American Ophthalmological Society",
+    "doi": null,
+    "pmid": "12545695",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12545695/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "Nine people with severe glaucoma that did not respond to treatment took THC capsules or inhaled cannabis on top of their medicines, in a programme in California. The pressure in the eye fell in all nine at first, and four of the nine reached the goal of their doctor. The fall did not last, and all nine stopped within 1 to 9 months.",
+    "plain": "In nine people with severe glaucoma the pressure in the eye fell at first, but it did not last and all of them stopped.",
+    "limitations": "Nine people, nobody to compare them with, and everyone knew what they took. They stopped for various reasons. The author names side effects and a fading effect as the main problems.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "lindner-2026-dronabinol-eye-blood-flow",
+    "title": "Single oral administration of dronabinol increases ocular blood flow in patients with glaucoma",
+    "authors": "Lindner T, Pai V, Janku P, Hommer N, Hommer A, Abensperg-Traun M, Petric L, Schmetterer L, Garhöfer G, Schmidl D",
+    "year": 2026,
+    "journal": "Acta Ophthalmologica",
+    "doi": "10.1111/aos.17573",
+    "pmid": "40772417",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40772417/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "23 people with treated glaucoma took a single dose of the THC medicine dronabinol, 5 or 10 mg, and placebo on another day. After 10 mg, blood flow at the optic nerve was higher than after placebo, by about 11%. The pressure in the eye did not change.",
+    "plain": "One dose of a THC medicine raised blood flow at the optic nerve, but it did not lower the pressure in the eye.",
+    "limitations": "A pilot with single doses. Nobody knows yet whether more blood flow protects sight. About half of the people also took medicines for blood pressure.",
+    "interests": "Paid for by the Austrian Science Fund.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "miller-2018-thc-cbd-eye-pressure-mice",
+    "title": "Δ9-Tetrahydrocannabinol and Cannabidiol Differentially Regulate Intraocular Pressure",
+    "authors": "Miller S, Daily L, Leishman E, Bradshaw H, Straiker A",
+    "year": 2018,
+    "journal": "Investigative Ophthalmology & Visual Science",
+    "doi": "10.1167/iovs.18-24838",
+    "pmid": "30550613",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30550613/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "In mice, THC put on the eye lowered the pressure by about 28% for 8 hours in males, and less in females. CBD kept THC from lowering it.",
+    "plain": "In mice, THC on the eye lowered the pressure for some hours, more in males than in females. CBD blocked that.",
+    "limitations": "Mice, not people, and a single application. Eyes of mice are not eyes with glaucoma.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "bosnjak-kuharic-2021-cochrane-dementia",
+    "title": "Cannabinoids for the treatment of dementia",
+    "authors": "Bosnjak Kuharic D, Markovic D, Brkovic T, Jeric Kegalj M, Rubic Z, Vuica Vukasovic A, Jeroncic A, Puljak L",
+    "year": 2021,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD012820.pub2",
+    "pmid": "34532852",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34532852/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This Cochrane review found 4 trials of THC medicines with 126 people, most of them with Alzheimer's disease. Memory and thinking, and behaviour such as agitation, changed little or not at all. Sleepiness was more common with nabilone than with placebo (17 people against 6). The authors cannot be certain of any benefit or harm.",
+    "plain": "Four small trials of THC medicines in dementia found little or no change that matters, and the evidence is weak.",
+    "limitations": "Small, short trials of 3 to 14 weeks. The result on behaviour rests on 3 trials with 110 people. None of the trials tested CBD alone or whole cannabis. The certainty is low or very low.",
+    "interests": "The authors declare no conflict of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety",
+      "memory"
+    ],
+    "outcome": "mixed",
+    "certainty": "low",
+    "outcomes": [
+      {
+        "topic": "dementia",
+        "result": "mixed",
+        "about": "behaviour such as agitation",
+        "participants": 110,
+        "certainty": "low"
+      }
+    ]
+  },
+  {
+    "id": "herrmann-2019-nabilone-alzheimer",
+    "title": "Randomized Placebo-Controlled Trial of Nabilone for Agitation in Alzheimer's Disease",
+    "authors": "Herrmann N, Ruthirakuhan M, Gallagher D, Verhoeff NPLG, Kiss A, Black SE, Lanctôt KL",
+    "year": 2019,
+    "journal": "The American Journal of Geriatric Psychiatry",
+    "doi": "10.1016/j.jagp.2019.05.002",
+    "pmid": "31182351",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31182351/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "39 people with Alzheimer's disease and agitation took nabilone, a THC-like medicine, and placebo for 6 weeks each, in random order. Agitation was lower with nabilone by 4 points on its scale. One test of thinking was better and another was worse. 45% were sleepy on nabilone, against 16% on placebo.",
+    "plain": "A THC-like medicine lowered agitation in Alzheimer's disease, but it made more people sleepy, and tests of thinking disagreed.",
+    "limitations": "39 people, 87 years old on average, most of them men. Six weeks each. Doctors' overall rating did not differ clearly between nabilone and placebo.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "rosenberg-2026-dronabinol-alzheimer",
+    "title": "A Randomized Controlled Trial of the Safety and Efficacy of Dronabinol for Agitation in Alzheimer's Disease",
+    "authors": "Rosenberg PB, Amjad H, Burhanullah H, Nowrangi M, Vandrey R, Pierre MJ, Outen JD, Schultz M, Marano C, Agronin M, Wilkins JM, Harper D, et al",
+    "year": 2026,
+    "journal": "The American Journal of Geriatric Psychiatry",
+    "doi": "10.1016/j.jagp.2025.10.011",
+    "pmid": "41350162",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41350162/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "75 people with Alzheimer's disease and agitation got the THC medicine dronabinol or placebo for 3 weeks. Agitation fell more with dronabinol on one of the two main scales, but not clearly on the other. Sleep, thinking and daily life did not differ. Sleepiness was more common.",
+    "plain": "A THC medicine eased agitation in Alzheimer's disease on one of two main scales, and not clearly on the other.",
+    "limitations": "Three weeks only. Most people also took antidepressants or antipsychotics. The authors themselves call it effective, although one of their two main measures was not significant.",
+    "interests": "Paid for by the US National Institute on Aging. One author has advised companies that make cannabis products or medicines.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "cury-2025-low-dose-alzheimer",
+    "title": "A randomized clinical trial of low-dose cannabis extract in Alzheimer's disease",
+    "authors": "Cury RM, da Silva T, Cezar-Dos-Santos F, Fakih YRC, Narvaez KAR, Gouvea MC, Espínola C, Ferreira CF, de Castro WAC, Pamplona FA, Silva EGD, Bicca MA, et al",
+    "year": 2025,
+    "journal": "Journal of Alzheimer's Disease",
+    "doi": "10.1177/13872877251389608",
+    "pmid": "41160460",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41160460/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "People aged 60 to 80 with Alzheimer's disease took an extract with very little THC and CBD, 0.350 mg and 0.245 mg a day, or placebo for 26 weeks. After that time a short test of memory and thinking was better with the extract. None of the other measures differed.",
+    "plain": "After 26 weeks on a very low dose of THC and CBD, one test of memory was better than with placebo. Nothing else differed.",
+    "limitations": "The abstract gives neither the number of people nor the size of the difference. One test out of several improved. The authors say that larger and longer trials are needed.",
+    "interests": "Two authors are partners in a company that runs cannabis trials.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "memory"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "ishrat-2026-dementia-risk",
+    "title": "Cannabis use, cognitive function and dementia risk in older adults: observational and genetic analyses",
+    "authors": "Ishrat S, Levey DF, Gelernter J, Ebmeier KP, Topiwala A",
+    "year": 2026,
+    "journal": "BMJ Mental Health",
+    "doi": "10.1136/bmjment-2025-302290",
+    "pmid": "41741130",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41741130/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In UK and US health data, memory and thinking did not decline faster in older adults who had ever used cannabis (up to 18,975 people) than in those who had not (up to 60,598). In US veterans, a diagnosis of cannabis use disorder did not clearly go with more dementia (1.11 times the risk, range 0.97 to 1.26).",
+    "plain": "In large health data, older adults who had used cannabis did not lose memory faster, and dementia was not clearly more common.",
+    "limitations": "It may not hold for heavy users: the authors say that high doses and long use remain uncertain. People in the UK data are healthier than average. People said themselves whether they had used it.",
+    "interests": "Paid for by British charities and US government agencies. The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "memory"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "dementia after a diagnosis of cannabis use disorder",
+        "unit": "times",
+        "value": 1.11,
+        "low": 0.97,
+        "high": 1.26
+      }
+    ]
+  },
+  {
+    "id": "myran-2025-cannabis-hospital-dementia",
+    "title": "Risk of Dementia in Individuals With Emergency Department Visits or Hospitalizations Due to Cannabis",
+    "authors": "Myran DT, Pugliese M, Harrison LD, Stall NM, Webber C",
+    "year": 2025,
+    "journal": "JAMA Neurology",
+    "doi": "10.1001/jamaneurol.2025.0530",
+    "pmid": "40227745",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40227745/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In Ontario, 16,275 people aged 45 or older went to hospital because of cannabis. Within 5 years 5.0% of them were diagnosed with dementia, against 3.6% of people who went to hospital for any other reason and 1.3% of the general population. After other factors were counted in, the risk was 1.23 times that of other hospital patients (range 1.09 to 1.39) and 1.72 times that of the general population (range 1.38 to 2.15). After a hospital visit because of alcohol it was higher still.",
+    "plain": "People who went to hospital because of cannabis were diagnosed with dementia more often in the next 5 years.",
+    "limitations": "It covers only people whose cannabis use led to a hospital visit, which is rare. People in the first stages of dementia may use cannabis for their symptoms, so it cannot show a cause.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "memory"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "dementia, compared with other hospital patients",
+        "unit": "times",
+        "value": 1.23,
+        "low": 1.09,
+        "high": 1.39
+      },
+      {
+        "of": "dementia, compared with the general population",
+        "unit": "times",
+        "value": 1.72,
+        "low": 1.38,
+        "high": 2.15
+      }
+    ]
+  },
+  {
+    "id": "ding-2026-memory-complaints-women",
+    "title": "History of Cannabis Smoking and Subjective Cognitive Complaints in Older Women",
+    "authors": "Ding G, Bohnert KM, Li C, Plassman BL, Liang X, Yuan Y, D'Aloisio AA, White AJ, Sandler DP, Chen H",
+    "year": 2026,
+    "journal": "Neuroepidemiology",
+    "doi": "10.1159/000550276",
+    "pmid": "41505373",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41505373/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 15,378 US women aged 65 or older were asked about their memory and thinking over several years. The 3,973 who had ever smoked cannabis, most of them in early adulthood, had higher odds of complaints (1.27, range 1.13 to 1.43). In those who had smoked it regularly the odds were 1.61 (range 1.31 to 1.98).",
+    "plain": "Older women who had smoked cannabis, mostly when young, reported more trouble with memory and thinking.",
+    "limitations": "Women only, and only what they said about themselves. Nobody tested their memory or diagnosed dementia. People who smoked cannabis may differ in other ways.",
+    "interests": "The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "memory"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "complaints about memory, ever smoked cannabis",
+        "unit": "times",
+        "value": 1.27,
+        "low": 1.13,
+        "high": 1.43
+      }
+    ]
+  },
+  {
+    "id": "payne-2019-male-fertility",
+    "title": "Cannabis and Male Fertility: A Systematic Review",
+    "authors": "Payne KS, Mazur DJ, Hotaling JM, Pastuszak AW",
+    "year": 2019,
+    "journal": "The Journal of Urology",
+    "doi": "10.1097/JU.0000000000000248",
+    "pmid": "30916627",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30916627/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "mixed",
+    "terpenes": [],
+    "finding": "SAFETY. This review read the studies on cannabis and male fertility. Most point to fewer sperm, more sperm with an unusual shape and sperm that swim less well. Results for testosterone do not agree. Smaller testicles and less sexual drive were seen in animals, not in people.",
+    "plain": "Most studies in this review link cannabis with fewer sperm that also swim less well. Results for testosterone do not agree.",
+    "limitations": "The abstract gives no numbers and does not say how many studies it read. Many of the findings come from animals. Links with sperm do not show that couples have fewer children.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "fertility",
+        "result": "safety",
+        "about": "sperm",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "gundersen-2015-sperm-young-men",
+    "title": "Association Between Use of Marijuana and Male Reproductive Hormones and Semen Quality: A Study Among 1,215 Healthy Young Men",
+    "authors": "Gundersen TD, Jørgensen N, Andersson AM, Bang AK, Nordkap L, Skakkebæk NE, Priskorn L, Juul A, Jensen TK",
+    "year": 2015,
+    "journal": "American Journal of Epidemiology",
+    "doi": "10.1093/aje/kwv135",
+    "pmid": "26283092",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26283092/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Among 1,215 young Danish men, 45% had smoked cannabis in the last 3 months. In those who smoked it more than once a week, there were 28% fewer sperm in the same amount of semen (range 1 to 48). With other drugs as well it was 52% fewer. Their testosterone was higher, as in cigarette smokers.",
+    "plain": "Young men who smoked cannabis more than once a week had about 28% fewer sperm than those who did not smoke it.",
+    "limitations": "One sample at one point in time, so it cannot show cause. The range almost reaches no difference. It did not ask whether the men had children.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "nassan-2019-sperm-fertility-clinic",
+    "title": "Marijuana smoking and markers of testicular function among men from a fertility centre",
+    "authors": "Nassan FL, Arvizu M, Mínguez-Alarcón L, Williams PL, Attaman J, Petrozza J, Hauser R, Chavarro J",
+    "year": 2019,
+    "journal": "Human Reproduction",
+    "doi": "10.1093/humrep/dez002",
+    "pmid": "30726923",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30726923/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "Among 662 men at a US fertility clinic, those who had ever smoked cannabis had more sperm than those who never had: 62.7 against 45.4 million per mL. Men who still smoked it did not differ from men who had stopped.",
+    "plain": "At a US fertility clinic, men who had ever smoked cannabis had more sperm, not fewer. The authors say that it may be chance.",
+    "limitations": "Men at a fertility clinic are not like all men. Most had stopped, and only 74 still smoked it. They reported their use themselves. The authors cannot rule out chance.",
+    "interests": "Paid for by the US National Institute of Environmental Health Sciences. The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "belladelli-2022-infertile-men",
+    "title": "Effects of recreational cannabis on testicular function in primary infertile men",
+    "authors": "Belladelli F, Fallara G, Pozzi E, Corsini C, Cilio S, Raffo M, d'Arma A, Boeri L, Capogrosso P, Eisenberg M, Montorsi F, Salonia A",
+    "year": 2022,
+    "journal": "Andrology",
+    "doi": "10.1111/andr.13235",
+    "pmid": "35868833",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35868833/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Among 2,074 men who saw a doctor because they could not have a child, 225 had used cannabis. They had less testosterone and more sperm with an unusual shape than the others. The number of sperm and how well they swam did not differ.",
+    "plain": "Among infertile men, those who had used cannabis had less testosterone and more sperm with an unusual shape.",
+    "limitations": "All men came from couples who could not have a child, so it does not show what cannabis does in other men. Any use in a lifetime counted.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "thistle-2017-testosterone",
+    "title": "Marijuana use and serum testosterone concentrations among U.S. males",
+    "authors": "Thistle JE, Graubard BI, Braunlin M, Vesper H, Trabert B, Cook MB, McGlynn KA",
+    "year": 2017,
+    "journal": "Andrology",
+    "doi": "10.1111/andr.12358",
+    "pmid": "28395129",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28395129/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In a survey of 1,577 US men, testosterone was the same in those who had ever used cannabis and those who never had (3.69 and 3.70 ng/mL). It was higher in men who had used it recently than in men who had stopped long ago.",
+    "plain": "Testosterone was the same in men who had ever used cannabis and men who never had, but higher after recent use.",
+    "limitations": "One blood sample per man, and men reported their use themselves. It cannot show what changes testosterone, or what it means for having children.",
+    "interests": "The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "pizzol-2019-erectile-dysfunction",
+    "title": "Relationship Between Cannabis Use and Erectile Dysfunction: A Systematic Review and Meta-Analysis",
+    "authors": "Pizzol D, Demurtas J, Stubbs B, Soysal P, Mason C, Isik AT, Solmi M, Smith L, Veronese N",
+    "year": 2019,
+    "journal": "American Journal of Men's Health",
+    "doi": "10.1177/1557988319892464",
+    "pmid": "31795801",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31795801/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 5 studies with 3,395 healthy men, 1,035 of whom smoked cannabis. 69.1% of them had trouble with erections, against 34.7% of the others. The odds were 3.83 times as high (range 1.30 to 11.28), but the studies differed so much that a new one could find no link.",
+    "plain": "Men who smoked cannabis more often had trouble with erections, but the studies differ so much that this is uncertain.",
+    "limitations": "Five studies that compared men with and without the problem, looking back. They cannot show which came first.",
+    "interests": "The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "fertility",
+        "result": "safety",
+        "about": "trouble with erections",
+        "participants": 3395
+      }
+    ]
+  },
+  {
+    "id": "wise-2018-trying-to-conceive",
+    "title": "Marijuana use and fecundability in a North American preconception cohort study",
+    "authors": "Wise LA, Wesselink AK, Hatch EE, Rothman KJ, Mikkelsen EM, Sørensen HT, Mahalingaiah S",
+    "year": 2018,
+    "journal": "Journal of Epidemiology and Community Health",
+    "doi": "10.1136/jech-2017-209755",
+    "pmid": "29273628",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29273628/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 4,194 women in North America who were trying for a baby were followed for up to a year, 1,125 of them with their partner. The chance of pregnancy in a month was about the same in women who used cannabis at least once a week as in those who did not (0.98 times, range 0.80 to 1.20). In men it was 1.24 times (range 0.90 to 1.70), which could be chance.",
+    "plain": "Among couples trying for a baby, the chance of pregnancy did not clearly differ with and without cannabis.",
+    "limitations": "People reported their use themselves, once, at the start. They took part online and planned their pregnancy. It did not look at the health of the baby.",
+    "interests": "The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "chance of pregnancy in a month, women",
+        "unit": "times",
+        "value": 0.98,
+        "low": 0.8,
+        "high": 1.2
+      },
+      {
+        "of": "chance of pregnancy in a month, men",
+        "unit": "times",
+        "value": 1.24,
+        "low": 0.9,
+        "high": 1.7
+      }
+    ]
+  },
+  {
+    "id": "mumford-2021-trying-after-loss",
+    "title": "Cannabis use while trying to conceive: a prospective cohort study evaluating associations with fecundability, live birth and pregnancy loss",
+    "authors": "Mumford SL, Flannagan KS, Radoc JG, Sjaarda LA, Zolton JR, Metz TD, Plowden TC, Perkins NJ, DeVilbiss EA, Andriessen VC, A C PS, Kim K, et al",
+    "year": 2021,
+    "journal": "Human Reproduction",
+    "doi": "10.1093/humrep/deaa355",
+    "pmid": "33421071",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33421071/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 1,228 women who had lost a pregnancy and were trying again gave urine samples. In the 62 who had used cannabis, the odds of pregnancy in a month were lower (0.59 times, range 0.38 to 0.92). Losing the pregnancy again was not more common (0.81 times, range 0.46 to 1.42).",
+    "plain": "Among women trying again after losing a pregnancy, those who used cannabis were less likely to get pregnant in a month.",
+    "limitations": "Only 62 women had used cannabis. All had lost a pregnancy before, so others may differ. It does not know whether their partners used cannabis.",
+    "interests": "Paid for by the US National Institutes of Health. The authors report no conflict of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "chance of pregnancy in a month",
+        "unit": "times",
+        "value": 0.59,
+        "low": 0.38,
+        "high": 0.92
+      },
+      {
+        "of": "losing the pregnancy",
+        "unit": "times",
+        "value": 0.81,
+        "low": 0.46,
+        "high": 1.42
+      }
+    ]
+  },
+  {
+    "id": "harlow-2021-fathers-miscarriage",
+    "title": "Male Preconception Marijuana Use and Spontaneous Abortion: A Prospective Cohort Study",
+    "authors": "Harlow AF, Wesselink AK, Hatch EE, Rothman KJ, Wise LA",
+    "year": 2021,
+    "journal": "Epidemiology",
+    "doi": "10.1097/EDE.0000000000001303",
+    "pmid": "33165011",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33165011/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study followed 1,535 couples who became pregnant, and 19% of the pregnancies were lost. If the man had used cannabis at least once a week before, a loss was 2.0 times as likely (range 1.2 to 3.1). With less use there was no clear difference. The link held when the woman did not use cannabis.",
+    "plain": "Couples lost a pregnancy more often if the man had used cannabis every week before, even if the woman did not use it.",
+    "limitations": "Only 8% of the men used it that often. Men reported their use themselves. It cannot show that cannabis was the cause.",
+    "interests": "Paid for by the US National Institutes of Health. The authors report no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "losing the pregnancy, weekly use by the man",
+        "unit": "times",
+        "value": 2.0,
+        "low": 1.2,
+        "high": 3.1
+      }
+    ]
+  },
+  {
+    "id": "nassan-2019-fertility-treatment",
+    "title": "Marijuana smoking and outcomes of infertility treatment with assisted reproductive technologies",
+    "authors": "Nassan FL, Arvizu M, Mínguez-Alarcón L, Gaskins AJ, Williams PL, Petrozza JC, Hauser R, Chavarro JE",
+    "year": 2019,
+    "journal": "Human Reproduction",
+    "doi": "10.1093/humrep/dez098",
+    "pmid": "31505640",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31505640/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "421 women had 730 rounds of treatment at a US fertility clinic. In the few who smoked cannabis at the start, 54% of pregnancies were lost, against 26% in the others. Couples in which the man smoked it had more live births, 48% against 29% of rounds.",
+    "plain": "At a fertility clinic, women who smoked cannabis lost more pregnancies, while couples in which the man smoked it did better.",
+    "limitations": "The result for women rests on 9 women who smoked cannabis, the one for men on 23 couples. The authors cannot rule out chance, and the two results point in opposite directions.",
+    "interests": "Paid for by the US National Institute of Environmental Health Sciences. The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "duval-2025-thc-eggs",
+    "title": "Cannabis impacts female fertility as evidenced by an in vitro investigation and a case-control study",
+    "authors": "Duval C, Wyse BA, Fuchs Weizman N, Kuznyetsova I, Madjunkova S, Librach CL",
+    "year": 2025,
+    "journal": "Nature Communications",
+    "doi": "10.1038/s41467-025-63011-2",
+    "pmid": "40925892",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40925892/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In a fertility clinic, 62 women had THC in the fluid around their eggs. 60% of their embryos had the normal number of chromosomes, against 67% in 124 similar women without it. In the laboratory, THC made more human eggs divide with errors, and more of them had a spindle with an unusual shape.",
+    "plain": "Women with THC in the fluid around their eggs had fewer embryos with the normal number of chromosomes.",
+    "limitations": "All women were in fertility treatment. The abstract gives no numbers, so we took them from the first table of the open full text. It did not count pregnancies or births.",
+    "interests": "The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "checkNote": "We read the abstract, and took the numbers from the first table of the open full text."
+  },
+  {
+    "id": "potnuru-2023-surgery-complications",
+    "title": "Cannabis Use Disorder and Perioperative Complications",
+    "authors": "Potnuru PP, Jonna S, Williams GW",
+    "year": 2023,
+    "journal": "JAMA Surgery",
+    "doi": "10.1001/jamasurg.2023.2403",
+    "pmid": "37405729",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37405729/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US hospital records, 6,211 people with cannabis use disorder who had a major planned operation were compared with 6,211 similar people without it. 7.73% died or had a serious complication, against 6.57%. The odds were 1.19 times as high (range 1.04 to 1.37). The authors support checking for it before an operation.",
+    "plain": "After major operations, people with cannabis use disorder had serious complications a little more often.",
+    "limitations": "Records show who had a diagnosis of cannabis use disorder, not how much or how recently anyone used it. Other differences between the groups may remain.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "death or a serious complication after an operation",
+        "unit": "times",
+        "value": 1.19,
+        "low": 1.04,
+        "high": 1.37
+      }
+    ]
+  },
+  {
+    "id": "goel-2020-surgery-heart-attack",
+    "title": "Cannabis Use Disorder and Perioperative Outcomes in Major Elective Surgeries: A Retrospective Cohort Analysis",
+    "authors": "Goel A, McGuinness B, Jivraj NK, Wijeysundera DN, Mittleman MA, Bateman BT, Clarke H, Kotra LP, Ladha KS",
+    "year": 2020,
+    "journal": "Anesthesiology",
+    "doi": "10.1097/ALN.0000000000003067",
+    "pmid": "31789638",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31789638/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "27,206 people who had a planned operation in the US were compared in matched pairs, with and without cannabis use disorder. Complications taken together were as common in both groups (0.97 times the odds, range 0.84 to 1.11). But heart attacks were more common with it: 0.7% against 0.3% (1.88 times the odds, range 1.31 to 2.69).",
+    "plain": "Complications were as common with and without cannabis use disorder, but heart attacks after the operation were more common.",
+    "limitations": "Hospital records from 2006 to 2015. Heart attacks were rare in both groups. The records do not say how recently anyone had used cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "heart"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "any complication after an operation",
+        "unit": "times",
+        "value": 0.97,
+        "low": 0.84,
+        "high": 1.11
+      },
+      {
+        "of": "heart attack after an operation",
+        "unit": "times",
+        "value": 1.88,
+        "low": 1.31,
+        "high": 2.69
+      }
+    ]
+  },
+  {
+    "id": "zhang-2021-surgery-outcomes",
+    "title": "Effect of preoperative cannabis use on perioperative outcomes: a retrospective cohort study",
+    "authors": "Zhang BH, Saud H, Sengupta N, Chen M, Bakshi D, Richardson L, Wang L, Shanthanna H",
+    "year": 2021,
+    "journal": "Regional Anesthesia and Pain Medicine",
+    "doi": "10.1136/rapm-2021-102479",
+    "pmid": "33990440",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33990440/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In one hospital, 524 surgical patients who used cannabis were compared with 1,152 similar patients who did not. Serious events such as a heart attack, a stroke or death were not clearly more common (1.06 times the odds, range 0.23 to 3.98). Neither pain nor the use of opioids differed.",
+    "plain": "In one hospital, patients who used cannabis did not clearly do worse after an operation than those who did not.",
+    "limitations": "Serious events were so rare that the range is very wide. Patients reported their use themselves, and some may not have said so.",
+    "interests": "The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "baker-2025-propofol-review",
+    "title": "Quantitative Analysis of Propofol Dosage in Cannabis Users: A Systematic Review and Meta-Analysis",
+    "authors": "Baker MB, Binda DD, Nozari A, Kennedy JM, Dienes E, Baker WE",
+    "year": 2025,
+    "journal": "Journal of Clinical Medicine",
+    "doi": "10.3390/jcm14030858",
+    "pmid": "39941531",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39941531/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 8 studies with 2,268 patients. Those who use cannabis needed more of the anaesthetic propofol, by 47.33 mg on average. For sedation during an endoscopy it was 53.02 mg more.",
+    "plain": "People who use cannabis needed more of the anaesthetic propofol than others.",
+    "limitations": "The studies measured the need for the anaesthetic in different ways. Patients who used cannabis were younger and more often smoked tobacco, which may raise the need as well.",
+    "interests": "One author has advised two medical companies. The authors see no conflict with this study.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "surgery",
+        "result": "safety",
+        "about": "how much anaesthetic was needed",
+        "participants": 2268
+      }
+    ]
+  },
+  {
+    "id": "ratajczak-2026-anaesthetic-dose",
+    "title": "Cannabis use and anaesthetic agent dosing in patients undergoing surgery or interventional procedures: a single-centre retrospective cohort study",
+    "authors": "Ratajczak N, Ahrens E, Wachtendorf LJ, Munoz-Acuna R, Redaelli S, Suleiman A, Seibold EL, Hentges M, Tenge T, von Wedel D, Ashrafian S, Paschold BS, et al",
+    "year": 2026,
+    "journal": "British Journal of Anaesthesia",
+    "doi": "10.1016/j.bja.2026.09.001",
+    "pmid": "42810868",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42810868/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Records of 341,199 operations and procedures in a hospital in Boston show that patients who used cannabis got slightly more propofol and slightly more anaesthetic gas. The difference was largest in those who used it every day. It was smaller than in earlier studies.",
+    "plain": "In a very large set of hospital records, people who used cannabis got slightly more anaesthetic.",
+    "limitations": "One hospital, and records that may miss patients who did not mention cannabis. The authors do not know whether so small a difference matters for patients.",
+    "interests": "One author received grants and fees from medical companies.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "king-2026-pain-after-surgery",
+    "title": "Preoperative cannabinoid exposure and postoperative pain: A narrative review",
+    "authors": "King DD, Temmermand R, Greenwood JE",
+    "year": 2026,
+    "journal": "Journal of Clinical Anesthesia",
+    "doi": "10.1016/j.jclinane.2025.112097",
+    "pmid": "41406677",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41406677/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review read 42 studies on cannabis before an operation. 14 found more pain afterwards in people who use cannabis, 10 found no difference, 2 found less pain, and 16 did not report pain. 18 found that they needed more opioids, 17 found no difference and 3 found that they needed fewer.",
+    "plain": "Studies disagree on whether people who use cannabis have more pain after an operation. Few found less.",
+    "limitations": "It counted studies and did not pool them. They differ in the operation and in what counted as use, and other differences between patients may explain part of it.",
+    "interests": "The authors declare no competing interests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "pain"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "surgery",
+        "result": "mixed",
+        "about": "pain after an operation",
+        "participants": null,
+        "studies": 42
+      }
+    ]
+  },
+  {
+    "id": "yee-2026-cancer-surgery",
+    "title": "Cannabis, Pain, and Complications: A Prospective Analysis of Cannabis Use, Opiate Consumption, and Postoperative Outcomes following Cancer-Related Abdominal Surgery",
+    "authors": "Yee EJ, Kirsch MJ, Miller OS, Sempio C, Bainbridge J, Klawitter J, Christians U, Madsen H, McCarter MD, Gleisner AL, Gumidyala R, Lindley E, et al",
+    "year": 2026,
+    "journal": "Annals of Surgical Oncology",
+    "doi": "10.1245/s10434-025-18552-7",
+    "pmid": "41131391",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41131391/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "64 people had an operation in the belly because of cancer, 24 of them used cannabis every week. They had more pain and were given more opioids than the 40 who did not. Serious complications were about as common in both groups, and complications of any kind were fewer, 22% against 51%.",
+    "plain": "People who used cannabis every week had more pain after cancer surgery and got more opioids, but not more complications.",
+    "limitations": "64 people in one clinic, fewer than planned. Blood tests showed that some had not reported their use correctly.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "pain"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "beaulieu-2006-nabilone-after-surgery",
+    "title": "Effects of nabilone, a synthetic cannabinoid, on postoperative pain",
+    "authors": "Beaulieu P",
+    "year": 2006,
+    "journal": "Canadian Journal of Anaesthesia",
+    "doi": "10.1007/BF03022793",
+    "pmid": "16873343",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16873343/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 41 people got nabilone, a THC-like medicine, in one of two doses, the painkiller ketoprofen or placebo for 24 hours after a major operation. They used about the same amount of morphine. Those on the higher dose of nabilone, 2 mg, had more pain than the others. Nausea did not differ.",
+    "plain": "After major operations, a THC-like medicine did not ease pain. People on the higher dose had more pain.",
+    "limitations": "A pilot with 9 to 11 people in each group and only 24 hours. Everyone also got morphine.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "pain",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "turan-2024-joint-replacement",
+    "title": "Cannabis Use Following Total Joint Arthroplasty is Associated With Increased Risks? A Meta-Analysis",
+    "authors": "Turan OA, Rullan PJ, Pasqualini I, Pumo TJ, Surace PA, Murray TG, Piuzzi NS",
+    "year": 2024,
+    "journal": "The Journal of Arthroplasty",
+    "doi": "10.1016/j.arth.2023.07.008",
+    "pmid": "37454951",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37454951/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 19 studies of people who had a knee or hip replaced. After a new knee, people who use cannabis had higher odds of a blood clot in the leg (1.46, range 1.13 to 1.89) and of a second operation (1.47, range 1.41 to 1.53). After a new hip, blood clots were not clearly more common. Pain and the use of opioids did not differ.",
+    "plain": "After a new knee, blood clots and second operations were more common in people who use cannabis. Pain did not differ.",
+    "limitations": "Studies of records, which cannot show a cause. The authors say that better studies are needed. The abstract does not give the number of patients.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "surgery",
+        "result": "safety",
+        "about": "blood clots and second operations after a new knee",
+        "participants": null,
+        "studies": 19
+      }
+    ],
+    "ranges": [
+      {
+        "of": "blood clot in the leg after a new knee",
+        "unit": "times",
+        "value": 1.46,
+        "low": 1.13,
+        "high": 1.89
+      },
+      {
+        "of": "second operation after a new knee",
+        "unit": "times",
+        "value": 1.47,
+        "low": 1.41,
+        "high": 1.53
+      }
+    ]
+  },
+  {
+    "id": "varela-2026-cochrane-insomnia",
+    "title": "Medical cannabis for the treatment of insomnia",
+    "authors": "Varela LB, Miño Zambrano JE, Maura Goncalves Costa B, Santos Marques da Silva G, Escobar Liquitay CM, Díaz Menai S, Meza N, Garegnani LI",
+    "year": 2026,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD016216.pub2",
+    "pmid": "42863850",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42863850/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. This Cochrane review found 9 trials with 537 adults with insomnia. Cannabis medicines may have little or no effect that matters on the quality of sleep. People slept 7.68 minutes longer on average, which could be chance (range 23.04 minutes less to 38.39 more). Side effects were more common than with placebo.",
+    "plain": "The newest Cochrane review found that cannabis medicines may make little or no difference to insomnia.",
+    "limitations": "The certainty is very low: the trials were small, disagreed and had a high risk of bias. One of them compared cannabis with another medicine, not with placebo. The result on the quality of sleep rests on 7 trials with 374 people.",
+    "interests": "The review had no funding of its own.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "sleep"
+    ],
+    "outcome": "null",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "null",
+        "about": "quality of sleep in insomnia",
+        "participants": 374,
+        "certainty": "very-low"
+      }
+    ]
+  },
+  {
+    "id": "walitt-2016-cochrane-fibromyalgia",
+    "title": "Cannabinoids for fibromyalgia",
+    "authors": "Walitt B, Klose P, Fitzcharles MA, Phillips T, Häuser W",
+    "year": 2016,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "doi": "10.1002/14651858.CD011694.pub2",
+    "pmid": "27428009",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27428009/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This Cochrane review found only 2 trials of nabilone, a THC-like medicine, in fibromyalgia, with 72 people. In one it eased pain more than placebo. In the other it helped sleep more than the medicine amitriptyline, but not pain. More people stopped because of side effects with nabilone (4 of 52). It found no study of cannabis itself.",
+    "plain": "Two small trials of a THC-like medicine in fibromyalgia do not show convincingly that it helps.",
+    "limitations": "Two short trials of four to six weeks. The evidence is rated as very low in quality. The review is from 2016, and newer trials are not in it.",
+    "interests": "One author has received fees from companies. See the paper for the full list.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "mixed",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "mixed",
+        "about": "fibromyalgia",
+        "participants": 72,
+        "certainty": "very-low"
+      }
+    ]
+  },
+  {
+    "id": "cooper-2017-nabiximols-adhd",
+    "title": "Cannabinoids in attention-deficit/hyperactivity disorder: A randomised-controlled trial",
+    "authors": "Cooper RE, Williams E, Seegobin S, Tye C, Kuntsi J, Asherson P",
+    "year": 2017,
+    "journal": "European Neuropsychopharmacology",
+    "doi": "10.1016/j.euroneuro.2017.05.005",
+    "pmid": "28576350",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28576350/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 30 adults with attention deficit hyperactivity disorder (ADHD) used nabiximols, a mouth spray with THC and CBD, or placebo, 15 in each group. On the main test, of attention and movement, the spray did no better. Hyperactivity looked a little better, but not once the number of tests was taken into account.",
+    "plain": "A THC and CBD mouth spray did no better than placebo on the main test in adults with ADHD.",
+    "limitations": "A pilot with 30 people, too few to find a small effect. One person on the spray had a serious side effect, muscle spasms.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "null",
+        "about": "attention in adults with ADHD",
+        "participants": 30
+      }
+    ]
+  },
+  {
+    "id": "di-ciano-2024-older-drivers",
+    "title": "Cannabis and Driving in Older Adults",
+    "authors": "Di Ciano P, Rajji TK, Hong L, Zhao S, Byrne P, Elzohairy Y, Brubacher JR, McGrath M, Brands B, Chen S, Wang W, Hasan OSM, et al",
+    "year": 2024,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2023.52233",
+    "pmid": "38236599",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38236599/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 31 regular users of cannabis, 68.7 years old on average, drove a simulator before and after smoking their own cannabis, and on another day after resting. 30 minutes after smoking they weaved more and drove slower. After 180 minutes that was no longer seen, but they still felt the effects for 5 hours.",
+    "plain": "Older people weaved more in a driving simulator 30 minutes after smoking cannabis. After 3 hours that was no longer seen.",
+    "limitations": "No placebo, so everyone knew that they had smoked cannabis. A simulator may miss small changes. The abstract does not say how people drove later than 3 hours.",
+    "interests": "Paid for by Transport Canada. Some authors have received funding from cannabis companies.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "gidal-2024-cbd-labels",
+    "title": "Product labeling accuracy and contamination analysis of commercially available cannabidiol product samples",
+    "authors": "Gidal BE, Vandrey R, Wallin C, Callan S, Sutton A, Saurer TB, Triemstra JL",
+    "year": 2024,
+    "journal": "Frontiers in Pharmacology",
+    "doi": "10.3389/fphar.2024.1335441",
+    "pmid": "38562466",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38562466/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A laboratory tested 202 CBD products sold in the US: oils, gummies, vape products and creams. In 74% the amount of CBD was at least 10% off what the label said. 26% were not the type of product that the packaging claimed. Heavy metals were found in 44 of the 202 and pesticides in 30, and a few were above a legal limit.",
+    "plain": "Most of 202 CBD products sold in the US did not hold the amount of CBD on their label.",
+    "limitations": "Products from the US, bought at one time. It measured what is in them, not whether anyone was harmed.",
+    "interests": "Some authors have been paid by Jazz Pharmaceuticals, which makes a CBD medicine, or by cannabis companies.",
+    "verification": "abstract",
+    "topics": [
+      "labels",
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "measured"
   }
 ]

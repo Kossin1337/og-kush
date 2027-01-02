@@ -16,14 +16,21 @@ import {
   ROAD_TEXT,
   SEIZURES,
   SHARES,
+  AFTERWARDS,
   ASKED,
   ATTACKS,
   BREATHING,
   CALLS,
+  COMPLICATIONS,
+  CONCEIVING,
   CROHN,
+  DIAGNOSED,
   EXAMINED,
+  EYES,
   RECORDS,
+  SPERM,
   STOPPING,
+  SWERVES,
   VAPING,
 } from '@/components/research/about/exhibits/data'
 import { EXHIBITS } from '@/components/research/about/exhibits'
@@ -66,7 +73,7 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
   it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
-      ...[...HEART, ...RECORDS, ...BREATHING].flatMap(({ rows }) => rows),
+      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS].flatMap(({ rows }) => rows),
       ...STOPPING.groups.map(({ range }) => ({ paperId: STOPPING.paperId, range })),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
@@ -83,6 +90,18 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     expect(all.filter(({ value, low, high }) => !(low < value && value < high))).toEqual([])
     // Nothing is held and not shown.
     expect(all.length).toBe(used.length)
+  })
+  it('alcohol, glaucoma, fertility and operations', () => {
+    const held: [string, (number | string)[]][] = [
+      [SWERVES.paperId, SWERVES.drives.flatMap(({ name, score }) => [score, ...digits(name)])],
+      ...SPERM.map(({ paperId, numbers, text }): [string, (number | string)[]] => [paperId, [...numbers, ...digits(text)]]),
+      [AFTERWARDS.paperId, [AFTERWARDS.studies, ...AFTERWARDS.groups.map(({ count }) => count)]],
+    ]
+    expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
+    expect(AFTERWARDS.groups.reduce((sum, { count }) => sum + count, 0)).toBe(AFTERWARDS.studies)
+    // Its numbers are words.
+    expect(entry(EYES.paperId)).toMatch(/Nine people.*fell in all nine at first, and four of the nine reached the goal.*all nine stopped within 1 to 9 months/)
+    expect(EYES.moments.map(({ count }) => count)).toEqual([9, 4, 0])
   })
   it('headache, muscle spasms, the bowel, the lungs and children', () => {
     const held: [string, number[]][] = [
@@ -183,6 +202,11 @@ it('shows only papers that the page itself explains', () => {
     gut: [CROHN.paperId, ...RECORDS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     lungs: [VAPING.paperId, ...BREATHING.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     'children-at-home': [CALLS.paperId],
+    alcohol: [SWERVES.paperId],
+    glaucoma: [EYES.paperId],
+    dementia: DIAGNOSED.flatMap(({ rows }) => rows.map(({ paperId }) => paperId)),
+    fertility: [...SPERM.map(({ paperId }) => paperId), ...CONCEIVING.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    surgery: [AFTERWARDS.paperId, ...COMPLICATIONS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
   }
   for (const [slug, ids] of Object.entries(used)) {

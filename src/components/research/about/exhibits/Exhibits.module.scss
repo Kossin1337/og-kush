@@ -639,6 +639,15 @@
       background: var(--deep);
       transform: translate(calc(-100% - 1.4rem), -50%);
     }
+
+    // A wide page has room for it on the right.
+    &[data-before='narrow'] {
+      @include from($bp-lg) {
+        left: calc(var(--end) * 1% + 0.9rem);
+        padding: 0;
+        transform: translateY(-50%);
+      }
+    }
   }
 
   b {

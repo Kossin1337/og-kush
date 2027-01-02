@@ -27,6 +27,9 @@ export interface Trial {
   ties: boolean
 }
 
+/** Trials whose abstract does not say how many people took part, so they cannot be drawn. */
+export const NO_COUNT = ['cury-2025-low-dose-alzheimer']
+
 const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
 
 /**
@@ -112,6 +115,16 @@ export const PEOPLE: Record<
   'jetly-2015-nabilone-nightmares': { topic: 'Nabilone for nightmares', people: [10] },
   'bogenschutz-2026-cbd-alcohol-ptsd': { topic: 'CBD, alcohol and PTSD', people: [27, 30] },
   'lintzeris-2019-nabiximols-dependence': { topic: 'THC and CBD spray to cut down', people: [61, 67], took: ['61 used the spray', '67 took placebo, drawn as outlines'], placebo: true },
+  'zamarripa-2026-edibles-alcohol': { topic: 'Edibles and alcohol in a driving simulator', people: [25] },
+  'hartman-2015-cannabis-alcohol-weaving': { topic: 'Cannabis, alcohol and weaving', people: [18] },
+  'hartman-2015-thc-blood-alcohol': { topic: 'Alcohol and THC in the blood', people: [32] },
+  'metrik-2026-cannabis-drinking': { topic: 'Cannabis and how much people drink', people: [157] },
+  'tomida-2006-eye-pressure': { topic: 'THC and CBD on pressure in the eye', people: [6] },
+  'lindner-2026-dronabinol-eye-blood-flow': { topic: 'THC and blood flow in glaucoma', people: [23] },
+  'herrmann-2019-nabilone-alzheimer': { topic: 'Nabilone in Alzheimer’s disease', people: [39] },
+  'rosenberg-2026-dronabinol-alzheimer': { topic: 'THC for agitation in Alzheimer’s disease', people: [75] },
+  'beaulieu-2006-nabilone-after-surgery': { topic: 'Nabilone after an operation', people: [41] },
+  'cooper-2017-nabiximols-adhd': { topic: 'THC and CBD spray in ADHD', people: [30] },
 }
 
 /** The order of the overview: what a reader could miss comes before what worked. */

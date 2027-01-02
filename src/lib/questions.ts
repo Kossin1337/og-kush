@@ -12,6 +12,9 @@ import type { SearchEntry, SearchHit } from './siteSearch'
 const TOPICS: [slug: string, asks: RegExp][] = [
   // Before pregnancy, so that "my baby ate a gummy" comes here first.
   ['children-at-home', /\b(toddlers?|small (child|kid)\w*|poison(ed|ing)?|(child|kid|son|daughter|baby|toddler)s? (\w+ )?(ate|eaten|eat|swallow\w*|got into|found)|edibles? and (kids?|children)|child ?proof)\b/],
+  ['fertility', /\b(fertil\w*|infertil\w*|sperm\w*|semen|testosterone|impoten\w*|erectile|erections?|sex|sexual\w*|sex drive|libido|miscarr\w*|ivf|conceiv\w*|get(ting)? pregnant|trying for a baby)\b/],
+  ['alcohol', /\b(alcohol\w*|beers?|wine|drunk|drink(ing)?|hangovers?|booze|crossfad\w*)\b/],
+  ['surgery', /\b(surger(y|ies)|surgical|operations?|operated|an(a)?esthe\w*|propofol|sedation|endoscopy|colonoscopy|knee replacement|hip replacement)\b/],
   ['pregnancy', /\b(pregnan\w*|breast ?fe?e?d\w*|breast milk|mothers? milk|bab(y|ies)|birth(?! control)\w*|unborn|f(o)?et(us|al)|morning sickness)\b/],
   ['driving', /\b(driv(e|es|er|ers|ing)|drove|cars?|traffic|crash\w*|behind the wheel)\b/],
   [
@@ -34,6 +37,8 @@ const TOPICS: [slug: string, asks: RegExp][] = [
   ['nausea', /\b(nause\w*|vomit\w*|throw(ing)? up|(feel\w*|felt|get\w*|got|being|makes? (me|you)) sick|queasy|chemo\w*|motion sick\w*)\b/],
   ['depression', /\b(depress\w*|low mood|sad(ness)?)\b/],
   ['anxiety', /\b(anxi\w*|panic|stress(ed)?|nervous\w*|paranoi\w*|worr(y|ied|ies)|calm( down)?)\b/],
+  ['dementia', /\b(dementia|alzheimer\w*|senil\w*)\b/],
+  ['glaucoma', /\b(glaucoma|eye pressure|pressure in (the|my) eyes?|eyes?|eyesight|vision)\b/],
   ['memory', /\b(memor\w*|forget\w*|concentrat\w*|iq|cognit\w*|think straight)\b/],
   ['inflammation', /\b(inflam\w*|swelling|swollen)\b/],
   ['pain', /\b(pains?|painful|hurt(s|ing)?|sore(ness)?|cramps?|sciatica|painkillers?|aches?|aching|backaches?|arthrit\w*|neuropath\w*|fibromyalg\w*)\b/],
@@ -61,7 +66,7 @@ const asked = (rules: [string, RegExp][], query: string): string[] => {
 const SPELLING: [word: string, slug: string][] = [
   ['pregnant', 'pregnancy'], ['pregnancy', 'pregnancy'], ['breastfeeding', 'pregnancy'], ['anxiety', 'anxiety'], ['anxious', 'anxiety'], ['paranoia', 'anxiety'],
   ['depression', 'depression'], ['epilepsy', 'epilepsy'], ['seizures', 'epilepsy'], ['psychosis', 'psychosis'], ['schizophrenia', 'psychosis'], ['nausea', 'nausea'],
-  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'headache'], ['headache', 'headache'], ['autism', 'autism'], ['asthma', 'lungs'], ['breathing', 'lungs'], ['appetite', 'appetite'], ['sclerosis', 'muscle-spasms'], ['parkinson', 'muscle-spasms'], ['tourette', 'muscle-spasms'], ['colitis', 'gut'], ['diabetes', 'appetite'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
+  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'headache'], ['dementia', 'dementia'], ['alzheimer', 'dementia'], ['glaucoma', 'glaucoma'], ['fertility', 'fertility'], ['testosterone', 'fertility'], ['alcohol', 'alcohol'], ['surgery', 'surgery'], ['anaesthesia', 'surgery'], ['anesthesia', 'surgery'], ['headache', 'headache'], ['autism', 'autism'], ['asthma', 'lungs'], ['breathing', 'lungs'], ['appetite', 'appetite'], ['sclerosis', 'muscle-spasms'], ['parkinson', 'muscle-spasms'], ['tourette', 'muscle-spasms'], ['colitis', 'gut'], ['diabetes', 'appetite'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
   ['addiction', 'dependence'], ['addictive', 'dependence'], ['antidepressants', 'other-medicines'], ['medication', 'other-medicines'],
 ]
 

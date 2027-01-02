@@ -124,6 +124,44 @@
     --deep-head: #cfe0e6;
   }
 
+  // Headlights and a bar sign.
+  &[data-topic='alcohol'] {
+    --day: radial-gradient(44% 60% at 80% 42%, #b5560f, #8a3a0c 46%, #3a1206 88%) #2a0d06;
+    --deep: #2a0d06;
+    --deep-head: #ffc667;
+  }
+
+  // An iris.
+  &[data-topic='glaucoma'] {
+    --day: radial-gradient(circle at 76% 50%, #03161c 0 11%, #0f7f79 12%, #0b6470 27%, #0a3f4c 39%, #04222b 41%) #04222b;
+    --deep: #04222b;
+    --deep-head: #7fe6d6;
+  }
+
+  // Evening light that fades.
+  &[data-topic='dementia'] {
+    --day: linear-gradient(105deg, #1e1a3c 30%, #54457f 66%, #8a668f) #1e1a3c;
+    --deep: #1e1a3c;
+    --deep-head: #e6c3d2;
+  }
+
+  &[data-topic='fertility'] {
+    --day: radial-gradient(50% 66% at 78% 48%, #fff3f5, #fbd0dc 60%, #f5b9cc) #fbd0dc;
+    --day-ink: #3b0d12;
+    --day-cite: #{$trichome};
+    --deep: #3b0d12;
+    --deep-head: #fbc3d3;
+  }
+
+  // Scrubs.
+  &[data-topic='surgery'] {
+    --day: linear-gradient(170deg, #9be3d0, #d9f6ec 70%) #c2eee0;
+    --day-ink: #04302c;
+    --day-cite: #{$trichome};
+    --deep: #04302c;
+    --deep-head: #9be3d0;
+  }
+
   // The colours of sweets, which is the danger.
   &[data-topic='children-at-home'] {
     --day: linear-gradient(100deg, #ffc9e2, #fff0b0 48%, #bff5d3) #fff0b0;

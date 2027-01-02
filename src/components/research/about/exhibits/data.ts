@@ -95,6 +95,8 @@ export const NIGHT = {
 /** `range` is the place of the range in the paper's entry. */
 export interface RangeGroup {
   name: string
+  /** Here the smaller figure is the bad one, such as the chance of getting pregnant. */
+  lessIsWorse?: true
   rows: { paperId: string; range: number; who: string }[]
 }
 export const HEART: RangeGroup[] = [
@@ -296,6 +298,119 @@ export const CALLS = {
   ],
 }
 
+/* ---------- Alcohol: how badly the same people drove ---------- */
+
+export const SWERVES = {
+  paperId: 'zamarripa-2026-edibles-alcohol',
+  drives: [
+    { name: 'Placebo', score: 0.2 },
+    { name: 'A little alcohol, 0.05%', score: 1.3 },
+    { name: 'A brownie with 25 mg of THC', score: 1.5 },
+    { name: 'More alcohol, 0.08%, the legal limit in most US states', score: 1.6 },
+    { name: 'The brownie and a little alcohol', score: 2.5, both: true },
+  ],
+}
+
+/* ---------- Glaucoma: nine people, one eye each ---------- */
+
+export const EYES = {
+  paperId: 'flach-2002-thc-glaucoma-program',
+  people: 9,
+  moments: [
+    { count: 9, name: 'At first', text: 'The pressure in the eye fell in all of them.' },
+    { count: 4, name: 'Goal reached', text: 'In four it fell as far as the doctors had aimed for.' },
+    { count: 0, name: 'After nine months', text: 'The fall had not lasted, and nobody was still on it.' },
+  ],
+}
+
+/* ---------- Dementia: who was asked ---------- */
+
+export const DIAGNOSED: RangeGroup[] = [
+  {
+    name: 'Went to hospital because of cannabis',
+    rows: [
+      { paperId: 'myran-2025-cannabis-hospital-dementia', range: 1, who: 'Dementia, compared with the general population' },
+      { paperId: 'myran-2025-cannabis-hospital-dementia', range: 0, who: 'Dementia, compared with other hospital patients' },
+    ],
+  },
+  {
+    name: 'Had a diagnosis of cannabis use disorder',
+    rows: [{ paperId: 'ishrat-2026-dementia-risk', range: 0, who: 'Dementia, in US veterans' }],
+  },
+  {
+    name: 'Had ever smoked cannabis, mostly when young',
+    rows: [{ paperId: 'ding-2026-memory-complaints-women', range: 0, who: 'Complaints about memory, in women aged 65 or older' }],
+  },
+]
+
+/* ---------- Fertility: sperm in two studies, then pregnancies ---------- */
+
+export const SPERM = [
+  {
+    paperId: 'gundersen-2015-sperm-young-men',
+    name: 'Young men in Denmark',
+    text: '28% fewer in those who smoked cannabis more than once a week.',
+    numbers: [28],
+    /** For every hundred in the men who did not use cannabis. */
+    perHundred: 100 - 28,
+  },
+  {
+    paperId: 'nassan-2019-sperm-fertility-clinic',
+    name: 'Men at a US fertility clinic',
+    text: '62.7 million per mL in those who had ever smoked cannabis, against 45.4.',
+    numbers: [62.7, 45.4],
+    perHundred: Math.round((62.7 / 45.4) * 100),
+  },
+]
+export const CONCEIVING: RangeGroup[] = [
+  {
+    name: 'The chance of pregnancy in a month',
+    lessIsWorse: true,
+    rows: [
+      { paperId: 'wise-2018-trying-to-conceive', range: 0, who: 'The woman used cannabis every week' },
+      { paperId: 'wise-2018-trying-to-conceive', range: 1, who: 'The man used cannabis every week' },
+      { paperId: 'mumford-2021-trying-after-loss', range: 0, who: 'The woman used cannabis, and had lost a pregnancy before' },
+    ],
+  },
+  {
+    name: 'Losing the pregnancy',
+    rows: [
+      { paperId: 'harlow-2021-fathers-miscarriage', range: 0, who: 'The man had used cannabis every week' },
+      { paperId: 'mumford-2021-trying-after-loss', range: 1, who: 'The woman had used cannabis, and had lost a pregnancy before' },
+    ],
+  },
+]
+
+/* ---------- Operations: one sheet per study, then complications ---------- */
+
+export const AFTERWARDS = {
+  paperId: 'king-2026-pain-after-surgery',
+  studies: 42,
+  groups: [
+    { count: 14, name: 'found more pain', result: 'safety' },
+    { count: 10, name: 'found no difference', result: 'null' },
+    { count: 2, name: 'found less pain', result: 'effect' },
+    { count: 16, name: 'did not report pain', result: 'none' },
+  ],
+} as const
+export const COMPLICATIONS: RangeGroup[] = [
+  {
+    name: 'After a planned operation, with cannabis use disorder',
+    rows: [
+      { paperId: 'goel-2020-surgery-heart-attack', range: 1, who: 'A heart attack' },
+      { paperId: 'goel-2020-surgery-heart-attack', range: 0, who: 'Any complication, in the same records' },
+      { paperId: 'potnuru-2023-surgery-complications', range: 0, who: 'Death or a serious complication, in newer records' },
+    ],
+  },
+  {
+    name: 'After a new knee',
+    rows: [
+      { paperId: 'turan-2024-joint-replacement', range: 0, who: 'A blood clot in the leg' },
+      { paperId: 'turan-2024-joint-replacement', range: 1, who: 'A second operation' },
+    ],
+  },
+]
+
 /* ---------- Other medicines ---------- */
 
 /** How many times as much was in the blood, by one study. `range` is the place of its range in the data, if the abstract has one. */
@@ -469,5 +584,4 @@ export const MISSING: { name: string; words: RegExp }[] = [
   { name: 'antibiotics', words: /antibiotic|amoxicillin|rifampi/i },
   { name: 'allergy pills', words: /antihistamine|cetirizine|loratadine/i },
   { name: 'HIV medicines', words: /antiretroviral|\bHIV\b/ },
-  { name: 'anaesthetics', words: /anaesthe|anesthe/i },
 ]

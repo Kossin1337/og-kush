@@ -188,6 +188,46 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'worth-2012-cineole-asthma': { count: 247, of: 'people' },
   'hu-2025-cineole-chronic-sinusitis': { count: 291, of: 'people' },
   'vigushin-1998-limonene-cancer-phase1': { count: 42, of: 'people' },
+  'zamarripa-2026-edibles-alcohol': { count: 25, of: 'people' },
+  'simmons-2022-cannabis-alcohol-driving': { count: 1725, of: 'people' },
+  'hartman-2015-thc-blood-alcohol': { count: 32, of: 'people' },
+  'hartman-2015-cannabis-alcohol-weaving': { count: 18, of: 'people' },
+  'metrik-2026-cannabis-drinking': { count: 157, of: 'people' },
+  'subbaraman-2018-alcohol-treatment': { count: 1205, of: 'people' },
+  'dunn-2019-cutting-down-both': { count: 198, of: 'people' },
+  'dhivagaran-2026-eye-pressure-review': { count: 99, of: 'people' },
+  'tomida-2006-eye-pressure': { count: 6, of: 'people' },
+  'flach-2002-thc-glaucoma-program': { count: 9, of: 'people' },
+  'lindner-2026-dronabinol-eye-blood-flow': { count: 23, of: 'people' },
+  'bosnjak-kuharic-2021-cochrane-dementia': { count: 126, of: 'people' },
+  'herrmann-2019-nabilone-alzheimer': { count: 39, of: 'people' },
+  'rosenberg-2026-dronabinol-alzheimer': { count: 75, of: 'people' },
+  'ishrat-2026-dementia-risk': { count: 79573, of: 'people' },
+  'myran-2025-cannabis-hospital-dementia': { count: 16275, of: 'people' },
+  'ding-2026-memory-complaints-women': { count: 15378, of: 'people' },
+  'gundersen-2015-sperm-young-men': { count: 1215, of: 'people' },
+  'nassan-2019-sperm-fertility-clinic': { count: 662, of: 'people' },
+  'belladelli-2022-infertile-men': { count: 2074, of: 'people' },
+  'thistle-2017-testosterone': { count: 1577, of: 'people' },
+  'pizzol-2019-erectile-dysfunction': { count: 3395, of: 'people' },
+  'wise-2018-trying-to-conceive': { count: 4194, of: 'people' },
+  'mumford-2021-trying-after-loss': { count: 1228, of: 'people' },
+  'harlow-2021-fathers-miscarriage': { count: 3070, of: 'people' },
+  'nassan-2019-fertility-treatment': { count: 421, of: 'people' },
+  'duval-2025-thc-eggs': { count: 186, of: 'people' },
+  'potnuru-2023-surgery-complications': { count: 12422, of: 'people' },
+  'goel-2020-surgery-heart-attack': { count: 27206, of: 'people' },
+  'zhang-2021-surgery-outcomes': { count: 1676, of: 'people' },
+  'baker-2025-propofol-review': { count: 2268, of: 'people' },
+  'ratajczak-2026-anaesthetic-dose': { count: 341199, of: 'people' },
+  'king-2026-pain-after-surgery': { count: 42, of: 'studies' },
+  'yee-2026-cancer-surgery': { count: 64, of: 'people' },
+  'beaulieu-2006-nabilone-after-surgery': { count: 41, of: 'people' },
+  'turan-2024-joint-replacement': { count: 19, of: 'studies' },
+  'varela-2026-cochrane-insomnia': { count: 537, of: 'people' },
+  'walitt-2016-cochrane-fibromyalgia': { count: 72, of: 'people' },
+  'cooper-2017-nabiximols-adhd': { count: 30, of: 'people' },
+  'di-ciano-2024-older-drivers': { count: 31, of: 'people' },
 }
 
 /**
@@ -235,6 +275,12 @@ export const ADDED_UP: Record<string, number[]> = {
   'bogenschutz-2026-cbd-alcohol-ptsd': [27, 30],
   'moller-2021-silexan-driving': [50, 25],
   'vigushin-1998-limonene-cancer-phase1': [32, 10],
+  'duval-2025-thc-eggs': [62, 124],
+  'ishrat-2026-dementia-risk': [18975, 60598],
+  'harlow-2021-fathers-miscarriage': [1535, 1535],
+  'subbaraman-2018-alcohol-treatment': [206, 999],
+  'potnuru-2023-surgery-complications': [6211, 6211],
+  'zhang-2021-surgery-outcomes': [524, 1152],
 }
 
 export const TOPIC_PAGES: TopicPage[] = [
@@ -246,9 +292,11 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Cannabis medicines may improve sleep a little in people with chronic pain, pooled trials suggest.',
         cites: ['aminilari-2022-sleep', 'wang-2021-chronic-pain'],
       },
+      { text: 'For insomnia itself, the newest Cochrane review found little or no effect that matters. It calls the evidence very uncertain.', cites: ['varela-2026-cochrane-insomnia'] },
       { text: 'CBD alone did no better than placebo for insomnia in a small trial.', cites: ['narayan-2024-cbd-insomnia'] },
     ],
     people: [
+      { id: 'varela-2026-cochrane-insomnia', text: 'In 9 trials, people with insomnia slept 7.68 minutes longer on average, which could be chance. Side effects were more common than with placebo.' },
       {
         id: 'narayan-2024-cbd-insomnia',
         text: 'CBD every night for two weeks did not ease insomnia more than placebo. One objective measure, sleep efficiency, was better after two weeks.',
@@ -360,6 +408,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'schuster-2026-acute-migraine', text: 'Inhaled THC eased pain in more migraine attacks than placebo, 68.9% against 46.6% after two hours. Each kind was used for a single attack.' },
       { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. 40 women took part, and nobody got myrcene alone.' },
       { id: 'you-2024-shingles-pain', text: 'Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once, and people could notice the scent.' },
+      { id: 'walitt-2016-cochrane-fibromyalgia', text: 'This is about fibromyalgia. Two small trials of nabilone, a THC-like medicine, do not show convincingly that it helps. The review found no study of cannabis itself.' },
     ],
     lab: [
       {
@@ -854,6 +903,34 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['epilepsy', 'anxiety', 'other-medicines'],
   },
   {
+    slug: 'dementia',
+    name: 'dementia',
+    answer: [
+      { text: 'THC medicines may calm agitation in Alzheimer’s disease a little, but trials are small and their results uncertain. They made more people sleepy.', cites: ['bosnjak-kuharic-2021-cochrane-dementia', 'herrmann-2019-nabilone-alzheimer', 'rosenberg-2026-dronabinol-alzheimer'] },
+      { text: 'Does cannabis lead to dementia? People who went to hospital because of cannabis got the diagnosis more often. Studies of people who had simply used it found no clear link. None of them can show a cause.', cites: ['myran-2025-cannabis-hospital-dementia', 'ishrat-2026-dementia-risk'] },
+    ],
+    people: [
+      { id: 'bosnjak-kuharic-2021-cochrane-dementia', text: 'A Cochrane review found 4 small trials with 126 people. Behaviour and thinking changed little or not at all, and the certainty is low.' },
+      { id: 'rosenberg-2026-dronabinol-alzheimer', text: 'Agitation fell more with a THC medicine than with placebo on one of two main scales, in 75 people. It lasted 3 weeks.' },
+      { id: 'herrmann-2019-nabilone-alzheimer', text: 'Nabilone, a THC-like medicine, lowered agitation by 4 points on its scale. 45% were sleepy, against 16% on placebo.' },
+      { id: 'cury-2025-low-dose-alzheimer', text: 'After 26 weeks on a very low dose of THC and CBD, one test of memory was better than with placebo, and nothing else. The abstract does not say how many people took part.' },
+      { id: 'myran-2025-cannabis-hospital-dementia', text: '5.0% of people who went to hospital because of cannabis had a diagnosis of dementia within 5 years, against 3.6% of other hospital patients. Early dementia may itself lead to cannabis use.' },
+      { id: 'ishrat-2026-dementia-risk', text: 'In large health data from the UK and the US, people who had used cannabis did not lose memory faster. That may not hold for heavy users.' },
+      { id: 'ding-2026-memory-complaints-women', text: 'Older women who had smoked cannabis, mostly when young, more often said that their memory was getting worse. Nobody tested it.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'Whether CBD alone helps people with dementia. Our library holds no trial of it.' },
+      { text: 'How a THC medicine works over months. The newest trial of agitation lasted 3 weeks.', cites: ['rosenberg-2026-dronabinol-alzheimer'] },
+      { note: 'Whether any terpene matters for dementia in people. We hold no study of it.' },
+    ],
+    safety: [
+      { text: 'Sleepiness was more common with THC medicines. With nabilone it was 45%, against 16% on placebo.', cites: ['herrmann-2019-nabilone-alzheimer', 'rosenberg-2026-dronabinol-alzheimer'] },
+      { text: 'On one test of thinking, people did worse with nabilone than with placebo.', cites: ['herrmann-2019-nabilone-alzheimer'] },
+    ],
+    next: ['memory', 'sleep', 'other-medicines'],
+  },
+  {
     slug: 'memory',
     name: 'memory',
     answer: [
@@ -884,6 +961,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'wang-2021-chronic-pain',
         text: 'In trials for chronic pain, short-term problems with thinking were slightly more common than with placebo.',
       },
+      { id: 'cooper-2017-nabiximols-adhd', beside: true, text: 'In 30 adults with ADHD, a THC and CBD spray did no better than placebo on a test of attention and movement. It was a small pilot.' },
     ],
     lab: [
       {
@@ -894,7 +972,6 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     gaps: [
       { note: 'Whether any terpene protects memory over weeks or months.' },
-      { note: 'Whether cannabis helps or harms people with dementia. Our library holds no study of it yet.' },
     ],
     safety: [
       {
@@ -903,7 +980,38 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { text: 'The twin study does not show that heavy teenage use is safe.', cites: ['jackson-2016-twins-iq'] },
     ],
-    next: ['teenagers', 'driving', 'dependence'],
+    next: ['dementia', 'teenagers', 'driving'],
+  },
+  {
+    slug: 'alcohol',
+    name: 'alcohol',
+    harmsFirst: true,
+    answer: [
+      { text: 'Cannabis and alcohol together made people drive worse than either one alone.', cites: ['simmons-2022-cannabis-alcohol-driving', 'zamarripa-2026-edibles-alcohol'] },
+      { text: 'Whether cannabis makes people drink less is open. In a laboratory, heavy drinkers drank less right after smoking it. But people who often used it while in treatment for alcohol had more physical problems from alcohol a year later.', cites: ['metrik-2026-cannabis-drinking', 'subbaraman-2018-alcohol-treatment'] },
+    ],
+    people: [
+      { id: 'zamarripa-2026-edibles-alcohol', text: 'After a brownie with 25 mg of THC and a little alcohol, people drove worse in a simulator than with alcohol alone at 0.08%, the legal limit in most US states. It was worst 3.5 hours after the brownie. Only 25 people finished.' },
+      { id: 'simmons-2022-cannabis-alcohol-driving', text: 'The largest review here pooled 57 experiments. People weaved more with both than with either one alone. For some measures there were few data.' },
+      { id: 'hartman-2015-cannabis-alcohol-weaving', text: 'The effects of cannabis and alcohol on weaving added up, in 18 people in a simulator.' },
+      { id: 'dubois-2015-alcohol-cannabis-crash', text: 'Among US drivers in fatal crashes, those with both alcohol and THC were more likely to have made an error than those with only one. THC in the blood does not show when it was used.' },
+      { id: 'hartman-2015-thc-blood-alcohol', text: 'After the same strong cannabis vapour, the peak of THC in the blood was 67.5 μg/L with alcohol and 42.2 without. With an edible, a later trial did not see this.' },
+      { id: 'metrik-2026-cannabis-drinking', text: '157 heavy drinkers drank 19% to 27% less in a laboratory right after smoking cannabis. Their craving hardly changed, and these were single sessions.' },
+      { id: 'subbaraman-2018-alcohol-treatment', text: 'People in treatment for alcohol who used cannabis 12 times a month or more had 1.44 times as many physical problems from alcohol a year later. They may have differed from the start.' },
+      { id: 'dunn-2019-cutting-down-both', text: 'People who cut down on cannabis in treatment did not start to drink more. Only 27 of them had a problem with alcohol as well.' },
+      { id: 'bogenschutz-2026-cbd-alcohol-ptsd', text: 'CBD did not lower drinking or craving more than placebo in two small trials in people with alcohol use disorder.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'What using both often does to the body over the years. Our library holds no study of it.' },
+      { note: 'Whether any terpene matters when cannabis and alcohol meet. No study we hold looked at that.' },
+      { text: 'How long people drive worse when they drink first and eat cannabis later. The trial of edibles tested only the other order.', cites: ['zamarripa-2026-edibles-alcohol'] },
+    ],
+    safety: [
+      { text: 'The legal limit for alcohol may be too high for someone who has also used cannabis, the trial of edibles suggests. With both, driving was worse although alcohol in the breath was only 0.05%.', cites: ['zamarripa-2026-edibles-alcohol'] },
+      { text: 'Driving was worst 3.5 hours after the edible, and back to normal only by 7.5 hours.', cites: ['zamarripa-2026-edibles-alcohol'] },
+    ],
+    next: ['driving', 'dependence', 'other-medicines'],
   },
   {
     slug: 'driving',
@@ -954,10 +1062,13 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'After a capsule of myrcene alone, people made more errors when dividing their attention in a simulator. Their speed control was worse too, a borderline result. It was a pilot in men only.',
       },
       { id: 'moller-2021-silexan-driving', text: 'An oral lavender oil did not make healthy people weave more than placebo in a simulator. A sedative did worse. Nobody got cannabis, so it does not show what linalool does together with THC.' },
+      { id: 'di-ciano-2024-older-drivers', text: 'People of 68.7 years on average weaved more in a simulator 30 minutes after smoking cannabis. After 180 minutes that was no longer seen. Everyone knew that they had smoked.' },
+      { id: 'zamarripa-2026-edibles-alcohol', text: 'A brownie with 25 mg of THC made simulated driving worse, most of all after 3.5 hours. With a little alcohol on top it was worse still.' },
+      { id: 'simmons-2022-cannabis-alcohol-driving', text: 'In 57 experiments, cannabis made people weave more, and cannabis with alcohol more than either one alone.' },
     ],
     lab: [],
     gaps: [
-      { text: 'How long edibles affect driving. Effects may last longer when THC is swallowed.', cites: ['mccartney-2021-impairment'] },
+      { text: 'How long edibles affect driving in people who use cannabis often. In the one trial we hold, with people who used it about once a week, driving was back to normal by 7.5 hours.', cites: ['zamarripa-2026-edibles-alcohol'] },
       { text: 'How THC in the blood relates to driving. It did not predict who drove worse.', cites: ['marcotte-2022-driving'] },
       { note: 'Whether the amounts of myrcene in cannabis flower affect driving.' },
     ],
@@ -971,7 +1082,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['arkell-2020-driving'],
       },
     ],
-    next: ['memory', 'sleep'],
+    next: ['alcohol', 'memory', 'sleep'],
   },
   {
     slug: 'heart',
@@ -1053,7 +1164,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['nachnani-2024-interactions'],
       },
     ],
-    next: ['lungs', 'other-medicines', 'pregnancy'],
+    next: ['lungs', 'surgery', 'pregnancy'],
   },
   {
     slug: 'lungs',
@@ -1087,6 +1198,39 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'Heated terpenes break down too. In a simulated dab, adding about 10% terpenes to THC gave about four times the methacrolein and ten times the benzene. The modelled risk was still far lower than for smoking.', cites: ['meehan-atrash-2019-aerosol'] },
     ],
     next: ['cancer', 'heart', 'children-at-home'],
+  },
+  {
+    slug: 'fertility',
+    name: 'fertility and sex',
+    answer: [
+      { text: 'Studies disagree. Some find fewer sperm in men who use cannabis, one finds more. Most are snapshots that cannot show a cause.', cites: ['gundersen-2015-sperm-young-men', 'nassan-2019-sperm-fertility-clinic', 'payne-2019-male-fertility'] },
+      { text: 'Getting pregnant was not clearly harder for couples in general, but it was for women who had lost a pregnancy before. Weekly use by the man went with more miscarriages.', cites: ['wise-2018-trying-to-conceive', 'mumford-2021-trying-after-loss', 'harlow-2021-fathers-miscarriage'] },
+    ],
+    people: [
+      { id: 'wise-2018-trying-to-conceive', text: 'The chance of pregnancy was about the same with and without cannabis in 4,194 women who were trying for a baby. People reported their use themselves.' },
+      { id: 'mumford-2021-trying-after-loss', text: 'Women who had lost a pregnancy before got pregnant less often if they used cannabis (0.59). That rests on 62 women who used it.' },
+      { id: 'harlow-2021-fathers-miscarriage', text: 'If the man had used cannabis every week before, a miscarriage was 2.0 times as likely, even if the woman did not use it. It cannot show a cause.' },
+      { id: 'nassan-2019-fertility-treatment', text: 'In fertility treatment, women who smoked cannabis lost more pregnancies, but that rests on 9 women. Couples in which the man smoked it did better, which may be chance.' },
+      { id: 'duval-2025-thc-eggs', text: 'Women in fertility treatment with THC around their eggs had fewer embryos with the normal number of chromosomes, 60% against 67%.' },
+      { id: 'gundersen-2015-sperm-young-men', text: 'Young Danish men who smoked cannabis more than once a week had 28% fewer sperm. It was one sample per man.' },
+      { id: 'nassan-2019-sperm-fertility-clinic', text: 'At a US fertility clinic, men who had ever smoked cannabis had more sperm, not fewer. Most had stopped smoking it.' },
+      { id: 'belladelli-2022-infertile-men', text: 'Infertile men who had used cannabis had less testosterone and more sperm with an unusual shape. Their number of sperm did not differ.' },
+      { id: 'thistle-2017-testosterone', text: 'Testosterone was the same in US men who had ever used cannabis and those who never had.' },
+      { id: 'pizzol-2019-erectile-dysfunction', text: 'Men who smoked cannabis had trouble with erections more often: 69.1% against 34.7%. The five studies differ so much that this is uncertain.' },
+    ],
+    lab: [
+      { id: 'payne-2019-male-fertility', text: 'This review of studies in men and animals says that most point to fewer and weaker sperm. Results for testosterone do not agree.' },
+    ],
+    gaps: [
+      { note: 'Whether sperm recover after stopping, and how fast. Our library holds no study that followed men for it.' },
+      { note: 'What cannabis does to desire and pleasure. We hold no study of that in people.' },
+      { note: 'Whether any terpene plays a part. None of these studies measured terpenes.' },
+    ],
+    safety: [
+      { text: 'When the man used cannabis at least once a week before, 2.0 times as many pregnancies were lost (range 1.2 to 3.1).', cites: ['harlow-2021-fathers-miscarriage'] },
+      { text: 'In the laboratory, THC made more human eggs divide with errors.', cites: ['duval-2025-thc-eggs'] },
+    ],
+    next: ['pregnancy', 'dependence', 'depression'],
   },
   {
     slug: 'pregnancy',
@@ -1146,7 +1290,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['baker-2018-breast-milk'],
       },
     ],
-    next: ['nausea', 'dependence'],
+    next: ['fertility', 'nausea', 'dependence'],
   },
   {
     slug: 'psychosis',
@@ -1232,7 +1376,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     safety: [
       { text: 'The risk of dependence among young people who use cannabis weekly or daily could lie anywhere from 22% to 44%.', cites: ['leung-2020-cud'] },
     ],
-    next: ['teenagers', 'psychosis', 'headache'],
+    next: ['alcohol', 'teenagers', 'psychosis'],
   },
   {
     slug: 'teenagers',
@@ -1306,6 +1450,33 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'Nearly all cases happened at home: 97.7% in US reports, and 94.0% in reports from California.', cites: ['tweet-2023-edibles-children', 'schmidt-2025-california-children'] },
     ],
     next: ['teenagers', 'pregnancy', 'lungs'],
+  },
+  {
+    slug: 'glaucoma',
+    name: 'glaucoma',
+    answer: [
+      { text: 'THC can lower the pressure in the eye, but only for a few hours. In nine people with severe glaucoma the fall did not last, and all of them stopped.', cites: ['tomida-2006-eye-pressure', 'flach-2002-thc-glaucoma-program'] },
+      { text: 'CBD did not lower the pressure. A higher dose raised it for a while.', cites: ['tomida-2006-eye-pressure'] },
+    ],
+    people: [
+      { id: 'dhivagaran-2026-eye-pressure-review', text: 'The newest review found only 5 studies. THC lowered the pressure, but not clearly more than in the comparison groups.' },
+      { id: 'tomida-2006-eye-pressure', text: 'Two hours after THC under the tongue the pressure was 23.5, against 27.3 after placebo. After four hours that was gone. Only 6 people took part.' },
+      { id: 'flach-2002-thc-glaucoma-program', text: 'The pressure fell in all nine people at first, and four reached the goal. It did not last. Nobody was compared with them.' },
+      { id: 'lindner-2026-dronabinol-eye-blood-flow', text: 'A single dose of a THC medicine raised blood flow at the optic nerve, but did not change the pressure. Nobody knows yet whether that protects sight.' },
+    ],
+    lab: [
+      { id: 'miller-2018-thc-cbd-eye-pressure-mice', text: 'In mice, THC on the eye lowered the pressure, and CBD kept it from doing so.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis protects sight. No study in our library measured that.' },
+      { note: 'What daily use over years does to the pressure in the eye.' },
+      { note: 'Whether any terpene changes the pressure in the eye. We hold no study of it.' },
+    ],
+    safety: [
+      { text: 'After 40 mg of CBD under the tongue, the pressure in the eye rose from 23.2 to 25.9 four hours later.', cites: ['tomida-2006-eye-pressure'] },
+      { text: 'Side effects and a fading effect were the main problems when people with severe glaucoma used THC or cannabis.', cites: ['flach-2002-thc-glaucoma-program'] },
+    ],
+    next: ['heart', 'other-medicines', 'pain'],
   },
   {
     slug: 'inflammation',
@@ -1487,6 +1658,36 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['nausea', 'pain', 'other-medicines'],
   },
   {
+    slug: 'surgery',
+    name: 'operations and anaesthesia',
+    harmsFirst: true,
+    answer: [
+      { text: 'People who use cannabis needed somewhat more anaesthetic. The authors of one large study support asking about cannabis before an operation.', cites: ['baker-2025-propofol-review', 'ratajczak-2026-anaesthetic-dose', 'potnuru-2023-surgery-complications'] },
+      { text: 'Complications after an operation were slightly more common in some hospital records and not in others. Heart attacks were rare, but more common in people with cannabis use disorder.', cites: ['potnuru-2023-surgery-complications', 'goel-2020-surgery-heart-attack', 'zhang-2021-surgery-outcomes'] },
+    ],
+    people: [
+      { id: 'baker-2025-propofol-review', text: 'People who use cannabis needed 47.33 mg more of the anaesthetic propofol on average. The 8 studies measured it in different ways.' },
+      { id: 'ratajczak-2026-anaesthetic-dose', text: 'In a very large set of records the difference in anaesthetic was small. It was largest in people who used cannabis every day.' },
+      { id: 'potnuru-2023-surgery-complications', text: '7.73% of people with cannabis use disorder died or had a serious complication, against 6.57% of similar people without it.' },
+      { id: 'goel-2020-surgery-heart-attack', text: 'Complications taken together were as common with and without cannabis use disorder, but heart attacks were more common: 0.7% against 0.3%.' },
+      { id: 'zhang-2021-surgery-outcomes', text: 'In one hospital, serious events were not clearly more common. They were so rare that the study could have missed a difference.' },
+      { id: 'turan-2024-joint-replacement', text: 'After a new knee, blood clots in the leg and second operations were more common. Pain did not differ. These are studies of records.' },
+      { id: 'king-2026-pain-after-surgery', text: 'Of 42 studies, 14 found more pain after an operation, 10 no difference and 2 less pain. They differ too much to be pooled.' },
+      { id: 'yee-2026-cancer-surgery', text: 'After cancer surgery, people who used cannabis every week had more pain and got more opioids, but not more serious complications. Only 64 people took part.' },
+      { id: 'beaulieu-2006-nabilone-after-surgery', text: 'Given on purpose after an operation, a THC-like medicine did not help: people on the higher dose had more pain. It was a small pilot.' },
+    ],
+    lab: [],
+    gaps: [
+      { note: 'How long before an operation someone would have to stop, and whether that helps. Our library holds no trial of it.' },
+      { note: 'Whether CBD alone changes how anaesthetics work. We hold no study of it.' },
+    ],
+    safety: [
+      { text: 'The odds of a heart attack after a planned operation were 1.88 times as high with cannabis use disorder (range 1.31 to 2.69).', cites: ['goel-2020-surgery-heart-attack'] },
+      { text: 'After a new knee, the odds of a blood clot in the leg were 1.46 times as high in people who use cannabis.', cites: ['turan-2024-joint-replacement'] },
+    ],
+    next: ['pain', 'heart', 'other-medicines'],
+  },
+  {
     slug: 'other-medicines',
     name: 'other medicines',
     harmsFirst: true,
@@ -1562,7 +1763,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     gaps: [
       { text: 'How most common medicines mix with cannabis. What we hold is largely case reports.', cites: ['nachnani-2024-interactions'] },
       {
-        note: 'Cannabis together with blood pressure pills, diabetes medicines, the contraceptive pill, painkillers such as ibuprofen and paracetamol, sleeping pills, cholesterol medicines, medicines for psychosis, ADHD medicines, lithium, thyroid medicines, antibiotics, allergy pills, HIV medicines or anaesthetics. Our library holds no study of any of these. That does not mean that they are safe together.',
+        note: 'Cannabis together with blood pressure pills, diabetes medicines, the contraceptive pill, painkillers such as ibuprofen and paracetamol, sleeping pills, cholesterol medicines, medicines for psychosis, ADHD medicines, lithium, thyroid medicines, antibiotics, allergy pills or HIV medicines. Our library holds no study of any of these. That does not mean that they are safe together.',
         drawn: true,
       },
       { note: 'What THC does to people who take an antidepressant. Our library holds no study that measured it.' },
@@ -1583,7 +1784,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { text: 'The absence of a medicine from the list does not make the combination safe.', cites: ['nachnani-2024-interactions'] },
     ],
-    next: ['heart', 'epilepsy', 'cancer'],
+    next: ['surgery', 'alcohol', 'epilepsy'],
   },
 ]
 

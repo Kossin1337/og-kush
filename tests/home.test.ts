@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { noseData } from '@/components/home/noseData'
 import { planetData } from '@/components/home/planetData'
-import { GROUPS, humanTrials, isTiny, PEOPLE } from '@/components/home/trials'
+import { GROUPS, humanTrials, isTiny, NO_COUNT, PEOPLE } from '@/components/home/trials'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 
 const WORDS: Record<number, string> = { 80: 'Eighty' }
@@ -10,7 +10,8 @@ const WORDS: Record<number, string> = { 80: 'Eighty' }
 describe('people in the trials on the home page', () => {
   it('counts every human trial in the library', () => {
     const ids = papers.filter(({ evidenceLevel }) => evidenceLevel === 'rct').map(({ id }) => id)
-    expect(Object.keys(PEOPLE).sort()).toEqual(ids.sort())
+    expect([...Object.keys(PEOPLE), ...NO_COUNT].sort()).toEqual(ids.sort())
+    for (const id of NO_COUNT) expect(papers.find((paper) => paper.id === id)!.limitations).toMatch(/does not say how many|neither the number of people/)
   })
 
   it.each(Object.entries(PEOPLE))('%s: numbers stand in the entry', (id, { people, took, marked }) => {

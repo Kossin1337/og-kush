@@ -99,12 +99,7 @@ export const GAPS: Gap[] = [
   { asks: /\b(legal\w*|illegal|laws?|police|arrest\w*|fly with|jail|prison|decriminali[sz]ed)\b/, text: LAW, instead: LAWS },
   { asks: /\b(how to grow|growing (weed|cannabis)|grow (weed|cannabis|my|your)|germinat\w*|hydroponic\w*|fertili[sz]er)\b/, text: 'We have no page on growing.', instead: { title: 'Where strains come from', href: '/history' } },
   { asks: /\b(strongest|most potent|(most|highest|high|higher|strong|stronger|max\w*) (\w+ ){0,2}thc|thc (\w+ )?(strongest|highest)|thc (rich|heavy))\b/, text: 'We do not rank strains by strength. THC differs from sample to sample, also under one name.', instead: { title: 'Strains by tested THC', href: '/strains?sort=thc' } },
-  { asks: /\b(fertil\w*|infertil\w*|sperm\w*|testosterone|impoten\w*|erectile|sex drive|libido)\b/, text: nothingOn('fertility or sex'), none: true },
-  { asks: /\b(alcohol|beer|wine|drunk|hangovers?)\b/, text: 'We hold no study on cannabis and alcohol at the same time. That does not mean it is safe.', instead: OTHER_MEDICINES },
   { asks: /\b(covid\w*|corona(virus)?|flu|common cold)\b/, text: nothingOn('infections such as covid'), none: true },
-  { asks: /\b(dementia|alzheimer\w*)\b/, text: nothingOn('dementia'), instead: { title: 'Cannabis and memory', href: '/research/about/memory' } },
-  { asks: /\bglaucoma\b/, text: nothingOn('glaucoma'), instead: ALL_TOPICS, none: true },
-  { asks: /\b(fibromyalg\w*)\b/, text: nothingOn('fibromyalgia'), none: true },
   {
     asks: /\bkidney stones?\b/,
     text: 'We hold no study on cannabis and kidney stones. Two trials we hold tested a medicine of six terpenes after shock waves, and they disagree.',

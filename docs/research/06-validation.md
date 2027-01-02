@@ -385,3 +385,19 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Abrams 2007, vapour against smoke | Filed as a measurement, so the home page had no band for it and drew later trials in the wrong band | Mixed: the same THC in blood, less carbon monoxide. A test now checks that every trial has a band |
 | Statements that we hold nothing on Parkinson’s disease, Tourette syndrome, diabetes and bowel disease | True | No longer true, and removed |
 | Jack Herer, White Widow, Master Kush, Skywalker OG | One measurement | Two or three, by different labs, shown under each other. They differ |
+
+## Twelfth round: 45 more papers and five more questions
+
+**In short:** the library grew from 249 to 294 papers, and the questions it answers from 24 to 29. New: cannabis with alcohol, glaucoma, dementia, fertility and sex, operations and anaesthesia. Insomnia, fibromyalgia, ADHD and driving after an edible were added to pages we had. 2 January 2027.
+
+**How they were checked:** each entry was written from the PubMed abstract, and a script refused any number that is not in it. A second script fetched every record again and compared title, year, DOI, first author, retractions, corrections and numbers. What it flagged were numbers written as words or with a space in the thousands, which were read by hand.
+
+**What to know:** one paper was read in full (Zamarripa 2026, edibles and alcohol). The others were read as abstracts, for Duval 2025 also the first table of the open full text.
+
+| What | Decision |
+|---|---|
+| Cury 2025 (very low doses in Alzheimer’s disease) | The abstract gives no number of people, and news reports disagree. We say that we do not know, and the home page does not draw the trial |
+| Zhang 2021 (operations) | Its range (0.23 to 3.98) is too wide for the drawing. It stays in the text, and the page says that the study could have missed a difference |
+| Gundersen 2015 and Nassan 2019 (sperm) | They point in opposite directions. The page shows both, side by side |
+| Payne 2019 (male fertility) | Covers men and animals together, so it stands with the laboratory work and not with the people |
+| Statements that we hold nothing on alcohol, glaucoma, dementia, fertility, fibromyalgia and anaesthetics | No longer true, and removed |
