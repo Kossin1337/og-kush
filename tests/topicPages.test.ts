@@ -57,7 +57,12 @@ describe('participants', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
+      // States and visits were counted, not people.
+      'bachhuber-2014-medical-laws-deaths',
+      'shover-2019-laws-deaths-reversed',
       'woelk-2010-silexan-lorazepam',
+      'swartz-2025-vomiting-emergency-trend',
+      'andersen-2006-bisabolol-skin',
       'glickman-2024-bowel-disease-outcomes',
       'cury-2025-low-dose-alzheimer',
       'dubois-2015-alcohol-cannabis-crash',
@@ -118,6 +123,7 @@ describe('who looks treated', () => {
       'ricci-2022-geraniol-ibs',
       'schuster-2026-acute-migraine',
       'jetly-2015-nabilone-nightmares',
+      'chesney-2025-cbd-before-cannabis',
       'trauner-2026-autism-boys',
       'parrella-2026-autism-cbd',
     ]
@@ -140,6 +146,20 @@ describe('who looks treated', () => {
 
 /** Reviews whose whole size stands behind the result we quote, or that are drawn as one sheet. */
 const WHOLE_REVIEW = [
+  'noori-2021-opioid-dose-review',
+  'costa-2024-cannabis-opioid-treatment',
+  'fink-2026-cannabis-laws-opioids',
+  'lee-2018-plant-oils-period-pain',
+  'mejia-gomez-2021-menopause-review',
+  'sermsaksasithorn-2025-skin-review',
+  'froude-2024-adhd-use-disorder',
+  'cawkwell-2021-adhd-youth',
+  'scott-2018-thinking-young-people',
+  'mousavi-2023-type-2-diabetes',
+  'schoeler-2016-continued-use-psychosis',
+  'chesney-2025-withdrawal-psychosis',
+  'marchi-2026-cbd-psychosis-meta',
+  'di-francesco-2026-cbd-schizophrenia-meta',
   'asbridge-2012-collision',
   'braun-2024-asco-guideline',
   'dold-2023-silexan-meta',
@@ -172,6 +192,18 @@ const LEFT_OUT: Record<string, string> = {
   'kasper-2015-silexan-restlessness': 'one more trial of an oil that the page shows through a review',
   'kasper-2010-silexan-anxiety-sleep': 'one more trial of an oil that the page shows through a review',
   // These have a page of their own.
+  'kubota-2026-parkinson-pain-oil': 'on the page about movement',
+  'slawek-2026-opioid-prescriptions': 'on the page about opioids',
+  'campbell-2018-four-years-opioids': 'on the page about opioids',
+  'schrader-2021-epidermolysis-bullosa-survey': 'on the page about the skin',
+  'anelli-2026-cbd-endometriosis': 'on the page about periods',
+  'ahmed-2026-endometriosis-registry': 'on the page about periods',
+  'lee-2018-plant-oils-period-pain': 'on the page about periods',
+  'escudero-lara-2020-thc-endometriosis-mice': 'on the page about periods',
+  'cawkwell-2021-adhd-youth': 'on the page about ADHD',
+  'sermsaksasithorn-2025-skin-review': 'on the page about the skin',
+  'gao-2022-cbd-aspartame-eczema': 'on the page about the skin',
+  'roongpisuthipong-2026-cbd-oil-psoriasis': 'on the page about the skin',
   'bosnjak-kuharic-2021-cochrane-dementia': 'on the page about dementia',
   'cury-2025-low-dose-alzheimer': 'on the page about dementia',
   'ishrat-2026-dementia-risk': 'on the page about dementia',

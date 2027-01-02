@@ -34,7 +34,6 @@ const MEDICINES: [asks: RegExp, name: string][] = [
   [/\b(thyroid (med\w*|pills?)|levothyroxine)\b/, 'thyroid medicines'],
   [/\blithium\b/, 'lithium'],
   [/\b(ritalin|adderall|methylphenidate|concerta|vyvanse)\b/, 'ADHD medicines'],
-  [/\b(antipsychotics?|olanzapine|quetiapine|seroquel|risperidone|clozapine)\b/, 'antipsychotics'],
   [/\b(viagra|sildenafil|cialis|tadalafil)\b/, 'erection medicines'],
   [/\b(xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|heparin)\b/, 'this blood thinner'],
 ]
@@ -46,8 +45,6 @@ const CONDITIONS: [asks: RegExp, name: string][] = [
   [/\b(snor(e|es|ing)|sleep apn(o)?ea|apn(o)?ea)\b/, 'snoring or sleep apnoea'],
   [/\bkidney (disease|failure)\b/, 'kidney disease'],
   [/\b(hair loss|bald\w*|losing (my )?hair)\b/, 'hair loss'],
-  [/\b(menopaus\w*|hot flush\w*|hot flash\w*)\b/, 'the menopause'],
-  [/\bendometriosis\b/, 'endometriosis'],
   [/\bhepatitis\b/, 'hepatitis'],
   [/\b(herpes|cold sores?)\b/, 'herpes'],
   [/\bhiccups?\b/, 'hiccups'],
@@ -60,6 +57,11 @@ const CONDITIONS: [asks: RegExp, name: string][] = [
 export const GAPS: Gap[] = [
   ...MEDICINES.map(([asks, name]): Gap => ({ asks, text: notWith(name), instead: OTHER_MEDICINES, none: true })),
   ...CONDITIONS.map(([asks, name]): Gap => ({ asks, text: nothingOn(name), instead: ALL_TOPICS, none: true })),
+  {
+    asks: /\b(antipsychotics?|olanzapine|quetiapine|seroquel|risperidone|clozapine)\b/,
+    text: 'Trials gave CBD to people who also took medicines for psychosis, but we hold none that measured whether one changes the other. Ask a doctor or pharmacist.',
+    instead: OTHER_MEDICINES,
+  },
   {
     asks: /\b(xanax|alprazolam|valium|diazepam|ativan|lorazepam|klonopin|clonazepam|benzos?|benzodiazepines?|ambien|zolpidem|sleeping pills?)\b/,
     text: 'Of calming medicines and sleeping pills, we hold studies in people only on clobazam, with CBD. Ask a doctor or pharmacist about yours.',

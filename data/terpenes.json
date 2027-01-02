@@ -104,6 +104,14 @@
           "gulluni-2018-hemp-oil-brain"
         ],
         "mixture": true
+      },
+      {
+        "claim": "Mixed with THC in the laboratory, it made dabs release more harmful gases. In a vape cartridge, a share of 14% went with less methacrolein. No person inhaled anything.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "meehan-atrash-2021-myrcene-vape"
+        ]
       }
     ],
     "sources": [
@@ -647,6 +655,24 @@
         "paperIds": [
           "heuberger-2004-linalool-skin"
         ]
+      },
+      {
+        "claim": "In 19 trials, plant oils eased period pain more than placebo. Lavender oil was tested most often. People could smell what they got, and linalool was not tested alone.",
+        "outcome": "effect",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "lee-2018-plant-oils-period-pain"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 72 women after menopause, lavender oil capsules eased their symptoms no more than placebo. Linalool was not tested alone.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "haramshahi-2024-lavender-menopause"
+        ],
+        "mixture": true
       }
     ],
     "sources": [

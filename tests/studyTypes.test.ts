@@ -15,6 +15,7 @@ describe('the standard text about a kind of study', () => {
   })
   it('names the ones without a control group, each held against its abstract', () => {
     expect(papers.filter(({ evidenceLevel }) => evidenceLevel === 'uncontrolled').map(({ id }) => id).sort()).toEqual([
+      'ahmed-2026-endometriosis-registry',
       'anderson-2021-cbd-citalopram',
       'baker-2018-breast-milk',
       'di-ciano-2024-older-drivers',
@@ -24,6 +25,9 @@ describe('the standard text about a kind of study', () => {
       'filipsson-1996-turpentine-inhalation',
       'flach-2002-thc-glaucoma-program',
       'geffrey-2015-clobazam-children',
+      'herrmann-2015-secondhand-smoke',
+      'ittiphakorn-2023-adhd-registry',
+      'maida-2021-leg-ulcers',
       'michalsen-2024-cineole-cold',
       'miller-2013-limonene-breast',
       'morrison-2019-cbd-epilepsy-medicines',

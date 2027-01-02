@@ -370,6 +370,8 @@ export interface EntryGroup {
 /** A question papers are filed under. `href` leads to our answer, where we have written one. */
 export interface Question {
   key: string
+  /** The questions come in a few areas, each with its own heading. */
+  area: string
   heading: string
   href?: string
   /** The first sentence of our answer. */
@@ -378,7 +380,7 @@ export interface Question {
 }
 
 /** One paper can answer several questions and then stands under each of them. */
-export const groupByQuestion = (entries: LibraryEntry[], questions: Question[]): (EntryGroup & { href?: string })[] =>
+export const groupByQuestion = (entries: LibraryEntry[], questions: Question[]): (EntryGroup & Pick<Question, 'area' | 'href'>)[] =>
   questions
     .map(({ ids, ...question }) => ({ ...question, entries: entries.filter(({ id }) => ids.includes(id)) }))
     .filter((group) => group.entries.length > 0)

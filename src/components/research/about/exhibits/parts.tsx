@@ -71,7 +71,7 @@ const tickShort = (tick: number) => (tick === 1 ? 'Same' : tick < 1 ? (tick === 
 export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: number[] }) {
   const scale: Scale = [ticks[0]!, ticks.at(-1)!]
   /** Past this the figure stands left of its bar, because a phone has no room on the right. One below the line stands behind the line. */
-  const late = scale[1] / 2
+  const late = Math.min(scale[1] / 2, scale[0] * (scale[1] / scale[0]) ** 0.75)
   return (
     <>
       <div className={styles.scale} aria-hidden="true">

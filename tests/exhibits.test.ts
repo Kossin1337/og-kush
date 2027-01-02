@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import {
   BIRTH,
+  AGE,
+  BOUGHT,
   CAPSULE,
+  CLASSMATES,
+  EASED,
+  FAILED,
+  HALVED,
+  ITCH,
+  LAWS,
+  MENOPAUSE,
+  OPIOIDS,
+  PATCHES,
+  SEARCHED,
+  SPIRALS,
+  SUGAR,
+  VAPOUR,
   FEWER,
   HEART,
   KNOWN,
@@ -73,11 +88,12 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
   it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
-      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS].flatMap(({ rows }) => rows),
+      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS, ...OPIOIDS, ...VAPOUR, ...SUGAR].flatMap(({ rows }) => rows),
       ...STOPPING.groups.map(({ range }) => ({ paperId: STOPPING.paperId, range })),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
       ...BIRTH.rows.map(({ range }) => ({ paperId: BIRTH.paperId, range })),
+      ...LAWS,
       ...NOTICED,
       ...KNOWN.flatMap(({ medicines }) =>
         medicines.flatMap(({ bars = [] }) =>
@@ -113,6 +129,25 @@ describe('every number in a drawing stands in the entry it comes from', () => {
       [CALLS.paperId, CALLS.years.flatMap(({ year, children }) => [year, children])],
     ]
     expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
+  })
+  it('movement, ADHD, the skin, vaping, diabetes and periods', () => {
+    const held: [string, (number | string)[]][] = [
+      ...EASED.map(({ paperId, placebo, given, text }): [string, (number | string)[]] => [paperId, [placebo, given, ...digits(text)]]),
+      [CLASSMATES.paperId, [CLASSMATES.children, CLASSMATES.classmates, ...CLASSMATES.rows.flatMap(({ adhd, others }) => [adhd, others])]],
+      ...LAWS.map(({ paperId, from, to }): [string, number[]] => [paperId, paperId.startsWith('shover') ? [to] : [from, to]]),
+      [PATCHES.paperId, PATCHES.rows.map(({ clear }) => clear)],
+      [ITCH.paperId, ITCH.lines.flatMap(({ from, to }) => [from, to])],
+      [BOUGHT.paperId, [BOUGHT.asked, BOUGHT.informal, BOUGHT.shops]],
+      [FAILED.paperId, FAILED.rows.flatMap(({ share, tested }) => [share, tested])],
+      [AGE.paperId, [AGE.before, AGE.after]],
+      [HALVED.paperId, [HALVED.women, HALVED.share]],
+      [MENOPAUSE.paperId, MENOPAUSE.lines.flatMap(({ from, to }) => [from, to])],
+      [SEARCHED.paperId, [SEARCHED.records, SEARCHED.fit]],
+      ...[...SUGAR, ...VAPOUR, ...OPIOIDS].flatMap(({ rows }) => rows.map(({ paperId, who }): [string, string[]] => [paperId, digits(who)])),
+    ]
+    const notes: Record<string, string> = { 'porr-2020-diabetes-review': '450', 'kinney-2020-ketoacidosis': '' }
+    expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(`${entry(id)} ${notes[id] ?? ''}`, number)).map((number) => `${id}: ${number}`))).toEqual([])
+    for (const id of SPIRALS.paperIds) expect(known.get(id)!.finding).toMatch(/^NULL RESULT.*(tremor|shaking).*did not clearly differ/i)
   })
   it('pregnancy names the studies behind each figure', () => {
     const lo = entry(BIRTH.paperId)
@@ -170,6 +205,12 @@ describe('every number in a drawing stands in the entry it comes from', () => {
 
 /** The word stands in the entry, but nobody got that medicine together with cannabis. */
 const NOT_TOGETHER: Record<string, string> = {
+  'mousavi-2023-type-2-diabetes': 'who gets diabetes',
+  'danielsson-2016-type-2-diabetes': 'who gets diabetes',
+  'kinney-2020-ketoacidosis': 'people with diabetes, and nothing on their medicines',
+  'porr-2020-diabetes-review': 'people with diabetes, and nothing on their medicines',
+  'smith-2025-thcv-weight': 'people without diabetes',
+  'mejia-gomez-2021-menopause-review': 'women with HIV, and no word on their medicines',
   'jadoon-2016-type-2-diabetes': 'people with diabetes, and no word on their medicines',
   'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, one after the other',
   'kim-2014-camphene-liver': 'mice, and signals of insulin in the body',
@@ -211,6 +252,13 @@ it('shows only papers that the page itself explains', () => {
     dementia: DIAGNOSED.flatMap(({ rows }) => rows.map(({ paperId }) => paperId)),
     fertility: [...SPERM.map(({ paperId }) => paperId), ...CONCEIVING.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     surgery: [AFTERWARDS.paperId, ...COMPLICATIONS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    movement: [...SPIRALS.paperIds, ...EASED.map(({ paperId }) => paperId)],
+    adhd: [CLASSMATES.paperId],
+    opioids: [...LAWS, ...OPIOIDS.flatMap(({ rows }) => rows)].map(({ paperId }) => paperId),
+    skin: [PATCHES.paperId, ITCH.paperId],
+    vaping: [BOUGHT.paperId, ...VAPOUR.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    diabetes: [AGE.paperId, ...SUGAR.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    periods: [HALVED.paperId, MENOPAUSE.paperId, SEARCHED.paperId],
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
   }
   for (const [slug, ids] of Object.entries(used)) {

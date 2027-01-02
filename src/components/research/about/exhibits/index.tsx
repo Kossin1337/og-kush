@@ -22,6 +22,7 @@ import {
   SHARES,
   STOPPING,
 } from './data'
+import { Classmates, Clouds, Halves, Laws, Patches, Spirals, Sugar } from './comparisons'
 import { Diagnosed, Eyes, Fertility, Surgery, Swerves } from './everyday'
 import { along, Field, From, Head, Key, RangeRows, type Scale, shown, vars } from './parts'
 import { Attacks, Children, Crohn, Spasms, Vaping } from './stories'
@@ -559,5 +560,12 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   depression: { Drawing: NoTrial, place: 'beside' },
   psychosis: { Drawing: Pillars, place: 'beside' },
   dependence: { Drawing: Shares, place: 'below' },
+  movement: { Drawing: Spirals, place: 'below' },
+  adhd: { Drawing: Classmates, place: 'below' },
+  opioids: { Drawing: Laws, place: 'below' },
+  skin: { Drawing: Patches, place: 'below' },
+  vaping: { Drawing: Clouds, place: 'below' },
+  diabetes: { Drawing: Sugar, place: 'below' },
+  periods: { Drawing: Halves, place: 'below' },
   'other-medicines': { Drawing: Medicines, place: 'below' },
 }

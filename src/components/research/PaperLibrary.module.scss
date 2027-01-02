@@ -504,6 +504,36 @@
   line-height: 1.5;
 }
 
+/* Six areas, then their questions. */
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  a {
+    @include pill($mist, $leaf);
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+
+    &:hover {
+      background: $limegreen;
+    }
+  }
+}
+
+.area {
+  margin: clamp(2.75rem, 5vw, 4.5rem) 0 0.5rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  scroll-margin-top: 6rem;
+
+  .areas + & {
+    margin-top: 2.25rem;
+  }
+}
+
 /* Closed, a question is one line: its name, its papers as a flower head, their number. */
 .group {
   interpolate-size: allow-keywords;
@@ -529,6 +559,8 @@
     align-items: center;
     gap: 0.9rem;
     min-height: 4rem;
+    // Names of two lines keep apart.
+    padding: 0.55rem 0;
     cursor: pointer;
     list-style: none;
 
@@ -547,7 +579,7 @@
       @include given;
     }
 
-    &:hover h2 {
+    &:hover :is(h2, h3) {
       background-size: 100% 42%;
     }
 
@@ -560,7 +592,7 @@
     }
   }
 
-  h2 {
+  > summary :is(h2, h3) {
     margin: 0;
     // A marker pen runs under the name.
     background: linear-gradient($limegreen, $limegreen) 0 88% / 0 42% no-repeat;
@@ -569,7 +601,7 @@
     transition: background-size 0.45s $ease;
   }
 
-  &[open] > summary h2 {
+  &[open] > summary :is(h2, h3) {
     background-size: 100% 42%;
   }
 

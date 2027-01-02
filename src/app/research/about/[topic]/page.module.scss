@@ -252,6 +252,62 @@
     --seed-safety: #c4410f;
   }
 
+  // Ink on squared paper, for the drawing test.
+  &[data-topic='movement'] {
+    --day: repeating-linear-gradient(#{rgba(#1d3fb8, 0.13)} 0 1px, transparent 1px 2rem), repeating-linear-gradient(90deg, #{rgba(#1d3fb8, 0.13)} 0 1px, transparent 1px 2rem), #f3f6ff;
+    --day-ink: #101f5c;
+    --day-cite: #dfe6ff;
+    --deep: #101f5c;
+    --deep-head: #b9c8ff;
+  }
+
+  // Many things at once.
+  &[data-topic='adhd'] {
+    --day: radial-gradient(18% 30% at 62% 24%, #ffe45c, transparent 72%), radial-gradient(20% 32% at 88% 40%, #ff9ec4, transparent 72%), radial-gradient(20% 34% at 70% 78%, #7fdcff, transparent 72%), #fff8d6;
+    --day-ink: #33104a;
+    --day-cite: #{$trichome};
+    --deep: #33104a;
+    --deep-head: #ffe45c;
+  }
+
+  // Poppies at dusk.
+  &[data-topic='opioids'] {
+    --day: radial-gradient(40% 54% at 78% 58%, #b82a16, #7f120f 56%, #3c0610) #3c0610;
+    --deep: #2b0410;
+    --deep-head: #ffb09c;
+  }
+
+  // Bare skin.
+  &[data-topic='skin'] {
+    --day: radial-gradient(60% 80% at 82% 30%, #ffe3cf, #f6c3a2 60%, #e9a67e) #f6c3a2;
+    --day-ink: #3a1608;
+    --day-cite: #fff0e6;
+    --deep: #3a1608;
+    --deep-head: #ffcfae;
+  }
+
+  // A cloud in the dark.
+  &[data-topic='vaping'] {
+    --day: radial-gradient(60% 66% at 74% 34%, #5d6c96, #36415f 58%, #161c30) #161c30;
+    --deep: #161c30;
+    --deep-head: #c9d5f5;
+  }
+
+  &[data-topic='diabetes'] {
+    --day: linear-gradient(150deg, #cfe9ff, #eef8ff 60%) #dff0ff;
+    --day-ink: #0a2b46;
+    --day-cite: #{$trichome};
+    --deep: #0a2b46;
+    --deep-head: #a5d8ff;
+  }
+
+  // A hot water bottle in the dark.
+  &[data-topic='periods'] {
+    --day: radial-gradient(46% 60% at 76% 54%, #ba274f, #821542 56%, #3f0a2c) #3f0a2c;
+    --deep: #3f0a2c;
+    --deep-head: #ffb3cb;
+  }
+
   &[data-topic='other-medicines'] {
     --day: linear-gradient(250deg, #d5f2ea, #{$trichome} 75%) #{$trichome};
     --day-cite: #c4ecdf;

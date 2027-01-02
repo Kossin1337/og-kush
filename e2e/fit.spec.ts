@@ -85,3 +85,16 @@ test('a finding taller than the window can be read to its end before the limits 
   await page.evaluate(() => scrollBy({ top: 20, behavior: 'instant' }))
   await expect.poll(async () => Math.abs((await link.boundingBox())!.y - before)).toBeLessThan(2)
 })
+
+// A range without its upper end is another range. Nothing scrolls sideways here, so a cut figure would go unnoticed.
+for (const topic of ['heart', 'gut', 'lungs', 'dementia', 'fertility', 'surgery', 'opioids', 'vaping', 'diabetes']) {
+  test(`the figures of every range on ${topic} stay on a narrow phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.goto(`/research/about/${topic}`)
+    const cut = await page.locator('figure li span:has(> b):has(> small)').evaluateAll((labels) =>
+      labels.filter((label) => label.getBoundingClientRect().left < 0 || label.getBoundingClientRect().right > innerWidth).map((label) => label.textContent),
+    )
+    expect(cut).toEqual([])
+    expect(await page.locator('figure li span:has(> b):has(> small)').count()).toBeGreaterThan(1)
+  })
+}

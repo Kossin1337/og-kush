@@ -1,0 +1,579 @@
+@use '../../../../styles/tokens' as *;
+
+/* Drawings of the pages on movement, ADHD, opioids, the skin, vaping, diabetes and periods. What they share is in Exhibits.module.scss. */
+
+@mixin lead {
+  max-width: 30em;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.45;
+}
+
+@mixin caption {
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+/* ---------- Two of the same ---------- */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 6vw, 7rem);
+  max-width: 76rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.9;
+  }
+}
+
+/* ---------- Movement ---------- */
+
+.spirals {
+  .pair {
+    max-width: 62rem;
+  }
+
+  .pair path {
+    fill: none;
+    stroke: $trichome;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pair > div:last-child {
+    path {
+      stroke: var(--deep-head);
+    }
+
+    p {
+      color: var(--deep-head);
+    }
+  }
+}
+
+.eased {
+  --tall: clamp(8rem, 14vw, 13rem);
+
+  display: grid;
+  gap: 3.5rem clamp(2rem, 5vw, 5rem);
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  h4 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+    line-height: 1.1;
+  }
+
+  // Bars hang from one line, as far as complaints fell.
+  li > div:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(0.75rem, 1.5vw, 1.5rem);
+    border-top: 4px solid var(--deep-head);
+
+    > div {
+      display: grid;
+      grid-template-rows: var(--tall) auto;
+
+      --bar: #{$trichome};
+    }
+
+    > div:last-child {
+      --bar: var(--deep-head);
+    }
+
+    i {
+      display: block;
+      height: calc(var(--drop) * 100%);
+      border-radius: 0 0 1.25rem 1.25rem;
+      background: var(--bar);
+    }
+
+    p {
+      margin: 0.8rem 0 0;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    b {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: clamp(2.2rem, 4vw, 3.75rem);
+      line-height: 0.9;
+    }
+  }
+
+  [data-result='effect'] > div:first-of-type > div:last-child {
+    --bar: var(--seed-effect);
+  }
+
+  li > p {
+    margin: 1.25rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+
+    svg {
+      margin-right: 0.35rem;
+      vertical-align: -0.3em;
+    }
+  }
+}
+
+/* ---------- ADHD ---------- */
+
+.classmates {
+  ul {
+    display: grid;
+    gap: 3.5rem clamp(2rem, 5vw, 5.5rem);
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  li > svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  circle {
+    fill: #{rgba($trichome, 0.16)};
+
+    &[data-on='both'] {
+      fill: $trichome;
+    }
+
+    &[data-on='more'] {
+      fill: var(--seed-safety);
+    }
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.9rem;
+    color: var(--deep-head);
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  li > p {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin: 0.35rem 0 0;
+    color: var(--seed-safety);
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.2;
+
+    &[data-others] {
+      color: $trichome;
+    }
+  }
+
+  b {
+    min-width: 2.1em;
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- Opioids: down from the line, then up from it ---------- */
+
+.laws ol {
+  // One percent of deaths, so both bars share a scale.
+  --point: clamp(0.2rem, 0.36vw, 0.33rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 5vw, 6rem);
+  max-width: 70rem;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: calc(48 * var(--point)) calc(40 * var(--point)) auto;
+    gap: 0;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0;
+  }
+
+  // What would be expected.
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(48 * var(--point));
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: 4px;
+    margin-top: -2px;
+    background: $trichome;
+  }
+
+  li > div {
+    position: relative;
+    grid-row: 2;
+    color: var(--seed-effect);
+
+    i {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: calc(var(--value) * var(--point));
+      border-radius: 0 0 1.5rem 1.5rem;
+      background: currentColor;
+    }
+
+    i[data-range] {
+      right: 42%;
+      left: 42%;
+      top: calc(var(--low) * var(--point));
+      height: calc((var(--high) - var(--low)) * var(--point));
+      border-radius: 99rem;
+      background: $trichome;
+    }
+  }
+
+  li[data-more] > div {
+    grid-row: 1;
+    color: var(--seed-safety);
+
+    i {
+      top: auto;
+      bottom: 0;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+
+    i[data-range] {
+      bottom: calc(var(--low) * var(--point));
+      border-radius: 99rem;
+    }
+  }
+
+  li > p {
+    grid-row: 3;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(2.4rem, 7vw, 6.5rem);
+    line-height: 0.95;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 400;
+  }
+}
+
+/* ---------- The skin ---------- */
+
+.patches > ul {
+  display: grid;
+  gap: 2.75rem clamp(1.5rem, 4vw, 4.5rem);
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  polygon {
+    fill: #e0503a;
+
+    &[data-clear] {
+      fill: #ffdcc2;
+    }
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    line-height: 0.95;
+  }
+}
+
+/* ---------- Lines that fall, and what to make of them ---------- */
+
+.beside {
+  display: grid;
+  gap: 2rem clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+
+  > div:last-child > p {
+    @include lead;
+  }
+}
+
+.slopes {
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  // The placebo line is the wide one below, so that two equal lines can both be seen.
+  path {
+    fill: none;
+    stroke: var(--seed-effect);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  circle {
+    fill: var(--seed-effect);
+  }
+
+  [data-placebo] {
+    path {
+      stroke: $trichome;
+      stroke-width: 14;
+    }
+
+    circle {
+      fill: $trichome;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+    margin-top: 1.75rem;
+  }
+
+  li {
+    color: var(--seed-effect);
+
+    &[data-placebo] {
+      color: $trichome;
+    }
+  }
+
+  strong {
+    display: block;
+    font-weight: 650;
+  }
+
+  b {
+    font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- Vaping ---------- */
+
+.clouds .puffs {
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  circle {
+    fill: #{rgba($trichome, 0.2)};
+
+    &[data-from='informal'] {
+      fill: var(--seed-safety);
+    }
+
+    &[data-from='shop'] {
+      fill: var(--deep-head);
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    margin-top: 1.5rem;
+
+    @include from($bp-md) {
+      grid-template-columns: minmax(0, 78fr) minmax(0, 22fr);
+    }
+  }
+
+  li {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    max-width: 24em;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.2;
+
+    &[data-from='informal'] {
+      color: var(--seed-safety);
+    }
+
+    &[data-from='shop'] {
+      color: var(--deep-head);
+    }
+  }
+
+  b {
+    display: block;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.95;
+  }
+}
+
+.clouds .samples {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  li {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  path {
+    stroke: #{rgba($trichome, 0.3)};
+    stroke-width: 7.4;
+    stroke-linecap: round;
+  }
+
+  [data-failed] {
+    stroke: var(--seed-safety);
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    display: block;
+    color: var(--seed-safety);
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    line-height: 0.95;
+  }
+}
+
+/* ---------- Diabetes: bars that stop short of the same odds ---------- */
+
+.sugar > ol {
+  display: grid;
+  gap: 2rem;
+  max-width: 70rem;
+  border-right: 4px solid $trichome;
+
+  li {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  p {
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+  }
+
+  b {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 0.95;
+  }
+
+  i {
+    display: block;
+    width: calc(var(--odds) * 100%);
+    height: clamp(2.5rem, 5vw, 4.5rem);
+    border-radius: 0 1.25rem 1.25rem 0;
+    background: var(--deep-head);
+  }
+
+  li:first-child i {
+    background: color-mix(in srgb, var(--deep-head) 45%, var(--deep));
+  }
+}
+
+/* ---------- Periods ---------- */
+
+.halved {
+  .pair > div {
+    --mark: #{$trichome};
+
+    max-width: 30rem;
+  }
+
+  .pair > div:last-child {
+    --mark: var(--deep-head);
+
+    color: var(--deep-head);
+  }
+
+  .slopes {
+    --seed-effect: var(--deep-head);
+  }
+}
+
+.records {
+  display: block;
+  width: 100%;
+  max-width: 76rem;
+
+  path {
+    stroke: #{rgba($trichome, 0.28)};
+    stroke-width: 6.6;
+    stroke-linecap: round;
+  }
+
+  [data-fit] {
+    stroke: var(--deep-head);
+    stroke-width: 9;
+  }
+}

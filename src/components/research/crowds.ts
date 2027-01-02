@@ -8,6 +8,8 @@ import { fieldOf } from '../terpenes/ink'
 export interface Crowd {
   /** Null when the summary we could read does not say. */
   n: number | null
+  /** What was counted, where it was not people: "US states, not people". Then `n` is null. */
+  counted?: string
   /** Percent of them the result is about, by terpene where that differs. They get another colour. */
   share?: number | Record<string, number>
   /** The same as a count. */
@@ -230,13 +232,57 @@ export const CROWDS: Record<string, Crowd> = {
   'gulluni-2018-hemp-oil-brain': { n: 5 },
   'andersen-2006-bisabolol-skin': { n: null },
   'sidney-1997-cannabis-cancer': { n: 64855 },
+  'lee-2018-plant-oils-period-pain': { n: null },
+  'liu-2024-parkinson-cbd-thc': { n: 61, who: 'patients' },
+  'kubota-2026-parkinson-pain-oil': { n: 101, who: 'patients' },
+  'peball-2020-nabilone-parkinson': { n: 47, who: 'patients' },
+  'longardner-2025-essential-tremor': { n: 7, who: 'men' },
+  'santos-de-alencar-2021-cbd-tremor': { n: 19, who: 'patients' },
+  'lopez-sendon-moreno-2016-huntington': { n: 26, who: 'patients' },
+  'silkiss-2023-cbd-eyelid-spasm': { n: 12, who: 'patients' },
+  'molina-2018-adhd-young-adults': { n: 805 },
+  'ittiphakorn-2023-adhd-registry': { n: 68, who: 'adults' },
+  'slawek-2026-opioid-prescriptions': { n: 204, who: 'adults' },
+  'campbell-2018-four-years-opioids': { n: 1514, who: 'people with lasting pain' },
+  'hurd-2019-cbd-heroin-craving': { n: 42 },
+  'london-2025-cbd-with-buprenorphine': { n: 30, who: 'people in treatment' },
+  'costa-2024-cannabis-opioid-treatment': { n: 8367, who: 'people in ten studies' },
+  'gao-2022-cbd-aspartame-eczema': { n: 57, who: 'people with eczema' },
+  'roongpisuthipong-2026-cbd-oil-psoriasis': { n: 28, who: 'people with psoriasis' },
+  'anumas-2024-cream-dialysis-itch': { n: 60, who: 'people on dialysis' },
+  'schrader-2021-epidermolysis-bullosa-survey': { n: 71, who: 'patients' },
+  'maida-2021-leg-ulcers': { n: 14, who: 'patients' },
+  'sack-2020-cannabis-farm-workers': { n: 31, who: 'workers' },
+  'spindle-2018-vapour-smoke': { n: 17, who: 'healthy adults' },
+  'herrmann-2015-secondhand-smoke': { n: 12, who: 'people who did not use cannabis' },
+  'ellington-2020-evali-sources': { n: 2602, who: 'patients' },
+  'benedict-2020-fungal-infections': { n: 21612775, who: 'insured people' },
+  'mcgraw-2023-metals-blood': { n: 7254, who: 'adults' },
+  'braymiller-2020-vaping-symptoms': { n: 2553, who: 'young adults' },
+  'danielsson-2016-type-2-diabetes': { n: 17833, who: 'adults' },
+  'kinney-2020-ketoacidosis': { n: 932, who: 'adults with type 1 diabetes' },
+  'smith-2025-thcv-weight': { n: 44, who: 'adults' },
+  'anelli-2026-cbd-endometriosis': { n: 102, who: 'women' },
+  'ahmed-2026-endometriosis-registry': { n: 101, who: 'women' },
+  'haramshahi-2024-lavender-menopause': { n: 72, who: 'women' },
+  'marchi-2026-cbd-psychosis-meta': { n: 288, who: 'people in eight trials' },
+  'di-francesco-2026-cbd-schizophrenia-meta': { n: 204, who: 'people in five trials' },
+  'chesney-2025-cbd-before-cannabis': { n: 30, who: 'people with schizophrenia' },
+  'schoeler-2016-continued-use-psychosis': { n: 16565, who: 'people in 24 studies' },
+  'ruberto-2021-haloperidol-vomiting': { n: 30, who: 'patients' },
+  'dean-2020-capsaicin-vomiting': { n: 30, who: 'patients' },
+  'bachhuber-2014-medical-laws-deaths': { n: null, counted: 'US states, not people' },
+  'shover-2019-laws-deaths-reversed': { n: null, counted: 'US states, not people' },
+  'swartz-2025-vomiting-emergency-trend': { n: null, counted: 'Hospital visits, not people' },
+  'alayash-2021-genes-weight': { n: 322154, who: 'people, by their genes' },
+  'glodosky-2026-vomiting-how-common': { n: 10255, who: 'people who use cannabis' },
 }
 
 const numbers = new Intl.NumberFormat('en-GB')
 
 /** More figures than this would be dust, so then each one stands for more people. */
 const MOST = 5500
-export const peoplePerFigure = (n: number): number => [1, 10, 50, 100, 1000].find((each) => n / each <= MOST)!
+export const peoplePerFigure = (n: number): number => [1, 10, 50, 100, 1000, 10000].find((each) => n / each <= MOST)!
 
 const shareOf = ({ share }: Crowd, terpene?: string) => (typeof share === 'number' ? share : terpene ? share?.[terpene] : undefined)
 export const markedIn = (crowd: Crowd, terpene?: string): number =>
@@ -257,9 +303,9 @@ export interface Figure {
 }
 
 function crowdFigure(crowd: Crowd, tone: Tone, terpene?: string): Figure {
-  const { n, who = 'people', marked, did } = crowd
+  const { n, who = 'people', marked, did, counted } = crowd
   // One figure would read as a study of one person.
-  if (n === null) return { file: SUBJECT_FIGURE.reviews, caption: 'The summary does not say how many people' }
+  if (n === null) return { file: SUBJECT_FIGURE.reviews, caption: counted ?? 'The summary does not say how many people' }
   const each = peoplePerFigure(n)
   const figures = Math.round(n / each)
   const red = markedIn(crowd, terpene)

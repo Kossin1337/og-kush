@@ -13,10 +13,24 @@ const PLANT: { key: string; heading: string; topics: string[] }[] = [
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
+/** Where a question stands in the library. Forty of them in one row would be a list nobody reads. */
+export const AREAS: { area: string; topics: string[] }[] = [
+  { area: 'Sleep and mind', topics: ['sleep', 'anxiety', 'depression', 'ptsd', 'bipolar', 'psychosis', 'adhd', 'autism', 'memory', 'dementia', 'dependence'] },
+  { area: 'Pain and movement', topics: ['pain', 'opioids', 'headache', 'periods', 'muscle-spasms', 'movement', 'epilepsy', 'exercise'] },
+  {
+    area: 'The body',
+    topics: ['cancer', 'nausea', 'appetite', 'gut', 'liver', 'diabetes', 'heart', 'lungs', 'skin', 'mouth', 'glaucoma', 'inflammation'],
+  },
+  { area: 'Ages and family', topics: ['fertility', 'pregnancy', 'children-at-home', 'teenagers', 'older-people', 'pets'] },
+  { area: 'Using it', topics: ['too-much', 'vaping', 'tobacco', 'alcohol', 'driving', 'other-medicines', 'surgery'] },
+]
+const PLANT_AREA = 'The plant itself'
+
 /** Every paper stands under at least one question: our topic pages first, then the plant, then whatever is left. */
 export function questionsFor(papers: Paper[]): Question[] {
   const questions: Question[] = [
-    ...TOPIC_PAGES.map(({ slug, name, answer, people, lab }) => ({
+    ...AREAS.flatMap(({ area, topics }) => topics.flatMap((topic) => TOPIC_PAGES.filter(({ slug }) => slug === topic).map((page) => ({ area, ...page })))).map(({ area, slug, name, answer, people, lab }) => ({
+      area,
       key: slug,
       heading: capital(name),
       href: topicHref(slug),
@@ -24,6 +38,7 @@ export function questionsFor(papers: Paper[]): Question[] {
       ids: [...people, ...lab].map(({ id }) => id),
     })),
     ...PLANT.map(({ key, heading, topics }) => ({
+      area: PLANT_AREA,
       key,
       heading,
       ids: papers.filter((paper) => paper.topics?.some((topic) => topics.includes(topic))).map(({ id }) => id),
@@ -31,8 +46,8 @@ export function questionsFor(papers: Paper[]): Question[] {
   ]
   const filed = new Set(questions.flatMap(({ ids }) => ids))
   const alone = papers.filter(({ id }) => !filed.has(id) && substanceOf({ id }) === 'terpene').map(({ id }) => id)
-  if (alone.length > 0) questions.push({ key: 'terpenes', heading: 'What else do terpenes do on their own?', ids: alone })
+  if (alone.length > 0) questions.push({ area: PLANT_AREA, key: 'terpenes', heading: 'What else do terpenes do on their own?', ids: alone })
   for (const id of alone) filed.add(id)
   const rest = papers.filter(({ id }) => !filed.has(id)).map(({ id }) => id)
-  return rest.length > 0 ? [...questions, { key: 'rest', heading: 'More on safety and the body', ids: rest }] : questions
+  return rest.length > 0 ? [...questions, { area: PLANT_AREA, key: 'rest', heading: 'More on safety and the body', ids: rest }] : questions
 }

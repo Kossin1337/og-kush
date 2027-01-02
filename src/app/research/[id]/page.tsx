@@ -150,7 +150,7 @@ export default async function PaperPage({ params }: Props) {
       </section>
 
       <section className={styles.studied}>
-        <StudyScale subject={subject} uncounted={CROWDS[paper.id]?.n === null} />
+        <StudyScale subject={subject} uncounted={CROWDS[paper.id]?.n === null && !CROWDS[paper.id]!.counted} />
         <div>
           <h2>{subject === 'people' && isReview(paper) ? 'This paper collects studies in people.' : WHO[subject]}</h2>
           <div>

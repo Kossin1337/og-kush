@@ -13,8 +13,12 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 34rem;
   overflow: hidden;
+
+  // The stage is pinned, so on a phone held sideways it must not be taller than the window.
+  @media (min-height: 24rem) and (orientation: portrait) {
+    min-height: 34rem;
+  }
 
   .still & {
     position: relative;

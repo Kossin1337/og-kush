@@ -164,7 +164,7 @@ export function Vaping() {
       <From ids={[paperId]} />
       <h3 className={shared.second}>Daily users, asked about their lungs</h3>
       <Key faint="No clear difference" />
-      <RangeRows groups={BREATHING} ticks={[0.5, 1, 2, 4]} />
+      <RangeRows groups={BREATHING} ticks={[0.25, 0.5, 1, 2, 4]} />
       <p className={shared.note}>
         The odds compared with adults who had not inhaled cannabis in the past month. A survey cannot show which came first, the
         cannabis or the illness.

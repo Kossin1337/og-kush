@@ -38,6 +38,9 @@ export const MORE_COUNTS: Record<string, number> = {
  * Keyed by the papers of the finding. A finding without an entry shows its full text instead.
  */
 export const TOPIC: Record<string, string> = {
+  'lee-2018-plant-oils-period-pain': 'Period pain, with plant oils',
+  'haramshahi-2024-lavender-menopause': 'Menopause, with lavender oil',
+  'meehan-atrash-2021-myrcene-vape': 'Harmful gases from dabs and vapes',
   'alizadeh-2022-bcp-food-addiction': 'Food addiction and appetite',
   'audrain-2014-oxidized-terpenes-allergy': 'Skin reactions once it is oxidized',
   'dalavaye-2024-humulene-review': 'A review of 340 articles found no study',

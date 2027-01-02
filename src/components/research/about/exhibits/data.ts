@@ -580,7 +580,6 @@ export const MISSING: { name: string; words: RegExp }[] = [
   { name: 'painkillers such as ibuprofen and paracetamol', words: /ibuprofen|paracetamol|acetaminophen|aspirin|naproxen|nsaid/i },
   { name: 'sleeping pills', words: /sleeping pill|zopiclone|hypnotic drug/i },
   { name: 'cholesterol medicines', words: /\bstatin|atorvastatin|simvastatin|cholesterol medicine/i },
-  { name: 'medicines for psychosis', words: /antipsychotic|olanzapine|quetiapine|clozapine|risperidone/i },
   { name: 'ADHD medicines', words: /methylphenidate|amphetamine salts|ritalin|adderall/i },
   { name: 'lithium', words: /lithium/i },
   { name: 'thyroid medicines', words: /thyroxine|thyroid medicine/i },
@@ -588,3 +587,144 @@ export const MISSING: { name: string; words: RegExp }[] = [
   { name: 'allergy pills', words: /antihistamine|cetirizine|loratadine/i },
   { name: 'HIV medicines', words: /antiretroviral|\bHIV\b/ },
 ]
+
+/* ---------- Parkinson's disease, tremor and tics ---------- */
+
+/** Two trials of essential tremor, both without a clear difference. */
+export const SPIRALS = { paperIds: ['longardner-2025-essential-tremor', 'santos-de-alencar-2021-cbd-tremor'] }
+export const EASED: { paperId: string; name: string; placebo: number; given: number; text: string; result: PaperResult }[] = [
+  {
+    paperId: 'liu-2024-parkinson-cbd-thc',
+    name: 'Parkinson’s disease',
+    placebo: 2.77,
+    given: 4.57,
+    text: 'Points less on a scale of 0 to 132 for movement. 61 people took an oil with CBD and a little THC, or placebo. The gap may be chance.',
+    result: 'null',
+  },
+  {
+    paperId: 'muller-vahl-2023-tics',
+    name: 'Tics',
+    placebo: 9.1,
+    given: 21.9,
+    text: 'Percent of people whose tics fell by at least a quarter. 97 people used a THC and CBD spray, or placebo. The gap may be chance.',
+    result: 'null',
+  },
+  {
+    paperId: 'mosley-2023-tourette',
+    name: 'Severe Tourette syndrome',
+    placebo: 2.5,
+    given: 8.9,
+    text: 'Points less on the tic score. 22 people took an oil with THC and CBD, and placebo. A clear gap, in a very small trial.',
+    result: 'effect',
+  },
+]
+
+/* ---------- ADHD: out of a hundred young adults ---------- */
+
+export const CLASSMATES = {
+  paperId: 'molina-2018-adhd-young-adults',
+  children: 547,
+  classmates: 258,
+  rows: [
+    { name: 'use cannabis every week', adhd: 32.8, others: 21.3 },
+    { name: 'use it every day', adhd: 22.4, others: 10.9 },
+    { name: 'had begun young', adhd: 48.5, others: 34.7 },
+  ],
+}
+
+/* ---------- Opioids: one method, two answers, in percent ---------- */
+
+export const LAWS = [
+  { paperId: 'bachhuber-2014-medical-laws-deaths', range: 0, more: false, from: 1999, to: 2010 },
+  { paperId: 'shover-2019-laws-deaths-reversed', range: 0, more: true, from: 1999, to: 2017 },
+]
+export const OPIOIDS: RangeGroup[] = [
+  {
+    name: 'Cannabis medicine next to opioids, compared with placebo',
+    rows: [
+      { paperId: 'noori-2021-opioid-dose-review', range: 0, who: 'Nausea, in people with cancer pain' },
+      { paperId: 'noori-2021-opioid-dose-review', range: 1, who: 'Vomiting, in the same people' },
+    ],
+  },
+  {
+    name: 'Cannabis use during treatment for opioid addiction',
+    rows: [{ paperId: 'costa-2024-cannabis-opioid-treatment', range: 0, who: 'Using other opioids again' }],
+  },
+]
+
+/* ---------- The skin ---------- */
+
+export const PATCHES = {
+  paperId: 'gao-2022-cbd-aspartame-eczema',
+  rows: [
+    { name: 'Placebo', clear: 15 },
+    { name: 'CBD alone', clear: 20 },
+    { name: 'CBD mixed with aspartame', clear: 50 },
+  ],
+}
+export const ITCH = {
+  paperId: 'anumas-2024-cream-dialysis-itch',
+  lines: [
+    { name: 'Cream without cannabis', from: 6.7, to: 3.6 },
+    { name: 'Cream with cannabis oil', from: 6.6, to: 2.6 },
+  ],
+}
+
+/* ---------- Vaping: where it came from, what was in it, and what goes with it ---------- */
+
+export const BOUGHT = { paperId: 'ellington-2020-evali-sources', asked: 809, informal: 78, shops: 16 }
+export const FAILED = {
+  paperId: 'jameson-2022-contaminants',
+  rows: [
+    { name: 'flower samples', share: 2.3, tested: 5654 },
+    { name: 'extracts, vape cartridges among them', share: 9.2, tested: 3760 },
+  ],
+}
+export const VAPOUR: RangeGroup[] = [
+  {
+    name: 'Young adults who vape cannabis often',
+    rows: [
+      { paperId: 'braymiller-2020-vaping-symptoms', range: 0, who: 'Lasting cough, phlegm or bronchitis' },
+      { paperId: 'braymiller-2020-vaping-symptoms', range: 1, who: 'Wheezing' },
+    ],
+  },
+  {
+    name: 'Cannabis use noted in health records',
+    rows: [
+      { paperId: 'benedict-2020-fungal-infections', range: 0, who: 'Any fungal infection, which is rare' },
+      { paperId: 'benedict-2020-fungal-infections', range: 1, who: 'A mould infection' },
+    ],
+  },
+]
+
+/* ---------- Diabetes ---------- */
+
+export const AGE = { paperId: 'danielsson-2016-type-2-diabetes', before: 0.68, after: 0.94 }
+export const SUGAR: RangeGroup[] = [
+  {
+    name: 'Type 2 diabetes',
+    rows: [
+      { paperId: 'mousavi-2023-type-2-diabetes', range: 0, who: 'Pooled, mostly surveys at one moment' },
+      { paperId: 'danielsson-2016-type-2-diabetes', range: 0, who: 'Sweden, followed for years, age allowed for' },
+    ],
+  },
+  {
+    name: 'Ketoacidosis, in people with type 1 diabetes',
+    rows: [
+      { paperId: 'porr-2020-diabetes-review', range: 0, who: 'One study in a review, 450 adults' },
+      { paperId: 'kinney-2020-ketoacidosis', range: 0, who: 'A US registry, 932 adults' },
+    ],
+  },
+]
+
+/* ---------- Periods, endometriosis and menopause ---------- */
+
+export const HALVED = { paperId: 'anelli-2026-cbd-endometriosis', women: 102, share: 40 }
+export const MENOPAUSE = {
+  paperId: 'haramshahi-2024-lavender-menopause',
+  lines: [
+    { name: 'Placebo', from: 27.4, to: 17.6 },
+    { name: 'Lavender oil capsules', from: 27.4, to: 17.7 },
+  ],
+}
+export const SEARCHED = { paperId: 'mejia-gomez-2021-menopause-review', records: 564, fit: 3 }

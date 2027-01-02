@@ -9,6 +9,7 @@ import { type LibraryPaper, subjectOf } from '@/lib/paperFilters'
 const NUMBERS: Record<string, number> = { one: 1, three: 3, six: 6, seven: 7, four: 4, eight: 8, ten: 10, eighty: 80 }
 /** Two groups that the entry counts apart. */
 const SUMS: Record<string, [number, number]> = {
+  'molina-2018-adhd-young-adults': [547, 258],
   'florian-2025-cbd-liver': [151, 50],
   'di-forti-2019-psychosis': [901, 1237],
   'jackson-2016-twins-iq': [789, 2277],
@@ -26,7 +27,7 @@ const SUMS: Record<string, [number, number]> = {
   'wachtel-2002-thc-vs-marijuana': [12, 13],
 }
 const numbersIn = (text: string) => [
-  ...[...text.replace(/(\d),(\d{3})/g, '$1$2').matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)),
+  ...[...text.replace(/(\d),(?=\d{3})/g, '$1').matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)),
   ...Object.entries(NUMBERS).flatMap(([word, n]) => (new RegExp(`\\b${word}\\b`, 'i').test(text) ? [n] : [])),
 ]
 const all = terpenes.flatMap((terpene) =>

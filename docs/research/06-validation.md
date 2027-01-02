@@ -464,3 +464,28 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 **Papers that contradict themselves:** Bonn-Miller 2021 (76 or 77 analysed), Silva-Junior 2024 (3 or 4 children with side effects), Pellati 2018 (main terpenes) and Lee 2017 (dose). Where it matters, the entry says so.
 
 **Who paid** now has its own place on each paper page and no longer stands among the limits.
+
+## Sixteenth round: 58 new papers and seven new questions
+
+**In short:** four agents searched PubMed for questions that people ask and that we could not answer. 58 papers came in, 33 of them read in full and 25 as abstracts. The library now holds 397 papers, 186 of them read in full. 2 January 2027.
+
+**New pages:** Parkinson’s disease and tics, ADHD, opioid painkillers, the skin, vaping with smoke and impurities, diabetes and weight, and periods with endometriosis and menopause. Newer papers also went onto the pages about psychosis, nausea, the gut, memory and pain.
+
+**How it was checked:** every number in an entry was looked up in the abstract or the full text by a script. Every entry and every line on the new pages was then read once more before it went in. Corrections that PubMed lists for these papers were followed up. Two could not be read, and the entries say so.
+
+**What came out:** most of it is sober. 14 of the 58 found no clear effect and 17 are warnings.
+
+| Question | What the papers show |
+|---|---|
+| Parkinson’s disease, tremor | No clear benefit over placebo in small, short trials |
+| Tics | Weak signs of a benefit. The larger of two trials could not prove it |
+| ADHD | No good sign that it helps. Cannabis use disorder is more common in people with ADHD |
+| Opioids | Trials with placebo hardly saw a lower dose. The link between cannabis laws and fewer deaths turned around with more years of data |
+| The skin | Itch eased a little. Eczema and psoriasis did not clearly improve with CBD alone |
+| Vaping | More cough and wheezing in young people who do it often. Some legal products fail the limits |
+| Diabetes | Less type 2 diabetes in surveys, gone in a Swedish study once age was allowed for. More ketoacidosis in type 1 |
+| Endometriosis, menopause | One placebo trial of CBD oil without a gain. Three studies on menopause, none of which can show a benefit |
+
+**Papers whose summary and tables disagree:** Braymiller 2020, Danielsson 2016, Noori 2021, Fink 2026, Schrader 2021, Ahmed 2026, Smith 2025. We follow the tables. McGraw 2023 prints a gap in cadmium that is too large for its own table, so we give no size.
+
+**Left out:** reviews on acne (weak), a pooled analysis of weight trials whose abstract does not say who took part, and a trial in epidermolysis bullosa of which only the title could be read. The skin page names that gap.

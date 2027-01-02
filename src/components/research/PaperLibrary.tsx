@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import {
   filtersToQuery,
   groupByQuestion,
@@ -126,6 +126,8 @@ function Select({
   )
 }
 
+const areaId = (area: string) => area.toLowerCase().replaceAll(' ', '-')
+
 export default function PaperLibrary({ entries, types, terpenes, children, questions }: Props) {
   const router = useRouter()
   const [query, setQuery] = useUrlQuery()
@@ -221,8 +223,10 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
     sorted.sort((a, b) => SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) || broad(a) - broad(b))
   }
   const byQuestion = filters.sort === 'question' && active.length === 0
-  const groups: (EntryGroup & { href?: string })[] = byQuestion ? groupByQuestion(sorted, questions) : groupEntries(sorted, filters.sort)
+  const groups: (EntryGroup & { area?: string; href?: string })[] = byQuestion ? groupByQuestion(sorted, questions) : groupEntries(sorted, filters.sort)
   const allOpen = active.length > 0 && visible.length <= SHORT_LIST
+  const areas = [...new Set(groups.flatMap(({ area }) => area ?? []))]
+  const Name = byQuestion ? 'h3' : 'h2'
   const inPanel = active.filter(({ key }) => key !== 'q').length
 
   return (
@@ -458,64 +462,80 @@ export default function PaperLibrary({ entries, types, terpenes, children, quest
               Each mark is one paper. <i data-given="terpene" aria-hidden="true" /> Violet ones tested a terpene, plant oil or mixture without cannabis.
             </p>
           )}
+          {areas.length > 0 && (
+            <nav className={styles.areas} aria-label="Areas of research">
+              {areas.map((area) => (
+                <a key={area} href={`#${areaId(area)}`}>
+                  {area}
+                </a>
+              ))}
+            </nav>
+          )}
           {groups.map((group, index) => (
-            <details key={`${group.key} ${query}`} className={styles.group} open={allOpen || index === 0}>
-              <summary>
-                <h2>{group.heading}</h2>
-                <Bloom entries={group.entries} />
-                <span className={styles.count}>
-                  {group.entries.length}
-                  <span className={styles.spoken}> {group.entries.length === 1 ? 'paper' : 'papers'}</span>
-                </span>
-              </summary>
-              {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
-              {group.result && <p>{RESULT_NOTE[group.result]}</p>}
-              {group.href && (
-                <Link className={styles.answer} href={group.href}>
-                  Read what we know about {group.heading.toLowerCase()}
-                </Link>
+            <Fragment key={`${group.key} ${query}`}>
+              {group.area && group.area !== groups[index - 1]?.area && (
+                <h2 className={styles.area} id={areaId(group.area)}>
+                  {group.area}
+                </h2>
               )}
-              <ul>
-                {group.entries.map((entry) => (
-                  <li key={entry.id} data-paper={entry.id} data-result={entry.result} data-given={entry.substance}>
-                    <details>
-                      <summary>
-                        <span className={styles.shape}>
-                          <ResultMark result={entry.result} faint={isFaint(entry)} size={24} />
-                          <span className={styles.spoken}>{resultLabel(entry)}. </span>
-                        </span>
-                        <span className={styles.line}>{entry.line}</span>
-                        <span className={styles.year}>{entry.year}</span>
-                      </summary>
-                      <div className={styles.full}>
-                        <p className={styles.meta}>
-                          <strong>{verdictLabel(entry)}</strong>{' '}
-                          <span>
-                            {typeLabel(entry.level)}. {SUBSTANCE_LABEL[entry.substance]}
-                            {entry.tags.includes('entourage') && `. ${TAG_LABEL.entourage}`}.
+              <details className={styles.group} open={allOpen || (!byQuestion && index === 0)}>
+                <summary>
+                  <Name>{group.heading}</Name>
+                  <Bloom entries={group.entries} />
+                  <span className={styles.count}>
+                    {group.entries.length}
+                    <span className={styles.spoken}> {group.entries.length === 1 ? 'paper' : 'papers'}</span>
+                  </span>
+                </summary>
+                {group.subject && <p>{SUBJECT_NOTE[group.subject]}</p>}
+                {group.result && <p>{RESULT_NOTE[group.result]}</p>}
+                {group.href && (
+                  <Link className={styles.answer} href={group.href}>
+                    Read what we know about {group.heading.toLowerCase()}
+                  </Link>
+                )}
+                <ul>
+                  {group.entries.map((entry) => (
+                    <li key={entry.id} data-paper={entry.id} data-result={entry.result} data-given={entry.substance}>
+                      <details>
+                        <summary>
+                          <span className={styles.shape}>
+                            <ResultMark result={entry.result} faint={isFaint(entry)} size={24} />
+                            <span className={styles.spoken}>{resultLabel(entry)}. </span>
                           </span>
-                        </p>
-                        {entry.line !== entry.finding && <p>{entry.finding}</p>}
-                        {entry.interests && (
-                          <p>
-                            <strong>Who has a stake:</strong> {entry.interests}
+                          <span className={styles.line}>{entry.line}</span>
+                          <span className={styles.year}>{entry.year}</span>
+                        </summary>
+                        <div className={styles.full}>
+                          <p className={styles.meta}>
+                            <strong>{verdictLabel(entry)}</strong>{' '}
+                            <span>
+                              {typeLabel(entry.level)}. {SUBSTANCE_LABEL[entry.substance]}
+                              {entry.tags.includes('entourage') && `. ${TAG_LABEL.entourage}`}.
+                            </span>
                           </p>
-                        )}
-                        {entry.limitations && (
-                          <p>
-                            <strong>Keep in mind:</strong> {entry.limitations}
-                          </p>
-                        )}
-                        <h3>
-                          <Link href={`/research/${entry.id}`}>{entry.title}</Link>{' '}
-                          <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
-                        </h3>
-                      </div>
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            </details>
+                          {entry.line !== entry.finding && <p>{entry.finding}</p>}
+                          {entry.interests && (
+                            <p>
+                              <strong>Who has a stake:</strong> {entry.interests}
+                            </p>
+                          )}
+                          {entry.limitations && (
+                            <p>
+                              <strong>Keep in mind:</strong> {entry.limitations}
+                            </p>
+                          )}
+                          <h3>
+                            <Link href={`/research/${entry.id}`}>{entry.title}</Link>{' '}
+                            <span>{[entry.journal, entry.year].filter(Boolean).join(', ')}</span>
+                          </h3>
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </Fragment>
           ))}
         </div>
       </div>

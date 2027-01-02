@@ -67,6 +67,12 @@
         "result": "null",
         "about": "appetite and weight",
         "participants": 52
+      },
+      {
+        "topic": "diabetes",
+        "result": "null",
+        "about": "body composition",
+        "participants": 52
       }
     ]
   },
@@ -2041,6 +2047,25 @@
         "about": "autism",
         "participants": null,
         "certainty": "low"
+      },
+      {
+        "topic": "movement",
+        "result": "effect",
+        "about": "tics",
+        "participants": null,
+        "certainty": "low"
+      },
+      {
+        "topic": "adhd",
+        "result": "measured",
+        "about": "a search for trials",
+        "participants": null
+      },
+      {
+        "topic": "opioids",
+        "result": "null",
+        "about": "opioid use disorder",
+        "participants": null
       }
     ],
     "unreadErratum": {
@@ -4681,6 +4706,12 @@
         "result": "mixed",
         "about": "pain during sex",
         "participants": 40
+      },
+      {
+        "topic": "periods",
+        "result": "mixed",
+        "about": "pain during sex",
+        "participants": 40
       }
     ],
     "interests": "The authors report no outside funding and no conflicts of interest. The paper does not say who made or supplied the gel."
@@ -5337,7 +5368,7 @@
     "outcome": "null",
     "outcomes": [
       {
-        "topic": "muscle-spasms",
+        "topic": "movement",
         "result": "null",
         "about": "symptoms of Parkinson's disease",
         "participants": null,
@@ -6195,6 +6226,12 @@
         "about": "autism in the child",
         "participants": null,
         "studies": 4
+      },
+      {
+        "topic": "adhd",
+        "result": "safety",
+        "about": "ADHD in the child",
+        "participants": null
       }
     ]
   },
@@ -7628,6 +7665,13 @@
         "about": "pain after an operation",
         "participants": null,
         "studies": 42
+      },
+      {
+        "topic": "opioids",
+        "result": "mixed",
+        "about": "opioids needed after an operation",
+        "participants": null,
+        "studies": 42
       }
     ]
   },
@@ -7673,7 +7717,15 @@
       "pain",
       "safety"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "opioids",
+        "result": "null",
+        "about": "morphine used after an operation",
+        "participants": 41
+      }
+    ]
   },
   {
     "id": "turan-2024-joint-replacement",
@@ -7810,6 +7862,12 @@
     "outcomes": [
       {
         "topic": "memory",
+        "result": "null",
+        "about": "attention in adults with ADHD",
+        "participants": 30
+      },
+      {
+        "topic": "adhd",
         "result": "null",
         "about": "attention in adults with ADHD",
         "participants": 30
@@ -8870,5 +8928,1459 @@
         "participants": 64855
       }
     ]
+  },
+  {
+    "id": "liu-2024-parkinson-cbd-thc",
+    "title": "Short-Term Cannabidiol with Δ-9-Tetrahydrocannabinol in Parkinson's Disease: A Randomized Trial",
+    "authors": "Liu Y, Bainbridge J, Sillau S, Rajkovic S, Adkins M, Domen CH, Thompson JA, Seawalt T, Klawitter J, Sempio C, Chin G, Forman L, et al",
+    "year": 2024,
+    "journal": "Movement Disorders",
+    "doi": "10.1002/mds.29768",
+    "pmid": "38487964",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38487964/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 61 people with Parkinson's disease swallowed an oil with much CBD and a little THC, or placebo, for about 2 weeks. On a scale of 0 to 132, movement problems fell by 4.57 points with the oil and by 2.77 with placebo, a gap that may be chance. Concentration and daily activities came out worse than with placebo. 18 of 31 people on the oil felt dizzy, against 6 of 30 on placebo.",
+    "plain": "In a 2-week trial, an oil with CBD and a little THC did not ease Parkinson's disease more than placebo. Many people on it felt dizzy.",
+    "limitations": "It was short, and people on placebo improved a lot, so a small benefit is hard to see. 13 people, all on the oil, did not reach the planned dose because they could not tolerate it. Many things were measured, and the results were not corrected for that. The abstract says that sleep got worse. In the full text that rests on how much the patients' sleep troubled their carers, while two sleep questionnaires showed no difference.",
+    "interests": "Paid for by the medical marijuana research grant programme of the state of Colorado. The authors declare no conflicts of interest about this research.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "kubota-2026-parkinson-pain-oil",
+    "title": "Cannabis-Based Oil for Pain and Other Non-Motor Symptoms in Parkinson's Disease: A Randomized Controlled Trial",
+    "authors": "Kubota GT, Parmera JB, Deltreggia M, Martins PN, Alves ALM, de Falcone ACM, Santana AR, Falcão MAP, Dias MA, Moreira LI, de Fonseca Filho PC, Figueiredo EG, et al",
+    "year": 2026,
+    "journal": "Movement Disorders",
+    "doi": "10.1002/mds.70449",
+    "pmid": "42563548",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42563548/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 101 people with Parkinson's disease and lasting pain took a cannabis oil, mostly CBD with very little THC, or placebo for 9 weeks. 87 finished. Pain did not clearly differ between the groups at the end, and neither did other complaints that are not about movement. No serious side effects were reported.",
+    "plain": "A cannabis oil, mostly CBD, did not ease pain in Parkinson's disease more than placebo over 9 weeks.",
+    "limitations": "The abstract gives no scores, so we cannot tell how large a benefit the trial rules out. It does not say how many people were in each group or how many had milder side effects. The oil gave only 0.96 mg of THC a day, so it says nothing about oils with more THC.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "peball-2020-nabilone-parkinson",
+    "title": "Non-Motor Symptoms in Parkinson's Disease are Reduced by Nabilone",
+    "authors": "Peball M, Krismer F, Knaus HG, Djamshidian A, Werkmann M, Carbone F, Ellmerer P, Heim B, Marini K, Valent D, Goebel G, Ulmer H, et al",
+    "year": 2020,
+    "journal": "Annals of Neurology",
+    "doi": "10.1002/ana.25864",
+    "pmid": "32757413",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32757413/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "47 people with Parkinson's disease first took nabilone, a THC-like medicine, and knew it. The 38 who felt clearly better then went on with it or got placebo, by lot, for 4 weeks. Their complaints that are not about movement, such as anxiety, pain and poor sleep, got worse by 2.63 points on placebo and by 1.00 on nabilone, on a scale of 0 to 52. Movement did not clearly differ. In the open part 17 people felt tired, 9 dizzy and 3 confused.",
+    "plain": "People with Parkinson's disease who had felt better on nabilone, a THC-like medicine, got worse more slowly if they stayed on it than if they got placebo.",
+    "limitations": "Only people who had already felt better on nabilone were compared, which can make a medicine look stronger than it is. The gap of 1.63 points could be as small as 0.09. A second scale for the same complaints showed no clear difference. People who stop a THC-like medicine after weeks may notice it. The abstract speaks of 19 patients, but the paper compared 19 in each group. All were White.",
+    "interests": "AOP Orphan Pharmaceuticals, which makes this nabilone, gave the medicine and the placebo and paid for study visits and monitoring. One author works there, and four others had fees or travel money from it.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "movement",
+        "result": "effect",
+        "about": "complaints other than movement in Parkinson's disease",
+        "participants": 38
+      }
+    ]
+  },
+  {
+    "id": "longardner-2025-essential-tremor",
+    "title": "Double-Blind, Randomized, Placebo-Controlled, Crossover Study of Oral Cannabidiol and Tetrahydrocannabinol for Essential Tremor",
+    "authors": "Longardner K, Shen Q, Castellanos FX, Tang B, Gandhi R, Wright BA, Momper JD, Nahab FB",
+    "year": 2025,
+    "journal": "Tremor and Other Hyperkinetic Movements",
+    "doi": "10.5334/tohm.1005",
+    "pmid": "40248111",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40248111/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 7 men with essential tremor took capsules with THC and CBD, and placebo in another period, in random order. After two weeks at the highest dose they could bear, their tremor in a drawing test did not clearly differ, and neither did doctors' ratings. One man fainted with jerking on a flight after taking the capsules on an empty stomach. Another could not bear the lowest dose. Of 101 side effects, 66 came with THC and CBD and 28 with placebo.",
+    "plain": "In 7 men with essential tremor, capsules with THC and CBD did not clearly reduce shaking. One man fainted, and another could not bear the lowest dose.",
+    "limitations": "Very small: 14 people were planned, 7 started and 5 finished. All were White men. People and doctors guessed correctly in 91.7% of cases who was getting THC and CBD, so the trial was hardly blind. The abstract says that six people were analysed, but the full text says seven.",
+    "interests": "Tilray, a cannabis company, made the capsules and supplied them and the placebo. Grants came from the US National Institutes of Health. One author has led a study with CBD supplied by Jazz Pharmaceuticals.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "santos-de-alencar-2021-cbd-tremor",
+    "title": "A single oral dose of cannabidiol did not reduce upper limb tremor in patients with essential tremor",
+    "authors": "Santos de Alencar S, Crippa JAS, Brito MCM, Pimentel ÂV, Cecilio Hallak JE, Tumas V",
+    "year": 2021,
+    "journal": "Parkinsonism & Related Disorders",
+    "doi": "10.1016/j.parkreldis.2021.01.001",
+    "pmid": "33465546",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33465546/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 19 people with essential tremor, 63 years old on average, swallowed one dose of CBD (300 mg) and, 2 weeks apart, placebo, in random order. Shaking of the arms, writing and drawing did not clearly differ between CBD and placebo, and neither did how much better people felt.",
+    "plain": "One dose of CBD did not reduce shaking of the arms in 19 people with essential tremor.",
+    "limitations": "One dose only, checked 60 and 210 minutes later, so it cannot tell what CBD does when taken every day. The usual medicines had not helped these people enough. The abstract gives no scores and says nothing about side effects.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "lopez-sendon-moreno-2016-huntington",
+    "title": "A double-blind, randomized, cross-over, placebo-controlled, pilot trial with Sativex in Huntington's disease",
+    "authors": "López-Sendón Moreno JL, García Caldentey J, Trigo Cubillo P, Ruiz Romero C, García Ribas G, Alonso Arias MA, García de Yébenes MJ, Tolón RM, Galve-Roperh I, Sagredo O, Valdeolivas S, Resel E, et al",
+    "year": 2016,
+    "journal": "Journal of Neurology",
+    "doi": "10.1007/s00415-016-8145-9",
+    "pmid": "27159993",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27159993/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 26 people with Huntington's disease used nabiximols, a mouth spray with THC and CBD, for 12 weeks, and placebo in another period, in random order. 24 finished. Movement, thinking, behaviour and daily functioning did not clearly differ between the spray and placebo. No serious side effects were reported with the spray.",
+    "plain": "A mouth spray with THC and CBD did not ease Huntington's disease more than placebo in a small trial of 26 people.",
+    "limitations": "A pilot, built first of all to look for harm and not for benefit. The abstract calls the spray safe, but 26 people are too few to show a rare harm. It gives no scores and does not list the milder side effects. It cannot tell whether the spray changes the course of the disease over years.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "silkiss-2023-cbd-eyelid-spasm",
+    "title": "Cannabidiol as an Adjunct to Botulinum Toxin in Blepharospasm - A Randomized Pilot Study",
+    "authors": "Silkiss RZ, Koppinger J, Truong T, Gibson D, Tyler C",
+    "year": 2023,
+    "journal": "Translational Vision Science & Technology",
+    "doi": "10.1167/tvst.12.8.17",
+    "pmid": "37606606",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37606606/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "12 people with blepharospasm, a dystonia that keeps shutting the eyes, took CBD and placebo for three months each, on top of their botulinum injections. On video, each closing of the eyes became 15.8% shorter with CBD and did not clearly change with placebo. How often the eyes closed did not differ. The lids moved faster with CBD (34.8%), but about as much with placebo (33.2%). Doctors' ratings of the spasms did not clearly improve. One person had softer stools, and no other side effects were reported.",
+    "plain": "In 12 people with eyelid spasms, CBD made each closing of the eyes a little shorter on video, but doctors' ratings did not clearly improve.",
+    "limitations": "12 patients from the private practice of the lead author. The abstract lists three gains with CBD, but in the full text only the shorter closings differ from placebo. The authors say themselves that this may not matter to patients. Questionnaires for the patients were dropped because too few were filled in. It says nothing about dystonia in other parts of the body.",
+    "interests": "Two foundations paid, one of them for people with this eye spasm, and the US National Eye Institute. Greenwich Biosciences, the maker of the CBD medicine, gave the CBD and the placebo. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "froude-2024-adhd-use-disorder",
+    "title": "The prevalence of cannabis use disorder in attention-deficit hyperactivity disorder: A clinical epidemiological meta-analysis",
+    "authors": "Froude AM, Fawcett EJ, Coles A, Drakes DH, Harris N, Fawcett JM",
+    "year": 2024,
+    "journal": "Journal of Psychiatric Research",
+    "doi": "10.1016/j.jpsychires.2024.02.050",
+    "pmid": "38452637",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38452637/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 14 articles on people with attention deficit hyperactivity disorder (ADHD). 26.9% of them had had a cannabis use disorder at some time in their life, and 19.2% had one at the time of the study. That was 2.85 and 2.91 times the risk of people without ADHD.",
+    "plain": "More than one in four people with ADHD had a cannabis use disorder at some time, nearly three times the risk of people without ADHD.",
+    "limitations": "The studies differ widely: in a new group of people the share could lie anywhere from 12.4% to 48.8% for ever, and from 5.5% to 39.1% for now. It is a link, and does not show that ADHD leads to it, or that cannabis does not make attention worse. The abstract does not say how many people took part, or how many were found in clinics, where such problems are more common.",
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "molina-2018-adhd-young-adults",
+    "title": "Substance use through adolescence into early adulthood after childhood-diagnosed ADHD: findings from the MTA longitudinal study",
+    "authors": "Molina BSG, Howard AL, Swanson JM, Stehli A, Mitchell JT, Kennedy TM, Epstein JN, Arnold LE, Hechtman L, Vitiello B, Hoza B",
+    "year": 2018,
+    "journal": "Journal of Child Psychology and Psychiatry",
+    "doi": "10.1111/jcpp.12855",
+    "pmid": "29315559",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29315559/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the United States, 547 children with ADHD and 258 classmates without it were asked about drug use up to eight times, from about age 10 to age 25. As young adults, 32.8% of the ADHD group used cannabis every week, against 21.3% of the classmates. 22.4% used it daily, against 10.9%. More of them had also begun young: 48.5% against 34.7%. Weekly heavy alcohol use did not clearly differ.",
+    "plain": "Children with ADHD more often used cannabis every week or every day as young adults than classmates without ADHD.",
+    "limitations": "It shows a link, not why. Once sex, ethnic group and home were taken into account, the gap in cannabis use at age 25 was only borderline. People told about their drug use themselves. Fewer of the ADHD group (81.3%) than of the classmates (93%) were still reached as adults. It did not test whether cannabis changes ADHD. The journal printed a correction that we could not read.",
+    "interests": "Two US institutes paid: the National Institute of Mental Health and the National Institute on Drug Abuse. Several authors have had research money or fees from makers of ADHD medicines.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "unreadErratum": {
+      "pmid": "30339284",
+      "title": "Erratum"
+    }
+  },
+  {
+    "id": "scott-2018-thinking-young-people",
+    "title": "Association of Cannabis With Cognitive Functioning in Adolescents and Young Adults: A Systematic Review and Meta-analysis",
+    "authors": "Scott JC, Slomiak ST, Jones JD, Rosen AFG, Moore TM, Gur RC",
+    "year": 2018,
+    "journal": "JAMA Psychiatry",
+    "doi": "10.1001/jamapsychiatry.2018.0335",
+    "pmid": "29710074",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29710074/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review pooled 69 studies with 2,152 young people who used cannabis often or heavily and 6,575 who hardly did. Users did worse on tests of thinking, by 0.25 of the usual spread between people, which the authors call small. In the 15 studies that asked for more than 72 hours without cannabis, the gap was 0.08 and no longer clear.",
+    "plain": "Young people who often used cannabis did a little worse on tests of thinking. After more than three days without it, no clear gap was left.",
+    "limitations": "All the studies took one look in time, so they cannot show what came first. The abstract does not give a result for attention alone, and does not say how many of these people had ADHD. The authors say that such a small gap may hardly matter for most individuals, and that they did not look at other harms such as psychosis.",
+    "interests": "Paid for by the US Department of Veterans Affairs. One author gets royalties from the Brain Resource Center.",
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "topics": [
+      "cannabis-harms",
+      "memory"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "mixed",
+        "about": "tests of thinking in young people",
+        "participants": null,
+        "studies": 69
+      }
+    ]
+  },
+  {
+    "id": "lovell-2020-long-term-thinking",
+    "title": "Cognitive outcomes associated with long-term, regular, recreational cannabis use in adults: A meta-analysis",
+    "authors": "Lovell ME, Akhurst J, Padgett C, Garry MI, Matthews A",
+    "year": 2020,
+    "journal": "Experimental and Clinical Psychopharmacology",
+    "doi": "10.1037/pha0000326",
+    "pmid": "31670548",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31670548/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 30 studies with 849 adults who had used cannabis on most days for years, and 764 who had not. They were tested after a break, 12 hours or longer on average. Users did a little worse on memory and on planning, and moderately worse on making decisions. For attention the gap was small and may be chance.",
+    "plain": "Adults who had used cannabis often for years did a little worse on memory and decisions after a break. For attention no clear gap was found.",
+    "limitations": "Users and others may have differed before they ever used cannabis. A break of 25 days or more made little difference to most results, which does not fit with another review here that looked at young people. The abstract gives no figures for the size of each gap, and does not mention ADHD.",
+    "interests": "Paid for by the Australian government.",
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "topics": [
+      "cannabis-harms",
+      "memory"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "adhd",
+        "result": "null",
+        "about": "attention after long use, in adults in general",
+        "participants": null
+      },
+      {
+        "topic": "memory",
+        "result": "safety",
+        "about": "memory and decisions after a break",
+        "participants": null,
+        "studies": 30
+      }
+    ]
+  },
+  {
+    "id": "cawkwell-2021-adhd-youth",
+    "title": "Neurodevelopmental Effects of Cannabis Use in Adolescents and Emerging Adults with ADHD: A Systematic Review",
+    "authors": "Cawkwell PB, Hong DS, Leikauf JE",
+    "year": 2021,
+    "journal": "Harvard Review of Psychiatry",
+    "doi": "10.1097/HRP.0000000000000303",
+    "pmid": "34138796",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34138796/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review found 11 studies of young people with ADHD, or signs of it, who used cannabis or synthetic cannabinoids. In none did cannabis make the problems of ADHD on tests of thinking clearly worse. One study found worse sustained attention in users, with or without signs of ADHD. In another, people with ADHD who had begun before age 16 did worse on several tests than those who began later. Scans showed some differences in the brain.",
+    "plain": "In young people with ADHD, no study found that cannabis clearly added to their trouble on tests of thinking. The studies were small.",
+    "limitations": "Small studies: the largest had 87 people with ADHD. 5 of the 11 drew on the same group of patients. Most people were male, most studies relied on what people said about their use, and one was about synthetic cannabinoids only. Nobody knows what the differences on the scans mean. The authors say that this is not strong evidence that cannabis does no harm.",
+    "interests": "Paid for in part by the US National Institute of Mental Health. One author advises the company ParentLab.",
+    "verification": "full-text",
+    "reviewCovers": "people",
+    "topics": [
+      "cannabis-harms",
+      "memory"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "ittiphakorn-2023-adhd-registry",
+    "title": "UK Medical Cannabis Registry: An analysis of clinical outcomes of medicinal cannabis therapy for attention-deficit/hyperactivity disorder",
+    "authors": "Ittiphakorn P, Erridge S, Holvey C, Coomber R, Rucker JJ, Sodergren MH",
+    "year": 2023,
+    "journal": "Neuropsychopharmacology Reports",
+    "doi": "10.1002/npr2.12400",
+    "pmid": "38058251",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38058251/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "68 adults with ADHD got cannabis products on prescription, mostly flower rich in THC, and filled in forms for a British register. They reported less anxiety and better sleep after 1, 3, 6 and 12 months. Quality of life was better up to 6 months, but no longer at 12. Their ADHD symptoms were not scored. 11 people reported 61 side effects, and trouble sleeping and trouble concentrating were among the most common.",
+    "plain": "68 adults with ADHD reported less anxiety and better sleep on prescribed cannabis. Nobody was compared with them, and ADHD itself was not scored.",
+    "limitations": "No comparison group, and everyone knew what they took. 55 of the 68 already used cannabis when they started, so it was not new to them. Only 33 filled in the forms at 12 months. Whether the side effects came from cannabis was not checked.",
+    "interests": "Sapphire Medical Clinics, where these patients get their prescriptions, owns the register, and several authors work there. Another is chief medical officer of Curaleaf International, whose products were prescribed most. The authors declare no outside funding.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "adhd",
+        "result": "mixed",
+        "about": "anxiety, sleep and quality of life in adults with ADHD",
+        "participants": 68
+      }
+    ]
+  },
+  {
+    "id": "noori-2021-opioid-dose-review",
+    "title": "Opioid-sparing effects of medical cannabis or cannabinoids for chronic pain: a systematic review and meta-analysis of randomised and observational studies",
+    "authors": "Noori A, Miroshnychenko A, Shergill Y, Ashoorion V, Rehman Y, Couban RJ, Buckley DN, Thabane L, Bhandari M, Guyatt GH, Agoritsas T, Busse JW",
+    "year": 2021,
+    "journal": "BMJ Open",
+    "doi": "10.1136/bmjopen-2020-047717",
+    "pmid": "34321302",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34321302/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review covers 18 studies of people with lasting pain who took opioids and added a cannabis medicine. In 4 randomized trials with 1,176 people who had cancer pain, the opioid dose hardly differed from placebo: 3.4 mg of morphine a day less (range 12.7 less to 5.8 more). In 8 observational studies with 453 people it was 22.5 mg a day lower with cannabis (range 1.97 to 43.06 lower). The certainty of both results is very low. In the trials, pain hardly differed from placebo either, with high certainty.",
+    "plain": "In placebo trials, cannabis medicines hardly lowered the opioid dose. In weaker studies without placebo, people took less. Which is right is unclear.",
+    "limitations": "The trials told everyone to keep their opioid dose, so they could hardly have shown a drop. They lasted 2 to 5 weeks and had only people with cancer pain. In the observational studies other differences between people were mostly not taken into account well. Nausea was 1.43 times and vomiting 1.5 times as common with cannabis as with placebo. The result on pain comes from 5 trials with 1,536 people. The summary counts 12 observational studies, the text 13.",
+    "interests": "The authors declare no competing interests and no specific grant. The drug companies GW and Otsuka paid for the five trials.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "mixed",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "null",
+        "about": "cancer pain",
+        "participants": 1536,
+        "studies": 5,
+        "certainty": "high"
+      }
+    ],
+    "ranges": [
+      {
+        "of": "nausea",
+        "unit": "times",
+        "value": 1.43,
+        "low": 1.04,
+        "high": 1.96
+      },
+      {
+        "of": "vomiting",
+        "unit": "times",
+        "value": 1.5,
+        "low": 1.01,
+        "high": 2.24
+      }
+    ]
+  },
+  {
+    "id": "slawek-2026-opioid-prescriptions",
+    "title": "Medical Cannabis and Opioid Receipt Among Adults With Chronic Pain",
+    "authors": "Slawek DE, Zhang C, Dahmer S, Sohler N, Zolotov Y, Starrels JL, Deng Y, Calderon DiFrancesca G, Levin FR, Ross J, Minami H, Cunningham CO, et al.",
+    "year": 2026,
+    "journal": "JAMA Internal Medicine",
+    "doi": "10.1001/jamainternmed.2025.6496",
+    "pmid": "41359313",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41359313/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "204 adults in New York with lasting pain, all on prescribed opioids, had just joined the state program for medical cannabis. Over 18 months their average opioid dose fell from 73.3 to 57.4 mg of morphine a day. Only a small part of that went with the cannabis: with a full 30-day supply of medical cannabis they got 3.53 mg a day less than with none (range 0.04 to 6.68).",
+    "plain": "People with lasting pain were prescribed slightly less opioid in months when they got medical cannabis. That does not show that cannabis was the reason.",
+    "limitations": "Nobody was assigned to cannabis or kept from it, and everyone had chosen to join the program, so it shows a link and not a cause. A difference of 3.53 mg is small beside an average dose of 73.3 mg. The summary does not say what happened to pain, or to opioids taken without a prescription. Only the summary could be read for free.",
+    "interests": "Paid for by US government institutes. One author has held shares in the company Vireo Growth and worked there.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "effect",
+    "effectSize": "small"
+  },
+  {
+    "id": "campbell-2018-four-years-opioids",
+    "title": "Effect of cannabis use in people with chronic non-cancer pain prescribed opioids: findings from a 4-year prospective cohort study",
+    "authors": "Campbell G, Hall WD, Peacock A, Lintzeris N, Bruno R, Larance B, Nielsen S, Cohen M, Chan G, Mattick RP, Blyth F, Shanahan M, et al.",
+    "year": 2018,
+    "journal": "The Lancet Public Health",
+    "doi": "10.1016/S2468-2667(18)30110-5",
+    "pmid": "29976328",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29976328/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 1,514 Australians with lasting pain that was not from cancer, all on prescribed opioids, were followed for 4 years. By then 295 (24%) had used cannabis for pain. Cannabis use in one year did not go with a lower opioid dose in the next, and people who used it did not stop opioids more often. They had slightly more pain than the others, not less: 5.2 to 5.3 against 4.7 out of 10 at 4 years.",
+    "plain": "Over four years, people with lasting pain who used cannabis did not cut down on opioids more than people who did not use it.",
+    "limitations": "Nobody was assigned to cannabis, and people with worse pain may be the ones who turn to it. Most of them used illegal cannabis of unknown strength and without a doctor. Once other factors were counted in, pain did not differ either. They reported their use themselves. At 4 years only 155 had used it in the past month. Asked directly, 71% of users said then that it made no difference to their opioid use, and 29% said that they took less at least sometimes.",
+    "interests": "Paid for by the Australian government and its medical research council. Some of the authors have had company grants for studies of opioid medicines.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "hurd-2019-cbd-heroin-craving",
+    "title": "Cannabidiol for the Reduction of Cue-Induced Craving and Anxiety in Drug-Abstinent Individuals With Heroin Use Disorder: A Double-Blind Randomized Placebo-Controlled Trial",
+    "authors": "Hurd YL, Spriggs S, Alishayev J, Winkel G, Gurgov K, Kudrich C, Oprescu AM, Salsitz E",
+    "year": 2019,
+    "journal": "The American Journal of Psychiatry",
+    "doi": "10.1176/appi.ajp.2019.18101191",
+    "pmid": "31109198",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31109198/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "People with heroin use disorder who were not using any drugs took CBD (400 or 800 mg) or placebo once a day for 3 days. When they were shown things that remind people of drugs, they felt less craving and less anxiety with CBD than with placebo. The difference was still there 7 days after the last dose. There were no serious side effects.",
+    "plain": "In a small trial, reminders of drugs set off less craving and anxiety with CBD than with placebo in people who had stopped using heroin.",
+    "limitations": "The authors call it an exploratory trial. It measured craving in a test and not whether people went back to heroin. The summary does not say how many people took part or how large the difference was. A later review counts 42, 15 of them on placebo. They took CBD for only 3 days.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "checkNote": "The summary does not give the number of people. An open review of 2026 in Frontiers in Psychiatry (PubMed 42755825) counts 42, of whom 15 got placebo.",
+    "unreadErratum": {
+      "pmid": "32605447",
+      "title": "Correction to Hurd et al"
+    }
+  },
+  {
+    "id": "london-2025-cbd-with-buprenorphine",
+    "title": "Adjunctive Cannabidiol in Inpatient Buprenorphine Treatment for Opioid Use Disorder: A Pilot Randomized Trial",
+    "authors": "London ED, Dean AC, De La Garza R, Lachoff H, Mooney LJ, Torrington M, Whelan F, McClintick M, Ghahremani D, Elezi G, Whitelegge JP, Sugar C, et al.",
+    "year": 2025,
+    "journal": "Journal of Addiction Medicine",
+    "doi": "10.1097/ADM.0000000000001640",
+    "pmid": "41467610",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41467610/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 30 people staying at a treatment center for opioid use disorder took CBD (600 mg a day) or placebo for 28 days, next to their medicine buprenorphine. 18 got CBD and 12 placebo. Craving went down in both groups, and CBD had no clear advantage. Most differences favored placebo, though craving set off by reminders of drugs tended to improve more with CBD. No serious side effects occurred. Stomach and bowel complaints were the most common ones in both groups.",
+    "plain": "CBD added to buprenorphine did not clearly lower craving more than placebo in a small trial of people in treatment for opioid addiction.",
+    "limitations": "A first trial with 30 people, too small to rule out a benefit. 35 had joined, and some of them never took a dose. Everyone was staying at the center, so it does not show what happens at home. The summary does not say how many went back to opioids.",
+    "interests": "The record names US government institutes and the company Ananda Scientific as funders. The authors report no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "costa-2024-cannabis-opioid-treatment",
+    "title": "The impact of cannabis on non-medical opioid use among individuals receiving pharmacotherapies for opioid use disorder: a systematic review and meta-analysis of longitudinal studies",
+    "authors": "Costa GPA, Nunes JC, Heringer DL, Anand A, De Aquino JP",
+    "year": 2024,
+    "journal": "The American Journal of Drug and Alcohol Abuse",
+    "doi": "10.1080/00952990.2023.2287406",
+    "pmid": "38225727",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38225727/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "NULL RESULT. This review pooled 10 studies with 8,367 people who took medicine for opioid use disorder, most often methadone (76.3%). They were followed for 9.7 months on average. People who used cannabis went back to opioids outside of treatment neither more nor less often. Their odds were 1.00 times those of the others (range 0.97 to 1.04).",
+    "plain": "People in treatment for opioid addiction who used cannabis did not go back to other opioids more often, and not less often either.",
+    "limitations": "Observational studies only: people chose themselves whether to use cannabis. The studies differ from each other, and the authors see signs that some results were never published. Few took buprenorphine (21.3%) or naltrexone (2.4%). The summary does not say how much cannabis people used or how that was measured.",
+    "interests": "Paid for in part by a US government institute.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "opioid use outside of treatment",
+        "unit": "times",
+        "value": 1.0,
+        "low": 0.97,
+        "high": 1.04
+      }
+    ]
+  },
+  {
+    "id": "bachhuber-2014-medical-laws-deaths",
+    "title": "Medical cannabis laws and opioid analgesic overdose mortality in the United States, 1999-2010",
+    "authors": "Bachhuber MA, Saloner B, Cunningham CO, Barry CL",
+    "year": 2014,
+    "journal": "JAMA Internal Medicine",
+    "doi": "10.1001/jamainternmed.2014.4005",
+    "pmid": "25154332",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25154332/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "From 1999 to 2010, US states with a medical cannabis law had 24.8% fewer deaths a year from overdoses of opioid painkillers than would be expected without the law (range 9.5% to 37.5%). The gap was 19.9% in the first year of a law and 33.3% in the sixth. All 50 states were included.",
+    "plain": "US states with medical cannabis laws had fewer opioid deaths than expected up to 2010. That does not show that the laws were the reason.",
+    "limitations": "It compares states, not people, and does not know who used cannabis. Before other factors were counted in, states with a law had more such deaths than the others all along. Once the trend in each state was counted in, the link was weaker and no longer clear: 17.9% fewer deaths (range 32.7% fewer to 0.3% more). A later study with the same method and more years found the opposite.",
+    "interests": "Paid for by US government institutes. The husband of one author had worked for the drug company Pfizer.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "linkOnly": true,
+    "checkNote": "The journal corrected a typing error in a figure and a term in the discussion in 2014. The version we read says that both are fixed.",
+    "ranges": [
+      {
+        "of": "fewer deaths a year",
+        "unit": "percent",
+        "value": 24.8,
+        "low": 9.5,
+        "high": 37.5
+      }
+    ]
+  },
+  {
+    "id": "shover-2019-laws-deaths-reversed",
+    "title": "Association between medical cannabis laws and opioid overdose mortality has reversed over time",
+    "authors": "Shover CL, Davis CS, Gordon SC, Humphreys K",
+    "year": 2019,
+    "journal": "PNAS",
+    "doi": "10.1073/pnas.1903434116",
+    "pmid": "31182592",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31182592/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "This study repeated a well-known analysis of US states with the same method and seven more years. Up to 2010 it also found fewer deaths from opioid overdoses after a medical cannabis law, 21.1% fewer. Up to 2017 the link had turned around, to 22.7% more deaths (range 2.0% to 47.6%). Laws on recreational cannabis had no clear link with deaths. The authors think that the link is a false one, not a sign that medical cannabis first saved lives and then cost lives.",
+    "plain": "With data up to 2017, medical cannabis laws no longer went with fewer opioid deaths but with more. The authors think that neither link is real.",
+    "limitations": "It compares states, not people. Only about 2.5% of people used medical cannabis, too few to change the deaths in a whole state much, the authors say. Once the trend in each state was counted in, neither result was clear. Things that were not measured, such as access to naloxone, the antidote, may explain both. Few states had a law on recreational cannabis at the time.",
+    "interests": "Paid for by US government institutes and funds at Stanford University. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed",
+    "linkOnly": true,
+    "ranges": [
+      {
+        "of": "more deaths, 1999 to 2017",
+        "unit": "percent",
+        "value": 22.7,
+        "low": 2.0,
+        "high": 47.6
+      }
+    ]
+  },
+  {
+    "id": "fink-2026-cannabis-laws-opioids",
+    "title": "Association between state cannabis laws and opioid outcomes: A systematic review",
+    "authors": "Fink DS, Gorfinkel L, Gutkind S, Bachowski D, Mannes ZL, Livne O, Malte C, Bruzelius E, Olfson M, Martins SS, Cerdá M, Keyhani S, et al.",
+    "year": 2026,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2026.113167",
+    "pmid": "42061001",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42061001/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review read 43 US studies of what happened with opioids after states legalized cannabis. 16 of them looked at deaths from overdoses. Medical cannabis laws went with fewer deaths in early studies, but not in more recent ones. For recreational laws the studies disagree. Several studies did link shops for medical cannabis to fewer deaths. Results on opioid prescriptions were mixed. The authors do not see legalization as an effective policy against the opioid crisis.",
+    "plain": "Early US studies linked medical cannabis laws to fewer opioid deaths, later ones did not. For recreational laws the studies disagree.",
+    "limitations": "Nearly all the studies compare states, not people. 10 of the 43 had a serious risk of bias. They were too different to pool, so there is no overall number. Only US studies were included. The summary says that no study found less opioid use disorder or less non-medical use after medical laws. The text does describe falls in some groups, and one study with less heroin use disorder after recreational laws.",
+    "interests": "Paid for by US government institutes. One author was paid as a consultant in court cases about opioids, and another has had fees from Indivior.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "sermsaksasithorn-2025-skin-review",
+    "title": "Cannabis and cannabinoids in dermatology: a systematic review and meta-analysis of quantitative outcomes",
+    "authors": "Sermsaksasithorn P, Nopsopon T, Samuthpongtorn C, Chotirosniramit K, Pongpirul K",
+    "year": 2025,
+    "journal": "Frontiers in Pharmacology",
+    "doi": "10.3389/fphar.2025.1609667",
+    "pmid": "41181596",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41181596/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review covers 17 studies with 3,359 people with eczema, psoriasis, itch, dry skin and other conditions. Itch was a little lower with cannabinoids or related substances than with the comparison. Dryness, redness, eczema scores and quality of life did not clearly differ. None of the 6 pooled studies on itch tested THC or CBD. They used hemp seed oil, a related fatty substance called palmitoylethanolamide, or synthetic cannabinoids.",
+    "plain": "Cannabis-like substances eased itch a little, but not eczema, redness or dry skin. The itch studies did not test THC or CBD.",
+    "limitations": "The authors rate the risk of bias of the 17 studies as unclear to high. The 3 studies with palmitoylethanolamide showed no clear effect on itch when taken alone. Only 4 studies could be pooled for eczema. For psoriasis there was one study, without a comparison group. Products, doses and lengths differed. The review does not report on side effects.",
+    "interests": "One author had money from a Thai university fund and the Thai health ministry. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "gao-2022-cbd-aspartame-eczema",
+    "title": "Novel cannabidiol aspartame combination treatment (JW-100) significantly reduces ISGA score in atopic dermatitis: Results from a randomized double-blinded placebo-controlled interventional study",
+    "authors": "Gao Y, Li Y, Tan Y, Liu W, Ouaddi S, McCoy J, Kovacevic M, Situm M, Stanimirovic A, Li M, Wambier C, Goren A, et al.",
+    "year": 2022,
+    "journal": "Journal of Cosmetic Dermatology",
+    "doi": "10.1111/jocd.14263",
+    "pmid": "34056830",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34056830/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "57 people with eczema used one of three products on the skin for 14 days: CBD with the sweetener aspartame, CBD alone, or placebo. The score for how bad the eczema looked fell by 1.28 with the mix, by 0.81 with CBD alone and by 0.71 with placebo. The skin became clear or almost clear in 50%, 20% and 15%. The authors report a significant result only for the mix.",
+    "plain": "CBD mixed with aspartame eased eczema more than placebo in a two-week trial. CBD alone did hardly better than placebo.",
+    "limitations": "57 people in three groups, for 14 days. The group with the mix had slightly worse eczema at the start (2.56 against 2.24), which leaves more room to improve. The summary does not mention side effects or who paid. It counts only people who finished.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "roongpisuthipong-2026-cbd-oil-psoriasis",
+    "title": "Efficacy and safety of cannabidiol oil in psoriasis: a randomized, double-blind, placebo-controlled trial",
+    "authors": "Roongpisuthipong W, Klangjareonchai T, Kurathong S, Roongpisuthipong A",
+    "year": 2026,
+    "journal": "The Journal of Dermatological Treatment",
+    "doi": "10.1080/09546634.2025.2604448",
+    "pmid": "41459647",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41459647/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 28 people with plaque psoriasis swallowed CBD oil (60 mg a day) or placebo. CBD did not clearly improve the score for how bad the psoriasis was. By week 8 they itched less, and by week 6 they fell asleep faster, but the authors call these gains temporary. Side effects were mild to moderate and similar in both groups.",
+    "plain": "CBD oil did not improve psoriasis more than placebo in a small trial. Itch eased for a time.",
+    "limitations": "Only 28 people, so a modest effect could be missed. Itch and sleep were not the main measures, and the summary gives no size for any result. The authors name the short time, and the race and disease severity of the people, as limits.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "anumas-2024-cream-dialysis-itch",
+    "title": "Cannabis-Containing Cream for CKD-Associated Pruritus: A Double-Blind, Placebo Controlled Trial",
+    "authors": "Anumas S, Kuropakornpong P, Chakkavittumrong P, Tasanarong A, Pattharanitima P",
+    "year": 2024,
+    "journal": "Kidney Medicine",
+    "doi": "10.1016/j.xkme.2024.100894",
+    "pmid": "39328960",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39328960/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "60 people on dialysis who suffered from itching rubbed in a cream with cannabis oil, or the same cream without it, twice a day for 4 weeks. Itch at its worst fell from 6.6 to 2.6 out of 10 with cannabis, and from 6.7 to 3.6 with placebo. The difference at week 4 was 1.1 points (range 0.2 to 2.1). How much the itch troubled daily life did not clearly differ. No side effects were seen.",
+    "plain": "In people on dialysis, a cream with cannabis oil eased itching slightly more than the same cream without it.",
+    "limitations": "The placebo cream helped a lot too. The fall since the start, compared directly, did not clearly differ between the groups: 0.8 points more with cannabis (range 1.9 more to 0.3 less). Fewer people in the cannabis group had diabetes (43.3% against 80%). One hospital, 4 weeks, 60 people. The oil was pressed from seeds and held more CBD than THC. The size of the trial was set after the results of the first 30 people, and it was registered after it began.",
+    "interests": "Paid for by a college of the university where the authors work. They declare no financial interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "effectSize": "small"
+  },
+  {
+    "id": "schrader-2021-epidermolysis-bullosa-survey",
+    "title": "Cannabinoid use and effects in patients with epidermolysis bullosa: an international cross-sectional survey study",
+    "authors": "Schräder NHB, Gorell ES, Stewart RE, Duipmans JC, Harris N, Perez VA, Tang JY, Wolff AP, Bolling MC",
+    "year": 2021,
+    "journal": "Orphanet Journal of Rare Diseases",
+    "doi": "10.1186/s13023-021-02010-0",
+    "pmid": "34488820",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34488820/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "71 people with epidermolysis bullosa, a rare disease in which the skin blisters, or their parents, answered an online survey. All had used cannabis products. Looking back, most said that pain (94%) and itch (91%) were better with them, both by 3 points out of 10. 12 of 15 who answered about opioids said that they needed less or none. The most common side effects were dry mouth (44%) and coughing or wheezing (29%).",
+    "plain": "Most people with a rare blistering skin disease who used cannabis products said that it eased pain and itch. Nobody was compared with them.",
+    "limitations": "It asked only people who used or had used cannabis, 87.3% of them still did, and they compared from memory. People it did not help are likely to be missing. There was no comparison group. They used many kinds of products, often with unknown contents. Only 48 rated their pain and 44 their itch. The summary says that wound healing got better in 81%, while the text gives 60.4% for healing time.",
+    "interests": "Paid for in part by a foundation for research into the disease. The authors declare no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "maida-2021-leg-ulcers",
+    "title": "Topical cannabis-based medicines - A novel adjuvant treatment for venous leg ulcers: An open-label trial",
+    "authors": "Maida V, Shi RB, Fazzari FGT, Zomparelli L",
+    "year": 2021,
+    "journal": "Experimental Dermatology",
+    "doi": "10.1111/exd.14395",
+    "pmid": "34013652",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34013652/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "14 people, 75.8 years old on average, had 16 leg ulcers from weak veins that would not heal. They got a cannabis preparation on and around the wound every second day, together with pressure bandages. In 11 of them (79%) the wounds closed completely, half of these within 34 days. The other three were improving when contact with them was lost. No significant side effects were seen.",
+    "plain": "Leg ulcers closed in 11 of 14 older people treated with a cannabis preparation and pressure bandages. Nobody was compared with them.",
+    "limitations": "Only 14 people and no comparison group. All of them also had pressure bandages, which are a proven treatment, so nobody can tell what the cannabis added. Everyone knew what they got. The summary does not say what the preparation contained or who paid.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "sack-2020-cannabis-farm-workers",
+    "title": "Allergic and Respiratory Symptoms in Employees of Indoor Cannabis Grow Facilities",
+    "authors": "Sack C, Ghodsian N, Jansen K, Silvey B, Simpson CD",
+    "year": 2020,
+    "journal": "Annals of Work Exposures and Health",
+    "doi": "10.1093/annweh/wxaa050",
+    "pmid": "32459852",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32459852/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 31 people who worked in an indoor cannabis farm in Seattle answered questions about their health. 22 of them (71%) had at least one complaint related to the work: 26% on the skin, 65% in the airways, 39% in the eyes and 32% in the nose. 10 people whose complaints got worse at work were examined. 5 of them reacted to cannabis in a skin prick test, a sign of allergy.",
+    "plain": "About one in four workers at a cannabis farm had skin complaints from the work, and more had trouble with their airways. Some tested allergic to cannabis.",
+    "limitations": "31 people at one farm, without a comparison group. 97% also used cannabis themselves and 81% smoked it several times a day, so it cannot tell whether work or use was the cause. More dust tended to go with more complaints, but that was not statistically clear. A prick test shows a fast allergy and not a rash from contact.",
+    "interests": "Paid for by US government institutes.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "spindle-2018-vapour-smoke",
+    "title": "Acute Effects of Smoked and Vaporized Cannabis in Healthy Adults Who Infrequently Use Cannabis: A Crossover Trial",
+    "authors": "Spindle TR, Cone EJ, Schlienz NJ, Mitchell JM, Bigelow GE, Flegel R, Hayes E, Vandrey R",
+    "year": 2018,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2018.4841",
+    "pmid": "30646391",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30646391/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 17 healthy adults who had not used cannabis for at least a month inhaled the same weighed amounts as smoke and as vapour, and also placebo. With 10 mg of THC they rated the effect at 69.5 of 100 after vapour and 45.7 after smoke. With 25 mg the ratings were 77.5 and 66.4, a gap that could be chance. THC in the blood peaked higher after vapour (14.4 against 10.2 ng/mL at 25 mg). Both made thinking and reactions worse, on some tests more so after vapour. Some effects lasted up to 6 hours. Two people vomited and one had hallucinations.",
+    "plain": "With the same amount of THC, vapour felt stronger than smoke at the lower dose. Both made thinking and reactions worse for hours.",
+    "limitations": "Very small, and only people who rarely use cannabis. The amount was fixed: in earlier trials people could puff as they liked, and there smoke and vapour did not differ like this. One kind of cannabis and one vaporizer, with dried plant and not oil. It did not look at the lungs or at carbon monoxide.",
+    "interests": "Paid for by a US government agency for substance abuse and mental health (SAMHSA). One author had been paid by cannabis and drug companies, among them Canopy and Zynerba.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "checkNote": "The journal published a correction. It changed only the wording of a table title, not a number."
+  },
+  {
+    "id": "herrmann-2015-secondhand-smoke",
+    "title": "Non-smoker exposure to secondhand cannabis smoke II: Effect of room ventilation on the physiological, subjective, and behavioral/cognitive effects",
+    "authors": "Herrmann ES, Cone EJ, Mitchell JM, Bigelow GE, LoDico C, Flegel R, Vandrey R",
+    "year": 2015,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2015.03.019",
+    "pmid": "25957157",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25957157/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 12 people who did not use cannabis sat for an hour in a small sealed room with 6 people who smoked it. Without fresh air, all 6 non-smokers in the room had THC in the blood afterwards, 3.2 ng/mL on average. They felt more tired (from 21 to 45 of 100) and made slightly more mistakes on one of three thinking tests. In one of them a urine test was positive at the usual US limit. With the ventilation on, the blood level was 0.7 ng/mL, no urine test was positive and people did not report feeling a drug effect.",
+    "plain": "After an hour in a closed room full of cannabis smoke, non-smokers had THC in the blood and felt tired. With fresh air there was hardly any effect.",
+    "limitations": "Only 6 people in each setting, and no session with smoke without THC, so expecting an effect may have played a part. The closed room was extreme: so smoky that the opposite wall was hard to see. It was one hour for adults, so it says nothing about children, about years in a smoky home, or about harm to the lungs.",
+    "interests": "Paid for by a US government agency for substance abuse and mental health (SAMHSA). The US National Institute on Drug Abuse supplied the cannabis. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "ellington-2020-evali-sources",
+    "title": "Update: Product, Substance-Use, and Demographic Characteristics of Hospitalized Patients in a Nationwide Outbreak of E-cigarette, or Vaping, Product Use-Associated Lung Injury - United States, August 2019-January 2020",
+    "authors": "Ellington S, Salvatore PP, Ko J, Danielson M, Kim L, Cyrus A, Wallace M, Board A, Krishnasamy V, King BA, Rose D, Jones CM, et al.",
+    "year": 2020,
+    "journal": "MMWR. Morbidity and Mortality Weekly Report",
+    "doi": "10.15585/mmwr.mm6902e2",
+    "pmid": "31945038",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31945038/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the outbreak of 2019, US states reported 2,602 people by January 2020 who went to hospital with, or died of, lung injury from vaping. Of 1,979 who said what they had vaped, 82% named a product with THC and 57% one with nicotine. 13% named nicotine alone. Of 809 who said where the THC products came from, 78% had got them only from friends, family, dealers or other informal sources and 16% only from shops or dispensaries. 57 of 2,355 people with a known outcome died.",
+    "plain": "Most people in hospital in the outbreak of vaping injury had vaped THC, and most of them got it from friends, dealers or other informal sources.",
+    "limitations": "People reported their own use, or relatives did it for them, and some may have hidden THC. The substance was unknown for 24% of patients, and the source for 50% of those who used THC. There was no comparison with healthy people who vape, so it cannot give the risk for one person. It counts cases and did not test the liquids.",
+    "interests": "A report by the US health agency CDC and state health departments. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "benedict-2020-fungal-infections",
+    "title": "Cannabis Use and Fungal Infections in a Commercially Insured Population, United States, 2016",
+    "authors": "Benedict K, Thompson GR 3rd, Jackson BR",
+    "year": 2020,
+    "journal": "Emerging Infectious Diseases",
+    "doi": "10.3201/eid2606.191570",
+    "pmid": "32441624",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32441624/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US health insurance records of 21,612,775 people from 2016, 40 of 53,217 with a note of cannabis use had a fungal infection (0.08%), against 0.03% of the others. After correction for age and weak immunity, the odds were 3.5 times as high (range 2.6 to 4.8). For mould infections such as aspergillosis they were 4.6 times as high (range 2.9 to 7.4). 17 of the 40 had weak immunity.",
+    "plain": "Fungal infections were rare, but noted more often in people whose health records mention cannabis. Whether the cannabis was the source is unknown.",
+    "limitations": "Such infections were rare in both groups, and the result rests on 40 people. Insurance records miss most cannabis use, and people with a note of it were sicker. Nobody tested the cannabis, so the source of the infections is unknown. Tobacco was noted in 40% of the infected cannabis users against 9% of the other infected people, and the figures were not corrected for it. Smoking and eating cannabis could not be told apart.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "fungal infection",
+        "unit": "times",
+        "value": 3.5,
+        "low": 2.6,
+        "high": 4.8
+      },
+      {
+        "of": "mould infection",
+        "unit": "times",
+        "value": 4.6,
+        "low": 2.9,
+        "high": 7.4
+      }
+    ],
+    "checkNote": "21,612,775 is our sum of 53,217 people with a note of cannabis use and 21,559,558 without."
+  },
+  {
+    "id": "mcgraw-2023-metals-blood",
+    "title": "Blood and Urinary Metal Levels among Exclusive Marijuana Users in NHANES (2005-2018)",
+    "authors": "McGraw KE, Nigra AE, Klett J, Sobel M, Oelsner EC, Navas-Acien A, Hu X, Sanchez TR",
+    "year": 2023,
+    "journal": "Environmental Health Perspectives",
+    "doi": "10.1289/EHP12074",
+    "pmid": "37646523",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37646523/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Among 7,254 US adults in national health surveys, 358 had used cannabis in the past 30 days but did not smoke tobacco. After correction for age and other differences they had more cadmium and lead in the blood than 4,666 people who used neither. Without that correction the middle values were about the same: 0.22 and 0.22 micrograms of cadmium per litre, and 0.81 and 0.82 micrograms of lead per decilitre. People who smoked only tobacco had far more cadmium (0.75).",
+    "plain": "Adults who used cannabis but not tobacco had more cadmium and lead in the blood, once age and other differences were allowed for.",
+    "limitations": "One measurement per person, so it shows a link and not a cause. 40% of the cannabis group had smoked tobacco in the past. The survey did not ask whether people smoked, vaped or ate cannabis, and nobody tested what they used. It did not look at illness.",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare that they have nothing to disclose.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "checkNote": "The paper prints the corrected gap in cadmium as 1.22 micrograms per litre. That is more than five times the typical level in its own table, so the figure may be a ratio. We therefore give no size for the gap."
+  },
+  {
+    "id": "jameson-2022-contaminants",
+    "title": "Comparison of State-Level Regulations for Cannabis Contaminants and Implications for Public Health",
+    "authors": "Jameson LE, Conrow KD, Pinkhasova DV, Boulanger HL, Ha H, Jourabchian N, Johnson SA, Simeone MP, Afia IA, Cahill TM, Orser CS, Leung MCK",
+    "year": 2022,
+    "journal": "Environmental Health Perspectives",
+    "doi": "10.1289/EHP11206",
+    "pmid": "36102653",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36102653/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A licensed laboratory in California tested samples of legal cannabis for pesticides, metals, solvents, mould and bacteria between 2020 and 2021. 2.3% of 5,654 flower samples and 9.2% of 3,760 extracts, which include vape cartridges, failed the state limits. Insecticides and fungicides were found most often. In flowers the only other contaminants were cadmium and the mould Aspergillus fumigatus. Metals turned up 22 times in extracts. Limits for the same substance differ widely between US states.",
+    "plain": "In a California laboratory, 2.3% of legal cannabis flower samples and 9.2% of extracts failed the limits. Pesticides were found most often.",
+    "limitations": "Legal products from one laboratory, about 6% of all tests in the state. Samples that fail are not supposed to be sold. Cannabis from illegal sources was not tested and may differ. It measured what is in the products, not what reaches the lungs after heating, and not whether anyone became ill.",
+    "interests": "Three authors work for cannabis testing laboratories, among them the one that supplied the data, and a fourth advises one.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "braymiller-2020-vaping-symptoms",
+    "title": "Assessment of Nicotine and Cannabis Vaping and Respiratory Symptoms in Young Adults",
+    "authors": "Braymiller JL, Barrington-Trimis JL, Leventhal AM, Islam T, Kechter A, Krueger EA, Cho J, Lanza I, Unger JB, McConnell R",
+    "year": 2020,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2020.30189",
+    "pmid": "33351085",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33351085/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 2,553 young people in California, 19.3 years old on average, were asked about vaping and about their cough and breath. Those who had vaped cannabis on 3 or more of the past 30 days had about twice the odds of lasting cough, phlegm or bronchitis (2.19, range 1.18 to 4.06) and of wheezing (2.27, range 1.17 to 4.37), compared with those who never had. That held after correction for nicotine vaping and for smoking tobacco or cannabis. Shortness of breath was not clearly more common, and nicotine vaping was not clearly linked with any of the three.",
+    "plain": "Young adults who often vaped cannabis reported cough, phlegm and wheezing about twice as often, whether or not they also smoked.",
+    "limitations": "Asked once, so it cannot show which came first. Only 155 people vaped cannabis that often. People reported their own symptoms, and no doctor or lung test checked them. Many used several products, which correction can only partly untangle. Dabbing was counted as vaping. They came from schools in one region.",
+    "interests": "Paid for by the US National Cancer Institute. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "lasting cough, phlegm or bronchitis",
+        "unit": "times",
+        "value": 2.19,
+        "low": 1.18,
+        "high": 4.06
+      },
+      {
+        "of": "wheezing",
+        "unit": "times",
+        "value": 2.27,
+        "low": 1.17,
+        "high": 4.37
+      }
+    ],
+    "checkNote": "The summary gives 2.14 (1.16 to 3.92) for cough, phlegm or bronchitis. We follow the table and the text of the results, which say 2.19 (1.18 to 4.06)."
+  },
+  {
+    "id": "meehan-atrash-2021-myrcene-vape",
+    "title": "The influence of terpenes on the release of volatile organic compounds and active ingredients to cannabis vaping aerosols",
+    "authors": "Meehan-Atrash J, Luo W, McWhirter KJ, Dennis DG, Sarlah D, Jensen RP, Afreh I, Jiang J, Barsanti KC, Ortiz A, Strongin RM",
+    "year": 2021,
+    "journal": "RSC Advances",
+    "doi": "10.1039/d1ra00934f",
+    "pmid": "35423635",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35423635/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "myrcene"
+    ],
+    "finding": "In the laboratory, adding the terpene myrcene to THC had opposite effects in dabs and in vapes. On a dabbing nail at 370 °C, mixtures with 5% and 9% myrcene released more isoprene, methacrolein and methyl vinyl ketone, which are harmful gases, than THC alone. In a vape cartridge, 14% myrcene went with less: 16 nanograms of methacrolein per puff, against 41 from pure THC. More power meant more of it: 5 nanograms at 8 watts and 31 at 12 watts.",
+    "plain": "In the laboratory, the terpene myrcene made THC dabs release more harmful gases. In a vape cartridge, a large share of it went with fewer.",
+    "limitations": "A machine took the puffs, and no person inhaled anything. Dabs were measured only twice each, and vapes in 3 to 6 single puffs, so the figures are rough. One terpene, one kind of cartridge and mixtures made in the laboratory: shop products with other additives may behave differently. With 7% myrcene there was no clear change. It counted gases and did not test their effect on health.",
+    "interests": "Partly paid for by the US National Institutes of Health and the US Food and Drug Administration. One author founded a hemp company.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "chemistry",
+      "aroma"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "mousavi-2023-type-2-diabetes",
+    "title": "Association between cannabis use and risk of diabetes mellitus type 2: A systematic review and meta-analysis",
+    "authors": "Mousavi SE, Tondro Anamag F, Sanaie S",
+    "year": 2023,
+    "journal": "Phytotherapy Research",
+    "doi": "10.1002/ptr.7973",
+    "pmid": "37526051",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37526051/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review pooled 7 papers with 11 surveys and 4 studies that followed people. Type 2 diabetes was less common in people who used cannabis: the odds were 0.48 times those of people who did not (range 0.39 to 0.59). The authors say that the studies differed a lot and call for better ones.",
+    "plain": "In pooled studies, people who used cannabis had type 2 diabetes less often. That does not show that cannabis prevents it.",
+    "limitations": "Most of the data are surveys at one moment, so they cannot show that cannabis prevents diabetes. People who use cannabis are often younger and leaner, and people with diabetes may stop using it. The abstract does not say how far the figures were corrected for that, or how many people took part.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "effect",
+    "reviewCovers": "people",
+    "linkOnly": true,
+    "ranges": [
+      {
+        "of": "type 2 diabetes",
+        "unit": "times",
+        "value": 0.48,
+        "low": 0.39,
+        "high": 0.59
+      }
+    ],
+    "checkNote": "The abstract says 0.48 times lower. We read this as odds of 0.48 compared with people who did not use cannabis, which is what an odds ratio means. We could not read the full text."
+  },
+  {
+    "id": "danielsson-2016-type-2-diabetes",
+    "title": "Cannabis Use as Risk or Protection for Type 2 Diabetes: A Longitudinal Study of 18 000 Swedish Men and Women",
+    "authors": "Danielsson AK, Lundin A, Yaregal A, Östenson CG, Allebeck P, Agardh EE",
+    "year": 2016,
+    "journal": "Journal of Diabetes Research",
+    "doi": "10.1155/2016/6278709",
+    "pmid": "27843955",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27843955/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 17,833 adults in Stockholm without diabetes were asked in 2002 whether they had ever smoked hashish. By 2011, 604 had type 2 diabetes. At first sight those who had used it got diabetes less often (0.68 times the odds). Once age was allowed for, the gap was gone (0.94, range 0.63 to 1.39), because users were younger. Their weight did not change differently by 2010 either.",
+    "plain": "People who had ever used cannabis did not get type 2 diabetes more or less often, once their younger age was allowed for.",
+    "limitations": "The question was only whether people had ever used cannabis. Just 65 had done so in the past month and 184 more in the past year, and only 60 of those who had ever used it got diabetes, so effects of regular use could be missed. Weight and use were reported by the people themselves. The authors do not rule out a lower risk.",
+    "interests": "Paid for by a Swedish state research council (Forte). The authors declare no competing interests.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "type 2 diabetes",
+        "unit": "times",
+        "value": 0.94,
+        "low": 0.63,
+        "high": 1.39
+      }
+    ],
+    "checkNote": "The summary speaks of 17,967 people and 608 cases, the tables of 17,833 and 604. We follow the tables."
+  },
+  {
+    "id": "alayash-2021-genes-weight",
+    "title": "Cannabis use and obesity-traits: A Mendelian randomization study",
+    "authors": "Alayash Z, Nolde M, Meisinger C, Baurecht H, Baumeister SE",
+    "year": 2021,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2021.108863",
+    "pmid": "34304124",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34304124/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. This study compared genes instead of habits. Gene variants that go with ever using cannabis did not go with a higher or lower weight for height, in data on up to 322,154 people. Nor were they linked with waist size, in data on 210,088. Variants that go with cannabis addiction were not clearly linked with weight either, once the many tests were allowed for. The authors see little evidence that cannabis changes body weight.",
+    "plain": "Genes that go with cannabis use did not go with higher or lower body weight. That speaks against a clear effect of cannabis on weight.",
+    "limitations": "An indirect method: the gene variants explain only part of who uses cannabis, and nobody was given any or followed. The genes for cannabis use came from people of European descent. It tests ever using and addiction, not how much or how long. A small effect could be missed.",
+    "verification": "abstract",
+    "topics": [
+      "genetics"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "kinney-2020-ketoacidosis",
+    "title": "Cannabis Use Is Associated With Increased Risk for Diabetic Ketoacidosis in Adults With Type 1 Diabetes: Findings From the T1D Exchange Clinic Registry",
+    "authors": "Kinney GL, Akturk HK, Taylor DD, Foster NC, Shah VN",
+    "year": 2020,
+    "journal": "Diabetes Care",
+    "doi": "10.2337/dc19-0365",
+    "pmid": "31628116",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31628116/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Among 932 adults with type 1 diabetes in a US registry, 61 were moderate cannabis users. Their odds of having had diabetic ketoacidosis, a dangerous build-up of acid in the blood, in the past 12 months were 2.5 times as high (range 1.0 to 5.9). Age, sex and long-term blood sugar were allowed for.",
+    "plain": "Ketoacidosis, a dangerous build-up of acid in the blood, was more common in adults with type 1 diabetes who used cannabis. The cause is not proven.",
+    "limitations": "Only 61 people used cannabis that much, and the range starts at no difference at all. It looked back, so it cannot show that cannabis was the cause. Missed insulin, alcohol or other drugs could play a part, and the abstract does not say whether they were allowed for. It covers type 1 diabetes only.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "diabetic ketoacidosis",
+        "unit": "times",
+        "value": 2.5,
+        "low": 1.0,
+        "high": 5.9
+      }
+    ]
+  },
+  {
+    "id": "porr-2020-diabetes-review",
+    "title": "The effects of recreational cannabis use on glycemic outcomes and self-management behaviours in people with type 1 and type 2 diabetes: a rapid review",
+    "authors": "Porr CJ, Rios P, Bajaj HS, Egan AM, Huot C, Batten R, Bishop L, Ryan D, Davis E, Darvesh N, Rahman A, Asghari S, et al.",
+    "year": 2020,
+    "journal": "Systematic Reviews",
+    "doi": "10.1186/s13643-020-01411-9",
+    "pmid": "32807222",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32807222/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review found 6 studies of people with diabetes who used cannabis for pleasure. In one of them, 450 adults with type 1 diabetes, those who used it had about twice the odds of diabetic ketoacidosis, a dangerous build-up of acid in the blood (1.98, range 1.01 to 3.91). Their long-term blood sugar was also worse, by 0.41 percentage points. In one study of 1,184 people with type 2 diabetes, use went with more heart attacks, kidney disease and blocked leg arteries, but not with more strokes or nerve damage.",
+    "plain": "People with type 1 diabetes who used cannabis had worse blood sugar and more often a dangerous acid build-up. The few studies are weak.",
+    "limitations": "The authors call the studies poor to fair. Four of the 6 were only conference summaries. None can show a cause: people who use cannabis may also smoke, drink or check their blood sugar less. The search ended in January 2019. In one of the 5 studies said to show worse blood sugar, the figure covered risky behaviour in general, not cannabis alone, and was not clear.",
+    "interests": "Paid for by Diabetes Canada, which asked for the review, and by Canadian public research funds. One author had received fees or research money from several makers of diabetes medicines.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "diabetic ketoacidosis",
+        "unit": "times",
+        "value": 1.98,
+        "low": 1.01,
+        "high": 3.91
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "diabetes",
+        "result": "safety",
+        "about": "diabetic ketoacidosis",
+        "participants": 450
+      }
+    ],
+    "checkNote": "450 is our sum of 134 people who used cannabis and 316 who did not."
+  },
+  {
+    "id": "smith-2025-thcv-weight",
+    "title": "Weight Loss and Therapeutic Metabolic Effects of Tetrahydrocannabivarin (THCV)-Infused Mucoadhesive Strips",
+    "authors": "Smith GL",
+    "year": 2025,
+    "journal": "Cannabis",
+    "doi": "10.26828/cannabis/2024/000206",
+    "pmid": "39968488",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39968488/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "44 adults with obesity and without diabetes finished 90 days on a daily mouth strip with the cannabinoids THCV and CBD, or placebo. Weight fell by 2.6 kg with the low dose (24 people), by 4.1 kg with the high dose (10 people) and by 0.1 kg with placebo (10 people). Blood pressure and blood sugar did not differ from placebo. Few side effects were reported, mostly a strong taste. 7 of 9 people on the high dose tested positive for THC in urine, although they said that they had not used any.",
+    "plain": "A strip with THCV and CBD went with a few kilos less weight in a very small trial whose figures do not add up. Blood sugar did not differ from placebo.",
+    "limitations": "Very small, and the people who dropped out were left out: 56 had been recruited. Groups were unequal and the test for chance was a lenient, one-sided one. The tables do not add up: average weight with placebo fell from 100.0 to 99.0 kg, yet the loss is given as 0.1 kg. The summary claims lower blood pressure and cholesterol, but the comparison with placebo mostly does not bear that out. THCV was never tested without CBD. Nobody followed the weight after 90 days.",
+    "interests": "The authors paid for the study themselves. They declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "checkNote": "The text says that long-term blood sugar did not change, while one table shows small differences from placebo. Because the paper contradicts itself, we do not count that as a result."
+  },
+  {
+    "id": "anelli-2026-cbd-endometriosis",
+    "title": "Cannabidiol-Enriched Extract Oil for Postoperative Management of Chronic Pelvic Pain Secondary to Endometriosis: A Randomized Clinical Trial-DREAMLAND Study",
+    "authors": "Anelli GB, Ratochinski R, Oliveira IGC, Souza ID, Nassur MEQ, Candido-Dos-Reis FJ, Zuardi AW, Junior WM, Rosa-E-Silva JC, Hallak JEC, Crippa JAS, Poli-Neto OB",
+    "year": 2026,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1177/25785125251413989",
+    "pmid": "42261989",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42261989/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "verification": "abstract",
+    "finding": "NULL RESULT. 102 women whose endometriosis pain had come back after surgery took an oil rich in CBD, or placebo, for 10 weeks, on top of their hormone treatment. In both groups about 40% had their pain at least halved. At the end the average pain was 41.6 mm on the pain line with the oil and 36.8 mm with placebo, which is no clear difference. The trial was stopped at a planned halfway check, because the oil brought no gain and more side effects.",
+    "limitations": "One centre, and the daily amount went up to 150 mg of CBD, so it says nothing about THC or smoked cannabis. Side effects with the oil were mild, mainly stomach and bowel trouble and a feeling of weight change. None was serious. Mood and some parts of quality of life improved with the oil, but physical quality of life was better with placebo, and the trial was too small to settle such side questions. Only the abstract could be read, and it does not say who paid.",
+    "plain": "CBD oil eased endometriosis pain no more than placebo. The trial was stopped early, and the oil brought more mild side effects.",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "ahmed-2026-endometriosis-registry",
+    "title": "Cannabis-Based Medicinal Products for Endometriosis: A 2-Year Prospective Analysis From the UK Medical Cannabis Registry",
+    "authors": "Ahmed T, Erridge S, Clarke E, McLachlan K, Coomber R, Barnes S, Medniuk AD, Guru R, Holden W, Sajad M, Searle R, Usmani A, et al",
+    "year": 2026,
+    "journal": "Australian and New Zealand Journal of Obstetrics and Gynaecology",
+    "doi": "10.1111/ajo.70173",
+    "pmid": "42576801",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42576801/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "verification": "full-text",
+    "finding": "101 women with endometriosis got cannabis medicines on prescription and filled in questionnaires for 24 months. Their average pain score fell from 5.8 to 3.9 on a scale of 0 to 10. Their prescribed opioid painkillers fell from 19.9 to 14.8 mg of morphine or its equal a day. 18 of them (17.8%) reported 165 side effects in all, most often tiredness, lethargy and headache. One was life-threatening.",
+    "limitations": "Nobody was compared with them, so the change may be the medicine, hope, or pain that eases by itself. They paid for treatment at a private clinic, and 42 of the 101 were already using cannabis. Missing answers were filled in by calculation, and the paper does not say how many women still answered at 24 months. The prescribed THC rose from 15.2 to 143.8 mg a day on average. The abstract says that anxiety was better at every check, but in the table it was 8.2 at the start and 8.6 at 24 months.",
+    "plain": "Women with endometriosis who were prescribed cannabis medicines reported less pain over 24 months. Nobody was compared with them, so the cause is open.",
+    "interests": "The paper names no funding. Most of the authors work for Curaleaf Clinic, a clinic that prescribes cannabis medicines, and the senior author is chief medical officer of Curaleaf International.",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "mejia-gomez-2021-menopause-review",
+    "title": "The impact of cannabis use on vasomotor symptoms, mood, insomnia and sexuality in perimenopausal and postmenopausal women: a systematic review",
+    "authors": "Mejia-Gomez J, Phung N, Philippopoulos E, Murphy KE, Wolfman W",
+    "year": 2021,
+    "journal": "Climacteric",
+    "doi": "10.1080/13697137.2021.1898581",
+    "pmid": "33759668",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33759668/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "finding": "A search through 564 records for studies of cannabis during or after menopause found only 3 that fit. One compared cannabis cigarettes with placebo in 10 women, and looked at mood. In 120 women with HIV, those who used cannabis had hot flashes more often, before other differences were taken into account. In the third, 115 patients said what they expected, which was that cannabis would help with low mood, anxiety, hot flashes and sleep. The authors say that it is often used without evidence of a benefit.",
+    "limitations": "None of the 3 studies can show whether cannabis eases menopause symptoms. Expecting help is not the same as getting it. No study asked about quality of life. Studies that came out after the review are missing. Only the abstract could be read, and it gives no results for the trial on mood.",
+    "plain": "A review found only 3 studies on cannabis and menopause. None of them shows that it eases hot flashes, sleep or mood.",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "lee-2018-plant-oils-period-pain",
+    "title": "Aromatherapy for Managing Pain in Primary Dysmenorrhea: A Systematic Review of Randomized Placebo-Controlled Trials",
+    "authors": "Lee MS, Lee HW, Khalil M, Lim HS, Lim HJ",
+    "year": 2018,
+    "journal": "Journal of Clinical Medicine",
+    "doi": "10.3390/jcm7110434",
+    "pmid": "30423839",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30423839/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [
+      "linalool"
+    ],
+    "verification": "full-text",
+    "reviewCovers": "people",
+    "finding": "In 19 trials, 1,787 results counted, plant oils eased period pain more than placebo, by 0.91 standard units (range 0.64 to 1.17). Lavender, which holds the terpene linalool, was the oil tested most often. The gain was seen when the oil was smelled (7 trials), rubbed in by massage (11 trials) or swallowed (2 trials). The authors rate the certainty as moderate. Only 2 of the trials reported on side effects, and both saw none.",
+    "limitations": "No cannabis and no terpene alone was tested, and the oils and the ways of use differed a lot. The results varied widely between trials. People can smell which oil they get, and no trial checked whether they had guessed. Small trials without a gain may be missing. The text says that every trial favoured the oils, but its own table lists one without a clear difference, and in another the pain score on a number scale did not differ clearly. Women in trials where everyone got both treatments are counted more than once. 11 of the trials come from Iran.",
+    "plain": "Plant oils such as lavender eased period pain more than placebo in 19 trials. Nobody checked whether women could tell them apart by smell.",
+    "interests": "Paid for by the Korea Institute of Oriental Medicine, a research institute for traditional medicine.",
+    "topics": [
+      "pain",
+      "aroma"
+    ],
+    "outcome": "effect",
+    "certainty": "moderate"
+  },
+  {
+    "id": "haramshahi-2024-lavender-menopause",
+    "title": "The efficacy of oral Lavandula angustifolia Mill. essential oil on menopausal symptoms, serum lipid profile, and cortisol concentration in postmenopausal women: A triple-blind, randomized, controlled trial",
+    "authors": "Haramshahi M, Babaie S, Shahnazi M, Kafil B, Farshbaf-Khalili A, Naghdi M",
+    "year": 2024,
+    "journal": "Complementary Therapies in Medicine",
+    "doi": "10.1016/j.ctim.2024.103050",
+    "pmid": "38754638",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38754638/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "verification": "abstract",
+    "finding": "NULL RESULT. 72 women after menopause took a capsule with 80 mg of lavender oil, or placebo, every day for 60 days. Their total symptom score fell just as much with both: from 27.4 to 17.7 with lavender and from 27.4 to 17.6 with placebo. Hot flashes, anxiety and low mood improved in both groups without a clear difference. Only problems with sex eased more with lavender (1.3 against 1.0 points).",
+    "limitations": "The abstract calls the capsules a success because of that one score, but it was one of several, and the difference was small and close to chance. Blood fats and the stress hormone cortisol did not differ. Lavender oil is a mixture, so this is no test of linalool alone, and it was not cannabis. One city in Iran. Only the abstract could be read, and it does not mention side effects.",
+    "plain": "Lavender oil capsules eased symptoms of menopause no more than placebo. Both groups felt better. Only problems with sex eased slightly more.",
+    "topics": [
+      "aroma"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "escudero-lara-2020-thc-endometriosis-mice",
+    "title": "Disease-modifying effects of natural Δ9-tetrahydrocannabinol in endometriosis-associated pain",
+    "authors": "Escudero-Lara A, Argerich J, Cabañero D, Maldonado R",
+    "year": 2020,
+    "journal": "eLife",
+    "doi": "10.7554/eLife.50356",
+    "pmid": "31931958",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31931958/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "verification": "full-text",
+    "finding": "In female mice with womb tissue sewn into the belly, a model of endometriosis, daily injections of THC (2 mg/kg) made the belly less sensitive to touch for the whole 28 days. The cysts also grew less than in mice without THC. Anxious behaviour did not improve. In the healthy comparison mice, THC impaired memory.",
+    "limitations": "Mice only, with pure THC under the skin. THC was started the day after the operation, so the slower growth of cysts says nothing about disease that is already there. The study could not measure period pain or pain during sex, nor pain that comes without touch. A first injection of THC had very uneven effects on how the mice guarded the sore spot.",
+    "plain": "In mice with a model of endometriosis, THC made the belly less sensitive and cysts grew less. In healthy mice it impaired memory.",
+    "interests": "Paid for by Spanish and Catalan public funders. The authors declare no competing interests.",
+    "topics": [
+      "pain"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "marchi-2026-cbd-psychosis-meta",
+    "title": "Cannabidiol for psychotic disorders: A meta-analysis of randomized controlled trials",
+    "authors": "Marchi M, Rachedi K, Bof A, Mele G, Pingani L, Ferrari S, Galeazzi GM",
+    "year": 2026,
+    "journal": "Journal of Psychopharmacology",
+    "doi": "10.1177/02698811261430501",
+    "pmid": "41948975",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41948975/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "finding": "NULL RESULT. This review pooled 8 trials of CBD, 2 of them unpublished, in 288 people with psychotic disorders. Symptoms were not clearly better than in the comparison groups: the difference was 0.194 standard units in favour of CBD, and the range (0.444 in favour to 0.056 against) includes no difference. Thinking, and the separate groups of symptoms, did not differ clearly either. Side effects and the number of people who quit were similar.",
+    "limitations": "The authors rate the evidence as low to very low in quality. The trials were few and short: the longest lasted 12 weeks, and in one the effect was measured after 20 minutes. Half of them gave 800 mg of CBD a day or more, far more than most shop products hold. Small gains could have been missed. Only the abstract could be read.",
+    "plain": "In 8 trials, CBD showed no clear benefit for symptoms of psychosis. It was mostly well tolerated. The evidence is of low quality.",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "certainty": "low"
+  },
+  {
+    "id": "di-francesco-2026-cbd-schizophrenia-meta",
+    "title": "Cannabidiol for the treatment of positive and negative symptoms in schizophrenia spectrum disorders: a systematic review and meta-analysis",
+    "authors": "Di Francesco A, Cutrufelli P, Chiarenza C, Zambuto L, Concerto C, Mineo L, Petralia A, Catalfo M, Rodolico A, Samara M, Leucht S, Caraci F, et al",
+    "year": 2026,
+    "journal": "European Archives of Psychiatry and Clinical Neuroscience",
+    "doi": "10.1007/s00406-026-02249-3",
+    "pmid": "42047775",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42047775/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "verification": "full-text",
+    "reviewCovers": "people",
+    "finding": "Pooling 5 trials with 204 people who took CBD or placebo on top of their usual treatment for psychosis, symptoms fell by 1.914 points more with CBD (range 0.102 to 3.726). That is small, as people started at 53.15 to 79.97 points on average. Delusions and similar symptoms eased by 1.304 points more. Lack of drive and feeling did not change. About as many people quit with CBD as with placebo.",
+    "limitations": "The trials lasted 4 to 12 weeks. Two had a high risk of bias, and in one of these everyone knew what they smoked and only 7 people in each group could be counted. A third was ended early by its maker and lacked many results. The range became narrower when the smallest trial was left out. That is unusual, so the ranges may be too tight. Another review of the same year pooled more trials and found no clear benefit.",
+    "plain": "Added to usual treatment, CBD lowered symptoms of schizophrenia slightly more than placebo in 5 small trials. The authors call the gain small.",
+    "interests": "The review had no outside funding. One of the authors has received fees from many drug companies.",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect",
+    "effectSize": "small"
+  },
+  {
+    "id": "chesney-2025-cbd-before-cannabis",
+    "title": "Does cannabidiol reduce the adverse effects of cannabis in schizophrenia? A randomised, double-blind, cross-over trial",
+    "authors": "Chesney E, Oliver D, Sarma A, Lamper AD, Slimani I, Lloyd M, Dickens AM, Welds M, Kråkström M, Gasparini-Andre I, Orešič M, Lawn W, et al",
+    "year": 2025,
+    "journal": "Neuropsychopharmacology",
+    "doi": "10.1038/s41386-025-02175-3",
+    "pmid": "40702165",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40702165/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "verification": "full-text",
+    "finding": "SAFETY. 30 people with schizophrenia who also had a cannabis use disorder swallowed 1,000 mg of CBD or placebo, and inhaled cannabis with 20 to 60 mg of THC three hours later. CBD did not protect them. Delusions and similar symptoms rose by 5.0 points after CBD and by 2.9 after placebo. They remembered 3.5 of 12 words after CBD and 4.8 after placebo. A large rise in symptoms was seen in 7 people after CBD and in none after placebo.",
+    "limitations": "A laboratory test of single amounts, not of CBD as a daily treatment. 28 of the 30 were men, and nearly all had a severe cannabis use disorder, so others may react differently. They could not choose how much to inhale. What the people themselves reported in questionnaires did not differ. Two had a harmful reaction, both after CBD: one thought the researchers meant harm, and one had very high blood pressure. Both passed without treatment.",
+    "plain": "In 30 people with schizophrenia, taking CBD before cannabis did not protect them. Memory was worse and symptoms rose more than after placebo.",
+    "interests": "Paid for by a British public funder, the National Institute for Health and Care Research. Three authors report work or fees with drug or research companies, one of them with a maker of CBD medicines.",
+    "topics": [
+      "cannabis-harms",
+      "memory",
+      "entourage"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "safety",
+        "about": "words remembered",
+        "participants": 30
+      }
+    ]
+  },
+  {
+    "id": "schoeler-2016-continued-use-psychosis",
+    "title": "Continued versus discontinued cannabis use in patients with psychosis: a systematic review and meta-analysis",
+    "authors": "Schoeler T, Monk A, Sami MB, Klamerus E, Foglia E, Brown R, Camuri G, Altamura AC, Murray R, Bhattacharyya S",
+    "year": 2016,
+    "journal": "The Lancet Psychiatry",
+    "doi": "10.1016/S2215-0366(15)00363-6",
+    "pmid": "26777297",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26777297/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "verification": "abstract",
+    "reviewCovers": "people",
+    "finding": "SAFETY. This review pooled 24 studies that followed 16,565 people with psychosis for at least 6 months. Those who went on using cannabis relapsed more than those who stopped (difference 0.28 standard units) and more than those who did not use it (0.36). They also stayed in hospital longer than people who did not use it. Those who stopped relapsed about as often as people who did not use it (difference 0.02).",
+    "limitations": "Nobody was assigned to go on or to stop, so people who stopped may have been less ill, or had more support, to begin with. The differences are averages in statistical units, not the share of people who relapse. The search ended in 2015, before much of the strong cannabis of today. Only the abstract could be read, and it does not say how cannabis use was measured.",
+    "plain": "People with psychosis who went on using cannabis relapsed more than those who stopped. Those who stopped did about as well as people who did not use it.",
+    "interests": "Paid for by public British health research funds.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "chesney-2025-withdrawal-psychosis",
+    "title": "Psychosis associated with cannabis withdrawal: systematic review and case series",
+    "authors": "Chesney E, Reilly TJ, Scott F, Slimani I, Sarma A, Kornblum D, Oliver D, McGuire P",
+    "year": 2025,
+    "journal": "British Journal of Psychiatry",
+    "doi": "10.1192/bjp.2024.175",
+    "pmid": "39624030",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39624030/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "verification": "full-text",
+    "reviewCovers": "people",
+    "finding": "SAFETY. The authors gathered 44 published cases, and 68 more from health records in London, of psychosis that began soon after someone stopped using cannabis. Of the 68, 47 had their first psychosis. Most had used it daily and stopped suddenly, and in 48 of them psychosis came within a week. Later, 31 of 38 people who went back to cannabis relapsed, against 5 of 22 who stayed away from it.",
+    "limitations": "Collected cases cannot show how often this happens, or that stopping was the cause. Some people may have stopped because they already felt unwell. In 39 of the 68, only the patient's own word showed that they had stopped. Many had hardly slept before the psychosis, which can play a part too. Nobody was assigned to go back to cannabis or to stay away.",
+    "plain": "In some heavy users, psychosis began soon after they suddenly stopped cannabis. Those who stayed away from it later relapsed less often.",
+    "interests": "Two of the authors are paid by British public research funds. Two sit on the editorial board of the journal, and took no part in its decision.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "ruberto-2021-haloperidol-vomiting",
+    "title": "Intravenous Haloperidol Versus Ondansetron for Cannabis Hyperemesis Syndrome (HaVOC): A Randomized, Controlled Trial",
+    "authors": "Ruberto AJ, Sivilotti MLA, Forrester S, Hall AK, Crawford FM, Day AG",
+    "year": 2021,
+    "journal": "Annals of Emergency Medicine",
+    "doi": "10.1016/j.annemergmed.2020.08.021",
+    "pmid": "33160719",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33160719/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "verification": "abstract",
+    "finding": "30 people with attacks of vomiting from regular cannabis use got one injection into a vein in the emergency department: haloperidol, a medicine for psychosis, or ondansetron, a common medicine against vomiting. Two hours later, pain and nausea had fallen by 2.3 cm more on a 10 cm line with haloperidol (range 0.6 to 4.0). Those people also left sooner, after 3.1 hours against 5.6. Two people came back with painful muscle cramps, a known side effect, both after the higher amount of haloperidol.",
+    "limitations": "Very small, with 13 people on haloperidol and 17 on ondansetron, and without a placebo. It was about relief within hours, not about preventing the next attack. Fewer people on haloperidol needed another medicine (31% against 59%), but that could be chance. Only the abstract could be read.",
+    "plain": "In 30 people with vomiting from cannabis use, haloperidol eased nausea and pain more than ondansetron. Two had painful muscle cramps from it.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "dean-2020-capsaicin-vomiting",
+    "title": "A Pilot Trial of Topical Capsaicin Cream for Treatment of Cannabinoid Hyperemesis Syndrome",
+    "authors": "Dean DJ, Sabagha N, Rose K, Weiss A, France J, Asmar T, Rammal JA, Beyer M, Bussa R, Ross J, Chaudhry K, Smoot T, et al",
+    "year": 2020,
+    "journal": "Academic Emergency Medicine",
+    "doi": "10.1111/acem.14062",
+    "pmid": "32569429",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32569429/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "verification": "abstract",
+    "finding": "30 people who came to an emergency department with vomiting, probably from cannabis use, had a cream rubbed on the belly: 0.1% capsaicin, the hot part of chili peppers, or placebo. After 30 minutes, the time that counted most, nausea was 4.1 cm on a 10 cm line with capsaicin and 6.1 with placebo, which could be chance. After 60 minutes it was 3.2 against 6.4, a clear difference. Nausea went away completely in 29.4% with capsaicin and in nobody with placebo.",
+    "limitations": "A first, very small trial, with 17 people on capsaicin and 13 on placebo, followed for an hour. The cream burns, so people could probably tell what they had. One person could not bear it on the skin. Whether the vomiting really came from cannabis was a suspicion. The abstract also gives a ratio for complete relief that does not fit its own shares, so we leave it out. Only the abstract could be read.",
+    "plain": "In 30 people with vomiting likely due to cannabis, a chili cream did not clearly beat placebo after 30 minutes, but did after 60.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "glodosky-2026-vomiting-how-common",
+    "title": "Cannabinoid hyperemesis syndrome prevalence and risk factors in the U.S․",
+    "authors": "Glodosky NC, Okey SA, Watson TD, Hammond D",
+    "year": 2026,
+    "journal": "International Journal of Drug Policy",
+    "doi": "10.1016/j.drugpo.2026.105307",
+    "pmid": "42066407",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42066407/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "verification": "abstract",
+    "finding": "SAFETY. In a US survey from 2023, 10,255 people who used cannabis were asked about attacks of severe nausea and vomiting after heavy use, called cannabinoid hyperemesis syndrome. About 6% said that they had it in the past year. It was reported more often by younger people, by men, by people who often used edibles and concentrates, and by those with riskier patterns of use. Whether cannabis was legal in their state made no clear difference.",
+    "limitations": "People reported it themselves and no doctor checked it, so other causes of vomiting may be counted and some cases missed. A survey at one moment cannot show what came first: some used cannabis against nausea, and they reported it more often. It asked only people who use cannabis, in one country. Only the abstract could be read.",
+    "plain": "In a US survey, about 6% of people who use cannabis said they had attacks of severe vomiting from it in the past year.",
+    "interests": "Paid for by Canadian public health research funds and the cannabis board of Washington State. One author has been paid as an expert witness.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "swartz-2025-vomiting-emergency-trend",
+    "title": "Cannabinoid Hyperemesis Syndrome, 2016 to 2022",
+    "authors": "Swartz JA, Franceschini D",
+    "year": 2025,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2025.45310",
+    "pmid": "41284293",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41284293/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "verification": "full-text",
+    "finding": "SAFETY. In records of 188,610,906 visits to US emergency departments, visits for vomiting together with a cannabis diagnosis rose from 4.4 per 100,000 in 2016 to 22.3 in 2022. They were stable until 2019 and peaked at 33.1 in spring 2020. Visits for vomiting without cannabis fell in the same years, from 300 to 186 per 100,000. 35.7% of the patients were 18 to 25 years old and 31.5% were 26 to 35. 10.6% were admitted to hospital.",
+    "limitations": "There was no code of its own for the syndrome, so it was guessed from two diagnoses in the same record. Visits are counted, not people, and some people come many times. Part of the rise may be that doctors learned to look for it. During the pandemic fewer people came with other complaints, which changes the shares. Cannabis use is often not mentioned or not written down, so cases are missed.",
+    "plain": "US emergency visits for vomiting linked to cannabis rose from 4.4 to 22.3 per 100,000 between 2016 and 2022. Part of this may be better recognition.",
+    "interests": "Paid for by the health department of Illinois, which had no part in the analysis. The authors declare no conflicts of interest.",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
   }
 ]

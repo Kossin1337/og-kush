@@ -235,6 +235,62 @@ export const TOOK_PART: Record<string, { count: number; of: 'people' | 'studies'
   'kasper-2016-silexan-anxiety-depression': { count: 318, of: 'people' },
   'peters-2023-cbd-cbg-soreness': { count: 40, of: 'people' },
   'hatav-2025-pain-prediction': { count: 329, of: 'people' },
+  'liu-2024-parkinson-cbd-thc': { count: 61, of: 'people' },
+  'kubota-2026-parkinson-pain-oil': { count: 101, of: 'people' },
+  'peball-2020-nabilone-parkinson': { count: 47, of: 'people' },
+  'longardner-2025-essential-tremor': { count: 7, of: 'people' },
+  'santos-de-alencar-2021-cbd-tremor': { count: 19, of: 'people' },
+  'lopez-sendon-moreno-2016-huntington': { count: 26, of: 'people' },
+  'silkiss-2023-cbd-eyelid-spasm': { count: 12, of: 'people' },
+  'froude-2024-adhd-use-disorder': { count: 14, of: 'studies' },
+  'molina-2018-adhd-young-adults': { count: 805, of: 'people' },
+  'scott-2018-thinking-young-people': { count: 69, of: 'studies' },
+  'lovell-2020-long-term-thinking': { count: 30, of: 'studies' },
+  'cawkwell-2021-adhd-youth': { count: 11, of: 'studies' },
+  'ittiphakorn-2023-adhd-registry': { count: 68, of: 'people' },
+  'noori-2021-opioid-dose-review': { count: 18, of: 'studies' },
+  'slawek-2026-opioid-prescriptions': { count: 204, of: 'people' },
+  'campbell-2018-four-years-opioids': { count: 1514, of: 'people' },
+  'hurd-2019-cbd-heroin-craving': { count: 42, of: 'people' },
+  'london-2025-cbd-with-buprenorphine': { count: 30, of: 'people' },
+  'costa-2024-cannabis-opioid-treatment': { count: 8367, of: 'people' },
+  'fink-2026-cannabis-laws-opioids': { count: 43, of: 'studies' },
+  'sermsaksasithorn-2025-skin-review': { count: 17, of: 'studies' },
+  'gao-2022-cbd-aspartame-eczema': { count: 57, of: 'people' },
+  'roongpisuthipong-2026-cbd-oil-psoriasis': { count: 28, of: 'people' },
+  'anumas-2024-cream-dialysis-itch': { count: 60, of: 'people' },
+  'schrader-2021-epidermolysis-bullosa-survey': { count: 71, of: 'people' },
+  'maida-2021-leg-ulcers': { count: 14, of: 'people' },
+  'sack-2020-cannabis-farm-workers': { count: 31, of: 'people' },
+  'spindle-2018-vapour-smoke': { count: 17, of: 'people' },
+  'herrmann-2015-secondhand-smoke': { count: 12, of: 'people' },
+  'ellington-2020-evali-sources': { count: 2602, of: 'people' },
+  'benedict-2020-fungal-infections': { count: 21612775, of: 'people' },
+  'mcgraw-2023-metals-blood': { count: 7254, of: 'people' },
+  'braymiller-2020-vaping-symptoms': { count: 2553, of: 'people' },
+  'mousavi-2023-type-2-diabetes': { count: 7, of: 'studies' },
+  'danielsson-2016-type-2-diabetes': { count: 17833, of: 'people' },
+  'alayash-2021-genes-weight': { count: 322154, of: 'people' },
+  'kinney-2020-ketoacidosis': { count: 932, of: 'people' },
+  'porr-2020-diabetes-review': { count: 6, of: 'studies' },
+  'smith-2025-thcv-weight': { count: 44, of: 'people' },
+  'anelli-2026-cbd-endometriosis': { count: 102, of: 'people' },
+  'ahmed-2026-endometriosis-registry': { count: 101, of: 'people' },
+  'mejia-gomez-2021-menopause-review': { count: 3, of: 'studies' },
+  'lee-2018-plant-oils-period-pain': { count: 19, of: 'studies' },
+  'haramshahi-2024-lavender-menopause': { count: 72, of: 'people' },
+  'marchi-2026-cbd-psychosis-meta': { count: 288, of: 'people' },
+  'di-francesco-2026-cbd-schizophrenia-meta': { count: 204, of: 'people' },
+  'chesney-2025-cbd-before-cannabis': { count: 30, of: 'people' },
+  'schoeler-2016-continued-use-psychosis': { count: 16565, of: 'people' },
+  'chesney-2025-withdrawal-psychosis': { count: 112, of: 'people' },
+  'ruberto-2021-haloperidol-vomiting': { count: 30, of: 'people' },
+  'dean-2020-capsaicin-vomiting': { count: 30, of: 'people' },
+  'glodosky-2026-vomiting-how-common': { count: 10255, of: 'people' },
+  'schubert-2023-terpene-patch-tests': { count: 5511, of: 'people' },
+  'audrain-2014-oxidized-terpenes-allergy': { count: 4731, of: 'people' },
+  'hagvall-2018-oxidized-geraniol': { count: 1476, of: 'people' },
+  'jacob-2011-bisabolol-allergy-children': { count: 7, of: 'people' },
 }
 
 /**
@@ -265,7 +321,6 @@ export const UNTREATED: Record<string, { count: number; rest?: number } | null> 
   'bogenschutz-2026-cbd-alcohol-ptsd': null,
   'beal-1995-dronabinol-aids': null,
   'strasser-2006-cancer-appetite': { count: 48 },
-  'jadoon-2016-type-2-diabetes': null,
   'kasper-2014-silexan-paroxetine': { count: 135 },
   'peters-2023-cbd-cbg-soreness': null,
 }
@@ -275,6 +330,8 @@ export const USERS_UNKNOWN = ['jackson-2016-twins-iq', 'meier-2012-iq', 'zhang-2
 
 /** Counts that are two groups of the same paper added up, such as patients and the people they were compared with. */
 export const ADDED_UP: Record<string, number[]> = {
+  'molina-2018-adhd-young-adults': [547, 258],
+  'chesney-2025-withdrawal-psychosis': [44, 68],
   'di-forti-2019-psychosis': [901, 1237],
   'florian-2025-cbd-liver': [151, 50],
   'jackson-2016-twins-iq': [789, 2277],
@@ -421,6 +478,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'walitt-2016-cochrane-fibromyalgia', text: 'This is about fibromyalgia. Two small trials of nabilone, a THC-like medicine, do not show convincingly that it helps. The review found no study of cannabis itself.' },
       { id: 'peters-2023-cbd-cbg-soreness', text: 'A powder with CBD, CBG, beta-caryophyllene and more did not clearly lower soreness in trained people. Sore muscles got a little less in the way of daily life on one day. Measured recovery did not differ.' },
       { id: 'hatav-2025-pain-prediction', text: 'Knowing what was in the cannabis helped a computer a little to guess who got relief. People who got relief had less bisabolol and eucalyptol, not more. It was a weak forecast, not a test of a terpene.' },
+      { id: 'noori-2021-opioid-dose-review', text: 'This is about cancer pain, in people who already took opioids. In 5 trials with 1,536 people, cannabis medicines hardly eased it more than placebo. The review is highly certain of that.' },
     ],
     lab: [
       {
@@ -464,6 +522,67 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['headache', 'muscle-spasms', 'sleep'],
   },
   {
+    slug: 'opioids',
+    name: 'opioid painkillers',
+    answer: [
+      { text: 'Whether cannabis lets people take fewer opioids is not settled. Trials with placebo hardly saw a lower dose, but they told people not to change it. Studies that only watched people disagree.', cites: ['noori-2021-opioid-dose-review', 'slawek-2026-opioid-prescriptions', 'campbell-2018-four-years-opioids'] },
+      { text: 'In people treated for opioid addiction, cannabis went with neither more nor less use of other opioids. The early hope that legal cannabis means fewer overdose deaths did not hold once more years were counted.', cites: ['costa-2024-cannabis-opioid-treatment', 'shover-2019-laws-deaths-reversed', 'fink-2026-cannabis-laws-opioids'] },
+    ],
+    people: [
+      { id: 'noori-2021-opioid-dose-review', text: 'The review that shows both sides. In 4 trials with placebo the opioid dose was 3.4 mg of morphine a day lower with cannabis, which may be chance. In 8 observational studies it was 22.5 mg lower. The trials told people to keep their dose and the observational studies were weak, so the certainty is very low.' },
+      { id: 'slawek-2026-opioid-prescriptions', text: '204 people in the medical cannabis program of New York got 3.53 mg less opioid a day with a full supply of cannabis. That is little beside an average dose of 73.3 mg, and nobody was assigned to cannabis.' },
+      { id: 'campbell-2018-four-years-opioids', text: '1,514 Australians on prescribed opioids were followed for 4 years. Those who used cannabis did not cut their dose or stop opioids more often. Most used illegal cannabis without a doctor.' },
+      { id: 'beaulieu-2006-nabilone-after-surgery', text: 'After an operation, people used about the same amount of morphine with nabilone, a THC-like medicine, as with placebo. Those on the higher dose had more pain. There were only 9 to 11 people in each group.' },
+      { id: 'king-2026-pain-after-surgery', text: 'After an operation, people who already used cannabis needed more opioids in 18 studies, as many as others in 17 and fewer in 3. The studies were counted and not pooled.' },
+      { id: 'hurd-2019-cbd-heroin-craving', text: 'In people who had stopped using heroin, CBD lowered the craving that reminders of drugs set off, more than placebo did. It was a short exploratory trial, and it did not look at whether people went back to heroin.' },
+      { id: 'london-2025-cbd-with-buprenorphine', text: 'CBD on top of buprenorphine had no clear advantage over placebo for craving in 30 people in treatment. That is too few to rule out a benefit.' },
+      { id: 'costa-2024-cannabis-opioid-treatment', text: 'Across 10 studies with 8,367 people in treatment for opioid addiction, those who used cannabis went back to other opioids neither more nor less often. People chose themselves whether to use it.' },
+      { id: 'wilson-2026-mental-health', text: 'A large review of trials found no significant benefit of cannabinoids for opioid use disorder.' },
+      { id: 'bachhuber-2014-medical-laws-deaths', text: 'The early study: up to 2010, US states with a medical cannabis law had 24.8% fewer deaths from opioid painkillers than expected. It compares states and does not know who used cannabis.' },
+      { id: 'shover-2019-laws-deaths-reversed', text: 'The later study: with the same method and data up to 2017, medical cannabis laws went with 22.7% more deaths. The authors think that neither link is real.' },
+      { id: 'fink-2026-cannabis-laws-opioids', text: 'The newest overview, of 43 US studies. Medical cannabis laws went with fewer deaths in early studies only, and for recreational laws the studies disagree. 10 of the 43 had a serious risk of bias.' },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'Whether cannabis helps people who want to lower their opioid dose. The trials we hold told everyone to keep it the same.', cites: ['noori-2021-opioid-dose-review'] },
+      { note: 'Whether CBD keeps people from going back to heroin or other opioids, and whether any terpene matters here. Our library holds no study that tested either in people.' },
+    ],
+    safety: [
+      { text: 'Among people with cancer pain on opioids, nausea was 1.43 times and vomiting 1.5 times as common with a cannabis medicine as with placebo.', cites: ['noori-2021-opioid-dose-review'] },
+      { text: 'People with chronic migraine who used cannabis had headaches from overusing migraine medicines more often, 81% against 41%, and used opioids more often too. Which came first is unknown.', cites: ['zhang-2021-overuse-headache'] },
+    ],
+    next: ['pain', 'dependence', 'surgery'],
+  },
+  {
+    slug: 'periods',
+    name: 'period pain, endometriosis and menopause',
+    answer: [
+      { text: 'There is no good sign yet that cannabis helps. In the one placebo trial we hold on endometriosis, CBD oil eased pain no more than placebo. For menopause, a review found only 3 studies, and none shows a benefit.', cites: ['anelli-2026-cbd-endometriosis', 'mejia-gomez-2021-menopause-review'] },
+      { text: 'Plant oils such as lavender, without cannabis, eased period pain more than placebo in 19 trials, but the scent gives away who got the oil.', cites: ['lee-2018-plant-oils-period-pain'] },
+    ],
+    people: [
+      { id: 'anelli-2026-cbd-endometriosis', text: 'In endometriosis, CBD oil did no better than placebo in 102 women. In both groups about 40% had their pain at least halved. It was not a test of THC.' },
+      { id: 'ahmed-2026-endometriosis-registry', text: 'Women at a private clinic who were prescribed cannabis medicines for endometriosis reported less pain over 24 months. Nobody was compared with them, and 42 of the 101 were already using cannabis.' },
+      { id: 'lee-2018-plant-oils-period-pain', text: 'This is about plant oils, not cannabis. Smelled, rubbed in or swallowed, they eased period pain more than placebo. Lavender was tested most. The results varied widely, and no trial checked whether women had guessed what they got.' },
+      { id: 'mejia-gomez-2021-menopause-review', text: 'For menopause, a search through 564 records found only 3 studies of cannabis. They looked at mood in 10 women, at a link with hot flashes, and at what women expected. None can show whether it helps.' },
+      { id: 'haramshahi-2024-lavender-menopause', text: 'This is about lavender oil in capsules, not cannabis. In 72 women after menopause, symptoms eased just as much with placebo. Only problems with sex eased slightly more with lavender.' },
+      { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene was tested for pain at the entrance of the vagina, which is not period pain. It eased pain during sex more than placebo on one measure, but not on others.' },
+    ],
+    lab: [
+      { id: 'escudero-lara-2020-thc-endometriosis-mice', text: 'In mice with a model of endometriosis, THC made the belly less sensitive to touch, and cysts grew less. It was given from the day after the operation, and period pain could not be measured.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis or CBD eases ordinary period pain. Our library holds no trial of it, and none of a single terpene such as linalool or borneol for it.' },
+      { note: 'Whether medicines with THC ease endometriosis, and whether any cannabis medicine eases hot flashes. Our library holds no placebo trial of either.' },
+    ],
+    safety: [
+      { text: 'The trial of CBD oil in endometriosis was stopped early, as there was no gain and there were more side effects than with placebo. They were mild, mainly stomach and bowel trouble.', cites: ['anelli-2026-cbd-endometriosis'] },
+      { text: 'In women who were prescribed cannabis medicines for endometriosis, 17.8% reported side effects, most often tiredness, lethargy and headache. One was life-threatening.', cites: ['ahmed-2026-endometriosis-registry'] },
+      { text: 'Only 2 of the 19 trials of plant oils reported on side effects, so little is known about them.', cites: ['lee-2018-plant-oils-period-pain'] },
+    ],
+    next: ['pain', 'pregnancy', 'sleep'],
+  },
+  {
     slug: 'headache',
     name: 'headache and migraine',
     answer: [
@@ -502,9 +621,6 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'zajicek-2003-cams-spasticity', text: 'By examiners’ scores, cannabis extract and THC did no better than placebo in 630 people. By their own account, 61% and 60% felt less stiff, against 46% on placebo. Many could tell what they were taking.' },
       { id: 'bethoux-2024-nabiximols-muscle-tone', text: 'Three weeks of nabiximols did not lower muscle tone in the legs more than placebo, as examiners scored it. The trial did not count how stiff people felt as its main result.' },
       { id: 'zajicek-2013-cupid-progression', text: 'Three years of a THC medicine did not slow progressive multiple sclerosis. It was not a test of stiff muscles.' },
-      { id: 'fernandes-2026-parkinson-review', text: 'This is about Parkinson’s disease. In 7 trials, cannabinoid medicines showed no clear benefit for movement, thinking or mood. The trials were few and short.' },
-      { id: 'muller-vahl-2023-tics', text: 'This is about tics. 21.9% of people on nabiximols had clearly fewer tics, against 9.1% on placebo, too small a difference to prove that it works in a trial of 97 people.' },
-      { id: 'mosley-2023-tourette', text: 'This is about severe Tourette syndrome. An oil with THC and CBD lowered tic scores by 8.9 points, against 2.5 with placebo. Only 22 people took part.' },
     ],
     lab: [],
     gaps: [
@@ -514,10 +630,8 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       { text: 'Over three years of a THC medicine, 32% reported dizziness, against 7% on placebo. Trouble with thinking or perception was reported by 30%, against 4%.', cites: ['zajicek-2013-cupid-progression'] },
-      { text: 'In Parkinson’s disease, confusion was 4.44 times as likely with cannabinoid medicines as with placebo, and dizziness 2.78 times.', cites: ['fernandes-2026-parkinson-review'] },
-      { text: 'In a small trial in Tourette syndrome, 8 of 22 people had trouble with thinking while they took THC and CBD.', cites: ['mosley-2023-tourette'] },
     ],
-    next: ['pain', 'headache', 'driving'],
+    next: ['movement', 'pain', 'driving'],
   },
   {
     slug: 'anxiety',
@@ -649,6 +763,42 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['anxiety', 'ptsd', 'teenagers'],
   },
   {
+    slug: 'movement',
+    name: 'Parkinson’s disease and tics',
+    answer: [
+      { text: 'In trials, cannabinoid medicines have not clearly eased Parkinson’s disease, essential tremor or Huntington’s disease more than placebo. The trials were small and short, so a small benefit could have been missed.', cites: ['fernandes-2026-parkinson-review', 'liu-2024-parkinson-cbd-thc', 'kubota-2026-parkinson-pain-oil', 'longardner-2025-essential-tremor', 'santos-de-alencar-2021-cbd-tremor', 'lopez-sendon-moreno-2016-huntington'] },
+      { text: 'For tics there is weak evidence of a benefit. A trial of 22 people found one, and a larger one with 97 people could not prove it.', cites: ['mosley-2023-tourette', 'muller-vahl-2023-tics', 'wilson-2026-mental-health'] },
+    ],
+    people: [
+      { id: 'fernandes-2026-parkinson-review', text: 'In 7 trials of Parkinson’s disease, cannabinoid medicines showed no clear benefit for movement, thinking, mood or quality of life. The trials were few and short, and the medicines differed.' },
+      { id: 'liu-2024-parkinson-cbd-thc', text: 'An oil with much CBD and a little THC lowered movement problems by 4.57 points, and placebo by 2.77. The gap may be chance. It lasted about 2 weeks.' },
+      { id: 'kubota-2026-parkinson-pain-oil', text: 'This trial looked at pain in Parkinson’s disease. In 101 people, an oil with mostly CBD did no better than placebo over 9 weeks. It held very little THC.' },
+      { id: 'peball-2020-nabilone-parkinson', text: 'The one trial here with a gain in Parkinson’s disease. Anxiety, sleep and similar complaints got worse by 1.00 point in people who stayed on nabilone and by 2.63 in those switched to placebo. Only people who had already felt better on it were compared.' },
+      { id: 'muller-vahl-2023-tics', text: 'Tics fell by at least a quarter in 21.9% of people on a THC and CBD spray and in 9.1% on placebo. With 97 people, that could not prove that the spray works.' },
+      { id: 'mosley-2023-tourette', text: 'An oil with THC and CBD lowered tic scores by 8.9 points in severe Tourette syndrome, against 2.5 with placebo. Only 22 people took part, and many can feel whether they got THC.' },
+      { id: 'wilson-2026-mental-health', text: 'A review of trials on many conditions found low-certainty evidence of benefit for tics.' },
+      { id: 'longardner-2025-essential-tremor', text: 'In essential tremor, capsules with THC and CBD did not clearly reduce shaking. It was a trial of 7 men, and most could tell what they were taking.' },
+      { id: 'santos-de-alencar-2021-cbd-tremor', text: 'One dose of CBD did not reduce shaking of the arms in 19 people with essential tremor. It cannot tell what daily use does.' },
+      { id: 'lopez-sendon-moreno-2016-huntington', text: 'In 26 people with Huntington’s disease, a THC and CBD spray did not change movement, thinking or behaviour more than placebo. It was built to look for harm first.' },
+      { id: 'silkiss-2023-cbd-eyelid-spasm', text: 'In 12 people with eyelid spasms, a form of dystonia, each closing of the eyes became 15.8% shorter with CBD on video. Doctors’ ratings did not clearly improve.' },
+    ],
+    lab: [
+      { id: 'suresh-2024-ocimene-parkinson', text: 'Rats with signs of Parkinson’s disease moved more when they were injected with ocimene, a terpene. It took large doses in a few rats.' },
+      { id: 'rahmani-2023-pinene-huntington', text: 'Alpha-pinene helped rats with signs of Huntington’s disease to move better. A poison caused those signs, which is not the inherited disease.' },
+    ],
+    gaps: [
+      { text: 'Whether a gain would last. The trials in Parkinson’s disease ran for 2 to 9 weeks.', cites: ['liu-2024-parkinson-cbd-thc', 'peball-2020-nabilone-parkinson', 'kubota-2026-parkinson-pain-oil'] },
+      { note: 'Whether smoked or vaporized cannabis eases tremor, stiffness or tics, and whether any of this holds for children with tics. Our library holds no trial of either.' },
+    ],
+    safety: [
+      { text: 'In Parkinson’s disease, confusion was 4.44 times as likely with cannabinoid medicines as with placebo, and dizziness 2.78 times.', cites: ['fernandes-2026-parkinson-review'] },
+      { text: 'In one trial of Parkinson’s disease, 18 of 31 people on a CBD and THC oil felt dizzy, against 6 of 30 on placebo.', cites: ['liu-2024-parkinson-cbd-thc'] },
+      { text: 'In a trial of essential tremor, one of 7 men fainted after taking THC and CBD on an empty stomach.', cites: ['longardner-2025-essential-tremor'] },
+      { text: 'In severe Tourette syndrome, 8 of 22 people had trouble with thinking while on an oil with THC and CBD.', cites: ['mosley-2023-tourette'] },
+    ],
+    next: ['muscle-spasms', 'dementia', 'other-medicines'],
+  },
+  {
     slug: 'ptsd',
     name: 'post-traumatic stress',
     answer: [
@@ -688,6 +838,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Cannabis use itself is also tied to a syndrome of severe, repeated vomiting.',
         cites: ['sorensen-2017-chs'],
       },
+      { text: 'In a US survey, about 6% of people who use cannabis said they had such attacks of vomiting in the past year.', cites: ['glodosky-2026-vomiting-how-common'] },
     ],
     people: [
       {
@@ -710,6 +861,10 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'grimison-2024-cinv',
         text: 'Added to standard drugs, a THC and CBD capsule raised the share of patients without vomiting or rescue medicine from 8% to 24%. Most of the gain was in needing less rescue medicine.',
       },
+      { id: 'glodosky-2026-vomiting-how-common', text: 'How common are attacks of vomiting from cannabis? About 6% of 10,255 US users said they had them in the past year. No doctor checked this.' },
+      { id: 'swartz-2025-vomiting-emergency-trend', text: 'US emergency visits for vomiting with a cannabis diagnosis rose from 4.4 to 22.3 per 100,000 between 2016 and 2022, with a peak in 2020. Part of the rise may be that doctors now look for it.' },
+      { id: 'ruberto-2021-haloperidol-vomiting', text: 'In people with vomiting from cannabis use, an injection of haloperidol eased pain and nausea more than ondansetron, a usual medicine. Only 30 people took part, and nobody got a placebo.' },
+      { id: 'dean-2020-capsaicin-vomiting', text: 'A cream with capsaicin, the hot part of chili peppers, did not clearly ease vomiting sickness from cannabis after 30 minutes, but did after 60. Only 30 people took part, and they could probably feel which cream they had.' },
     ],
     lab: [],
     gaps: [
@@ -719,6 +874,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { note: 'Whether smoked or vaporized flower eases nausea. Our library holds no trial of it, and there may be some we have not found.' },
       { note: 'Whether cannabis is safe for nausea in pregnancy. Our page on pregnancy shows what was found there.' },
+      { text: 'What prevents the next attack of vomiting in people who go on using cannabis. The two trials looked only at the first hours.', cites: ['ruberto-2021-haloperidol-vomiting', 'dean-2020-capsaicin-vomiting'] },
     ],
     safety: [
       { text: 'With the capsule, more patients were sedated (18% against 7%) and dizzy (10% against 0%).', cites: ['grimison-2024-cinv'] },
@@ -726,8 +882,46 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'In the older trials, people were 6.9 times as likely to quit because of side effects as with placebo. That figure is very uncertain, with a range from 1.96 to 24.',
         cites: ['smith-2015-cochrane-cinv'],
       },
+      { text: 'Haloperidol, tested against vomiting from cannabis, caused painful muscle cramps in two of 13 people.', cites: ['ruberto-2021-haloperidol-vomiting'] },
     ],
     next: ['appetite', 'gut', 'pregnancy'],
+  },
+  {
+    slug: 'skin',
+    name: 'the skin',
+    answer: [
+      { text: 'There is little good evidence that cannabis products help the skin. Itch eased slightly in some small trials. Eczema and psoriasis did not clearly improve with CBD alone.', cites: ['sermsaksasithorn-2025-skin-review', 'anumas-2024-cream-dialysis-itch', 'gao-2022-cbd-aspartame-eczema', 'roongpisuthipong-2026-cbd-oil-psoriasis'] },
+      { text: 'For wounds and for the blistering disease epidermolysis bullosa we only have reports without a comparison group. Some terpenes can cause skin allergy after contact with air.', cites: ['maida-2021-leg-ulcers', 'schrader-2021-epidermolysis-bullosa-survey', 'schubert-2023-terpene-patch-tests', 'hagvall-2018-oxidized-geraniol'] },
+    ],
+    people: [
+      { id: 'sermsaksasithorn-2025-skin-review', text: 'The broadest review, with 17 studies. Itch was a little lower, but eczema, redness and dry skin did not clearly differ. None of the pooled studies on itch tested THC or CBD, so it says little about cannabis itself.' },
+      { id: 'anumas-2024-cream-dialysis-itch', text: 'Itching: in 60 people on dialysis, a cream with cannabis oil brought itch 1.1 points out of 10 lower than the same cream without it. Itch fell a lot with the placebo cream too, and the trial lasted only 4 weeks.' },
+      { id: 'gao-2022-cbd-aspartame-eczema', text: 'Eczema: CBD alone did hardly better than placebo, with clear or almost clear skin in 20% against 15%. Mixed with aspartame it was 50%. There were 57 people in three groups, for 14 days.' },
+      { id: 'roongpisuthipong-2026-cbd-oil-psoriasis', text: 'Psoriasis: swallowed CBD oil did not clearly improve it in 28 people. Itch eased for a time. The trial was too small to rule out a modest effect.' },
+      { id: 'schrader-2021-epidermolysis-bullosa-survey', text: 'Epidermolysis bullosa: most of 71 people who used cannabis products said that pain and itch were better with them. It asked only users, who judged from memory.' },
+      { id: 'maida-2021-leg-ulcers', text: 'Wounds: leg ulcers closed in 11 of 14 older people treated with a cannabis preparation. All of them also had pressure bandages, and nobody was compared with them.' },
+      { id: 'sack-2020-cannabis-farm-workers', text: 'Harm at work: 26% of 31 workers at a cannabis farm had skin complaints related to the work. 5 of 10 people examined reacted to cannabis in a skin prick test. Nearly all also used cannabis themselves.' },
+      { id: 'schubert-2023-terpene-patch-tests', text: 'Terpene allergy: of 5,511 patients of skin clinics, 3.1% reacted to limonene and 8.8% to linalool that had been in contact with air. Some of these reactions may be irritation and not allergy.' },
+      { id: 'audrain-2014-oxidized-terpenes-allergy', text: 'Terpene allergy in the UK: 5.0% of 4,731 skin patients reacted to limonene and 5.9% to linalool, both after contact with air. These are patients, not the general public.' },
+      { id: 'hagvall-2018-oxidized-geraniol', text: 'Terpene allergy: 1% of 1,476 skin patients reacted to fresh geraniol, and up to 8% once it had been in contact with air.' },
+      { id: 'jacob-2011-bisabolol-allergy-children', text: 'Terpene allergy in children: 4 of 7 who had not tolerated a moisturizer reacted to the bisabolol in it. It shows that this allergy exists, not how common it is.' },
+      { id: 'andersen-2006-bisabolol-skin', text: 'Creams with bisabolol did not calm irritated skin better than no treatment in healthy people. Irritation made on purpose is not eczema.' },
+    ],
+    lab: [
+      { id: 'luo-2024-borneol-itch', text: 'In mice, borneol calmed itch. A small part with patients compared it with menthol, but the summary does not say how many took part.' },
+      { id: 'antunes-2025-terpenes-itch', text: 'In mice, camphene and bisabolol lowered itch from histamine, but only as an injection at the highest dose.' },
+      { id: 'eddin-2022-bisabolol-review', text: 'A review of bisabolol, mostly in cells and animals. The few trials in people used mixtures, so nothing can be credited to bisabolol alone.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis or CBD does anything for acne. Our library holds no proper trial of it. For epidermolysis bullosa there is a newer trial against placebo, but we could see only its title and not its result.' },
+      { note: 'How often cannabis itself causes an allergic rash from contact. We found only reports on a few people.' },
+    ],
+    safety: [
+      { text: 'Contact with air matters. Geraniol caused more skin reactions after it than fresh. Limonene and linalool were tested only after contact with air, and both caused reactions.', cites: ['hagvall-2018-oxidized-geraniol', 'schubert-2023-terpene-patch-tests', 'audrain-2014-oxidized-terpenes-allergy'] },
+      { text: 'People who work with cannabis can become allergic to it. In one farm the airways were affected more often than the skin, 65% against 26%.', cites: ['sack-2020-cannabis-farm-workers'] },
+      { text: 'Of the people with epidermolysis bullosa who used cannabis products, 44% had a dry mouth and 29% coughed or wheezed.', cites: ['schrader-2021-epidermolysis-bullosa-survey'] },
+    ],
+    next: ['inflammation', 'pain', 'opioids'],
   },
   {
     slug: 'gut',
@@ -755,12 +949,14 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'Everyone on CBD capsules with a little THC had side effects in a trial in ulcerative colitis, against 77% on placebo.', cites: ['kafil-2018-cochrane-colitis'] },
       { text: 'People with bowel disease who used cannabis were about twice as likely to visit an emergency department as similar patients. That is a link, not proof of harm.', cites: ['glickman-2024-bowel-disease-outcomes'] },
       { text: 'Some people who use cannabis get attacks of severe vomiting. In the reported cases, 96.8% recovered after stopping.', cites: ['sorensen-2017-chs'] },
+      { text: 'US emergency visits for vomiting with a cannabis diagnosis rose from 4.4 per 100,000 in 2016 to 22.3 in 2022. Some of that may be better recognition.', cites: ['swartz-2025-vomiting-emergency-trend'] },
+      { text: 'In a US survey, about 6% of people who use cannabis said they had attacks of severe nausea and vomiting from it in the past year.', cites: ['glodosky-2026-vomiting-how-common'] },
     ],
     next: ['inflammation', 'nausea', 'appetite'],
   },
   {
     slug: 'appetite',
-    name: 'appetite and weight',
+    name: 'appetite',
     answer: [
       { text: 'A THC medicine raised appetite more than placebo in people with AIDS, before modern HIV treatment. But in a larger trial in advanced cancer neither THC nor cannabis extract did.', cites: ['beal-1995-dronabinol-aids', 'strasser-2006-cancer-appetite'] },
       { text: 'CBD medicine goes the other way. Less appetite is one of its side effects.', cites: ['spanagel-2021-appetite-sleep-review'] },
@@ -771,20 +967,18 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'strasser-2006-cancer-appetite', text: 'In advanced cancer, appetite rose in 73% with cannabis extract, 58% with THC and 69% with placebo. The trial was stopped early because the groups differed too little.' },
       { id: 'spanagel-2021-appetite-sleep-review', text: 'In pooled trials, the odds of less appetite were 2.46 times as high with CBD medicine. THC medicines did not change appetite. Those trials did not set out to help people who eat too little.' },
       { id: 'alshaarawy-2019-body-weight', text: 'In about 33,000 US adults asked twice, people who used cannabis gained less weight over three years than those who never had. Other differences between them may explain it.' },
-      { id: 'jadoon-2016-type-2-diabetes', text: 'In type 2 diabetes, CBD did no better than placebo. A rarer cannabinoid, THCV, lowered blood sugar in a pilot with 62 people, a side result that needs repeating.' },
       { id: 'alizadeh-2022-bcp-food-addiction', text: 'The terpene beta-caryophyllene did not change appetite or body shape in 52 women with obesity and food addiction. It was a capsule, not cannabis.' },
     ],
     lab: [],
     gaps: [
       { note: 'Whether smoked or vaporized cannabis helps people who are ill regain weight. Our library holds no trial of that.' },
       { text: 'Why people who used cannabis gained less weight in a US survey. It could not show the reason.', cites: ['alshaarawy-2019-body-weight'] },
-      { note: 'What years of use do to diabetes. The only trial we hold lasted weeks.' },
     ],
     safety: [
       { text: 'In people with AIDS, the THC medicine made some feel high, dizzy or unclear in their thinking.', cites: ['beal-1995-dronabinol-aids'] },
       { text: 'Less appetite was among the most common side effects when people with a severe epilepsy took purified CBD.', cites: ['devinsky-2018-lennox-gastaut'] },
     ],
-    next: ['nausea', 'cancer', 'gut'],
+    next: ['diabetes', 'nausea', 'cancer'],
   },
   {
     slug: 'epilepsy',
@@ -896,6 +1090,39 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['autism', 'other-medicines', 'pain'],
   },
   {
+    slug: 'adhd',
+    name: 'ADHD',
+    harmsFirst: true,
+    answer: [
+      { text: 'There is no good evidence that cannabis helps with ADHD. The one placebo trial in our library had 30 adults, and a THC and CBD spray did no better than placebo on its main test.', cites: ['cooper-2017-nabiximols-adhd'] },
+      { text: 'People with ADHD use cannabis more often, and have a cannabis use disorder nearly three times as often as people without ADHD (2.85 times). That is a link, and does not show why.', cites: ['froude-2024-adhd-use-disorder', 'molina-2018-adhd-young-adults'] },
+    ],
+    people: [
+      { id: 'cooper-2017-nabiximols-adhd', text: 'A THC and CBD spray did no better than placebo on a test of attention and movement. Hyperactivity looked a little better, but that did not hold once the number of tests was counted in. 30 adults are too few to find a small effect.' },
+      { id: 'froude-2024-adhd-use-disorder', text: 'Of people with ADHD, 26.9% had had a cannabis use disorder at some time, and 19.2% had one at the time of the study. The studies differ widely.' },
+      { id: 'molina-2018-adhd-young-adults', text: 'Children with ADHD were followed into adulthood. 22.4% of them then used cannabis daily, against 10.9% of former classmates. Family and home may explain part of the gap.' },
+      { id: 'cawkwell-2021-adhd-youth', text: 'Cannabis did not clearly add to the trouble that young people with ADHD have on tests of thinking. In one study, those who had begun before age 16 did worse than those who began later. All 11 studies were small.' },
+      { id: 'ittiphakorn-2023-adhd-registry', text: 'Adults with ADHD on prescribed cannabis reported less anxiety and better sleep. Nobody was compared with them, most used cannabis already, and ADHD itself was not scored.' },
+      { id: 'lovell-2020-long-term-thinking', text: 'Not about ADHD, but about attention after years of frequent use. After a break, the gap to other adults was small and may be chance. Memory and decisions were worse.' },
+      { id: 'scott-2018-thinking-young-people', text: 'Not about ADHD either. Young people who often used cannabis did a little worse on tests of thinking. After more than 72 hours without it, the gap was no longer clear.' },
+      { id: 'tadesse-2024-pregnancy-autism', text: 'Another question: children whose mothers used cannabis in pregnancy had ADHD a little more often (1.13). It is a link, not proof of a cause.' },
+      { id: 'wilson-2026-mental-health', text: 'A review of trials on many conditions found too little data on ADHD to pool.' },
+    ],
+    lab: [
+      { id: 'moore-2026-pinene-limonene-attention', text: 'THC made rats less attentive. Alpha-pinene made it worse at a high dose and eased some of it at lower ones.' },
+    ],
+    gaps: [
+      { note: 'Whether cannabis or CBD alone eases ADHD over months. Our library holds no trial with a comparison group that lasted that long, and none in children.' },
+      { text: 'Whether ADHD leads to more cannabis use, or both come from something else. The studies here show links only.', cites: ['froude-2024-adhd-use-disorder', 'molina-2018-adhd-young-adults'] },
+    ],
+    safety: [
+      { text: 'People with ADHD had a cannabis use disorder more often than people without it: 2.85 times the risk over a lifetime.', cites: ['froude-2024-adhd-use-disorder'] },
+      { text: 'On prescribed cannabis, 11 of 68 adults with ADHD reported 61 side effects. Trouble sleeping and trouble concentrating were among the most common.', cites: ['ittiphakorn-2023-adhd-registry'] },
+      { text: 'In the trial of a THC and CBD spray, one person of the 15 who used it had a serious side effect, muscle spasms.', cites: ['cooper-2017-nabiximols-adhd'] },
+    ],
+    next: ['dependence', 'teenagers', 'memory'],
+  },
+  {
     slug: 'autism',
     name: 'autism',
     answer: [
@@ -964,6 +1191,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'Whether years of use leave a lasting mark is disputed.',
         cites: ['meier-2012-iq', 'jackson-2016-twins-iq'],
       },
+      { text: 'In pooled studies, young people who often used cannabis did a little worse on tests of thinking. After more than 72 hours without it, the gap was no longer clear.', cites: ['scott-2018-thinking-young-people'] },
     ],
     people: [
       {
@@ -987,6 +1215,9 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'In trials for chronic pain, short-term problems with thinking were slightly more common than with placebo.',
       },
       { id: 'cooper-2017-nabiximols-adhd', beside: true, text: 'In 30 adults with ADHD, a THC and CBD spray did no better than placebo on a test of attention and movement. It was a small pilot.' },
+      { id: 'scott-2018-thinking-young-people', text: 'Across 69 studies, young people who used cannabis often did a little worse on tests of thinking. In the 15 studies that asked for more than 72 hours without cannabis, the gap was small and no longer clear.' },
+      { id: 'lovell-2020-long-term-thinking', text: 'Adults who had used cannabis on most days for years were tested after a break. They did a little worse on memory and planning, and moderately worse on making decisions.' },
+      { id: 'chesney-2025-cbd-before-cannabis', text: 'This is about people with schizophrenia. After cannabis they remembered 4.8 of 12 words, and only 3.5 if they had taken CBD before it. CBD did not protect memory.' },
     ],
     lab: [
       {
@@ -1192,6 +1423,36 @@ export const TOPIC_PAGES: TopicPage[] = [
     next: ['lungs', 'surgery', 'pregnancy'],
   },
   {
+    slug: 'diabetes',
+    name: 'diabetes and weight',
+    answer: [
+      { text: 'People who use cannabis tend to gain less weight and have type 2 diabetes less often. That may come from who they are: in Sweden the gap in diabetes was gone once age was allowed for, and a study of genes found no effect on weight.', cites: ['alshaarawy-2019-body-weight', 'mousavi-2023-type-2-diabetes', 'danielsson-2016-type-2-diabetes', 'alayash-2021-genes-weight'] },
+      { text: 'With type 1 diabetes the signs point to harm: people who used cannabis more often had ketoacidosis, a dangerous build-up of acid in the blood. The studies are few and weak.', cites: ['porr-2020-diabetes-review', 'kinney-2020-ketoacidosis'] },
+    ],
+    people: [
+      { id: 'porr-2020-diabetes-review', text: 'In type 1 diabetes, ketoacidosis was about twice as likely with cannabis use (1.98) and long-term blood sugar was a little worse. The review found only 6 studies, rated poor to fair.' },
+      { id: 'kinney-2020-ketoacidosis', text: 'Another group of 932 adults with type 1 diabetes points the same way (2.5), but the range runs from 1.0 to 5.9 and rests on 61 people who used cannabis.' },
+      { id: 'mousavi-2023-type-2-diabetes', text: 'Pooled, people who used cannabis had about half the odds of type 2 diabetes (0.48). Most of it comes from surveys at one moment, which cannot show what came first.' },
+      { id: 'danielsson-2016-type-2-diabetes', text: 'Of 17,833 Swedish adults, those who had ever used cannabis got diabetes less often (0.68), until their younger age was allowed for (0.94). Few used it regularly, so an effect of that could be missed.' },
+      { id: 'alshaarawy-2019-body-weight', text: 'Weight rose in every group of about 33,000 US adults over three years, but less in those who used cannabis. People reported their own weight, and other habits may explain the gap.' },
+      { id: 'alayash-2021-genes-weight', text: 'Gene variants that go with cannabis use did not go with more or less body weight, in data on up to 322,154 people. This is indirect and says nothing about how much people used.' },
+      { id: 'jadoon-2016-type-2-diabetes', text: 'CBD did no better than placebo in 62 people with type 2 diabetes. Blood sugar fell by 1.2 mmol/L more with another cannabinoid, THCV. That was one of many extra measures and may be chance.' },
+      { id: 'smith-2025-thcv-weight', text: 'A strip with THCV and CBD went with 2.6 to 4.1 kg less weight after 90 days, and no clear change in blood sugar. Only 44 people finished, and the figures in the paper do not add up.' },
+      { id: 'alizadeh-2022-bcp-food-addiction', text: 'No cannabis here: the terpene beta-caryophyllene did not change body composition or appetite in 52 women with obesity.' },
+    ],
+    lab: [],
+    gaps: [
+      { text: 'Whether THCV lowers blood sugar or weight. One trial saw lower blood sugar with it alone, another with CBD added did not. Both were small.', cites: ['jadoon-2016-type-2-diabetes', 'smith-2025-thcv-weight'] },
+      { note: 'What smoked or eaten cannabis does to blood sugar in people with diabetes. Our library holds no trial of that.' },
+    ],
+    safety: [
+      { text: 'Diabetic ketoacidosis was about twice as likely in people with type 1 diabetes who used cannabis (1.98, range 1.01 to 3.91). Whether cannabis was the cause is not known.', cites: ['porr-2020-diabetes-review'] },
+      { text: 'In one study of 1,184 people with type 2 diabetes, cannabis use went with more heart attacks, kidney disease and blocked leg arteries.', cites: ['porr-2020-diabetes-review'] },
+      { text: '7 of 9 people who used strips with THCV and CBD tested positive for THC, although they said that they had not used any.', cites: ['smith-2025-thcv-weight'] },
+    ],
+    next: ['appetite', 'heart', 'other-medicines'],
+  },
+  {
     slug: 'lungs',
     name: 'the lungs',
     harmsFirst: true,
@@ -1327,6 +1588,8 @@ export const TOPIC_PAGES: TopicPage[] = [
         cites: ['di-forti-2019-psychosis'],
       },
       { note: 'That is a strong link, not proof of a cause.' },
+      { text: 'Among people who already have a psychosis, those who went on using cannabis relapsed more than those who stopped.', cites: ['schoeler-2016-continued-use-psychosis'] },
+      { text: 'CBD has not been shown to be a good treatment. A review of 8 trials found no clear benefit, and another of 5 trials found a small one.', cites: ['marchi-2026-cbd-psychosis-meta', 'di-francesco-2026-cbd-schizophrenia-meta'] },
     ],
     people: [
       {
@@ -1340,12 +1603,17 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'petrilli-2022-potency', text: 'Stronger cannabis was linked to more psychosis. Links do not prove cause.' },
       {
         id: 'hindley-2020-thc-symptoms',
-        text: 'One dose of THC caused temporary psychosis-like symptoms in healthy people. Most of the studies gave it into a vein, which acts more strongly than inhaling. CBD caused none, and did not consistently soften the effects of THC.',
+        text: 'One dose of THC caused temporary psychosis-like symptoms in healthy people. Most of the studies gave it into a vein, which acts more strongly than inhaling. In healthy people CBD caused none, and did not consistently soften the effects of THC.',
       },
       {
         id: 'solmi-2023-umbrella',
         text: 'This review of many pooled analyses links cannabis with psychosis in adolescents (1.71 times the odds). It rates the evidence as highly suggestive, and as convincing when only studies that follow people over time are counted. It says that the evidence supports avoiding cannabis for people prone to mental illness.',
       },
+      { id: 'schoeler-2016-continued-use-psychosis', text: 'Across 24 studies, people with psychosis who went on using cannabis relapsed more than those who stopped. Those who stopped relapsed about as often as people who did not use it. They may have been less ill to begin with.' },
+      { id: 'chesney-2025-withdrawal-psychosis', text: 'In 68 people from health records, psychosis began soon after they stopped cannabis, mostly daily users who stopped suddenly. For some it may be coincidence. Later, those who stayed away from cannabis relapsed less often than those who went back to it.' },
+      { id: 'marchi-2026-cbd-psychosis-meta', text: 'As a treatment, CBD showed no clear benefit in 8 trials with 288 people. The authors rate the evidence as low to very low in quality.' },
+      { id: 'di-francesco-2026-cbd-schizophrenia-meta', text: 'Added to usual treatment, CBD lowered symptoms by 1.914 points more than placebo, from starting scores of 53.15 to 79.97. That is small, and it rests on 5 trials with 204 people, two of them with a high risk of bias.' },
+      { id: 'chesney-2025-cbd-before-cannabis', text: 'CBD did not shield people with schizophrenia from the effects of cannabis. Taken before inhaling it, symptoms rose more and memory was worse than after placebo. It was a laboratory test in 30 people, nearly all men.' },
     ],
     lab: [],
     gaps: [
@@ -1354,12 +1622,15 @@ export const TOPIC_PAGES: TopicPage[] = [
         text: 'How much of the link is inherited. The largest comparison we hold did not allow for family history.',
         cites: ['di-forti-2019-psychosis'],
       },
+      { text: 'Whether CBD helps some people with psychosis, or helps over longer times. The longest trial in the reviews lasted 12 weeks.', cites: ['marchi-2026-cbd-psychosis-meta', 'di-francesco-2026-cbd-schizophrenia-meta'] },
     ],
     safety: [
       {
         text: 'One dose of THC caused psychosis-like symptoms in healthy people, with a large average effect. Most of the studies gave it into a vein. The symptoms were short-lived and are not a diagnosis of psychosis.',
         cites: ['hindley-2020-thc-symptoms'],
       },
+      { text: 'In people with schizophrenia, CBD taken before cannabis did not protect. A large rise in symptoms was seen in 7 of 30 people after CBD and in none after placebo.', cites: ['chesney-2025-cbd-before-cannabis'] },
+      { text: 'Psychosis has been reported within days or weeks after heavy users suddenly stopped cannabis. How often that happens is not known.', cites: ['chesney-2025-withdrawal-psychosis'] },
     ],
     next: ['teenagers', 'anxiety', 'dependence'],
   },
@@ -1448,6 +1719,43 @@ export const TOPIC_PAGES: TopicPage[] = [
       { text: 'The twin study may have missed a small effect, and it does not show that heavy teenage use is safe.', cites: ['jackson-2016-twins-iq'] },
     ],
     next: ['children-at-home', 'depression', 'psychosis'],
+  },
+  {
+    slug: 'vaping',
+    name: 'vaping, smoke and impurities',
+    harmsFirst: true,
+    answer: [
+      { text: 'Vapour from dried cannabis leaves less carbon monoxide in the breath than smoke. But young adults who often vape cannabis report more cough and wheezing, and the same amount of THC can feel stronger as vapour.', cites: ['abrams-2007-vapour-smoke', 'braymiller-2020-vaping-symptoms', 'spindle-2018-vapour-smoke'] },
+      { text: 'Most patients in the outbreak of lung injury in 2019 had used THC vapes, mostly from friends, dealers and other informal sources, and nearly all who were tested had an added oil in their lungs. Legal products are not always clean either: in California 9.2% of extracts failed the limits.', cites: ['ellington-2020-evali-sources', 'blount-2020-evali-vitamin-e', 'jameson-2022-contaminants'] },
+    ],
+    people: [
+      { id: 'ellington-2020-evali-sources', text: 'Of the patients in the 2019 outbreak who said what they had vaped, 82% named a THC product, and 78% of those who told where the THC came from had only informal sources. 13% named nicotine alone. People may not have told everything.' },
+      { id: 'blount-2020-evali-vitamin-e', text: 'Fluid from the lungs of 51 patients nearly always held vitamin E acetate, an oil. None of 99 healthy people had it, but only 18 of them vaped, so they are a weak comparison.' },
+      { id: 'braymiller-2020-vaping-symptoms', text: 'Young adults who vaped cannabis on 3 or more days a month had about twice the odds of lasting cough or phlegm (2.19) and of wheezing (2.27), also after correction for smoking. They were asked once, so nobody knows which came first.' },
+      { id: 'spindle-2018-vapour-smoke', text: 'With 10 mg of THC, people who rarely use cannabis rated the effect at 69.5 of 100 after vapour and 45.7 after smoke. At 25 mg the gap could be chance. It was a trial of 17 people with a fixed amount.' },
+      { id: 'abrams-2007-vapour-smoke', text: 'Here smoke and vapour gave about the same THC in the blood, and vapour less carbon monoxide in the breath. The 18 people inhaled dried cannabis, not oil from a cartridge.' },
+      { id: 'herrmann-2015-secondhand-smoke', text: 'Non-smokers who sat for an hour in a sealed room full of cannabis smoke had THC in the blood and felt tired. With ventilation there was hardly any of that. Only 6 people sat in each setting, and harm to health was not tested.' },
+      { id: 'benedict-2020-fungal-infections', text: 'Fungal infections were rare, 0.08% against 0.03%, but the odds were 3.5 times as high in people whose records mention cannabis. Nobody tested the cannabis, and these people were sicker to begin with.' },
+      { id: 'mcgraw-2023-metals-blood', text: 'People who used cannabis but not tobacco had more cadmium and lead in the blood once age was allowed for. Tobacco smokers had far more cadmium. The survey did not ask whether people smoked, vaped or ate cannabis.' },
+    ],
+    lab: [
+      { id: 'jameson-2022-contaminants', text: 'Of legal products tested in California, 2.3% of flowers and 9.2% of extracts failed the limits. Insecticides and fungicides came first. Products from illegal sources were not tested.' },
+      { id: 'meehan-atrash-2021-myrcene-vape', text: 'Myrcene, a terpene, made dabs release more harmful gases. In a vape cartridge a share of 14% went with less methacrolein, a lung irritant. More power meant more of it. A machine took the puffs.' },
+      { id: 'meehan-atrash-2017-dabbing', text: 'Pure terpenes heated as in dabbing gave off methacrolein, and benzene at the hottest setting. These were terpenes alone, not a real extract.' },
+      { id: 'meehan-atrash-2019-aerosol', text: 'Terpenes added to THC raised the harmful gases from a dab. The modelled risk was still far lower than for smoking, but the smoke values came from older papers and particles were not counted.' },
+      { id: 'woo-2024-terpene-vape-aging', text: 'Vapour that stood for an hour in air with ozone became more reactive, and with terpenes more harmful peroxides formed. The vapour came from a machine, and its effect was tested in cells only.' },
+    ],
+    gaps: [
+      { note: 'Whether people who change from smoke to vapour stay healthier. Our library holds no study that followed them for years.' },
+      { note: 'What breathing in heated pesticides, metals from a cartridge or terpenes does to people over time. Our library holds only measurements of products, gases and blood.' },
+    ],
+    safety: [
+      { text: 'In the outbreak of 2019, 57 of 2,355 patients with a known outcome died.', cites: ['ellington-2020-evali-sources'] },
+      { text: 'Mould infections such as aspergillosis were noted more often with cannabis use (4.6 times the odds). 17 of the 40 infected cannabis users had weak immunity.', cites: ['benedict-2020-fungal-infections'] },
+      { text: 'In a trial with 17 people who rarely use cannabis, two vomited and one had hallucinations.', cites: ['spindle-2018-vapour-smoke'] },
+      { text: 'CBD products can hold impurities too. Of 202 sold in the US, heavy metals were found in 44 and pesticides in 30.', cites: ['gidal-2024-cbd-labels'] },
+    ],
+    next: ['lungs', 'cancer', 'children-at-home'],
   },
   {
     slug: 'children-at-home',
@@ -1801,9 +2109,10 @@ export const TOPIC_PAGES: TopicPage[] = [
     gaps: [
       { text: 'How most common medicines mix with cannabis. What we hold is largely case reports.', cites: ['nachnani-2024-interactions'] },
       {
-        note: 'Cannabis together with blood pressure pills, diabetes medicines, the contraceptive pill, painkillers such as ibuprofen and paracetamol, sleeping pills, cholesterol medicines, medicines for psychosis, ADHD medicines, lithium, thyroid medicines, antibiotics, allergy pills or HIV medicines. Our library holds no study of any of these. That does not mean that they are safe together.',
+        note: 'Cannabis together with blood pressure pills, diabetes medicines, the contraceptive pill, painkillers such as ibuprofen and paracetamol, sleeping pills, cholesterol medicines, ADHD medicines, lithium, thyroid medicines, antibiotics, allergy pills or HIV medicines. Our library holds no study of any of these. That does not mean that they are safe together.',
         drawn: true,
       },
+      { note: 'Whether cannabis or CBD changes how medicines for psychosis work. Trials gave CBD next to them, but none we hold measured that.' },
       { note: 'What THC does to people who take an antidepressant. Our library holds no study that measured it.' },
       { note: 'Whether terpenes interact with medicines.' },
     ],

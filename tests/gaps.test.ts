@@ -11,6 +11,7 @@ const first = (query: string) => searchSite(entries, query)[0]?.href
 
 /** The word stands in the entry, but the paper is not about it. */
 const NOT_ABOUT: Record<string, string> = {
+  'porr-2020-diabetes-review': 'people with diabetes, some of whom also had kidney disease',
   'pini-2012-nabilone-overuse-headache': 'nabilone against ibuprofen, never together',
   'heger-mahn-2014-silexan-pill': 'lavender oil with the pill, no cannabis',
   'kim-2014-camphene-liver': 'mice, and signals of insulin in the body',
