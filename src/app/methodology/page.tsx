@@ -116,7 +116,7 @@ export default function MethodologyPage() {
     },
     {
       title: 'Compare the abstract',
-      text: `First we tried to disprove ${EXCERPT_CHECK.papers} papers with search excerpts, and corrected ${EXCERPT_CHECK.corrected} entries. Then we compared ${PUBMED_CHECK.papers} with PubMed, and corrected the wording or a number in ${PUBMED_CHECK.corrected}.`,
+      text: `First we tried to disprove ${EXCERPT_CHECK.papers} papers with search excerpts, and corrected ${EXCERPT_CHECK.corrected} entries. Then we compared ${PUBMED_CHECK.papers} with PubMed, and corrected the wording or a number in ${PUBMED_CHECK.corrected}. A script fetched the 87 papers we added last a second time, and compared titles, years, authors and numbers.`,
     },
     {
       title: 'Open the full text',
@@ -209,7 +209,7 @@ export default function MethodologyPage() {
             <h3>What we did</h3>
             <p>
               We looked for studies on terpenes in cannabis, and on the questions people ask about it: sleep, pain, driving,
-              pregnancy and others. We used web search results and PubMed, on 31 December 2026 and 1 January 2027, and followed
+              pregnancy and others. We used web search results and PubMed, from 31 December 2026 to 2 January 2027, and followed
               what we found. Some papers came later, to check or balance a claim that was already here.
             </p>
             <p>

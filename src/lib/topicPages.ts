@@ -673,7 +673,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { id: 'kafil-2018-cochrane-crohns', text: 'In Crohn’s disease, a Cochrane review found only 3 small trials with 93 people. Remission with cannabis cigarettes or CBD oil could not be told apart from chance.' },
       { id: 'naftali-2021-crohns-oil', text: 'An oil with CBD and THC lowered a symptom score in Crohn’s disease from 282 to 166, and placebo from 264 to 237. The bowel looked no better than with placebo.' },
       { id: 'kafil-2018-cochrane-colitis', text: 'In ulcerative colitis, 24% had hardly any symptoms after CBD capsules, and 26% after placebo. Smoked cannabis lowered a symptom score in a small trial where people could probably tell what they got.' },
-      { id: 'glickman-2024-bowel-disease-outcomes', text: 'People with bowel disease who used cannabis were 1.925 times as likely to be admitted to hospital as similar patients. They may have been sicker to begin with.' },
+      { id: 'glickman-2024-bowel-disease-outcomes', text: 'People with bowel disease who used cannabis were almost twice as likely to be admitted to hospital as similar patients. They may have been sicker to begin with.' },
       { id: 'mbachi-2019-crohns-hospital', text: 'In another set of hospital records, cannabis users with Crohn’s disease had fewer complications, such as a fistula or an abscess in 11.5% against 15.9%. Such records show links, not causes.' },
       { id: 'van-orten-luiten-2022-cbd-gum-ibs', text: 'In irritable bowel syndrome, chewing gum with CBD eased pain no more than placebo gum. Only 32 women took part, and they used little of it.' },
       { id: 'ricci-2022-geraniol-ibs', text: 'More people with irritable bowel syndrome responded to capsules of ginger with some of the terpene geraniol than to placebo. It was not cannabis, and nobody can say which part worked.' },
@@ -686,7 +686,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     safety: [
       { text: 'Everyone on CBD capsules with a little THC had side effects in a trial in ulcerative colitis, against 77% on placebo.', cites: ['kafil-2018-cochrane-colitis'] },
-      { text: 'People with bowel disease who used cannabis were 2.143 times as likely to visit an emergency department as similar patients. That is a link, not proof of harm.', cites: ['glickman-2024-bowel-disease-outcomes'] },
+      { text: 'People with bowel disease who used cannabis were about twice as likely to visit an emergency department as similar patients. That is a link, not proof of harm.', cites: ['glickman-2024-bowel-disease-outcomes'] },
       { text: 'Some people who use cannabis get attacks of severe vomiting. In the reported cases, 96.8% recovered after stopping.', cites: ['sorensen-2017-chs'] },
     ],
     next: ['inflammation', 'nausea', 'appetite'],
