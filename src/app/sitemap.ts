@@ -6,7 +6,7 @@ import { lawHref } from '@/lib/laws'
 import { SITE_URL } from '@/lib/site'
 import { topicHref, TOPIC_PAGES } from '@/lib/topicPages'
 
-const SECTIONS = ['', '/strains', '/strains/galaxy', '/strains/yours', '/compare', '/terpenes', '/history', '/history/map', '/history/family', '/history/text', '/laws', '/chemistry', '/research', '/learn', '/methodology']
+const SECTIONS = ['', '/strains', '/strains/galaxy', '/strains/yours', '/compare', '/mix', '/terpenes', '/history', '/history/map', '/history/family', '/history/text', '/laws', '/chemistry', '/research', '/learn', '/methodology']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

@@ -26,6 +26,8 @@ const TOOLS = [
 ]
 /** The film of how the plant builds them belongs to the terpenes. */
 const CHEMISTRY = { href: '/chemistry', label: 'Chemistry' }
+/** A toy. The bar has no room left, so it is in the menu and the footer, and next to the bud on the home page. */
+const MIXER = { href: '/mix', label: 'Mix a bud' }
 /** Beside the search, because it starts with what the visitor has and not with what we have. */
 const JAR = { href: '/strains/yours', label: 'Your jar' }
 
@@ -66,7 +68,7 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  const tool = [...TOOLS, JAR, CHEMISTRY].find(({ href }) => pathname.startsWith(href))
+  const tool = [...TOOLS, JAR, CHEMISTRY, MIXER].find(({ href }) => pathname.startsWith(href))
   const current = (href: string) => ((tool ? tool.href === href : pathname.startsWith(href)) ? 'page' : undefined)
 
   return (
@@ -140,7 +142,7 @@ export default function SiteHeader() {
                   </Link>
                   {(href === '/strains' || href === '/terpenes') && (
                     <div className={styles.tools}>
-                      {(href === '/strains' ? [...TOOLS, JAR] : [CHEMISTRY]).map((entry) => (
+                      {(href === '/strains' ? [...TOOLS, JAR] : [CHEMISTRY, MIXER]).map((entry) => (
                         <Link key={entry.href} href={entry.href} aria-current={current(entry.href)}>
                           {entry.label}
                         </Link>

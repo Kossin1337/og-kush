@@ -11,6 +11,8 @@ export interface WallPaper {
   id: string
   subject: Subject
   verification: Verification
+  /** The journal has published a correction to it. */
+  corrected: boolean
 }
 
 interface Props {
@@ -20,30 +22,37 @@ interface Props {
   steps: { title: string; text: string }[]
 }
 
-/** As many columns as leave the last row fullest, so no few pages hang below the wall. */
-const columns = (count: number, from: number, to: number) =>
-  Array.from({ length: to - from + 1 }, (_, index) => from + index).reduce((best, next) => {
-    const spare = (size: number) => Math.ceil(count / size) * size - count
-    return spare(next) < spare(best) ? next : best
-  })
+/** How much taller than wide the place of one page is. The same number stands in the styles. */
+const TALL = 1.3
+
+/**
+ * Columns that fill a space of this shape (its width divided by its height), however many papers there are. Among the sizes
+ * close to that, the one that leaves the last row fullest, so no few pages hang below the wall.
+ */
+const columns = (count: number, shape: number) => {
+  const ideal = Math.round(Math.sqrt(count * shape * TALL))
+  const spare = (size: number) => Math.ceil(count / size) * size - count
+  return [0, 1, -1, 2, -2, 3, -3].map((step) => ideal + step).reduce((best, next) => (spare(next) < spare(best) ? next : best))
+}
 
 /** What a page looks like at each step of the work. */
-function stateOf({ verification }: WallPaper, step: number): string {
+function stateOf({ verification, corrected }: WallPaper, step: number): string {
   const opened = verification === 'full-text' || verification === 'dataset'
   if (step === 1) return 'blank'
   if (step === 2) return 'labelled'
+  if (step === 5 && corrected) return 'corrected'
   if (verification === 'search-snippet') return 'excerpt'
   return opened && step !== 3 ? 'opened' : 'abstract'
 }
 
 /**
  * All papers as pages on a wall that keeps its place while the work is explained: found, labelled, compared with the
- * abstract, opened. At the end the pages that are still to be opened step forward.
+ * abstract, opened, and asked about again, where the corrected ones light up. At the end the pages that are still to be opened step forward.
  */
 export default function PaperWall({ papers, children, steps }: Props) {
   const root = useRef<HTMLDivElement>(null)
-  const wide = columns(papers.length, 24, 29)
-  const narrow = columns(papers.length, 12, 15)
+  const wide = columns(papers.length, 3.3)
+  const narrow = columns(papers.length, 1.05)
   const at = useCrossing(root, '[data-step]', '', 50)
   const step = at ? Number(at.replace('wall-', '')) : 0
   // As they came into the library at first, sorted by how far we got at the end.
@@ -79,7 +88,7 @@ export default function PaperWall({ papers, children, steps }: Props) {
           }
         >
           {papers.map((paper, index) => {
-            const place = step === 0 || step > 4 ? sorted.get(paper.id)! : index
+            const place = step === 0 || step > 5 ? sorted.get(paper.id)! : index
             return (
               <i
                 key={paper.id}

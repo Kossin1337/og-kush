@@ -544,3 +544,11 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 **Could not be read:** the corrections to Alhamad 2019, Zamarripa 2025 and McClure 2024, and some figures of Fu 2024. The entries say what was read.
 
 **Not found:** a trial that gave people THC daily, then a break, and then THC again, a trial of CBN or CBG over more than a few weeks, and a study of flu or COVID vaccines in people who use cannabis. The pages name what is missing.
+
+## Round nineteen: retractions and corrections
+
+2 January 2027. `scripts/papers/retractions.mjs` asked PubMed about all 606 papers it lists (four have no PubMed record). None was retracted and none carries an expression of concern. 25 have a published correction. The answer is kept in `data/retractions.json`, and `tests/retractions.test.ts` fails when a paper was never asked about or a correction is not mentioned on its page.
+
+- **Read for the first time:** Ghasemiesfe 2019 (a comment in a table), Pamplona 2018 (several percentages, and ours are the corrected ones), Baumer 2023 (one sentence of the abstract), Griffith 2024 (a P value in a figure). No finding had to change.
+- **Still closed (11):** Wilson 2026, Gobbi 2019, Parrella 2026, Lintzeris 2019, Molina 2018, Hurd 2019, Gallagher 2024, Chrepa 2024, and, newly marked, Zamarripa 2025, Alhamad 2019 and McClure 2024. Their pages link to the notice and say that it may change something.
+- Run the script every few weeks and after every batch of new papers. A retracted paper leaves the library together with every claim that rests on it.

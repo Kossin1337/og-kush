@@ -1,0 +1,358 @@
+@use '../../styles/tokens' as *;
+
+$header: 4.75rem;
+
+.mixer {
+  @include from($bp-lg) {
+    @include stage(29%, 50svh, 38rem 70svh);
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(27rem, 1fr);
+  }
+}
+
+/* Stays in sight while the sliders scroll under it. */
+.stage {
+  --low: 5.25rem;
+  @include stage(62%, 52%, 62% 78%);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 46svh;
+  min-height: 21rem;
+  overflow: hidden;
+  padding: $header var(--gutter) 0.9rem;
+
+  h1 {
+    position: relative;
+    max-width: 4.2ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 10.5vw, 4rem);
+    line-height: 0.88;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 3.5rem 0 var(--low) 30%;
+    width: 70%;
+    height: calc(100% - 3.5rem - var(--low));
+    opacity: 0;
+    touch-action: pan-y;
+    cursor: grab;
+    transition: opacity 0.4s;
+
+    &[data-ready] {
+      opacity: 1;
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  @include from($bp-lg) {
+    --low: 10.5rem;
+    background: none;
+    height: 100svh;
+    min-height: 34rem;
+    padding-bottom: 2rem;
+
+    h1 {
+      max-width: none;
+      font-size: clamp(3.5rem, 6.6vw, 6.5rem);
+    }
+
+    canvas {
+      inset: 8.5rem 0 var(--low);
+      width: 100%;
+      height: calc(100% - 8.5rem - var(--low));
+    }
+  }
+}
+
+.intro {
+  display: none;
+
+  @include from($bp-lg) {
+    display: block;
+    position: relative;
+    max-width: 24ch;
+    margin: 0.6rem 0 0;
+  }
+}
+
+.refused {
+  position: absolute;
+  inset: 45% var(--gutter) auto;
+  max-width: 30ch;
+}
+
+.found {
+  position: absolute;
+  inset: auto var(--gutter) 0.9rem;
+  pointer-events: none;
+
+  p {
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  a {
+    pointer-events: auto;
+  }
+
+  @include from($bp-lg) {
+    bottom: 1.75rem;
+  }
+}
+
+.found .name {
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.03em;
+  line-height: 1;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+    }
+  }
+}
+
+.study {
+  display: none;
+  font-size: 0.95rem;
+
+  a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
+  @include from($bp-lg) {
+    display: block;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.75rem;
+  padding: 0.75rem var(--gutter) 3rem;
+  background: $trichome;
+
+  @include from($bp-lg) {
+    margin-top: $header;
+    padding: 1rem clamp(1.25rem, 2.4vw, 2.5rem) 2rem;
+    border-radius: 1.75rem 0 0;
+  }
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  border-radius: 99rem;
+  background: $mist;
+
+  button {
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 99rem;
+    background: none;
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: $leaf;
+      color: $trichome;
+    }
+  }
+}
+
+/* On small screens the bars stay under the bud: copying one needs both in sight. */
+.strips {
+  position: sticky;
+  top: max(46svh, 21rem);
+  z-index: 1;
+  display: grid;
+  gap: 0.3rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.4rem var(--gutter) 0.6rem;
+  background: $trichome;
+
+  @include from($bp-lg) {
+    position: static;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.strip {
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  div {
+    display: flex;
+    height: 1.35rem;
+    overflow: hidden;
+    border-radius: 99rem;
+    background: $mist;
+
+    @include from($bp-lg) {
+      height: 1.75rem;
+    }
+  }
+
+  i {
+    flex: none;
+    transition: width 0.25s $ease;
+  }
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+
+  button:not([role]) {
+    @include pill($mist, $leaf);
+    padding-inline: 1.1rem;
+  }
+
+  .main:not([role]) {
+    background: $limegreen;
+  }
+
+  p[role='status']:empty {
+    display: none;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.pick {
+  flex: 1 1 11rem;
+}
+
+.sliders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from($bp-md) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+
+  @include from($bp-lg) {
+    display: block;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 8.1rem minmax(0, 1fr) 2.7rem;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+  }
+
+  label {
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  small {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sliders input {
+  --thumb: 1.9rem;
+  --track: linear-gradient(
+      90deg,
+      var(--tone) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--level)),
+      #{$mist} 0
+    );
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+
+  // Each browser drops a rule that names another one's parts, so they cannot share one.
+  @mixin track {
+    height: 1rem;
+    border-radius: 99rem;
+    background: var(--track);
+  }
+
+  @mixin thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 4px solid $trichome;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 0 2px $leaf;
+  }
+
+  &::-webkit-slider-runnable-track {
+    @include track;
+  }
+
+  &::-moz-range-track {
+    @include track;
+  }
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+    margin-top: -0.45rem;
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+}
+
+.next,
+.note {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas,
+  .strip i {
+    transition: none;
+  }
+}
+
+/* A phone held sideways has no room for two things on top of each other. */
+@media (max-height: 30rem) and (max-width: 67.99rem) {
+  .stage,
+  .strips {
+    position: relative;
+    top: auto;
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "checked": "2027-01-02",
+  "papers": 606,
+  "retracted": [],
+  "doubted": [],
+  "corrections": [
+    {
+      "id": "alhamad-2019-kidney-transplant",
+      "notice": "32106206"
+    },
+    {
+      "id": "bachhuber-2014-medical-laws-deaths",
+      "notice": null
+    },
+    {
+      "id": "baumer-2023-teen-sleep-after-stopping",
+      "notice": "37978035"
+    },
+    {
+      "id": "chrepa-2024-cbd-toothache",
+      "notice": "38900211"
+    },
+    {
+      "id": "florian-2025-cbd-liver",
+      "notice": "40788640"
+    },
+    {
+      "id": "fu-2024-borneol-tablet-stroke",
+      "notice": "38598737"
+    },
+    {
+      "id": "gallagher-2024-head-neck-cancer",
+      "notice": "40014339"
+    },
+    {
+      "id": "ghasemiesfe-2019-cannabis-cancer",
+      "notice": "31940033"
+    },
+    {
+      "id": "gobbi-2019-adolescent",
+      "notice": "30865235"
+    },
+    {
+      "id": "griffith-2024-covid-outcomes",
+      "notice": "39008304"
+    },
+    {
+      "id": "hurd-2019-cbd-heroin-craving",
+      "notice": "32605447"
+    },
+    {
+      "id": "lintzeris-2019-nabiximols-dependence",
+      "notice": "37812434"
+    },
+    {
+      "id": "mcclure-2024-cutting-down",
+      "notice": "39616459"
+    },
+    {
+      "id": "miller-2020-dravet",
+      "notice": "32391881"
+    },
+    {
+      "id": "molina-2018-adhd-young-adults",
+      "notice": "30339284"
+    },
+    {
+      "id": "myran-2025-hospital-care-deaths",
+      "notice": "40094673"
+    },
+    {
+      "id": "pamplona-2018-cbd-extract-vs-pure",
+      "notice": "30687209"
+    },
+    {
+      "id": "parrella-2026-autism-cbd",
+      "notice": "42861636"
+    },
+    {
+      "id": "rogeberg-2016-crash-risk",
+      "notice": "29359364"
+    },
+    {
+      "id": "skumlien-2023-motivation",
+      "notice": "38530918"
+    },
+    {
+      "id": "spindle-2018-vapour-smoke",
+      "notice": "30646302"
+    },
+    {
+      "id": "tyler-2015-bipolar-diary",
+      "notice": "25822166"
+    },
+    {
+      "id": "wilson-2026-mental-health",
+      "notice": "42302809"
+    },
+    {
+      "id": "wishart-2024-commercial-cannabis",
+      "notice": "38412380"
+    },
+    {
+      "id": "zamarripa-2025-delta-8-eaten",
+      "notice": "40442005"
+    }
+  ]
+}

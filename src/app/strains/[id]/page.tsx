@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
 import SourceList, { VERIFICATION_LABEL } from '@/components/SourceList'
+import { mixStrains } from '@/components/mix/data'
 import CompareWith from '@/components/strains/CompareWith'
 import FamilyTree from '@/components/strains/FamilyTree'
 import EvidenceChips from '@/components/strains/EvidenceChips'
@@ -552,6 +553,11 @@ export default async function StrainPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {mixStrains.some((strain) => strain.id === id) && (
+            <Link className={styles.button} href={`/mix?from=${id}`}>
+              Open {name} in the bud mixer
+            </Link>
+          )}
         </section>
       )}
 

@@ -11,6 +11,7 @@ export const dynamic = 'force-static'
 const PAGES: SearchEntry[] = [
   { kind: 'Page', title: 'Compare strains', href: '/compare', keywords: 'versus side by side' },
   { kind: 'Page', title: 'Strain galaxy', href: '/strains/galaxy', keywords: 'similar alike closest 3d space' },
+  { kind: 'Page', title: 'Mix a bud', href: '/mix', keywords: 'mixer toy game play puzzle mystery guess 3d nug nugget sliders make build own' },
   { kind: 'Page', title: 'Your jar', href: '/strains/yours', keywords: 'label lab report own bloom make build calculator percent coa' },
   { kind: 'Page', title: 'Strain history', href: '/history', keywords: 'timeline eras story origins landraces' },
   { kind: 'Page', title: 'Strain map', href: '/history/map', keywords: 'world origins places landraces history' },

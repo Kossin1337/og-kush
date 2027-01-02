@@ -11,6 +11,7 @@ const ROUTES = [
   '/strains/yours?name=Blue+lid&myrcene=0.52&limonene=0.31&beta-caryophyllene=0.28&linalool=0.11&humulene=0.09&alpha-pinene=0.04',
   '/compare',
   '/compare?a=og-kush&b=jack-herer',
+  '/mix',
   '/terpenes',
   '/terpenes/limonene',
   '/history',

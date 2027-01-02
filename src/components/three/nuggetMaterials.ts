@@ -91,6 +91,9 @@ function skinUniforms(cfg: NuggetConfig, growth: Growth, deep: string, mid: stri
   }
 }
 
+/** The last step of a calyx's own colour. Paint goes on right before it. */
+const SKIN_TONE = 'skin *= (.8 + .4 * vTint.x) * (1. - .22 * veins);'
+
 export function createCalyxMaterial(cfg: NuggetConfig, growth: Growth): MeshStandardMaterial {
   const c = cfg.colors
   return patch(new MeshStandardMaterial({ roughness: cfg.surface.roughness }), 'nugget-calyx', {
@@ -107,7 +110,7 @@ export function createCalyxMaterial(cfg: NuggetConfig, growth: Growth): MeshStan
       skin = mix(skin, uFresh, smoothstep(.45, 1.05, along * .75 + vTint.x * .35 + (mottle - .5) * .5));
       float purple = saturate(vTint.y * 1.1 + (mottle - .5) * .6 * step(.02, vTint.y));
       skin = mix(skin, uPurple * (.7 + .8 * along), purple * .85);
-      skin *= (.8 + .4 * vTint.x) * (1. - .22 * veins);
+      ${SKIN_TONE}
       ${FROST}
       diffuseColor.rgb = mix(skin, uFrost, frost);
       vec3 crumple = vec3(nNoise(vObj * 26.), nNoise(vObj * 26. + 9.), nNoise(vObj * 26. + 23.)) - .5;
@@ -210,4 +213,20 @@ export function createTrichomeMaterial(cfg: NuggetConfig, growth: Growth, glint:
       outgoingLight *= mix(.15, 1., vShadeT);
     `,
   })
+}
+
+/** Lets every calyx carry a colour of its own (`aPaint`: red, green, blue, strength) under the same frost. */
+export function paintable(material: MeshStandardMaterial): MeshStandardMaterial {
+  const before = material.onBeforeCompile
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer)
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 aPaint; varying vec4 vPaint;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPaint = aPaint;')
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec4 vPaint;')
+      .replace(SKIN_TONE, `skin = mix(skin, vPaint.rgb * (.42 + .95 * along), vPaint.a * .9);\n      ${SKIN_TONE}`)
+  }
+  material.customProgramCacheKey = () => 'nugget-calyx-painted'
+  return material
 }

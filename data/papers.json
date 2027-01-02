@@ -3682,10 +3682,6 @@
       "cannabis-harms",
       "safety"
     ],
-    "unreadErratum": {
-      "pmid": "31940033",
-      "title": "Error in Table 1"
-    },
     "outcomes": [
       {
         "topic": "cancer",
@@ -3708,7 +3704,8 @@
         "participants": null
       }
     ],
-    "interests": "Paid for by US government institutes. One author's spouse advises two drug companies."
+    "interests": "Paid for by US government institutes. One author's spouse advises two drug companies.",
+    "checkNote": "In 2020 the journal corrected a comment on one study in a table. That does not touch the results."
   },
   {
     "id": "karimi-2026-cannabis-lung-cancer",
@@ -5340,10 +5337,7 @@
       "cannabis-medicine"
     ],
     "outcome": "mixed",
-    "unreadErratum": {
-      "pmid": "30687209",
-      "title": "Corrigendum: Potential Clinical Benefits of CBD-Rich Cannabis Extracts Over Purified CBD in Treatment-Resistant Epilepsy: Observational Data Meta-analysis"
-    }
+    "checkNote": "In 2019 the journal corrected several percentages. This page gives the corrected ones."
   },
   {
     "id": "woo-2024-terpene-vape-aging",
@@ -14273,7 +14267,7 @@
     "terpenes": [],
     "finding": "SAFETY. 19 healthy adults ate a brownie in five sessions. It held 10, 20 or 40 mg of delta-8-THC, 20 mg of ordinary THC (delta-9) or placebo, and they did not know which. The more delta-8-THC it held, the more people felt it. At 20 mg it was weaker than the same amount of ordinary THC, with less impairment and a smaller rise in heart rate. Between 40 mg of delta-8-THC and 20 mg of ordinary THC no difference in effects was found.",
     "plain": "Delta-8-THC in a brownie gave a high too. It was weaker than the same amount of ordinary THC, but 40 mg felt much like 20 mg of ordinary THC.",
-    "limitations": "Small, with healthy people who had not used cannabis products for a month. They got one brownie per session and no more than 40 mg. It says nothing about regular use, or about products from a shop, which can hold something else than the label says. The paper has a later correction that could not be read. Only the abstract could be read.",
+    "limitations": "Small, with healthy people who had not used cannabis products for a month. They got one brownie per session and no more than 40 mg. It says nothing about regular use, or about products from a shop, which can hold something else than the label says. Only the abstract could be read.",
     "interests": "Two authors have been paid by cannabis companies for other work.",
     "verification": "abstract",
     "topics": [
@@ -14281,7 +14275,11 @@
       "safety",
       "driving"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "unreadErratum": {
+      "pmid": "40442005",
+      "title": "Corrigendum to \"A within-subject cross-over trial comparing the acute effects of oral delta-8-tetrahydrocannabinol and delta-9-tetrahydrocannabinol in healthy adults\" [Drug Alcohol Depend. 272 (2025) 112676]"
+    }
   },
   {
     "id": "spindle-2025-delta-8-vaped",
@@ -15092,7 +15090,7 @@
     "terpenes": [],
     "finding": "SAFETY. In records of 52,689 people in the US who got a new kidney, 254 had a diagnosis of problem cannabis use in the year before and 163 in the year after. Problem use before the operation did not go with more deaths or lost kidneys in the first year. Problem use after it did: in the next 2 years, 21.6% of these people lost the new kidney against 6.3% of the others, 2.29 times the risk (range 1.59 to 3.32). They also died more often (1.79 times, range 1.06 to 3.04).",
     "plain": "People with problem cannabis use in the year after a kidney transplant lost the new kidney more often: 21.6% against 6.3%. Problem use before it made no clear difference.",
-    "limitations": "The result rests on 163 people with a doctor's diagnosis, not on everyone who uses cannabis. Some of them also used other drugs or missed treatment. With that taken into account, deaths no longer clearly differed (1.29 times, range 0.76 to 2.20), which the abstract leaves out. Lost kidneys still did (1.81 times, range 1.25 to 2.63). The records do not say how much or what people used. All had public health insurance. A correction to the paper was published later.",
+    "limitations": "The result rests on 163 people with a doctor's diagnosis, not on everyone who uses cannabis. Some of them also used other drugs or missed treatment. With that taken into account, deaths no longer clearly differed (1.29 times, range 0.76 to 2.20), which the abstract leaves out. Lost kidneys still did (1.81 times, range 1.25 to 2.63). The records do not say how much or what people used. All had public health insurance.",
     "interests": "Supported by the US National Institutes of Health.",
     "verification": "full-text",
     "topics": [
@@ -15108,7 +15106,11 @@
         "low": 1.59,
         "high": 3.32
       }
-    ]
+    ],
+    "unreadErratum": {
+      "pmid": "32106206",
+      "title": "Cannabis Dependence or Abuse in Kidney Transplantation: Implications for Posttransplant Outcomes: Erratum"
+    }
   },
   {
     "id": "so-2025-cbd-tacrolimus",
@@ -15259,7 +15261,8 @@
         "low": 0.82,
         "high": 1.14
       }
-    ]
+    ],
+    "checkNote": "In 2024 the journal corrected a number in a figure. It is not one of those on this page."
   },
   {
     "id": "igwe-2024-covid-hospital-deaths",
@@ -16024,7 +16027,8 @@
     ],
     "outcome": "mixed",
     "design": "open",
-    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflicts of interest."
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflicts of interest.",
+    "checkNote": "In 2023 the publisher corrected one sentence of the abstract. This page is in line with the correction."
   },
   {
     "id": "cooke-2021-teen-mood-after-stopping",
@@ -16149,7 +16153,11 @@
       "sleep"
     ],
     "outcome": "mixed",
-    "interests": "Paid for by the US National Institutes of Health. Three authors report fees or research money from drug makers or a medical society."
+    "interests": "Paid for by the US National Institutes of Health. Three authors report fees or research money from drug makers or a medical society.",
+    "unreadErratum": {
+      "pmid": "39616459",
+      "title": "Correction to McClure et al"
+    }
   },
   {
     "id": "ansell-2023-tolerance-breaks",

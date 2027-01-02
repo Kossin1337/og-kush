@@ -52,6 +52,11 @@ Plain, short, sentence case. No hype, no slang jokes. Name the species: "in mice
 - Opening a place is one step in the browser's history. Back, Escape and the close button all lead to the whole map.
 - On windows that are taller than wide the words of `/chemistry` stand under the molecules, and the title has the first screen for itself.
 
+## The mixer (`/mix`)
+- Rules in `src/lib/mix.ts`, moves in `src/components/mix/game.ts`, the 3D bud in `mixBud.ts`. It scores with `overlap()` like every other page.
+- The order of `POURS` is part of every shared link: new terpenes go to the end.
+- The bud's colours are shares, not a picture of a real plant, and the page says so.
+
 ## Code
 - Next.js App Router, React 19, strict TypeScript, SCSS modules with `@use '../styles/tokens' as *`. framer-motion, three/r3f.
 - Read data through `src/lib/data.ts`. Pure logic goes in `src/lib/*.ts` with tests in `tests/`.

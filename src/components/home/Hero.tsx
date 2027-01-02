@@ -145,6 +145,9 @@ export default function Hero({ strains, smells, example }: HeroProps) {
             </ul>
             <Link className={styles.more} href={`/strains/${example.id}`}>
               Open {example.name}
+            </Link>{' '}
+            <Link className={styles.also} href="/mix">
+              Mix your own
             </Link>
           </motion.div>
         </motion.div>

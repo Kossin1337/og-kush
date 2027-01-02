@@ -14,6 +14,7 @@ const LINKS = [
       { href: '/strains/galaxy', label: 'Strain galaxy' },
       { href: '/strains/yours', label: 'Your jar' },
       { href: '/compare', label: 'Compare strains' },
+      { href: '/mix', label: 'Mix a bud' },
       { href: '/terpenes', label: 'Terpenes' },
       { href: '/chemistry', label: 'How the plant builds them' },
       { href: '/history', label: 'History' },

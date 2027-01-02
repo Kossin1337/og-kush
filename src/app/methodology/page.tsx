@@ -1,3 +1,4 @@
+import retractions from '@data/retractions.json'
 import timeline from '@data/timeline.json'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -45,6 +46,8 @@ const LEVEL: Record<Verification, string> = {
   abstract: 'compared with the abstract',
   'search-snippet': 'seen only in a search excerpt',
 }
+
+const CORRECTED = new Set(retractions.corrections.map(({ id }) => id))
 
 /** The day this site opened. */
 const OPENED = '2027-01-01'
@@ -122,6 +125,10 @@ export default function MethodologyPage() {
       title: 'Open the full text',
       text: `An abstract can leave out a caveat or a number in a table. ${opened === 0 ? 'No paper has been through this step yet.' : `So far we have opened ${opened} papers.`} Human trials and safety reports come first, because mistakes there matter most.`,
     },
+    {
+      title: 'Ask again later',
+      text: `A paper can be withdrawn after we read it. On ${longDate(retractions.checked)} we asked PubMed about all ${retractions.papers} papers it lists. ${retractions.retracted.length + retractions.doubted.length === 0 ? 'None had been retracted or put in doubt.' : `${retractions.retracted.length + retractions.doubted.length} had been retracted or put in doubt.`} Journals had published a correction to ${retractions.corrections.length}. Where one touches what we say, or could not be read, the page of the paper tells you.`,
+    },
     ...(opened < papers.length
       ? [
           {
@@ -135,7 +142,7 @@ export default function MethodologyPage() {
   return (
     <>
       <PaperWall
-        papers={entries.map(({ id, subject }, index) => ({ id, subject, verification: papers[index]!.verification }))}
+        papers={entries.map(({ id, subject }, index) => ({ id, subject, verification: papers[index]!.verification, corrected: CORRECTED.has(id) }))}
         steps={steps}
       >
         <h1>
