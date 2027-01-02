@@ -121,7 +121,7 @@ export function Crohn() {
         </div>
       </div>
       <h3 className={shared.second}>Hospital records do not agree either</h3>
-      <Key />
+      <Key groups={RECORDS} />
       <RangeRows groups={RECORDS} ticks={[0.25, 0.5, 1, 2, 4, 8]} />
       <p className={shared.note}>
         People who use cannabis, compared with similar patients who do not. People who feel worse may turn to cannabis, and not
@@ -163,7 +163,7 @@ export function Vaping() {
       <p className={shared.note}>The oil was there. That does not prove that it alone caused the injury.</p>
       <From ids={[paperId]} />
       <h3 className={shared.second}>Daily users, asked about their lungs</h3>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={BREATHING} />
       <RangeRows groups={BREATHING} ticks={[0.25, 0.5, 1, 2, 4]} />
       <p className={shared.note}>
         The odds compared with adults who had not inhaled cannabis in the past month. A survey cannot show which came first, the

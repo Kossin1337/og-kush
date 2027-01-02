@@ -57,7 +57,7 @@ describe('participants', () => {
     const used = new Set(TOPIC_PAGES.flatMap(({ people }) => people.map(({ id }) => id)))
     expect(Object.keys(TOOK_PART).filter((id) => !used.has(id))).toEqual([])
     expect([...used].filter((id) => !TOOK_PART[id])).toEqual([
-      // States and visits were counted, not people.
+      // States, visits, calls and cases were counted, not people, or the summary gives no number.
       'bachhuber-2014-medical-laws-deaths',
       'shover-2019-laws-deaths-reversed',
       'woelk-2010-silexan-lorazepam',
@@ -68,15 +68,24 @@ describe('participants', () => {
       'dubois-2015-alcohol-cannabis-crash',
       'sobotka-2021-cirrhosis-hospital',
       'braun-2024-asco-guideline',
+      'rein-2024-kidneys-after-hospital',
+      'grutman-2025-teenagers-urinary',
       'miranda-2026-thc-thinking',
       'leung-2020-cud',
+      'colizzi-2018-tolerance-review',
       'stall-2024-older-poisonings-edibles',
       'han-2023-california-older-visits',
       'monte-2019-edibles-emergency',
       'miro-2026-emergency-europe',
+      'burgess-2024-delta-8-poison-centers',
+      'weigel-2026-hemp-thc-children',
+      'cecrle-2025-hhc-poisonings',
+      'haghdoost-2026-cbn-high-review',
       'najman-2023-lungs-both',
       'baumeister-2022-genes-gum-disease',
       'gallagher-2024-head-neck-cancer',
+      'igwe-2024-covid-hospital-deaths',
+      'baldwin-1997-lung-defence-cells',
       'vaughn-2021-antidepressants-thc',
     ])
   })
@@ -134,6 +143,8 @@ describe('who looks treated', () => {
       'jetly-2015-nabilone-nightmares',
       'chesney-2025-cbd-before-cannabis',
       'trauner-2026-autism-boys',
+      'kliuk-ben-bassat-2023-dialysis-pain',
+      'cuttler-2024-cbg-anxiety',
       'parrella-2026-autism-cbd',
     ]
     const trials = drawn.filter((id) => known.get(id)!.evidenceLevel === 'rct' && !(id in UNTREATED))
@@ -155,6 +166,10 @@ describe('who looks treated', () => {
 
 /** Reviews whose whole size stands behind the result we quote, or that are drawn as one sheet. */
 const WHOLE_REVIEW = [
+  'xu-2023-brain-chemistry-review',
+  'abo-youssef-2017-bladder-ms-review',
+  'colizzi-2018-tolerance-review',
+  'french-2019-tuberculosis-review',
   'docter-2020-cannabis-sport-review',
   'bezuglov-2024-cbd-performance-review',
   'lo-2023-cbd-liver-review',
@@ -214,6 +229,28 @@ const LEFT_OUT: Record<string, string> = {
   'kasper-2015-silexan-restlessness': 'one more trial of an oil that the page shows through a review',
   'kasper-2010-silexan-anxiety-sleep': 'one more trial of an oil that the page shows through a review',
   // These have a page of their own.
+  'bonn-miller-2024-cbn-sleep': 'on the page about CBN and CBG',
+  'saleska-2024-cbn-cbc-sleep': 'on the page about CBN and CBG',
+  'emerson-2026-cbg-veterans-sleep': 'on the page about CBN and CBG',
+  'satybaldiyeva-2025-new-cannabinoids-us': 'on the page about CBN and CBG',
+  'russo-2022-cbg-users-survey': 'on the page about CBN and CBG',
+  'budney-2003-withdrawal-days': 'on the page about tolerance and breaks',
+  'baumer-2023-teen-sleep-after-stopping': 'on the page about tolerance and breaks',
+  'mcclure-2024-cutting-down': 'on the page about tolerance and breaks',
+  'coughlin-2021-withdrawal-two-years': 'on the page about tolerance and breaks',
+  'cooke-2021-teen-mood-after-stopping': 'on the page about tolerance and breaks',
+  'schuster-2025-teen-thinking-after-stopping': 'on the page about tolerance and breaks',
+  'gorelick-2013-thc-around-the-clock': 'on the page about tolerance and breaks',
+  'amalraj-2020-bcp-muscle-soreness': 'on the page about sport and exercise',
+  'gowin-2025-memory-task-scan': 'on the page about the brain',
+  'burdinski-2024-medical-card-scans': 'on the page about the brain',
+  'zamarripa-2025-delta-8-eaten': 'on the page about delta-8 and HHC',
+  'spindle-2025-delta-8-vaped': 'on the page about delta-8 and HHC',
+  'hofert-2025-hhc-dosing': 'on the page about delta-8 and HHC',
+  'gisch-2026-cbd-defence-cells': 'on the page about infections',
+  'dreher-2025-plant-oil-capsules-covid': 'measured coughing with COVID-19, not inflammation',
+  'pichavant-2025-beta-pinene-ozone-mice': 'about what forms in the air with ozone, not about the terpene',
+  'cuttler-2024-cbg-anxiety': 'on the page about anxiety, its words remembered are a side result',
   'spindle-2021-eaten-vaped-thc': 'on the page about taking too much',
   'monte-2019-edibles-emergency': 'on the page about taking too much',
   'miro-2026-emergency-europe': 'on the page about taking too much',

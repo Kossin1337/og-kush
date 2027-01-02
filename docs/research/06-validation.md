@@ -516,3 +516,31 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 **Errata we could not read:** PMID 40014339 and 38900211. The entries say so.
 
 **Not found:** a trial in people who are already unwell from too much THC, a study on treating panic from cannabis, and a trial of THC against smoking. The pages name these gaps.
+
+## Eighteenth round: 110 new papers and six new questions
+
+**In short:** four agents searched again, one for terpenes only and three for questions we could not answer. 110 papers came in, 64 of them read in full and 46 as abstracts. The library now holds 610 papers, 310 of them read in full. 2 January 2027.
+
+**New pages:** delta-8 and HHC, CBN and CBG, the kidneys, infections and immunity, the brain, and tolerance and breaks.
+
+**How it was checked:** as in the two rounds before. Every number was looked up in the source by a script, and every entry and line was read once more. Tests hold every number in the six new drawings against its entry.
+
+**What came out:** 32 safety findings, 24 papers without a clear effect, 30 mixed, 13 effects and 11 that measure or describe.
+
+| Question | What the papers show |
+|---|---|
+| Terpenes | Large stroke trials of borneol, always mixed with a medicine, so borneol itself cannot be credited. Swallowed eucalyptus oil poisons children. The scents of linalool and beta-caryophyllene calmed people in a stress test no better than an oil without them |
+| Delta-8 and HHC | None of 27 tested vapes held what the label said. 30.1% of the cases at US poison centers were children under 6 |
+| CBN and CBG | Three trials of sleep found no clear gain over placebo on their main measure. In a fourth, a score rose a little faster with CBN, but no more people got clearly better. One measure of anxiety fell slightly more with CBG |
+| The kidneys | High-dose CBD raised a transplant medicine to 3.1 times the usual. Links with kidney disease disagree |
+| Infections | More fungal infections where the records note cannabis use. CBD did not help in COVID-19 |
+| The brain | 40 of 3,921 measures differed in older adults in the UK, and genes gave no support for cannabis as the cause |
+| Tolerance | Withdrawal is worst between days 2 and 6, and mostly lasts 4 to 14 days |
+
+**Changed on the way:** claims that rest on one half of a study now name that half. A study of forest air and a zebrafish study count as mixed, because one of their two tests showed nothing. Ranges in minutes or points are drawn as such and no longer stored as ratios.
+
+**Lines reworded:** 45 lines on topic pages opened with background, such as how many people took part. They now open with what was found.
+
+**Could not be read:** the corrections to Alhamad 2019, Zamarripa 2025 and McClure 2024, and some figures of Fu 2024. The entries say what was read.
+
+**Not found:** a trial that gave people THC daily, then a break, and then THC again, a trial of CBN or CBG over more than a few weeks, and a study of flu or COVID vaccines in people who use cannabis. The pages name what is missing.

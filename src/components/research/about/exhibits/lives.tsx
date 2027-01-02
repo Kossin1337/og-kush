@@ -30,11 +30,11 @@ import { Field, From, Head, Key, RangeRows, SCATTERED, vars } from './parts'
 
 const many = (count: number) => count.toLocaleString('en-US')
 
-function Ranges({ title, groups, ticks, faint = true, children }: { title: string; groups: RangeGroup[]; ticks: number[]; faint?: boolean; children?: string }) {
+export function Ranges({ title, groups, ticks, faint = true, children }: { title: string; groups: RangeGroup[]; ticks: number[]; faint?: boolean; children?: string }) {
   return (
     <div className={shared.ranges}>
       <h3 className={`${shared.second} ${styles.turn}`}>{title}</h3>
-      <Key faint={faint ? 'No clear difference' : undefined} />
+      <Key faint={faint ? 'No clear difference' : undefined} groups={groups} />
       <RangeRows groups={groups} ticks={ticks} />
       {children && <p className={shared.note}>{children}</p>}
     </div>
@@ -42,7 +42,7 @@ function Ranges({ title, groups, ticks, faint = true, children }: { title: strin
 }
 
 /** Plain bars from the left. `most` is the value that fills the width. */
-function Bars({ rows, most, unit = '', line }: { rows: { name: string; value: number; plain?: boolean; text?: string }[]; most: number; unit?: string; line?: { at: number; name: string } }) {
+export function Bars({ rows, most, unit = '', line }: { rows: { name: string; value: number; plain?: boolean; text?: string }[]; most: number; unit?: string; line?: { at: number; name: string } }) {
   return (
     <div className={styles.bars} data-line={line ? '' : undefined} style={line && vars({ '--line': line.at / most })}>
       <ul>

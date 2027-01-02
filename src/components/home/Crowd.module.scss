@@ -567,15 +567,15 @@
 
 /* Every trial at once: a band for each result, with its number, its crowds and what they were about. */
 .overview {
-  --unit: 0.25rem;
+  --unit: 0.2rem;
   position: relative;
 
   @include from($bp-md) {
-    --unit: 0.6vw;
+    --unit: 0.42vw;
   }
 
   @include from($bp-lg) {
-    --unit: 0.355vw;
+    --unit: 0.27vw;
   }
 }
 
@@ -640,11 +640,14 @@
     color: inherit;
   }
 
-  // The name of the trial under the pointer, or of the one a Tab has reached.
-  @for $i from 1 through 16 {
-    &:has(li:nth-child(#{$i}) a:is(:hover, :focus-visible)) .names > :nth-child(#{$i}) b {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
+  // The name of the trial under the pointer, or of the one a Tab has reached. tests/home.test.ts holds the number.
+  &:has(li a:is(:hover, :focus-visible)) .names span {
+    display: none;
+  }
+
+  @for $i from 1 through 80 {
+    &:has(li:nth-child(#{$i}) a:is(:hover, :focus-visible)) .names span:nth-child(#{$i}) {
+      display: block;
     }
   }
 }
@@ -678,13 +681,38 @@
 }
 
 .names {
-  max-width: none;
-  margin: 0;
   font-size: clamp(1rem, 1.12vw, 1.3rem);
-  line-height: 1.4;
+  line-height: 1.35;
+
+  p {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    margin: 0.7rem 0 0;
+  }
+
+  span {
+    display: none;
+    padding-bottom: 0.45em;
+
+    &[data-large] {
+      display: block;
+    }
+  }
 
   b {
     font-weight: 600;
+  }
+
+  small {
+    font-size: 1em;
+    white-space: nowrap;
+  }
+
+  a {
+    display: inline-flex;
+    font-weight: 650;
+    text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
@@ -693,6 +721,7 @@
   }
 
   @include from($bp-lg) {
+    align-self: start;
     grid-column: 3;
   }
 }

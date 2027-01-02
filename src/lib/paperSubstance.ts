@@ -19,6 +19,34 @@ export const SUBSTANCE_SHORT: Record<Substance, string> = { cannabis: 'Cannabis'
 
 /** No cannabis and no cannabinoid was given. Terpenes taken from cannabis and given without cannabinoids count too. */
 const TERPENE = [
+  'wang-2026-borneol-thrombectomy',
+  'fu-2024-borneol-tablet-stroke',
+  'wang-2026-cilostazol-borneol-stroke',
+  'xu-2019-borneol-stroke-doses',
+  'sima-2025-cineole-nasal-polyps',
+  'kim-2014-cineole-before-injection',
+  'pfaar-2023-plant-oil-capsules-sinus',
+  'dreher-2025-plant-oil-capsules-covid',
+  'seol-2016-linalool-carpal-tunnel',
+  'moss-2012-rosemary-cineole-blood',
+  'moedinger-2022-bcp-blood-levels',
+  'amalraj-2020-bcp-muscle-soreness',
+  'tarumi-2020-bcp-testosterone',
+  'papada-2020-mastic-oil-blood',
+  'pei-2024-bcp-linalool-stress',
+  'tamura-2026-limonene-memory-task',
+  'botvid-2026-linalool-skin-repeat-test',
+  'sukakul-2026-oxidized-terpenes-asia-europe',
+  'donelli-2023-forest-terpenes-anxiety',
+  'tibballs-1995-eucalyptus-children',
+  'webb-1993-eucalyptus-children-queensland',
+  'panda-2021-eucalyptus-seizure-review',
+  'flaman-2001-camphor-eucalyptus-children',
+  'zhao-2025-guaiol-immune-cells-lung',
+  'johnson-2023-terpinolene-zebrafish',
+  'chen-2016-borneol-cold-sensor',
+  'borges-2026-humulene-zebrafish',
+  'pichavant-2025-beta-pinene-ozone-mice',
   'xie-2010-limonene-toothpaste',
   'lee-2018-plant-oils-period-pain',
   'haramshahi-2024-lavender-menopause',
@@ -140,6 +168,7 @@ const TERPENE = [
 
 /** Terpenes were tested with cannabinoids or next to them, or a review covers such tests. */
 const BOTH = [
+  'elder-2026-thc-terpenes-review',
   'meehan-atrash-2021-myrcene-vape',
   'spindle-2024-limonene-thc',
   'pinene-thc-2025-memory',

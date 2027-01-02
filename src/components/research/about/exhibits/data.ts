@@ -536,8 +536,9 @@ export const KNOWN: MedicineGroup[] = [
     medicines: [
       {
         name: 'tacrolimus and sirolimus',
-        text: 'Case reports link THC, CBD or cannabis to interactions.',
-        paperIds: ['nachnani-2024-interactions'],
+        text: 'A high dose of CBD raised the total amount of tacrolimus to 3.1 times the usual. Case reports link THC, CBD or cannabis to interactions with both.',
+        bars: [{ times: 3.1, who: '12 healthy people, no placebo', paperId: 'so-2025-cbd-tacrolimus', range: 1 }],
+        paperIds: ['so-2025-cbd-tacrolimus', 'nachnani-2024-interactions'],
         result: 'safety',
       },
     ],
@@ -1006,6 +1007,121 @@ export const TOBACCO: RangeGroup[] = [
     rows: [
       { paperId: 'yimer-2024-which-comes-first', range: 0, who: 'Cannabis, after nicotine' },
       { paperId: 'yimer-2024-which-comes-first', range: 1, who: 'Nicotine, after cannabis' },
+    ],
+  },
+]
+
+/* ---------- Delta-8 and HHC ---------- */
+
+export const PENS = { paperId: 'meehan-atrash-2022-delta-8-vapes', pens: 27, right: 0, hidden: 11, off: 40 }
+export const CENTERS = { paperId: 'burgess-2024-delta-8-poison-centers', cases: 5022, children: 30.1, serious: 38.4 }
+export const TODDLERS = { paperId: 'weigel-2026-hemp-thc-children', hemp: 11.3, ordinary: 8.58, cases: [2169, 9667] }
+
+/* ---------- CBN and CBG ---------- */
+
+/** What was measured, and the range around it. Below zero is in favour of the cannabinoid. */
+export const NIGHTS = [
+  { paperId: 'lavender-2026-cbn-insomnia', name: 'Minutes awake at night, one dose of 300 mg of CBN', value: -6.3, low: -18.2, high: 5.5, unit: 'minutes', ends: [-20, 20] },
+  { paperId: 'emerson-2026-cbg-veterans-sleep', name: 'Points on a sleep questionnaire out of 100, CBG for 4 weeks', value: 4.4, low: -4.1, high: 13, unit: 'points', ends: [-20, 20] },
+]
+export const CALMER = { paperId: 'cuttler-2024-cbg-anxiety', people: 34, placebo: 0.66, given: 0.95 }
+export const FITS = { paperId: 'brodie-2021-cbdv-seizures', placebo: 37.7, given: 40.5, sick: { placebo: 48.1, given: 72.8 } }
+export const RESTED: RangeGroup[] = [
+  { name: 'Better sleep quality, compared with placebo', lessIsWorse: true, rows: [{ paperId: 'bonn-miller-2024-cbn-sleep', range: 0, who: 'CBN for seven nights' }] },
+]
+
+/* ---------- The kidneys ---------- */
+
+export const GRAFTS = {
+  paperId: 'alhamad-2019-kidney-transplant',
+  years: 2,
+  rows: [
+    { name: 'of others with a new kidney', share: 6.3 },
+    { name: 'of people with problem cannabis use after the operation', share: 21.6 },
+  ],
+}
+export const LEVELS = { paperId: 'so-2025-cbd-tacrolimus', people: 12, total: 3.1 }
+export const KIDNEYS: RangeGroup[] = [
+  {
+    name: 'In people who use cannabis',
+    rows: [
+      { paperId: 'dellepiane-2023-kidney-disease-genes', range: 0, who: 'Chronic kidney disease, with daily use' },
+      { paperId: 'di-2023-kidney-stones', range: 0, who: 'Kidney stones, in men' },
+      { paperId: 'rein-2024-kidneys-after-hospital', range: 0, who: 'Kidney disease that gets to a worse stage' },
+      { paperId: 'alhamad-2019-kidney-transplant', range: 0, who: 'Losing a new kidney, with problem use after the operation' },
+    ],
+  },
+  {
+    name: 'A transplant medicine in the blood, with a high dose of CBD',
+    rows: [
+      { paperId: 'so-2025-cbd-tacrolimus', range: 1, who: 'The total amount of tacrolimus' },
+      { paperId: 'so-2025-cbd-tacrolimus', range: 0, who: 'The highest level' },
+    ],
+  },
+]
+
+/* ---------- Infections and immunity ---------- */
+
+/** Fungal infections, out of ten thousand people. */
+export const SPORES = { paperId: 'benedict-2020-fungal-infections', rows: [
+  { name: 'with no note of cannabis', share: 0.03 },
+  { name: 'with a note of cannabis use', share: 0.08 },
+] }
+export const RECOVERED = { paperId: 'crippa-2022-cbd-covid-trial', people: 91, day: 28, placebo: 90.2, given: 83.3 }
+export const SHOTS = { paperId: 'kiertscher-2018-hepatitis-b-vaccine', each: 9, without: 8, given: 6 }
+export const INFECTIONS: RangeGroup[] = [
+  {
+    name: 'COVID-19, with cannabis use in the records',
+    rows: [
+      { paperId: 'griffith-2024-covid-outcomes', range: 0, who: 'A hospital stay' },
+      { paperId: 'griffith-2024-covid-outcomes', range: 1, who: 'Death' },
+    ],
+  },
+  {
+    name: 'Other infections',
+    rows: [
+      { paperId: 'quint-2020-hiv-pneumonia', range: 0, who: 'Pneumonia in men with HIV who smoke cannabis every week' },
+      { paperId: 'moore-2024-organ-donor-infections', range: 0, who: 'An infection after a transplant, when the donor had used cannabis' },
+    ],
+  },
+]
+
+/* ---------- The brain ---------- */
+
+export const MEASURES = { paperId: 'ishrat-2024-uk-biobank-brain', people: 15896, all: 3921, differ: 40 }
+/** Docking sites of THC, a hundred in people who do not use it. */
+export const DOCKS = { paperId: 'hirvonen-2012-cb1-daily-smokers', daily: 30, others: 28, fewer: 20, again: 14, days: 26 }
+export const INJURY = { paperId: 'maas-2006-dexanabinol-head-injury', people: 861, placebo: 51, given: 50 }
+
+/* ---------- Tolerance and breaks ---------- */
+
+/** Withdrawal, in days after the last use: when it began, when it was worst, and when it was mostly over. */
+export const STOPPED = { paperId: 'budney-2003-withdrawal-days', people: 18, begins: [1, 3], worst: [2, 6], over: [4, 14] }
+export const LAST_TIME = {
+  paperId: 'coughlin-2021-withdrawal-two-years',
+  people: 527,
+  rows: [
+    { name: 'mild, or next to none', share: 41 },
+    { name: 'moderate', share: 34 },
+    { name: 'severe', share: 25 },
+  ],
+}
+export const COUGH = {
+  paperId: 'hancox-2015-quitting-and-cough',
+  people: 161,
+  rows: [
+    { name: 'A morning cough', before: 29, after: 20 },
+    { name: 'Phlegm', before: 26, after: 14 },
+    { name: 'Wheezing', before: 45, after: 35 },
+  ],
+}
+export const COUGHING: RangeGroup[] = [
+  {
+    name: 'In people who used cannabis at least 52 times a year',
+    rows: [
+      { paperId: 'hancox-2015-quitting-and-cough', range: 0, who: 'A morning cough' },
+      { paperId: 'hancox-2015-quitting-and-cough', range: 1, who: 'Phlegm' },
+      { paperId: 'hancox-2015-quitting-and-cough', range: 2, who: 'Wheezing' },
     ],
   },
 ]

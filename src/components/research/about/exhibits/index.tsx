@@ -25,6 +25,7 @@ import {
 import { Classmates, Clouds, Halves, Laws, Patches, Spirals, Sugar } from './comparisons'
 import { Diagnosed, Eyes, Fertility, Surgery, Swerves } from './everyday'
 import { Falls, Finish, Joints, Late, Livers, Pets, Shrinks, Teeth } from './lives'
+import { Days, Dishes, Grafts, Measures, Nights, Pens } from './newer'
 import { along, Field, From, Head, Key, RangeRows, type Scale, shown, vars } from './parts'
 import { Attacks, Children, Crohn, Spasms, Vaping } from './stories'
 import styles from './Exhibits.module.scss'
@@ -242,7 +243,7 @@ function Ranges() {
         People who use cannabis, compared with those who do not. Orange bars stay clear of the line. Pale ones touch it, so there
         may be no difference. These are links, not causes.
       </Head>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={HEART} />
       <RangeRows groups={HEART} ticks={[0.5, 1, 2, 5, 10]} />
       <p className={styles.note}>
         The authors use three measures that are close but not the same: risk, odds and hazard ratios. A study that followed 5,113
@@ -576,5 +577,11 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   exercise: { Drawing: Finish, place: 'below' },
   'too-much': { Drawing: Late, place: 'below' },
   tobacco: { Drawing: Joints, place: 'below' },
+  'new-cannabinoids': { Drawing: Pens, place: 'below' },
+  'cbn-cbg': { Drawing: Nights, place: 'below' },
+  kidneys: { Drawing: Grafts, place: 'below' },
+  infections: { Drawing: Dishes, place: 'below' },
+  brain: { Drawing: Measures, place: 'below' },
+  tolerance: { Drawing: Days, place: 'below' },
   'other-medicines': { Drawing: Medicines, place: 'below' },
 }

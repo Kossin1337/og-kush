@@ -42,8 +42,20 @@ export const along = (ratio: number, [from, to]: Scale = SCALE) => (Math.log(rat
 /** Two decimals, as in the abstracts, but 4.8 stays 4.8. */
 export const shown = (ratio: number) => (ratio < 4 && ratio !== 2.4 ? ratio.toFixed(2) : String(ratio))
 
-/** What the marks of a range mean, drawn with the marks themselves. */
-export function Key({ faint }: { faint?: string }) {
+/** Which side of the line a range stands on as a whole. Undefined where it holds the line, so that the difference may be chance. */
+const sideOf = (low: number, high: number, lessIsWorse?: boolean) =>
+  low > 1 ? (lessIsWorse ? 'less' : 'more') : high < 1 ? (lessIsWorse ? 'more' : 'less') : undefined
+
+/** What the marks of a range mean, drawn with the marks themselves. With `groups`, green gets a line where one of them is green. */
+export function Key({ faint, groups = [] }: { faint?: string; groups?: RangeGroup[] }) {
+  const sides = groups.flatMap(({ lessIsWorse, rows }) =>
+    rows.map(({ paperId, range }) => {
+      const { low, high } = getPaper(paperId).ranges![range]!
+      return sideOf(low, high, lessIsWorse)
+    }),
+  )
+  const green = sides.includes('less')
+  const orange = !green || sides.includes('more')
   return (
     <ul className={styles.key}>
       <li>
@@ -52,9 +64,16 @@ export function Key({ faint }: { faint?: string }) {
       <li>
         <i data-dot="" /> Best figure
       </li>
-      <li>
-        <i data-bar="" /> Range the authors give
-      </li>
+      {orange && (
+        <li>
+          <i data-bar="" /> {green ? 'Range on the worse side' : 'Range the authors give'}
+        </li>
+      )}
+      {green && (
+        <li>
+          <i data-green="" /> Range on the better side
+        </li>
+      )}
       {faint && (
         <li>
           <i data-faint="" /> {faint}
@@ -91,7 +110,7 @@ export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: numb
             {rows.map(({ paperId, range, who }, index) => {
               const { value, low, high } = getPaper(paperId).ranges![range]!
               return (
-                <li key={`${paperId}-${range}`} data-clear={low > 1 ? (lessIsWorse ? 'less' : 'more') : high < 1 ? (lessIsWorse ? 'more' : 'less') : undefined}>
+                <li key={`${paperId}-${range}`} data-clear={sideOf(low, high, lessIsWorse)}>
                   <div className={styles.who}>
                     <p>{who}</p>
                     {rows[index - 1]?.paperId !== paperId && <Cite ids={[paperId]} />}

@@ -24,6 +24,9 @@ const PINNED = ['(min-width: 48rem) and (min-height: 38rem)', '(max-width: 47.99
   .map((size) => `(prefers-reduced-motion: no-preference) and (scripting: enabled) and ${size}`)
   .join(', ')
 
+/** How many trials of each result are named. The others are a pointer or a tap away. */
+const NAMED = 4
+
 /** Where the crowd stands, one trial after the other. On a phone that is above or below the words. */
 const PLACES = ['left', 'right', 'top', 'bottom', 'middle']
 
@@ -257,6 +260,7 @@ export default function Crowd({ trials, featured, topics }: Props) {
       <div className={styles.overview}>
         {GROUPS.map((result) => {
           const group = trials.filter((trial) => trial.result === result)
+          const largest = group.toSorted((a, b) => b.people - a.people).slice(0, NAMED)
           return (
             <div key={result} className={styles.group} data-result={result}>
               <div>
@@ -286,16 +290,20 @@ export default function Crowd({ trials, featured, topics }: Props) {
                   </li>
                 ))}
               </ul>
-              {/* The links above have the same names. */}
-              <p className={styles.names} aria-hidden="true">
-                {group.map((trial, index) => (
-                  <span key={trial.id}>
-                    <b>{trial.topic}</b> ({trial.people}
-                    {index === 0 && ' people'}
-                    {isTiny(trial) && ', very small effect'}){index < group.length - 1 ? ', ' : ''}
-                  </span>
-                ))}
-              </p>
+              <div className={styles.names}>
+                <Link href={`/research?type=rct&tag=${result}`}>See these trials in the library</Link>
+                {/* The links above have the same names. The one under the pointer or the focus takes the place of the largest. */}
+                <p aria-hidden="true">
+                  {group.map((trial) => (
+                    <span key={trial.id} data-large={largest.includes(trial) || undefined} style={{ order: largest.indexOf(trial) }}>
+                      <b>{trial.topic}</b>{' '}
+                      <small>
+                        ({trial.people.toLocaleString('en')} people{isTiny(trial) && ', very small effect'})
+                      </small>
+                    </span>
+                  ))}
+                </p>
+              </div>
             </div>
           )
         })}

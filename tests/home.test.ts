@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { noseData } from '@/components/home/noseData'
 import { planetData } from '@/components/home/planetData'
+import { matchesFilters, NO_FILTERS, toLibraryEntry } from '@/lib/paperFilters'
 import { GROUPS, humanTrials, isTiny, NO_COUNT, PEOPLE } from '@/components/home/trials'
 import { lineage, papers, strains, terpenes } from '@/lib/data'
 
@@ -28,6 +30,17 @@ describe('people in the trials on the home page', () => {
     const order = humanTrials(papers).map(({ result }) => GROUPS.indexOf(result as (typeof GROUPS)[number]))
     expect(order.filter((band) => band < 0)).toEqual([])
     expect(order).toEqual([...order].sort())
+  })
+  it('has no more trials in a band than the styles can name under a pointer, and the library finds them all', () => {
+    const css = readFileSync('src/components/home/Crowd.module.scss', 'utf8')
+    const most = Number(/@for \$i from 1 through (\d+)/.exec(css)![1])
+    const entries = papers.map(toLibraryEntry)
+    for (const result of GROUPS) {
+      const band = humanTrials(papers).filter((trial) => trial.result === result)
+      expect(band.length).toBeLessThanOrEqual(most)
+      const found = entries.filter((item) => matchesFilters(item, { ...NO_FILTERS, type: 'rct', found: [result] })).map(({ id }) => id)
+      expect(band.filter(({ id }) => !found.includes(id)).map(({ id }) => id)).toEqual([])
+    }
   })
   it('says under a trial only what its entry says people took', () => {
     const entry = (id: string) => papers.find((paper) => paper.id === id)!

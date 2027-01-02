@@ -376,6 +376,58 @@
     --deep-head: #eec48c;
   }
 
+  // Sweets from a shop.
+  &[data-topic='new-cannabinoids'] {
+    --day: radial-gradient(58% 80% at 82% 30%, #ffe3f1, #ffb0d8 62%, #ff8fc8) #ffb0d8;
+    --day-ink: #4a0630;
+    --day-cite: #fff0f7;
+    --deep: #4a0630;
+    --deep-head: #ffb0d8;
+  }
+
+  // The sky before sunrise.
+  &[data-topic='cbn-cbg'] {
+    --day: linear-gradient(172deg, #aebbff, #e3e8ff 72%, #ffe9d6) #cdd6ff;
+    --day-ink: #151b52;
+    --day-cite: #{$trichome};
+    --deep: #151b52;
+    --deep-head: #c0caff;
+  }
+
+  // The colour of the organ itself.
+  &[data-topic='kidneys'] {
+    --day: radial-gradient(56% 78% at 80% 40%, #ffd9d2, #f2a79f 66%, #e58d88) #f2a79f;
+    --day-ink: #4a101c;
+    --day-cite: #fff0ed;
+    --deep: #4a101c;
+    --deep-head: #ffb3a9;
+  }
+
+  // A dish in a laboratory.
+  &[data-topic='infections'] {
+    --day: radial-gradient(40% 66% at 80% 42%, #fbfff2 62%, #dbecb9 64%, #c9e09d) #dbecb9;
+    --day-ink: #1f310b;
+    --day-cite: #{$trichome};
+    --deep: #1f310b;
+    --deep-head: #d2ec93;
+  }
+
+  // The light of a screen beside the scanner.
+  &[data-topic='brain'] {
+    --day: radial-gradient(44% 70% at 82% 46%, #1f7fb8, #0b3f70 58%, transparent 84%), #05264a;
+    --deep: #042040;
+    --deep-head: #93d6ff;
+  }
+
+  // Strong on the left, hardly there on the right.
+  &[data-topic='tolerance'] {
+    --day: linear-gradient(90deg, #ffb13d, #ffdb9a 52%, #fff3dd) #ffdb9a;
+    --day-ink: #3d2200;
+    --day-cite: #fff8ec;
+    --deep: #3d2200;
+    --deep-head: #ffcf7d;
+  }
+
   &[data-topic='other-medicines'] {
     --day: linear-gradient(250deg, #d5f2ea, #{$trichome} 75%) #{$trichome};
     --day-cite: #c4ecdf;

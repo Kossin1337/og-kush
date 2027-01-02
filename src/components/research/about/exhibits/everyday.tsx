@@ -93,7 +93,7 @@ export function Diagnosed() {
         People who used cannabis, compared with others. The closer to a hospital bed, the clearer the link. People in the first stages
         of dementia may also use cannabis for their symptoms, so none of this shows a cause.
       </Head>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={DIAGNOSED} />
       <RangeRows groups={DIAGNOSED} ticks={[0.5, 1, 2, 4]} />
     </figure>
   )
@@ -144,7 +144,7 @@ export function Fertility() {
         ))}
       </div>
       <h3 className={shared.second}>Couples who were trying for a baby</h3>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={CONCEIVING} />
       <RangeRows groups={CONCEIVING} ticks={[0.25, 0.5, 1, 2, 4]} />
       <p className={shared.note}>Compared with couples in whom that person did not use cannabis. These are links, not causes.</p>
     </figure>
@@ -175,7 +175,7 @@ export function Surgery() {
       </ul>
       <From ids={[paperId]} />
       <h3 className={shared.second}>Complications, in hospital records</h3>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={COMPLICATIONS} />
       <RangeRows groups={COMPLICATIONS} ticks={[0.5, 1, 2, 4]} />
       <p className={shared.note}>
         The odds compared with similar patients who do not use cannabis. A diagnosis of cannabis use disorder says nothing about how

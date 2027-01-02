@@ -2,6 +2,27 @@ import { describe, expect, it } from 'vitest'
 import {
   BIRTH,
   ACTIVE,
+  CALMER,
+  CENTERS,
+  COUGH,
+  COUGHING,
+  DOCKS,
+  FITS,
+  GRAFTS,
+  INFECTIONS,
+  INJURY,
+  KIDNEYS,
+  LAST_TIME,
+  LEVELS,
+  MEASURES,
+  NIGHTS,
+  PENS,
+  RECOVERED,
+  RESTED,
+  SHOTS,
+  SPORES,
+  STOPPED,
+  TODDLERS,
   AGE,
   ALP,
   BIPOLAR,
@@ -111,7 +132,7 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
   it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
-      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS, ...OPIOIDS, ...VAPOUR, ...SUGAR, ...OLDER, ...LIVER, ...BIPOLAR, ...MOUTH, ...ACTIVE, ...STRONG, ...TOBACCO].flatMap(({ rows }) => rows),
+      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS, ...OPIOIDS, ...VAPOUR, ...SUGAR, ...OLDER, ...LIVER, ...BIPOLAR, ...MOUTH, ...ACTIVE, ...STRONG, ...TOBACCO, ...RESTED, ...KIDNEYS, ...INFECTIONS, ...COUGHING].flatMap(({ rows }) => rows),
       ...STOPPING.groups.map(({ range }) => ({ paperId: STOPPING.paperId, range })),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
@@ -128,7 +149,7 @@ describe('every number in a drawing stands in the entry it comes from', () => {
     const all = papers.flatMap(({ id, ranges = [] }) => ranges.map((range) => ({ id, ...range })))
     expect(all.filter(({ value, low, high }) => !(low < value && value < high))).toEqual([])
     // Nothing is held and not shown.
-    expect(all.length).toBe(used.length)
+    expect(all.length).toBe(new Set(used.map(({ paperId, range }) => `${paperId} ${range}`)).size)
   })
   it('alcohol, glaucoma, fertility and operations', () => {
     const held: [string, (number | string)[]][] = [
@@ -150,6 +171,28 @@ describe('every number in a drawing stands in the entry it comes from', () => {
       [CROHN.paperId, CROHN.lines.flatMap(({ from, to }) => [from, to])],
       [VAPING.paperId, [VAPING.patients, VAPING.oil, VAPING.healthy]],
       [CALLS.paperId, CALLS.years.flatMap(({ year, children }) => [year, children])],
+    ]
+    expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
+  })
+  it('delta-8, CBN, the kidneys, infections, the brain and tolerance', () => {
+    const held: [string, (number | string)[]][] = [
+      [PENS.paperId, [PENS.pens, PENS.hidden, PENS.off]],
+      [CENTERS.paperId, [CENTERS.cases, CENTERS.children, CENTERS.serious]],
+      [TODDLERS.paperId, [TODDLERS.hemp, TODDLERS.ordinary, ...TODDLERS.cases]],
+      ...NIGHTS.map(({ paperId, value, low, high }): [string, number[]] => [paperId, [value, low, high].map(Math.abs)]),
+      [CALMER.paperId, [CALMER.people, CALMER.placebo, CALMER.given]],
+      [FITS.paperId, [FITS.placebo, FITS.given, FITS.sick.placebo, FITS.sick.given]],
+      [GRAFTS.paperId, [GRAFTS.years, 163, ...GRAFTS.rows.map(({ share }) => share)]],
+      [LEVELS.paperId, [LEVELS.people, LEVELS.total]],
+      [SPORES.paperId, [17, 40, ...SPORES.rows.map(({ share }) => share)]],
+      [RECOVERED.paperId, [RECOVERED.people, RECOVERED.day, RECOVERED.placebo, RECOVERED.given]],
+      [SHOTS.paperId, [SHOTS.each, SHOTS.without, SHOTS.given]],
+      [MEASURES.paperId, [MEASURES.people, MEASURES.all, MEASURES.differ]],
+      [DOCKS.paperId, [DOCKS.daily, DOCKS.others, DOCKS.fewer, DOCKS.again, DOCKS.days]],
+      [INJURY.paperId, [INJURY.people, INJURY.placebo, INJURY.given]],
+      [STOPPED.paperId, [STOPPED.people, 45, ...STOPPED.begins, ...STOPPED.worst, ...STOPPED.over]],
+      [LAST_TIME.paperId, [LAST_TIME.people, ...LAST_TIME.rows.map(({ share }) => share)]],
+      [COUGH.paperId, [COUGH.people, ...COUGH.rows.flatMap(({ before, after }) => [before, after])]],
     ]
     expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
   })
@@ -250,6 +293,10 @@ describe('every number in a drawing stands in the entry it comes from', () => {
 
 /** The word stands in the entry, but nobody got that medicine together with cannabis. */
 const NOT_TOGETHER: Record<string, string> = {
+  'quint-2020-hiv-pneumonia': 'people with HIV, and nothing on their medicines',
+  'abrams-2003-hiv-viral-load': 'people with HIV, and nothing on their medicines',
+  'bahji-2022-hiv-veterans-viral-load': 'the amount of virus, not the level of a medicine',
+  'couton-2026-hiv-cbd': 'the amount of virus, not the level of a medicine',
   'zhou-2026-metabolic-disease-uk': 'who gets diabetes',
   'farooqui-2019-liver-scarring-review': 'people with HIV, and nothing on their medicines',
   'brunet-2013-hiv-hepatitis-c-progression': 'people with HIV, and nothing on their medicines',
@@ -315,12 +362,20 @@ it('shows only papers that the page itself explains', () => {
     exercise: [FINISH.paperId, SORE.paperId, ...ACTIVE.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     'too-much': [LATE.paperId, OVERSIZED.paperId, ...STRONG.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     tobacco: [JOINTS.paperId, QUITTERS.paperId, ...TOBACCO.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    'new-cannabinoids': [PENS, CENTERS, TODDLERS].map(({ paperId }) => paperId),
+    'cbn-cbg': [...NIGHTS.map(({ paperId }) => paperId), CALMER.paperId, FITS.paperId, ...RESTED.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    kidneys: [GRAFTS.paperId, LEVELS.paperId, ...KIDNEYS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    infections: [SPORES.paperId, RECOVERED.paperId, SHOTS.paperId, ...INFECTIONS.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    brain: [MEASURES, DOCKS, INJURY].map(({ paperId }) => paperId),
+    tolerance: [STOPPED, LAST_TIME, COUGH].map(({ paperId }) => paperId),
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
   }
   for (const [slug, ids] of Object.entries(used)) {
     const page = topicPage(slug)!
     // On the page about pets the animals are the patients.
-    const people = (page.patients ? page.lab : page.people).map(({ id }) => id)
+    // A laboratory that tested products can be drawn too.
+    const products = page.lab.filter(({ id }) => known.get(id)!.evidenceLevel === 'chemistry')
+    const people = (page.patients ? page.lab : [...page.people, ...products]).map(({ id }) => id)
     expect([slug, ids.filter((id) => !people.includes(id))]).toEqual([slug, []])
   }
   expect(Object.keys(EXHIBITS).sort()).toEqual(Object.keys(used).sort())

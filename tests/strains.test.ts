@@ -531,7 +531,7 @@ describe('research on the main terpenes of a strain', () => {
   it('keeps what was only measured out of the results, but names it', () => {
     const { bands, papers: cited } = researchFor(['limonene'])
     expect(bands[0]!.people.map(({ outcome }) => outcome)).not.toContain('measured')
-    expect(bands[0]!.measured).toHaveLength(1)
+    expect(bands[0]!.measured).toHaveLength(2)
     expect(cited.map(({ id }) => id)).toContain('falk-filipsson-1993-limonene-inhalation')
   })
   it('shows a null result and a safety finding in people like any other', () => {

@@ -15,14 +15,14 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** Where a question stands in the library. Forty of them in one row would be a list nobody reads. */
 export const AREAS: { area: string; topics: string[] }[] = [
-  { area: 'Sleep and mind', topics: ['sleep', 'anxiety', 'depression', 'ptsd', 'bipolar', 'psychosis', 'adhd', 'autism', 'memory', 'dementia', 'dependence'] },
+  { area: 'Sleep and mind', topics: ['sleep', 'anxiety', 'depression', 'ptsd', 'bipolar', 'psychosis', 'adhd', 'autism', 'memory', 'brain', 'dementia', 'dependence'] },
   { area: 'Pain and movement', topics: ['pain', 'opioids', 'headache', 'periods', 'muscle-spasms', 'movement', 'epilepsy', 'exercise'] },
   {
     area: 'The body',
-    topics: ['cancer', 'nausea', 'appetite', 'gut', 'liver', 'diabetes', 'heart', 'lungs', 'skin', 'mouth', 'glaucoma', 'inflammation'],
+    topics: ['cancer', 'nausea', 'appetite', 'gut', 'liver', 'kidneys', 'diabetes', 'heart', 'lungs', 'skin', 'mouth', 'glaucoma', 'infections', 'inflammation'],
   },
   { area: 'Ages and family', topics: ['fertility', 'pregnancy', 'children-at-home', 'teenagers', 'older-people', 'pets'] },
-  { area: 'Using it', topics: ['too-much', 'vaping', 'tobacco', 'alcohol', 'driving', 'other-medicines', 'surgery'] },
+  { area: 'Using it', topics: ['too-much', 'tolerance', 'new-cannabinoids', 'cbn-cbg', 'vaping', 'tobacco', 'alcohol', 'driving', 'other-medicines', 'surgery'] },
 ]
 /** Our topic pages in their groups, for a list of links. */
 export const topicsByArea = () =>

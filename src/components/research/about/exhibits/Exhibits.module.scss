@@ -381,6 +381,10 @@
     background: var(--seed-safety);
   }
 
+  [data-green] {
+    background: var(--seed-effect);
+  }
+
   [data-faint] {
     background: #{rgba($trichome, 0.5)};
   }

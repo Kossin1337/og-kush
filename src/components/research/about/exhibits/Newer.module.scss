@@ -1,0 +1,404 @@
+@use '../../../../styles/tokens' as *;
+
+/* Drawings of the pages on delta-8 and HHC, CBN and CBG, the kidneys, infections, the brain and tolerance. */
+
+@mixin caption {
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+@mixin number {
+  display: block;
+  font-size: clamp(2.8rem, 6vw, 5.75rem);
+  line-height: 0.95;
+}
+
+/* ---------- Delta-8 and HHC ---------- */
+
+.pens {
+  > svg {
+    display: block;
+    width: 100%;
+
+    &[data-wide] {
+      display: none;
+    }
+
+    @include from($bp-md) {
+      &[data-wide] {
+        display: block;
+      }
+
+      &[data-narrow] {
+        display: none;
+      }
+    }
+  }
+
+  [data-mouth],
+  [data-body] {
+    fill: $trichome;
+  }
+
+  [data-tank] {
+    fill: var(--deep-head);
+
+    &[data-hidden] {
+      fill: #ff5a4a;
+    }
+  }
+
+  [data-light] {
+    fill: var(--deep);
+  }
+}
+
+.calls,
+.pair {
+  display: grid;
+  gap: 2.5rem clamp(1.25rem, 6vw, 7rem);
+
+  h4 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  }
+
+  p {
+    @include caption;
+  }
+}
+
+.calls {
+  --mark: var(--deep-head);
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 62rem;
+
+  b {
+    @include number;
+  }
+}
+
+.pair {
+  @include from($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- CBN and CBG ---------- */
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 76rem;
+  font-weight: 650;
+
+  span:last-child {
+    text-align: right;
+  }
+}
+
+.nights > ul {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 76rem;
+  margin-top: 1.5rem;
+
+  p {
+    max-width: 46em;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+
+    &:first-child {
+      font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+      font-weight: 650;
+    }
+  }
+
+  b {
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    margin-right: 0.12em;
+    line-height: 1;
+  }
+
+  li > div {
+    position: relative;
+    height: clamp(4.5rem, 8vw, 7rem);
+    margin: 0.75rem 0;
+    border-radius: 1rem;
+    background: #{rgba($trichome, 0.08)};
+
+    // No difference.
+    &::after {
+      position: absolute;
+      inset: 0 auto 0 calc(var(--zero) * 1% - 1.5px);
+      width: 3px;
+      background: $trichome;
+      content: '';
+    }
+  }
+
+  i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    &[data-range] {
+      left: calc(var(--low) * 1%);
+      width: calc((var(--high) - var(--low)) * 1%);
+      height: 46%;
+      border-radius: 99rem;
+      background: #{rgba($trichome, 0.38)};
+    }
+
+    &[data-moon] {
+      z-index: 1;
+      left: calc(var(--at) * 1%);
+      width: clamp(2.2rem, 4vw, 3.5rem);
+      height: clamp(2.2rem, 4vw, 3.5rem);
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 34%, #fffbe2, var(--deep-head) 75%);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/* ---------- The kidneys ---------- */
+
+.grafts > ul {
+  display: grid;
+  gap: 2.75rem;
+
+  path {
+    fill: var(--deep-head);
+
+    &[data-lost] {
+      fill: #{rgba($trichome, 0.26)};
+      stroke: $trichome;
+      stroke-width: 0.5;
+      stroke-dasharray: 1.2 0.8;
+    }
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 76rem;
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    @include number;
+  }
+}
+
+/* ---------- Infections and immunity ---------- */
+
+.dishes > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 6vw, 7rem);
+  max-width: 64rem;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  [data-rim] {
+    fill: #{rgba($trichome, 0.3)};
+  }
+
+  [data-dish] {
+    fill: $trichome;
+  }
+
+  [data-fuzz] {
+    fill: #7fa06a;
+    opacity: 0.75;
+  }
+
+  [data-core] {
+    fill: #24401f;
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    @include number;
+  }
+}
+
+.shots {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 62rem;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  path {
+    fill: none;
+    stroke: $trichome;
+    stroke-width: 0.5;
+
+    &[data-on] {
+      fill: var(--deep-head);
+      stroke: none;
+    }
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- The brain ---------- */
+
+.measures > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+
+  pattern circle {
+    fill: #{rgba($trichome, 0.42)};
+  }
+
+  [data-differs] {
+    fill: $glow;
+    stroke: var(--deep);
+    stroke-width: 0.3;
+  }
+}
+
+/* ---------- Tolerance and breaks ---------- */
+
+.calendar {
+  --day-wide: calc(100% / var(--days));
+
+  max-width: 84rem;
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.875rem, 1.4vw, 1.25rem);
+    font-weight: 650;
+    text-align: center;
+  }
+
+  > div {
+    margin-bottom: 2rem;
+
+    > div {
+      position: relative;
+      height: clamp(3rem, 6vw, 5.5rem);
+      border-radius: 1rem;
+      background: repeating-linear-gradient(90deg, #{rgba($trichome, 0.24)} 0 2px, transparent 2px var(--day-wide)), #{rgba($trichome, 0.07)};
+    }
+  }
+
+  i {
+    position: absolute;
+    inset: 0 auto 0 calc((var(--from) - 1) * var(--day-wide));
+    width: calc((var(--to) - var(--from) + 1) * var(--day-wide));
+    border-radius: 1rem;
+    background: var(--deep-head);
+
+    // Over for some by then, and not yet for others.
+    &[data-maybe] {
+      background: linear-gradient(90deg, var(--deep-head) 28%, #{rgba($trichome, 0.16)});
+    }
+  }
+
+  p {
+    margin: 0.7rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  b {
+    margin-right: 0.2em;
+    font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+    line-height: 1.05;
+  }
+}
+
+.split,
+.parts {
+  max-width: 76rem;
+}
+
+.split {
+  display: flex;
+  gap: 3px;
+
+  i {
+    flex: var(--share) 1 0;
+    height: clamp(4rem, 9vw, 8rem);
+
+    &:nth-child(1) {
+      border-radius: 1rem 0 0 1rem;
+      background: $trichome;
+    }
+
+    &:nth-child(2) {
+      background: var(--deep-head);
+    }
+
+    &:nth-child(3) {
+      border-radius: 0 1rem 1rem 0;
+      background: var(--seed-safety);
+    }
+  }
+}
+
+.parts {
+  display: flex;
+  gap: 3px;
+
+  li {
+    flex: var(--share) 1 0;
+    min-width: 0;
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(1.8rem, 5vw, 4.5rem);
+    line-height: 1;
+  }
+}
+
+.lungs {
+  display: grid;
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  h4 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  }
+}

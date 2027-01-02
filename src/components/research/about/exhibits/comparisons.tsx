@@ -155,7 +155,7 @@ export function Laws() {
       </p>
       <From ids={LAWS.map(({ paperId }) => paperId)} />
       <h3 className={shared.second}>In people who take opioids</h3>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={OPIOIDS} />
       <RangeRows groups={OPIOIDS} ticks={[0.5, 1, 2, 4]} />
     </figure>
   )
@@ -295,7 +295,7 @@ export function Clouds() {
       </p>
       <From ids={[FAILED.paperId]} />
       <h3 className={shared.second}>What goes with it</h3>
-      <Key />
+      <Key groups={VAPOUR} />
       <RangeRows groups={VAPOUR} ticks={[0.5, 1, 2, 4, 8]} />
       <p className={shared.note}>The odds compared with people who did not use cannabis this way. These are links, not causes.</p>
     </figure>
@@ -328,7 +328,7 @@ export function Sugar() {
       <p className={shared.note}>The odds of diabetes. The white line on the right is 1, the same odds as in people who never used cannabis.</p>
       <From ids={[paperId]} />
       <h3 className={shared.second}>All the links we hold</h3>
-      <Key faint="No clear difference" />
+      <Key faint="No clear difference" groups={SUGAR} />
       <RangeRows groups={SUGAR} ticks={[0.25, 0.5, 1, 2, 4, 8]} />
       <p className={shared.note}>
         People who use cannabis, compared with those who do not. Less diabetes in a survey does not show that cannabis prevents it: people

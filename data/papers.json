@@ -2564,6 +2564,12 @@
         "result": "mixed",
         "about": "test scores",
         "participants": 3066
+      },
+      {
+        "topic": "brain",
+        "result": "mixed",
+        "about": "test scores in twins",
+        "participants": 3066
       }
     ],
     "plain": "Teenage twins who used cannabis lost ground on tests, but no more than their twin who did not."
@@ -2808,6 +2814,12 @@
         "topic": "epilepsy",
         "result": "safety",
         "about": "valproate",
+        "participants": null
+      },
+      {
+        "topic": "kidneys",
+        "result": "safety",
+        "about": "levels of transplant medicines",
         "participants": null
       }
     ]
@@ -3427,7 +3439,15 @@
     "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Few, small trials, split between the two comparisons, and those against alpha-blockers disagreed strongly. A 90-person trial (2011) found no significant effect. Not cannabis.",
     "verification": "abstract",
     "topics": [],
-    "plain": "A medicine made of six terpenes helped stones pass more often than placebo or a control treatment."
+    "plain": "A medicine made of six terpenes helped stones pass more often than placebo or a control treatment.",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "effect",
+        "about": "passing stones with a terpene medicine, not cannabis",
+        "participants": 344
+      }
+    ]
   },
   {
     "id": "rogeberg-2016-crash-risk",
@@ -4710,7 +4730,15 @@
     "limitations": "A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil, so no single terpene can be credited. Only after shock wave treatment. A smaller trial in Iran found no clear gain at 4 weeks. The abstract does not say who paid. Not cannabis.",
     "verification": "abstract",
     "topics": [],
-    "outcome": "effect"
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "effect",
+        "about": "clearing stones with a terpene medicine, not cannabis",
+        "participants": 222
+      }
+    ]
   },
   {
     "id": "djaladat-2009-terpenes-stone-fragments",
@@ -4732,7 +4760,15 @@
     "limitations": "Small, and followed for 4 weeks only, where a larger trial of the same medicine ran for 12 weeks and did find a gain. A mixture of pinene, camphene, borneol, anethole, fenchone and cineol in olive oil. The abstract does not say whether people knew what they got. Not cannabis.",
     "verification": "abstract",
     "topics": [],
-    "outcome": "null"
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "null",
+        "about": "clearing stones with a terpene medicine, not cannabis",
+        "participants": 100
+      }
+    ]
   },
   {
     "id": "baleka-mutombo-2019-terpene-spray-cervix",
@@ -5834,6 +5870,13 @@
         "result": "null",
         "about": "weight in people with HIV",
         "participants": 139
+      },
+      {
+        "topic": "infections",
+        "result": "null",
+        "about": "illness and death with HIV",
+        "participants": null,
+        "studies": 7
       }
     ]
   },
@@ -5927,7 +5970,15 @@
     "topics": [
       "cannabis-medicine"
     ],
-    "outcome": "null"
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "cbn-cbg",
+        "result": "null",
+        "about": "THCV and CBD in type 2 diabetes",
+        "participants": 62
+      }
+    ]
   },
   {
     "id": "ghasemiesfe-2018-cannabis-lungs",
@@ -6703,6 +6754,13 @@
     "outcomes": [
       {
         "topic": "dependence",
+        "result": "safety",
+        "about": "withdrawal",
+        "participants": 23518,
+        "studies": 47
+      },
+      {
+        "topic": "tolerance",
         "result": "safety",
         "about": "withdrawal",
         "participants": 23518,
@@ -8305,6 +8363,12 @@
         "result": "mixed",
         "about": "sore muscles after exercise",
         "participants": 40
+      },
+      {
+        "topic": "cbn-cbg",
+        "result": "mixed",
+        "about": "sore muscles, CBG with other ingredients",
+        "participants": 40
       }
     ]
   },
@@ -8616,7 +8680,15 @@
       "inflammation",
       "entourage"
     ],
-    "outcome": "null"
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "infections",
+        "result": "null",
+        "about": "terpenes and immune cells from mouse lungs",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "yang-2023-guaiol-lung-tumours",
@@ -9282,6 +9354,13 @@
         "about": "tests of thinking in young people",
         "participants": null,
         "studies": 69
+      },
+      {
+        "topic": "tolerance",
+        "result": "mixed",
+        "about": "thinking after more than 72 hours without cannabis",
+        "participants": null,
+        "studies": 15
       }
     ]
   },
@@ -9316,6 +9395,13 @@
       },
       {
         "topic": "memory",
+        "result": "safety",
+        "about": "memory and decisions after a break",
+        "participants": null,
+        "studies": 30
+      },
+      {
+        "topic": "tolerance",
         "result": "safety",
         "about": "memory and decisions after a break",
         "participants": null,
@@ -9720,7 +9806,16 @@
       "cannabis-medicine"
     ],
     "outcome": "effect",
-    "effectSize": "small"
+    "effectSize": "small",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "effect",
+        "about": "itching on dialysis, with a cream",
+        "participants": 60,
+        "effectSize": "small"
+      }
+    ]
   },
   {
     "id": "schrader-2021-epidermolysis-bullosa-survey",
@@ -9888,7 +9983,15 @@
         "high": 7.4
       }
     ],
-    "checkNote": "21,612,775 is our sum of 53,217 people with a note of cannabis use and 21,559,558 without."
+    "checkNote": "21,612,775 is our sum of 53,217 people with a note of cannabis use and 21,559,558 without.",
+    "outcomes": [
+      {
+        "topic": "infections",
+        "result": "safety",
+        "about": "fungal infections",
+        "participants": 21612775
+      }
+    ]
   },
   {
     "id": "mcgraw-2023-metals-blood",
@@ -9941,7 +10044,15 @@
       "safety",
       "chemistry"
     ],
-    "outcome": "measured"
+    "outcome": "measured",
+    "outcomes": [
+      {
+        "topic": "infections",
+        "result": "measured",
+        "about": "mould in legal cannabis",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "braymiller-2020-vaping-symptoms",
@@ -10177,7 +10288,15 @@
       "cannabis-medicine"
     ],
     "outcome": "mixed",
-    "checkNote": "The text says that long-term blood sugar did not change, while one table shows small differences from placebo. Because the paper contradicts itself, we do not count that as a result."
+    "checkNote": "The text says that long-term blood sugar did not change, while one table shows small differences from placebo. Because the paper contradicts itself, we do not count that as a result.",
+    "outcomes": [
+      {
+        "topic": "cbn-cbg",
+        "result": "mixed",
+        "about": "weight, THCV with CBD",
+        "participants": 44
+      }
+    ]
   },
   {
     "id": "anelli-2026-cbd-endometriosis",
@@ -10430,7 +10549,15 @@
     "topics": [
       "cannabis-harms"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "tolerance",
+        "result": "safety",
+        "about": "psychosis soon after stopping",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "ruberto-2021-haloperidol-vomiting",
@@ -13246,7 +13373,15 @@
       "labels",
       "safety"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "cbn-cbg",
+        "result": "safety",
+        "about": "CBG and CBDV in urine",
+        "participants": 31
+      }
+    ]
   },
   {
     "id": "xue-2025-activity-meter",
@@ -13314,5 +13449,2770 @@
       "pain"
     ],
     "outcome": "measured"
+  },
+  {
+    "id": "wang-2026-borneol-thrombectomy",
+    "title": "Edaravone dexborneol versus placebo on functional outcomes in patients with acute ischaemic stroke undergoing endovascular thrombectomy (TASTE-2): randomised controlled trial",
+    "authors": "Wang C, Gu H, Huo X, Yuan B, Li S, Xu J, Jiang Y, Jing J, Yao X, Li Z, Long F, Ma Z, et al",
+    "year": 2026,
+    "journal": "BMJ",
+    "doi": "10.1136/bmj-2025-086850",
+    "pmid": "41500725",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41500725/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "1,362 people in China with a stroke from a blocked large vessel had the clot removed. They got a drip of edaravone with borneol or placebo for 10 to 14 days. After 90 days 55.0% lived independently, against 49.6% on placebo. That is a borderline result, as the likely range runs from no gain to 1.23 times as often. An excellent recovery was no more common (40.2% against 38.3%), and 16.5% died in both groups. Serious side effects were about equal (27.2% and 25.7%).",
+    "plain": "After a clot was removed, slightly more people lived independently on edaravone with borneol than on placebo. The result is borderline, and excellent recovery was no more common.",
+    "limitations": "Borneol was never given alone, so nobody knows whether it adds anything. The authors had expected twice the gain and call the result marginal, probably because too few people took part. Only 9.6% of the patients screened were included, all of them in China. The gain came mainly from one subgroup. Not cannabis.",
+    "interests": "The drug maker Simcere supported the trial and supplied the drugs and placebos.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "fu-2024-borneol-tablet-stroke",
+    "title": "Sublingual Edaravone Dexborneol for the Treatment of Acute Ischemic Stroke: The TASTE-SL Randomized Clinical Trial",
+    "authors": "Fu Y, Wang A, Tang R, Li S, Tian X, Xia X, Ren J, Yang S, Chen R, Zhu S, Feng X, Yao J, et al",
+    "year": 2024,
+    "journal": "JAMA Neurology",
+    "doi": "10.1001/jamaneurol.2023.5716",
+    "pmid": "38372981",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38372981/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "914 people in China put a tablet with edaravone and 6 mg of borneol, or a placebo, under the tongue twice a day for 14 days after a stroke. After 90 days 64.4% had hardly any disability, against 54.7% on placebo. With a looser yardstick the groups did not differ (76.0% and 72.6%). Side effects were about equal: 89.8% and 90.1% had at least one.",
+    "plain": "More people had hardly any disability 90 days after a stroke on a tablet with edaravone and borneol than on placebo. Borneol was not tested alone.",
+    "limitations": "Edaravone was in the tablet too, so borneol alone cannot be credited. The placebo held a trace of borneol for its cool taste. All patients were treated in China. A correction to two figures was published later. Not cannabis.",
+    "interests": "The maker Simcere sponsored the trial. Several authors worked for Simcere or a linked drug company.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "effect",
+    "effectSize": "small"
+  },
+  {
+    "id": "wang-2026-cilostazol-borneol-stroke",
+    "title": "Efficacy and safety of sublingual cilostazol and dexborneol for the treatment of acute ischaemic stroke: a randomised phase 2 trial in China",
+    "authors": "Wang Y, Sui Y, Qu H, Pan Y, Guan L, Qiu B, Liu L, Miao Z, Wang L, Bath PM, Johnston SC, Wang X, et al",
+    "year": 2026,
+    "journal": "EClinicalMedicine",
+    "doi": "10.1016/j.eclinm.2026.104115",
+    "pmid": "42621146",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42621146/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "NULL RESULT. 300 people in China with a stroke got tablets with cilostazol, cilostazol with borneol, or placebo for 28 days. 294 were counted. After 90 days 44.6% and 46.0% on the two doses with borneol had hardly any disability. On cilostazol without it, it was 41.7% and 37.3%, and on placebo 35.7%. None of these differences was clear. Serious side effects hit 25.0% and 28.6% with borneol and 25.0% on placebo.",
+    "plain": "Tablets of cilostazol with borneol did not clearly help more people recover from a stroke than placebo did.",
+    "limitations": "Five groups of about 60 people were too small to show a modest gain. Borneol was not given alone. Placebo and comparison tablets held a trace of borneol. Only strokes in the front part of the brain were included. Not cannabis.",
+    "interests": "Public funds in China paid for the trial.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "xu-2019-borneol-stroke-doses",
+    "title": "Safety and efficacy of Edaravone Dexborneol versus edaravone for patients with acute ischaemic stroke: a phase II, multicentre, randomised, double-blind, multiple-dose, active-controlled clinical trial",
+    "authors": "Xu J, Wang Y, Wang A, Gao Z, Gao X, Chen H, Zhou J, Zhao X, Wang Y",
+    "year": 2019,
+    "journal": "Stroke and Vascular Neurology",
+    "doi": "10.1136/svn-2018-000221",
+    "pmid": "31709115",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31709115/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "NULL RESULT. 400 people in China got edaravone alone or one of three doses of edaravone with borneol within 48 hours of a stroke. 385 were counted. After 90 days 60.64% recovered well on edaravone alone, against 58.76%, 69.39% and 65.63% on the low, medium and high dose. The differences could be chance. Side effects were 6.12% on edaravone alone and rose with the dose to 14.14%, with itching, rash and harm to liver or kidneys among them.",
+    "plain": "Adding borneol to a stroke medicine made no clear difference in this early trial of 400 people. A later, larger trial did find one.",
+    "limitations": "Too small to show a modest gain, and there was no placebo group. The low and high doses also changed the amount of edaravone, so only the medium dose tests what borneol adds. The abstract and the tables give different sizes for the groups, and the tables are used here. Not cannabis.",
+    "interests": "The drug maker Simcere supported the trial.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "sima-2025-cineole-nasal-polyps",
+    "title": "A Multicenter, Randomized, Controlled Clinical Trial on the Efficacy and Safety of Eucalyptol, Limonene, and Pinene Enteric Capsules in the Treatment of Chronic Rhinosinusitis With Nasal Polyps Postoperatively",
+    "authors": "Sima Y, Liu J, Liu J, Zheng G, Yang Y, Peng X, Qi Y, Wang X, Zhao Y, Wang Y, Zhao P, Zhao J, et al",
+    "year": 2025,
+    "journal": "Clinical and Translational Allergy",
+    "doi": "10.1002/clt2.70123",
+    "pmid": "41327929",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41327929/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene"
+    ],
+    "finding": "After surgery for nasal polyps, 174 people used a steroid nose spray for 12 weeks. 118 of them also swallowed capsules with eucalyptol, limonene and pinene. Their sinus scans improved by 13.2 points, against 11.6 with the spray alone, on a scale of 0 to 24. The runny nose got better in 82.2% against 59.6%. Most of the 22 symptoms asked about did not differ. Side effects occurred in 17.8% and 12.5%.",
+    "plain": "After polyp surgery, sinus scans and a runny nose improved somewhat more when terpene capsules were added to a nose spray. Most other symptoms did not differ.",
+    "limitations": "Nobody was blinded, as the capsules smell strongly of mint. Scans existed for only 133 people, and the two groups already differed on them at the start. A mixture, so no single terpene can be credited. The text does not say which pinene it is. The abstract swaps the chance values of two main results. Not cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "mixed",
+    "design": "open",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "mixed",
+        "about": "symptoms and scans after polyp surgery",
+        "participants": 174
+      }
+    ]
+  },
+  {
+    "id": "kim-2014-cineole-before-injection",
+    "title": "The effect of 1,8-cineole inhalation on preoperative anxiety: a randomized clinical trial",
+    "authors": "Kim KY, Seo HJ, Min SS, Park M, Seol GH",
+    "year": 2014,
+    "journal": "Evidence-Based Complementary and Alternative Medicine",
+    "doi": "10.1155/2014/820126",
+    "pmid": "25028591",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25028591/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene"
+    ],
+    "finding": "62 people waiting for an injection into a nerve root in the spine smelled eucalyptol, limonene, eucalyptus oil or plain almond oil for 5 minutes. Anxiety on a rating scale fell by 2.44 points with eucalyptol, against 0.67 with almond oil. A standard anxiety questionnaire agreed (10.50 against 3.53 points). Pain fell in every group, with no clear difference between them.",
+    "plain": "People waiting for an injection in the back felt less anxious after smelling eucalyptol for five minutes than after plain almond oil. Pain did not differ.",
+    "limitations": "Only 15 or 16 people smelled each thing, once. They may have recognised the smell, which can steer their answers. It does not show how long the calm lasts. Not cannabis.",
+    "interests": "Public research funds in South Korea paid for the trial.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "pain",
+      "aroma"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "pain",
+        "result": "null",
+        "about": "pain before an injection in the back",
+        "participants": 62
+      },
+      {
+        "topic": "anxiety",
+        "result": "effect",
+        "about": "anxiety, with eucalyptol",
+        "participants": 62
+      }
+    ]
+  },
+  {
+    "id": "pfaar-2023-plant-oil-capsules-sinus",
+    "title": "Phytomedicine ELOM-080 in Acute Viral Rhinosinusitis: A Randomized, Placebo-Controlled, Blinded Clinical Trial",
+    "authors": "Pfaar O, Beule AG, Jobst D, Kraft K, Stammer H, Röschmann-Doose KIL, Wittig T, Stuck BA",
+    "year": 2023,
+    "journal": "The Laryngoscope",
+    "doi": "10.1002/lary.30418",
+    "pmid": "36222438",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36222438/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene",
+      "alpha-pinene"
+    ],
+    "finding": "463 people with a viral sinus infection swallowed four capsules a day of the plant oil product ELOM-080, a mix of terpenes, or placebo for 14 days. Symptoms eased about 1 day sooner in the first week and 3 days sooner in the second. Doctors also rated the people on the capsules as better. The sense of smell recovered equally well in both groups. Both were well tolerated.",
+    "plain": "A viral sinus infection eased up to 3 days sooner on capsules with a mix of plant oils than on placebo. The sense of smell recovered no faster.",
+    "limitations": "ELOM-080 is another name for myrtol, an oil with several terpenes, so no single one can be credited. The abstract does not say how many points the symptoms differed. Only the abstract was read. Not cannabis.",
+    "interests": "The maker, Pohl-Boskamp, paid for the trial.",
+    "verification": "abstract",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "inflammation",
+        "result": "effect",
+        "about": "symptoms of a sinus infection",
+        "participants": 463
+      }
+    ]
+  },
+  {
+    "id": "dreher-2025-plant-oil-capsules-covid",
+    "title": "Randomised, Placebo-Controlled, Double-Blind Trial to Assess Efficacy and Safety of ELOM-080 in Outpatients with COVID-19",
+    "authors": "Dreher M, Heier HT, Kienle-Gogolok A, Röschmann-Doose K, Simon J, Singhal R, Täschner H, Thomsen J, Weimer J, Wittig T, Wonhas O, Thinesse-Mallwitz M",
+    "year": 2025,
+    "journal": "Advances in Therapy",
+    "doi": "10.1007/s12325-024-03093-4",
+    "pmid": "39812754",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39812754/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "eucalyptol",
+      "limonene",
+      "alpha-pinene"
+    ],
+    "finding": "NULL RESULT. 121 people with mild to moderate COVID-19 at home swallowed the plant oil product ELOM-080, a mix of terpenes, or placebo for 14 days. The number of coughing fits fell equally in both groups. In 69 people picked out afterwards, coughing eased sooner on the capsules. Side effects were mild and rare: 3.3% had one, against 5.0% on placebo.",
+    "plain": "Capsules with a mix of plant oils did not reduce coughing in people with COVID-19 more than placebo did.",
+    "limitations": "A small first trial without a planned calculation of how many people were needed. The better result in 69 people comes from a choice made after the trial, so it is only a lead. ELOM-080 is another name for myrtol, an oil with several terpenes. Not cannabis.",
+    "interests": "The maker, Pohl-Boskamp, paid for the trial. Three authors worked for it.",
+    "verification": "full-text",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "seol-2016-linalool-carpal-tunnel",
+    "title": "Antioxidant activity of linalool in patients with carpal tunnel syndrome",
+    "authors": "Seol GH, Kang P, Lee HS, Seol GH",
+    "year": 2016,
+    "journal": "BMC Neurology",
+    "doi": "10.1186/s12883-016-0541-3",
+    "pmid": "26831333",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26831333/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "37 women, some of them with a pinched nerve in the wrist, breathed 1% linalool or the plain carrier oil. Right afterwards their blood did better in a test against harmful oxygen compounds: 27.36% against 16.32% in the women with the wrist problem. Blood pressure and pulse fell after linalool, but the groups did not differ.",
+    "plain": "Women who breathed linalool had blood that did better in one antioxidant test. Their blood pressure did not differ from that of women who breathed plain oil.",
+    "limitations": "Only 6 women per group breathed the plain oil. It was done once. Pain and numbness in the hand were not reported as results, so this says nothing about relief. The abstract says linalool lowers blood pressure, but the comparison between the groups does not show it. Not cannabis.",
+    "interests": "Public research funds in South Korea paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "heart",
+      "aroma"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "heart",
+        "result": "null",
+        "about": "blood pressure",
+        "participants": 37
+      }
+    ]
+  },
+  {
+    "id": "moss-2012-rosemary-cineole-blood",
+    "title": "Plasma 1,8-cineole correlates with cognitive performance following exposure to rosemary essential oil aroma",
+    "authors": "Moss M, Oliver L",
+    "year": 2012,
+    "journal": "Therapeutic Advances in Psychopharmacology",
+    "doi": "10.1177/2045125312436573",
+    "pmid": "23983963",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23983963/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "20 healthy people did mental arithmetic and a picture task in a small room that smelled of rosemary oil. Eucalyptol from the air was then found in their blood. Those with more of it did better on the tasks, in speed and in accuracy. They also felt less content afterwards, not more.",
+    "plain": "Eucalyptol from rosemary scent reached the blood of twenty people. Those with more of it did better at mental tasks, but nobody did the tasks without the scent.",
+    "limitations": "No group worked without the scent, so it does not show that the smell helped. Alertness or faster breathing could explain the link. Rosemary oil holds many other compounds. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "memory",
+      "aroma"
+    ],
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "memory",
+        "result": "mixed",
+        "about": "mental tasks in a scented room",
+        "participants": 20
+      }
+    ]
+  },
+  {
+    "id": "moedinger-2022-bcp-blood-levels",
+    "title": "Enhanced Oral Bioavailability of β-Caryophyllene in Healthy Subjects Using the VESIsorb® Formulation Technology, a Novel Self-Emulsifying Drug Delivery System (SEDDS)",
+    "authors": "Mödinger Y, Knaub K, Dharsono T, Wacker R, Meyrat R, Land MH, Petraglia AL, Schön C",
+    "year": 2022,
+    "journal": "Molecules",
+    "doi": "10.3390/molecules27092860",
+    "pmid": "35566210",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35566210/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "24 healthy people swallowed 100 mg of beta-caryophyllene once as plain oil and once in a form made to mix with water. From the plain oil at most 58.22 nanograms reached each milliliter of blood, after 3.07 hours. From the special form it was 204.6 nanograms, after 1.43 hours. In total about twice as much got into the blood. Four people had a headache, and two got dizzy when blood was drawn.",
+    "plain": "Swallowed beta-caryophyllene reaches the blood of people, but little of it. A form made to mix with water brought in about twice as much as plain oil.",
+    "limitations": "One dose on an empty stomach, so it says nothing about regular use, food or smoking. It measured blood only and did not test any effect on health. Not cannabis.",
+    "interests": "A company had a say in the design before the study began. One form in the test is a branded product.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "amalraj-2020-bcp-muscle-soreness",
+    "title": "Preparation and Characterization of Liposomal β-Caryophyllene (Rephyll) by Nanofiber Weaving Technology and Its Effects on Delayed Onset Muscle Soreness (DOMS) in Humans: A Randomized, Double-Blinded, Crossover-Designed, and Placebo-Controlled Study",
+    "authors": "Amalraj A, Jacob J, Varma K, Gopi S",
+    "year": 2020,
+    "journal": "ACS Omega",
+    "doi": "10.1021/acsomega.0c03456",
+    "pmid": "32984726",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32984726/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "20 untrained young men did hard arm exercises and swallowed one 500 mg capsule of a powder with beta-caryophyllene, or placebo. Later they swapped. By the last of four days the soreness score had gone from 3.55 to 2.50 points on the powder, and from 3.25 to 3.75 on placebo. Strength, how far the arm could stretch and two blood signs of muscle damage did not differ. No serious side effects occurred.",
+    "plain": "In 20 young men, sore muscles hurt less by day four after a powder with beta-caryophyllene than after placebo. Strength and blood signs of damage did not differ.",
+    "limitations": "Very small, only young men, and one dose. The gap showed up on the last day only. The 500 mg are the whole powder, not pure beta-caryophyllene. The abstract stresses strength, but the table shows no difference between the groups. Not cannabis.",
+    "interests": "The makers, Aurea Biolabs and Plant Lipids, supplied the product and supported the work. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "pain"
+    ],
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "exercise",
+        "result": "mixed",
+        "about": "sore muscles after exercise",
+        "participants": 20
+      }
+    ]
+  },
+  {
+    "id": "tarumi-2020-bcp-testosterone",
+    "title": "Olfactory Exposure to β-Caryophyllene Increases Testosterone Levels in Women's Saliva",
+    "authors": "Tarumi W, Shinohara K",
+    "year": 2020,
+    "journal": "Sexual Medicine",
+    "doi": "10.1016/j.esxm.2020.06.001",
+    "pmid": "32561330",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32561330/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "beta-caryophyllene"
+    ],
+    "finding": "19 young women smelled an unscented liquid for 20 minutes and then 3% beta-caryophyllene for 20 minutes. Testosterone in their saliva rose to 1.13 times the starting level, against 0.97 with the unscented liquid. Estrogen did not change.",
+    "plain": "In 19 women, smelling beta-caryophyllene was followed by a little more testosterone in saliva. Nobody asked whether they felt any different.",
+    "limitations": "Beta-caryophyllene always came second and everyone could smell it, so time or expectation could explain the rise. The authors write about desire, but it was not measured. How long the rise lasts is unknown. Not cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "aroma"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "papada-2020-mastic-oil-blood",
+    "title": "An Absorption and Plasma Kinetics Study of Monoterpenes Present in Mastiha Oil in Humans",
+    "authors": "Papada E, Gioxari A, Amerikanou C, Galanis N, Kaliora AC",
+    "year": 2020,
+    "journal": "Foods",
+    "doi": "10.3390/foods9081019",
+    "pmid": "32751415",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32751415/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [
+      "alpha-pinene",
+      "myrcene",
+      "beta-pinene"
+    ],
+    "finding": "10 healthy men swallowed 1 milliliter of oil from the mastic tree, which is 82.16% alpha-pinene and 8.53% myrcene. Both were in the blood within half an hour. Myrcene peaked after 2 hours at 905.6 micrograms per liter and alpha-pinene after 4 hours at 839.1. Beta-pinene stayed far lower, at 16.7. No harmful effects were reported in the 24 hours.",
+    "plain": "Myrcene and pinene that 10 men swallowed in a plant oil were in their blood within half an hour. Myrcene was still found after 24 hours.",
+    "limitations": "Ten men, one dose, no comparison group. Myrcene was still at 648.2 after 24 hours and differed little from the start, so some of it may have come from food or from the method. It shows uptake after swallowing, not after smoking. It did not test an effect on mood or pain. Not cannabis.",
+    "interests": "The growers of mastic donated the oil.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "pei-2024-bcp-linalool-stress",
+    "title": "Exploring the physiological response differences of β-caryophyllene, linalool and citral inhalation and their anxiolytic potential",
+    "authors": "Pei S, Chen J, Lu J, Yao L, Zhang N",
+    "year": 2024,
+    "journal": "Heliyon",
+    "doi": "10.1016/j.heliyon.2024.e38941",
+    "pmid": "39430514",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39430514/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "beta-caryophyllene",
+      "linalool"
+    ],
+    "finding": "NULL RESULT. 48 adults with raised anxiety scores did stressful mental tasks in a room with the scent of beta-caryophyllene, linalool, citral or an oil without scent, 12 in each group. Anxiety scores fell in all four groups. The clearest fall was with beta-caryophyllene, but at no point did the groups differ.",
+    "plain": "Anxiety fell in everyone during a stress test, with or without the scent of beta-caryophyllene or linalool. The groups did not clearly differ.",
+    "limitations": "12 people per group are too few to show a modest effect. People could smell what they got, and the strength of the scents was not equal. The abstract says beta-caryophyllene relieves anxiety, but that rests on a before and after comparison within one group. Not cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "tamura-2026-limonene-memory-task",
+    "title": "Limonene Modulates Event-Related Potentials in a 2-Back Working Memory Task",
+    "authors": "Tamura K, Yamashita K, Nishimura T, Tatsumoto T, Yano T, Ohno Y, Yoshimura S, Tonoike M",
+    "year": 2026,
+    "journal": "Brain and Behavior",
+    "doi": "10.1002/brb3.71679",
+    "pmid": "42605240",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42605240/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "NULL RESULT. 35 students did a hard memory task with shades of color, once with a mask that smelled of limonene and once with an unscented one. They got just as much right. With the easy shades the share was 0.72 against 0.73, and with the hard ones 0.49 both times. During the hard part one brain signal linked to attention was weaker with limonene.",
+    "plain": "The smell of limonene did not change how well 35 students did in a memory task. One brain signal was weaker, and what that means is unclear.",
+    "limitations": "They wore the mask once, for a short time, and could smell it. No second scent was tested, so any smell might do the same. The hard part always came last, so tiredness may play a role. Not cannabis.",
+    "interests": "Public research funds in Japan paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "memory",
+      "aroma"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "botvid-2026-linalool-skin-repeat-test",
+    "title": "Repeated Exposure to Hydroperoxides of Linalool Induces Immunologically Verified Allergic Contact Dermatitis",
+    "authors": "Botvid S, Bennike NH, Johansen JD, Seibel AT, Vaher H, Bonefeld CM, Moore AI, O'Boyle N, Hagvall L",
+    "year": 2026,
+    "journal": "Contact Dermatitis",
+    "doi": "10.1111/cod.70119",
+    "pmid": "41713461",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41713461/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "linalool"
+    ],
+    "finding": "SAFETY. Linalool turns into allergens when it meets air. 12 people with a known allergy to them put a mock perfume with these allergens on the arm twice a day for up to 21 days. 4 of the 12 got a rash at the highest strength, 2 at the middle one and 1 at the lowest. None of the healthy volunteers who used the highest strength did.",
+    "plain": "Of 12 people allergic to air-exposed linalool, 4 got a rash from a mock perfume with it. Healthy volunteers did not react.",
+    "limitations": "Very small: only 16 of 144 invited patients agreed. Four healthy volunteers who reacted in the first skin test were left out. The abstract counts 20 healthy volunteers, the text 16. Two thirds of the allergic people did not react, so a positive skin test does not always mean trouble in daily life. It is about skin and not about breathing it in. Not cannabis.",
+    "interests": "A patient organisation and a private foundation in Denmark paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "sukakul-2026-oxidized-terpenes-asia-europe",
+    "title": "Contact Allergy to Linalool Hydroperoxides and Limonene Hydroperoxides and Fragrance Markers in Asia and Europe: An ICDRG Multicenter Study",
+    "authors": "Sukakul T, Bach RO, Boonchai W, McFadden JP, Goh CL, Gonçalo M, Puangpet P, Schuttelaar ML, Svedman C, Verma K, Ljubojević Hadžavdić S, Bruze M",
+    "year": 2026,
+    "journal": "Dermatitis",
+    "doi": "10.1177/17103568261520610",
+    "pmid": "43254542",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43254542/",
+    "evidenceLevel": "reaction-test",
+    "terpenes": [
+      "linalool",
+      "limonene"
+    ],
+    "finding": "SAFETY. Doctors in Asia and Europe put patches on 1,904 people with a skin rash. 8.9% reacted to limonene that had met air and 8.1% to linalool that had met air. No other single fragrance substance in the test set gave more reactions. Reactions were more common in Europe than in Asia and often went with a rash on the neck.",
+    "plain": "Of 1,904 people with a skin rash in Asia and Europe, 8.9% reacted to air-exposed limonene and 8.1% to air-exposed linalool.",
+    "limitations": "Everyone already had a skin problem, so the share among healthy people is surely lower. A reaction to a patch does not show what caused the rash. The abstract does not say how strong the reactions were. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "donelli-2023-forest-terpenes-anxiety",
+    "title": "Effects of Plant-Emitted Monoterpenes on Anxiety Symptoms: A Propensity-Matched Observational Cohort Study",
+    "authors": "Donelli D, Meneguzzo F, Antonelli M, Ardissino D, Niccoli G, Gronchi G, Baraldi R, Neri L, Zabini F",
+    "year": 2023,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "doi": "10.3390/ijerph20042773",
+    "pmid": "36833470",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36833470/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "alpha-pinene",
+      "camphene"
+    ],
+    "finding": "505 people in Italy and Austria went on guided forest walks of about 3 hours at 39 sites, where the terpenes in the air were measured. Anxiety fell by 4.6 points on average, on a scale from 20 to 80. Among similar people, those who walked where the air held more terpenes dropped 1.28 points more. The likely range is 0.06 to 2.51 points.",
+    "plain": "People on guided forest walks calmed down a tiny bit more where the air held more terpenes such as pinene. Most of the calming came with every walk.",
+    "limitations": "Places with more terpenes also differ in other ways, such as trees, quiet and views. A simple comparison without matching found no clear difference. 150 of 655 people were left out because answers were missing. Several terpenes were measured together. Anxiety was asked only right after the walk. Not cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "aroma"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "tibballs-1995-eucalyptus-children",
+    "title": "Clinical effects and management of eucalyptus oil ingestion in infants and young children",
+    "authors": "Tibballs J",
+    "year": 1995,
+    "journal": "Medical Journal of Australia",
+    "doi": "10.5694/j.1326-5377.1995.tb124516.x",
+    "pmid": "7651249",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7651249/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "SAFETY. A hospital in Melbourne looked back at 109 young children admitted after swallowing eucalyptus oil. 59% showed signs of poisoning. 28% were drowsy or unconscious, 37% vomited and 15% were unsteady on their feet. Three children were unconscious after 5 to 10 milliliters, and after about 75 the breath of one was also too weak. The authors say that 2 to 3 milliliters can already make a child drowsy. All recovered.",
+    "plain": "Of 109 young children who came to a hospital after swallowing eucalyptus oil, 28% were drowsy or unconscious. Small amounts were enough. All recovered.",
+    "limitations": "Only children ill enough or worrying enough to be admitted were counted, so most cases at home are missing. The amounts swallowed were often guesses. Eucalyptol is the main part of the oil, but not the only one. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "webb-1993-eucalyptus-children-queensland",
+    "title": "Eucalyptus oil poisoning in childhood: 41 cases in south-east Queensland",
+    "authors": "Webb NJ, Pitt WR",
+    "year": 1993,
+    "journal": "Journal of Paediatrics and Child Health",
+    "doi": "10.1111/j.1440-1754.1993.tb00537.x",
+    "pmid": "8240865",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8240865/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "SAFETY. Doctors in Queensland looked back at 41 children who had swallowed eucalyptus oil over seven years. 80% of them never had any symptoms. That includes all four children said to have swallowed more than 30 milliliters. No child needed life support. How much they swallowed did not predict who fell ill.",
+    "plain": "Of 41 children in Queensland who swallowed eucalyptus oil, 80% had no symptoms. The amount swallowed did not predict who fell ill.",
+    "limitations": "A small look back at hospital notes. The amounts were reported by families and may be wrong. Another Australian hospital found signs of poisoning far more often, so the risk cannot be read from one place. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "panda-2021-eucalyptus-seizure-review",
+    "title": "Clinico-laboratory characteristics and outcome of patients with eucalyptus oil-induced/provoked seizures: A case series and systematic review of the published patients",
+    "authors": "Panda PK, Sharawat IK, Panda P, Dawman L, Kasinathan A",
+    "year": 2021,
+    "journal": "Tropical Doctor",
+    "doi": "10.1177/00494755211032095",
+    "pmid": "34282989",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34282989/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "SAFETY. Researchers gathered 110 reported cases of seizures after eucalyptus oil, 49 of them in children. Breathing it in was the most common way, ahead of swallowing it or putting it on the skin. Most people recovered without trouble. Adults less often had long or repeated seizures.",
+    "plain": "Seizures after eucalyptus oil have been reported in at least 110 people, mostly after breathing it in. Most recovered without trouble.",
+    "limitations": "Case reports show that it happens, not how often, and not that the oil was the cause in each person. The cases involved shop medicines that contain the oil, not the pure oil alone. The abstract does not say how many people already had epilepsy. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "flaman-2001-camphor-eucalyptus-children",
+    "title": "Unintentional exposure of young children to camphor and eucalyptus oils",
+    "authors": "Flaman Z, Pellechia-Clarke S, Bailey B, McGuigan M",
+    "year": 2001,
+    "journal": "Paediatrics & Child Health",
+    "doi": "10.1093/pch/6.2.80",
+    "pmid": "20084213",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20084213/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "eucalyptol"
+    ],
+    "finding": "SAFETY. A poison centre in Toronto got calls about 251 children who had swallowed a plant oil or a product with it. 50 had swallowed eucalyptus oil, 18 camphor oil, 93 a liquid for a vaporizer and 90 a cold balm. Most had a cough or vomited. Two had seizures and recovered. In older reports the authors found 18 cases, and one child had died.",
+    "plain": "Calls to one poison centre covered 251 children who had swallowed eucalyptus or camphor products. Two had seizures. In older reports one child died.",
+    "limitations": "Callers told what had happened, and nobody tested the children. The abstract does not split symptoms by product, so the seizures cannot be laid to eucalyptus oil. Only the abstract was read. Not cannabis.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "krevanko-2026-cannabis-workers-air",
+    "title": "Characterizing exposure to particulate matter and terpenes during cannabis production",
+    "authors": "Krevanko C, Jansen K, Sack C, Simpson CD",
+    "year": 2026,
+    "journal": "Journal of Occupational and Environmental Hygiene",
+    "doi": "10.1080/15459624.2026.2752893",
+    "pmid": "43192041",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43192041/",
+    "evidenceLevel": "observational",
+    "terpenes": [
+      "limonene",
+      "alpha-pinene",
+      "myrcene"
+    ],
+    "finding": "At seven cannabis producers in Washington state, researchers measured the air around 88 workers during 98 shifts. Limonene and alpha-pinene were in 99% of samples and terpinolene in 95%. All terpenes together came to 140 to 3,300 micrograms per cubic meter, most when plants were stripped and trimmed. That was mostly within US limits for the workplace. Dust went over one limit in five samples.",
+    "plain": "People who strip and trim cannabis breathe terpenes and dust all day. At seven US producers the terpene levels were mostly within workplace limits.",
+    "limitations": "Nobody's health was examined. Myrcene, one of the most common ones, was too high to measure well and is left out of the sum, so the true level is higher. Firms joined by choice, and each was measured on one to four days.",
+    "interests": "US public health institutes paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "chemistry"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "maclaughlin-2024-nitrogen-storage-cannabis",
+    "title": "Is nitrogen-modified atmosphere packaging a tool for retention of volatile terpenes and cannabinoids in stored Cannabis sativa inflorescence?",
+    "authors": "MacLaughlin LL, MacDonald MT",
+    "year": 2024,
+    "journal": "Journal of Cannabis Research",
+    "doi": "10.1186/s42238-024-00253-9",
+    "pmid": "39707520",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39707520/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "myrcene",
+      "limonene",
+      "alpha-pinene",
+      "beta-pinene",
+      "camphene",
+      "terpinolene",
+      "humulene"
+    ],
+    "finding": "NULL RESULT. Cannabis flowers from five varieties were sealed in cans with air or with nitrogen and measured after 18, 46 and 74 days. The total amount of terpenes did not clearly change in either. Myrcene fell by 33% in air but not clearly in nitrogen. Limonene, both pinenes, camphene and terpinolene fell only in nitrogen. Humulene rose by 52% there.",
+    "plain": "Filling cans of cannabis with nitrogen did not keep more terpenes in all than plain air over 74 days. Single terpenes went up or down.",
+    "limitations": "Nothing was measured before day 18, so an early loss would be missed. Only a few flowers were tested, for about two and a half months. The abstract leaves out that myrcene, the largest terpene, fell only in air. It says nothing about effects on people.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "irshad-2023-hemp-joint-smoke",
+    "title": "Characterization of aerosols from hemp-derived pre-roll joints",
+    "authors": "Irshad H, Kulpa J, Kuehl PJ, Lefever T, McDonald JD",
+    "year": 2023,
+    "journal": "Inhalation Toxicology",
+    "doi": "10.1080/08958378.2023.2206448",
+    "pmid": "37159420",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37159420/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [
+      "bisabolol",
+      "guaiol",
+      "beta-caryophyllene",
+      "nerolidol",
+      "humulene"
+    ],
+    "finding": "A machine smoked ready-made hemp joints, and the smoke was tested for 19 terpenes. Only five were found. Per joint there were 352.7 micrograms of bisabolol, 194.3 of guaiol, 106.0 of beta-caryophyllene, 28.3 of nerolidol and 27.7 of humulene. For comparison, the smoke held 19.4 milligrams of CBG and 0.40 of THC.",
+    "plain": "The smoke of a hemp joint held only five of 19 terpenes, all in tiny amounts. Bisabolol and guaiol came first.",
+    "limitations": "One hemp product, smoked by a machine, so it is not known how much reaches a person's blood. Other products will differ. Only the abstract was read.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry",
+      "aroma"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "elder-2026-thc-terpenes-review",
+    "title": "A Critical Review of the Interactions Between Δ9-THC and Other Naturally Occurring Phytochemical Constituents of Cannabis sativa",
+    "authors": "Elder HJ, Jenkins BW, Zamarripa CA, Spindle TR, Vandrey R",
+    "year": 2026,
+    "journal": "Current Neuropharmacology",
+    "doi": "10.2174/011570159X453562260805073318",
+    "pmid": "42708292",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42708292/",
+    "evidenceLevel": "review",
+    "terpenes": [
+      "alpha-pinene",
+      "limonene",
+      "myrcene",
+      "linalool",
+      "humulene",
+      "beta-caryophyllene",
+      "bisabolol"
+    ],
+    "finding": "The authors searched for controlled studies of whether other cannabis compounds change what THC does, in people and in animals. In people, limonene could soften some unpleasant effects of a high dose of THC. CBD made THC stronger when both were swallowed, but not when inhaled. Effects of terpenes seen in animals often did not show up in people. The authors call the evidence in people exceptionally limited.",
+    "plain": "A new review finds very little proof in people that terpenes change what THC does. Limonene is the main exception, and only for some effects.",
+    "limitations": "The authors describe the studies and do not pool them. Many terpenes have not been tested in people at all, alone or with THC. Only the abstract was read, and it gives no number of studies.",
+    "verification": "abstract",
+    "topics": [
+      "entourage"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "mixed"
+  },
+  {
+    "id": "zhao-2025-guaiol-immune-cells-lung",
+    "title": "(-)-Guaiol Downregulates M2 Tumor-Associated Macrophage Polarization Through PPAR-γ Signaling to Suppress Lung Cancer",
+    "authors": "Zhao ZY, Wu JC, Luo YB, Wang YL, Wang X, Tian JH, Zhang B, Li Y",
+    "year": 2025,
+    "journal": "Biological Procedures Online",
+    "doi": "10.1186/s12575-025-00312-2",
+    "pmid": "41350836",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41350836/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "guaiol"
+    ],
+    "finding": "In mice with implanted lung tumours, 8 mg/kg of guaiol every second day slowed growth, and the tumours weighed less after 21 days. The tumours held fewer immune cells of a kind that helps cancer grow. In a dish, guaiol stopped immune cells of mice from turning into that kind.",
+    "plain": "In mice, guaiol slowed the growth of implanted lung tumours and kept some immune cells from helping them. Our search found no study in people.",
+    "limitations": "One type of mouse tumour. The text that was read does not say how many mice were in each group. Our search found no study in people. It is no evidence that cannabis or guaiol helps against cancer in people.",
+    "interests": "Public funds in China paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "cancer-lab"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "johnson-2023-terpinolene-zebrafish",
+    "title": "Cannabinoid type-2 receptors modulate terpene induced anxiety-reduction in zebrafish",
+    "authors": "Johnson AL, Verbitsky R, Hudson J, Dean R, Hamilton TJ",
+    "year": 2023,
+    "journal": "Biomedicine & Pharmacotherapy",
+    "doi": "10.1016/j.biopha.2023.115760",
+    "pmid": "37865998",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37865998/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "terpinolene",
+      "bisabolol",
+      "beta-caryophyllene"
+    ],
+    "finding": "Zebrafish were put in water with a terpene and filmed in an open tank. With terpinolene they spent more time in the middle, a sign of less fear. Bisabolol changed nothing. A substance that blocks the CB2 receptor wiped out the effect of terpinolene and of beta-caryophyllene. One that blocks CB1 did not.",
+    "plain": "Zebrafish in water with terpinolene spent more time in the open, a sign of less fear. Bisabolol changed nothing. Fish are far from people.",
+    "limitations": "Fish swam in the terpene, which is far from how people use cannabis. The substance that blocks CB2 also changed how the fish swam, which blurs the result. The abstract gives no number of fish. Only the abstract was read.",
+    "verification": "abstract",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "chen-2016-borneol-cold-sensor",
+    "title": "Borneol Is a TRPM8 Agonist that Increases Ocular Surface Wetness",
+    "authors": "Chen GL, Lei M, Zhou LP, Zeng B, Zou F",
+    "year": 2016,
+    "journal": "PLoS One",
+    "doi": "10.1371/journal.pone.0158868",
+    "pmid": "27448228",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27448228/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "borneol"
+    ],
+    "finding": "Borneol switched on TRPM8, a sensor that nerve cells use to feel cold, in human kidney cells that carried it. It worked more weakly than menthol. In the eyes of guinea pigs it brought on more tears at 25 degrees, but not at 35 degrees. Ten animals were in each group. They did not wipe their eyes as if in pain. Blocking the cold sensor stopped the extra tears.",
+    "plain": "In guinea pigs, borneol in the eye brought on more tears by switching on a sensor for cold. In warm conditions it did not.",
+    "limitations": "Guinea pigs with healthy eyes, not people with dry eyes. The effect lasted minutes. At high concentration borneol harmed cells of the human cornea in a dish. It says nothing about borneol that is breathed in. Not cannabis.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "effect"
+  },
+  {
+    "id": "borges-2026-humulene-zebrafish",
+    "title": "Assessment of the Acute Toxicity and Anxiolytic-Like Effect of α-Humulene in Adult Zebrafish (Danio rerio)",
+    "authors": "Borges AS, Barbosa IM, Maciel JB, Fonseca AMD, Guedes JM, Menezes JESA, Delmondes GA, Kerntopf MR, Santos HSD, Teixeira AMR",
+    "year": 2026,
+    "journal": "Chemistry & Biodiversity",
+    "doi": "10.1002/cbdv.71534",
+    "pmid": "42503214",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42503214/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "humulene"
+    ],
+    "finding": "Zebrafish got an injection of humulene, six fish per dose. They then spent more time in the bright part of the tank, a sign of less fear, much as after the sedative diazepam. They also swam less. None died within 96 hours at up to 40 mg/kg. The effect vanished when one type of serotonin receptor was blocked.",
+    "plain": "In zebrafish, injected humulene looked calming, but the fish also moved less. Our search found no study in people.",
+    "limitations": "Six fish per group is very few. Fish that move less may be drowsy, not calm. Injection is far from smoking, and a fish is far from a person. Cannabinoid receptors were not tested.",
+    "interests": "Public research funds in Brazil paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "pichavant-2025-beta-pinene-ozone-mice",
+    "title": "Immune consequences of exposure to β-pinene oxidation aerosols: adult versus gestational murine models",
+    "authors": "Pichavant M, Djouina M, Kervoaze G, Waxin C, Houzel N, Driencourt E, Thiry C, Vignal C, Coeur C, Body-Malapel M",
+    "year": 2025,
+    "journal": "Particle and Fibre Toxicology",
+    "doi": "10.1186/s12989-025-00631-y",
+    "pmid": "40448174",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40448174/",
+    "evidenceLevel": "animal",
+    "terpenes": [
+      "beta-pinene"
+    ],
+    "finding": "SAFETY. Beta-pinene reacts with ozone in the air to form gases and fine particles. Mice breathed these for 2 hours a day on 3 days, 10 mice per group. Their lungs worked as before. But when mice also had an inflammation in the body, their immune system reacted in a disturbed way, with too many immune cells in the lungs. Female young of exposed mothers overreacted too.",
+    "plain": "Mice that breathed what beta-pinene forms with ozone had a disturbed immune reaction when they were also ill. Their lungs worked as before.",
+    "limitations": "The amounts of particles were high, up to 716 micrograms per cubic meter. This is about what forms in the air and not about beta-pinene itself or about cannabis. Whether people react in the same way was not tested.",
+    "interests": "Public funds in France and the European Union paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "inflammation"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "zamarripa-2025-delta-8-eaten",
+    "title": "A within-subject cross-over trial comparing the acute effects of oral delta-8-tetrahydrocannabinol and delta-9-tetrahydrocannabinol in healthy adults",
+    "authors": "Zamarripa CA, Spindle TR, Schriefer D, Cone EJ, Winecker RE, Flegel R, Hayes E, Davis LS, Kuntz D, Vandrey R",
+    "year": 2025,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2025.112676",
+    "pmid": "40288059",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 19 healthy adults ate a brownie in five sessions. It held 10, 20 or 40 mg of delta-8-THC, 20 mg of ordinary THC (delta-9) or placebo, and they did not know which. The more delta-8-THC it held, the more people felt it. At 20 mg it was weaker than the same amount of ordinary THC, with less impairment and a smaller rise in heart rate. Between 40 mg of delta-8-THC and 20 mg of ordinary THC no difference in effects was found.",
+    "plain": "Delta-8-THC in a brownie gave a high too. It was weaker than the same amount of ordinary THC, but 40 mg felt much like 20 mg of ordinary THC.",
+    "limitations": "Small, with healthy people who had not used cannabis products for a month. They got one brownie per session and no more than 40 mg. It says nothing about regular use, or about products from a shop, which can hold something else than the label says. The paper has a later correction that could not be read. Only the abstract could be read.",
+    "interests": "Two authors have been paid by cannabis companies for other work.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "spindle-2025-delta-8-vaped",
+    "title": "A within-subject cross-over trial comparing the acute effects of vaporized delta-8-tetrahydrocannabinol and delta-9-tetrahydrocannabinol in healthy adults",
+    "authors": "Spindle TR, Zamarripa CA, Schriefer D, Cone EJ, Winecker R, Flegel R, Hayes E, Davis LS, Kuntz D, Vandrey R",
+    "year": 2025,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2025.112684",
+    "pmid": "40334328",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40334328/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 20 healthy adults inhaled vapour in five sessions, with 10, 20 or 40 mg of delta-8-THC, 20 mg of ordinary THC (delta-9) or placebo, without knowing which. People felt every amount of delta-8-THC more than placebo. 20 mg of ordinary THC felt stronger and more unpleasant than 10 mg of delta-8-THC, and no other difference in how it felt was found. Only ordinary THC worsened a test of impairment compared with placebo. At the lowest amount people took longer and bigger puffs.",
+    "plain": "Inhaled delta-8-THC felt much like ordinary THC to healthy adults. Only ordinary THC clearly worsened a test of impairment in this small trial.",
+    "limitations": "Only 20 people, who had not used cannabis for a month, so small differences could have been missed. Because people puffed more at the lower amounts, what they really inhaled is less certain. It was one session per amount, with a medical vaporizer and not with a shop product. The abstract does not list side effects. Only the abstract could be read.",
+    "interests": "Two authors have been paid by cannabis companies for other work.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "hofert-2025-hhc-dosing",
+    "title": "Preliminary pharmacokinetic and psychophysical investigations after controlled oral and inhalative consumption of hexahydrocannabinol (HHC)",
+    "authors": "Höfert L, Franz B, Groß C, Kuntze D, Jurásek B, Kuchař M, Dreßler J, Becker S, Baumann S",
+    "year": 2025,
+    "journal": "Scientific Reports",
+    "doi": "10.1038/s41598-025-93931-4",
+    "pmid": "40128283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40128283/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 6 adults got HHC, a semi-synthetic relative of THC: three ate a gummy with 25 mg and three took three puffs from a vape. Five of the 6 felt a high, and it reached 4.5 to 7 out of 10 after eating and 0 to 8 after inhaling. All 6 had a dry mouth. One was first relaxed and then panicked. Two people could not finish the first tests because of severe dizziness 10 minutes after use. A urine test for THC turned positive in all 6, and after eating it stayed positive for up to 72 hours.",
+    "plain": "HHC gave most of 6 adults a high, and all a dry mouth. Two got severely dizzy. All six later had a positive urine test for THC.",
+    "limitations": "6 people and no placebo, so it gives only a first idea. Most had used THC or HHC before. Everyone used it once and in a low amount. The authors expect stronger impairment and longer detection with higher amounts or repeated use.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "safety",
+    "design": "open"
+  },
+  {
+    "id": "weigel-2026-hemp-thc-children",
+    "title": "Pediatric Hemp-Derived Cannabinoid and Δ9-Tetrahydrocannabinol Exposures: A National Poison Data Study",
+    "authors": "Weigel B, Wahl M",
+    "year": 2026,
+    "journal": "The Journal of Pediatrics",
+    "doi": "10.1016/j.jpeds.2026.115113",
+    "pmid": "42025788",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42025788/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. US poison centers recorded 9,667 cases in 2023 and 2024 of children aged 5 or younger who had eaten an edible with ordinary THC, and 2,169 with a cannabinoid made from hemp, such as delta-8-THC. Breaths that came too slowly were reported in 5.9% with the hemp products and 4.6% with ordinary THC. Critical care was needed in 11.3% and 8.58%. Seizures and the need for a tube to get air were about equally common. No deaths were reported.",
+    "plain": "Small children who ate edibles with THC made from hemp needed critical care a little more often than those who ate ordinary THC. None died.",
+    "limitations": "Poison centers hear only of cases that someone reports. What was in the edible comes from the report, not from a test, and how much the children ate is not known. The comparison did not allow for other differences between the children. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "labels"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "burgess-2024-delta-8-poison-centers",
+    "title": "Delta-8 tetrahydrocannabinol, delta-10 tetrahydrocannabinol, and tetrahydrocannabinol-O acetate exposures reported to America's Poison Centers",
+    "authors": "Burgess A, Hays HL, Badeti J, Spiller HA, Rine NI, Gaw CE, Ding K, Smith GA",
+    "year": 2024,
+    "journal": "Clinical Toxicology",
+    "doi": "10.1080/15563650.2024.2340115",
+    "pmid": "38686923",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38686923/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. US poison centers recorded 5,022 cases in 2021 and 2022 in which delta-8-THC, delta-10-THC or THC-O was the main substance. 98.1% were about delta-8-THC. The rate rose from 0.55 to 1.04 per 100,000 people within a year. Children under 6 made up 30.1%. 38.4% of all cases had a serious outcome, and 5.3% went to a critical care unit. Drowsiness, a fast heartbeat and agitation were reported most often.",
+    "plain": "Calls to US poison centers about delta-8-THC and similar products nearly doubled from 2021 to 2022. Almost a third were about children under 6.",
+    "limitations": "Poison centers hear only of cases that someone reports, so this does not show how often it happens. More calls may also mean that more people used these products or knew the number. What was in the products was not checked, as far as the abstract says. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "cecrle-2025-hhc-poisonings",
+    "title": "Hexahydrocannabinol and Hexahydrocannabiphorol Poisonings: Data From the Czech Toxicology Information Centre and Effects of Legislative Changes",
+    "authors": "Čečrle M, Běhounková M, Kotíková K, Zacharov S",
+    "year": 2025,
+    "journal": "Pharmacology Research & Perspectives",
+    "doi": "10.1002/prp2.70162",
+    "pmid": "40855674",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40855674/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. The Czech poison centre got 236 calls about HHC or its relative HHC-P from May 2022 to April 2024, and 196 could be used. Half of the people were 18 or younger, and 39 were children up to 15. 74% had symptoms of the brain or nerves and 43.1% of the heart or blood pressure. 12 cases were severe (6.1%) and 66 were moderate. 172 people went to hospital, and 37 of them to intensive care. No deaths were known among the 103 people whose outcome was known.",
+    "plain": "In two years, 196 poisonings with HHC or HHC-P were reported in Czechia. Half of the people were 18 or younger, and 12 cases were severe.",
+    "limitations": "It counts only the calls that came in. Blood and urine were seldom tested, so it is not certain that HHC was the cause or the only substance. For almost half of the people the outcome is not known. The summary speaks of recovery in 98% of cases, but that rests only on people whose outcome was known.",
+    "interests": "Paid for by Charles University and the Czech Ministry of Health. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "omahony-2025-hhc-psychosis-admissions",
+    "title": "Novel substance, same old problems: admissions of psychosis precipitated by hexahydrocannabinol, a widely available semi-synthetic cannabinoid",
+    "authors": "O'Mahony B, Lanigan S, Lally N, O'Malley A, Smyth B, McDonald C, Hallahan B",
+    "year": 2025,
+    "journal": "BJPsych Bulletin",
+    "doi": "10.1192/bjb.2025.85",
+    "pmid": "40637199",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40637199/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. A hospital in Galway, Ireland, looked at 214 admissions of 173 people with a psychotic illness. Before 28 of them (13.1%) the person had used HHC, and 9 of those had used no other drug. Among 47 people admitted with a first psychosis, 16 (34%) had used HHC. Half of the HHC users were 24 or younger, and half of the others were 45 or older.",
+    "plain": "In one Irish hospital, about a third of the people admitted with a first psychosis had used HHC before. That does not prove that HHC caused it.",
+    "limitations": "It counts use before an admission and has no group without psychosis, so it cannot show that HHC was the cause. 17 of the 28 had also used cannabis. HHC was never confirmed by a test, and it rests on what patients said. One hospital, and only people who were ill enough to be admitted.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "ralston-2025-delta-8-psychosis-review",
+    "title": "Evaluating Delta-8-THC-Induced Psychosis: A Systematic Review",
+    "authors": "Ralston MJ, Osman A",
+    "year": 2025,
+    "journal": "Clinical Neuropharmacology",
+    "doi": "10.1097/WNF.0000000000000619",
+    "pmid": "39805119",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39805119/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. A search for papers on delta-8-THC and psychosis found only 6 case reports about 9 people. Most were men in their 20s. Some had schizophrenia, post-traumatic stress or anxiety before, and some had no psychiatric history. The reports describe psychosis, sudden changes of mood and repeated vomiting.",
+    "plain": "Only 9 people with psychosis or other serious symptoms after delta-8-THC have been described. That is too few to say how often it happens.",
+    "limitations": "Case reports can raise a suspicion, but they cannot show a cause or how common something is. Nobody was compared with people who did not use delta-8-THC. The abstract does not say whether the products were tested. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "outcomes": [
+      {
+        "topic": "new-cannabinoids",
+        "result": "safety",
+        "about": "psychosis after delta-8-THC",
+        "participants": 9,
+        "studies": 6
+      }
+    ]
+  },
+  {
+    "id": "harlow-2026-delta-8-teenagers",
+    "title": "Marijuana and Delta-8-THC Use Among U.S. Adolescents Between 2023 and 2024",
+    "authors": "Harlow AF, Leventhal AM, Pacula RL, Miech RA, Schauer GL, Bae D, Cho J",
+    "year": 2026,
+    "journal": "American Journal of Preventive Medicine",
+    "doi": "10.1016/j.amepre.2026.108410",
+    "pmid": "42295130",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42295130/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "24,832 US school pupils were asked about the past 12 months. Among those in the last year of school, 11.4% had used delta-8-THC in 2023 and 12.0% in 2024, which is no clear change (1.06 times, range 0.84 to 1.33). Marijuana use fell from 30.4% to 25.5%. In 2024, 2.8% of 8th graders and 7.7% of 10th graders had used delta-8-THC.",
+    "plain": "About one in eight US pupils in the last year of school had used delta-8-THC in 2024. That did not fall, while marijuana use did.",
+    "limitations": "Pupils reported it themselves, and some may not know which cannabinoid they used. HHC and other new cannabinoids were not asked about, so the real share may be higher. Two years are too few to see a trend. It did not look at harm.",
+    "interests": "Paid for by the US National Institute on Drug Abuse. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "mongan-2025-hhc-ireland-survey",
+    "title": "Hexahydrocannabinol (HHC) use and harms in Ireland: New findings from the 2024 European Web Survey on Drugs",
+    "authors": "Mongan D, Killeen N, Millar SR, Matias J, Keenan E, Galvin B",
+    "year": 2025,
+    "journal": "International Journal of Drug Policy",
+    "doi": "10.1016/j.drugpo.2025.105011",
+    "pmid": "40972474",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40972474/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 2,314 adults in Ireland who had used drugs in the past year filled in an online survey in 2024. 36.2% had ever used HHC, most of it bought in a shop. Bad effects of HHC were reported by 89.9%. 14.7% named anxiety or panic, 13.4% feeling faint or dizzy, 11.9% feeling detached and 3.9% hallucinations or psychosis.",
+    "plain": "Most people in an Irish online survey of drug users reported some bad effect of HHC. Anxiety, panic and dizziness were named most.",
+    "limitations": "People chose to answer, and all used drugs, so the shares do not hold for everyone in Ireland. They told it from memory, and nobody checked what was in the product. Many used other drugs too. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "meehan-atrash-2022-delta-8-vapes",
+    "title": "Novel Δ8-Tetrahydrocannabinol Vaporizers Contain Unlabeled Adulterants, Unintended Byproducts of Chemical Synthesis, and Heavy Metals",
+    "authors": "Meehan-Atrash J, Rahman I",
+    "year": 2022,
+    "journal": "Chemical Research in Toxicology",
+    "doi": "10.1021/acs.chemrestox.1c00388",
+    "pmid": "34889611",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34889611/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A US laboratory tested 27 vape products with delta-8-THC from 10 brands. None had the right amount of delta-8-THC on the label, and some were as much as 40% off. 11 held cutting agents that the label did not mention. All 27 held a by-product of making delta-8-THC from CBD, and 22 held olivetol, which points to chemical production. Metals such as lead, nickel and mercury were measured in 10 products.",
+    "plain": "None of 27 delta-8-THC vape products had a correct label. All held leftovers of the chemical process, and 11 held cutting agents that were not named.",
+    "limitations": "Not a random pick, and not all brands. It measured what was in the products, not whether anyone was harmed. The summary sounds as if all of them held heavy metals, but the text gives metals for only 10 products. What breathing in the by-products does is not known.",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "chemistry",
+      "labels",
+      "safety"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "wolf-2023-urine-tests-new-cannabinoids",
+    "title": "The cross-reactivity of cannabinoid analogs (delta-8-THC, delta-10-THC and CBD), their metabolites and chiral carboxy HHC metabolites in urine of six commercially available homogeneous immunoassays",
+    "authors": "Wolf CE, Pokhai AA, Poklis JL, Williams GR",
+    "year": 2023,
+    "journal": "Journal of Analytical Toxicology",
+    "doi": "10.1093/jat/bkad059",
+    "pmid": "37602947",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37602947/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A US laboratory added delta-8-THC, delta-10-THC, HHC and their breakdown products to urine and ran 6 common urine tests for cannabis. The kits reacted to delta-8-THC and its breakdown products, and to breakdown products of delta-10-THC and HHC, some more strongly than others. CBD itself did not set them off, but two of its breakdown products did.",
+    "plain": "Six common urine tests for cannabis also reacted to delta-8-THC and to traces of HHC. CBD itself did not set them off.",
+    "limitations": "The substances were added to urine in a laboratory. Nobody used anything, so it does not show for how long a person would test positive. Only the abstract could be read.",
+    "interests": "Paid for by the US National Institutes of Health and the US National Institute of Justice.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry",
+      "safety"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "munger-2022-thc-o-ketene",
+    "title": "Vaping Cannabinoid Acetates Leads to Ketene Formation",
+    "authors": "Munger KR, Jensen RP, Strongin RM",
+    "year": 2022,
+    "journal": "Chemical Research in Toxicology",
+    "doi": "10.1021/acs.chemrestox.2c00170",
+    "pmid": "35801872",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35801872/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A US laboratory heated THC-O (delta-8-THC acetate) and the acetates of CBN and CBD as a vape does. All three gave off ketene, a poison gas. So did a THC-O product that was bought online. These substances share a part with vitamin E acetate, which gives off the same gas.",
+    "plain": "Heated in a vape, THC-O gave off ketene, a poison gas. So did a product bought online.",
+    "limitations": "Nobody breathed it in. The abstract does not say how much gas was formed, or whether that is enough to harm the lungs. Only one shop product was tested. It is about acetates, so it says nothing about plain CBN or CBD. Only the abstract could be read.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry",
+      "safety"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "lavender-2026-cbn-insomnia",
+    "title": "Cannabinol for Acute Treatment of Insomnia Disorder in a Randomized Placebo-Controlled Crossover Trial",
+    "authors": "Lavender IG, Marshall NS, McCartney D, Cho G, Irwin C, Suraev A, Gordon R, Arnold JC, D'Rozario AL, Gordon CJ, Saini B, Sivam S, et al",
+    "year": 2026,
+    "journal": "Journal of Sleep Research",
+    "doi": "10.1111/jsr.70284",
+    "pmid": "41698831",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41698831/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 20 adults with insomnia got one dose of 30 or 300 mg of CBN and placebo, on separate nights in a sleep laboratory. CBN did not clearly shorten the time awake during the night, which was the main question: by 6.3 minutes with 300 mg, range 18.2 less to 5.5 more, and by 4.0 minutes with 30 mg. With 300 mg people fell asleep faster and rated their sleep as better. 247 side effects were counted across all nights, placebo included, all mild to moderate.",
+    "plain": "One dose of CBN did not clearly cut the time awake at night in people with insomnia. With the high dose they fell asleep faster and rated sleep better.",
+    "limitations": "Only 20 people, 17 of them women, and one night per dose. Falling asleep faster was one of several extra measures, so it may be chance. It does not show what CBN does when used for weeks. The abstract does not split the side effects between CBN and placebo. Only the abstract could be read.",
+    "interests": "Paid for partly by the Lambert Initiative for Cannabinoid Therapeutics of the University of Sydney. Several authors have been paid by the cannabis industry.",
+    "verification": "abstract",
+    "topics": [
+      "sleep",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "bonn-miller-2024-cbn-sleep",
+    "title": "A double-blind, randomized, placebo-controlled study of the safety and effects of CBN with and without CBD on sleep quality",
+    "authors": "Bonn-Miller MO, Feldner MT, Bynion TM, Eglit GML, Brunstetter M, Kalaba M, Zvorsky I, Peters EN, Hennesy M",
+    "year": 2024,
+    "journal": "Experimental and Clinical Psychopharmacology",
+    "doi": "10.1037/pha0000682",
+    "pmid": "37796540",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37796540/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "293 adults who called their sleep poor got placebo, 20 mg of CBN, or CBN with 10, 20 or 100 mg of CBD for seven nights. Sleep quality, the main measure, was not clearly better with CBN (2.26 times the odds, range 0.93 to 5.52). People on CBN woke up less often and had fewer sleep problems overall. They did not fall asleep faster, were not awake for less time and were not less tired by day. Adding CBD did not help.",
+    "plain": "A week of CBN did not clearly improve sleep quality. People woke up less often, but did not fall asleep faster and were no less tired by day.",
+    "limitations": "One week, and people rated their own sleep. The abstract does not mention a diagnosis of insomnia. The better results were extra measures, close to what chance could give. The abstract does not report side effects, although the title says that safety was studied. Only the abstract could be read.",
+    "interests": "The cannabis company Canopy Growth paid for the study.",
+    "verification": "abstract",
+    "topics": [
+      "sleep",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "better sleep quality with CBN against placebo",
+        "unit": "times the odds",
+        "value": 2.26,
+        "low": 0.93,
+        "high": 5.52
+      }
+    ]
+  },
+  {
+    "id": "kolobaric-2024-cbn-melatonin",
+    "title": "A Randomized, Double-Blind, Placebo-Controlled Trial to Assess the Effectiveness and Safety of Melatonin and Three Formulations of Floraworks Proprietary TruCBN™ for Improving Sleep",
+    "authors": "Kolobaric A, Saleska J, Hewlings SJ, Bryant C, Colwell CS, D'Adamo CR, Chen J, Pauli EK",
+    "year": 2024,
+    "journal": "Pharmaceuticals",
+    "doi": "10.3390/ph17080977",
+    "pmid": "39204082",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39204082/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "Adults used 25, 50 or 100 mg of CBN, 4 mg of melatonin or placebo before bed for 4 weeks and filled in online surveys. The analysis covers 1,020 people, 202 to 206 in each group. The sleep score improved a little faster with each amount of CBN than with placebo, and no differently than with melatonin. But the share with an improvement large enough to matter was not clearly higher than with placebo, where it was 42.2%. Side effects were as common as with placebo and mild, mostly drowsiness.",
+    "plain": "CBN improved a sleep score a little more than placebo, about like melatonin. But not clearly more people got an improvement large enough to matter.",
+    "limitations": "About 26% of the people never filled in a later survey and were left out. Everything was self-reported online. The text calls the gain with 25 and 100 mg only marginally significant. The summary does not say that the share with an important improvement was no higher than with placebo.",
+    "interests": "Paid for by FloraWorks, which makes the CBN product. Most authors work for Radicle Science, the company that ran the study.",
+    "verification": "full-text",
+    "topics": [
+      "sleep",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "saleska-2024-cbn-cbc-sleep",
+    "title": "The Safety and Comparative Effectiveness of Non-Psychoactive Cannabinoid Formulations for the Improvement of Sleep: A Double-Blinded, Randomized Controlled Trial",
+    "authors": "Saleska JL, Bryant C, Kolobaric A, D'Adamo CR, Colwell CS, Loewy D, Chen J, Pauli EK",
+    "year": 2024,
+    "journal": "Journal of the American Nutrition Association",
+    "doi": "10.1080/27697061.2023.2203221",
+    "pmid": "37162192",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37162192/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 1,793 adults with sleep problems got capsules for 4 weeks: 15 mg of CBD or 5 mg of melatonin, alone or with 15 mg of CBN or 5 mg of CBC. Sleep got better in every group. Adding CBN, or CBN and CBC, to CBD made no difference compared with CBD alone. Melatonin did not differ from CBD either. 12% reported a side effect, and none was severe.",
+    "plain": "Adding CBN or CBC to CBD did not improve sleep more than CBD alone. Nobody got placebo, so it is not known whether any of them helped.",
+    "limitations": "There was no placebo, so people may have slept better for other reasons, such as expecting to. The amounts were low. People rated their own sleep in online surveys. Only the abstract could be read, and it does not say who paid.",
+    "verification": "abstract",
+    "topics": [
+      "sleep",
+      "cannabis-medicine",
+      "entourage"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "haghdoost-2026-cbn-high-review",
+    "title": "Evaluating the Intoxicating Potential of Cannabinol (CBN): A Review of Human Evidence",
+    "authors": "Haghdoost M, Vandrey R, Bonn-Miller MO",
+    "year": 2026,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1177/25785125261521018",
+    "pmid": "43259266",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43259266/",
+    "evidenceLevel": "review",
+    "terpenes": [],
+    "finding": "SAFETY. A review of studies in people looked at whether CBN gives a high. Up to 1,200 mg by mouth, or about 19 mg smoked, did not give a high like that of THC. In one recent study, 300 mg made people feel some effect and left them slightly impaired the next day. Given into a vein, CBN did nothing in one study and gave a high like that of cannabis in another.",
+    "plain": "By mouth, CBN did not give a high like that of THC in the studies so far. One study saw slight impairment the day after a high dose.",
+    "limitations": "The studies were small, and few asked about a high directly. Large amounts inhaled have not been tested. The abstract does not say how the studies were chosen or how many people took part. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "outcomes": [
+      {
+        "topic": "cbn-cbg",
+        "result": "safety",
+        "about": "a high from CBN",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "wolinsky-2026-cbg-doses",
+    "title": "Safety, pharmacodynamics, and pharmacokinetics of oral cannabigerol in healthy adults",
+    "authors": "Wolinsky D, Srungaram D, Zhang A, Moore CF, Pierce-Messick ZJ, Zamarripa CA, Spindle TR, Strickland JC, Sempio C, Klawitter J, Campos Palomino J, Christians U, et al",
+    "year": 2026,
+    "journal": "The Journal of Pharmacology and Experimental Therapeutics",
+    "doi": "10.1016/j.jpet.2026.104984",
+    "pmid": "42575778",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42575778/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 12 healthy adults got placebo and single doses of 25, 50, 100 and 200 mg of CBG on separate days, without knowing which. They hardly felt anything. Small changes turned up at single doses, such as more appetite with 200 mg. No side effect was put down to CBG, and liver tests after the two highest doses stayed normal.",
+    "plain": "Single doses of up to 200 mg of CBG were hardly felt by 12 healthy adults. No side effect was put down to it.",
+    "limitations": "Very small, with healthy people and single doses, so it cannot show rare side effects or what daily use does. The amounts rose in a fixed order, and only placebo was placed at random. It did not test whether CBG helps against anything. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "cuttler-2024-cbg-anxiety",
+    "title": "Acute effects of cannabigerol on anxiety, stress, and mood: a double-blind, placebo-controlled, crossover, field trial",
+    "authors": "Cuttler C, Stueber A, Cooper ZD, Russo E",
+    "year": 2024,
+    "journal": "Scientific Reports",
+    "doi": "10.1038/s41598-024-66879-0",
+    "pmid": "39003387",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39003387/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "34 healthy adults who used cannabis got 20 mg of CBG once and placebo once, at home over video. Their own rating of anxiety fell by 0.95 points on a scale of 0 to 10 with CBG and by 0.66 with placebo. A standard questionnaire on anxiety showed no clear difference, and mood was no better. Stress was lower only before a stress test, not after it. They remembered slightly more words with CBG. No high or impairment was seen.",
+    "plain": "One dose of CBG lowered a rating of anxiety slightly more than placebo in healthy cannabis users. An anxiety questionnaire showed no clear difference.",
+    "limitations": "A small trial of one dose in healthy people with little anxiety, not in patients. All had used cannabis before. Many measures were tested without correcting for it, so some results may be chance. CBG was measured soon after use, so a later effect could have been missed.",
+    "interests": "Paid for by CReDO Science, a company that works with CBG. One author founded it and runs it. Two others have had support from cannabis companies for other work.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "memory"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "emerson-2026-cbg-veterans-sleep",
+    "title": "Effect of Cannabigerol on Sleep and Quality of Life in Veterans: A Decentralized, Randomized, Placebo-Controlled Trial",
+    "authors": "Emerson CR, Webster CE, Daza EJ, Klamer BG, Tummalacherla M",
+    "year": 2026,
+    "journal": "Medical Cannabis and Cannabinoids",
+    "doi": "10.1159/000549902",
+    "pmid": "41574318",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41574318/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 63 US veterans with sleep problems got CBG or placebo at home for 4 weeks, 25 mg a day and then 50 mg. Sleep got better in both groups. The difference was 4.4 points out of 100 in favour of placebo, with a range from 4.1 in favour of CBG to 13 in favour of placebo, so it may be chance. Quality of life and symptoms of post-traumatic stress were no better with CBG either. 5 of the 33 people on CBG had a mild side effect, such as headache or nausea, and 2 of them stopped.",
+    "plain": "Four weeks of CBG did not improve sleep, quality of life or post-traumatic stress in veterans more than placebo.",
+    "limitations": "The study was planned for 50 people in each group and got 33 and 30, and only 35 people in all followed the plan to the end. So it could have missed a small benefit. 85.7% used cannabis regularly and could go on doing so, which may have hidden an effect.",
+    "interests": "Paid for by the cannabis company Metta Medical (LEVEL). The first author is an employee and shareholder, and the others were paid by it or by its contractor.",
+    "verification": "full-text",
+    "topics": [
+      "sleep",
+      "anxiety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "russo-2022-cbg-users-survey",
+    "title": "Survey of Patients Employing Cannabigerol-Predominant Cannabis Preparations: Perceived Medical Effects, Adverse Events, and Withdrawal Symptoms",
+    "authors": "Russo EB, Cuttler C, Cooper ZD, Stueber A, Whiteley VL, Sexton M",
+    "year": 2022,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2021.0058",
+    "pmid": "34569849",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34569849/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "127 US adults who used cannabis rich in CBG filled in an online survey. 51.2% used it for anxiety, 40.9% for chronic pain, 33.1% for depression and 30.7% for poor sleep. Most said that it had made things much better. 44% reported no side effects, 16.5% a dry mouth, 15% sleepiness and 11.8% more appetite.",
+    "plain": "People who use cannabis rich in CBG mostly do so for anxiety and pain, and say that it helps. A survey cannot show that it does.",
+    "limitations": "People who like a product are more likely to answer, and nobody was compared with them. The products also held other cannabinoids. People judged the effect themselves, and nobody got placebo. Only the abstract could be read.",
+    "interests": "Paid for by the US National Institutes of Health. Two authors have advised cannabis companies.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "anxiety",
+      "pain"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "satybaldiyeva-2025-new-cannabinoids-us",
+    "title": "Prevalence and reasons for using cannabidiol, delta-8 tetrahydrocannabinol, cannabinol, cannabigerol, and hexahydrocannabinol among US adults",
+    "authors": "Satybaldiyeva N, Yang KH, Kepner W, Ferran K, Leas EC",
+    "year": 2025,
+    "journal": "Journal of Cannabis Research",
+    "doi": "10.1186/s42238-025-00359-8",
+    "pmid": "41366718",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41366718/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "1,523 US adults were asked which cannabinoid products they had ever used. Weighted to the whole country, that was 35.2% for CBD, 7.7% for delta-8-THC, 4.5% for CBN, 1.5% for HHC and 1.3% for CBG. 76.1% of the people who had used delta-8-THC did so for fun and 50.9% for a medical reason. Insomnia was the medical reason named most for CBN (15.4%), and anxiety for delta-8-THC (18.6%).",
+    "plain": "7.7% of US adults had ever used delta-8-THC and 4.5% CBN. HHC and CBG were rare. For CBN, insomnia was the medical reason named most.",
+    "limitations": "It asked about ever having used a product, not about how often. People reported it themselves and may not know what was in it. Few had used HHC or CBG, so those figures are rough. It did not ask whether the products helped or harmed.",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "sleep"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "peters-2023-thcv-doses",
+    "title": "A Two-Phase, Dose-Ranging, Placebo-Controlled Study of the Safety and Preliminary Test of Acute Effects of Oral Δ8-Tetrahydrocannabivarin in Healthy Participants",
+    "authors": "Peters EN, MacNair L, Harrison A, Feldner MT, Eglit GML, Babalonis S, Turcotte C, Bonn-Miller MO",
+    "year": 2023,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2023.0038",
+    "pmid": "37721990",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37721990/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 18 healthy adults got placebo and single doses of 12.5 to 200 mg of a form of the cannabinoid THCV, without knowing which. 3 others had tested the doses openly first. 55 of 60 side effects were mild, and feeling unusually happy was the most common. At 100 and 200 mg people felt an effect somewhat like that of THC. 78 of 79 urine tests were positive for THC 8 hours later. Some doses went with better attention, but more did not mean better.",
+    "plain": "Single doses of a form of THCV had mostly mild side effects. High doses felt a little like THC, and nearly every urine test turned positive for THC.",
+    "limitations": "Very small, with healthy people and single doses. It used delta-8-THCV, which may not act like the THCV in the plant. It did not test weight, blood sugar or any illness. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "brodie-2021-cbdv-seizures",
+    "title": "A Phase 2 Randomized Controlled Trial of the Efficacy and Safety of Cannabidivarin as Add-on Therapy in Participants with Inadequately Controlled Focal Seizures",
+    "authors": "Brodie MJ, Czapinski P, Pazdera L, Sander JW, Toledo M, Napoles M, Sahebkar F, Schreiber A, GWEP1330 Study Group",
+    "year": 2021,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2020.0075",
+    "pmid": "33998885",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33998885/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 162 adults whose epilepsy medicines did not stop their seizures got CBDV, a relative of CBD, or placebo on top for 8 weeks. The full dose was 800 mg twice a day. Seizures fell by 40.5% with CBDV and by 37.7% with placebo, a gap that may be chance. Side effects came in 72.8% with CBDV and 48.1% with placebo: 25% and 7% had diarrhea, and 15% and 3% were sleepy. 14% and 3% stopped because of side effects.",
+    "plain": "The cannabinoid CBDV did not cut seizures more than placebo in adults with epilepsy. Side effects, mostly diarrhea, were more common.",
+    "limitations": "Seizures fell a lot with placebo too, which makes a real effect hard to see. The trial was too small to look at differences between kinds of patients. All of them also used other epilepsy medicines. It tested one high dose of pure CBDV, so it says nothing about oils that hold a little of it.",
+    "interests": "Paid for by GW Research, which was developing CBDV as a medicine. Three authors work there and hold share options, and others have been paid by drug companies.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "kroner-2020-cbn-urine-tests",
+    "title": "Cannabinol (CBN) Cross-Reacts with Two Urine Immunoassays Designed to Detect Tetrahydrocannabinol (THC) Metabolite",
+    "authors": "Kroner GM, Johnson-Davis KL, Doyle K, McMillin GA",
+    "year": 2020,
+    "journal": "The Journal of Applied Laboratory Medicine",
+    "doi": "10.1093/jalm/jfaa020",
+    "pmid": "32445358",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32445358/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A US laboratory added CBN, CBD, CBC and CBG to urine without THC and ran 2 common tests for cannabis. Both tests also reacted to CBN. It took about 5 times as much CBN as THC breakdown product in one test, and 20 times as much in the other. In one of them CBN also added to weak traces of THC.",
+    "plain": "Two common urine tests for cannabis also reacted to CBN, though it took 5 to 20 times as much as of the breakdown product of THC.",
+    "limitations": "CBN was added to urine in a laboratory. Nobody used it, so it does not show whether a CBN gummy would turn a test positive. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "chemistry",
+      "safety"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "dellepiane-2023-kidney-disease-genes",
+    "title": "Cannabis Use and CKD: Epidemiological Associations and Mendelian Randomization",
+    "authors": "Dellepiane S, Paranjpe I, Rajagopal M, Kamat S, O'Hagan R, Gulamali F, Rein JL, Charney AW, Do R, Coca S, Glicksberg BS, Nadkarni GN",
+    "year": 2023,
+    "journal": "Kidney Medicine",
+    "doi": "10.1016/j.xkme.2022.100582",
+    "pmid": "36712313",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36712313/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "Among 223,354 US adults, those who used cannabis every day had chronic kidney disease a little more often than people who had stopped (1.25 times the odds, range 1.04 to 1.50). Weekly use looked alike (1.28 times, range 1.01 to 1.60), and use once a month or less made no clear difference. The authors then looked at genes that go with problem cannabis use in other large studies. These genes did not go with more kidney disease (1.00 times the odds, range 0.99 to 1.01).",
+    "plain": "People who used cannabis daily had kidney disease a little more often (1.25 times the odds). A check through genes found no sign that cannabis was the cause.",
+    "limitations": "Use and kidney disease were noted at the same time, so the survey part cannot show which came first. Cannabis use was probably reported too rarely. The gene studies were mostly of people of European ancestry. Genes for problem use are not the same as use itself. Ever having used cannabis made no clear difference (1.05 times the odds, range 0.94 to 1.17).",
+    "interests": "Paid for by the US National Institutes of Health. Two authors report money from drug makers or from companies that make tests or software for kidney and heart disease.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "kidney disease with daily use",
+        "unit": "times",
+        "value": 1.25,
+        "low": 1.04,
+        "high": 1.5
+      }
+    ]
+  },
+  {
+    "id": "ishida-2017-kidney-young-adults",
+    "title": "Marijuana Use and Estimated Glomerular Filtration Rate in Young Adults",
+    "authors": "Ishida JH, Auer R, Vittinghoff E, Pletcher MJ, Reis JP, Sidney S, Johansen KL, Bibbins-Domingo K, Peralta CA, Shlipak MG",
+    "year": 2017,
+    "journal": "Clinical Journal of the American Society of Nephrology",
+    "doi": "10.2215/CJN.01530217",
+    "pmid": "28838990",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28838990/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. Of 3,765 young adults in the US with healthy kidneys, 83% had used cannabis. At the first test, the kidneys of daily users filtered 4.5% less than those of people who had never used it (range 0.7% to 8.1% less). But over the next 10 years their kidneys did not get worse faster, and over 15 years they did not have protein in the urine more often.",
+    "plain": "Young adults who used cannabis daily started with slightly weaker kidney values (4.5% less), but over 10 years their kidneys did not get worse faster.",
+    "limitations": "The small gap at the start may have other reasons, because it was one measurement. Only people with healthy kidneys took part, so it says nothing about people with kidney disease. 504 people lost kidney function fast and 426 had protein in the urine. Only the abstract was read.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "rein-2024-kidneys-after-hospital",
+    "title": "A Retrospective Cohort Study That Examined the Impact of Cannabis Consumption on Long-Term Kidney Outcomes",
+    "authors": "Rein JL, Zeng H, Faulkner GB, Chauhan K, Siew ED, Wurfel MM, Garg AX, Tan TC, Kaufman JS, Chinchilli VM, Coca SG",
+    "year": 2024,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2022.0141",
+    "pmid": "36791309",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36791309/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "People who had been in hospital in the US were followed for a mean of 4.5 years. Without kidney disease at the start, 94 who used cannabis lost kidney function at about the same speed as 889 who did not. Among people who already had chronic kidney disease, the 19 who used cannabis lost it faster than the 597 others, by 1.3 points more a year (mL per minute). Whether their disease got to a worse stage more often stayed unclear (1.6 times the risk, range 0.7 to 3.5).",
+    "plain": "With healthy kidneys, cannabis use went with no faster decline. In people with kidney disease it did, but only 19 of them used cannabis.",
+    "limitations": "The faster decline rests on 19 people. A new kidney disease was not clearly more common with cannabis (1.2 times the risk, range 0.7 to 2.0). That is a wide range, so a real difference could be hidden. People reported their own use. The question was asked of data collected for another purpose. Only the abstract was read.",
+    "interests": "Paid for by the US National Institutes of Health. Many of the authors report fees, research money or shares from drug makers and companies that make tests.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "kidney disease getting to a worse stage",
+        "unit": "times",
+        "value": 1.6,
+        "low": 0.7,
+        "high": 3.5
+      }
+    ]
+  },
+  {
+    "id": "habboushe-2014-vomiting-kidney-failure",
+    "title": "Cannabinoid hyperemesis acute renal failure: a common sequela of cannabinoid hyperemesis syndrome",
+    "authors": "Habboushe J, Sedor J",
+    "year": 2014,
+    "journal": "The American Journal of Emergency Medicine",
+    "doi": "10.1016/j.ajem.2013.12.013",
+    "pmid": "24418446",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24418446/",
+    "evidenceLevel": "case-report",
+    "terpenes": [],
+    "finding": "SAFETY. A 25-year-old man who had used cannabis daily for 8 years vomited for more than a day and came to hospital with sudden kidney failure. Hot showers had eased his vomiting, a typical sign of the vomiting syndrome that some long-term users get. The authors found 5 other reports of sudden kidney failure with this syndrome. They think that the loss of water from vomiting and hot showers was the cause.",
+    "plain": "A man who used cannabis daily came to hospital with sudden kidney failure after a day of vomiting. The authors found 5 other such reports.",
+    "limitations": "These are 6 single cases, so nobody can say how often it happens. 4 of the 6 were over 30. In all, the authors found 55 reports of the vomiting syndrome, and single cases are more likely to be written up when they are severe. Only the abstract was read. It does not say how the man's kidneys did later.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "di-2023-kidney-stones",
+    "title": "Association between marijuana use and kidney stone: a cross-sectional study of NHANES 2009 to 2018",
+    "authors": "Di X, Xiang L, Wang M, Wei X",
+    "year": 2023,
+    "journal": "Frontiers in Pharmacology",
+    "doi": "10.3389/fphar.2023.1214647",
+    "pmid": "37745067",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37745067/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In US health surveys, 15,993 adults aged 20 to 59 said whether they had ever had a kidney stone and whether they used cannabis. Taken together, people who had used cannabis had had stones about as often as the others. Men who had used it reported stones less often (0.72 times the odds, range 0.54 to 0.97). Women did not (1.14 times, range 0.87 to 1.50).",
+    "plain": "In US surveys, men who had used cannabis reported kidney stones less often. In women, and in everyone together, there was no clear difference.",
+    "limitations": "Everything was asked once, so nobody knows whether the cannabis or the stone came first. People reported both themselves. Men who used it every day or more did not clearly have fewer stones (0.89 times the odds, range 0.60 to 1.32), only those in between did (0.62 times, range 0.43 to 0.89). The abstract gives the result for men and leaves out the unclear one for women and for everyone. It also names the group in between in two ways, 1 to 7 and 1 to 6 times a week.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "kidney stones in men",
+        "unit": "times",
+        "value": 0.72,
+        "low": 0.54,
+        "high": 0.97
+      }
+    ]
+  },
+  {
+    "id": "narang-2023-cbd-kidney-stone-surgery",
+    "title": "Effect of Cannabidiol Oil on Post-ureteroscopy Pain for Urinary Calculi: A Randomized, Double-blind, Placebo-controlled Trial",
+    "authors": "Narang G, Moore J, Wymer K, Chang YH, Lim E, Adeleye O, Humphreys MR, Stern KL",
+    "year": 2023,
+    "journal": "The Journal of Urology",
+    "doi": "10.1097/JU.0000000000003139",
+    "pmid": "36891837",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36891837/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 90 people had a kidney or ureter stone removed through a thin scope and then had a small tube in the ureter. Half got 20 mg of CBD a day for 3 days, half got placebo. Pain, the use of opioids and the trouble from the tube did not differ between the groups.",
+    "plain": "After a stone operation, 20 mg of CBD a day brought no less pain and no less use of opioids than placebo. 90 people took part.",
+    "limitations": "A low amount of CBD, for 3 days only. Everyone also had other medicines for pain and for the bladder, so a small effect could be hidden. It is about pain after the operation, not about the stones themselves. Only the abstract was read, and it gives no numbers for the results. It says that CBD caused no harm, but does not list side effects.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "abo-youssef-2017-bladder-ms-review",
+    "title": "Cannabinoids for treating neurogenic lower urinary tract dysfunction in patients with multiple sclerosis: a systematic review and meta-analysis",
+    "authors": "Abo Youssef N, Schneider MP, Mordasini L, Ineichen BV, Bachmann LM, Chartier-Kastler E, Panicker JN, Kessler TM",
+    "year": 2017,
+    "journal": "BJU International",
+    "doi": "10.1111/bju.13759",
+    "pmid": "28058780",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28058780/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review covers 2 trials with a control group and 1 study without, together 426 people with multiple sclerosis and bladder problems. With medicines made from cannabis they lost urine by accident slightly less often, 0.35 times less per day on average (range 0.24 to 0.46). In the 3 studies, 38% to 100% of people had mild side effects. Two people (0.7%) had a serious one.",
+    "plain": "People with multiple sclerosis lost urine by accident slightly less often with cannabis medicines, 0.35 times less per day. Side effects were common.",
+    "limitations": "The authors call the evidence poor. The gain is small: about 1 episode less in 3 days. The abstract says that all 3 studies showed a real gain, but in one of the trials, of a mouth spray, this result did not clearly differ from placebo. Only people with multiple sclerosis took part. Only the abstract was read.",
+    "interests": "Supported by the UK Department of Health.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "effect",
+    "effectSize": "small",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "kavia-2010-nabiximols-bladder-ms",
+    "title": "Randomized controlled trial of Sativex to treat detrusor overactivity in multiple sclerosis",
+    "authors": "Kavia RB, De Ridder D, Constantinescu CS, Stott CG, Fowler CJ",
+    "year": 2010,
+    "journal": "Multiple Sclerosis",
+    "doi": "10.1177/1352458510378020",
+    "pmid": "20829244",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20829244/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "135 people with multiple sclerosis and an overactive bladder got a cannabis mouth spray with THC and CBD (nabiximols), or placebo, on top of their usual treatment. The main question was how often they lost urine by accident, and there the spray was hardly better than placebo. They did go to the toilet less often, by 0.85 times a day and 0.28 times a night. They also rated their bladder as better than people on placebo did.",
+    "plain": "A cannabis mouth spray did not clearly reduce accidents with urine in multiple sclerosis. People did go to the toilet slightly less often.",
+    "limitations": "The trial missed its main goal. The gains are in side questions, 4 of 7 of them, and they are small. Quality of life did not clearly improve. The trial lasted 10 weeks. Only the abstract was read, and it does not list the side effects.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "grutman-2025-teenagers-urinary",
+    "title": "Cannabis Use is Associated With Lower Urinary Tract Symptoms in Pediatric Patients-A Large Claims Database Study",
+    "authors": "Grutman AJ, Gumma ME, Page N, Gabrielson AT, Clifton M, DiCarlo H",
+    "year": 2025,
+    "journal": "Urology",
+    "doi": "10.1016/j.urology.2025.07.014",
+    "pmid": "40675390",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40675390/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US health records, 11,840 boys and 11,810 girls under 18 with cannabis use disorder were compared with as many similar young people without it. Within 5 years, 3.7% of the girls with the disorder had a first urinary infection, against 2.1% of the others. Among boys it was 0.5% against 0.3%. Pain in the pelvis and pain when passing urine were also more common. All urinary problems taken together were not clearly more common.",
+    "plain": "Young people with cannabis use disorder more often had a first urinary infection within 5 years: 3.7% against 2.1% in girls, 0.5% against 0.3% in boys.",
+    "limitations": "Diagnoses in records, not tests. The records do not say how much anyone used or when they began. Alcohol was not taken into account, and other differences between the groups may remain. The abstract does not mention that all urinary problems together did not differ. For an overactive bladder in girls it gives an impossible range (1.6 times, range 1.9 to 2.7). The table in the paper says 1.2 to 2.1.",
+    "interests": "One author is supported by the US National Institutes of Health.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "alhamad-2019-kidney-transplant",
+    "title": "Cannabis Dependence or Abuse in Kidney Transplantation: Implications for Posttransplant Outcomes",
+    "authors": "Alhamad T, Koraishy FM, Lam NN, Katari S, Naik AS, Schnitzler MA, Xiao H, Axelrod DA, Dharnidharka VR, Randall H, Ouseph R, Segev DL, et al",
+    "year": 2019,
+    "journal": "Transplantation",
+    "doi": "10.1097/TP.0000000000002599",
+    "pmid": "30747847",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30747847/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In records of 52,689 people in the US who got a new kidney, 254 had a diagnosis of problem cannabis use in the year before and 163 in the year after. Problem use before the operation did not go with more deaths or lost kidneys in the first year. Problem use after it did: in the next 2 years, 21.6% of these people lost the new kidney against 6.3% of the others, 2.29 times the risk (range 1.59 to 3.32). They also died more often (1.79 times, range 1.06 to 3.04).",
+    "plain": "People with problem cannabis use in the year after a kidney transplant lost the new kidney more often: 21.6% against 6.3%. Problem use before it made no clear difference.",
+    "limitations": "The result rests on 163 people with a doctor's diagnosis, not on everyone who uses cannabis. Some of them also used other drugs or missed treatment. With that taken into account, deaths no longer clearly differed (1.29 times, range 0.76 to 2.20), which the abstract leaves out. Lost kidneys still did (1.81 times, range 1.25 to 2.63). The records do not say how much or what people used. All had public health insurance. A correction to the paper was published later.",
+    "interests": "Supported by the US National Institutes of Health.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "losing the new kidney",
+        "unit": "times",
+        "value": 2.29,
+        "low": 1.59,
+        "high": 3.32
+      }
+    ]
+  },
+  {
+    "id": "so-2025-cbd-tacrolimus",
+    "title": "A Phase I Trial of the Pharmacokinetic Interaction Between Cannabidiol and Tacrolimus",
+    "authors": "So GC, Lu JBL, Koyama S, Cheng YH, Gisch DL, McClara K, Dexter PR, Sharfuddin AA, Etkins J, Tillman EM, Beamon TR, Cowsert Z, et al",
+    "year": 2025,
+    "journal": "Clinical Pharmacology and Therapeutics",
+    "doi": "10.1002/cpt.3504",
+    "pmid": "39601108",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39601108/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 12 healthy people took one 5 mg dose of tacrolimus, a medicine against rejection of a transplant, once without CBD and once after 14 days of high-dose CBD (413 mg twice a day on average). With CBD, the highest level of tacrolimus in the blood was 4.2 times as high (range 2.93 to 5.95). The total amount was 3.1 times as high (range 2.62 to 3.60). Diarrhoea and sleepiness were the most common side effects.",
+    "plain": "CBD in a high dose raised the blood level of tacrolimus, a transplant medicine, to a peak 4.2 times as high. 12 healthy people took part.",
+    "limitations": "Healthy people and one dose, not people with a transplant who use the medicine every day. The dose of CBD was very high, so the effect of small amounts is unknown. Everyone knew what they got. 15 people began. One stopped because of a rash, and 2 were left out because their blood samples were poor. With those 2 included the peak was 3.27 times as high. This is an early look at a trial that is still running.",
+    "interests": "Paid for by the US National Institutes of Health. The authors report no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "safety",
+    "design": "open",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "safety",
+        "about": "the level of a transplant medicine in the blood",
+        "participants": 12
+      },
+      {
+        "topic": "other-medicines",
+        "result": "safety",
+        "about": "tacrolimus with high-dose CBD",
+        "participants": 12
+      }
+    ],
+    "ranges": [
+      {
+        "of": "highest level of tacrolimus in the blood",
+        "unit": "times",
+        "value": 4.2,
+        "low": 2.93,
+        "high": 5.95
+      },
+      {
+        "of": "total tacrolimus in the blood",
+        "unit": "times",
+        "value": 3.1,
+        "low": 2.62,
+        "high": 3.6
+      }
+    ]
+  },
+  {
+    "id": "sonderskov-2025-thc-levels-kidney-disease",
+    "title": "Pharmacokinetics and Side Effects of Δ9-Tetrahydrocannabinol and Cannabidiol in Patients with Different Stages of CKD",
+    "authors": "Sønderskov MB, Khatir DS, Kjærgaard KD, Hasselstrøm JB, Sørensen LK, Sædder EA, Andersen CU",
+    "year": 2025,
+    "journal": "Kidney International Reports",
+    "doi": "10.1016/j.ekir.2024.12.030",
+    "pmid": "40225360",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40225360/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 29 people with severe kidney disease and 20 people with healthy kidneys got one dose of a cannabis mouth spray with 5.4 mg of THC and 5 mg of CBD. Those with kidney disease had more THC in the blood over the day: 4.16 and 4.31 units in the two stages of the disease, against 2.76. After 1.5 hours they also felt dizzier, 0.7 and 1.5 points against 0.1. Otherwise side effects were mostly mild.",
+    "plain": "After one dose of a cannabis spray, 29 people with severe kidney disease had more THC in the blood and felt dizzier than 20 people with healthy kidneys.",
+    "limitations": "One low dose only, and 49 people finished. The groups were not made by lot and everyone knew what they got. The people with healthy kidneys were much younger, 27 years in the middle against 64 and 68. With age, weight and sex taken into account, the link between kidney function and THC was no longer clear, though it was for CBD. The abstract does not say so. Levels differed a lot from person to person. People on dialysis are not in this report.",
+    "interests": "Paid for by Danish public funds, foundations and the Danish Kidney Association. The authors report no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "safety",
+    "design": "open"
+  },
+  {
+    "id": "kliuk-ben-bassat-2023-dialysis-pain",
+    "title": "Medical cannabis for pain management in patients undergoing chronic hemodialysis: randomized, double-blind, cross-over, feasibility study",
+    "authors": "Kliuk-Ben Bassat O, Schechter M, Ashtamker N, Yanuv I, Rozenberg A, Hirshberg B, Grupper A, Vaisman N, Brill S, Mosenzon O",
+    "year": 2023,
+    "journal": "Clinical Kidney Journal",
+    "doi": "10.1093/ckj/sfac275",
+    "pmid": "37007688",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37007688/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 15 people on dialysis with lasting pain were assigned by lot to cannabis oil with THC and CBD, of one of two kinds, or to placebo. After 8 weeks they changed over. Side effects were about as common with both: 8 of 9 people on the whole extract, 6 of 6 on the purified oil and 8 of 10 on placebo. Sleepiness and dizziness were more common with cannabis. One person had too much by accident and saw things that were not there.",
+    "plain": "In 15 people on dialysis, side effects were about as common with cannabis oil as with placebo, except sleepiness and dizziness. It was too small to judge pain relief.",
+    "limitations": "Made to look at side effects, not at pain. Differences in pain were not clear. Two people on the whole extract, one on the purified oil and one on placebo stopped while the dose was being raised. The one on the purified oil had very low blood pressure, which the doctors put down to the oil. One of the two on the whole extract had blood poisoning and died. The doctors did not link that death to the oil. The abstract does not mention that the low blood pressure was linked to it. Nearly all were men.",
+    "interests": "Paid for by BOL Pharma, which makes the oils. One author works there and three used to.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "safety",
+      "pain"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "kidneys",
+        "result": "safety",
+        "about": "side effects of cannabis oil on dialysis",
+        "participants": 15
+      },
+      {
+        "topic": "pain",
+        "result": "null",
+        "about": "lasting pain on dialysis, too few people to tell",
+        "participants": 15
+      }
+    ]
+  },
+  {
+    "id": "griffith-2024-covid-outcomes",
+    "title": "Cannabis, Tobacco Use, and COVID-19 Outcomes",
+    "authors": "Griffith NB, Baker TB, Heiden BT, Smock N, Pham G, Chen J, Yu J, Reddy J, Lai AM, Hogue E, Bierut LJ, Chen LS",
+    "year": 2024,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2024.17977",
+    "pmid": "38904961",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38904961/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Of 72,501 people with COVID-19 at one US medical centre, 7,060 had cannabis use in their records. They had to go to hospital more often (1.80 times the odds, range 1.68 to 1.93) and into intensive care more often (1.27 times, range 1.14 to 1.41). They did not die more often (0.97 times, range 0.82 to 1.14). Tobacco, vaccination and other illnesses were taken into account.",
+    "plain": "People with COVID-19 who used cannabis were in hospital more often (1.80 times the odds) and in intensive care more often, but did not die more often.",
+    "limitations": "The records only say yes or no to cannabis, not how much or how it was used. Heavy users may have been asked and noted more often, and that alone could raise the numbers. 13% of patients were left out because nobody had noted whether they smoke. One medical centre. The number of former smokers differs slightly between the abstract (17,654) and the text (17,645).",
+    "interests": "Paid for mainly by the US National Cancer Institute and the US National Institutes of Health. Some of the authors report ties to companies, one of them shares in a tobacco company.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a hospital stay",
+        "unit": "times",
+        "value": 1.8,
+        "low": 1.68,
+        "high": 1.93
+      },
+      {
+        "of": "death",
+        "unit": "times",
+        "value": 0.97,
+        "low": 0.82,
+        "high": 1.14
+      }
+    ]
+  },
+  {
+    "id": "igwe-2024-covid-hospital-deaths",
+    "title": "Cannabis use associated with lower mortality among hospitalized Covid-19 patients using the national inpatient sample: an epidemiological study",
+    "authors": "Igwe JK, Alaribe U",
+    "year": 2024,
+    "journal": "Journal of Cannabis Research",
+    "doi": "10.1186/s42238-024-00228-w",
+    "pmid": "38582889",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38582889/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In a US sample for 2020 there were 1,698,560 hospital stays with COVID-19, and 13,750 of them had a note of cannabis use. In a matched comparison 2.77% of patients with active use died, against 3.95% of the others. The authors report odds of death that are 83.97% lower (0.16 times, range 0.10 to 0.25).",
+    "plain": "In US hospitals in 2020, fewer COVID-19 patients with a note of cannabis use died: 2.77% against 3.95%. That does not show that cannabis protects.",
+    "limitations": "The two results do not fit together: 2.77% against 3.95% is a much smaller gap than 83.97% lower odds. Without matching the odds were 0.45 times (range 0.33 to 0.61). Patients with cannabis use were 41.46 years old on average, the others 63.02, and young people seldom die of COVID-19. It counts hospital stays, not people, and only from notes. Nobody tested for cannabis or knows how much was used. All stays were from 2020, early in the pandemic. A study at one US medical centre found no fewer deaths.",
+    "interests": "The authors report no funding and no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "crippa-2022-cbd-covid-trial",
+    "title": "Cannabidiol for COVID-19 Patients with Mild to Moderate Symptoms (CANDIDATE Study): A Randomized, Double-Blind, Placebo-Controlled Clinical Trial",
+    "authors": "Crippa JAS, Pacheco JC, Zuardi AW, Guimarães FS, Campos AC, Osório FL, Loureiro SR, Dos Santos RG, Souza JDS, Ushirohira JM, Ferreira RR, Mancini Costa KC, et al",
+    "year": 2022,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2021.0093",
+    "pmid": "34619044",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34619044/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In Brazil, 91 people with mild or moderate COVID-19 got 300 mg of CBD a day for 14 days, or placebo (42 people). Half were free of symptoms after 12 days with CBD and after 9 days with placebo, which could be chance. By day 28, 83.3% were free of symptoms with CBD and 90.2% with placebo. Side effects such as sleepiness, tiredness and diarrhoea were mostly mild and no more common than with placebo.",
+    "plain": "CBD did not help against mild or moderate COVID-19. By day 28, 83.3% were free of symptoms with CBD and 90.2% with placebo.",
+    "limitations": "Too small to rule out a small effect in either direction. It ran in 2020, early in the pandemic. It says nothing about severe COVID-19. The abstract says that 105 people were assigned by lot, but the two groups it gives add up to the 91 who were counted. Only the abstract was read.",
+    "interests": "Several authors hold patents on CBD products, and their university has agreements with companies that develop them. Some have been paid by a maker of CBD.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "quint-2020-hiv-pneumonia",
+    "title": "Marijuana use and pneumonia risk in a cohort of HIV-infected and HIV-uninfected men",
+    "authors": "Quint JJ, Tashkin DP, McKay HS, Plankey MW, Stosor V, Friedman MR, Detels R",
+    "year": 2020,
+    "journal": "Annals of Epidemiology",
+    "doi": "10.1016/j.annepidem.2020.07.018",
+    "pmid": "32763342",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32763342/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In the US, 2,784 men with HIV and 2,665 without it were followed between 1984 and 2013. All 5,449 were men who have sex with men. Men who smoked cannabis at least once a week did not clearly have pneumonia more often. The risk was 0.83 times that of other men without HIV (range 0.56 to 1.23) and 0.99 times with HIV (range 0.79 to 1.25).",
+    "plain": "Men who smoked cannabis every week did not clearly have pneumonia more often, whether they had HIV or not.",
+    "limitations": "The study could only find rises in risk above about 1.40 times, so a smaller harm may be hidden. Another look at the same men found more lung infections among users with HIV (1.42 times, range 1.09 to 1.86). Men reported their own use. The abstract gives 0.99 as the result for weekly use, without saying that it is for the men with HIV.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "pneumonia in men with HIV",
+        "unit": "times",
+        "value": 0.99,
+        "low": 0.79,
+        "high": 1.25
+      }
+    ]
+  },
+  {
+    "id": "french-2019-tuberculosis-review",
+    "title": "Cannabis use and the risk of tuberculosis: a systematic review",
+    "authors": "French CE, Coope CM, McGuinness LA, Beck CR, Newitt S, Ahyow L, Hickman M, Oliver I",
+    "year": 2019,
+    "journal": "BMC Public Health",
+    "doi": "10.1186/s12889-019-7127-0",
+    "pmid": "31351454",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31351454/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review looked for a link between cannabis and tuberculosis and found 11 studies, 6 of them with a comparison group. All 4 studies on infection without illness found some link with cannabis, but only 2 had taken other causes into account. The 2 studies on active tuberculosis found none once they had. In one outbreak, people who shared a water pipe with a sick person may have been infected more often (2.22 times the odds, range 0.96 to 5.17).",
+    "plain": "The evidence that cannabis use goes with tuberculosis is weak. 6 studies had a comparison group, and all had serious weaknesses.",
+    "limitations": "All 6 studies with a comparison were at serious risk of error. Most began with an outbreak among people who used cannabis together. Sharing a pipe and sitting for long in a closed room or car cannot be told apart. The search ended in January 2018.",
+    "interests": "Paid for by the UK National Institute for Health Research. The authors report no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "abrams-2003-hiv-viral-load",
+    "title": "Short-term effects of cannabinoids in patients with HIV-1 infection: a randomized, placebo-controlled clinical trial",
+    "authors": "Abrams DI, Hilton JF, Leiser RJ, Shade SB, Elbeik TA, Aweeka FT, Benowitz NL, Bredt BM, Kosel B, Aberg JA, Deeks SG, Mitchell TF, et al",
+    "year": 2003,
+    "journal": "Annals of Internal Medicine",
+    "doi": "10.7326/0003-4819-139-4-200308190-00008",
+    "pmid": "12965981",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12965981/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 67 people with HIV smoked cannabis, swallowed THC capsules (dronabinol) or swallowed placebo capsules three times a day for 21 days in hospital. The amount of virus in the blood did not rise. Against placebo it was 15% lower with smoked cannabis (range 50% lower to 34% higher) and 8% lower with THC capsules (range 37% lower to 37% higher), which could be chance. The immune cells that HIV attacks did not fall.",
+    "plain": "Smoked cannabis or THC capsules for 21 days did not raise the amount of HIV in the blood, and the immune cells did not fall.",
+    "limitations": "Three weeks only, and too small to rule out a modest change. Those who smoked knew what they got, because the placebo was a capsule. 62 people could be counted, 20 of them on placebo. 58% had hardly any virus in the blood at the start. Only the abstract was read, and it does not list side effects.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "bahji-2022-hiv-veterans-viral-load",
+    "title": "Self-Reported Cannabis Use and HIV Viral Control among Patients with HIV Engaged in Care: Results from a National Cohort Study",
+    "authors": "Bahji A, Li Y, Vickers-Smith R, Crystal S, Kerns RD, Gordon KS, Macmadu A, Skanderson M, So-Armah K, Sung ML, Bhondoekhan F, Marshall BDL, et al",
+    "year": 2022,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "doi": "10.3390/ijerph19095649",
+    "pmid": "35565045",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35565045/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 2,515 US veterans with HIV who were on treatment were followed from 2002 to 2018, and 27.2% had used cannabis in the past year. At first sight they had measurable virus in the blood more often (1.21 times the odds, range 1.07 to 1.37). Once age, alcohol, other drugs, poverty and use of their medicines were taken into account, the difference was gone.",
+    "plain": "Veterans with HIV who used cannabis did not clearly have more virus in the blood, once other differences were taken into account.",
+    "limitations": "97% were men. Use was self-reported, and amounts were not known. In one extra analysis, people who had used it in the past year still had measurable virus slightly more often than people who never had (1.18 times, range 1.01 to 1.36). The abstract's conclusion speaks of poorer use of medicines, but what was compared is the amount of virus.",
+    "interests": "Paid for by the US National Institutes of Health. The authors report no conflict of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "couton-2026-hiv-cbd",
+    "title": "Safety and Tolerability of Low-Dose Full-Spectrum Cannabidiol in Long-Term Virally Suppressed Adults with HIV: A Randomized Double-Blind Placebo-Controlled Trial",
+    "authors": "Couton C, Wanneveich M, De Dieuleveult B, Robin C, Ayena K, Harry A, Klein H, Avettand-Fenoel V, Hocqueloux L, Mollet L, Prazuck T",
+    "year": 2026,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1177/25785125261439014",
+    "pmid": "41934259",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41934259/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 80 people with HIV whose virus was well controlled got CBD oil, 1 mg per kg of body weight twice a day, or placebo for 12 weeks. 35 people on CBD and 37 on placebo finished. The amount of virus, the hidden virus in the cells and the balance of immune cells did not change. Values for the liver and kidneys showed no difference that matters. In men the heart beat more slowly with CBD, by 8.0 beats a minute, a finding that needs to be checked.",
+    "plain": "In people with well-controlled HIV, CBD for 12 weeks did not change the amount of virus or the balance of immune cells. 80 people took part.",
+    "limitations": "A low dose, and too few people and weeks to find rare harms. All had been on good treatment for long, 14 years in the middle, so it says nothing about people without treatment. The main question of the trial was another one, and its result was to be published elsewhere. Only the abstract was read. It does not say how many people had side effects. One liver value, bilirubin, was slightly lower with CBD, which also needs to be checked.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "gisch-2026-cbd-defence-cells",
+    "title": "Cannabidiol exerts antiinflammatory effects but maintains T effector memory cell differentiation in humans",
+    "authors": "Gisch DL, Koyama S, Etkins J, So GC, Fehrenbach DJ, Lu JBL, Cheng YH, Ferreira RM, Rajadhyaksha E, McClara K, Asghari M, Sharfuddin AA, et al",
+    "year": 2026,
+    "journal": "JCI Insight",
+    "doi": "10.1172/jci.insight.198590",
+    "pmid": "41252210",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41252210/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "23 healthy people took CBD, up to 5 mg per kg of body weight twice a day, for 11 days. In the test tube, their defence cells from the blood multiplied less afterwards than before: T cells by 37% and one group of B cells by 17%. With tacrolimus, a transplant medicine, the two effects added up. Some signals of inflammation fell and another rose.",
+    "plain": "After 11 days of high-dose CBD, some defence cells from 23 healthy people multiplied less in the test tube. Nobody looked at whether they fell ill more often.",
+    "limitations": "Blood cells in a test tube, not infections in people. There was no comparison group. Some tests used the blood of only 3 people. The dose was high. The abstract gives 37% for the T cells and one place in the text gives 36%. The people were healthy, so it is not known whether the same happens in people with a transplant.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "inflammation"
+    ],
+    "outcome": "mixed",
+    "design": "open"
+  },
+  {
+    "id": "kiertscher-2018-hepatitis-b-vaccine",
+    "title": "A Prospective Study of Humoral and Cellular Immune Responses to Hepatitis B Vaccination in Habitual Marijuana Smokers",
+    "authors": "Kiertscher SM, Gangalum PR, Ibrahim G, Tashkin DP, Roth MD",
+    "year": 2018,
+    "journal": "Journal of Neuroimmune Pharmacology",
+    "doi": "10.1007/s11481-018-9776-7",
+    "pmid": "29340893",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29340893/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "NULL RESULT. 9 people who smoked cannabis regularly and 9 who did not were vaccinated against hepatitis B. Around each vaccination the cannabis group smoked four cannabis cigarettes in a clinic. 6 of the 9 smokers and 8 of the 9 others built up protection, a difference that could be chance. The amount of antibodies was about the same, 361 and 403 units.",
+    "plain": "A hepatitis B vaccine did not work clearly worse in cannabis smokers: 6 of 9 were protected, against 8 of 9 others. The study was very small.",
+    "limitations": "Only 18 people, so a small loss of protection could be missed, as the authors say. The groups were not made by lot. It is about one vaccine. Nothing in it is about vaccines against flu or COVID. 21 people were enrolled and 18 finished.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "hughes-kramer-2025-cryptococcus-cannabis",
+    "title": "Medical Cannabis as the Source of Cryptococcus neoformans Infection",
+    "authors": "Hughes Kramer K, Marino CC, Driscoll E, Cheng S, Phillips K, Volpe PJ, Clancy CJ, Nguyen MH",
+    "year": 2025,
+    "journal": "Clinical Infectious Diseases",
+    "doi": "10.1093/cid/ciaf431",
+    "pmid": "40757614",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40757614/",
+    "evidenceLevel": "case-report",
+    "terpenes": [],
+    "finding": "SAFETY. 1 person being treated for a blood cancer (multiple myeloma) had an infection of the brain fluid and the voice box with a fungus called Cryptococcus. The same fungus was in the person's medical cannabis, and the genes of the two could not be told apart. The authors call it the first study to link an infection for certain to a germ in a patient's medical cannabis.",
+    "plain": "A person treated for blood cancer got a serious fungal infection. The same fungus was found in their medical cannabis.",
+    "limitations": "A single case, so it does not show how often this happens. The cancer and its treatment weaken the immune system. The abstract is two sentences long. It does not say how the cannabis was used, where it came from or how the person did afterwards. Only the abstract was read.",
+    "interests": "The authors report no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "moore-2024-organ-donor-infections",
+    "title": "Impact of deceased organ donor marijuana use on donor culture positivity and solid organ transplant recipient outcomes",
+    "authors": "Moore K, Lautenbach E, Blumberg EA, Han J, Lee DH, Clauss H, Hasz R, Bilker WB, Molnar E, Alimenti D, West S, Tolomeo P, et al",
+    "year": 2024,
+    "journal": "American Journal of Transplantation",
+    "doi": "10.1016/j.ajt.2024.02.022",
+    "pmid": "38403188",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38403188/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 658 people in the US got an organ from one of 394 donors who had died. 89 of the donors had used cannabis in the year before. In people with an organ from such a donor, infections with bacteria or fungi within 3 months were about as common as in the others (1.02 times the risk, range 0.76 to 1.38).",
+    "plain": "People who got an organ from a donor who had used cannabis did not have more infections in the first 3 months.",
+    "limitations": "It is about cannabis use by the donor, not by the person who got the organ. Whether the organ failed or the person died within 12 months stayed unclear (1.65 times the risk, range 0.90 to 3.02). Looking back at records, with other differences possible. The use came from the donor's history, and 158 people got such an organ.",
+    "interests": "Paid for by a transplant foundation, the US National Institutes of Health and the US Centers for Disease Control and Prevention. Some authors report ties to drug makers.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "an infection after the transplant",
+        "unit": "times",
+        "value": 1.02,
+        "low": 0.76,
+        "high": 1.38
+      }
+    ]
+  },
+  {
+    "id": "baldwin-1997-lung-defence-cells",
+    "title": "Marijuana and cocaine impair alveolar macrophage function and cytokine production",
+    "authors": "Baldwin GC, Tashkin DP, Buckley DM, Park AN, Dubinett SM, Roth MD",
+    "year": 1997,
+    "journal": "American Journal of Respiratory and Critical Care Medicine",
+    "doi": "10.1164/ajrccm.156.5.9704146",
+    "pmid": "9372683",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9372683/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Researchers took defence cells from the lungs of people who smoke cannabis, tobacco or crack cocaine, and of people who do not smoke. The cells of cannabis smokers took up fewer bacteria (Staphylococcus aureus) and were much worse at killing them. They also made less of three substances that call other defence cells. The cells of tobacco smokers did not show this lack of signals.",
+    "plain": "In the laboratory, defence cells from the lungs of cannabis smokers took up fewer bacteria and were worse at killing them.",
+    "limitations": "Cells in a dish, so it does not show that these people had more infections. The abstract does not say how many people took part or how large the differences were. Other habits of the smokers may play a part. Only the abstract was read.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "sawyer-2026-brain-volume-review",
+    "title": "Associations of cannabis use, tobacco use and co-use with brain volume: A systematic review and meta-analysis",
+    "authors": "Sawyer K, Freeman TP, Skumlien M, Walton E, Lancaster T, Treur JL, Lorenzetti V, Blackwell AKM, Burke C, Carr RJ, Constantinides C, Cox M, et al.",
+    "year": 2026,
+    "journal": "Addiction",
+    "doi": "10.1111/add.70361",
+    "pmid": "41852160",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41852160/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review gathered 103 studies of brain volume, 57 of them on cannabis, 45 on tobacco and 1 on both together. The cannabis part pooled 44 studies with 18,247 people. Those who used cannabis had a slightly smaller amygdala, a region that handles emotion, than those who did not (by 0.13 of the usual spread between people, range 0.03 to 0.23, 17 studies). It is the only one of 33 regions for which the abstract reports a gap with cannabis. With tobacco, more regions were smaller, and so was the grey matter as a whole.",
+    "plain": "Pooled studies found one brain region slightly smaller in people who use cannabis. With tobacco, more of the brain was smaller. Scans at one point in time cannot show the cause.",
+    "limitations": "We could read only the abstract. The cannabis studies that were pooled looked at people once, so they cannot show what came first. The abstract pools studies over time for tobacco, but none for cannabis. Many people use both, and only one study looked at that. The gap is small and says nothing about how anyone thinks or feels.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "people",
+    "interests": "Paid for by public bodies and charities, among them Wellcome, the European Research Council, UK Research and Innovation and Cancer Research UK.",
+    "outcomes": [
+      {
+        "topic": "brain",
+        "result": "mixed",
+        "about": "brain volume and cannabis",
+        "participants": 18247,
+        "studies": 44
+      }
+    ]
+  },
+  {
+    "id": "ishrat-2024-uk-biobank-brain",
+    "title": "Association between cannabis use and brain structure and function: an observational and Mendelian randomisation study",
+    "authors": "Ishrat S, Levey DF, Gelernter J, Ebmeier K, Topiwala A",
+    "year": 2024,
+    "journal": "BMJ Mental Health",
+    "doi": "10.1136/bmjment-2024-301065",
+    "pmid": "39477366",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39477366/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "15,896 people in the UK had brain scans, 61.0 years old on average if they had ever used cannabis (3,641 people) and 64.5 if they had not (12,255). Of 3,921 measures, 40 differed between them, most clearly in the white matter that joins the two halves of the brain. How long ago people had last used cannabis, or how often in their lives, made no clear difference. An analysis of genes gave no support for cannabis as the cause.",
+    "plain": "In older people, some brain measures differed between those who had ever used cannabis and those who had not. An analysis of genes did not point to cannabis as the cause.",
+    "limitations": "These were healthy volunteers with few heavy users. Having used cannabis 11 times in a lifetime already counted as often, and only 2 people had cannabis use disorder. Everyone was scanned once, and use was told from memory. How strong the cannabis was is not known. The analysis of genes can miss small effects.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "genetics"
+    ],
+    "outcome": "mixed",
+    "interests": "Supported by the Society for the Study of Addiction, the Wellcome Trust and the US Department of Veterans Affairs. The authors declare no competing interests."
+  },
+  {
+    "id": "gowin-2025-memory-task-scan",
+    "title": "Brain Function Outcomes of Recent and Lifetime Cannabis Use",
+    "authors": "Gowin JL, Ellingson JM, Karoly HC, Manza P, Ross JM, Sloan ME, Tanabe JL, Volkow ND",
+    "year": 2025,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2024.57069",
+    "pmid": "39874032",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39874032/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "1,003 US adults aged 22 to 36 did 7 tasks in a brain scanner. Of them, 88 had used cannabis more than 1,000 times. During a task that tests working memory, these heavy users had less brain activity than people who had hardly ever used it, by 0.28 of the usual spread (range 0.06 to 0.50), a small to medium gap. In the other tasks there was no clear link. People with THC in the urine on the day did worse on tests of memory.",
+    "plain": "Heavy users had less brain activity than others during one of 7 tasks in a scanner. It was a memory task. The study cannot show that cannabis was the cause.",
+    "limitations": "People were scanned once, so it cannot show cause. Without those who had THC in the urine only 38 heavy users were left, and the link became borderline, although the summary says that it remained. There was no straight-line link with the number of uses, only a curved one, which the summary leaves out. Less activity in a scan is not the same as a worse memory.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "memory"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health and the McDonnell Center for Systems Neuroscience."
+  },
+  {
+    "id": "albaugh-2021-teen-brain-thinning",
+    "title": "Association of Cannabis Use During Adolescence With Neurodevelopment",
+    "authors": "Albaugh MD, Ottino-Gonzalez J, Sidwell A, Lepage C, Juliano A, Owens MM, Chaarani B, Spechler P, Fontaine N, Rioux P, Lewis L, Jeon S, et al.",
+    "year": 2021,
+    "journal": "JAMA Psychiatry",
+    "doi": "10.1001/jamapsychiatry.2021.1258",
+    "pmid": "34132750",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34132750/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 799 teenagers at 8 European sites had a brain scan at about 14 years of age and again at about 19. None had used cannabis before the first scan. By the second, 208 had used it 1 to 9 times and 161 from 10 to more than 40 times. The more they had used it, the faster the outer layer of the brain had thinned at the front. How thick it was at 14 did not predict who would use cannabis later.",
+    "plain": "Between about 14 and 19, the outer layer of the brain thinned faster at the front in teenagers who had used more cannabis. The gap was not there at the start.",
+    "limitations": "This layer gets thinner in all teenagers, and the study cannot rule out that other differences between them explain the gap. Faster thinning went with acting without attention at 19, but not with the other tests of thinking or mental health. Teenagers told the researchers themselves how often they had used cannabis, and the abstract and text do not say how strong it was. Allowing for tobacco gave largely the same result.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "interests": "Paid for by public bodies, among them the European Union, the UK Medical Research Council and the US National Institutes of Health. Some authors report fees or grants from makers of medicines for other work."
+  },
+  {
+    "id": "pagliaccio-2015-siblings-brain",
+    "title": "Shared Predisposition in the Association Between Cannabis Use and Subcortical Brain Structure",
+    "authors": "Pagliaccio D, Barch DM, Bogdan R, Wood PK, Lynskey MT, Heath AC, Agrawal A",
+    "year": 2015,
+    "journal": "JAMA Psychiatry",
+    "doi": "10.1001/jamapsychiatry.2015.1054",
+    "pmid": "26308883",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26308883/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "483 US adults aged 22 to 35 had brain scans, among them many twins, brothers and sisters. In the 262 who had ever used cannabis the left amygdala was about 2.3% smaller and a part called the right ventral striatum about 3.5% smaller. Both were within the normal range. In 89 pairs of the same sex where only one had used it, the two did not differ. Both of them had a smaller amygdala than pairs in which neither had used it. The authors see shared genes or upbringing behind this, not cannabis.",
+    "plain": "When only one of two siblings had used cannabis, their brain volumes did not differ. That points to shared genes or upbringing more than to cannabis.",
+    "limitations": "It compares people who had ever used cannabis with people who never had, so it cannot speak for heavy use. Only 9 of the pairs were identical twins. Pairs of a brother and a sister gave a different result, which rested on 14 pairs. For the ventral striatum the reason stayed unclear. Everyone was scanned once.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "genetics"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health and the McDonnell Center for Systems Neuroscience."
+  },
+  {
+    "id": "burdinski-2024-medical-card-scans",
+    "title": "Year-Long Cannabis Use for Medical Symptoms and Brain Activation During Cognitive Processes",
+    "authors": "Burdinski DCL, Kodibagkar A, Potter K, Schuster RM, Evins AE, Ghosh SS, Gilman JM",
+    "year": 2024,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2024.34354",
+    "pmid": "39292455",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39292455/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 70 adults near Boston who had newly got a medical cannabis card for pain, poor sleep, anxiety or depression had brain scans: 57 at the start, 54 after a year and 41 at both times. After a year, brain activity during tasks of memory, reward and self-control had not clearly changed. It was not linked to a change in how often they used cannabis either.",
+    "plain": "After a year with a medical cannabis card, brain activity during thinking tasks had not clearly changed. Few people were scanned at both times.",
+    "limitations": "Depending on the task, only 22 to 26 people had usable scans from both times, so smaller changes could be missed. Nobody used cannabis daily at the start, and people with cannabis use disorder were left out. Use was mostly light to moderate, and people chose their own products. The 32 people without a card were scanned only once. Most of the group were white, and most were women.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "memory"
+    ],
+    "outcome": "null",
+    "interests": "Paid for by the US National Institutes of Health and a private fund. One author has advised Charles River Analytics and Karuna Pharmaceuticals and had support from Pfizer for other work.",
+    "outcomes": [
+      {
+        "topic": "brain",
+        "result": "null",
+        "about": "brain activity after a year",
+        "participants": 41
+      }
+    ]
+  },
+  {
+    "id": "xu-2023-brain-chemistry-review",
+    "title": "Molecular brain differences and cannabis involvement: A systematic review of positron emission tomography studies",
+    "authors": "Xu H, Owens MM, Farncombe T, Noseworthy M, MacKillop J",
+    "year": 2023,
+    "journal": "Journal of Psychiatric Research",
+    "doi": "10.1016/j.jpsychires.2023.03.045",
+    "pmid": "37088043",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37088043/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review found 20 studies that used a radioactive tracer to look at brain chemistry in people who use cannabis. Most of those on dopamine, a messenger linked to reward, found that the brain's capacity to make it was unusual. Others found fewer available CB1 receptors, the docking sites of THC, and less use of sugar in the brain.",
+    "plain": "In 20 studies, people who use cannabis differed in brain chemistry, such as dopamine and the docking sites of THC. It is not clear whether cannabis caused this.",
+    "limitations": "We could read only the abstract. The studies were too different to be pooled, so it gives no sizes, and it does not say how many people took part. It does not say in which direction dopamine differed. The authors call it largely unclear whether the differences come from cannabis or were there before.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "people",
+    "interests": "One author works for BEAM Diagnostics and advises Clairvoyant Therapeutics."
+  },
+  {
+    "id": "ertl-2024-thc-cbd-brain-networks",
+    "title": "Acute effects of different types of cannabis on young adult and adolescent resting-state brain networks",
+    "authors": "Ertl N, Freeman TP, Mokrysz C, Ofori S, Borissova A, Petrilli K, Curran HV, Lawn W, Wall MB",
+    "year": 2024,
+    "journal": "Neuropsychopharmacology",
+    "doi": "10.1038/s41386-024-01891-6",
+    "pmid": "38806583",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38806583/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "46 people who used cannabis 0.5 to 3 days a week, 22 of them aged 16 to 17 and 24 aged 26 to 29, inhaled vapour with THC, with THC and CBD, or placebo on different days and then had a brain scan. After cannabis, areas that normally work in step at rest did so less in 5 of 7 brain networks. CBD did not soften this, and in two networks it added to it. Teenagers and adults reacted alike.",
+    "plain": "Inhaled THC made brain areas work less in step for a while. CBD did not prevent this. Teenagers and young adults reacted alike.",
+    "limitations": "The scan took place about 50 minutes after inhaling, so it says nothing about lasting change. What this means in daily life was not measured. The summary counts the default mode network among the weakened ones, but a second analysis in the paper found no effect there. People could tell cannabis from placebo. 48 took part, and 2 teenagers were left out because they moved their heads.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the UK Medical Research Council. Two authors work for Invicro, a company that does research for drug makers. One has advised Janssen."
+  },
+  {
+    "id": "maas-2006-dexanabinol-head-injury",
+    "title": "Efficacy and safety of dexanabinol in severe traumatic brain injury: results of a phase III randomised, placebo-controlled, clinical trial",
+    "authors": "Maas AI, Murray G, Henney H, Kassem N, Legrand V, Mangelus M, Muizelaar JP, Stocchetti N, Knoller N",
+    "year": 2006,
+    "journal": "The Lancet Neurology",
+    "doi": "10.1016/S1474-4422(05)70253-2",
+    "pmid": "16361021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16361021/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 861 people with a severe head injury were given dexanabinol, a synthetic cannabinoid that does not make people high, or placebo, once and within 6 hours. After 6 months 50% of the dexanabinol group and 51% of the placebo group had a poor outcome (odds of a good one 1.04, range 0.79 to 1.36). Pressure in the skull and quality of life were no better either. The trial saw no harm to the liver, kidneys or heart.",
+    "plain": "A synthetic cannabinoid given soon after a severe head injury did not help. About half the people did badly with it, and about half with placebo.",
+    "limitations": "We could read only the abstract. Dexanabinol is not THC or CBD, so the trial says nothing direct about cannabis. It covered severe injuries only, not concussion. The drug was given a single time.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "miller-2024-brain-before-first-use",
+    "title": "Neuroanatomical Variability and Substance Use Initiation in Late Childhood and Early Adolescence",
+    "authors": "Miller AP, Baranger DAA, Paul SE, Garavan H, Mackey S, Tapert SF, LeBlanc KH, Agrawal A, Bogdan R",
+    "year": 2024,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2024.52027",
+    "pmid": "39786408",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39786408/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "9,804 US children had a brain scan at 9.9 years of age on average and were then followed. 3,460 of them began to use alcohol, nicotine, cannabis or something else before 15, and 212 of these cannabis. The children who used cannabis had a slightly smaller right caudate, a region deep in the brain, and 2 other small differences in the outer layer. These were still seen when children who had used it before the scan were left out. So some differences come before the first use.",
+    "plain": "Children who later started cannabis early already had small differences in the brain on a scan at about 9.9 years. Not every difference comes from cannabis.",
+    "limitations": "Only 212 children had started cannabis, so small differences could be missed, and the ones found did not pass the strictest check for chance. They are too small to say anything about a single child. Things that were not measured may play a part. It does not show that later use leaves the brain as it was, because too few had a second scan after they started.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflicts of interest.",
+    "outcomes": [
+      {
+        "topic": "brain",
+        "result": "mixed",
+        "about": "brain differences before the first use",
+        "participants": 212
+      }
+    ]
+  },
+  {
+    "id": "lawrence-2020-concussion-recovery",
+    "title": "Cannabis, alcohol and cigarette use during the acute post-concussion period",
+    "authors": "Lawrence DW, Foster E, Comper P, Langer L, Hutchison MG, Chandra T, Bayley M",
+    "year": 2020,
+    "journal": "Brain Injury",
+    "doi": "10.1080/02699052.2019.1679885",
+    "pmid": "31621424",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31621424/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 307 people with a concussion, 33.7 years old on average, were followed for at least 4 weeks. 43 of them (14.0%) used cannabis soon after the injury. This was not linked with a faster or slower recovery. Among those who had not yet recovered, people who used cannabis had lower symptom scores in week 4.",
+    "plain": "People who used cannabis soon after a concussion did not recover faster or slower than others. Some had fewer symptoms in week 4.",
+    "limitations": "We could read only the abstract. Only 43 people used cannabis, and it was their own choice, so they may have differed from the others. How much they used, and how large the gap in symptoms was, is not given. In week 3 the gap may have been chance. It looked at the first weeks only.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "hirvonen-2012-cb1-daily-smokers",
+    "title": "Reversible and regionally selective downregulation of brain cannabinoid CB1 receptors in chronic daily cannabis smokers",
+    "authors": "Hirvonen J, Goodwin RS, Li CT, Terry GE, Zoghbi SS, Morse C, Pike VW, Volkow ND, Huestis MA, Innis RB",
+    "year": 2012,
+    "journal": "Molecular Psychiatry",
+    "doi": "10.1038/mp.2011.82",
+    "pmid": "21747398",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21747398/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "30 men who smoked cannabis every day, for 12 years on average, were compared with 28 men who had hardly ever used it. Scans showed about 20% fewer available CB1 receptors, the docking sites of THC, in the outer parts of the brain, but not deeper down. The longer the men had smoked, the fewer there were. 14 of them were scanned again after about 26 days without cannabis (13 to 32). The receptors had risen again where they had been low, except in the hippocampus.",
+    "plain": "Men who smoked cannabis daily had about 20% fewer docking sites for THC in parts of the brain. After about 26 days without it, most of these had risen again.",
+    "limitations": "Only men took part, and 24 of the 30 also smoked tobacco. The summary says that receptors returned to normal, but the text makes an exception for the hippocampus, which the authors link to memory. The men who did not use cannabis were scanned once. Tolerance was not measured, and the receptors did not go along with withdrawal or craving.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "effect",
+    "interests": "Paid for by the US National Institute of Mental Health and the National Institute on Drug Abuse. One author had grants from Finnish foundations, one of them tied to the drug maker Orion. The authors declare no conflict of interest.",
+    "outcomes": [
+      {
+        "topic": "brain",
+        "result": "effect",
+        "about": "docking sites of THC in daily smokers",
+        "participants": 30
+      },
+      {
+        "topic": "tolerance",
+        "result": "effect",
+        "about": "docking sites of THC after a break",
+        "participants": 14
+      }
+    ]
+  },
+  {
+    "id": "dsouza-2016-cb1-after-stopping",
+    "title": "Rapid Changes in Cannabinoid 1 Receptor Availability in Cannabis-Dependent Male Subjects After Abstinence From Cannabis",
+    "authors": "D'Souza DC, Cortes-Briones JA, Ranganathan M, Thurnauer H, Creatura G, Surti T, Planeta B, Neumeister A, Pittman B, Normandin MD, Kapinos M, Ropchan J, et al.",
+    "year": 2016,
+    "journal": "Biological Psychiatry: Cognitive Neuroscience and Neuroimaging",
+    "doi": "10.1016/j.bpsc.2015.09.008",
+    "pmid": "29560896",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29560896/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "11 men who were dependent on cannabis but not on tobacco had brain scans. At the start they had 15% fewer available CB1 receptors, the docking sites of THC, than healthy men. After 2 days without cannabis (10 men) and after 28 days (8 men) the gap was no longer clear. The rise within the men themselves was only a trend.",
+    "plain": "In a very small study, men dependent on cannabis had fewer docking sites for THC. After 2 days without it, the gap to other men was no longer clear.",
+    "limitations": "This is a very small group, and only men. The number of receptors was still lower after 28 days and, in the authors' words, did not reach healthy levels. So 'no longer clear' does not mean back to normal. The abstract counts 19 healthy men, the tables 21. The text says that more withdrawal went with fewer receptors, but the printed figure points the other way.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health and the Department of Veterans Affairs. Several authors report research money from drug makers.",
+    "outcomes": [
+      {
+        "topic": "brain",
+        "result": "mixed",
+        "about": "docking sites of THC in dependent men",
+        "participants": 11
+      },
+      {
+        "topic": "tolerance",
+        "result": "mixed",
+        "about": "docking sites of THC after 2 days",
+        "participants": 10
+      }
+    ]
+  },
+  {
+    "id": "colizzi-2018-tolerance-review",
+    "title": "Cannabis use and the development of tolerance: a systematic review of human evidence",
+    "authors": "Colizzi M, Bhattacharyya S",
+    "year": 2018,
+    "journal": "Neuroscience and Biobehavioral Reviews",
+    "doi": "10.1016/j.neubiorev.2018.07.014",
+    "pmid": "30056176",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30056176/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review gathered studies in people on how cannabis acts depending on how much they had used it before. The effects of one amount tended to be weaker in regular users than in others. When cannabinoids were given again and again, the effects faded more clearly. Tests of thinking showed the most tolerance, sometimes so much that no effect was left. Feeling high, passing psychosis-like symptoms and effects on the heart faded too, but less.",
+    "plain": "With regular use the effects of cannabis get weaker, but not all by the same amount. Effects on thinking fade the most, feeling high and effects on the heart less.",
+    "limitations": "We could read only the abstract. It does not say how many studies or people were counted, how large the changes were, or how quickly tolerance comes and goes. Weaker effects right after use say nothing about harm from years of use.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "effect",
+    "reviewCovers": "people",
+    "interests": "Paid for by the UK Medical Research Council and Department of Health."
+  },
+  {
+    "id": "gorelick-2013-thc-around-the-clock",
+    "title": "Tolerance to effects of high-dose oral δ9-tetrahydrocannabinol and plasma cannabinoid concentrations in male daily cannabis smokers",
+    "authors": "Gorelick DA, Goodwin RS, Schwilke E, Schwope DM, Darwin WD, Kelly DL, McMahon RP, Liu F, Ortemann-Renon C, Bonnet D, Huestis MA",
+    "year": 2013,
+    "journal": "Journal of Analytical Toxicology",
+    "doi": "10.1093/jat/bks081",
+    "pmid": "23074216",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23074216/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "13 healthy men who smoked cannabis daily stayed on a closed research ward and swallowed THC around the clock for 6 days, 40 mg on the first day and up to 120 mg a day later. The morning amount made them feel high on day 2, but less so on days 4 and 6. THC still lowered their blood pressure and made the heart beat faster on all six days.",
+    "plain": "In men who got THC around the clock for 6 days, the high faded within days. The faster heartbeat and the lower blood pressure did not.",
+    "limitations": "We could read only the abstract. Only 13 men took part, and no comparison group is mentioned. They were used to cannabis already, so it does not show how tolerance begins. No break was studied. The level of THC in the blood rose over the first five days, so the high did not fade for lack of THC. Side effects are not listed.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "heart"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health."
+  },
+  {
+    "id": "brooks-russell-2021-daily-occasional-driving",
+    "title": "Simulated driving performance among daily and occasional cannabis users",
+    "authors": "Brooks-Russell A, Brown T, Friedman K, Wrobel J, Schwarz J, Dooley G, Ryall KA, Steinhart B, Amioka E, Milavetz G, Sam Wang G, Kosnett MJ",
+    "year": 2021,
+    "journal": "Accident Analysis and Prevention",
+    "doi": "10.1016/j.aap.2021.106326",
+    "pmid": "34403895",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34403895/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "85 adults drove in a simulator: 31 who used cannabis daily, 24 who used it once or twice a week, and 30 who did not use it. The users then smoked their own cannabis and drove again. On straight roads, occasional users swayed 1.9 cm more than before, clearly more than non-users. Daily users went from 23.2 to 25.0 cm, which may be chance. The two groups did not clearly differ from each other. Daily users drove 1.16 miles per hour slower. Both felt about equally high, although daily users had far more THC in the blood (36.4 against 6.4 ng/mL).",
+    "plain": "After smoking, occasional users swayed more in a driving simulator than people who used nothing. Daily users did not clearly drive better than they did.",
+    "limitations": "Users decided how much to smoke, and daily users smoked 417.3 mg of flower on average against 149.3, so the amounts were not equal. The study was planned to find a gap of 3.6 cm and could miss a smaller one. On curved roads it was the daily users who swayed clearly more than before, which the summary leaves out. A simulator is not a road.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "driving"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the Colorado Department of Public Health and Environment and the US National Institutes of Health."
+  },
+  {
+    "id": "budney-2003-withdrawal-days",
+    "title": "The time course and significance of cannabis withdrawal",
+    "authors": "Budney AJ, Moore BA, Vandrey RG, Hughes JR",
+    "year": 2003,
+    "journal": "Journal of Abnormal Psychology",
+    "doi": "10.1037/0021-843x.112.3.393",
+    "pmid": "12943018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12943018/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 18 heavy users smoked cannabis as usual for 5 days and then stopped for 45 days. 12 people who had quit earlier were followed beside them. After stopping came anger, irritability, anxiety, restlessness, poor sleep, less appetite, weight loss, shaking and stomach pain. This usually began on days 1 to 3, was worst between days 2 and 6, and mostly lasted 4 to 14 days.",
+    "plain": "Heavy users who stopped were irritable and anxious and slept badly. It was worst between days 2 and 6 and mostly lasted 4 to 14 days.",
+    "limitations": "We could read only the abstract. Only 18 people stopped, and all were heavy users. It does not say how many of them had each symptom or how bad it was. The times are typical ones, and some people felt it for longer.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "sleep",
+      "anxiety"
+    ],
+    "outcome": "safety",
+    "interests": "Paid for by the US National Institute on Drug Abuse."
+  },
+  {
+    "id": "coughlin-2021-withdrawal-two-years",
+    "title": "Progression of cannabis withdrawal symptoms in people using medical cannabis for chronic pain",
+    "authors": "Coughlin LN, Ilgen MA, Jannausch M, Walton MA, Bohnert KM",
+    "year": 2021,
+    "journal": "Addiction",
+    "doi": "10.1111/add.15370",
+    "pmid": "33400332",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33400332/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 527 adults with lasting pain who came for a medical cannabis card in Michigan were asked what they felt when they last went without cannabis. 41% fell into a group with mild symptoms, 34% into one with moderate and 25% into one with severe symptoms. Over 2 years most stayed in their group: 66% in the first year and 78% in the second. Younger people had worse symptoms.",
+    "plain": "Among people who use cannabis for lasting pain, 25% had severe symptoms when they went without it. For most this changed little over 2 years.",
+    "limitations": "People told from memory about the last time they went without cannabis. The mild group had about one symptom on average, so many of them felt next to nothing. Pain, low mood and poor sleep can look like withdrawal. Nicotine use was not asked about. Only 527 of the 801 who joined answered each time, and those who dropped out had slightly more problems with cannabis.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "pain"
+    ],
+    "outcome": "safety",
+    "interests": "Paid for by the US National Institute on Drug Abuse. One author partly owns a company that develops an alcohol sensor."
+  },
+  {
+    "id": "baumer-2023-teen-sleep-after-stopping",
+    "title": "Assessing changes in sleep across four weeks among adolescents randomized to incentivized cannabis abstinence",
+    "authors": "Baumer AM, Nestor BA, Potter K, Knoll S, Evins AE, Gilman J, Kossowsky J, Schuster RM",
+    "year": 2023,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2023.110989",
+    "pmid": "37839357",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37839357/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "116 young people aged 13 to 19 who used cannabis at least weekly were assigned by lot. 53 were paid to stop for 4 weeks, and 63 went on as before. Those who stopped slept worse in week 1, mostly because they needed longer to fall asleep. In week 2 this eased, and by week 4 their sleep was as it had been at the start. It did not get better than that.",
+    "plain": "Teenagers who stopped cannabis slept worse in the first week. By week 4 their sleep was back to where it had started, and no better.",
+    "limitations": "Sleep was not measured, only asked about, and everyone knew who had stopped. In week 4 those who stopped still scored a little worse than those who went on, which the summary does not mention. People who started again were counted only up to then. Some used cannabis daily and others weekly, and the study cannot say whether that matters. It ended after 4 weeks.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "sleep"
+    ],
+    "outcome": "mixed",
+    "design": "open",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflicts of interest."
+  },
+  {
+    "id": "cooke-2021-teen-mood-after-stopping",
+    "title": "Assessing Changes in Symptoms of Depression and Anxiety During Four Weeks of Cannabis Abstinence Among Adolescents",
+    "authors": "Cooke ME, Gilman JM, Lamberth E, Rychik N, Tervo-Clemmens B, Evins AE, Schuster RM",
+    "year": 2021,
+    "journal": "Frontiers in Psychiatry",
+    "doi": "10.3389/fpsyt.2021.689957",
+    "pmid": "34276449",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34276449/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 179 young people, 19.7 and 19.2 years old on average in the two groups, who used cannabis at least weekly were assigned by lot to stop for 4 weeks (101 counted) or to go on (78). Anxiety and most signs of low mood fell a little in both groups, and not clearly more in one of them. Withdrawal was stronger in those who stopped after 1 week, but no longer after 2 weeks.",
+    "plain": "Young people who stopped cannabis for 4 weeks did not feel clearly more or less anxious or depressed than those who went on.",
+    "limitations": "Of 112 assigned to stop, 22 started again, left or were lost. They had used cannabis more often, so the result fits people who manage to stop. Mood was asked about once a week, so the worst first days may be missed. Everyone knew who had stopped. They were healthy and not looking for treatment. In those with heavier use some scores fell more after stopping, but this was an extra analysis.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety"
+    ],
+    "outcome": "null",
+    "design": "open",
+    "interests": "Paid for by the US National Institute on Drug Abuse and the Gerstner Family Foundation. One author reports grants and fees from drug makers for other work."
+  },
+  {
+    "id": "schuster-2025-teen-thinking-after-stopping",
+    "title": "Neurocognitive outcomes in adolescents with and without four weeks of cannabis abstinence: a randomized clinical trial using contingency management",
+    "authors": "Schuster RM, Costello MA, Potter K, Torquati M, Gilman JM, Evins AE",
+    "year": 2025,
+    "journal": "Frontiers in Psychiatry",
+    "doi": "10.3389/fpsyt.2025.1723633",
+    "pmid": "41522481",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41522481/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "120 young people aged 13 to 19 who used cannabis at least weekly were counted after being assigned by lot to stop for 4 weeks (54) or to go on (66). Those who stopped got slightly quicker at holding back a reaction, by 10.9 milliseconds. Tests of memory and attention and the other tests of planning showed no clear difference. At the start, those who used cannabis had remembered fewer words than 69 who did not.",
+    "plain": "Teenagers who stopped cannabis for 4 weeks got slightly better at holding back a reaction. Memory and attention did not clearly change.",
+    "limitations": "The gain was small, and it was 1 of many measures, so it may be chance. All groups got better at some tests with practice. The summary speaks of 154 users and 84 non-users, but only 120 and 69 were counted, and the paper gives different numbers for how many were assigned. People who started again after the first week were left out. The authors say that the tests were made for older people and may miss small changes.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "memory"
+    ],
+    "outcome": "mixed",
+    "design": "open",
+    "interests": "Paid for by the US National Institute on Drug Abuse. The authors declare no conflicts of interest."
+  },
+  {
+    "id": "hancox-2015-quitting-and-cough",
+    "title": "Effects of quitting cannabis on respiratory symptoms",
+    "authors": "Hancox RJ, Shin HH, Gray AR, Poulton R, Sears MR",
+    "year": 2015,
+    "journal": "European Respiratory Journal",
+    "doi": "10.1183/09031936.00228914",
+    "pmid": "25837035",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25837035/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 1,037 people born in Dunedin, New Zealand, were asked about cannabis and their lungs at 18, 21, 26, 32 and 38. With tobacco allowed for, those who used cannabis at least 52 times a year more often had a morning cough (odds 1.97 times as high), phlegm (2.31) and wheezing (1.55). 161 frequent users quit or cut down. Before that 29% had a morning cough, and at the next visit 20%. Phlegm fell from 26% to 14% and wheezing from 45% to 35%.",
+    "plain": "People who often used cannabis had more cough, phlegm and wheezing. After they quit or cut down, these became less common, down to levels like those of other people.",
+    "limitations": "People decided to quit themselves, and told the researchers how much they used. Most frequent users also smoked tobacco, between 68% and 83% at each visit. Going down to less than once a week counted as quitting, and only 50 stopped completely. Shortness of breath did not change. The visits were years apart, so the study cannot say how fast a cough fades. In heavy users some cough was still there after cutting down.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "odds of a morning cough with frequent use",
+        "unit": "times",
+        "value": 1.97,
+        "low": 1.57,
+        "high": 2.48
+      },
+      {
+        "of": "odds of phlegm with frequent use",
+        "unit": "times",
+        "value": 2.31,
+        "low": 1.83,
+        "high": 2.91
+      },
+      {
+        "of": "odds of wheezing with frequent use",
+        "unit": "times",
+        "value": 1.55,
+        "low": 1.23,
+        "high": 1.94
+      }
+    ],
+    "interests": "Paid for by public bodies in New Zealand, the UK and the US and by the Jacobs Foundation. One author holds a professorship paid for by AstraZeneca.",
+    "outcomes": [
+      {
+        "topic": "tolerance",
+        "result": "effect",
+        "about": "cough and phlegm after quitting or cutting down",
+        "participants": 161
+      }
+    ]
+  },
+  {
+    "id": "mcclure-2024-cutting-down",
+    "title": "Association of Cannabis Use Reduction With Improved Functional Outcomes: An Exploratory Aggregated Analysis From Seven Cannabis Use Disorder Treatment Trials to Extract Data-Driven Cannabis Reduction Metrics",
+    "authors": "McClure EA, Neelon B, Tomko RL, Gray KM, McRae-Clark AL, Baker NL",
+    "year": 2024,
+    "journal": "The American Journal of Psychiatry",
+    "doi": "10.1176/appi.ajp.20230508",
+    "pmid": "39380374",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39380374/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "920 people from 7 trials of treatment for cannabis use disorder were looked at together. Those who came to use less cannabis more often had fewer problems from it, slept better and were rated as improved by a clinician. Quality of life did not go up with it. The clinician's rating of improvement went with about 47% fewer days of use, or about 74% less cannabis.",
+    "plain": "People who cut down on cannabis during treatment more often had fewer problems and slept better. Their quality of life did not clearly improve.",
+    "limitations": "Nobody was assigned by lot to cut down, so people who felt better may have found it easier to use less. Not every trial asked everything: sleep was known for 357 people and the clinician's rating for 276. The figure for days is vague and could be anything from 17% to 64%. For sleep, no such figure could be found. The clinicians could know who had cut down. Withdrawal, anxiety and depression were not looked at. The authors call it exploratory.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "cannabis-medicine",
+      "sleep"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institutes of Health. Three authors report fees or research money from drug makers or a medical society."
+  },
+  {
+    "id": "ansell-2023-tolerance-breaks",
+    "title": "Cannabis use breaks in young adults: The highs and lows of tolerance breaks",
+    "authors": "Ansell EB, Bedillion MF, Farris SR, Gilbert JM, Koch MM, Thureen SE",
+    "year": 2023,
+    "journal": "Drug and Alcohol Dependence",
+    "doi": "10.1016/j.drugalcdep.2023.109951",
+    "pmid": "37329730",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37329730/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "170 US adults, 21 years old on average, who used cannabis at least monthly were asked twice, 6 months apart. 29 had paused or cut down to lower their tolerance, for 2.5 weeks on average. They scored higher for risky use afterwards than others who had started at the same level. 88 had paused or cut down for other reasons, for 8 weeks on average. Among them, a longer break went with less use and less risky use.",
+    "plain": "People who paused cannabis to lower their tolerance had more risky use later. That does not show that the break was the reason, because they may have differed from the start.",
+    "limitations": "Nobody was assigned to pause, and people who feel the need for a tolerance break may already be on the way to heavier use. Only 29 had done it. They were asked once, looking back over 6 months. Nobody measured tolerance, so the study cannot say whether a break lowered it. Pausing for other reasons made no difference as such, only its length did. 226 people had joined, and 56 were not counted.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "interests": "Paid for by the US National Institute on Drug Abuse. The authors declare no conflicts of interest."
+  },
+  {
+    "id": "notcutt-2012-spray-after-years",
+    "title": "A placebo-controlled, parallel-group, randomized withdrawal study of subjects with symptoms of spasticity due to multiple sclerosis who are receiving long-term Sativex® (nabiximols)",
+    "authors": "Notcutt W, Langford R, Davies P, Ratcliffe S, Potts R",
+    "year": 2012,
+    "journal": "Multiple Sclerosis",
+    "doi": "10.1177/1352458511419700",
+    "pmid": "21878454",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21878454/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "36 people with multiple sclerosis had used nabiximols, a mouth spray with THC and CBD, against stiff muscles for 3.6 years on average, and it still helped them. By lot, 18 kept the spray and 18 got placebo for 5 weeks. With placebo the benefit was lost sooner. So the spray had still been doing something after years of use.",
+    "plain": "People with multiple sclerosis had used a THC and CBD spray against stiff muscles for years. When it was swapped for placebo, the benefit was lost sooner.",
+    "limitations": "We could read only the abstract. Only people whom the spray had helped could join, which favours it. The trial was small and short. The abstract gives no size for the gap, no side effects, and no word on withdrawal. It is about stiff muscles only, not about whether other effects had faded. People used to the spray may have noticed the switch.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "taylor-2020-stopping-cbd",
+    "title": "Abrupt withdrawal of cannabidiol (CBD): A randomized trial",
+    "authors": "Taylor L, Crockett J, Tayo B, Checketts D, Sommerville K",
+    "year": 2020,
+    "journal": "Epilepsy & Behavior",
+    "doi": "10.1016/j.yebeh.2020.106938",
+    "pmid": "32036242",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32036242/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 30 healthy volunteers swallowed purified CBD, 750 mg twice a day, for 4 weeks. Then, by lot, some went on for 2 weeks and the others got placebo. Stopping CBD suddenly brought no sign of withdrawal. Side effects were common in the first 4 weeks: 97% had at least one, 63% had diarrhea, and 9 people left because of them.",
+    "plain": "Healthy people who stopped CBD suddenly after 4 weeks had no sign of withdrawal. Side effects while using it were common, above all diarrhea.",
+    "limitations": "We could read only the abstract. This is about CBD and healthy people, not about THC, longer use or people with epilepsy. The groups were small. Four severe side effects were reported in the first 4 weeks, but none that the study called serious.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null",
+    "interests": "All authors worked for the maker of this CBD medicine, GW Research, or its sister company. Some held shares."
   }
 ]

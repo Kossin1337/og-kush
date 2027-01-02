@@ -112,6 +112,33 @@
         "paperIds": [
           "meehan-atrash-2021-myrcene-vape"
         ]
+      },
+      {
+        "claim": "10 men swallowed mastic oil, and its terpenes were in their blood within half an hour. Myrcene and alpha-pinene reached far higher levels than beta-pinene. This is about swallowing, not smoking, and no effect on mood or pain was tested.",
+        "outcome": "measured",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "papada-2020-mastic-oil-blood"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "At seven US cannabis producers it was in the air that workers breathe, mostly when plants were stripped and trimmed. All terpenes together mostly stayed within workplace limits. Nobody's health was examined.",
+        "outcome": "measured",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "krevanko-2026-cannabis-workers-air"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In canned cannabis flowers, myrcene fell by 33% over the storage time in air, but not clearly in nitrogen. The total of all terpenes did not clearly change in either.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "maclaughlin-2024-nitrogen-storage-cannabis"
+        ],
+        "about": "loss in storage"
       }
     ],
     "sources": [
@@ -298,6 +325,76 @@
         "paperIds": [
           "xie-2010-limonene-toothpaste"
         ]
+      },
+      {
+        "claim": "After polyp surgery, 174 people used a nose spray. Those who also got capsules with eucalyptol, limonene and pinene had somewhat better scans and less of a runny nose. Most symptoms did not differ, and nobody was blinded.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "sima-2025-cineole-nasal-polyps"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 62 people waiting for an injection in the back, smelling limonene did not ease pain more than plain oil did. For anxiety the clear gains were with eucalyptol and eucalyptus oil.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "kim-2014-cineole-before-injection"
+        ],
+        "about": "limonene against plain oil"
+      },
+      {
+        "claim": "In 463 people with a viral sinus infection, capsules with a mix of plant oils brought relief up to 3 days sooner than placebo. The sense of smell recovered no faster. The maker paid. A mixture, so no single terpene takes the credit.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "pfaar-2023-plant-oil-capsules-sinus"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 121 people with COVID-19, capsules with a mix of plant oils did not reduce coughing more than placebo. A better result in 69 of them was picked out afterwards. This is no test of one terpene.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "dreher-2025-plant-oil-capsules-covid"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: 8.9% of 1,904 people with a skin rash in Asia and Europe reacted to limonene that had met air. Among healthy people it is surely rarer.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "sukakul-2026-oxidized-terpenes-asia-europe"
+        ]
+      },
+      {
+        "claim": "Smelling it did not change how well 35 students did in a memory task. One brain signal was weaker in the hard part, and what that means is unclear.",
+        "outcome": "null",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "tamura-2026-limonene-memory-task"
+        ]
+      },
+      {
+        "claim": "A new review finds very little proof in people that terpenes change what THC does. Limonene is the main exception, for some unpleasant effects of a high dose. Results from animals often did not show up in people.",
+        "outcome": "mixed",
+        "evidenceLevel": "review",
+        "paperIds": [
+          "elder-2026-thc-terpenes-review"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "At seven US cannabis producers it was in the air that workers breathe, mostly when plants were stripped and trimmed. All terpenes together mostly stayed within workplace limits. Nobody's health was examined.",
+        "outcome": "measured",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "krevanko-2026-cannabis-workers-air"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -438,6 +535,47 @@
         "paperIds": [
           "laws-2024-terpenes-nerve-cells"
         ]
+      },
+      {
+        "claim": "In a stress test with 48 adults, anxiety fell with this scent, but it also fell with an oil without scent, and the groups did not differ. Only 12 people smelled each one.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "pei-2024-bcp-linalool-stress"
+        ]
+      },
+      {
+        "claim": "People take up little of it when they swallow it as plain oil: after 100 mg, at most 58.22 nanograms per milliliter of blood. A form made to mix with water brought in about twice as much. No effect on health was tested.",
+        "outcome": "measured",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "moedinger-2022-bcp-blood-levels"
+        ]
+      },
+      {
+        "claim": "In 20 young men, one dose of a powder with it was followed by less muscle soreness on day four than placebo. Strength and blood signs of damage did not differ. The makers supplied it and backed the work.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "amalraj-2020-bcp-muscle-soreness"
+        ]
+      },
+      {
+        "claim": "19 women had a little more testosterone in their saliva after smelling it. It always came after the unscented liquid, and nobody asked whether they felt different.",
+        "outcome": "effect",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "tarumi-2020-bcp-testosterone"
+        ]
+      },
+      {
+        "claim": "In zebrafish it had a calming effect that stopped when the CB2 receptor was blocked. The blocker also changed how the fish swam, which blurs the result.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "johnson-2023-terpinolene-zebrafish"
+        ],
+        "about": "beta-caryophyllene in zebrafish"
       }
     ],
     "sources": [
@@ -681,6 +819,47 @@
           "haramshahi-2024-lavender-menopause"
         ],
         "mixture": true
+      },
+      {
+        "claim": "After smelling it, women with and without a wrist nerve problem had blood that did better in one antioxidant test. Their blood pressure did not differ from that of women who smelled plain oil. Relief was not measured.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "seol-2016-linalool-carpal-tunnel"
+        ]
+      },
+      {
+        "claim": "In a stress test with 48 adults, anxiety fell with this scent, but it also fell with an oil without scent, and the groups did not differ. Only 12 people smelled each one.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "pei-2024-bcp-linalool-stress"
+        ]
+      },
+      {
+        "claim": "Safety signal: 4 of 12 people with a known allergy to air-exposed linalool got a rash from a mock perfume with it. Healthy volunteers did not.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "botvid-2026-linalool-skin-repeat-test"
+        ]
+      },
+      {
+        "claim": "Safety signal: 8.1% of 1,904 people with a skin rash in Asia and Europe reacted to linalool that had met air. Among healthy people it is surely rarer.",
+        "outcome": "safety",
+        "evidenceLevel": "reaction-test",
+        "paperIds": [
+          "sukakul-2026-oxidized-terpenes-asia-europe"
+        ]
+      },
+      {
+        "claim": "A new review finds very little proof in people that terpenes change what THC does. Limonene is the main exception, for some unpleasant effects of a high dose. Results from animals often did not show up in people.",
+        "outcome": "mixed",
+        "evidenceLevel": "review",
+        "paperIds": [
+          "elder-2026-thc-terpenes-review"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -867,6 +1046,60 @@
         "paperIds": [
           "rahmani-2023-pinene-huntington"
         ]
+      },
+      {
+        "claim": "In 463 people with a viral sinus infection, capsules with a mix of plant oils brought relief up to 3 days sooner than placebo. The sense of smell recovered no faster. The maker paid. A mixture, so no single terpene takes the credit.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "pfaar-2023-plant-oil-capsules-sinus"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 121 people with COVID-19, capsules with a mix of plant oils did not reduce coughing more than placebo. A better result in 69 of them was picked out afterwards. This is no test of one terpene.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "dreher-2025-plant-oil-capsules-covid"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "A new review finds very little proof in people that terpenes change what THC does. Limonene is the main exception, for some unpleasant effects of a high dose. Results from animals often did not show up in people.",
+        "outcome": "mixed",
+        "evidenceLevel": "review",
+        "paperIds": [
+          "elder-2026-thc-terpenes-review"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "10 men swallowed mastic oil, and its terpenes were in their blood within half an hour. Myrcene and alpha-pinene reached far higher levels than beta-pinene. This is about swallowing, not smoking, and no effect on mood or pain was tested.",
+        "outcome": "measured",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "papada-2020-mastic-oil-blood"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "On forest walks with 505 people, anxiety dropped 1.28 points more, on a scale from 20 to 80, where the air held more terpenes. That is tiny, and such places also differ in other ways.",
+        "outcome": "mixed",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "donelli-2023-forest-terpenes-anxiety"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "At seven US cannabis producers it was in the air that workers breathe, mostly when plants were stripped and trimmed. All terpenes together mostly stayed within workplace limits. Nobody's health was examined.",
+        "outcome": "measured",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "krevanko-2026-cannabis-workers-air"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -963,6 +1196,32 @@
         "evidenceLevel": "in-vitro",
         "paperIds": [
           "laws-2024-terpenes-nerve-cells"
+        ]
+      },
+      {
+        "claim": "10 men swallowed mastic oil, and its terpenes were in their blood within half an hour. Myrcene and alpha-pinene reached far higher levels than beta-pinene. This is about swallowing, not smoking, and no effect on mood or pain was tested.",
+        "outcome": "measured",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "papada-2020-mastic-oil-blood"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In canned cannabis flowers it fell during storage in nitrogen but not clearly in plain air. So nitrogen did not protect it.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "maclaughlin-2024-nitrogen-storage-cannabis"
+        ],
+        "about": "loss in storage"
+      },
+      {
+        "claim": "Safety signal: mice that breathed what beta-pinene forms with ozone in the air had a disturbed immune reaction when they were also ill. Their lungs worked as before. This is not about beta-pinene itself.",
+        "outcome": "safety",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "pichavant-2025-beta-pinene-ozone-mice"
         ]
       }
     ],
@@ -1078,6 +1337,22 @@
         "paperIds": [
           "chaves-2008-humulene-uptake"
         ]
+      },
+      {
+        "claim": "The smoke of one hemp joint, smoked by a machine, held it in tiny amounts. Of 19 terpenes only five were found. How much reaches the blood is unknown.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "irshad-2023-hemp-joint-smoke"
+        ]
+      },
+      {
+        "claim": "Injected into zebrafish, it looked calming, but the fish also moved less. Only six fish got each dose. Our search found no study in people.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "borges-2026-humulene-zebrafish"
+        ]
       }
     ],
     "sources": [
@@ -1168,6 +1443,24 @@
         "paperIds": [
           "macedo-2016-terpinolene-diclofenac"
         ]
+      },
+      {
+        "claim": "In canned cannabis flowers it fell during storage in nitrogen but not clearly in plain air. So nitrogen did not protect it.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "maclaughlin-2024-nitrogen-storage-cannabis"
+        ],
+        "about": "loss in storage"
+      },
+      {
+        "claim": "In zebrafish it had a calming effect that stopped when the CB2 receptor was blocked. The blocker also changed how the fish swam, which blurs the result.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "johnson-2023-terpinolene-zebrafish"
+        ],
+        "about": "terpinolene in zebrafish"
       }
     ],
     "sources": [
@@ -1387,6 +1680,23 @@
         "paperIds": [
           "antunes-2025-terpenes-itch"
         ]
+      },
+      {
+        "claim": "The smoke of one hemp joint, smoked by a machine, held it in tiny amounts. Of 19 terpenes only five were found. How much reaches the blood is unknown.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "irshad-2023-hemp-joint-smoke"
+        ]
+      },
+      {
+        "claim": "It did not make zebrafish calmer, while terpinolene did.",
+        "outcome": "null",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "johnson-2023-terpinolene-zebrafish"
+        ],
+        "about": "bisabolol in zebrafish"
       }
     ],
     "sources": [
@@ -1487,6 +1797,14 @@
         "paperIds": [
           "wang-2024-nerolidol-asthma"
         ]
+      },
+      {
+        "claim": "The smoke of one hemp joint, smoked by a machine, held it in tiny amounts. Of 19 terpenes only five were found. How much reaches the blood is unknown.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "irshad-2023-hemp-joint-smoke"
+        ]
       }
     ],
     "sources": [
@@ -1540,6 +1858,22 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "yang-2023-guaiol-lung-tumours"
+        ]
+      },
+      {
+        "claim": "The smoke of one hemp joint, smoked by a machine, held it in tiny amounts. Of 19 terpenes only five were found. How much reaches the blood is unknown.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "irshad-2023-hemp-joint-smoke"
+        ]
+      },
+      {
+        "claim": "In mice, it slowed implanted lung tumours and kept some immune cells from helping them grow. Our search found no study in people.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "zhao-2025-guaiol-immune-cells-lung"
         ]
       }
     ],
@@ -1768,6 +2102,79 @@
           "hatav-2025-pain-prediction"
         ],
         "mixture": true
+      },
+      {
+        "claim": "After polyp surgery, 174 people used a nose spray. Those who also got capsules with eucalyptol, limonene and pinene had somewhat better scans and less of a runny nose. Most symptoms did not differ, and nobody was blinded.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "sima-2025-cineole-nasal-polyps"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "People waiting for an injection in the back felt less anxious after smelling it for five minutes: down 2.44 points against 0.67 with plain oil. Only about 16 people got it, once, and they could smell it. Pain did not differ.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "kim-2014-cineole-before-injection"
+        ],
+        "about": "anxiety"
+      },
+      {
+        "claim": "In 463 people with a viral sinus infection, capsules with a mix of plant oils brought relief up to 3 days sooner than placebo. The sense of smell recovered no faster. The maker paid. A mixture, so no single terpene takes the credit.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "pfaar-2023-plant-oil-capsules-sinus"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 121 people with COVID-19, capsules with a mix of plant oils did not reduce coughing more than placebo. A better result in 69 of them was picked out afterwards. This is no test of one terpene.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "dreher-2025-plant-oil-capsules-covid"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "It reached the blood of people in a room that smelled of rosemary. Those with more of it did better at mental tasks. Nobody worked without the scent, so this does not show that the smell helped.",
+        "outcome": "mixed",
+        "evidenceLevel": "uncontrolled",
+        "paperIds": [
+          "moss-2012-rosemary-cineole-blood"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: of 109 young children admitted to a hospital after swallowing eucalyptus oil, 28% were drowsy or unconscious. In another group of 41 children, 80% had no symptoms. All 109 recovered.",
+        "outcome": "safety",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "tibballs-1995-eucalyptus-children",
+          "webb-1993-eucalyptus-children-queensland"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: seizures after eucalyptus oil are on record for 110 people, 49 of them children, mostly after breathing it in. Most recovered. Case reports do not show how often it happens.",
+        "outcome": "safety",
+        "evidenceLevel": "systematic-review",
+        "paperIds": [
+          "panda-2021-eucalyptus-seizure-review"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: a poison centre got calls about 251 children who had swallowed eucalyptus or camphor products. Two had seizures, but it is not said which product they had swallowed.",
+        "outcome": "safety",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "flaman-2001-camphor-eucalyptus-children"
+        ],
+        "mixture": true
       }
     ],
     "sources": [
@@ -1864,6 +2271,52 @@
         "evidenceLevel": "animal",
         "paperIds": [
           "luo-2024-borneol-itch"
+        ]
+      },
+      {
+        "claim": "In 1,362 people in China whose stroke clot was removed, 55.0% lived independently on edaravone with borneol, against 49.6% on placebo. The result is borderline, and excellent recovery was no more common. Borneol was not tested alone.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "wang-2026-borneol-thrombectomy"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In 914 people after a stroke, 64.4% had hardly any disability on a tablet with edaravone and borneol, against 54.7% on placebo. With a looser yardstick there was no difference. The maker ran the trial, and borneol was not tested alone.",
+        "outcome": "effect",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "fu-2024-borneol-tablet-stroke"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Two smaller stroke trials, with 400 and 300 people, found no clear gain from a medicine with borneol: one against edaravone alone, one against placebo. Both were too small to rule out a modest gain.",
+        "outcome": "null",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "xu-2019-borneol-stroke-doses",
+          "wang-2026-cilostazol-borneol-stroke"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "Safety signal: with edaravone in a drip, side effects rose with the dose, from 6.12% without borneol to 14.14% at the highest dose. Harm to the liver and kidneys was among them. Edaravone rose along with borneol.",
+        "outcome": "safety",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "xu-2019-borneol-stroke-doses"
+        ],
+        "mixture": true,
+        "about": "side effects"
+      },
+      {
+        "claim": "In guinea pigs, it brought on more tears by switching on TRPM8, the sensor for cold. It was weaker than menthol and did nothing at 35 degrees.",
+        "outcome": "effect",
+        "evidenceLevel": "animal",
+        "paperIds": [
+          "chen-2016-borneol-cold-sensor"
         ]
       }
     ],
@@ -1962,6 +2415,24 @@
         "paperIds": [
           "kim-2014-camphene-liver"
         ]
+      },
+      {
+        "claim": "On forest walks with 505 people, anxiety dropped 1.28 points more, on a scale from 20 to 80, where the air held more terpenes. That is tiny, and such places also differ in other ways.",
+        "outcome": "mixed",
+        "evidenceLevel": "observational",
+        "paperIds": [
+          "donelli-2023-forest-terpenes-anxiety"
+        ],
+        "mixture": true
+      },
+      {
+        "claim": "In canned cannabis flowers it fell during storage in nitrogen but not clearly in plain air. So nitrogen did not protect it.",
+        "outcome": "measured",
+        "evidenceLevel": "chemistry",
+        "paperIds": [
+          "maclaughlin-2024-nitrogen-storage-cannabis"
+        ],
+        "about": "loss in storage"
       }
     ],
     "sources": [
