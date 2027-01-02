@@ -11,6 +11,7 @@ import type { SearchEntry, SearchHit } from './siteSearch'
 /** How people ask about each topic page. The first match leads. */
 const TOPICS: [slug: string, asks: RegExp][] = [
   // Before pregnancy, so that "my baby ate a gummy" comes here first.
+  ['pets', /\b(dogs?|cats?|pets?|pupp(y|ies)|kittens?|vets?|veterinar\w*)\b/],
   ['children-at-home', /\b(toddlers?|small (child|kid)\w*|poison(ed|ing)?|(child|kid|son|daughter|baby|toddler)s? (\w+ )?(ate|eaten|eat|swallow\w*|got into|found)|edibles? and (kids?|children)|child ?proof)\b/],
   ['fertility', /\b(fertil\w*|infertil\w*|sperm\w*|semen|testosterone|impoten\w*|erectile|erections?|sex|sexual\w*|sex drive|libido|miscarr\w*|ivf|conceiv\w*|get(ting)? pregnant|trying for a baby)\b/],
   ['alcohol', /\b(alcohol\w*|beers?|wine|drunk|drink(ing)?|hangovers?|booze|crossfad\w*)\b/],
@@ -21,6 +22,13 @@ const TOPICS: [slug: string, asks: RegExp][] = [
     'other-medicines',
     /\b(antidepress\w*|ssris?|prozac|fluoxetine|zoloft|sertraline|lexapro|cipralex|escitalopram|celexa|citalopram|effexor|venlafaxine|wellbutrin|lithium|xanax|alprazolam|ativan|diazepam|clobazam|valproate|methadone|oxycodone|morphine|tramadol|blood thinners?|warfarin|coumadin|xarelto|rivaroxaban|eliquis|apixaban|plavix|clopidogrel|tacrolimus|beta blockers?|statins?|paracetamol|acetaminophen|ibuprofen|valium|benzo\w*|birth control|contracepti\w*|insulin|metformin|antibiotics?|medicines?|medications?|meds|pills|prescri\w*|interact\w*|mix(ing)?|painkillers?)\b/,
   ],
+  ['too-much', /\b(too (much|high|stoned)|green(ed|ing)? ?out|whitey|overdos\w*|bad trip|sober up|come down from|too strong)\b/],
+  ['tobacco', /\b(tobacco|cigarett?es?|nicotine|spliffs?|blunts?)\b/],
+  ['liver', /\b(livers?|cirrhosis|hepatitis|liver enzymes?)\b/],
+  ['mouth', /\b(teeth|tooth\w*|gums?|dentists?|dental|mouths?|oral health|oral cancer)\b/],
+  ['bipolar', /\b(bi ?polar|mania|manic|hypomani\w*)\b/],
+  ['older-people', /\b(elderly|seniors?|older|old (age|people)|retire\w*|grand(ma|pa|mother|father|parents?)|over (50|60|65|70)|falls?)\b/],
+  ['exercise', /\b(exercis\w*|sports?|athlet\w*|work(ing)? ?outs?|gym|runn(ing|ers?)|jogging|cycling|marathons?|doping|recovery)\b/],
   ['opioids', /\b(opioids?|opiates?|heroin|fentanyl|oxycontin|buprenorphine|suboxone|overdose deaths?|opioid painkillers?)\b/],
   ['adhd', /\b(adhd|attention deficit|hyperactiv\w*)\b/],
   ['movement', /\b(parkinson\w*|tourette\w*|tics?|tremors?|shaky|shaking|huntington\w*|dystonia|blepharospasm|eyelid spasms?)\b/],
@@ -73,7 +81,7 @@ const asked = (rules: [string, RegExp][], query: string): string[] => {
 const SPELLING: [word: string, slug: string][] = [
   ['pregnant', 'pregnancy'], ['pregnancy', 'pregnancy'], ['breastfeeding', 'pregnancy'], ['anxiety', 'anxiety'], ['anxious', 'anxiety'], ['paranoia', 'anxiety'],
   ['depression', 'depression'], ['epilepsy', 'epilepsy'], ['seizures', 'epilepsy'], ['psychosis', 'psychosis'], ['schizophrenia', 'psychosis'], ['nausea', 'nausea'],
-  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'headache'], ['dementia', 'dementia'], ['alzheimer', 'dementia'], ['glaucoma', 'glaucoma'], ['fertility', 'fertility'], ['testosterone', 'fertility'], ['alcohol', 'alcohol'], ['surgery', 'surgery'], ['anaesthesia', 'surgery'], ['anesthesia', 'surgery'], ['headache', 'headache'], ['autism', 'autism'], ['asthma', 'lungs'], ['breathing', 'lungs'], ['appetite', 'appetite'], ['sclerosis', 'muscle-spasms'], ['parkinson', 'movement'], ['tourette', 'movement'], ['colitis', 'gut'], ['diabetes', 'diabetes'], ['eczema', 'skin'], ['psoriasis', 'skin'], ['menopause', 'periods'], ['endometriosis', 'periods'], ['menstruation', 'periods'], ['opioids', 'opioids'], ['hyperactivity', 'adhd'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
+  ['vomiting', 'nausea'], ['inflammation', 'inflammation'], ['migraine', 'headache'], ['dementia', 'dementia'], ['alzheimer', 'dementia'], ['glaucoma', 'glaucoma'], ['fertility', 'fertility'], ['testosterone', 'fertility'], ['alcohol', 'alcohol'], ['surgery', 'surgery'], ['anaesthesia', 'surgery'], ['anesthesia', 'surgery'], ['headache', 'headache'], ['autism', 'autism'], ['asthma', 'lungs'], ['breathing', 'lungs'], ['appetite', 'appetite'], ['sclerosis', 'muscle-spasms'], ['parkinson', 'movement'], ['tourette', 'movement'], ['colitis', 'gut'], ['diabetes', 'diabetes'], ['cirrhosis', 'liver'], ['hepatitis', 'liver'], ['bipolar', 'bipolar'], ['cigarettes', 'tobacco'], ['nicotine', 'tobacco'], ['exercise', 'exercise'], ['dentist', 'mouth'], ['elderly', 'older-people'], ['eczema', 'skin'], ['psoriasis', 'skin'], ['menopause', 'periods'], ['endometriosis', 'periods'], ['menstruation', 'periods'], ['opioids', 'opioids'], ['hyperactivity', 'adhd'], ['arthritis', 'pain'], ['insomnia', 'sleep'], ['dependence', 'dependence'],
   ['addiction', 'dependence'], ['addictive', 'dependence'], ['antidepressants', 'other-medicines'], ['medication', 'other-medicines'],
 ]
 

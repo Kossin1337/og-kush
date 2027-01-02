@@ -648,6 +648,20 @@
         transform: translateY(-50%);
       }
     }
+
+    &[data-under] {
+      @media (max-width: 67.99rem) {
+        top: calc(50% + 1rem);
+        left: calc(var(--mid) * 1%);
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &:has([data-under]) {
+    @media (max-width: 67.99rem) {
+      margin-bottom: 2.5rem;
+    }
   }
 
   b {

@@ -41,5 +41,13 @@ export const LOOK: Record<string, { arrangement: Arrangement | 'own'; night?: bo
   vaping: { arrangement: 'own', night: true },
   diabetes: { arrangement: 'own' },
   periods: { arrangement: 'own', night: true },
+  'older-people': { arrangement: 'own' },
+  liver: { arrangement: 'own' },
+  bipolar: { arrangement: 'own', night: true },
+  mouth: { arrangement: 'own' },
+  pets: { arrangement: 'own' },
+  exercise: { arrangement: 'own' },
+  'too-much': { arrangement: 'own', night: true },
+  tobacco: { arrangement: 'own' },
   'other-medicines': { arrangement: 'own' },
 }

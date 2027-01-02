@@ -19,6 +19,7 @@ export const SUBSTANCE_SHORT: Record<Substance, string> = { cannabis: 'Cannabis'
 
 /** No cannabis and no cannabinoid was given. Terpenes taken from cannabis and given without cannabinoids count too. */
 const TERPENE = [
+  'xie-2010-limonene-toothpaste',
   'lee-2018-plant-oils-period-pain',
   'haramshahi-2024-lavender-menopause',
   'gertsch-2008-bcp-cb2',

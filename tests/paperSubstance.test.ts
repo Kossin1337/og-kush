@@ -15,7 +15,7 @@ describe('substanceOf', () => {
   })
   it('calls a paper cannabis only when its title says so, or its finding where the title is silent', () => {
     /** Titles that name a brand, "substance use" or "vaping". */
-    const SILENT = ['lopez-sendon-moreno-2016-huntington', 'molina-2018-adhd-young-adults', 'ellington-2020-evali-sources']
+    const SILENT = ['lagerberg-2021-relapse-first-year', 'smith-2025-suicidal-thoughts', 'aronow-1975-angina-smoking', 'lopez-sendon-moreno-2016-huntington', 'molina-2018-adhd-young-adults', 'ellington-2020-evali-sources']
     const wrong = papers.filter((paper) => substanceOf(paper) === 'cannabis' && !CANNABIS.test(SILENT.includes(paper.id) ? paper.finding : paper.title))
     expect(wrong.map(({ id }) => id)).toEqual([])
   })

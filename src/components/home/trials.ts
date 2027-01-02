@@ -28,7 +28,7 @@ export interface Trial {
 }
 
 /** Trials whose abstract does not say how many people took part, so they cannot be drawn. */
-export const NO_COUNT = ['cury-2025-low-dose-alzheimer', 'woelk-2010-silexan-lorazepam']
+export const NO_COUNT = ['cury-2025-low-dose-alzheimer', 'woelk-2010-silexan-lorazepam', 'miranda-2026-thc-thinking']
 
 const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0]!
 
@@ -157,6 +157,26 @@ export const PEOPLE: Record<
   'chesney-2025-cbd-before-cannabis': { topic: 'CBD before cannabis in schizophrenia', people: [30] },
   'ruberto-2021-haloperidol-vomiting': { topic: 'Medicines for vomiting from cannabis', people: [30] },
   'dean-2020-capsaicin-vomiting': { topic: 'Chili cream for vomiting from cannabis', people: [17, 13], took: ['17 got the chili cream', '13 took placebo, drawn as outlines'], placebo: true },
+  'ahmed-2014-thc-tablet-older': { topic: 'THC tablets in older adults', people: [12] },
+  'nielsen-2025-older-poor-appetite': { topic: 'Cannabis medicine for poor appetite in old age', people: [17] },
+  'scarborough-2026-advanced-cancer-liver': { topic: 'Liver values in people with cancer on CBD', people: [287] },
+  'spindle-2021-eaten-vaped-thc': { topic: 'THC eaten or inhaled', people: [20] },
+  'gorbenko-2025-selonabant-thc': { topic: 'A drug that blocks THC', people: [85] },
+  'morgan-2013-cbd-inhaler-smokers': { topic: 'A CBD inhaler for people who smoke', people: [24] },
+  'hindocha-2018-cbd-withdrawal': { topic: 'CBD and the pull of cigarettes', people: [30] },
+  'hindocha-2017-joint-with-tobacco': { topic: 'Joints with and without tobacco', people: [24] },
+  'pinto-2024-cbd-bipolar-depression': { topic: 'CBD in bipolar depression', people: [35] },
+  'chrepa-2024-cbd-toothache': { topic: 'CBD for toothache', people: [61] },
+  'jirasek-2024-cbd-gum-gel': { topic: 'A CBD gel for gum disease', people: [90] },
+  'umpreecha-2023-cbd-mouth-ulcers': { topic: 'CBD on mouth ulcers', people: [69] },
+  'xie-2010-limonene-toothpaste': { topic: 'Limonene in toothpaste', people: [408] },
+  'cheung-2024-cycling-thc': { topic: 'THC and cycling power', people: [14] },
+  'ewell-2022-thc-edible-cycling': { topic: 'A THC edible before cycling', people: [9] },
+  'elias-2026-daily-steps-heartbeat': { topic: 'Cannabis days against days without', people: [108] },
+  'sahinovic-2025-cbd-runners': { topic: 'CBD in trained runners', people: [25] },
+  'crossland-2022-cbd-women-athletes': { topic: 'CBD and sore muscles in women', people: [24] },
+  'stauffer-2026-cbd-muscle-injury': { topic: 'CBD and sore muscles', people: [29] },
+  'gillham-2026-cbd-doping-test': { topic: 'CBD and doping tests', people: [31, 5], took: ['31 used the CBD product', '5 took placebo, drawn as outlines'], placebo: true },
 }
 
 /** The order of the overview: what a reader could miss comes before what worked. */

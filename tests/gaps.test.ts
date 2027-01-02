@@ -31,7 +31,7 @@ describe('what we admit we do not hold', () => {
     const blocked = strains.filter(({ name }) => admission(name, searchSite(entries, name))).map(({ name }) => name)
     expect(blocked).toEqual([])
   })
-  it.each(['can my dog eat weed', 'greening out', 'how long does weed stay in your system', 'how much thc is too much'])('answers "%s"', (query) => {
+  it.each(['can my dog eat weed', 'greening out', 'weed and lithium', 'how long does weed stay in your system', 'levothyroxine and cbd'])('answers "%s"', (query) => {
     expect(gapIn(query)).toBeDefined()
     expect(searchSite(entries, query).some(({ kind }) => kind === 'Strain')).toBe(false)
   })

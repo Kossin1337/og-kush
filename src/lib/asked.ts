@@ -27,11 +27,11 @@ export function echoOf(entries: SearchEntry[], question: string, href: string): 
   const page = entries.find((entry) => entry.href === href)
   if (!page || !repeats(href)) return null
   const words = normaliseText(question).split(' ').filter(Boolean)
-  if (words.length < 2) return null
   const strain = /\bstrains?\b/.test(normaliseText(question)) ? { strain: true as const } : {}
   const slug = href.replace('/research/about/', '')
   const gap = gapIn(question)?.text
   if (gap) return { href, question: question.trim(), gap }
+  if (words.length < 2) return null
   const title = normaliseText(page.title)
   const papers = entries.filter(({ kind }) => kind === 'Paper').map(textOf)
   const counted = tellingWords(words)

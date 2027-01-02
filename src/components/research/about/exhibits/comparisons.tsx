@@ -19,7 +19,7 @@ import {
   VAPOUR,
 } from './data'
 import shared from './Exhibits.module.scss'
-import { Field, From, Head, Key, RangeRows, vars } from './parts'
+import { Field, From, Head, Key, RangeRows, vars, SCATTERED } from './parts'
 
 /* ---------- Parkinson's disease, tremor and tics ---------- */
 
@@ -163,8 +163,6 @@ export function Laws() {
 
 /* ---------- The skin ---------- */
 
-/** Every place in a patch of ten by ten, in an order that looks scattered and is always the same. */
-const SCATTERED = Array.from({ length: 100 }, (_, index) => (index * 37 + 11) % 100)
 const hexagon = (x: number, y: number) =>
   Array.from({ length: 6 }, (_, corner) => {
     const angle = ((corner * 60 + 30) * Math.PI) / 180
@@ -202,9 +200,9 @@ function Slopes({ lines, top, tall }: { lines: { name: string; from: number; to:
 export function Patches() {
   return (
     <figure className={`${shared.exhibit} ${styles.patches}`}>
-      <Head title="A hundred patches of skin">
-        57 people with eczema put one of three products on their skin for two weeks. Pale tiles are people out of a hundred whose skin was
-        clear or almost clear at the end. Red ones still had eczema.
+      <Head title="Whose skin cleared">
+        57 people with eczema put one of three products on their skin for two weeks. Each tile is one person in a hundred. Pale ones had skin that was
+        clear or almost clear at the end, red ones did not.
       </Head>
       <ul>
         {PATCHES.rows.map(({ name, clear }) => (

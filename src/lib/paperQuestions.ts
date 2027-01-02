@@ -24,6 +24,13 @@ export const AREAS: { area: string; topics: string[] }[] = [
   { area: 'Ages and family', topics: ['fertility', 'pregnancy', 'children-at-home', 'teenagers', 'older-people', 'pets'] },
   { area: 'Using it', topics: ['too-much', 'vaping', 'tobacco', 'alcohol', 'driving', 'other-medicines', 'surgery'] },
 ]
+/** Our topic pages in their groups, for a list of links. */
+export const topicsByArea = () =>
+  AREAS.map(({ area, topics }) => ({
+    area,
+    pages: topics.map((slug) => ({ href: topicHref(slug), name: TOPIC_PAGES.find((page) => page.slug === slug)!.name })),
+  }))
+
 const PLANT_AREA = 'The plant itself'
 
 /** Every paper stands under at least one question: our topic pages first, then the plant, then whatever is left. */

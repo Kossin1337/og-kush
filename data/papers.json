@@ -104,6 +104,12 @@
         "result": "mixed",
         "about": "THC with 15 mg of limonene",
         "participants": 12
+      },
+      {
+        "topic": "too-much",
+        "result": "mixed",
+        "about": "THC with 15 mg of limonene",
+        "participants": 12
       }
     ]
   },
@@ -1896,6 +1902,12 @@
         "result": "safety",
         "about": "valproate and the liver",
         "participants": 91
+      },
+      {
+        "topic": "liver",
+        "result": "safety",
+        "about": "raised liver values with CBD",
+        "participants": 198
       }
     ],
     "checkNote": "In 2020 the journal corrected the name of a collaborator. That does not touch the results."
@@ -1919,7 +1931,14 @@
       "cannabis-medicine"
     ],
     "plain": "Purified CBD cut seizures more than placebo in people with epilepsy from tuberous sclerosis.",
-    "outcomes": []
+    "outcomes": [
+      {
+        "topic": "liver",
+        "result": "safety",
+        "about": "raised liver values with CBD",
+        "participants": 224
+      }
+    ]
   },
   {
     "id": "aminilari-2022-sleep",
@@ -2065,6 +2084,12 @@
         "topic": "opioids",
         "result": "null",
         "about": "opioid use disorder",
+        "participants": null
+      },
+      {
+        "topic": "bipolar",
+        "result": "measured",
+        "about": "a search for trials",
         "participants": null
       }
     ],
@@ -2806,7 +2831,15 @@
       "safety",
       "cannabis-harms"
     ],
-    "plain": "A few healthy people on CBD had raised liver enzymes within four weeks, a sign of strain on the liver. Nobody on placebo did."
+    "plain": "A few healthy people on CBD had raised liver enzymes within four weeks, a sign of strain on the liver. Nobody on placebo did.",
+    "outcomes": [
+      {
+        "topic": "liver",
+        "result": "safety",
+        "about": "raised liver enzymes with CBD",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "sorensen-2017-chs",
@@ -2859,6 +2892,12 @@
     "outcomes": [
       {
         "topic": "psychosis",
+        "result": "safety",
+        "about": "psychosis-like symptoms",
+        "participants": 324
+      },
+      {
+        "topic": "too-much",
         "result": "safety",
         "about": "psychosis-like symptoms",
         "participants": 324
@@ -3592,6 +3631,14 @@
     "topics": [
       "cannabis-harms",
       "safety"
+    ],
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "null",
+        "about": "lung cancer, with tobacco allowed for",
+        "participants": null
+      }
     ]
   },
   {
@@ -3632,6 +3679,12 @@
         "topic": "lungs",
         "result": "mixed",
         "about": "lung cancer",
+        "participants": null
+      },
+      {
+        "topic": "mouth",
+        "result": "null",
+        "about": "cancers of the mouth, head and neck",
         "participants": null
       }
     ],
@@ -3698,7 +3751,15 @@
       "safety"
     ],
     "plain": "A guideline for cancer doctors advises against cannabis as a treatment for the cancer itself. It may ease nausea that standard drugs do not stop.",
-    "certainty": "low"
+    "certainty": "low",
+    "outcomes": [
+      {
+        "topic": "liver",
+        "result": "safety",
+        "about": "raised liver values with CBD",
+        "participants": null
+      }
+    ]
   },
   {
     "id": "hadid-2024-immunotherapy",
@@ -3883,6 +3944,14 @@
         "low": 0.61,
         "high": 1.24
       }
+    ],
+    "outcomes": [
+      {
+        "topic": "older-people",
+        "result": "null",
+        "about": "heart attacks and strokes",
+        "participants": 4285
+      }
     ]
   },
   {
@@ -3967,6 +4036,14 @@
         "value": 4.8,
         "low": 2.4,
         "high": 9.5
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "too-much",
+        "result": "safety",
+        "about": "a heart attack within an hour",
+        "participants": 3882
       }
     ]
   },
@@ -5152,7 +5229,15 @@
     "limitations": "Fourteen elite divers, one dose and one breath-hold each time, so it says little about other people. How long someone holds their breath depends on will as well as on the body. No other group has confirmed it. A swallowed capsule, not cannabis.",
     "verification": "abstract",
     "topics": [],
-    "outcome": "effect"
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "exercise",
+        "result": "effect",
+        "about": "holding the breath, with a terpene capsule and no cannabis",
+        "participants": 14
+      }
+    ]
   },
   {
     "id": "you-2024-shingles-pain",
@@ -5897,7 +5982,15 @@
       "cannabis-harms",
       "safety"
     ],
-    "outcome": "mixed"
+    "outcome": "mixed",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "mixed",
+        "about": "lung function",
+        "participants": 5016
+      }
+    ]
   },
   {
     "id": "hancox-2022-lung-function",
@@ -5918,7 +6011,15 @@
       "cannabis-harms",
       "safety"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "safety",
+        "about": "lungs, with tobacco allowed for",
+        "participants": 881
+      }
+    ]
   },
   {
     "id": "rustagi-2026-asthma-copd",
@@ -5968,6 +6069,14 @@
         "value": 1.27,
         "low": 1.1,
         "high": 1.46
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "safety",
+        "about": "asthma in people who never smoked tobacco",
+        "participants": 7277
       }
     ]
   },
@@ -6718,7 +6827,15 @@
       "safety",
       "driving"
     ],
-    "outcome": "safety"
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "too-much",
+        "result": "safety",
+        "about": "driving after a brownie with THC",
+        "participants": 25
+      }
+    ]
   },
   {
     "id": "simmons-2022-cannabis-alcohol-driving",
@@ -8179,6 +8296,12 @@
     "outcomes": [
       {
         "topic": "pain",
+        "result": "mixed",
+        "about": "sore muscles after exercise",
+        "participants": 40
+      },
+      {
+        "topic": "exercise",
         "result": "mixed",
         "about": "sore muscles after exercise",
         "participants": 40
@@ -9788,7 +9911,15 @@
       "safety"
     ],
     "outcome": "safety",
-    "checkNote": "The paper prints the corrected gap in cadmium as 1.22 micrograms per litre. That is more than five times the typical level in its own table, so the figure may be a ratio. We therefore give no size for the gap."
+    "checkNote": "The paper prints the corrected gap in cadmium as 1.22 micrograms per litre. That is more than five times the typical level in its own table, so the figure may be a ratio. We therefore give no size for the gap.",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "safety",
+        "about": "metals in the blood without tobacco",
+        "participants": 358
+      }
+    ]
   },
   {
     "id": "jameson-2022-contaminants",
@@ -10319,7 +10450,15 @@
     "topics": [
       "cannabis-harms"
     ],
-    "outcome": "effect"
+    "outcome": "effect",
+    "outcomes": [
+      {
+        "topic": "too-much",
+        "result": "effect",
+        "about": "attacks of vomiting from regular use",
+        "participants": 30
+      }
+    ]
   },
   {
     "id": "dean-2020-capsaicin-vomiting",
@@ -10382,5 +10521,2798 @@
       "cannabis-harms"
     ],
     "outcome": "safety"
+  },
+  {
+    "id": "velayudhan-2024-side-effects-older",
+    "title": "Adverse events caused by cannabinoids in middle aged and older adults for all indications: a meta-analysis of incidence rate difference",
+    "authors": "Velayudhan L, Pisani S, Dugonjic M, McGoohan K, Bhattacharyya S",
+    "year": 2024,
+    "journal": "Age and Ageing",
+    "doi": "10.1093/ageing/afae261",
+    "pmid": "39602500",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39602500/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 58 trials with 6,611 people, whose average age ranged from 50 to 87 years. 3,450 of them got a cannabinoid medicine. Counted for 1,000 people over a year, there were 18.83 more side effects with THC alone than in the comparison groups (range 1.47 to 55.79) and 19.37 more with THC and CBD together (range 4.24 to 45.47). With THC people were more often dizzy, drowsy or unsteady or had trouble with thinking, and with THC and CBD together they were also more often disoriented. Falls, serious side effects and deaths were not clearly more common.",
+    "plain": "In 58 trials, older people on medicines with THC were more often dizzy, drowsy and unsteady. Falls and serious side effects were not clearly more common.",
+    "limitations": "Falls and injuries could be compared in only 15 trials with THC and 10 with THC and CBD, many of the trials were short, and side effects were not always fully reported. The ranges are very wide. People younger than 50 were included too, as only the average age of a trial had to be 50 or more. The abstract says that several side effects rose with the amount of THC. In the paper's own table the figures for dry mouth, dizziness, balance and drowsiness point the other way, so this stays unclear.",
+    "interests": "Two authors worked with Beckley Canopy Therapeutics and Canopy Growth, which gave the study medicine for other research free of charge. One of them had speaker or advisory fees from three medicine companies, paid as research support.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "velayudhan-2021-safety-over-50",
+    "title": "Safety and tolerability of natural and synthetic cannabinoids in adults aged over 50 years: A systematic review and meta-analysis",
+    "authors": "Velayudhan L, McGoohan K, Bhattacharyya S",
+    "year": 2021,
+    "journal": "PLoS Medicine",
+    "doi": "10.1371/journal.pmed.1003524",
+    "pmid": "33780450",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33780450/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. An earlier review by the same team pooled 46 trials of cannabinoid medicines with 6,216 people, 58.6 years old on average. Side effects were 1.42 times as common with THC as in the comparison groups (range 1.12 to 1.78), and 1.58 times as common with THC and CBD together (range 1.26 to 1.98). Dry mouth, dizziness and drowsiness stood out. With THC and CBD together more people stopped because of side effects, 1.40 times as many (range 1.08 to 1.80). With CBD alone side effects were not clearly more common (1.02, range 0.90 to 1.16).",
+    "plain": "In 46 trials, side effects such as dizziness and drowsiness were more common with THC medicines than in the comparison groups.",
+    "limitations": "Only 4 of the trials, with 68 people, took nobody younger than 65, so this says little about that age. The evidence on CBD alone is mostly of low quality. Serious side effects were not clearly more common with THC. They were once the authors added 10 trials that they estimate are missing (1.46 times, range 1.09 to 1.95). The newer review by this team builds on the same trials, so the two do not count as separate evidence.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "side effects, with THC",
+        "unit": "times",
+        "value": 1.42,
+        "low": 1.12,
+        "high": 1.78
+      },
+      {
+        "of": "side effects, with THC and CBD together",
+        "unit": "times",
+        "value": 1.58,
+        "low": 1.26,
+        "high": 1.98
+      },
+      {
+        "of": "stopping because of side effects, with THC and CBD together",
+        "unit": "times",
+        "value": 1.4,
+        "low": 1.08,
+        "high": 1.8
+      },
+      {
+        "of": "side effects, with CBD alone",
+        "unit": "times",
+        "value": 1.02,
+        "low": 0.9,
+        "high": 1.16
+      }
+    ]
+  },
+  {
+    "id": "ahmed-2014-thc-tablet-older",
+    "title": "Safety and pharmacokinetics of oral delta-9-tetrahydrocannabinol in healthy older subjects: a randomized controlled trial",
+    "authors": "Ahmed AI, van den Elsen GA, Colbers A, van der Marck MA, Burger DM, Feuth TB, Rikkert MG, Kramers C",
+    "year": 2014,
+    "journal": "European Neuropsychopharmacology",
+    "doi": "10.1016/j.euroneuro.2014.06.007",
+    "pmid": "25035121",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25035121/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 12 healthy people, 72 years old on average, swallowed a tablet with 3, 5 or 6.5 mg of THC or a placebo, each on a different day. With 6.5 mg they reported more side effects than with the smaller amounts or placebo. Drowsiness (27%) and dry mouth (11%) were the most common. The effects of THC were smaller than those reported earlier in young adults.",
+    "plain": "In 12 healthy people with an average age of 72, a tablet with more THC brought more side effects, most often drowsiness.",
+    "limitations": "Very few people, all of them healthy, and a single tablet at a time. Only 11 could be analysed. The comparison with young adults rests on earlier studies, as no young people took part. The amount of THC in the blood differed a lot from person to person. The authors say that data on frail older people are still missing.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "nielsen-2025-older-poor-appetite",
+    "title": "The appetite stimulating effect and safety of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) in older patients with poor appetite: A triple-blinded, randomized, placebo-controlled, cross-over trial",
+    "authors": "Nielsen RL, Bornæs O, Christensen LWS, Juul-Larsen HG, Storgaard IK, Kallemose T, Jørgensen LM, Jawad BN, Altintas I, Lund TM, Rasmussen HH, Munk T, et al",
+    "year": 2025,
+    "journal": "Clinical Nutrition",
+    "doi": "10.1016/j.clnu.2025.02.024",
+    "pmid": "40069983",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40069983/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 17 people aged 65 or older with a poor appetite got a mouth spray with THC and CBD twice in one day, and placebo on another day. They ate only 10 kilocalories more with the spray, a gap that may be chance (range 55 fewer to 75 more). 16 side effects were possibly linked to the spray, but 5 of those came up during placebo. All 16 were mild.",
+    "plain": "In 17 older people with a poor appetite, a spray with THC and CBD did not make them eat more than placebo on that day.",
+    "limitations": "Few people and a single day, so it says nothing about daily use or about weight. Each of the two doses held 8.1 mg of THC and 7.5 mg of CBD. The abstract does not say which side effects people had.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "myran-2026-falls-after-cannabis-visit",
+    "title": "Emergency department visits due to cannabis and risk of subsequent visits for falls: population based cohort study",
+    "authors": "Myran DT, Pugliese M, MacDonald-Spracklin R, Waqar A, Stall NM, Grewal K, Borgundvaag B, Webber C, Sood MM",
+    "year": 2026,
+    "journal": "BMJ",
+    "doi": "10.1136/bmj-2026-101251",
+    "pmid": "43126568",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43126568/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In Ontario, 3,197,822 adults aged 50 or older visited an emergency department, 8,371 of them because of cannabis. Within 3 years 13.0% of the cannabis group came back after a fall, against 7.6% of the others. After other illnesses and medicines were counted in, the risk was 1.37 times as high (range 1.25 to 1.52). In people aged 65 or older it was also 1.37 times as high (range 1.13 to 1.67).",
+    "plain": "People aged 50 or older who needed emergency care because of cannabis came back after a fall more often than other emergency patients.",
+    "limitations": "It covers only people who needed emergency care because of cannabis, which may mean heavy use. It says little about older people who use less. The cannabis group also had more mental illness and used other substances more often, and not every difference can be counted in. Falls that did not lead to an emergency department are missing. The abstract does not say what kind of cannabis people had used.",
+    "interests": "One author reports consulting fees from AstraZeneca. The institute behind the study is funded by two ministries of Ontario.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a fall that needs emergency care, age 50 or older",
+        "unit": "times",
+        "value": 1.37,
+        "low": 1.25,
+        "high": 1.52
+      },
+      {
+        "of": "a fall that needs emergency care, age 65 or older",
+        "unit": "times",
+        "value": 1.37,
+        "low": 1.13,
+        "high": 1.67
+      }
+    ]
+  },
+  {
+    "id": "babu-2026-falls-blood-tests",
+    "title": "Relationship of Ethanol, Cannabinoids, Benzodiazepines, and Opioids to Serious Injuries from Falls in Adults Aged 55 and Older",
+    "authors": "Babu KM, Haddad YK, Krotulski AJ, Causey ST, Vargas-Torres CC, Martinez PM, Goldberg EM, Dorfman JD, Bailey M, Chapman BP, Graham P, Lai JT, et al",
+    "year": 2026,
+    "journal": "The Journal of Emergency Medicine",
+    "doi": "10.1016/j.jemermed.2025.12.017",
+    "pmid": "41894896",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41894896/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 274 people aged 55 or older came to a US trauma centre after a fall, and their blood was tested. Cannabinoids were found in 9.1% of them, 25 people. That was not linked to broken bones, bleeding in the skull, a hospital stay or death. Alcohol was found in 18.6% and opioids in 21.2%.",
+    "plain": "Among older people treated after a serious fall, those with cannabis in their blood did not clearly have worse injuries. Only 25 people had it.",
+    "limitations": "With only 25 people, a real link could easily be missed. Everybody here had already fallen, so the study cannot tell whether cannabis makes a fall more likely. It covers one trauma centre and people who were checked for serious injuries. How long before the fall somebody had used cannabis is not known.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "stall-2024-older-poisonings-edibles",
+    "title": "Edible Cannabis Legalization and Cannabis Poisonings in Older Adults",
+    "authors": "Stall NM, Shi S, Malikov K, Wang S, Rochon PA, Hillmer MP, Zipursky JS",
+    "year": 2024,
+    "journal": "JAMA Internal Medicine",
+    "doi": "10.1001/jamainternmed.2024.1331",
+    "pmid": "38767898",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38767898/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In Ontario, people aged 65 or older made 2,322 emergency visits for cannabis poisoning in 8 years. Compared with the time before cannabis was legal, the rate was 2.00 times as high once dried flower was sold (range 1.29 to 3.10) and 3.08 times as high once edibles were sold too (range 2.04 to 4.65). In 16.6% of the cases the person was also drunk, and 6.5% had dementia.",
+    "plain": "In Ontario, older people came to emergency departments for cannabis poisoning about three times as often once cannabis and edibles were legal.",
+    "limitations": "It cannot show that edibles were the reason. Cannabis was sold more widely in general, and the COVID-19 pandemic began soon after edibles came on the market. Poisonings treated elsewhere or not at all are missing. The paper counts visits and does not say how ill people became.",
+    "interests": "One author had fees from law firms for expert opinions on the safety of medicines. Another had grants from Canadian public health bodies.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "visits for cannabis poisoning, once dried flower was sold",
+        "unit": "times",
+        "value": 2.0,
+        "low": 1.29,
+        "high": 3.1
+      },
+      {
+        "of": "visits for cannabis poisoning, once edibles were sold too",
+        "unit": "times",
+        "value": 3.08,
+        "low": 2.04,
+        "high": 4.65
+      }
+    ]
+  },
+  {
+    "id": "han-2023-california-older-visits",
+    "title": "Trends in emergency department visits associated with cannabis use among older adults in California, 2005-2019",
+    "authors": "Han BH, Brennan JJ, Orozco MA, Moore AA, Castillo EM",
+    "year": 2023,
+    "journal": "Journal of the American Geriatrics Society",
+    "doi": "10.1111/jgs.18180",
+    "pmid": "36622838",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36622838/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In California, emergency visits with cannabis among the diagnoses rose from 366 in 2005 to 12,167 in 2019 in people aged 65 or older. Out of 100,000 emergency visits that was 20.7 at first and 395.0 at the end. The rate was highest from 65 to 74 years, and in people with more illnesses.",
+    "plain": "In California, emergency visits of older people in which cannabis was recorded became far more common between 2005 and 2019.",
+    "limitations": "A visit counted as soon as cannabis stood among the diagnoses, so cannabis need not have been the reason for it. Visits were counted, not people. The codes for diagnoses changed in 2015, which may explain part of the rise. From 2017 on the rise slowed down. The abstract gives the rise as 1804%, the paper itself as 1808.2%.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "han-2026-older-use-disorder",
+    "title": "Cannabis use and cannabis use disorder among older adults in the USA",
+    "authors": "Han BH, Eschliman EL, Palamar JJ, Triguero Roura M, Mauro PM",
+    "year": 2026,
+    "journal": "Addiction",
+    "doi": "10.1111/add.70600",
+    "pmid": "42802914",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42802914/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 21,189 people aged 65 or older in the US answered a survey between 2021 and 2024. 8.9% had used cannabis in the past 12 months, with 7.2% in 2021 and 10.5% in 2024. Of those who had, 11.4% met the criteria for a cannabis use disorder, most often a mild one. That was 4.94 times as likely in people who smoked it as in those who did not (range 2.39 to 10.23).",
+    "plain": "In a US survey, about one in nine older people who had used cannabis in the past year met the criteria for a cannabis use disorder.",
+    "limitations": "People answered about themselves, once, and some may not have admitted their use. People in care homes and other institutions were left out. Only 217 people with a disorder were found, so comparisons among them are rough. The survey is no substitute for an interview with a doctor. In the text of the paper the figure for smoking also stands for frequent use, where the table shows 5.03.",
+    "interests": "One author has been a consultant for a US drug enforcement program.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a cannabis use disorder, among those who smoke it",
+        "unit": "times",
+        "value": 4.94,
+        "low": 2.39,
+        "high": 10.23
+      }
+    ]
+  },
+  {
+    "id": "berete-2025-older-medicine-interactions",
+    "title": "Concomitant use of medical cannabis and drugs associated with risks of interaction in older patients: a longitudinal cohort study",
+    "authors": "Bérété ZC, Sebgo AA, Eurich DT, Dubois C, Dyck JR, Hanlon JG, Zongo A",
+    "year": 2025,
+    "journal": "Age and Ageing",
+    "doi": "10.1093/ageing/afaf359",
+    "pmid": "41396801",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41396801/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 12,599 people aged 66 or older in Ontario got an authorisation for medical cannabis. Of 3,926 who also had a medicine where the dose is critical, 34 (0.88%) had a poisoning from a medicine, against 0.34% of similar people without cannabis. That is 2.61 times as many (range 1.42 to 4.79). With the blood thinner warfarin, bleeding was not clearly more common: 28 of 378 people with cannabis and 108 of 1,646 without (1.19 times, range 0.71 to 1.98).",
+    "plain": "Older people with medical cannabis had poisonings from medicines where the dose is critical more often. Bleeding with warfarin was not clearly more common.",
+    "limitations": "Such poisonings were rare, so the figure rests on few people. Nobody knows what kind of cannabis people got or how they used it. The groups may also differ in ways that the records do not show. The data end in 2019. People with cannabis and the thyroid medicine levothyroxine also had heart failure more often, and the abstract gives no figure for it.",
+    "interests": "One author is a director and officer of Audacious Cannabis, which sells medical cannabis. Three held a grant with Aurora Cannabis as a partner, and one used to advise Canadian Cannabis Clinics. Paid for by the Canadian Institutes of Health Research.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "poisoning from a medicine where the dose is critical",
+        "unit": "times",
+        "value": 2.61,
+        "low": 1.42,
+        "high": 4.79
+      },
+      {
+        "of": "bleeding with warfarin",
+        "unit": "times",
+        "value": 1.19,
+        "low": 0.71,
+        "high": 1.98
+      }
+    ]
+  },
+  {
+    "id": "sznitman-2025-thinking-over-60",
+    "title": "History of cannabis use and cognitive function in older adults: findings from the UK biobank",
+    "authors": "Sznitman SR, Vered S, Weinstein G",
+    "year": 2025,
+    "journal": "Age and Ageing",
+    "doi": "10.1093/ageing/afaf319",
+    "pmid": "41189327",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41189327/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In UK health data, 67,713 people aged 60 or older did tests of thinking and memory on a computer. The 11,831 who had ever used cannabis did better on average. Only 502 still used it, and they did worse than former users in attention, planning and speed. About 5.7 years later former users had lost less in planning. The longer people had used cannabis, the more they had slowed down.",
+    "plain": "Older people who had once used cannabis did better in tests of thinking. Those who still used it did worse than former users.",
+    "limitations": "It cannot show that cannabis helps or harms. People who had used it had more often been to college and were better off, which may explain the better scores. Those harmed by heavy use may have died early or stayed away. With only 502 people who still used it, figures for them are rough. Amount and kind of cannabis were not recorded. The abstract does not mention that current users did worse than former users.",
+    "verification": "full-text",
+    "topics": [
+      "memory",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "delaporte-2026-delirium-after-surgery",
+    "title": "Preoperative Cannabis Use and Postoperative Delirium in Older Adults Undergoing Major Noncardiac Surgery",
+    "authors": "Delaporte A, Wingert T, Grogan T, Canales C, Chia PA, Cole D, Whittington RA, Cannesson M, Cooper ZD, Joosten A",
+    "year": 2026,
+    "journal": "Anesthesiology Open",
+    "doi": "10.1097/ao9.0000000000000007",
+    "pmid": "42272928",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42272928/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 5,171 people aged 60 or older had a major operation at one US hospital, and 79 of them were recorded as using cannabis. Confusion in the first 72 hours came up in 19.0% of those 79 and in 11.7% of the others. At first the odds were 3.47 times as high (range 1.03 to 11.65). Once the year of the operation was counted in, the gap could be chance (2.67 times, range 0.80 to 8.95).",
+    "plain": "After major surgery, confusion was recorded more often in older people who use cannabis, but that did not hold up in closer checks. Only 79 people used it.",
+    "limitations": "With only 79 people who used cannabis, a real risk could be missed just as easily. 59 of the 79 were also recorded as users of alcohol, against 4 of the 5,092 others. Patients reported their use themselves, so some use will be missing. Smoking of tobacco was not recorded. People with dementia or an earlier stroke were left out. The paper is a letter without an abstract.",
+    "interests": "One author gets study products from Canopy Growth, True Terpenes and Storz & Bickel for other research. The hospital and the department paid for this one.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "confusion after surgery, year of the operation counted in",
+        "unit": "times",
+        "value": 2.67,
+        "low": 0.8,
+        "high": 8.95
+      }
+    ]
+  },
+  {
+    "id": "di-ciano-2026-thinking-after-smoking",
+    "title": "The effects of naturalistic cannabis use on cognition and subjective experience in older adults with normal cognitive function",
+    "authors": "Di Ciano P, Le Foll B, Zhao S, Byrne P, Elzohairy Y, Brubacher JR, McGrath M, Brands B, Chen S, Wang W, Kaduri P, Wickens CM, et al",
+    "year": 2026,
+    "journal": "Journal of Psychopharmacology",
+    "doi": "10.1177/02698811251370975",
+    "pmid": "41178441",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41178441/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "31 people aged 65 to 78 smoked cannabis that they chose themselves, with 18.7% THC on average. They were tested on that day and on a day without cannabis. 60 minutes after smoking they did worse in a test of attention and planning. In a test of memory they held on to more of the words that they had learned. They felt strong effects.",
+    "plain": "An hour after smoking cannabis, older people did worse in a test of attention and planning. In a word test they did better.",
+    "limitations": "No placebo, so everybody knew that they had smoked cannabis. All were used to cannabis and had normal thinking, and 21 of the 31 were men. The abstract does not say how large the differences were. The number of people, the share of men and the team match a driving study in our library, so these may be the same people.",
+    "interests": "One author had research money from Canopy Growth and Indivior, and placebo products from Indiva.",
+    "verification": "abstract",
+    "topics": [
+      "memory",
+      "cannabis-harms"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "lo-2023-cbd-liver-review",
+    "title": "Cannabidiol-associated hepatotoxicity: A systematic review and meta-analysis",
+    "authors": "Lo LA, Christiansen A, Eadie L, Strickland JC, Kim DD, Boivin M, Barr AM, MacCallum CA",
+    "year": 2023,
+    "journal": "Journal of Internal Medicine",
+    "doi": "10.1111/joim.13627",
+    "pmid": "36912195",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36912195/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. In 12 trials with 1,229 people, raised liver enzymes were more common with CBD than with placebo. The odds were 5.85 times as high (range 3.84 to 8.92). The odds of a liver injury caused by the medicine were 4.82 times as high (range 2.46 to 9.45). Over 28 trials, about seven in a hundred people on CBD had raised values and about three in a hundred had such an injury. The risk was higher with 1,000 mg or more a day and with epilepsy medicines, no injury was severe, and no case was reported in adults on less than 300 mg a day.",
+    "plain": "In 12 trials, raised liver enzymes were more common with CBD than with placebo. The risk was higher with large amounts and with epilepsy medicines.",
+    "limitations": "The abstract does not say how many people took less than 300 mg a day, so the lack of cases there does not prove that such amounts do no harm. It does not say how many people were children or had epilepsy, or how often the values went back to normal. The search ended in February 2022.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "raised liver enzymes, with CBD",
+        "unit": "times",
+        "value": 5.85,
+        "low": 3.84,
+        "high": 8.92
+      },
+      {
+        "of": "liver injury caused by the medicine, with CBD",
+        "unit": "times",
+        "value": 4.82,
+        "low": 2.46,
+        "high": 9.45
+      }
+    ]
+  },
+  {
+    "id": "watkins-2021-cbd-healthy-liver",
+    "title": "Cannabidiol and Abnormal Liver Chemistries in Healthy Adults: Results of a Phase I Clinical Trial",
+    "authors": "Watkins PB, Church RJ, Li J, Knappertz V",
+    "year": 2021,
+    "journal": "Clinical Pharmacology and Therapeutics",
+    "doi": "10.1002/cpt.2071",
+    "pmid": "33022751",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33022751/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 16 healthy adults took 1,500 mg of CBD a day, for about 3.5 weeks at most. In 7 of them a liver enzyme rose above the normal limit. In 5 it rose to more than 5 times the limit, which counts as a liver injury caused by a medicine. 6 people with raised values had to stop, and some of them had fever, vomiting or stomach pain. In all, 14 of the 16 had side effects, most often diarrhoea.",
+    "plain": "In 7 of 16 healthy adults on a large daily amount of CBD, a liver enzyme rose above the normal limit within weeks.",
+    "limitations": "There was no placebo group, and 16 people are few. The authors say that the amount is probably far above what people use with products from a shop. 3 of the 5 people with the highest values had also taken the painkiller acetaminophen, which the authors think is an unlikely cause. Why some people react and others do not stayed open.",
+    "interests": "Paid for by GW Research, which makes this CBD medicine. Two authors are paid consultants for the company, and two work for Greenwich Biosciences.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "design": "open"
+  },
+  {
+    "id": "kaufmann-2023-cbd-users-liver",
+    "title": "Observed Impact of Long-Term Consumption of Oral Cannabidiol on Liver Function in Healthy Adults",
+    "authors": "Kaufmann R, Aqua K, Lombardo J, Lee M",
+    "year": 2023,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2021.0114",
+    "pmid": "34918948",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34918948/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "NULL RESULT. 839 adults who already used CBD products had their liver values tested after at least 30 days. They took 50.3 mg a day on average. A liver enzyme was raised in 9.1% of them, against 8.9% in the general US population. People who took more CBD did not have higher values. Of all 1,475 people who had joined, 33 reported a side effect, and the authors saw 2 of those as possibly linked to CBD.",
+    "plain": "Among 839 people who used CBD products, raised liver values were not clearly more common than in the general US population.",
+    "limitations": "Nobody without CBD was tested. The figure for the general population comes from 1999 to 2002. People with a known liver disease or certain medicines were kept out, so their values could be expected to be better than average. Many who joined did not finish, and the paper does not say why. Of 76 people with a raised value only 33 were tested again. For two other blood values the abstract and the table give slightly different figures.",
+    "interests": "Paid for by 12 companies that sell CBD, which also found the people and gave the products. Three of the four authors have been consultants for companies in the trade.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "design": "open"
+  },
+  {
+    "id": "scarborough-2026-advanced-cancer-liver",
+    "title": "Liver enzyme effects of medicinal cannabis in advanced cancer: a substudy of two randomised trials",
+    "authors": "Scarborough L, Hardy J, Gurgenci T, Huggett G, Pelecanos A, Webb L, Greer R, Good P",
+    "year": 2026,
+    "journal": "BMJ Supportive & Palliative Care",
+    "doi": "10.1136/spcare-2025-005837",
+    "pmid": "41429435",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41429435/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. In two trials, 287 people with advanced cancer got CBD, THC with CBD, or placebo for 28 days. Liver enzymes did not rise because of the cannabis medicines, which held up to 600 mg of CBD a day. Nobody on them reached 3 times the normal limit, or 5 times in people whose cancer had spread to the liver. CBD alone and THC with CBD did not clearly differ.",
+    "plain": "In two trials with people who had advanced cancer, medicines with CBD did not raise liver enzymes over 28 days.",
+    "limitations": "It covers 4 weeks only. The abstract does not say how many people got placebo, how many reached the full amount, or how many were still there at the end. It gives no side effects other than those on the liver.",
+    "verification": "abstract",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "taylor-2019-cbd-damaged-liver",
+    "title": "A Phase 1, Open-Label, Parallel-Group, Single-Dose Trial of the Pharmacokinetics and Safety of Cannabidiol (CBD) in Subjects With Mild to Severe Hepatic Impairment",
+    "authors": "Taylor L, Crockett J, Tayo B, Morrison G",
+    "year": 2019,
+    "journal": "Journal of Clinical Pharmacology",
+    "doi": "10.1002/jcph.1412",
+    "pmid": "30921490",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30921490/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 30 people swallowed a single dose of 200 mg of CBD: 8 with mild, 8 with moderate and 6 with severe liver damage, and 8 with a healthy liver. In all, people with moderate damage had 2.45 times as much CBD in the blood as healthy people (90% range 1.50 to 4.01). With severe damage it was 5.15 times as much (90% range 2.94 to 9.00). With mild damage the difference could be chance. Two people had side effects, all of them mild.",
+    "plain": "After one dose of CBD, people with a badly damaged liver had about five times as much CBD in the blood as healthy people.",
+    "limitations": "One single dose in few people, so it does not show what daily CBD does to a damaged liver. All 30 people were white. The ranges are 90% ranges, which are narrower than the ones most studies give.",
+    "interests": "Paid for by GW Research, which makes this CBD medicine. Four authors work for the company and own shares in it.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "design": "open",
+    "ranges": [
+      {
+        "of": "CBD in the blood, with moderate liver damage",
+        "unit": "times",
+        "value": 2.45,
+        "low": 1.5,
+        "high": 4.01,
+        "level": 90
+      },
+      {
+        "of": "CBD in the blood, with severe liver damage",
+        "unit": "times",
+        "value": 5.15,
+        "low": 2.94,
+        "high": 9.0,
+        "level": 90
+      }
+    ]
+  },
+  {
+    "id": "farooqui-2019-liver-scarring-review",
+    "title": "Marijuana is not associated with progression of hepatic fibrosis in liver disease: a systematic review and meta-analysis",
+    "authors": "Farooqui MT, Khan MA, Cholankeril G, Khan Z, Mohammed Abdul MK, Li AA, Shah N, Wu L, Haq K, Solanki S, Kim D, Ahmed A",
+    "year": 2019,
+    "journal": "European Journal of Gastroenterology & Hepatology",
+    "doi": "10.1097/MEG.0000000000001263",
+    "pmid": "30234644",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30234644/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review pooled 9 studies that looked at the liver in people who used cannabis and people who did not. In hepatitis C, scarring of the liver was not clearly more common with cannabis, but the range is very wide (1.96 times, range 0.78 to 4.92). In people with both hepatitis C and HIV, scarring did not get worse faster (1.03 times, range 0.96 to 1.11). Fatty liver was less common in people who used cannabis (0.80 times, range 0.75 to 0.86).",
+    "plain": "In pooled studies, cannabis use did not clearly go with more scarring of the liver. Fatty liver was less common, which does not show that cannabis protects.",
+    "limitations": "Almost everyone in the review comes from one set of US hospital records, and most studies looked at people only once. The studies on hepatitis C disagree with each other. Only 2 studies, with 1,265 people, followed the scarring over time. The full text gives a slightly different figure for that, 1.00 (range 0.93 to 1.07). The abstract also counts the figure for fatty liver as one for scarring. Two of the 9 studies, on hepatitis C, also stand on their own in our library.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "scarring of the liver, in hepatitis C",
+        "unit": "times",
+        "value": 1.96,
+        "low": 0.78,
+        "high": 4.92
+      },
+      {
+        "of": "faster scarring, in hepatitis C with HIV",
+        "unit": "times",
+        "value": 1.03,
+        "low": 0.96,
+        "high": 1.11
+      },
+      {
+        "of": "fatty liver",
+        "unit": "times",
+        "value": 0.8,
+        "low": 0.75,
+        "high": 0.86
+      }
+    ]
+  },
+  {
+    "id": "zhou-2026-metabolic-disease-uk",
+    "title": "Association between cannabis use and risk of metabolic disease in UK biobank",
+    "authors": "Zhou S, He J, Chen X, Lee CS, Zhang L, Hu Y, Liang Z",
+    "year": 2026,
+    "journal": "Nutrition, Metabolism and Cardiovascular Diseases",
+    "doi": "10.1016/j.numecd.2026.104762",
+    "pmid": "42115075",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42115075/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "91,002 people in UK health data had no metabolic disease at the start and were followed. Fatty liver was not clearly more or less common in those who used cannabis. Type 2 diabetes was less common, at 0.82 times (range 0.69 to 0.99).",
+    "plain": "In UK health data, people who used cannabis did not get fatty liver clearly more or less often. They got type 2 diabetes less often.",
+    "limitations": "The abstract gives no figure for fatty liver, so we cannot tell how large a difference could have been missed. It does not say how many people used cannabis or how long they were followed. In people with a body mass index over 30, moderate use went with more metabolic disease (1.26 times). Nobody was given anything, so other differences between the groups may explain the results.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "type 2 diabetes",
+        "unit": "times",
+        "value": 0.82,
+        "low": 0.69,
+        "high": 0.99
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "liver",
+        "result": "null",
+        "about": "fatty liver",
+        "participants": 91002
+      },
+      {
+        "topic": "diabetes",
+        "result": "effect",
+        "about": "type 2 diabetes",
+        "participants": 91002
+      }
+    ]
+  },
+  {
+    "id": "hezode-2008-hepatitis-c-fatty-liver",
+    "title": "Daily cannabis use: a novel risk factor of steatosis severity in patients with chronic hepatitis C",
+    "authors": "Hézode C, Zafrani ES, Roudot-Thoraval F, Costentin C, Hessami A, Bouvier-Alias M, Medkour F, Pawlostky JM, Lotersztajn S, Mallat A",
+    "year": 2008,
+    "journal": "Gastroenterology",
+    "doi": "10.1053/j.gastro.2007.11.039",
+    "pmid": "18242211",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18242211/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 315 people with untreated hepatitis C had a small piece of their liver examined. 24.1% of them smoked cannabis every day. In these daily smokers the odds of a very fatty liver were 2.1 times as high (range 1.01 to 4.5).",
+    "plain": "Among people with untreated hepatitis C, those who smoked cannabis every day more often had a very fatty liver.",
+    "limitations": "Cannabis use and the liver were looked at once, at the same time, so it cannot show which came first. The lower end of the range almost reaches no difference. Other things counted more, such as diabetes and the type of the virus. It covers hepatitis C only.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a very fatty liver, in daily smokers with hepatitis C",
+        "unit": "times",
+        "value": 2.1,
+        "low": 1.01,
+        "high": 4.5
+      }
+    ]
+  },
+  {
+    "id": "brunet-2013-hiv-hepatitis-c-progression",
+    "title": "Marijuana smoking does not accelerate progression of liver disease in HIV-hepatitis C coinfection: a longitudinal cohort analysis",
+    "authors": "Brunet L, Moodie EE, Rollet K, Cooper C, Walmsley S, Potter M, Klein MB",
+    "year": 2013,
+    "journal": "Clinical Infectious Diseases",
+    "doi": "10.1093/cid/cit378",
+    "pmid": "23811492",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23811492/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 690 people in Canada with HIV and hepatitis C were followed for about 2.7 years. At the start 53% had smoked cannabis in the past 6 months, typically 7 joints a week. With every 10 joints more a week, marked scarring of the liver did not come clearly faster (1.02 times, range 0.93 to 1.12). Cirrhosis or liver failure found by doctors was slightly more common (1.13 times, range 1.01 to 1.28). When only smoking from 6 to 12 months earlier was counted, that could be chance too (1.10 times, range 0.95 to 1.26).",
+    "plain": "In people with HIV and hepatitis C, scarring of the liver did not clearly come faster in those who smoked more cannabis.",
+    "limitations": "The time was short for a liver disease, and only 16 people got cirrhosis or liver failure. Scarring was judged from blood values, not from a piece of the liver. About four in ten smokers used cannabis against symptoms, so illness may lead to more smoking and not the other way round. Eaten cannabis was not asked about.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "marked scarring of the liver, per 10 joints more a week",
+        "unit": "times",
+        "value": 1.02,
+        "low": 0.93,
+        "high": 1.12
+      },
+      {
+        "of": "cirrhosis or liver failure, per 10 joints more a week",
+        "unit": "times",
+        "value": 1.13,
+        "low": 1.01,
+        "high": 1.28
+      }
+    ]
+  },
+  {
+    "id": "alvina-2026-cirrhosis-use-disorder",
+    "title": "Unmasking the Burden of Cannabis in Cirrhosis: A Propensity-Matched Real-World Analysis",
+    "authors": "Alvina F, Onwuzo CN, Hussain A, Moka AO, Razeq RA, Onwuzo S",
+    "year": 2026,
+    "journal": "Acta Gastroenterologica Latinoamericana",
+    "doi": "10.52787/agl.v56i2.592",
+    "pmid": "42602534",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42602534/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US health records, 46,168 people with cirrhosis and a cannabis use disorder were compared with the same number of similar people with cirrhosis alone. Within 1 year the odds of dying were 1.086 times as high with the disorder (range 1.052 to 1.121). The odds of intensive care were 1.400 times as high (range 1.348 to 1.453), and those of pneumonia 1.212 times (range 1.158 to 1.268).",
+    "plain": "People with cirrhosis and a cannabis use disorder needed intensive care more often within a year than similar people with cirrhosis alone.",
+    "limitations": "The records used did not show how much people drank, whether they smoked tobacco or what had caused the cirrhosis, so these may explain the gap. The difference in deaths is small. A use disorder is not the same as occasional use. One sentence in the results says the opposite, that people without the disorder did worse. The abstract and the conclusion speak against it, so it looks like a slip.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "death within a year, with cirrhosis",
+        "unit": "times",
+        "value": 1.086,
+        "low": 1.052,
+        "high": 1.121
+      },
+      {
+        "of": "intensive care within a year, with cirrhosis",
+        "unit": "times",
+        "value": 1.4,
+        "low": 1.348,
+        "high": 1.453
+      },
+      {
+        "of": "pneumonia within a year, with cirrhosis",
+        "unit": "times",
+        "value": 1.212,
+        "low": 1.158,
+        "high": 1.268
+      }
+    ]
+  },
+  {
+    "id": "sobotka-2021-cirrhosis-hospital",
+    "title": "Cannabis use may reduce healthcare utilization and improve hospital outcomes in patients with cirrhosis",
+    "authors": "Sobotka LA, Mumtaz K, Hinton A, Kelly SG, Conteh LF, Michaels AJ, Hanje AJ, Wellner MR",
+    "year": 2021,
+    "journal": "Annals of Hepatology",
+    "doi": "10.1016/j.aohep.2020.10.008",
+    "pmid": "33157269",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33157269/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In hospital records from Colorado and Washington, cannabis use was noted in 370 of 17,520 people with cirrhosis in 2011 and in 1,162 of 21,917 in 2015, when it was legal. In 2015 those who used it died in hospital less often (0.68 times, range 0.51 to 0.91). Among people whose cirrhosis came neither from alcohol nor from hepatitis C, those who used cannabis were admitted more often with confusion caused by the liver (1.57 times, range 1.16 to 2.13).",
+    "plain": "People with cirrhosis who used cannabis died in hospital less often in two US states. Some of them came in with confusion caused by the liver more often.",
+    "limitations": "Cannabis use only counts here if somebody wrote it down, and it was noted in few people. Those who used it may have been younger or less ill in ways that the records do not show. People who never went to hospital are missing. The authors themselves call the results mixed and say that they need to be confirmed.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "death in hospital, with cirrhosis",
+        "unit": "times",
+        "value": 0.68,
+        "low": 0.51,
+        "high": 0.91
+      },
+      {
+        "of": "a hospital stay for confusion caused by the liver",
+        "unit": "times",
+        "value": 1.57,
+        "low": 1.16,
+        "high": 2.13
+      }
+    ]
+  },
+  {
+    "id": "runge-2025-liver-transplant",
+    "title": "Cannabis and liver transplant in the era of legalization: Effects of pretransplant cannabis use on postoperative opioid use and transplant outcomes",
+    "authors": "Runge A, Loeb B, Shui AM, Fenton C, Lai J, Rubin J",
+    "year": 2025,
+    "journal": "Liver Transplantation",
+    "doi": "10.1097/LVT.0000000000000585",
+    "pmid": "39976576",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39976576/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "4,236 people at a hospital in California were checked for a liver transplant, and 457 had cannabis in their urine. 1,450 got a new liver there, 125 of them with such a test. In the first 48 hours after the operation these 125 got more opioids. After that, opioids, days in hospital, new hospital stays and deaths within 90 days did not clearly differ.",
+    "plain": "After a liver transplant, people who had used cannabis got more opioids in the first 48 hours. Deaths within 90 days did not clearly differ.",
+    "limitations": "With 125 people, a rare harm could be missed. Urine was tested around the first check and not at the operation, so nobody knows who still used cannabis then. The test does not show how much somebody used and does not find CBD. People with cannabis in the urine got onto the waiting list 20% less often, so those who got a liver may be a selected group.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "fakhoury-2025-alcohol-liver-disease",
+    "title": "The Cannabinoid System as a Potential Novel Target for Alcohol-Associated Liver Disease: A Propensity-Matched Cohort Study",
+    "authors": "Fakhoury B, Jahagirdar V, Rama K, Hudson D, Wang W, Díaz LA, Arab JP",
+    "year": 2025,
+    "journal": "Liver International",
+    "doi": "10.1111/liv.70401",
+    "pmid": "41117396",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41117396/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In US health records, 33,114 people with an alcohol use disorder and a cannabis use disorder were compared with the same number of similar people with an alcohol use disorder alone. Within 3 years, liver disease caused by alcohol was recorded in 431 of them and in 703 of the others. The risk was 0.60 times as high (range 0.53 to 0.67), and that of dying 0.86 times (range 0.80 to 0.94).",
+    "plain": "Among people with an alcohol use disorder, liver disease was recorded less often in those with a cannabis use disorder too. That does not show that cannabis protects.",
+    "limitations": "The records do not show how much people drank, so those with cannabis may simply have drunk less. Liver disease counts only if a doctor wrote it down. People who used cannabis without a disorder did not clearly die less often. The kind of cannabis is not known. A cannabis use disorder is an illness of its own.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "effect",
+    "ranges": [
+      {
+        "of": "liver disease caused by alcohol",
+        "unit": "times",
+        "value": 0.6,
+        "low": 0.53,
+        "high": 0.67
+      },
+      {
+        "of": "death within 3 years",
+        "unit": "times",
+        "value": 0.86,
+        "low": 0.8,
+        "high": 0.94
+      }
+    ]
+  },
+  {
+    "id": "spindle-2021-eaten-vaped-thc",
+    "title": "Assessment of cognitive and psychomotor impairment, subjective effects, and blood THC concentrations following acute administration of oral and vaporized cannabis",
+    "authors": "Spindle TR, Martin EL, Grabenauer M, Woodward T, Milburn MA, Vandrey R",
+    "year": 2021,
+    "journal": "Journal of Psychopharmacology",
+    "doi": "10.1177/02698811211021583",
+    "pmid": "34049452",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34049452/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 20 healthy adults who rarely use cannabis ate a brownie with 0, 10 or 25 mg of THC, or inhaled vapour with 0, 5 or 20 mg, in six sessions. After the 25 mg brownie they felt the effect from hour 1 to hour 6. With 20 mg as vapour it began at once and lasted until hour 5. THC in the blood was highest 2 hours after eating (3.06 ng/mL), but right after inhaling (37.24 ng/mL). With both high amounts people did worse on tests of attention and reaction, and reported a racing heart, nervousness and unpleasant feelings. Paranoid feelings rose with 20 mg as vapour. No side effect was serious.",
+    "plain": "Eaten THC was felt later than inhaled THC, and for up to 6 hours. High amounts of either brought a racing heart and nervousness.",
+    "limitations": "Only 20 people, one kind of brownie and one vaporizer. People were asked at most once an hour, so the exact start after eating is not known. It gave no more than 25 mg of THC, so it cannot show what happens with more. The lower amounts were felt too. On average they did not worsen the tests, which says nothing about any one person. People knew whether they ate or inhaled, but not how much THC was in it. 23 people were assigned by lot and 20 finished.",
+    "interests": "Paid for by the US National Institute of Justice and the US National Institute on Drug Abuse. Two authors have advised or been paid by cannabis companies. One author made one of the tests that was used and owns shares in the company that sells it.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety",
+      "driving"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "monte-2019-edibles-emergency",
+    "title": "Acute Illness Associated With Cannabis Use, by Route of Exposure: An Observational Study",
+    "authors": "Monte AA, Shelton SK, Mills E, Saben J, Hopkinson A, Sonn B, Devivo M, Chang T, Fox J, Brevik C, Williamson K, Abbott D",
+    "year": 2019,
+    "journal": "Annals of Internal Medicine",
+    "doi": "10.7326/M18-2809",
+    "pmid": "30909297",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30909297/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. At one hospital in Colorado, 2,567 emergency visits of adults from 2012 to 2016 were at least partly due to cannabis, and 238 of them (9.3%) to edibles. Visits after edibles were more often for sudden mental symptoms (18.0% against 10.9% after inhaling), intoxication (48% against 28%) and heart symptoms (8.0% against 3.1%). Visits after inhaling were more often for attacks of vomiting (18.0% against 8.4%) and more often led to a hospital stay (32.9% against 18.9%). From 2014 to 2016 edibles made up 10.7% of these visits, but only 0.32% of the THC sold in the state.",
+    "plain": "At one US hospital, edibles led to more emergency visits than their small share of sales would suggest, and more often for sudden mental symptoms. Most visits still came after inhaling.",
+    "limitations": "One hospital, looking back at records. It counts visits, not everyone who uses cannabis. People told the staff themselves what they had used. Where nothing was noted, in 135 visits, the researchers assumed inhaling. The amount was known in only 130 records, so it cannot say how much led to a visit. The share of THC sold is an estimate.",
+    "interests": "Paid for by the Colorado Department of Public Health and Environment. The lead author sits on the state's advisory committee on cannabis and public health.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety",
+      "heart"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "gorbenko-2025-selonabant-thc",
+    "title": "CB1 Receptor Antagonist Selonabant (ANEB-001) Blocks Acute THC Effects in Healthy Volunteers: A Phase II Randomized Controlled Trial",
+    "authors": "Gorbenko AA, Heuberger JAAC, Juachon M, Klaassen E, Tagen M, Lawler JF, Schneeberger D, Cundy KC, Klumpers LE, Groeneveld GJ",
+    "year": 2025,
+    "journal": "Clinical Pharmacology and Therapeutics",
+    "doi": "10.1002/cpt.3581",
+    "pmid": "39898464",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39898464/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "85 healthy adults who use cannabis now and then swallowed THC together with selonabant, a drug that blocks the receptor THC acts on, or with placebo (29 people). With 21 mg of THC, people on selonabant felt 80.4% to 82.8% less high than the 9 on placebo. Heart rate did not clearly differ. At the highest amount of the drug 30% vomited, against nobody on placebo. No side effect was serious.",
+    "plain": "A drug that blocks THC made healthy people feel far less high when both were swallowed together. Heart rate did not clearly change, and the highest amount made more people vomit.",
+    "limitations": "The drug was given at the same moment as the THC, not to people who were already unwell, and nobody was tested in an emergency department. So it does not show that it helps against intoxication. Groups were small, from 7 to 20 people. Higher amounts of THC were not tested. The results were not corrected for the many comparisons.",
+    "interests": "Paid for by Anebulo Pharmaceuticals, which develops the drug. Several authors work for the company, own shares in it or are paid by it.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "crippa-2012-acute-effects-medicines",
+    "title": "Pharmacological interventions in the treatment of the acute effects of cannabis: a systematic review of literature",
+    "authors": "Crippa JA, Derenusson GN, Chagas MH, Atakan Z, Martín-Santos R, Zuardi AW, Hallak JE",
+    "year": 2012,
+    "journal": "Harm Reduction Journal",
+    "doi": "10.1186/1477-7517-9-7",
+    "pmid": "22273390",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22273390/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "A review of 10 articles on medicines against the immediate effects of cannabis, found in a search up to October 2011. In trials propranolol and rimonabant slowed the fast heartbeat after cannabis. In one trial, 30 people with a psychosis brought on by cannabis got olanzapine or haloperidol for four weeks, and both did about equally well. No study had looked at panic attacks from cannabis. The authors call the evidence scarce.",
+    "plain": "Up to 2011 only 10 articles had tested medicines against the immediate effects of cannabis. The evidence was scarce, and no study had looked at panic attacks.",
+    "limitations": "Old, and a mix of small trials and single case reports. One of the trials of propranolol had six volunteers. Rimonabant was given two hours before the cannabis, so it shows prevention, not help for someone already unwell, and it can bring on depression. Where the abstract calls propranolol and rimonabant the most effective, that rests on very few people. The authors do not rate the quality of the studies.",
+    "interests": "Supported by a hospital foundation in Brazil and the government of Catalonia in Spain.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "heart"
+    ],
+    "outcome": "mixed",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "rock-2022-deaths-england",
+    "title": "Can cannabis kill? Characteristics of deaths following cannabis use in England (1998-2020)",
+    "authors": "Rock KL, Englund A, Morley S, Rice K, Copeland CS",
+    "year": 2022,
+    "journal": "Journal of Psychopharmacology",
+    "doi": "10.1177/02698811221115760",
+    "pmid": "35946604",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35946604/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study read reports on 3,455 people who died in England from 1998 to 2020 and had cannabinoids in the body. In 96% other drugs were found as well. In the 136 cases with cannabis alone, 62% had died of an injury: 47 had harmed themselves and 35 had died on the road. Poisoning by cannabis itself was given as the only cause in one death. Heart problems were the main cause in 4% of all cases.",
+    "plain": "Among 3,455 people who died in England with cannabis in the body, other drugs were nearly always found too. With cannabis alone, most had died of injuries, and one of cannabis itself.",
+    "limitations": "Coroners report to this programme voluntarily, and not every death is tested, so the true numbers are higher. Cannabinoids in the body do not prove that cannabis played a part, and a part it played can go unnoticed. The authors name 14 deaths in which cannabis was the underlying cause, but the details in the text do not add up to that. There is no comparison with people who did not use cannabis.",
+    "interests": "The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "heart"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "myran-2025-hospital-care-deaths",
+    "title": "Cannabis Use Disorder Emergency Department Visits and Hospitalizations and 5-Year Mortality",
+    "authors": "Myran DT, Pugliese M, McDonald AJ, Xiao J, Fischer B, Finkelstein Y, Tanuseputro P, Firth J, Pakpour A, Hsu CW, Chang WC, Solmi M",
+    "year": 2025,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2024.57852",
+    "pmid": "39913138",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39913138/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. This study compared 527,972 people in Ontario, Canada. 106,994 of them had come to hospital for the first time because of problem cannabis use, some of them intoxicated or poisoned. Within 5 years 3.5% of them had died, against 0.6% of people of the same age and sex. After mental illness, other drug use and chronic disease were allowed for, the risk of death was 2.79 times as high (range 2.62 to 2.97). The gap was widest for suicide (9.70 times, range 6.04 to 15.57).",
+    "plain": "People who came to hospital because of cannabis died more often in the next 5 years than others of their age, above all by suicide. That does not show that cannabis was the cause.",
+    "limitations": "These are people whose use had led to hospital care, not everyone who uses cannabis. They differ in many ways, and tobacco use and risky habits were not recorded, so it cannot show a cause. It counts deaths over years, not deaths right after use. The abstract in PubMed still holds two errors that the journal has corrected: it gives 3770 deaths in the comparison group instead of 2550, and calls 62.5% of the people female instead of male.",
+    "interests": "Paid for by the Canadian Institutes of Health Research. The lead author holds a Canada Research Chair, and the research institute is funded by the province of Ontario.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "death within the years of follow-up",
+        "unit": "times",
+        "value": 2.79,
+        "low": 2.62,
+        "high": 2.97
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "too-much",
+        "result": "safety",
+        "about": "deaths in the years after hospital care for cannabis",
+        "participants": 106994
+      }
+    ]
+  },
+  {
+    "id": "miro-2026-emergency-europe",
+    "title": "Changes in clinical features and severity in patients presenting to European emergency departments with acute cannabis toxicity over the 10-year period from 2013 to 2022",
+    "authors": "Miró Ò, Galicia M, Dargan PI, Wood DM, Dines AM, Heyerdahl F, Hovda KE, Giraudon I, Yates C, Liechti M, Vallersnes OM, Eyer F, et al",
+    "year": 2026,
+    "journal": "Addiction",
+    "doi": "10.1111/add.70233",
+    "pmid": "41230681",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41230681/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 40 emergency departments in 25 European countries recorded 3,839 visits for acute poisoning after cannabis alone from 2013 to 2022. Half of the patients were 25 or younger. The most common signs were anxiety (35%), agitation (22%), being drowsy or in a coma (21%) and vomiting (20%). 76% came by ambulance, 13% had to stay in hospital, 1% needed intensive care and 0.1% died. How severe the cases were did not change over the years.",
+    "plain": "In European emergency departments, people unwell from cannabis alone most often had anxiety, agitation, drowsiness or vomiting. 13% had to stay in hospital and 0.1% died.",
+    "limitations": "It shows only people who went to one of these hospitals, so not how often this happens among everyone who uses cannabis. Cannabis was often what people said, and the abstract does not tell how the product or the amount was checked. Nor does it say what those who died had died of. Only the abstract could be read.",
+    "interests": "Paid for by a programme of the European Union and by the citizens' community of Bern in Switzerland.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "schoeler-2024-psychosis-like-symptoms",
+    "title": "Assessing rates and predictors of cannabis-associated psychotic symptoms across observational, experimental and medical research",
+    "authors": "Schoeler T, Baldwin JR, Martin E, Barkhuizen W, Pingault JB",
+    "year": 2024,
+    "journal": "Nature Mental Health",
+    "doi": "10.1038/s44220-024-00261-x",
+    "pmid": "39005547",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39005547/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 162 studies with 210,283 people who had cannabis or THC. Psychosis-like symptoms, such as paranoia or seeing and hearing things, were reported by 19% in surveys and by 21% in experiments with THC, but by 2% in studies of cannabis as a medicine. In experiments they also came with placebo, in 11% against 25% with THC. About one in 200 had a full episode. More THC, a mental illness and a younger age went with more symptoms.",
+    "plain": "Psychosis-like symptoms were common with cannabis: about a fifth of people in surveys and experiments had some. A full episode was rare, in about one in 200.",
+    "limitations": "The results of the studies differ widely, because they asked about different things, from a passing odd feeling to treatment by a doctor. Surveys rely on memory and cannot show a cause. The number of people is given as 210,283 in the abstract and once as 201,283 in the text. The parts given there add up to the first.",
+    "interests": "Paid for by the Wellcome Trust. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "schoeler-2022-psychotic-emergency",
+    "title": "Rates and correlates of cannabis-associated psychotic symptoms in over 230,000 people who use cannabis",
+    "authors": "Schoeler T, Ferris J, Winstock AR",
+    "year": 2022,
+    "journal": "Translational Psychiatry",
+    "doi": "10.1038/s41398-022-02112-8",
+    "pmid": "36068202",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36068202/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In an online survey of 233,475 people who use cannabis, 0.47% said that they had once needed emergency treatment for hallucinations or paranoia after it (range 0.42 to 0.52). In the past year the risk was higher in those who had ever had a psychosis (14.01 times), in young people (2.66) and in those who mixed cannabis with tobacco (2.15). 56% felt normal again within a day, but in 21% it lasted longer than 4 weeks.",
+    "plain": "0.47% of people who use cannabis had once needed emergency treatment for hallucinations or paranoia. It was more common in young people and in those who mix it with tobacco.",
+    "limitations": "People chose to fill in the survey and told it from memory, so they do not stand for everyone. The question about ever was put to 85,366 of them, the one about the past year to 148,109. The risks were compared one by one, not corrected for other differences. So mixing with tobacco may only mark another habit, such as where people live or what they smoke. Nobody checked the diagnosis.",
+    "interests": "Paid for by the Wellcome Trust. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "anxiety"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "safety",
+        "about": "mixing cannabis with tobacco",
+        "participants": 148109
+      }
+    ]
+  },
+  {
+    "id": "bidwell-2020-concentrates",
+    "title": "Association of Naturalistic Administration of Cannabis Flower and Concentrates With Intoxication and Impairment",
+    "authors": "Bidwell LC, Ellingson JM, Karoly HC, YorkWilliams SL, Hitchcock LN, Tracy BL, Klawitter J, Sempio C, Bryan AD, Hutchison KE",
+    "year": 2020,
+    "journal": "JAMA Psychiatry",
+    "doi": "10.1001/jamapsychiatry.2020.0927",
+    "pmid": "32520316",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32520316/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 121 regular users bought legal cannabis and used as much as they liked: 55 smoked flower with 16% or 24% THC, and 66 used concentrates with 70% or 90%. Afterwards the concentrate users had more THC in the blood, 0.32 against 0.14 micrograms per mL. Memory for words and balance were worse after use. They were no worse with concentrates than with flower.",
+    "plain": "People who used concentrates had more than twice as much THC in the blood as people who used flower. Memory and balance got worse with both, by about as much.",
+    "limitations": "People used what they were used to, so the concentrate users may have been more used to THC. That may explain why they did no worse, and it says nothing about newcomers. There was no placebo. 133 people joined and 121 had complete results. They were followed for an hour after use. Only the abstract could be read.",
+    "interests": "Paid for by the US National Institutes of Health and the health department of the state of Colorado.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety",
+      "memory"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "rittiphairoj-2025-strong-products",
+    "title": "High-Concentration Delta-9-Tetrahydrocannabinol Cannabis Products and Mental Health Outcomes : A Systematic Review",
+    "authors": "Rittiphairoj T, Leslie L, Oberste JP, Yim TW, Tung G, Bero L, Riggs P, Hutchison K, Samet J, Li T",
+    "year": 2025,
+    "journal": "Annals of Internal Medicine",
+    "doi": "10.7326/ANNALS-24-03819",
+    "pmid": "40854216",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40854216/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 99 studies with 221,097 people on products with much THC, here more than 5 mg or 10% THC. Of the studies that did not test cannabis as a medicine, 70% found worse results for psychosis or schizophrenia and 75% for problem cannabis use. For anxiety it was 53% and for depression 41%. Among studies that did test it as a medicine, nearly half found a gain for anxiety (47%), and 24% found harm.",
+    "plain": "In most studies, products with much THC went with more psychosis and more problem use. For anxiety and depression the results pointed both ways.",
+    "limitations": "More than 95% of the studies had a moderate or high risk of bias. The review counts how many studies point each way, not how large the effect is. Its line for much THC is low, so it covers ordinary flower as well. Few studies looked at the products sold today. Only the abstract could be read.",
+    "interests": "Paid for by the state of Colorado, under a law of 2021.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "anxiety"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "choi-2021-poison-centers-older",
+    "title": "Cannabis and synthetic cannabinoid poison control center cases among adults aged 50+, 2009-2019",
+    "authors": "Choi NG, Marti CN, DiNitto DM, Baker SD",
+    "year": 2021,
+    "journal": "Clinical Toxicology",
+    "doi": "10.1080/15563650.2020.1806296",
+    "pmid": "32840426",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32840426/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. US poison centers recorded 5,201 cases from 2009 to 2019 in which cannabis or a synthetic cannabinoid was the only or main substance and the person was 50 or older. There were 61 cases in 2009 and 1,074 in 2019. Products other than the plant itself appeared far more often in later years. Severe outcomes were less likely with those than with the plant (0.75 times, range 0.56 to 0.99), and more likely with synthetic cannabinoids (2.07 times, range 1.60 to 2.66).",
+    "plain": "Calls to US poison centers about cannabis in people aged 50 or older rose from 61 in 2009 to 1,074 in 2019.",
+    "limitations": "Poison centers hear only of cases that someone reports, so this does not show how often it happens. More calls may also mean that more people know the number. Synthetic cannabinoids, which are made in a laboratory and not from the plant, are counted in the total. The abstract does not say how many cases were severe. Only the abstract could be read.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a severe outcome, other products against the plant",
+        "unit": "times",
+        "value": 0.75,
+        "low": 0.56,
+        "high": 0.99
+      },
+      {
+        "of": "a severe outcome, synthetic cannabinoids against the plant",
+        "unit": "times",
+        "value": 2.07,
+        "low": 1.6,
+        "high": 2.66
+      }
+    ]
+  },
+  {
+    "id": "costa-2027-quitting-tobacco-review",
+    "title": "Cannabis Co-use and endocannabinoid system modulation in tobacco use disorder",
+    "authors": "P A Costa G, Gómez O, R da Rocha L, Cerezo-Matias MA, Funaro MC, Bagdas D, Sofuoglu M, De Aquino JP",
+    "year": 2027,
+    "journal": "Neuroscience and Biobehavioral Reviews",
+    "doi": "10.1016/j.neubiorev.2026.107032",
+    "pmid": "42863773",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42863773/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 52 studies. In 18 of them, with 229,034 people who used tobacco, those who also used cannabis had 25% lower odds of quitting tobacco (0.75, range 0.67 to 0.83). Drugs that block the cannabinoid receptor CB1 made animals want less nicotine, but failed in people because of psychiatric side effects. CBD looked promising in small studies, one of which found 40% fewer cigarettes.",
+    "plain": "People who used both tobacco and cannabis had lower odds of quitting tobacco than those who used tobacco alone. Whether cannabis is the reason is not known.",
+    "limitations": "The 18 studies only observed people, so they show a link, not a cause, and their results differ a lot. Of the 52 studies, 15 were in animals or other laboratory work. The abstract says that CBD eased withdrawal, but the trial of CBD after a night without cigarettes that we hold found no change in withdrawal. Only the abstract could be read.",
+    "interests": "One author has received research support from two companies that make cannabinoid medicines. The others declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "the odds of quitting tobacco",
+        "unit": "times",
+        "value": 0.75,
+        "low": 0.67,
+        "high": 0.83
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "safety",
+        "about": "quitting tobacco",
+        "participants": 229034,
+        "studies": 18
+      }
+    ]
+  },
+  {
+    "id": "mcclure-2026-quitting-with-cannabis",
+    "title": "Determining the impact of cannabis use on tobacco cessation: Results from a prospective non-randomized tobacco treatment trial",
+    "authors": "McClure EA, Baker N, Tomko RL, Walters KJ, Chapman E, Carpenter MJ, Gray KM",
+    "year": 2026,
+    "journal": "Addiction",
+    "doi": "10.1111/add.70382",
+    "pmid": "41815093",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41815093/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 181 adults who smoked, 110 of whom also used cannabis regularly, got 12 weeks of help to quit cigarettes: the medicine varenicline, counselling and money for staying off tobacco. At the end 33% of those who used cannabis had quit, and 59% of those who did not. So people without cannabis were 1.63 times as likely to quit (range 1.14 to 2.33). How often people used cannabis made no clear difference.",
+    "plain": "With the same help, 33% of smokers who also used cannabis quit cigarettes, against 59% of those who did not. It cannot prove that cannabis was the reason.",
+    "limitations": "People were not assigned to cannabis, so the two groups may differ in other ways, although the researchers corrected for what they had measured. Fewer cannabis users came to the last visit (67% against 87%), and missing results were estimated. They also followed the medicine plan less often (45% against 71%). The abstract does not report side effects, and nobody knows how many stayed off cigarettes later. Two side results are swapped between the text and the table, which does not touch the main one.",
+    "interests": "Paid for by the US National Cancer Institute and another US public agency. Two authors declare work for other parties: one has advised drug makers, and one is a paid expert in lawsuits about e-cigarettes.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "quitting cigarettes without cannabis, compared with using it",
+        "unit": "times",
+        "value": 1.63,
+        "low": 1.14,
+        "high": 2.33
+      }
+    ]
+  },
+  {
+    "id": "westmaas-2021-cannabis-quitting",
+    "title": "Association between Smoking Cannabis and Quitting Cigarettes in a Large American Cancer Society Cohort",
+    "authors": "Westmaas JL, Strollo SE, Newton CC, Carter BD, Diver WR, Flanders WD, Stevens VL, Patel AV, Alcaraz KI, Thrul J, Jacobs EJ",
+    "year": 2021,
+    "journal": "Cancer Epidemiology, Biomarkers & Prevention",
+    "doi": "10.1158/1055-9965.EPI-20-1810",
+    "pmid": "34348959",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34348959/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 4,535 US adults who smoked cigarettes were asked again about 3 years later. Cigarettes had been given up by 36.2% of those who had never smoked cannabis, 34.1% of those who used to and 33.6% of those who had smoked it recently. These gaps may be chance. People who smoked cannabis often had not quit less either.",
+    "plain": "In a large US study, smokers who also smoked cannabis had not quit cigarettes clearly less often after about 3 years than those who did not.",
+    "limitations": "79.3% were women and 87.6% were White, so they do not stand for all smokers. 36.3% of the smokers who could have been included did not answer the second time. People said only later how much cannabis they had smoked at the start. A later review that pooled many studies did find less quitting. Edibles and vapes were not asked about.",
+    "interests": "Two authors declare outside interests, one in a company that offers a programme to stop smoking. The study belongs to the American Cancer Society.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "gilman-2025-cannabis-quitting-vapes",
+    "title": "Cannabis Use and Nicotine Vaping Cessation Outcomes: A Secondary Analysis of a Randomized Clinical Trial",
+    "authors": "Gilman JM, Cather C, Reeder HT, Evohr B, Pachas GN, Gray KM, McClure EA, Schuster RM, Evins AE",
+    "year": 2025,
+    "journal": "JAMA Network Open",
+    "doi": "10.1001/jamanetworkopen.2025.47799",
+    "pmid": "41385228",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41385228/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "NULL RESULT. 261 people aged 16 to 25 who wanted to stop or cut down vaping nicotine got the medicine varenicline, placebo or support by text message. After 12 weeks 33% of those who used no cannabis were off nicotine, 44% of those who used it on fewer than 4 days a week and 29% of those who used it on 4 to 7 days. The gap between the most frequent users and non-users may be chance (1.14, range 0.51 to 2.57).",
+    "plain": "Young people who used cannabis did not clearly find it harder to stop vaping nicotine than those who used none.",
+    "limitations": "It is about vaping, not cigarettes, and people who smoked tobacco regularly could not join. The medicine was assigned by lot, but cannabis use was not, so this part only compares people. One place in the US. The range is wide, so a real difference in either direction is possible. People reported their cannabis use themselves. Side effects are not the subject of this analysis. The abstract gives a P value of .32 for cannabis and the medicine together that belongs to another measure in the text, where it is .28.",
+    "interests": "Paid for by the US National Institutes of Health. Several authors declare outside work, some of it for drug makers.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "null",
+        "about": "stopping nicotine vapes",
+        "participants": 261
+      }
+    ],
+    "ranges": [
+      {
+        "of": "the odds of stopping, frequent users against non-users",
+        "unit": "times",
+        "value": 1.14,
+        "low": 0.51,
+        "high": 2.57
+      }
+    ]
+  },
+  {
+    "id": "morgan-2013-cbd-inhaler-smokers",
+    "title": "Cannabidiol reduces cigarette consumption in tobacco smokers: preliminary findings",
+    "authors": "Morgan CJ, Das RK, Joye A, Curran HV, Kamboj SK",
+    "year": 2013,
+    "journal": "Addictive Behaviors",
+    "doi": "10.1016/j.addbeh.2013.03.011",
+    "pmid": "23685330",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23685330/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "24 smokers who wanted to stop got an inhaler with CBD or with placebo for one week, 12 in each group, and were told to use it when they felt the urge to smoke. Those with CBD smoked about 40% fewer cigarettes in that week. With placebo the number did not change.",
+    "plain": "In a first small trial, smokers with a CBD inhaler smoked about 40% fewer cigarettes in one week. With placebo nothing changed.",
+    "limitations": "A pilot with 12 people per group and one week. The abstract reports the change in each group, but no direct comparison of the two. It does not say that anyone quit. Side effects are not mentioned. We found no larger trial that repeated it. Only the abstract could be read.",
+    "interests": "Paid for by the UK Medical Research Council.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "hindocha-2018-cbd-withdrawal",
+    "title": "Cannabidiol reverses attentional bias to cigarette cues in a human experimental model of tobacco withdrawal",
+    "authors": "Hindocha C, Freeman TP, Grabski M, Stroud JB, Crudgington H, Davies AC, Das RK, Lawn W, Morgan CJA, Curran HV",
+    "year": 2018,
+    "journal": "Addiction",
+    "doi": "10.1111/add.14243",
+    "pmid": "29714034",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29714034/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "30 dependent smokers who were not planning to quit went without cigarettes overnight and then swallowed 800 mg of CBD once, and placebo on another day. With CBD, pictures of cigarettes caught their attention less and seemed less pleasant. Craving and withdrawal were the same as with placebo. Side effects did not differ. The upper blood pressure was 3.40 points lower with CBD.",
+    "plain": "One large amount of CBD made pictures of cigarettes less attractive to smokers after a night without smoking. It did not ease craving or withdrawal.",
+    "limitations": "One dose in a laboratory, in people who were not trying to quit. It measured where the eyes went on a screen, not whether anyone smoked less. Attention to pictures is an unsteady measure. Longer use was not tested.",
+    "interests": "Paid for by the UK Medical Research Council. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "hindocha-2017-joint-with-tobacco",
+    "title": "Acute memory and psychotomimetic effects of cannabis and tobacco both 'joint' and individually: a placebo-controlled trial",
+    "authors": "Hindocha C, Freeman TP, Xia JX, Shaban NDC, Curran HV",
+    "year": 2017,
+    "journal": "Psychological Medicine",
+    "doi": "10.1017/S0033291717001222",
+    "pmid": "28558859",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28558859/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 24 people who smoked both cannabis and tobacco, without being dependent, smoked four kinds of joint on different days: with cannabis, with tobacco, with both, and with neither. Cannabis made memory for a story worse. Adding tobacco did not change how stoned or dizzy people felt, or the psychosis-like feelings that came with cannabis. The heart beat 22.71 times a minute faster with cannabis and 6.88 faster with tobacco, each compared with its placebo.",
+    "plain": "Tobacco in a joint did not change how stoned people felt. Cannabis made memory worse, and both cannabis and tobacco made the heart beat faster.",
+    "limitations": "Small and only about the minutes after smoking, in people who were not dependent on either. Later recall was slightly better with both than with cannabis alone, but the main analysis did not confirm it. Many comparisons were made, so the authors ask for caution. It did not look at the lungs, at dependence or at how people do over time. No list of side effects is given.",
+    "interests": "Paid for by the UK Medical Research Council. A tobacco company supplied the tobacco without nicotine.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "memory",
+      "heart"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "tobacco",
+        "result": "null",
+        "about": "feeling stoned with tobacco in the joint",
+        "participants": 24
+      }
+    ]
+  },
+  {
+    "id": "hindocha-2016-joints-countries",
+    "title": "No Smoke without Tobacco: A Global Overview of Cannabis and Tobacco Routes of Administration and Their Association with Intention to Quit",
+    "authors": "Hindocha C, Freeman TP, Ferris JA, Lynskey MT, Winstock AR",
+    "year": 2016,
+    "journal": "Frontiers in Psychiatry",
+    "doi": "10.3389/fpsyt.2016.00104",
+    "pmid": "27458388",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27458388/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "33,687 people who had used cannabis in the past year answered an online survey in 2014. 65.6% usually used it together with tobacco. In European countries it was 77.2% to 90.9%, in Australia 51.6%, in Canada 16.0% and in the US 4.4%. Those who used cannabis without tobacco more often planned to seek help to cut down on tobacco (2.039 times the odds, range 1.638 to 2.539).",
+    "plain": "Mixing cannabis with tobacco is common in Europe and rare in the US. People who did not mix them more often planned to seek help to cut down on tobacco.",
+    "limitations": "People chose to fill in the survey, and most were young, so the shares do not hold for whole countries. It asked about plans, not about whether anyone quit. Asked once, so it cannot show what came first. Dependence on cannabis or tobacco was not measured. It is from 2014, and habits may have changed.",
+    "interests": "Paid for by the survey itself and the UK Medical Research Council. One author founded the survey.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "measured",
+    "ranges": [
+      {
+        "of": "the odds of planning to seek help with tobacco",
+        "unit": "times",
+        "value": 2.039,
+        "low": 1.638,
+        "high": 2.539
+      }
+    ]
+  },
+  {
+    "id": "graves-2020-smoke-compared",
+    "title": "Comprehensive characterization of mainstream marijuana and tobacco smoke",
+    "authors": "Graves BM, Johnson TJ, Nishida RT, Dias RP, Savareear B, Harynuk JJ, Kazemimanesh M, Olfert JS, Boies AM",
+    "year": 2020,
+    "journal": "Scientific Reports",
+    "doi": "10.1038/s41598-020-63120-6",
+    "pmid": "32345986",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32345986/",
+    "evidenceLevel": "chemistry",
+    "terpenes": [],
+    "finding": "A machine smoked cannabis joints without a filter and tobacco cigarettes with a filter in the same way. Smoke particles from cannabis were on average 29% larger, and a joint gave 3.4 times as much particle mass as a cigarette. The researchers detected 4,350 compounds in tobacco smoke and 2,575 in cannabis smoke. Of those they could name, 173 and 110 are known to harm health, and 69 were in both.",
+    "plain": "In a laboratory, cannabis smoke held many of the same harmful substances as tobacco smoke, and one joint gave more particles than one filtered cigarette.",
+    "limitations": "A machine, not people, so it does not measure illness. The joints had no filter and the cigarettes did, which may explain part of the gap in mass. It counts kinds of compounds, not how much of each. Most compounds could not be named. People usually smoke more cigarettes than joints, but hold cannabis smoke longer. Joints with both were not tested.",
+    "interests": "The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "chemistry"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "meier-2022-toxins-both",
+    "title": "Cigarette Smokers Versus Cannabis Smokers Versus Co-users of Cigarettes and Cannabis: A Pilot Study Examining Exposure to Toxicants",
+    "authors": "Meier E, Tessier KM, Luo X, Dick L, Thomson NM, Hecht SS, Carmella SG, Murphy S, Hatsukami DK",
+    "year": 2022,
+    "journal": "Nicotine & Tobacco Research",
+    "doi": "10.1093/ntr/ntab125",
+    "pmid": "34120176",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34120176/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "53 people gave breath and urine: 19 smoked both cigarettes and cannabis, 18 only cigarettes and 16 only cannabis. Those who smoked only cannabis had less carbon monoxide and less of most markers of toxic substances than the other two groups. Those who smoked both had about as much as those who smoked only cigarettes. For one marker of smoke, phenanthrene tetraol, the three groups did not differ.",
+    "plain": "People who smoked only cannabis had fewer toxins in the body than cigarette smokers. People who smoked both had about as many as cigarette smokers.",
+    "limitations": "A pilot with few people in three groups, who may differ in more than what they smoke. People without any smoking were not measured here, and the authors say that the cannabis smokers still had more toxins than non-smokers in other studies. How many joints or cigarettes each person smoked matters for such levels. Markers are not illness. Only the abstract could be read.",
+    "interests": "Paid for by the US National Institutes of Health.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "rubenstein-2024-both-us-trend",
+    "title": "Trends in cannabis and tobacco co-use in the United States, 2002-2021",
+    "authors": "Rubenstein D, McClernon FJ, Pacek LR",
+    "year": 2024,
+    "journal": "Addictive Behaviors",
+    "doi": "10.1016/j.addbeh.2024.108129",
+    "pmid": "39154418",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39154418/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "In yearly surveys with 706,891 US adults in all, 4.39% had used both cannabis and tobacco in the past month in 2002 and 6.20% in 2019. That is a rise of 1.9% a year (range 1.4 to 2.4). Among people aged 18 to 25 it fell after 2014, from 13.66% to 11.01% in 2019. In 2021 6.38% of adults used both, 7.28% only cannabis and 15.01% only tobacco.",
+    "plain": "More US adults used both cannabis and tobacco in 2019 than in 2002. Among people aged 18 to 25 the share fell after 2014.",
+    "limitations": "The surveys ask different people each year, so they do not show how anyone's habits change. The questions changed in 2020, so the figures of 2021 cannot be compared with the earlier ones, although the title runs to 2021. Vaping nicotine was not counted as tobacco, so the true share is probably higher. It does not show why people use both, or whether they mix them.",
+    "interests": "Paid for by the US National Institutes of Health. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "measured"
+  },
+  {
+    "id": "yimer-2024-which-comes-first",
+    "title": "The relationship between cannabis and nicotine use: A systematic review and meta-analysis",
+    "authors": "Yimer TM, McClure-Thomas C, Stjepanovic D, Wilson J, Chan GCK, Hall WD, Leung J",
+    "year": 2024,
+    "journal": "Addiction",
+    "doi": "10.1111/add.16642",
+    "pmid": "39129583",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39129583/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 20 studies that followed people over time. Young people who used nicotine but not cannabis had 2.59 times the odds of starting cannabis later (range 2.01 to 3.32). The other way round, people who used cannabis but not nicotine had 2.94 times the odds of starting nicotine (range 1.54 to 5.61). Among young people alone that second link was not clear (3.29, range 0.85 to 12.76).",
+    "plain": "Young people who use nicotine more often start cannabis later. People who use cannabis also more often start nicotine, but for young people alone that is not clear.",
+    "limitations": "The studies only observed people, so both may go back to something else, such as friends, family or character. The abstract does not say how many people took part. Nicotine means tobacco or e-cigarettes here, and the abstract does not separate them in these figures. Only the abstract could be read.",
+    "interests": "Paid for by the Australian government.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "reviewCovers": "people",
+    "ranges": [
+      {
+        "of": "starting cannabis after nicotine",
+        "unit": "times",
+        "value": 2.59,
+        "low": 2.01,
+        "high": 3.32
+      },
+      {
+        "of": "starting nicotine after cannabis",
+        "unit": "times",
+        "value": 2.94,
+        "low": 1.54,
+        "high": 5.61
+      }
+    ]
+  },
+  {
+    "id": "najman-2023-lungs-both",
+    "title": "Do tobacco and cannabis use and co-use predict lung function: A longitudinal study",
+    "authors": "Najman JM, Bell S, Williams GM, Clavarino AM, Scott JG, McGee TR, Mamun AA",
+    "year": 2023,
+    "journal": "Respiratory Medicine",
+    "doi": "10.1016/j.rmed.2023.107124",
+    "pmid": "36682602",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36682602/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. Children of women who joined a study from 1981 on were asked, as adults, about cigarettes and cannabis at the ages of 21 and 30, and blew into a device that measures the lungs. Smoking cigarettes went with less airflow. For cannabis there was no consistent link with the lung tests. Those who used both did about as badly as those who smoked only cigarettes, not worse.",
+    "plain": "At the age of 30, cigarette smokers had less airflow in the lungs. Using cannabis as well did not clearly add to that.",
+    "limitations": "People of 30 are young for lung disease, so later harm cannot be ruled out. They reported their own use. The abstract gives neither the number of people nor the size of the differences, and says nothing about cough or phlegm. Other tests than simple blowing may show other changes. Only the abstract could be read.",
+    "interests": "The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "sanjuan-ortiz-2027-onset-bipolar",
+    "title": "Cannabis use and subsequent onset of manic symptoms and bipolar disorder: A systematic review and meta-analysis",
+    "authors": "Sanjuan-Ortiz C, Querol P, Aymerich C, Laherran N, Ditlevsen F, Navalón P, Rojo-Bofill LM, Young AH, Arango C, Sharma A, Di Forti M, Murray RM, et al",
+    "year": 2027,
+    "journal": "Journal of Affective Disorders",
+    "doi": "10.1016/j.jad.2026.122588",
+    "pmid": "42838231",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42838231/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review covers 19 studies that followed 6,960,517 people without bipolar disorder over time. Those who used cannabis were 2.46 times as likely to get a diagnosis of bipolar disorder later (range 1.57 to 3.84, 8 studies). They were 2.11 times as likely to have symptoms of mania later (range 1.07 to 4.18, 6 studies).",
+    "plain": "In studies that followed people over time, those who used cannabis were more likely to get bipolar disorder later. That is a link, not proof of a cause.",
+    "limitations": "The figures do not allow for other causes, such as other drugs, tobacco or illness in the family. Only 8 of the 19 studies could be pooled for bipolar disorder. The studies differed a good deal. Early signs of the illness may also lead people to cannabis.",
+    "interests": "Several authors declare fees or grants from drug companies for other work.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "bipolar",
+        "result": "safety",
+        "about": "a later diagnosis of bipolar disorder",
+        "participants": null,
+        "studies": 8
+      }
+    ],
+    "ranges": [
+      {
+        "of": "a later diagnosis of bipolar disorder",
+        "unit": "times",
+        "value": 2.46,
+        "low": 1.57,
+        "high": 3.84
+      },
+      {
+        "of": "later symptoms of mania",
+        "unit": "times",
+        "value": 2.11,
+        "low": 1.07,
+        "high": 4.18
+      }
+    ]
+  },
+  {
+    "id": "jefsen-2023-danish-registers",
+    "title": "Cannabis Use Disorder and Subsequent Risk of Psychotic and Nonpsychotic Unipolar Depression and Bipolar Disorder",
+    "authors": "Jefsen OH, Erlangsen A, Nordentoft M, Hjorthøj C",
+    "year": 2023,
+    "journal": "JAMA Psychiatry",
+    "doi": "10.1001/jamapsychiatry.2023.1256",
+    "pmid": "37223912",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37223912/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. Danish registers followed 6,651,765 people. Those with a diagnosis of cannabis use disorder later got a diagnosis of bipolar disorder more often: 2.96 times the rate in men and 2.54 times in women. The link was stronger for bipolar disorder with psychosis (4.05 times). Depression was also more common (1.84 times).",
+    "plain": "In Danish registers, people with a cannabis use disorder later had a diagnosis of bipolar disorder more often than others.",
+    "limitations": "It counts diagnoses of a cannabis use disorder, so it says little about light use. The figures allow for alcohol and other drug disorders, for the parents' education and for illness in the parents, but other causes may remain. Early signs of bipolar disorder may come before the cannabis. It shows a link, not a cause.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a later diagnosis of bipolar disorder, in men",
+        "unit": "times",
+        "value": 2.96,
+        "low": 2.73,
+        "high": 3.21
+      },
+      {
+        "of": "a later diagnosis of bipolar disorder, in women",
+        "unit": "times",
+        "value": 2.54,
+        "low": 2.31,
+        "high": 2.8
+      }
+    ]
+  },
+  {
+    "id": "denissoff-2022-finnish-cohort",
+    "title": "Is early exposure to cannabis associated with bipolar disorder? Results from a Finnish birth cohort study",
+    "authors": "Denissoff A, Mustonen A, Alakokkare AE, Scott JG, Sami MB, Miettunen J, Niemelä S",
+    "year": 2022,
+    "journal": "Addiction",
+    "doi": "10.1111/add.15881",
+    "pmid": "35315149",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35315149/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In Finland, 6,325 teenagers were asked about cannabis at age 15 or 16 and followed until age 33. Of the 352 who had used it, 11 later got a diagnosis of bipolar disorder, against 55 of 5,973 others. That was 3.46 times the rate. Once heavy alcohol use, daily smoking and other drugs were counted in, it was 1.70 times (range 0.73 to 3.98), which may be chance.",
+    "plain": "Teenagers who had used cannabis got bipolar disorder more often, but once drinking, smoking and other drugs were counted in, the link was no longer clear.",
+    "limitations": "Only 66 people got the diagnosis, so a real link could have been missed. The last figure rests on 4,992 people with complete data, not on all 6,325. Most of the teenagers had tried cannabis only a few times, they were asked once, and the strength of the cannabis is not known.",
+    "interests": "Paid for by Finnish foundations and the European Union. The paper says that the funders had no role in it.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "a later diagnosis of bipolar disorder, all factors counted in",
+        "unit": "times",
+        "value": 1.7,
+        "low": 0.73,
+        "high": 3.98
+      }
+    ]
+  },
+  {
+    "id": "tourjman-2023-mood-disorders-review",
+    "title": "Canadian Network for Mood and Anxiety Treatments (CANMAT) Task Force Report: A Systematic Review and Recommendations of Cannabis use in Bipolar Disorder and Major Depressive Disorder",
+    "authors": "Tourjman SV, Buck G, Jutras-Aswad D, Khullar A, McInerney S, Saraf G, Pinto JV, Potvin S, Poulin MJ, Frey BN, Kennedy SH, Lam RW, et al",
+    "year": 2023,
+    "journal": "The Canadian Journal of Psychiatry",
+    "doi": "10.1177/07067437221099769",
+    "pmid": "35711159",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35711159/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. A Canadian task force reviewed 56 publications on cannabis and mood disorders: 23 on bipolar disorder, 21 on depression, 11 on both and 1 on treating a cannabis use disorder. In bipolar disorder, cannabis use went with more severe depression, mania and psychosis, poorer functioning and more suicidal thoughts or acts. Between 52% and 71% of people with bipolar disorder had used cannabis at some time.",
+    "plain": "In people with bipolar disorder, cannabis use went with worse symptoms and a worse course of the illness.",
+    "limitations": "Nearly all of it shows links, not causes: people who are more ill may use more cannabis. The search ended in October 2020. The abstract gives no sizes and says that studies need better records of the type, amount and frequency of use. It does not tell suicidal thoughts apart from acts.",
+    "interests": "The authors declare fees from drug companies and shares in a company.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "bipolar",
+        "result": "safety",
+        "about": "the course of bipolar disorder",
+        "participants": null
+      }
+    ]
+  },
+  {
+    "id": "zorrilla-2015-stopping-in-mania",
+    "title": "Cannabis and bipolar disorder: does quitting cannabis use during manic/mixed episode improve clinical/functional outcomes?",
+    "authors": "Zorrilla I, Aguado J, Haro JM, Barbeito S, López Zurbano S, Ortiz A, López P, Gonzalez-Pinto A",
+    "year": 2015,
+    "journal": "Acta Psychiatrica Scandinavica",
+    "doi": "10.1111/acps.12366",
+    "pmid": "25430820",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25430820/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 1,922 adults with a manic or mixed episode of bipolar disorder were followed for 2 years. Those who went on using cannabis recovered less often and had new episodes more often than those who had never used it. Those who stopped early on did about as well as people who had never used it: in 68.1% of them the symptoms largely went away, and 29.8% relapsed.",
+    "plain": "After a manic episode, people with bipolar disorder who stopped using cannabis did about as well as those who never used it. Those who went on did worse.",
+    "limitations": "Few people used cannabis: 6.9% went on and 4.6% stopped. People chose to stop or to go on themselves, so those who stopped may have been less ill or better supported. The abstract gives no percentages for those who went on. It cannot show that stopping was the reason.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "lagerberg-2021-relapse-first-year",
+    "title": "Substance Misuse Trajectories and Risk of Relapse in the Early Course of Bipolar Disorder",
+    "authors": "Lagerberg TV, Icick R, Aminoff SR, Nerhus M, Barrett EA, Bjella TD, Olsen SH, Høegh MC, Melle I",
+    "year": 2021,
+    "journal": "Frontiers in Psychiatry",
+    "doi": "10.3389/fpsyt.2021.656912",
+    "pmid": "34017275",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34017275/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 112 people in their first treatment for bipolar disorder were followed for a year in Norway. Of the 17 who went on with harmful cannabis use, 71% relapsed. So did 71% of the 17 who stopped and 46% of the 78 who had no such use. Once alcohol, smoking and the age at which the illness began were counted in, cannabis did not clearly predict relapse. Going on with harmful alcohol use did.",
+    "plain": "In the first year of treatment for bipolar disorder, harmful cannabis use did not clearly predict a relapse. Harmful alcohol use did.",
+    "limitations": "The cannabis groups were very small, so a real difference may have been missed: before other factors were counted in, the gap was close to significant (p = 0.058). Of 220 people at the start, 108 were lost to follow-up. Cannabis use was self-reported.",
+    "interests": "Paid for by Norwegian public funds. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "tyler-2015-bipolar-diary",
+    "title": "The relationship between bipolar disorder and cannabis use in daily life: an experience sampling study",
+    "authors": "Tyler E, Jones S, Black N, Carter LA, Barrowclough C",
+    "year": 2015,
+    "journal": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0118916",
+    "pmid": "25738578",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25738578/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "24 adults with bipolar disorder who often used cannabis, and were not in an episode of illness, kept a diary for 6 days. After cannabis they reported a better mood, but also slightly more symptoms of mania and of depression. They used it more often when already in a good mood. Low mood or symptoms did not make use more likely.",
+    "plain": "In a 6-day diary study of 24 people with bipolar disorder, cannabis was followed by better mood, but also by more symptoms of mania and depression.",
+    "limitations": "It was a small group over a few days, with no comparison group and no record of how much cannabis was used. In a second analysis that looked at timing, the rise in symptoms of mania was no longer clear, which the abstract does not say. The questions on mania and depression were written for this study.",
+    "interests": "Paid for by the University of Manchester and, in part, by the UK's National Institute for Health Research.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed",
+    "checkNote": "The journal corrected the statement on funding in 2015. That does not touch the results."
+  },
+  {
+    "id": "pinto-2024-cbd-bipolar-depression",
+    "title": "Cannabidiol as an Adjunctive Treatment for Acute Bipolar Depression: A Pilot Study: Le cannabidiol comme traitement d'appoint de la dépression bipolaire aiguë : une étude pilote",
+    "authors": "Pinto JV, Crippa JAS, Ceresér KM, Vianna-Sulzbach MF, Silveira Júnior ÉM, Santana da Rosa G, Testa da Silva MG, Hizo GH, Simão Medeiros L, Santana de Oliveira CE, Bristot G, Campos AC, et al",
+    "year": 2024,
+    "journal": "The Canadian Journal of Psychiatry",
+    "doi": "10.1177/07067437231209650",
+    "pmid": "37920963",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37920963/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 35 people with bipolar disorder who were in a depression got CBD or placebo on top of their usual treatment for 8 weeks. Depression scores fell by 15.38 points with CBD and by 14.56 with placebo, which is no clear difference. Anxiety, psychosis and daily functioning did not differ either. Until week 12, mania and other side effects were not clearly more common with CBD.",
+    "plain": "CBD did not ease depression in bipolar disorder more than placebo in a small trial. Both groups got much better.",
+    "limitations": "With 35 people, a real benefit or a rise in mania could easily be missed. People on placebo improved a lot, which makes a difference hard to see. An extra analysis hinted at a benefit at the higher of two doses, but it was not planned as the main test. The abstract does not say how many people were in each group.",
+    "interests": "Several authors hold patents on CBD products or have advised or been paid by companies that make them. One author declares fees or grants from many drug companies.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "zuardi-2010-cbd-mania",
+    "title": "Cannabidiol was ineffective for manic episode of bipolar affective disorder",
+    "authors": "Zuardi A, Crippa J, Dursun S, Morais S, Vilela J, Sanches R, Hallak J",
+    "year": 2010,
+    "journal": "Journal of Psychopharmacology",
+    "doi": "10.1177/0269881108096521",
+    "pmid": "18801823",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18801823/",
+    "evidenceLevel": "case-report",
+    "terpenes": [],
+    "finding": "NULL RESULT. 2 women with bipolar disorder who were in hospital with a manic episode got CBD from day 6 to day 30. One got better while she also took the antipsychotic medicine olanzapine, but improved no further on CBD alone. The other did not improve at any dose of CBD. No side effects were reported.",
+    "plain": "CBD did not ease mania in two people with bipolar disorder who were treated in hospital.",
+    "limitations": "Two people cannot show whether a medicine works, and there was no comparison group. It is the only report on CBD in mania in our library.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "miranda-2026-thc-thinking",
+    "title": "Evidence for pro-cognitive benefits of cannabinoids in people with bipolar disorder",
+    "authors": "Miranda A, Holloway BM, Peek E, Rosberg H, Halberstadt AL, Grelotti DJ, Perry W, Young JW, Minassian A",
+    "year": 2026,
+    "journal": "Neuropsychopharmacology",
+    "doi": "10.1038/s41386-026-02489-w",
+    "pmid": "42481733",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42481733/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "This paper holds two studies. In the first, people with bipolar disorder who used cannabis did about as well on tests of attention and timing as healthy people who did not, while those with bipolar disorder who did not use it were less exact in timing. In the second, people who did not use cannabis got THC or placebo by lot. With THC, people with bipolar disorder judged time as passing faster than healthy people on placebo did.",
+    "plain": "People with bipolar disorder who used cannabis did as well as healthy people on tests of attention. Giving THC in a trial did not clearly show that cannabis is the reason.",
+    "limitations": "The title speaks of benefits for thinking, but the abstract does not report that THC did better than placebo within the group with bipolar disorder. It gives no result for attention after THC and no number of people. The first study only compares people who chose to use cannabis with others. Mood and mania after THC are not mentioned.",
+    "interests": "Paid for by US government institutes. The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "memory"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "jordan-walter-2021-thinking-review",
+    "title": "The relationship between cannabis use and cognition in people with bipolar disorder: A systematic scoping review",
+    "authors": "Jordan Walter T, Pocuca N, Young JW, Geyer MA, Minassian A, Perry W",
+    "year": 2021,
+    "journal": "Psychiatry Research",
+    "doi": "10.1016/j.psychres.2020.113695",
+    "pmid": "33545431",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33545431/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review found 6 studies that compared thinking in people with bipolar disorder who did and did not use cannabis. In 2 of them those who used it did better on some tests, in 3 there was no difference, and in 1 they did worse. The one with worse results was also the only one in which everyone was ill at the time.",
+    "plain": "Studies of thinking in people with bipolar disorder who use cannabis disagree: some found no difference, some better and one worse results.",
+    "limitations": "All 6 studies compared people at one point in time, so none shows cause. The authors rate only 2 of them as having a low risk of bias. The studies counted cannabis use in different ways, and most did not say how long ago it was last used.",
+    "interests": "Paid for by US government institutes. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "memory"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "bartoli-2019-suicide-attempts",
+    "title": "Cannabis use disorder and suicide attempts in bipolar disorder: A meta-analysis",
+    "authors": "Bartoli F, Crocamo C, Carrà G",
+    "year": 2019,
+    "journal": "Neuroscience & Biobehavioral Reviews",
+    "doi": "10.1016/j.neubiorev.2019.05.017",
+    "pmid": "31121199",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31121199/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review pooled 11 studies with 6,375 people who have bipolar disorder. Those with a cannabis use disorder had 1.35 times the odds of a past suicide attempt. The authors call this link weak.",
+    "plain": "In people with bipolar disorder, a cannabis use disorder went with somewhat higher odds of a past suicide attempt. The authors call the link weak.",
+    "limitations": "The studies looked at one point in time, so they cannot say what came first or whether one leads to the other. There was too little data to follow people over time. It is about a cannabis use disorder, not about any use.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "smith-2025-suicidal-thoughts",
+    "title": "Alcohol and substance use differentially impact suicidal ideation in a longitudinal cohort of bipolar disorder",
+    "authors": "Smith JL, McInnis MG, Sperry SH",
+    "year": 2025,
+    "journal": "Psychiatry Research",
+    "doi": "10.1016/j.psychres.2025.116357",
+    "pmid": "39793525",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39793525/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the US, 788 people with bipolar disorder were followed, half of them for 72 months or longer. When a person used more cannabis than was usual for them, they had slightly more suicidal thoughts at the next check. The reverse was not seen: more such thoughts were not followed by more cannabis use. The authors call the effect small.",
+    "plain": "People with bipolar disorder who used more cannabis than usual had slightly more suicidal thoughts at the next check. The effect was small.",
+    "limitations": "At the same point in time, cannabis use and suicidal thoughts did not go together, which the abstract does not say. Thoughts were measured with a single question. The figures do not allow for other addictions, because that calculation did not work. 86% of the people were White. It cannot prove that cannabis is the cause.",
+    "interests": "Paid for by two charitable funds and US government institutes. One author has advised a drug company on other matters.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "chisini-2019-gum-disease-review",
+    "title": "Is the use of Cannabis associated with periodontitis? A systematic review and meta-analysis",
+    "authors": "Chisini LA, Cademartori MG, Francia A, Mederos M, Grazioli G, Conde MCM, Correa MB",
+    "year": 2019,
+    "journal": "Journal of Periodontal Research",
+    "doi": "10.1111/jre.12639",
+    "pmid": "30677134",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30677134/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "SAFETY. This review found 5 studies of cannabis use and periodontitis, a gum disease that damages the tissue around the teeth, with 13,491 people. In the 4 studies that could be pooled, gum disease was 1.12 times as common in people who used cannabis (range 1.06 to 1.19).",
+    "plain": "People who used cannabis had gum disease slightly more often than others in 4 pooled studies.",
+    "limitations": "Few studies were found, and some of them looked at people at one point in time, so the link is not proof of a cause. The abstract does not say how well tobacco, tooth brushing and visits to the dentist were counted in. Two of the 5 studies were in teenagers.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "outcomes": [
+      {
+        "topic": "mouth",
+        "result": "safety",
+        "about": "gum disease",
+        "participants": null,
+        "studies": 4
+      }
+    ],
+    "ranges": [
+      {
+        "of": "having gum disease",
+        "unit": "times",
+        "value": 1.12,
+        "low": 1.06,
+        "high": 1.19
+      }
+    ]
+  },
+  {
+    "id": "thomson-2008-gum-disease-dunedin",
+    "title": "Cannabis smoking and periodontal disease among young adults",
+    "authors": "Thomson WM, Poulton R, Broadbent JM, Moffitt TE, Caspi A, Beck JD, Welch D, Hancox RJ",
+    "year": 2008,
+    "journal": "JAMA",
+    "doi": "10.1001/jama.299.5.525",
+    "pmid": "18252882",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18252882/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In Dunedin, New Zealand, 903 people were asked about cannabis smoking from age 18 and had their gums measured at 26 and 32. New loss of the tissue that holds the teeth was found in 23.6% of those with the most cannabis use, 11.2% of those with some, and 6.5% of those with none. With tobacco, dental plaque and dental visits counted in, the risk of new loss was 2.2 times as high with the most use as with none (range 1.2 to 3.9).",
+    "plain": "New Zealanders who smoked the most cannabis lost more of the tissue that holds the teeth by age 32 than those who never smoked it, even with tobacco counted in.",
+    "limitations": "Cannabis use was self-reported. Other habits, such as diet or brushing, may explain part of the link. The people were from one town and were only 32 at the last check, so it does not show whether they lost teeth later. It is about smoked cannabis only.",
+    "interests": "Paid for by US government institutes and the UK Medical Research Council.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "new loss of the tissue that holds the teeth, with the most use",
+        "unit": "times",
+        "value": 2.2,
+        "low": 1.2,
+        "high": 3.9
+      }
+    ]
+  },
+  {
+    "id": "baumeister-2022-genes-gum-disease",
+    "title": "Cannabis use and the risk of periodontitis: A two-sample Mendelian randomization study",
+    "authors": "Baumeister SE, Alayash Z, Baurecht H, Reckelkamm SL, Kocher T, Holtfreter B, Ehmke B, Nolde M",
+    "year": 2022,
+    "journal": "Journal of Clinical Periodontology",
+    "doi": "10.1111/jcpe.13632",
+    "pmid": "35451161",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35451161/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. This study used genes instead of asking about habits. If cannabis caused gum disease, people born with a higher tendency to use it would have more of it. They did not. The gene data on gum disease came from 17,353 people who had it and 28,210 who did not. The result was the same for a tendency to cannabis use disorder.",
+    "plain": "People born with a higher tendency to use cannabis did not have more gum disease. That speaks against cannabis as a cause.",
+    "limitations": "Only 6 gene variants stood for ever using cannabis and 11 for a cannabis use disorder. That is few, so an effect could be missed. It measures a tendency, not real use or the amount smoked. The abstract gives no size or range for the result.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "genetics"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "samman-2024-tooth-decay",
+    "title": "The Effect of Marijuana-Smoking on Dental Caries Experience",
+    "authors": "Samman M, Scott T, Sohn W",
+    "year": 2024,
+    "journal": "International Dental Journal",
+    "doi": "10.1016/j.identj.2024.01.009",
+    "pmid": "38355392",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38355392/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. In a US health survey, 4,173 adults aged 21 to 60 had their teeth examined. On average 9.87 teeth were decayed, missing or filled in those who smoked cannabis at the time and 8.72 in those who never had. Once age, income, sugar, tobacco and other factors were counted in, the gap shrank to 0.31 teeth and may be chance.",
+    "plain": "Adults who smoked cannabis had more decayed or filled teeth, but not once age, income, sugar and tobacco were counted in.",
+    "limitations": "Everyone was examined once, so it cannot show what came first. Only 451 people smoked cannabis at the time. The count adds up decay, fillings and lost teeth over a lifetime, so it does not show fresh decay. Brushing and visits to the dentist were not counted in.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "merrill-2026-tooth-loss",
+    "title": "Exploring Associations Between Frequency and Methods of Cannabis Use and Tooth Loss",
+    "authors": "Merrill RM",
+    "year": 2026,
+    "journal": "Oral Health & Preventive Dentistry",
+    "doi": "10.3290/j.ohpd.c_2829",
+    "pmid": "42825458",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42825458/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In US phone surveys, 577,848 adults were asked about cannabis in the past 30 days and about teeth lost to decay or gum disease. People who used it on 20 to 30 of those days had 1.45 times the odds of having lost 6 or more teeth, but not all (range 1.32 to 1.58), with age and tobacco counted in. Those who used it less often had no higher odds.",
+    "plain": "US adults who used cannabis daily or nearly so had lost teeth more often than others. Those who used it less often had not.",
+    "limitations": "Everyone was asked once, and people counted their own missing teeth. Income, diet, brushing and access to a dentist were not counted in and may explain part of the link. Tobacco was a much stronger factor. Teeth may have been lost long before the 30 days that the question on cannabis covers.",
+    "interests": "The study had no outside funding.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "having lost 6 or more teeth, but not all, with use on 20 to 30 days",
+        "unit": "times",
+        "value": 1.45,
+        "low": 1.32,
+        "high": 1.58
+      }
+    ]
+  },
+  {
+    "id": "chaffee-2023-dry-mouth-teenagers",
+    "title": "E-cigarette, cannabis and combustible tobacco use: associations with xerostomia among California adolescents",
+    "authors": "Chaffee BW, Halpern-Felsher B, Cheng J",
+    "year": 2023,
+    "journal": "Community Dentistry and Oral Epidemiology",
+    "doi": "10.1111/cdoe.12721",
+    "pmid": "34927762",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34927762/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. 976 teenagers in California, 16.1 years old on average, were asked about dry mouth. Of those who used cannabis on 6 or more of the past 30 days, 19% often or always had a dry mouth, against 4% of those who had not used it. With tobacco, e-cigarettes and other factors counted in, they had 3.17 times the odds of a dry mouth more often (range 1.47 to 6.82).",
+    "plain": "Teenagers who often used cannabis had a dry mouth more often than those who did not use it.",
+    "limitations": "Everyone was asked once. Only 67 teenagers used cannabis that often, so the figure is uncertain. The flow of saliva was not measured. It cannot tell a dry mouth that passes after use from one that lasts. About a third of those who joined at the start did not answer this survey.",
+    "interests": "Paid for by US government institutes. One author is a paid expert in lawsuits against an e-cigarette maker.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "ranges": [
+      {
+        "of": "a dry mouth more often, with use on 6 or more days",
+        "unit": "times",
+        "value": 3.17,
+        "low": 1.47,
+        "high": 6.82
+      }
+    ]
+  },
+  {
+    "id": "jan-2026-mouth-cancer-review",
+    "title": "Association of Cannabis Use and Risks of Oral Cancer: A Systematic Review and Meta-Analysis",
+    "authors": "Jan A, Kumar S, Waheed B, Pandey P, Sultana H, Dubwa D",
+    "year": 2026,
+    "journal": "Health Science Reports",
+    "doi": "10.1002/hsr2.73499",
+    "pmid": "43016910",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43016910/",
+    "evidenceLevel": "systematic-review",
+    "reviewCovers": "people",
+    "terpenes": [],
+    "finding": "This review found 11 studies of cannabis and cancer of the mouth with 245,594 people. In the pooled studies, people who used cannabis had about half the odds of mouth cancer (0.481, range 0.306 to 0.757). Studies that looked back from the cancer drove that result. The one that followed people forward leaned the other way (2.51), but with a range so wide (0.244 to 25.823) that it proves nothing. The authors rate the certainty as very low.",
+    "plain": "Studies of cannabis and mouth cancer disagree, and the authors rate the evidence as very uncertain. It shows neither a harm nor a protection.",
+    "limitations": "The lower odds may come from who was asked and what they admitted, not from cannabis, as the authors say. Tobacco and alcohol were counted in to different degrees. The abstract reads as if all 11 studies were pooled, but the text says that 10 could be and that 7 were. Cancers of the throat caused by a virus were not always kept apart.",
+    "interests": "The authors declare no conflicts of interest. They had no funding to report.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "mixed",
+    "certainty": "very-low",
+    "outcomes": [
+      {
+        "topic": "mouth",
+        "result": "mixed",
+        "about": "cancer of the mouth",
+        "participants": null,
+        "studies": 7,
+        "certainty": "very-low"
+      }
+    ]
+  },
+  {
+    "id": "gallagher-2024-head-neck-cancer",
+    "title": "Cannabis Use and Head and Neck Cancer",
+    "authors": "Gallagher TJ, Chung RS, Lin ME, Kim I, Kokot NC",
+    "year": 2024,
+    "journal": "JAMA Otolaryngology-Head & Neck Surgery",
+    "doi": "10.1001/jamaoto.2024.2419",
+    "pmid": "39115834",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39115834/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "SAFETY. In the records of 64 US health care organizations, people with a diagnosed problem with cannabis were matched with others of like age, sex, alcohol and tobacco records, 115,865 in each group. They later got cancer of the head and neck 3.49 times as often. It was 2.51 times for the mouth, 4.90 times for the middle throat and 8.39 times for the voice box.",
+    "plain": "People with a diagnosed cannabis problem later got cancer of the mouth or throat more often than matched people without one.",
+    "limitations": "It is about people with a diagnosis, often heavy use, not about any use. Tobacco and alcohol were counted in only as far as the records show them, so smoking may still explain much of the gap. The amount and type of cannabis are not known. The abstract does not say how many people got cancer. Other studies in our library found no clear link.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety",
+    "unreadErratum": {
+      "pmid": "40014339",
+      "title": "Error in Abstract"
+    },
+    "ranges": [
+      {
+        "of": "any cancer of the head and neck",
+        "unit": "times",
+        "value": 3.49,
+        "low": 2.78,
+        "high": 4.39
+      },
+      {
+        "of": "cancer of the mouth",
+        "unit": "times",
+        "value": 2.51,
+        "low": 1.81,
+        "high": 3.47
+      },
+      {
+        "of": "cancer of the middle throat",
+        "unit": "times",
+        "value": 4.9,
+        "low": 2.99,
+        "high": 8.02
+      },
+      {
+        "of": "cancer of the voice box",
+        "unit": "times",
+        "value": 8.39,
+        "low": 4.72,
+        "high": 14.9
+      }
+    ]
+  },
+  {
+    "id": "moran-2022-dental-numbing",
+    "title": "Local Anesthetic Efficacy in Marijuana Users and Nonusers: A Pilot Study",
+    "authors": "Moran MC, Heaton LJ, Leroux BG, Flake NM",
+    "year": 2022,
+    "journal": "Anesthesia Progress",
+    "doi": "10.2344/anpr-69-02-08",
+    "pmid": "36534774",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36534774/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 35 healthy adults got the same numbing injection (lidocaine) at an upper front tooth. It worked in 15 of 17 people who did not use cannabis and in 11 of 18 who used it regularly. That gap may be chance. When it worked, it set in as fast and lasted as long in both groups.",
+    "plain": "A dental injection did not clearly work less well in people who regularly use cannabis. The study was too small to be sure.",
+    "limitations": "With so few people, a real difference could easily be missed, and the result did point to less numbing in people who use cannabis. The tooth was healthy, so it says nothing about a painful tooth or a lower molar. The abstract does not say how long ago the cannabis was used.",
+    "verification": "abstract",
+    "topics": [
+      "safety"
+    ],
+    "outcome": "null",
+    "checkNote": "35 is our sum of 17 people who did not use cannabis and 18 who did."
+  },
+  {
+    "id": "chrepa-2024-cbd-toothache",
+    "title": "Cannabidiol as an Alternative Analgesic for Acute Dental Pain",
+    "authors": "Chrepa V, Villasenor S, Mauney A, Kotsakis G, Macpherson L",
+    "year": 2024,
+    "journal": "Journal of Dental Research",
+    "doi": "10.1177/00220345231200814",
+    "pmid": "37910667",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37910667/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "61 adults with a bad toothache got one dose of pure CBD, at a lower or a higher dose, or placebo. After 3 hours, pain on a scale of 0 to 100 had gone from 63 to 21 with the lower dose, from 69 to 20 with the higher dose and from 63 to 48 with placebo. Of 41 people given CBD, 9 felt sedated and 5 had diarrhoea within those 3 hours, and none on placebo.",
+    "plain": "One dose of CBD eased bad toothache more than placebo within 3 hours in 61 people. Some felt sedated or had diarrhoea.",
+    "limitations": "It lasted 3 hours, and about 20 people were in each group. The gap to placebo was clear only after 2 hours with the higher dose and after 3 hours with the lower one. Three people were left out afterwards, two of them because their pain was gone within 15 minutes, and the side effect table suggests that two of the three had got placebo. CBD was not compared with a usual painkiller. People who had ever inhaled cannabis could not join.",
+    "interests": "Paid for by a foundation of US root canal specialists. The company that makes the CBD medicine had no part in the trial. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "pain"
+    ],
+    "outcome": "effect",
+    "checkNote": "41, 9 and 5 are our sums of the two CBD groups in the side effect table.",
+    "unreadErratum": {
+      "pmid": "38900211",
+      "title": "Corrigendum to \"Cannabidiol as an Alternative Analgesic for Acute Dental Pain\""
+    }
+  },
+  {
+    "id": "jirasek-2024-cbd-gum-gel",
+    "title": "Phytocannabinoids and gingival inflammation: Preclinical findings and a placebo-controlled double-blind randomized clinical trial with cannabidiol",
+    "authors": "Jirasek P, Jusku A, Frankova J, Urbankova M, Diabelko D, Ruzicka F, Papouskova B, Chytilova K, Vrba J, Havlasek J, Langova K, Storch J, et al",
+    "year": 2024,
+    "journal": "Journal of Periodontal Research",
+    "doi": "10.1111/jre.13234",
+    "pmid": "38311974",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38311974/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "90 people with gum disease were put into three groups for 56 days: a dental gel and toothpaste with CBD, the same without CBD, or a gel with the usual antiseptic chlorhexidine. Gums were less inflamed and bled less with CBD than without it. No side effects were reported.",
+    "plain": "In people with gum disease, a gel and toothpaste with CBD went with less swelling and bleeding of the gums than the same products without CBD.",
+    "limitations": "The abstract gives no scores, so we cannot tell how large the gain was. It does not say how CBD did against the usual antiseptic, although that group was part of the trial. It lasted 56 days and does not report whether the tissue that holds the teeth or the teeth themselves did any better.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "umpreecha-2023-cbd-mouth-ulcers",
+    "title": "Efficacy and safety of topical 0.1% cannabidiol for managing recurrent aphthous ulcers: a randomized controlled trial",
+    "authors": "Umpreecha C, Bhalang K, Charnvanich D, Luckanagul J",
+    "year": 2023,
+    "journal": "BMC Complementary Medicine and Therapies",
+    "doi": "10.1186/s12906-023-03886-0",
+    "pmid": "36803360",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36803360/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "69 people in Thailand with small mouth ulcers (aphthous ulcers) put a paste with CBD, a paste with a steroid, or a plain paste on the ulcer for 7 days. Ulcers shrank more with CBD than with the plain paste. Pain was clearly lower with CBD only on day 5, and with the steroid on days 4, 5 and 7. Daily life with the ulcers improved about equally in all groups. No side effects were reported.",
+    "plain": "A paste with CBD made small mouth ulcers shrink faster than a plain paste. It hardly changed pain, and such ulcers heal by themselves.",
+    "limitations": "24 of the people got the plain paste. Such ulcers go away by themselves, and the trial lasted only a week. Some people took part more than once with different pastes. The abstract says that people were more satisfied with CBD than with the plain paste, but in the text only the steroid was clearly better on that. The trial was registered after it had ended.",
+    "interests": "Paid for by Thai public research funds. A company donated the CBD extract. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "effect"
+  },
+  {
+    "id": "xie-2010-limonene-toothpaste",
+    "title": "Effect of toothpaste containing d-limonene on natural extrinsic smoking stain: a 4-week clinical trial",
+    "authors": "Xie P, Lu J, Wan H, Hao Y",
+    "year": 2010,
+    "journal": "American Journal of Dentistry",
+    "doi": null,
+    "pmid": "21250568",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21250568/",
+    "evidenceLevel": "rct",
+    "terpenes": [
+      "limonene"
+    ],
+    "finding": "No cannabis was involved. 408 people with stained teeth, 201 from smoking and 207 from tea, brushed with one of four toothpastes for 4 weeks. Adding limonene, a terpene from citrus peel, to a whitening toothpaste helped to remove smoking stain and slowed its return. In a plain toothpaste it only slowed new smoking stain. It brought nothing extra against tea stain. All toothpastes were well tolerated.",
+    "plain": "Limonene in a whitening toothpaste helped against smoking stains on teeth, but not against tea stains. It is not about cannabis.",
+    "limitations": "It is about how teeth look, not about gum disease or decay. The abstract gives no sizes, so we cannot tell whether anyone would see the difference. It does not say what the whitening toothpaste with limonene was compared with. Each part lasted only 4 weeks.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "mixed"
+  },
+  {
+    "id": "amissah-2022-pets-vet-survey",
+    "title": "Prevalence and characteristics of cannabis-induced toxicoses in pets: Results from a survey of veterinarians in North America",
+    "authors": "Amissah RQ, Vogt NA, Chen C, Urban K, Khokhar J",
+    "year": 2022,
+    "journal": "PLoS One",
+    "doi": "10.1371/journal.pone.0261909",
+    "pmid": "35442991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35442991/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "SAFETY. 251 vets, 191 of them in Canada, answered a survey about pets poisoned by cannabis. 226 had seen it in dogs, and fewer in cats and other pets. Leaking urine, confusion and unsteady walking were the signs named most. Most cases were eaten edibles or other cannabis that nobody was watching. 211 of 221 vets reported no deaths, and 10 reported 16 deaths.",
+    "plain": "In dogs poisoned by cannabis, vets most often saw leaking urine, confusion and unsteady walking. Most vets reported no deaths, but 10 vets reported 16.",
+    "limitations": "Vets chose to answer and relied on memory, so it cannot say how often pets are poisoned. Most cases were judged by the signs. Some pets may have eaten chocolate or another poison too, and some deaths had other likely causes, so cannabis was not proven to be the cause. The abstract says cases rose after October 2018. In the text, 82 of 211 vets had seen a rise themselves.",
+    "interests": "Paid for by public Canadian research bodies together with the cannabis company Avicanna. One author works there and received stock options.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "binagia-2024-dogs-thc-poisoning",
+    "title": "Clinical examination findings and electrolyte abnormalities of dogs with marijuana/tetrahydrocannabinol toxicity: 223 cases (January 2017-July 2021)",
+    "authors": "Binagia EM, Gregory EA, Yankin I",
+    "year": 2024,
+    "journal": "Journal of the American Veterinary Medical Association",
+    "doi": "10.2460/javma.24.02.0092",
+    "pmid": "38608656",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38608656/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "SAFETY. Researchers went through the records of 223 dogs poisoned by cannabis. 88.3% walked unsteadily, 75.3% were oversensitive to touch or sound, 45.7% leaked urine and 26% vomited. Twenty-two dogs were kept in hospital, and all 223 survived. 68% of owners denied that the dog could have got at any.",
+    "plain": "In dogs poisoned by cannabis, unsteady walking was the most common sign. All 223 dogs in this study survived. Most owners did not think the dog could have got at any.",
+    "limitations": "Looked back at records, without a comparison group or placebo. It counts only dogs that were brought to a vet. A urine test made for people was part of the proof, and the authors say that it can miss a poisoned dog.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "janczyk-2004-dogs-marijuana",
+    "title": "Two hundred and thirteen cases of marijuana toxicoses in dogs",
+    "authors": "Janczyk P, Donaldson CW, Gwaltney S",
+    "year": 2004,
+    "journal": "Veterinary and Human Toxicology",
+    "doi": null,
+    "pmid": "14748410",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14748410/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "SAFETY. 213 dogs fell ill after eating cannabis and were recorded between 1998 and 2002. 99% had signs from the brain and nerves, and 30% from the stomach or gut. Most signs began within 1 to 3 hours. They lasted from 30 minutes to 96 hours. Every dog that was followed up recovered fully.",
+    "plain": "In dogs that fell ill after eating cannabis, most signs began within 1 to 3 hours and lasted up to 96 hours. Every dog that was followed up recovered.",
+    "limitations": "Only dogs with signs were recorded, so it cannot say how many dogs stay well. The abstract does not say how many of the dogs were followed up. There was no comparison group. The cases are more than twenty years old.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "meola-2012-dogs-colorado",
+    "title": "Evaluation of trends in marijuana toxicosis in dogs living in a state with legalized medical marijuana: 125 dogs (2005-2010)",
+    "authors": "Meola SD, Tearney CC, Haas SA, Hackett TB, Mazzaferro EM",
+    "year": 2012,
+    "journal": "Journal of Veterinary Emergency and Critical Care",
+    "doi": "10.1111/j.1476-4431.2012.00818.x",
+    "pmid": "23216842",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23216842/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "SAFETY. Two animal hospitals in Colorado saw 125 dogs with known or suspected cannabis poisoning from 2005 to 2010. Cases rose 4-fold while the number of people registered for medical cannabis rose 146-fold. Two dogs died. Both had eaten baked goods made with cannabis butter.",
+    "plain": "In dogs at two Colorado animal hospitals, cannabis poisonings rose 4-fold in about five years. Two dogs died after eating baked goods made with cannabis butter.",
+    "limitations": "Two rises at the same time do not prove that one caused the other, and owners may have become more open about it. Only two hospitals, and no comparison group. 6 dogs known to have eaten cannabis had a negative urine test, so that test can miss it. The abstract does not say what else was in the baked goods.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "patikorn-2023-dogs-joint-pain-review",
+    "title": "Efficacy and safety of cannabidiol for the treatment of canine osteoarthritis: a systematic review and meta-analysis of animal intervention studies",
+    "authors": "Patikorn C, Nerapusee O, Soontornvipart K, Lawonyawut K, Musikpodok K, Waleethanaphan K, Anantachoti P",
+    "year": 2023,
+    "journal": "Frontiers in Veterinary Science",
+    "doi": "10.3389/fvets.2023.1248417",
+    "pmid": "37781283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37781283/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "NULL RESULT. This review found 5 studies of CBD oil in 117 dogs with worn joints. Three studies with a comparison group could be pooled. On a scale of 0 to 10, pain was 0.60 points lower with CBD, but the range runs from 1.51 points lower to 0.31 higher, so this may be chance. In one trial a liver value rose in 14 dogs on CBD (61%) and in 1 on placebo (4%).",
+    "plain": "In dogs with worn joints, CBD oil did not clearly lower pain when three studies were pooled. In one trial, a liver value rose in 14 dogs on CBD and 1 on placebo.",
+    "limitations": "All five studies had a high risk of bias, and the authors rate the certainty as very low. One of the five had no comparison group. The studies lasted 4 to 12 weeks. The abstract says that CBD may reduce pain scores and is considered safe, although it also calls the evidence very uncertain.",
+    "interests": "Paid for by a fund of Chulalongkorn University. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "cannabis-medicine"
+    ],
+    "outcome": "null",
+    "certainty": "very-low",
+    "reviewCovers": "animals-and-cells"
+  },
+  {
+    "id": "rozental-2023-dogs-epilepsy-cbd",
+    "title": "The efficacy and safety of cannabidiol as adjunct treatment for drug-resistant idiopathic epilepsy in 51 dogs: A double-blinded crossover study",
+    "authors": "Rozental AJ, Weisbeck BG, Corsato Alvarenga I, Gustafson DL, Kusick BR, Rao S, Bartner LR, McGrath S",
+    "year": 2023,
+    "journal": "Journal of Veterinary Internal Medicine",
+    "doi": "10.1111/jvim.16912",
+    "pmid": "37889215",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37889215/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "51 dogs with epilepsy that medicines did not control got CBD oil and placebo on top, for 3 months each, in random order. In the 39 dogs on the higher amount, days with seizures fell by 24.1% with CBD and rose by 5.81% with placebo. The number of dogs whose seizures at least halved did not differ, 9 against 8. Poor appetite (14 dogs against 4) and vomiting (9 against 2) were more common with CBD.",
+    "plain": "In dogs with hard to treat epilepsy, days with seizures fell by 24.1% with CBD and not with placebo. But no more dogs got much better, and more lost their appetite or vomited.",
+    "limitations": "The abstract says that CBD lowered the total number of seizures. In the text, that number rose by 3.31% with CBD and by 30.72% with placebo. A first group of 12 dogs on a lower amount showed no effect. Owners counted the seizures. A liver value rose to more than twice the normal limit in 24 of 30 dogs on CBD, which may have shown vets which oil a dog was getting. Of 61 dogs that started, 5 were put down because their seizures got worse.",
+    "interests": "Paid for by the American Kennel Club Canine Health Foundation. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "safety"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "loewinger-2022-dogs-itch-cbd",
+    "title": "The effect of a mixed cannabidiol and cannabidiolic acid based oil on client-owned dogs with atopic dermatitis",
+    "authors": "Loewinger M, Wakshlag JJ, Bowden D, Peters-Kennedy J, Rosenberg A",
+    "year": 2022,
+    "journal": "Veterinary Dermatology",
+    "doi": "10.1111/vde.13077",
+    "pmid": "35644533",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35644533/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "32 dogs with an itchy skin allergy were assigned at random to an oil with CBD and its raw form CBDA, or to placebo, for 4 weeks. Most also kept getting other medicines. Owners scored the itch. It fell from 5.5 to 3.3 with the oil and from 5.6 to 5.0 with placebo. The change differed after two weeks, but at four weeks the difference could be chance. The skin itself did not look better. Some dogs on the oil were listless or behaved differently.",
+    "plain": "In dogs with an itchy skin allergy, owners saw less itching with an oil of CBD and CBDA than with placebo. The skin itself did not get better.",
+    "limitations": "29 dogs were counted in the end, 17 on the oil and 12 on placebo. More dogs on the oil were also getting other medicines. Five of the 17 seemed calmer or listless, which can look like less itching. The abstract reports a raised liver value in four of the 17 dogs on the oil. The text counts six of 17 at the end, two of them already at the start.",
+    "interests": "The pet CBD company ElleVet Sciences paid for the study. One author is its medical director and another sits on its advisory board.",
+    "verification": "full-text",
+    "topics": [
+      "cannabis-medicine",
+      "inflammation"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "talsma-2024-dogs-mobility-cbd",
+    "title": "Evaluation of the effect of cannabidiol administration with and without nonsteroidal anti-inflammatory drugs in dogs with mobility disorders: a prospective, double-blind, crossover, placebo-controlled study",
+    "authors": "Talsma B, Elam LH, McGrath S, Zhou T, Webb CB, Duerr FM",
+    "year": 2024,
+    "journal": "Frontiers in Veterinary Science",
+    "doi": "10.3389/fvets.2024.1449343",
+    "pmid": "39386246",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39386246/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "42 dogs with trouble moving got CBD oil and placebo for 45 days each, in random order. On a scale of 0 to 10, owners scored pain at 3.05 after CBD and 3.79 after placebo. Vets also saw a small difference. How much pain got in the dog's way, how it walked on a sensor mat and how active it was did not differ from placebo. Liver values rose in 10 dogs while on CBD, and 7 of these also got anti-inflammatory painkillers. A few dogs vomited.",
+    "plain": "In dogs with trouble moving, owners and vets saw slightly less pain with CBD than with placebo. Sensors that measured walking and activity showed no difference.",
+    "limitations": "38 dogs finished. Many things were measured, so one or two differences can turn up by chance. The dogs had different joint and tendon problems. It was short, and the dogs with raised liver values were not followed for long.",
+    "interests": "The company cbdMD paid for the study and supplied the oils. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "mulder-2025-cats-joint-pain-cbd",
+    "title": "Field safety and efficacy study with a cannabidiol/cannabidiol acid-rich hemp paste in cats with osteoarthritic pain",
+    "authors": "Mulder LM, Deterd Oude Weme J, Blees NR, Wakshlag JJ, Hughes D, Corbee RJ",
+    "year": 2025,
+    "journal": "Journal of Feline Medicine and Surgery",
+    "doi": "10.1177/1098612X251367629",
+    "pmid": "41094745",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41094745/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "26 cats with painful worn joints were to get a paste with CBD and its raw form CBDA and a placebo paste, for 6 weeks each. Only 14 cats finished. In those, owners and vets scored the pain lower with the CBD paste than with placebo, and blood values did not differ. 7 cats left the study after vomiting or diarrhoea.",
+    "plain": "In cats with painful joints, pain scores were lower with a CBD paste than with placebo. But only 14 of 26 cats finished, and 7 left after vomiting or diarrhoea.",
+    "limitations": "Cats that left were not counted, and most of them were on the CBD paste at the time. The abstract says that most left because they refused the paste. In the table, 2 refused it and 7 had vomiting or diarrhoea. The paper calls the trial randomised, but the cats were assigned in turn. Two cats had traces of a cannabinoid in the blood while on placebo.",
+    "interests": "The pet CBD company ElleVet Sciences paid for the study, and two of its people helped to write the paper.",
+    "verification": "full-text",
+    "topics": [
+      "pain",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "corsato-alvarenga-2024-dogs-long-term-cbd",
+    "title": "Tolerability of long-term cannabidiol supplementation to healthy adult dogs",
+    "authors": "Corsato Alvarenga I, Wilson KM, McGrath S",
+    "year": 2024,
+    "journal": "Journal of Veterinary Internal Medicine",
+    "doi": "10.1111/jvim.16949",
+    "pmid": "38009749",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38009749/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "SAFETY. 18 healthy beagle dogs were assigned at random to placebo or one of two daily amounts of CBD for 36 weeks, 6 dogs in each group. A liver value called ALP averaged 61.14 with placebo, and 284.5 and 373.5 with CBD. Up to 140 counts as normal. Soft stools were more common with the larger amount. The other blood values stayed normal.",
+    "plain": "In healthy dogs, a liver value rose well above normal during 36 weeks of daily CBD and stayed normal with placebo. Other blood values stayed normal.",
+    "limitations": "Only 6 dogs in each group, all healthy and of one breed. One dog on the larger amount went 7 to 10 times above the normal limit, and came down after the study ended. One dog with soft stools already had them before the study. The authors saw no sign of liver damage, but what such a rise means over years is not known.",
+    "interests": "Hill's Pet Nutrition, a pet food maker owned by Colgate-Palmolive, paid for the study. One author works for Colgate-Palmolive, and another advises a CBD company.",
+    "verification": "full-text",
+    "topics": [
+      "safety",
+      "cannabis-medicine"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "flint-2024-dogs-car-stress-cbd",
+    "title": "Daily dosing of cannabidiol (CBD) demonstrates a positive effect on measures of stress in dogs during repeated exposure to car travel",
+    "authors": "Flint HE, Hunt ABG, Logan DW, King T",
+    "year": 2024,
+    "journal": "Journal of Animal Science",
+    "doi": "10.1093/jas/skad414",
+    "pmid": "38244994",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38244994/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "19 dogs at a research centre were assigned at random to daily CBD or placebo and had four car rides of 10 minutes over about 6 months. The stress hormone cortisol rose less with CBD on the first three rides, but not on the fourth. Dogs on CBD whined less on one ride only. Lip licking, a sign of stress, rose more with CBD on the first ride and less on the third. Heart rate did not differ.",
+    "plain": "In dogs taken on four car rides, a stress hormone rose less with daily CBD than with placebo on the first three rides, but not on the last. Other signs were mixed.",
+    "limitations": "Nine dogs on CBD and ten on placebo. They lived at a research centre and were not pets that fear the car. The abstract lists lip licking only as an improvement. Many signs were measured, and most showed a difference on a single ride. Side effects are not the subject of this paper.",
+    "interests": "All authors work for the pet food maker Mars Petcare, which paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "cannabis-medicine"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "weller-2024-cats-carrier-cbd",
+    "title": "Investigating the effect a single dose of cannabidiol has on measures of stress in cats when being transported in a carrier and meeting a novel person in an unfamiliar environment",
+    "authors": "Weller JE, Flint HE, Hunt ABG, Ellerby Z, King T",
+    "year": 2024,
+    "journal": "Frontiers in Veterinary Science",
+    "doi": "10.3389/fvets.2024.1476296",
+    "pmid": "39559539",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39559539/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "NULL RESULT. 40 healthy cats at a research centre got one dose of CBD and, on another day, placebo, in random order. Each time they rode in a carrier and then met a stranger. The stress hormone cortisol rose both times, to 36.92 with CBD and 36.72 with placebo. The cats' behaviour did not differ either.",
+    "plain": "In cats, one dose of CBD did not lower stress more than placebo when they rode in a carrier and met a stranger.",
+    "limitations": "One dose only. The cats grew up at a research centre and were used to being handled, so pet cats may react differently. Eight cats refused to eat the treat on the second day. The heart rate sensor did not work well.",
+    "interests": "All authors work for the pet food maker Mars Petcare, which paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "morris-2020-dogs-noise-cbd",
+    "title": "The Impact of Feeding Cannabidiol (CBD) Containing Treats on Canine Response to a Noise-Induced Fear Response Test",
+    "authors": "Morris EM, Kitts-Morgan SE, Spangler DM, McLeod KR, Costa JHC, Harmon DL",
+    "year": 2020,
+    "journal": "Frontiers in Veterinary Science",
+    "doi": "10.3389/fvets.2020.569565",
+    "pmid": "33195551",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33195551/",
+    "evidenceLevel": "animal",
+    "terpenes": [],
+    "finding": "NULL RESULT. 16 shelter dogs that reacted to noise got snacks with CBD, the calming medicine trazodone, both, or neither, for 7 days each in random order. Then they heard a recording of fireworks. CBD did not change the stress hormone cortisol or how long the dogs kept still. Trazodone lowered cortisol. No side effects of the CBD snacks were seen.",
+    "plain": "In dogs that react to noise, snacks with CBD did not lower signs of fear during a recording of fireworks.",
+    "limitations": "Small, and there was no break between the treatments. CBD was given 4 to 6 hours before the noise, which may be too early. The authors say that the recording may not have frightened the dogs enough to test this.",
+    "interests": "The hemp company AgTech Scientific paid for the study.",
+    "verification": "full-text",
+    "topics": [
+      "anxiety",
+      "cannabis-medicine"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "cheung-2024-cycling-thc",
+    "title": "Cannabis containing THC impairs 20-min cycling time trial performance irrespective of the method of inhalation",
+    "authors": "Cheung CP, Baker RE, Coates AM, Burr JF",
+    "year": 2024,
+    "journal": "Journal of Applied Physiology",
+    "doi": "10.1152/japplphysiol.00757.2023",
+    "pmid": "38299223",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38299223/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 14 people cycled as hard as they could for 20 minutes after smoking THC cannabis, after vaping it, after vaping cannabis with mostly CBD, and after none. Average power was lower after THC, smoked or vaped, than after CBD or none. In easy cycling the heart beat faster after THC. Cannabis with mostly CBD made no difference.",
+    "plain": "Cycling as hard as possible for 20 minutes, people produced less power after THC cannabis, smoked or vaped. Cannabis with mostly CBD made no difference.",
+    "limitations": "Small, and the order was only partly random. There was no placebo, so people knew what they had used. The abstract does not say how much power was lost or how used to cannabis they were.",
+    "interests": "Paid for by Canadian public research funds.",
+    "verification": "abstract",
+    "topics": [
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "ewell-2022-thc-edible-cycling",
+    "title": "Edible marijuana and cycle ergometer exercise",
+    "authors": "Ewell TR, Bomar MC, Abbotts KSS, Butterklee HM, Dooley GP, Bell C",
+    "year": 2022,
+    "journal": "Frontiers in Physiology",
+    "doi": "10.3389/fphys.2022.1085822",
+    "pmid": "36545283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36545283/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 9 people who exercise a lot and use cannabis regularly cycled after an edible with THC and after placebo, in random order. In a 20-minute test, average power was 251 watts with THC and 253 with placebo. Peak power in a sprint did not differ either, nor did heart rate and blood pressure. People did feel high.",
+    "plain": "In 9 regular users who exercise a lot, a THC edible did not change cycling power, heart rate or blood pressure compared with placebo. They did feel high.",
+    "limitations": "Very small, so a modest loss could have been missed. Eight of the 9 were men. All of them could tell the THC edible from the placebo. A tenth person was left out because of THC in the blood beforehand. People who rarely use cannabis may react differently.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "docter-2020-cannabis-sport-review",
+    "title": "Cannabis Use and Sport: A Systematic Review",
+    "authors": "Docter S, Khan M, Gohal C, Ravi B, Bhandari M, Gandhi R, Leroux T",
+    "year": 2020,
+    "journal": "Sports Health",
+    "doi": "10.1177/1941738120901670",
+    "pmid": "32023171",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32023171/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review collected 37 studies of cannabis in sport. In 11 surveys with 46,202 athletes, about 23.4% said they had used it in the past 12 months. Two studies found worse performance and two found no difference. None had looked at recovery.",
+    "plain": "Nearly a quarter of athletes in 11 surveys said they had used cannabis in the past year. Few studies had tested performance, and none found a gain.",
+    "limitations": "The authors call the research on performance generally poor. People may not admit use in sports that ban it. The search ended in 2018, so newer trials are missing.",
+    "interests": "One author is a paid consultant for makers of medical products, and two received support from such companies.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "measured",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "aronow-1975-angina-smoking",
+    "title": "Effect of smoking marihuana and of a high-nicotine cigarette on angina pectoris",
+    "authors": "Aronow WS, Cassidy J",
+    "year": 1975,
+    "journal": "Clinical Pharmacology and Therapeutics",
+    "doi": "10.1002/cpt1975175549",
+    "pmid": "1126112",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1126112/",
+    "evidenceLevel": "uncontrolled",
+    "terpenes": [],
+    "finding": "SAFETY. 10 people with angina, which is chest pain from a heart short of oxygen, exercised after smoking one cannabis cigarette and after one high-nicotine cigarette. After cannabis, chest pain came on 50% sooner than without, and after nicotine 23% sooner. At rest, blood pressure times heart rate rose by 54% after cannabis and by 36% after nicotine.",
+    "plain": "In 10 people with heart disease, chest pain came 50% sooner during exercise after one cannabis cigarette. After a strong tobacco cigarette it came 23% sooner.",
+    "limitations": "Very small and decades old. It compares two kinds of smoke, and the abstract mentions no placebo and no random order. Everyone already had heart disease, so it says little about healthy people.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "cannabis-harms"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "elias-2026-daily-steps-heartbeat",
+    "title": "Acute Effects of Cannabis Inhalation on Cardiac Ectopy, Physical Activity, Sleep, and Glucose",
+    "authors": "Elias A, Montenegro GC, Oo HH, Peña IJ, Lowe DA, Lee C, Tang J, Lynch KL, Lim L, Maamou M, Nguyen N, Springer ML, et al",
+    "year": 2026,
+    "journal": "Journal of the American College of Cardiology",
+    "doi": "10.1016/j.jacc.2026.07.014",
+    "pmid": "42584385",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42584385/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "108 regular users were told at random each day, for 14 days, to smoke or vape cannabis or to leave it. On cannabis days they had 9% fewer extra heartbeats. Steps, hours of sleep and blood sugar did not differ between the two kinds of day.",
+    "plain": "Regular users walked as many steps and slept as long on days with cannabis as on days without. They had slightly fewer extra heartbeats on cannabis days.",
+    "limitations": "No placebo, so people knew what they had used. They did not always follow the daily instruction. Everyone was a regular user, so leaving it for a day may itself have caused extra heartbeats. It counted steps, not fitness or training.",
+    "interests": "Paid for by a university award. The company Dexcom gave the blood sugar monitors. The authors declare no conflicts of interest.",
+    "verification": "abstract",
+    "topics": [
+      "heart",
+      "sleep"
+    ],
+    "outcome": "mixed",
+    "ranges": [
+      {
+        "of": "extra heartbeats on cannabis days against days without",
+        "unit": "times",
+        "value": 0.91,
+        "low": 0.85,
+        "high": 0.98
+      }
+    ],
+    "outcomes": [
+      {
+        "topic": "exercise",
+        "result": "null",
+        "about": "steps a day in regular users",
+        "participants": 108
+      },
+      {
+        "topic": "sleep",
+        "result": "null",
+        "about": "hours of sleep in regular users",
+        "participants": 108
+      },
+      {
+        "topic": "heart",
+        "result": "mixed",
+        "about": "extra heartbeats in regular users",
+        "participants": 108
+      }
+    ]
+  },
+  {
+    "id": "sahinovic-2025-cbd-runners",
+    "title": "The Acute Effects of Cannabidiol on Physiological and Subjective Responses to Endurance Exercise: A Dose-Ranging Randomised Controlled Crossover Trial",
+    "authors": "Sahinovic A, Lau NS, Sabag A, Gordon R, Cox AJ, Walker K, Irwin C, Desbrow B, Johnson N, Austin PJ, Haber P, McGregor IS, et al",
+    "year": 2025,
+    "journal": "Sports Medicine - Open",
+    "doi": "10.1186/s40798-025-00895-w",
+    "pmid": "40839290",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40839290/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 25 trained runners got a low dose of CBD, a higher dose and a placebo on three separate days, in random order. Time until they could run no more did not differ, nor did heart rate, pain, effort or enjoyment. Soreness the next day and how well they slept did not differ either. There were 10 mild side effects, 6 of them on the higher dose, such as sleepiness.",
+    "plain": "In 25 trained runners, one dose of CBD did not change how long they could run, how it felt, next-day soreness or sleep compared with placebo.",
+    "limitations": "One dose each time, so it cannot say what daily use does. Sleep and soreness were each one question on the next morning. 16 of the 25 were men.",
+    "interests": "Paid for by the Lambert Initiative, a donor-funded cannabis research centre that also pays several authors. Two authors received fees from the cannabis industry, and one holds patents on cannabinoid medicines.",
+    "verification": "full-text",
+    "topics": [
+      "sleep"
+    ],
+    "outcome": "null",
+    "outcomes": [
+      {
+        "topic": "sleep",
+        "result": "null",
+        "about": "sleep after a hard run",
+        "participants": 25
+      }
+    ]
+  },
+  {
+    "id": "bezuglov-2024-cbd-performance-review",
+    "title": "The Effect of Cannabidiol on Performance and Post-Load Recovery among Healthy and Physically Active Individuals: A Systematic Review",
+    "authors": "Bezuglov E, Achkasov E, Rudiakova E, Shurygin V, Malyakin G, Svistunov D, Butovskiy M, Fedorova A, Kapralova E",
+    "year": 2024,
+    "journal": "Nutrients",
+    "doi": "10.3390/nu16172840",
+    "pmid": "39275158",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39275158/",
+    "evidenceLevel": "systematic-review",
+    "terpenes": [],
+    "finding": "This review found 7 placebo trials of CBD with 134 healthy, active people. It speaks of a limited benefit for values such as oxygen use and average power. No study found a gain in strength or jumping. It sees no benefit for recovery. None of the studies reported side effects.",
+    "plain": "Across 7 small trials in active people, CBD showed hints of a gain in a few fitness values, but not in strength or recovery.",
+    "limitations": "The results were listed and not pooled, and the trials were small, one with 4 people. It counts as hints of benefit some values that may mean more muscle damage. It lists higher muscle protein in the blood with CBD for a trial whose own authors found no difference from placebo. Most people in the trials were not professional athletes.",
+    "interests": "One author works for a medical company, Medsi Group. The others declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "mixed",
+    "reviewCovers": "people"
+  },
+  {
+    "id": "crossland-2022-cbd-women-athletes",
+    "title": "Acute Supplementation with Cannabidiol Does Not Attenuate Inflammation or Improve Measures of Performance following Strenuous Exercise",
+    "authors": "Crossland BW, Rigby BR, Duplanty AA, King GA, Juma S, Levine NA, Clark CE, Ramirez KP, Varone NL",
+    "year": 2022,
+    "journal": "Healthcare",
+    "doi": "10.3390/healthcare10061133",
+    "pmid": "35742183",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35742183/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "NULL RESULT. 24 trained female athletes did a hard leg exercise twice, once with CBD and once with placebo, in random order. Over the next 48 hours, strength, jump height, tiredness, inflammation and signs of muscle damage in the blood did not differ. Nobody reported side effects.",
+    "plain": "In 24 trained women, CBD around a hard leg exercise did not bring back strength faster or lower tiredness or inflammation compared with placebo.",
+    "limitations": "CBD was used on one day only, so daily use was not tested. Only young women. Some blood results were missing. Soreness itself was not asked about.",
+    "interests": "No outside funding. The authors declare no conflicts of interest.",
+    "verification": "full-text",
+    "topics": [
+      "inflammation"
+    ],
+    "outcome": "null"
+  },
+  {
+    "id": "stauffer-2026-cbd-muscle-injury",
+    "title": "Efficacy and safety of cannabidiol (CBD) on reducing pain and functional impairment associated with exercise-induced muscle injury: a randomized placebo-controlled feasibility trial",
+    "authors": "Stauffer JW, Crow JA, Bishop MD, Cook RL, Borsa PA",
+    "year": 2026,
+    "journal": "Journal of Cannabis Research",
+    "doi": "10.1186/s42238-026-00431-x",
+    "pmid": "41918004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41918004/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "29 people used a hemp extract rich in CBD or placebo for 15 days. On the eleventh day they did a leg exercise meant to cause soreness. Two days later, on a scale of 0 to 100, the worst pain was 47.8 with CBD and 61.6 with placebo, but the ranges overlap widely. The time until the pain was gone did not clearly differ. No side effects were reported.",
+    "plain": "In a small trial of 29 people, sore muscles hurt somewhat less with a CBD extract than with placebo, but they did not clearly recover faster.",
+    "limitations": "Built to see whether such a trial can be done. The paper reports less pain and less loss of strength, but gives no test of whether these gaps could be chance. Thirty-seven people started. Most guessed that they had placebo. Most were women of about 20.",
+    "interests": "Paid for by the Consortium for Medical Marijuana Clinical Outcomes Research. A hemp company made the extract. The authors declare no competing interests.",
+    "verification": "full-text",
+    "topics": [
+      "pain"
+    ],
+    "outcome": "mixed"
+  },
+  {
+    "id": "gillham-2026-cbd-doping-test",
+    "title": "Daily Use of a Broad-Spectrum Cannabidiol Supplement Produces Detectable Concentrations of Cannabinoids in Urine Prohibited by the World Anti-Doping Agency: An Effect Amplified by Exercise",
+    "authors": "Gillham SH, Cole PL, Owens DJ, Chester N, Bampouras TM, McCartney D, Gordon R, McGregor IS, Close GL",
+    "year": 2026,
+    "journal": "Medicine and Science in Sports and Exercise",
+    "doi": "10.1249/MSS.0000000000003842",
+    "pmid": "40920736",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40920736/",
+    "evidenceLevel": "rct",
+    "terpenes": [],
+    "finding": "SAFETY. 31 people used a CBD product that also holds other cannabinoids for 10 weeks, and 5 used placebo. Two cannabinoids banned in sport then turned up in their urine: CBG in 42% of samples and CBDV in 68%. After 90 minutes of exercise it was 74% and 84%. THC was not found.",
+    "plain": "After 10 weeks of a mixed CBD product, most urine samples held cannabinoids that are banned in sport, and even more did after exercise. No THC was found.",
+    "limitations": "One product, so others may leave more or less. The placebo group was only 5 people. The abstract gives no result of an official doping test. It was about what shows up in urine, not about performance.",
+    "verification": "abstract",
+    "topics": [
+      "labels",
+      "safety"
+    ],
+    "outcome": "safety"
+  },
+  {
+    "id": "xue-2025-activity-meter",
+    "title": "Recent Cannabis Use and Accelerometer-Measured Physical Activity and Sedentary Behavior Among Young-to-Midlife Adults: An Analysis of the National Health and Nutrition Examination Survey from 2011 to 2014",
+    "authors": "Xue Y, Diep C, Zhao HJ, Wijeysundera DN, Clarke H, Ladha KS",
+    "year": 2025,
+    "journal": "Cannabis and Cannabinoid Research",
+    "doi": "10.1089/can.2023.0244",
+    "pmid": "38739456",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38739456/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 4,666 adults in the US wore an activity meter for at least 4 days, and 658 of them had used cannabis in the past 30 days. Recent users did not sit more, and they did not do less brisk or hard activity than other adults. They had 4% more light activity, which is a very small difference.",
+    "plain": "Adults in the US who had used cannabis in the past month did not sit more or move less than others, measured with an activity meter.",
+    "limitations": "One look at one time, so it cannot show what cannabis does. Use in the past 30 days is broad, from once to daily. The data are from 2011 to 2014. Only adults up to 59 years.",
+    "verification": "abstract",
+    "topics": [],
+    "outcome": "null",
+    "ranges": [
+      {
+        "of": "time spent sitting, recent users against other adults",
+        "unit": "times",
+        "value": 0.99,
+        "low": 0.98,
+        "high": 1.01
+      }
+    ]
+  },
+  {
+    "id": "skumlien-2023-motivation",
+    "title": "Anhedonia, Apathy, Pleasure, and Effort-Based Decision-Making in Adult and Adolescent Cannabis Users and Controls",
+    "authors": "Skumlien M, Mokrysz C, Freeman TP, Valton V, Wall MB, Bloomfield M, Lees R, Borissova A, Petrilli K, Giugliano M, Clisu D, Langley C, et al",
+    "year": 2023,
+    "journal": "International Journal of Neuropsychopharmacology",
+    "doi": "10.1093/ijnp/pyac056",
+    "pmid": "35999024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35999024/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "NULL RESULT. 274 teenagers and adults in London were compared. About half used cannabis on 1 to 7 days a week, and the others hardly ever had. Users were not more listless, and they were just as willing to make an effort for a reward in a test. They found slightly more pleasure in things than the others.",
+    "plain": "Teenagers and adults who used cannabis were not less motivated than others, and worked just as hard for a reward in a test. They were sober at the time.",
+    "limitations": "One look at one time, so it cannot show cause. Nobody was tested while high. Users used it on about 4 days a week on average, so it says less about daily use. The effort test was done by 139 of them and meant pressing buttons, not sport. A later correction changed some scores, and the conclusion stayed the same.",
+    "interests": "Paid for by the Wellcome Trust and the UK Medical Research Council, among others.",
+    "verification": "full-text",
+    "topics": [],
+    "outcome": "null"
+  },
+  {
+    "id": "kasper-2020-rugby-cbd-survey",
+    "title": "High Prevalence of Cannabidiol Use Within Male Professional Rugby Union and League Players: A Quest for Pain Relief and Enhanced Recovery",
+    "authors": "Kasper AM, Sparks SA, Hooks M, Skeer M, Webb B, Nia H, Morton JP, Close GL",
+    "year": 2020,
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "doi": "10.1123/ijsnem.2020-0151",
+    "pmid": "32732454",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32732454/",
+    "evidenceLevel": "observational",
+    "terpenes": [],
+    "finding": "517 professional male rugby players answered a survey about CBD. 26% had used it or still did. Of those, 80% used it for recovery or pain and 78% for sleep. 68% said that it helped them.",
+    "plain": "About a quarter of professional rugby players in a survey had used CBD, mostly for recovery, pain and sleep. Most of them felt that it helped.",
+    "limitations": "A survey of opinions. It has no comparison with placebo, so it cannot show that CBD helped. Only men and only rugby. What was in the products was not tested.",
+    "verification": "abstract",
+    "topics": [
+      "sleep",
+      "pain"
+    ],
+    "outcome": "measured"
   }
 ]

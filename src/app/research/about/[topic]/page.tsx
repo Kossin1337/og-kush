@@ -321,7 +321,13 @@ export default async function TopicRoute({ params }: Props) {
       })
 
   const exhibit = EXHIBITS[page.slug]
-  const split = (
+  const split = page.patients ? (
+    <ul className={styles.split}>
+      <li data-side="cannabis">
+        {upper(plural(lab.length, 'paper', 'papers'))} on {page.patients}
+      </li>
+    </ul>
+  ) : (
     <ul className={styles.split}>
       <li data-side="cannabis">
         {papersOn('cannabis') === 0
@@ -364,8 +370,9 @@ export default async function TopicRoute({ params }: Props) {
           ))}
         </ul>
         <p>
-          This page reports studies and is not medical advice. Talk to a doctor or pharmacist before you use cannabis for your
-          health, above all if you take other medicines.
+          {page.patients
+            ? 'This page reports studies and is not advice on treating your animal. Talk to a vet before you give it anything with cannabis or CBD.'
+            : 'This page reports studies and is not medical advice. Talk to a doctor or pharmacist before you use cannabis for your health, above all if you take other medicines.'}
         </p>
       </section>
       {!exhibit && split}
@@ -473,31 +480,37 @@ export default async function TopicRoute({ params }: Props) {
         </TopicCrowd>
       )}
 
-      <section className={styles.papers}>
-        <h2>{exhibit ? `${upper(plural(people.length, 'paper', 'papers'))} in people` : 'What each paper found'}</h2>
-        {sides.map(({ side, studies }) => (
-          <div key={side}>
-            {side === 'terpene' && (
-              <p className={styles.lead}>
-                {upper(plural(studies.length, 'paper', 'papers'))} on a terpene, plant oil or mixture. Nobody here got cannabis,
-                so {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis does.
-              </p>
-            )}
-            <Papers studies={studies.filter(({ beside }) => !beside)} order={order} />
-            <Near studies={studies.filter(({ beside }) => beside)} topic={page.name} />
-          </div>
-        ))}
-      </section>
+      {people.length > 0 && (
+        <section className={styles.papers}>
+          <h2>{exhibit ? `${upper(plural(people.length, 'paper', 'papers'))} in people` : 'What each paper found'}</h2>
+          {sides.map(({ side, studies }) => (
+            <div key={side}>
+              {side === 'terpene' && (
+                <p className={styles.lead}>
+                  {upper(plural(studies.length, 'paper', 'papers'))} on a terpene, plant oil or mixture. Nobody here got cannabis,
+                  so {studies.length === 1 ? 'it says' : 'they say'} nothing about what cannabis does.
+                </p>
+              )}
+              <Papers studies={studies.filter(({ beside }) => !beside)} order={order} />
+              <Near studies={studies.filter(({ beside }) => beside)} topic={page.name} />
+            </div>
+          ))}
+        </section>
+      )}
 
       {lab.length > 0 && (
         <section className={styles.lab}>
-          <h2>In animals and cells</h2>
-          <p className={styles.lead}>These show what might be worth testing. They do not show what happens in people.</p>
+          <h2>{page.patients ? `${upper(plural(lab.length, 'paper', 'papers'))} on ${page.patients}` : 'In animals and cells'}</h2>
+          <p className={styles.lead}>
+            {page.patients
+              ? 'Here the animals are the patients. None of this shows what happens in people.'
+              : 'These show what might be worth testing. They do not show what happens in people.'}
+          </p>
           {SIDES.map((side) => ({ side, studies: lab.filter((study) => study.side === side) }))
             .filter(({ studies }) => studies.length > 0)
             .map(({ side, studies }) => (
               <section key={side} data-side={side}>
-                <h3>{SIDE_TITLE[side]}</h3>
+                {!page.patients && <h3>{SIDE_TITLE[side]}</h3>}
                 <ul>
                   {studies.map((study) => (
                     <li key={study.id}>

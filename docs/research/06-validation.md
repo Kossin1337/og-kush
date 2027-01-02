@@ -489,3 +489,30 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 **Papers whose summary and tables disagree:** Braymiller 2020, Danielsson 2016, Noori 2021, Fink 2026, Schrader 2021, Ahmed 2026, Smith 2025. We follow the tables. McGraw 2023 prints a gap in cadmium that is too large for its own table, so we give no size.
 
 **Left out:** reviews on acne (weak), a pooled analysis of weight trials whose abstract does not say who took part, and a trial in epidermolysis bullosa of which only the title could be read. The skin page names that gap.
+
+## Seventeenth round: 103 new papers and eight new questions
+
+**In short:** four more agents searched PubMed for questions we could not answer. 103 papers came in, 60 of them read in full and 43 as abstracts. The library now holds 500 papers, 246 of them read in full. 2 January 2027.
+
+**New pages:** getting older, the liver, bipolar disorder, teeth and gums, dogs and cats, sport and exercise, taking too much, and tobacco.
+
+**How it was checked:** as in the sixteenth round. Every number was looked up in the source by a script, and every entry and line was read once more. Two agents had found the same paper on poisonings in older people (Stall 2024), so one entry was dropped. Tests now hold every number in the eight new drawings against its entry.
+
+**What came out:** mostly warnings. 46 of the 103 are safety findings and 24 found no clear effect.
+
+| Question | What the papers show |
+|---|---|
+| Getting older | More side effects with THC than with placebo. More falls after emergency care because of cannabis, which is a link and not proof |
+| The liver | CBD raises liver enzymes more often than placebo. Findings on fatty liver and scarring disagree |
+| Bipolar disorder | More later diagnoses in people who use cannabis. A Finnish study found no clear link once other drugs were counted in. CBD did not clearly beat placebo in the one trial in depression |
+| Teeth and gums | More gum disease and dry mouth. CBD eased toothache for three hours in one trial |
+| Dogs and cats | Poisoned dogs walk unsteadily, and nearly all recover. CBD raises a liver value. Trials on pain and stress disagree |
+| Sport | No sign of better performance. CBD did not clearly speed up recovery |
+| Taking too much | Eaten THC comes late and edibles lead to more emergency visits than their sales suggest. We found no trial of a treatment in an emergency department |
+| Tobacco | People who use both had lower odds of quitting, but single studies disagree |
+
+**Papers that contradict themselves:** Gilman 2025, Schoeler 2024, McClure 2026 and Rock 2022. Myran 2025 still shows two errors in PubMed that the journal has corrected. The entries say so and follow the corrected version.
+
+**Errata we could not read:** PMID 40014339 and 38900211. The entries say so.
+
+**Not found:** a trial in people who are already unwell from too much THC, a study on treating panic from cannabis, and a trial of THC against smoking. The pages name these gaps.

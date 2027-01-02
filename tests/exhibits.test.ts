@@ -1,8 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import {
   BIRTH,
+  ACTIVE,
   AGE,
+  ALP,
+  BIPOLAR,
   BOUGHT,
+  CARRIER,
+  FALLS,
+  FINISH,
+  JOINTS,
+  LATE,
+  LIFTED,
+  LIVER,
+  LIVERS,
+  MOUTH,
+  OLDER,
+  OVERSIZED,
+  QUITTERS,
+  SHRINKS,
+  SIGNS,
+  SORE,
+  STRONG,
+  TEETH,
+  TOBACCO,
+  TOOTHACHE,
+  VISITS,
   CAPSULE,
   CLASSMATES,
   EASED,
@@ -88,7 +111,7 @@ describe('every number in a drawing stands in the entry it comes from', () => {
   })
   it('the heart, pregnancy, sleep, psychosis, dependence and other medicines take theirs from `ranges`', () => {
     const used = [
-      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS, ...OPIOIDS, ...VAPOUR, ...SUGAR].flatMap(({ rows }) => rows),
+      ...[...HEART, ...RECORDS, ...BREATHING, ...DIAGNOSED, ...CONCEIVING, ...COMPLICATIONS, ...OPIOIDS, ...VAPOUR, ...SUGAR, ...OLDER, ...LIVER, ...BIPOLAR, ...MOUTH, ...ACTIVE, ...STRONG, ...TOBACCO].flatMap(({ rows }) => rows),
       ...STOPPING.groups.map(({ range }) => ({ paperId: STOPPING.paperId, range })),
       ...ODDS.names.map((_, range) => ({ paperId: ODDS.paperId, range })),
       ...SHARES.groups.map(({ range }) => ({ paperId: SHARES.paperId, range })),
@@ -128,6 +151,28 @@ describe('every number in a drawing stands in the entry it comes from', () => {
       [VAPING.paperId, [VAPING.patients, VAPING.oil, VAPING.healthy]],
       [CALLS.paperId, CALLS.years.flatMap(({ year, children }) => [year, children])],
     ]
+    expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
+  })
+  it('getting older, the liver, bipolar disorder, teeth, pets, sport, too much and tobacco', () => {
+    const held: [string, (number | string)[]][] = [
+      [FALLS.paperId, [FALLS.years, ...FALLS.rows.map(({ text }) => text)]],
+      [VISITS.paperId, [VISITS.first, VISITS.last].flatMap(({ year, visits }) => [year, visits])],
+      [LIVERS.paperId, [LIVERS.dose, ...LIVERS.rows.slice(1).map(({ times }) => times)]],
+      [SHRINKS.paperId, ['3.46', '1.70']],
+      [LIFTED.paperId, [LIFTED.people, LIFTED.placebo, LIFTED.given]],
+      [TEETH.paperId, [TEETH.people, ...TEETH.rows.map(({ share }) => share)]],
+      [TOOTHACHE.paperId, TOOTHACHE.lines.flatMap(({ from, to }) => [from, to])],
+      [SIGNS.paperId, [SIGNS.dogs, ...SIGNS.rows.map(({ share }) => share)]],
+      [ALP.paperId, [ALP.dogs, ALP.weeks, ALP.normal, ...ALP.rows.map(({ value }) => value)]],
+      [CARRIER.paperId, [CARRIER.cats, CARRIER.placebo, CARRIER.given]],
+      [FINISH.paperId, [FINISH.people, FINISH.minutes, FINISH.placebo, FINISH.given]],
+      [SORE.paperId, [SORE.people, SORE.placebo, SORE.given]],
+      [LATE.paperId, [LATE.people, ...LATE.rows.flatMap(({ amount, to, blood }) => [amount, to, blood])]],
+      [OVERSIZED.paperId, [OVERSIZED.sold, OVERSIZED.visits]],
+      [JOINTS.paperId, [JOINTS.asked, JOINTS.year, ...JOINTS.rows.flatMap(({ low, high }): (number | string)[] => (high ? [low, high] : [low.toFixed(1)]))]],
+      [QUITTERS.paperId, [QUITTERS.people, QUITTERS.weeks, QUITTERS.without, QUITTERS.given]],
+    ]
+    expect(SHRINKS.rows.map(({ times }) => times)).toEqual([3.46, 1.7])
     expect(held.flatMap(([id, numbers]) => numbers.filter((number) => !has(entry(id), number)).map((number) => `${id}: ${number}`))).toEqual([])
   })
   it('movement, ADHD, the skin, vaping, diabetes and periods', () => {
@@ -205,6 +250,9 @@ describe('every number in a drawing stands in the entry it comes from', () => {
 
 /** The word stands in the entry, but nobody got that medicine together with cannabis. */
 const NOT_TOGETHER: Record<string, string> = {
+  'zhou-2026-metabolic-disease-uk': 'who gets diabetes',
+  'farooqui-2019-liver-scarring-review': 'people with HIV, and nothing on their medicines',
+  'brunet-2013-hiv-hepatitis-c-progression': 'people with HIV, and nothing on their medicines',
   'mousavi-2023-type-2-diabetes': 'who gets diabetes',
   'danielsson-2016-type-2-diabetes': 'who gets diabetes',
   'kinney-2020-ketoacidosis': 'people with diabetes, and nothing on their medicines',
@@ -259,10 +307,20 @@ it('shows only papers that the page itself explains', () => {
     vaping: [BOUGHT.paperId, ...VAPOUR.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     diabetes: [AGE.paperId, ...SUGAR.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     periods: [HALVED.paperId, MENOPAUSE.paperId, SEARCHED.paperId],
+    'older-people': [FALLS.paperId, VISITS.paperId, ...OLDER.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    liver: [LIVERS.paperId, ...LIVER.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    bipolar: [SHRINKS.paperId, LIFTED.paperId, ...BIPOLAR.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    mouth: [TEETH.paperId, TOOTHACHE.paperId, ...MOUTH.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    pets: [SIGNS.paperId, ALP.paperId, CARRIER.paperId],
+    exercise: [FINISH.paperId, SORE.paperId, ...ACTIVE.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    'too-much': [LATE.paperId, OVERSIZED.paperId, ...STRONG.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
+    tobacco: [JOINTS.paperId, QUITTERS.paperId, ...TOBACCO.flatMap(({ rows }) => rows.map(({ paperId }) => paperId))],
     'other-medicines': KNOWN.flatMap(({ medicines }) => medicines.flatMap(({ paperIds }) => paperIds)),
   }
   for (const [slug, ids] of Object.entries(used)) {
-    const people = topicPage(slug)!.people.map(({ id }) => id)
+    const page = topicPage(slug)!
+    // On the page about pets the animals are the patients.
+    const people = (page.patients ? page.lab : page.people).map(({ id }) => id)
     expect([slug, ids.filter((id) => !people.includes(id))]).toEqual([slug, []])
   }
   expect(Object.keys(EXHIBITS).sort()).toEqual(Object.keys(used).sort())

@@ -27,7 +27,7 @@ describe('searchSite', () => {
   it('finds words in longer texts only where they begin, and puts papers last', () => {
     const all = [entry('Paper', 'Sleep trial', 'indicate lavender'), entry('Terpene', 'Linalool', 'floral lavender')]
     expect(searchSite(all, 'lavender').map(({ title }) => title)).toEqual(['Linalool', 'Sleep trial'])
-    expect(searchSite(all, 'cat')).toEqual([])
+    expect(searchSite(all, 'ica')).toEqual([])
   })
   it('prefers the terpene that smells of it most', () => {
     const all = [entry('Terpene', 'Farnesene', 'woody citrus'), entry('Terpene', 'Limonene', 'citrus orange')]
@@ -44,7 +44,7 @@ describe('searchSite', () => {
     const all = [entry('Strain', 'Miami White Kush'), entry('Strain', 'Dogwalker OG'), entry('Strain', 'Chemdog')]
     const found = (query: string) => searchSite(all, query).map(({ title }) => title)
     expect(found('why do joints hit harder')).toEqual([])
-    expect(found('can my dog eat weed')).toEqual([])
+    expect(found('can my dog eat weed')).toEqual(['Cannabis and dogs and cats'])
     expect(found('chem dog')).toEqual(['Chemdog'])
     expect(admission('chem dog', searchSite(all, 'chem dog'))).toBeUndefined()
     expect(admission('can my dog eat weed', [])?.text).toMatch(/call a vet/)

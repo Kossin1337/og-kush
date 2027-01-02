@@ -786,14 +786,35 @@
     font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   }
 
+  .areas {
+    display: grid;
+    gap: clamp(1.5rem, 2.4vw, 2.25rem);
+    width: 100%;
+
+    > section {
+      @include from($bp-lg) {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 2rem;
+        align-items: baseline;
+      }
+    }
+  }
+
+  h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15em 0.55em;
+    gap: 0.1em 0.6em;
     margin: 0;
     padding: 0;
     font-family: var(--font-display), serif;
-    font-size: 1.95rem;
+    font-size: 1.65rem;
     font-weight: 900;
     font-variation-settings: 'SOFT' 100;
     letter-spacing: -0.035em;
@@ -801,8 +822,8 @@
     list-style: none;
 
     @include from($bp-md) {
-      font-size: clamp(2.5rem, 4.1vw, 5rem);
-      line-height: 1.02;
+      font-size: clamp(2rem, 3.1vw, 3.75rem);
+      line-height: 1.1;
     }
   }
 
@@ -822,7 +843,7 @@
   }
 
   // The word under the pointer stands alone.
-  ul:has(a:hover) a:not(:hover) {
+  .areas:has(a:hover) a:not(:hover) {
     color: rgba($leaf, 0.35);
   }
 

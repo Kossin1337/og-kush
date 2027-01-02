@@ -11,7 +11,7 @@ describe('people in the trials on the home page', () => {
   it('counts every human trial in the library', () => {
     const ids = papers.filter(({ evidenceLevel }) => evidenceLevel === 'rct').map(({ id }) => id)
     expect([...Object.keys(PEOPLE), ...NO_COUNT].sort()).toEqual(ids.sort())
-    for (const id of NO_COUNT) expect(papers.find((paper) => paper.id === id)!.limitations).toMatch(/does not say how many|neither the number of people/)
+    for (const id of NO_COUNT) expect(papers.find((paper) => paper.id === id)!.limitations).toMatch(/does not say how many|neither the number of people|no number of people/)
   })
 
   it.each(Object.entries(PEOPLE))('%s: numbers stand in the entry', (id, { people, took, marked }) => {

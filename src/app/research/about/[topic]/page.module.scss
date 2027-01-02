@@ -308,6 +308,74 @@
     --deep-head: #ffb3cb;
   }
 
+  // Late light.
+  &[data-topic='older-people'] {
+    --day: radial-gradient(54% 76% at 84% 26%, #fff6e0, #e6d8fb 58%, #cdbcf2) #e6d8fb;
+    --day-ink: #2a1a57;
+    --day-cite: #{$trichome};
+    --deep: #2a1a57;
+    --deep-head: #d9c8ff;
+  }
+
+  // The yellow of bile.
+  &[data-topic='liver'] {
+    --day: linear-gradient(165deg, #ffcf4a, #ffe694 70%) #ffdc70;
+    --day-ink: #451014;
+    --day-cite: #fff3cc;
+    --deep: #451014;
+    --deep-head: #ffcc8a;
+  }
+
+  // One sky, half night and half blazing.
+  &[data-topic='bipolar'] {
+    --day: radial-gradient(34% 62% at 88% 56%, #ffcf5c, #f0713a 46%, transparent 78%), #16246b;
+    --deep: #101a52;
+    --deep-head: #ffc56e;
+  }
+
+  // Mint.
+  &[data-topic='mouth'] {
+    --day: radial-gradient(56% 74% at 80% 36%, #{$trichome}, #c4f7ea 64%, #98ecd8) #c4f7ea;
+    --day-ink: #06403f;
+    --day-cite: #{$trichome};
+    --deep: #06403f;
+    --deep-head: #8cf0db;
+  }
+
+  // A sunny floor to lie on.
+  &[data-topic='pets'] {
+    --day: linear-gradient(172deg, #ffe7bf, #ffd08c) #ffdca6;
+    --day-ink: #47220a;
+    --day-cite: #fff3df;
+    --deep: #47220a;
+    --deep-head: #ffce8f;
+  }
+
+  // The lanes of a running track.
+  &[data-topic='exercise'] {
+    --day: repeating-linear-gradient(174deg, transparent 0 5.8rem, #{rgba($trichome, 0.5)} 5.8rem 6rem), #ff9f7c;
+    --day-ink: #3f1003;
+    --day-cite: #ffe4d8;
+    --deep: #481303;
+    --deep-head: #ffb89c;
+  }
+
+  // Everything turns.
+  &[data-topic='too-much'] {
+    --day: repeating-radial-gradient(circle at 82% 50%, #{rgba(#d68cff, 0.2)} 0 2rem, transparent 4rem 6rem), #380a57;
+    --deep: #2b0845;
+    --deep-head: #e4baff;
+  }
+
+  // Smoke, and what is left of it.
+  &[data-topic='tobacco'] {
+    --day: radial-gradient(60% 70% at 78% 30%, #fbfaf6, #dedbd2 66%, #c9c4b8) #dedbd2;
+    --day-ink: #2e2013;
+    --day-cite: #{$trichome};
+    --deep: #2e2013;
+    --deep-head: #eec48c;
+  }
+
   &[data-topic='other-medicines'] {
     --day: linear-gradient(250deg, #d5f2ea, #{$trichome} 75%) #{$trichome};
     --day-cite: #c4ecdf;

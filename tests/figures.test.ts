@@ -9,6 +9,9 @@ import { type LibraryPaper, subjectOf } from '@/lib/paperFilters'
 const NUMBERS: Record<string, number> = { one: 1, three: 3, six: 6, seven: 7, four: 4, eight: 8, ten: 10, eighty: 80 }
 /** Two groups that the entry counts apart. */
 const SUMS: Record<string, [number, number]> = {
+  'alvina-2026-cirrhosis-use-disorder': [46168, 46168],
+  'fakhoury-2025-alcohol-liver-disease': [33114, 33114],
+  'gillham-2026-cbd-doping-test': [31, 5],
   'molina-2018-adhd-young-adults': [547, 258],
   'florian-2025-cbd-liver': [151, 50],
   'di-forti-2019-psychosis': [901, 1237],

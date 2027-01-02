@@ -158,6 +158,89 @@ function animals(kinds: ('mouse' | 'rat')[], size: number): string {
   return shoot(group, size, [0.12, 0.42, 1])
 }
 
+const COAT = { dog: ['#e2ab63', '#a8682c', '#fff3dc'], cat: ['#7d8791', '#4b545e', '#fbfaf6'] } as const
+
+/** A dog with hanging ears or a cat with standing ones. Both look over their shoulder at the reader. */
+function pet(kind: 'dog' | 'cat'): BufferGeometry {
+  const [light, dark, white] = COAT[kind]
+  const kit = new Kit()
+  const dog = kind === 'dog'
+  const coat = (p: Vector3) => mix(dark, light, smooth(-0.9, 0.6, p.y))
+  // The cat wears stripes.
+  const back = (p: Vector3) => (dog || p.y < 0 ? coat(p) : mix(dark, light, smooth(-0.25, 0.25, Math.sin(p.x * 17))))
+  const tall = dog ? 1.02 : 0.86
+  kit.add(press(ball(64, 40), (p) => { const slim = 1 - 0.2 * smooth(0.3, -0.5, p.x) * smooth(-1, 0.2, p.x + 0.4); p.y *= p.y < 0 ? slim : 0.94; p.z *= slim }), back, { at: [-0.1, tall, 0], scale: [1.02, 0.46, 0.43] })
+  kit.add(ball(32, 24), coat, { at: [0.55, tall + 0.03, 0], scale: [0.46, 0.5, 0.42] })
+  kit.add(ball(28, 20), white, { at: [0.78, tall - 0.06, 0], scale: [0.3, 0.4, 0.3] })
+  for (const side of [-1, 1]) {
+    for (const [x, hip] of [[0.55, 0.2], [-0.72, 0.27]] as const) {
+      kit.add(ball(28, 20), coat, { at: [x, tall - 0.16, side * 0.25], scale: [hip, 0.34, 0.18] })
+      kit.add(rod([[x, tall - 0.3, side * 0.27], [x + (x < 0 ? -0.07 : 0), 0.42, side * 0.27], [x + 0.02, 0.1, side * 0.27]], (t) => 0.135 - 0.03 * t, 20, 18), coat)
+      kit.add(ball(24, 16), white, { at: [x + 0.08, 0.095, side * 0.27], scale: [0.19, 0.11, 0.135] })
+    }
+  }
+  const [hx, hy] = dog ? [1.0, tall + 0.72] : [0.92, tall + 0.6]
+  kit.add(rod([[0.58, tall + 0.15, 0], [hx - 0.12, hy - 0.05, 0]], (t) => 0.31 - 0.06 * t, 12, 24), coat)
+  // Everything on the head looks towards the reader.
+  const look = 0.62
+  const on = (x: number, y: number, z: number): Triple => [hx + x * Math.cos(look) - z * Math.sin(look), hy + y, x * Math.sin(look) + z * Math.cos(look)]
+  const face = (x: number, y: number, z: number, scale: number | Triple, paint: string | typeof coat, turn: Triple = [0, 0, 0]) =>
+    kit.add(ball(32, 24), paint, { at: on(x, y, z), turn: [turn[0], turn[1] - look, turn[2]], scale })
+  face(0, 0, 0, dog ? [0.42, 0.4, 0.39] : [0.38, 0.36, 0.42], coat)
+  if (dog) {
+    face(0.38, -0.12, 0, [0.3, 0.19, 0.22], white)
+    face(0.63, -0.02, 0, [0.09, 0.075, 0.1], '#241a15')
+    face(0.45, -0.27, 0, [0.12, 0.05, 0.1], '#e8707f')
+  } else {
+    for (const side of [-1, 1]) face(0.31, -0.13, side * 0.09, [0.13, 0.1, 0.12], white)
+    face(0.42, -0.06, 0, [0.04, 0.032, 0.045], '#f48fa4')
+  }
+  for (const side of [-1, 1]) {
+    face(dog ? 0.33 : 0.3, dog ? 0.1 : 0.05, side * (dog ? 0.18 : 0.19), dog ? 0.06 : [0.05, 0.085, 0.075], dog ? '#1a1210' : '#a6e23a')
+    if (!dog) face(0.335, 0.05, side * 0.2, [0.03, 0.07, 0.024], '#101a12')
+    face(dog ? 0.375 : 0.36, dog ? 0.13 : 0.085, side * (dog ? 0.19 : 0.215), 0.017, '#ffffff')
+    if (dog) face(-0.03, 0.02, side * 0.4, [0.17, 0.34, 0.07], dark, [side * -0.22, 0, 0])
+    else {
+      const ear = (size: number, paint: string, out: number) =>
+        kit.add(press(ball(28, 20), (p) => { const t = smooth(-1, 1, p.y); p.x *= 1 - 0.75 * t * t; p.z *= 1 - 0.8 * t * t }), paint, { at: on(out, 0.36, side * 0.25), turn: [side * 0.22, -look, 0], scale: [0.09 * size, 0.24 * size, 0.18 * size] })
+      ear(1, dark, 0)
+      ear(0.72, '#f7a9b8', 0.045)
+      for (const lift of [-0.05, 0.02, 0.09]) kit.add(rod([on(0.38, -0.12, side * 0.12), on(0.38, -0.11 + lift, side * 0.34), on(0.26, -0.13 + lift * 2, side * 0.58)], (t) => 0.008 * (1 - t * 0.7), 8, 5), '#f4f4ee')
+    }
+  }
+  if (dog) {
+    kit.add(rod([[-1.02, tall + 0.14, 0], [-1.3, tall + 0.34, 0], [-1.42, tall + 0.66, 0.02], [-1.3, tall + 0.92, 0.05]], (t) => 0.125 - 0.075 * t, 32, 18), (p) => mix(light, white, smooth(tall + 0.68, tall + 0.76, p.y)))
+    kit.add(ball(20, 14), white, { at: [-1.3, tall + 0.92, 0.05], scale: 0.05 })
+    // A lime collar with a tag.
+    kit.add(new CylinderGeometry(0.32, 0.345, 0.1, 48, 1, true), '#32cd32', { at: [hx - 0.25, hy - 0.33, 0], turn: [0, 0, -0.5] })
+    kit.add(ball(20, 14), '#f0be0e', { at: [hx + 0.06, hy - 0.5, 0.08], scale: [0.03, 0.075, 0.07] })
+  } else {
+    kit.add(rod([[-1.0, tall + 0.08, 0], [-1.42, tall + 0.08, 0], [-1.6, tall + 0.5, 0.03], [-1.42, tall + 0.88, 0.05], [-1.5, tall + 1.2, 0.06]], (t) => 0.105 - 0.035 * t, 48, 16), (p) => mix(dark, light, smooth(-0.3, 0.3, Math.sin(p.y * 22))))
+    kit.add(ball(20, 14), dark, { at: [-1.5, tall + 1.2, 0.06], scale: 0.071 })
+  }
+  return kit.done()
+}
+
+function pets(kinds: ('dog' | 'cat')[], size: number): string {
+  const group = new Group()
+  kinds.forEach((kind, i) => {
+    const both = kinds.length > 1
+    const scale = both && kind === 'cat' ? 0.72 : 1
+    const body = pet(kind)
+    body.computeBoundingBox()
+    const mesh = new Mesh(body, skin)
+    mesh.scale.setScalar(scale)
+    mesh.rotation.y = -0.45
+    mesh.position.set(both ? (i === 0 ? -0.35 : 0.95) : 0, -body.boundingBox!.min.y * scale, both ? (i === 0 ? -0.5 : 0.95) : 0)
+    const shadow = new Mesh(flat, shade)
+    shadow.scale.set(1.25 * scale, 1, 0.62 * scale)
+    shadow.position.set(mesh.position.x, 0.004, mesh.position.z)
+    shadow.rotation.y = mesh.rotation.y
+    group.add(shadow, mesh)
+  })
+  return shoot(group, size, [0.12, 0.32, 1])
+}
+
 function dish(): Kit {
   const kit = new Kit()
   const rim: [number, number][] = [[0.94, 0], [0.99, 0.02], [1, 0.1], [1, 0.24], [0.985, 0.27], [0.965, 0.24], [0.96, 0.1], [0.94, 0.05]]
@@ -239,6 +322,9 @@ const figures = {
     mouse: (size: number) => animals(['mouse'], size),
     rat: (size: number) => animals(['rat'], size),
     'mouse-rat': (size: number) => animals(['mouse', 'rat'], size),
+    dog: (size: number) => pets(['dog'], size),
+    cat: (size: number) => pets(['cat'], size),
+    'dog-cat': (size: number) => pets(['dog', 'cat'], size),
     flask: (size: number) => thing(flask(), size, [0, 0.32, 1], 0.95),
     dish: (size: number) => thing(dish(), size, [0, 1.15, 1], 1.12),
     papers: (size: number) => thing(pile(), size, [0.15, 1.5, 1], 1.0, 0.42),

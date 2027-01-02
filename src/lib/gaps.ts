@@ -19,6 +19,7 @@ const SAFETY = { title: 'Side effects and risks', href: '/learn/safety-signals' 
 const ALL_TOPICS = { title: 'The questions we cover', href: '/research#topics' }
 const nothingOn = (about: string) => `We hold no study on ${about}. That does not mean it is safe, or that it helps.`
 
+const TOO_MUCH = { title: 'Cannabis and taking too much', href: '/research/about/too-much' }
 const OTHER_MEDICINES = { title: 'Cannabis and other medicines', href: '/research/about/other-medicines' }
 const notWith = (medicines: string) => `We hold no study on cannabis with ${medicines}. That does not mean they are safe together. Ask a doctor or pharmacist.`
 
@@ -31,7 +32,6 @@ const MEDICINES: [asks: RegExp, name: string][] = [
   [/\b(insulin|metformin|ozempic|semaglutide)\b/, 'diabetes medicines'],
   [/\b(antibiotics?|amoxicillin|penicillin)\b/, 'antibiotics'],
   [/\b(antihistamines?|benadryl|cetirizine|loratadine)\b/, 'allergy medicines'],
-  [/\b(thyroid (med\w*|pills?)|levothyroxine)\b/, 'thyroid medicines'],
   [/\blithium\b/, 'lithium'],
   [/\b(ritalin|adderall|methylphenidate|concerta|vyvanse)\b/, 'ADHD medicines'],
   [/\b(viagra|sildenafil|cialis|tadalafil)\b/, 'erection medicines'],
@@ -45,7 +45,6 @@ const CONDITIONS: [asks: RegExp, name: string][] = [
   [/\b(snor(e|es|ing)|sleep apn(o)?ea|apn(o)?ea)\b/, 'snoring or sleep apnoea'],
   [/\bkidney (disease|failure)\b/, 'kidney disease'],
   [/\b(hair loss|bald\w*|losing (my )?hair)\b/, 'hair loss'],
-  [/\bhepatitis\b/, 'hepatitis'],
   [/\b(herpes|cold sores?)\b/, 'herpes'],
   [/\bhiccups?\b/, 'hiccups'],
   [/\bgout\b/, 'gout'],
@@ -58,6 +57,11 @@ export const GAPS: Gap[] = [
   ...MEDICINES.map(([asks, name]): Gap => ({ asks, text: notWith(name), instead: OTHER_MEDICINES, none: true })),
   ...CONDITIONS.map(([asks, name]): Gap => ({ asks, text: nothingOn(name), instead: ALL_TOPICS, none: true })),
   {
+    asks: /\b(thyroid (med\w*|pills?)|levothyroxine)\b/,
+    text: 'We hold one study on older people who had medical cannabis and a thyroid medicine, and it could be read only in part on this. Ask a doctor or pharmacist before you combine them.',
+    instead: OTHER_MEDICINES,
+  },
+  {
     asks: /\b(antipsychotics?|olanzapine|quetiapine|seroquel|risperidone|clozapine)\b/,
     text: 'Trials gave CBD to people who also took medicines for psychosis, but we hold none that measured whether one changes the other. Ask a doctor or pharmacist.',
     instead: OTHER_MEDICINES,
@@ -69,13 +73,13 @@ export const GAPS: Gap[] = [
   },
   {
     asks: /\b(greening out|green(ed)? out|overdos\w*|whit(ey|eying)|too high|too much (weed|thc|cannabis)|poison(ed|ing)|emergency)\b/,
-    text: 'We have no page on taking too much. If someone is unwell, call your local emergency number or poison centre.',
-    instead: SAFETY,
+    text: 'If someone is unwell, call your local emergency number or poison centre. Our page tells what studies found, not what to do.',
+    instead: TOO_MUCH,
   },
   {
     asks: /\b(dogs?|cats?|pets?|pupp(y|ies)|kittens?|horses?|vets?)\b/,
-    text: 'We hold no study on pets. If an animal has eaten cannabis, call a vet.',
-    none: true,
+    text: 'If an animal has eaten cannabis, call a vet. Our page tells what studies found in dogs and cats.',
+    instead: { title: 'Cannabis and dogs and cats', href: '/research/about/pets' },
   },
   {
     asks: /\b(drug (test|screen)\w*|(urine|hair|saliva) test\w*|stays? in (your |my |the )?(system|body|blood|urine|hair|saliva)|(fail|pass|clean for)\w* (a|the|my|your) (\w+ )?test|(in|from) (my |your |the )?(urine|pee)|detox)\b/,
@@ -84,13 +88,13 @@ export const GAPS: Gap[] = [
   },
   {
     asks: /\b(how long\b.*\b(high|stoned|wear off|last)|wears? off|sober up)\b/,
-    text: 'We have no page on how long a high lasts.',
-    instead: { title: 'How long it affects driving', href: '/research/about/driving' },
+    text: 'We have no page on how long a high lasts. One trial shows for how many hours people felt THC that was eaten or inhaled.',
+    instead: TOO_MUCH,
   },
   {
     asks: /\b(edibles?|gummy|gummies|brownies?|space cakes?)\b/,
-    text: 'We have no page on how edibles work. If a child has swallowed one, call your local emergency number or poison centre.',
-    instead: { title: 'Smoked or swallowed: how long it affects driving', href: '/research/about/driving' },
+    text: 'If a child has swallowed an edible, call your local emergency number or poison centre. One trial shows when people felt THC that was eaten or inhaled.',
+    instead: TOO_MUCH,
   },
   {
     asks: /\b(dos(e|es|age|ing)|microdos\w*|how (much|many) (\w+ )?(should|can|do|to|is)|how many mg)\b/,

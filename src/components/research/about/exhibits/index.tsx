@@ -24,6 +24,7 @@ import {
 } from './data'
 import { Classmates, Clouds, Halves, Laws, Patches, Spirals, Sugar } from './comparisons'
 import { Diagnosed, Eyes, Fertility, Surgery, Swerves } from './everyday'
+import { Falls, Finish, Joints, Late, Livers, Pets, Shrinks, Teeth } from './lives'
 import { along, Field, From, Head, Key, RangeRows, type Scale, shown, vars } from './parts'
 import { Attacks, Children, Crohn, Spasms, Vaping } from './stories'
 import styles from './Exhibits.module.scss'
@@ -567,5 +568,13 @@ export const EXHIBITS: Record<string, { Drawing: () => ReactNode; place: 'beside
   vaping: { Drawing: Clouds, place: 'below' },
   diabetes: { Drawing: Sugar, place: 'below' },
   periods: { Drawing: Halves, place: 'below' },
+  'older-people': { Drawing: Falls, place: 'below' },
+  liver: { Drawing: Livers, place: 'below' },
+  bipolar: { Drawing: Shrinks, place: 'below' },
+  mouth: { Drawing: Teeth, place: 'below' },
+  pets: { Drawing: Pets, place: 'below' },
+  exercise: { Drawing: Finish, place: 'below' },
+  'too-much': { Drawing: Late, place: 'below' },
+  tobacco: { Drawing: Joints, place: 'below' },
   'other-medicines': { Drawing: Medicines, place: 'below' },
 }

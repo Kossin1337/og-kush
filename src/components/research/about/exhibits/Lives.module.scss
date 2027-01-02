@@ -1,0 +1,516 @@
+@use '../../../../styles/tokens' as *;
+
+/* Drawings of the pages on getting older, the liver, bipolar disorder, teeth, pets, sport, too much THC and tobacco. */
+
+@mixin caption {
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+@mixin number {
+  display: block;
+  font-size: clamp(2.8rem, 6vw, 5.75rem);
+  line-height: 0.95;
+}
+
+@mixin row($columns) {
+  display: grid;
+  gap: 2.75rem clamp(1.5rem, 4vw, 4.5rem);
+
+  @include from($bp-md) {
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+  }
+}
+
+.turn {
+  &:is(h3) {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+}
+
+/* ---------- Plain bars, with a line across them where one is needed ---------- */
+
+.bars {
+  position: relative;
+  max-width: 76rem;
+
+  ul {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  li p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.7rem;
+    align-items: baseline;
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  b {
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1;
+  }
+
+  i {
+    display: block;
+    width: max(0.5rem, calc(var(--share) * 100%));
+    height: clamp(1.75rem, 3.2vw, 3rem);
+    border-radius: 0 1rem 1rem 0;
+    background: var(--deep-head);
+  }
+
+  [data-plain] i {
+    background: $trichome;
+  }
+}
+
+.bars[data-line] li {
+  position: relative;
+
+  // The same line across every bar, and not across the words between them.
+  &::after {
+    position: absolute;
+    bottom: -0.35rem;
+    left: calc(var(--line) * 100% - 1.5px);
+    width: 3px;
+    height: calc(clamp(1.75rem, 3.2vw, 3rem) + 0.7rem);
+    background: $trichome;
+    box-shadow: 0 0 0 2px var(--deep);
+    content: '';
+  }
+}
+
+.line {
+  position: relative;
+  max-width: none;
+  height: 2.5rem;
+  margin: 0;
+  font-weight: 600;
+
+  span {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--line) * 100%);
+    white-space: nowrap;
+    transform: translateX(-1.5px);
+  }
+}
+
+/* ---------- Getting older ---------- */
+
+.sticks {
+  @include row(2);
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: $trichome;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &[data-down] {
+      stroke: var(--seed-safety);
+    }
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    @include number;
+  }
+}
+
+.visits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  gap: 0 clamp(1rem, 4vw, 4rem);
+  align-items: end;
+  max-width: 76rem;
+
+  svg {
+    display: block;
+    height: clamp(5.4rem, 17vw, 15rem);
+    max-width: 100%;
+  }
+
+  circle {
+    fill: var(--deep-head);
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(2rem, 5vw, 4.75rem);
+    line-height: 0.95;
+  }
+}
+
+/* ---------- The liver ---------- */
+
+.livers > ul {
+  @include row(3);
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    overflow: visible;
+  }
+
+  rect {
+    fill: var(--deep-head);
+  }
+
+  [data-empty] {
+    fill: #{rgba($trichome, 0.14)};
+  }
+
+  [data-edge] {
+    fill: none;
+    stroke: $trichome;
+    stroke-width: 2.2;
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    @include number;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Teeth ---------- */
+
+.teeth {
+  > ul {
+    @include row(3);
+
+    svg {
+      display: block;
+      width: 100%;
+      max-width: 24rem;
+    }
+
+    path {
+      fill: $trichome;
+
+      &[data-lost] {
+        fill: #ff6b57;
+      }
+    }
+
+    p {
+      @include caption;
+    }
+
+    b {
+      @include number;
+    }
+  }
+}
+
+.ache {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 3rem);
+  max-width: 64rem;
+
+  > div {
+    display: grid;
+    grid-template-rows: clamp(11rem, 24vw, 20rem) auto;
+    color: var(--deep-head);
+
+    &[data-plain] {
+      color: $trichome;
+    }
+
+    > div {
+      position: relative;
+      border-bottom: 3px solid $trichome;
+    }
+  }
+
+  i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(var(--from) * 1%);
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: currentColor;
+    opacity: 0.28;
+
+    &[data-to] {
+      height: calc(var(--to) * 1%);
+      border-radius: 0;
+      opacity: 1;
+    }
+  }
+
+  p {
+    @include caption;
+  }
+
+  span {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+
+  b {
+    font-size: clamp(1.5rem, 3.6vw, 3.2rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- Dogs and cats ---------- */
+
+.vet {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+
+    &[data-cat] {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+
+      img {
+        order: 2;
+      }
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    margin: -12% 0;
+
+    [data-cat] > & {
+      margin-top: 1rem;
+    }
+
+    @include from($bp-lg) {
+      max-width: none;
+    }
+  }
+
+  // Lights up the ground the animal stands on, so that its shadow shows.
+  > img {
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #{rgba($trichome, 0.22)}, transparent);
+  }
+}
+
+/* ---------- Sport ---------- */
+
+.finish > ol {
+  // The last stretch of a track, with the finish line on the right.
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  border-block: 3px solid $trichome;
+  background: color-mix(in srgb, var(--deep-head) 22%, var(--deep));
+
+  &::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 1.5rem);
+    width: 1.5rem;
+    background: repeating-conic-gradient($trichome 0 25%, #1b1b1b 0 50%) 0 0 / 0.75rem 0.75rem;
+    content: '';
+  }
+
+  li {
+    padding: 0.75rem 0;
+
+    + li {
+      border-top: 3px solid $trichome;
+    }
+  }
+
+  i {
+    display: block;
+    width: calc(var(--share) * (100% - 1.5rem));
+    height: clamp(1.4rem, 3vw, 2.75rem);
+    margin-top: 0.4rem;
+    border-radius: 0 99rem 99rem 0;
+    background: linear-gradient(90deg, transparent, var(--deep-head) 85%);
+  }
+
+  [data-plain] i {
+    background: linear-gradient(90deg, transparent, $trichome 85%);
+  }
+
+  p {
+    margin: 0;
+    padding: 0 2.5rem 0 1rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+  }
+
+  b {
+    margin-right: 0.15em;
+    font-size: clamp(2.6rem, 6.5vw, 6rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- Taking too much ---------- */
+
+.clock {
+  // Seven hours side by side.
+  --hour: calc(100% / 7);
+
+  max-width: 84rem;
+
+  ol {
+    position: relative;
+    height: 2.5rem;
+
+    li {
+      position: absolute;
+      left: calc(var(--at) * var(--hour));
+      font-size: 1.125rem;
+      font-weight: 650;
+    }
+  }
+
+  > div {
+    margin-bottom: 2.25rem;
+
+    > div {
+      position: relative;
+      height: clamp(4rem, 8vw, 7.5rem);
+      border-radius: 1rem;
+      background: repeating-linear-gradient(90deg, #{rgba($trichome, 0.3)} 0 2px, transparent 2px var(--hour)), #{rgba($trichome, 0.07)};
+    }
+  }
+
+  i {
+    position: absolute;
+    inset: 0 auto 0 calc(var(--at) * var(--hour));
+    width: calc(var(--long) * var(--hour));
+    border-radius: 99rem;
+    background: linear-gradient(90deg, #8d4bd6, var(--deep-head));
+
+    &[data-peak] {
+      top: 50%;
+      bottom: auto;
+      width: clamp(1.8rem, 3.6vw, 3rem);
+      height: clamp(1.8rem, 3.6vw, 3rem);
+      margin-left: 0.6rem;
+      border: clamp(0.35rem, 0.7vw, 0.6rem) solid var(--deep);
+      background: $trichome;
+      transform: translateY(-50%);
+    }
+  }
+
+  p {
+    max-width: 46em;
+    margin: 0.9rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+    line-height: 1.05;
+  }
+}
+
+/* ---------- Tobacco ---------- */
+
+.joints > ul {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 76rem;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.8rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+    font-weight: 650;
+  }
+
+  b {
+    font-size: clamp(1.8rem, 3.8vw, 3.5rem);
+    line-height: 1;
+  }
+
+  // A joint: paper around what is in it, narrower at the end one holds.
+  li > div {
+    position: relative;
+    height: clamp(2.5rem, 4.6vw, 4.25rem);
+    background: linear-gradient(#86b84d, #5f9431);
+    clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 72%);
+  }
+
+  i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--low) * 1%);
+    background: linear-gradient(#b5783f, #8a5426);
+
+    // From the country with the smallest share to the one with the largest.
+    &[data-high] {
+      left: calc(var(--low) * 1%);
+      width: calc((var(--high) - var(--low)) * 1%);
+      background: repeating-linear-gradient(115deg, #a2692f 0 0.5rem, #76a643 0.5rem 1rem);
+    }
+  }
+}
+
+.quit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 6vw, 7rem);
+  max-width: 62rem;
+
+  > div {
+    --mark: #{$trichome};
+  }
+
+  > div:last-child {
+    --mark: var(--deep-head);
+
+    color: var(--deep-head);
+  }
+
+  p {
+    @include caption;
+  }
+
+  b {
+    @include number;
+  }
+}

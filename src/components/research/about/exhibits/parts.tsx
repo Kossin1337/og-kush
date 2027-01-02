@@ -71,7 +71,9 @@ const tickShort = (tick: number) => (tick === 1 ? 'Same' : tick < 1 ? (tick === 
 export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: number[] }) {
   const scale: Scale = [ticks[0]!, ticks.at(-1)!]
   /** Past this the figure stands left of its bar, because a phone has no room on the right. One below the line stands behind the line. */
-  const late = Math.min(scale[1] / 2, scale[0] * (scale[1] / scale[0]) ** 0.75)
+  const late = Math.min(scale[1] / 2, scale[0] * (scale[1] / scale[0]) ** 0.7)
+  /** A bar so long that a phone has room on neither side has its figure underneath. */
+  const long = (low: number, high: number) => high > late && along(low, scale) < 30
   return (
     <>
       <div className={styles.scale} aria-hidden="true">
@@ -99,7 +101,8 @@ export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: numb
                     <i data-dot="" style={vars({ '--x': along(value, scale) })} />
                     <span
                       data-before={high > scale[1] * 0.6 ? 'always' : high > late ? 'narrow' : undefined}
-                      style={vars({ '--x': along(high > late ? low : high < 1 ? 1 : high, scale), '--end': along(high, scale) })}
+                      data-under={long(low, high) || undefined}
+                      style={vars({ '--mid': (along(low, scale) + along(high, scale)) / 2, '--x': along(high > late ? low : high < 1 ? 1 : high, scale), '--end': along(high, scale) })}
                     >
                       <b>{shown(value)}</b>{' '}
                       <small>
@@ -116,6 +119,18 @@ export function RangeRows({ groups, ticks }: { groups: RangeGroup[]; ticks: numb
     </>
   )
 }
+
+/** The ranks 0 to 99, shuffled the same way every time, so that the marked ones of a hundred look scattered and stand in no row. */
+export const SCATTERED = (() => {
+  const ranks = Array.from({ length: 100 }, (_, index) => index)
+  let seed = 7
+  for (let last = 99; last > 0; last--) {
+    seed = (seed * 16807) % 2147483647
+    const other = seed % (last + 1)
+    ;[ranks[last], ranks[other]] = [ranks[other]!, ranks[last]!]
+  }
+  return ranks
+})()
 
 const HUNDRED = Array.from({ length: 100 }, (_, index) => index)
 

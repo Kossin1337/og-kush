@@ -582,7 +582,6 @@ export const MISSING: { name: string; words: RegExp }[] = [
   { name: 'cholesterol medicines', words: /\bstatin|atorvastatin|simvastatin|cholesterol medicine/i },
   { name: 'ADHD medicines', words: /methylphenidate|amphetamine salts|ritalin|adderall/i },
   { name: 'lithium', words: /lithium/i },
-  { name: 'thyroid medicines', words: /thyroxine|thyroid medicine/i },
   { name: 'antibiotics', words: /antibiotic|amoxicillin|rifampi/i },
   { name: 'allergy pills', words: /antihistamine|cetirizine|loratadine/i },
   { name: 'HIV medicines', words: /antiretroviral|\bHIV\b/ },
@@ -706,6 +705,7 @@ export const SUGAR: RangeGroup[] = [
     rows: [
       { paperId: 'mousavi-2023-type-2-diabetes', range: 0, who: 'Pooled, mostly surveys at one moment' },
       { paperId: 'danielsson-2016-type-2-diabetes', range: 0, who: 'Sweden, followed for years, age allowed for' },
+      { paperId: 'zhou-2026-metabolic-disease-uk', range: 0, who: 'UK health data, followed over time' },
     ],
   },
   {
@@ -728,3 +728,284 @@ export const MENOPAUSE = {
   ],
 }
 export const SEARCHED = { paperId: 'mejia-gomez-2021-menopause-review', records: 564, fit: 3 }
+
+/* ---------- Getting older ---------- */
+
+/** Out of a hundred people seen in an emergency department, those who came back after a fall within three years. */
+export const FALLS = {
+  paperId: 'myran-2026-falls-after-cannabis-visit',
+  years: 3,
+  rows: [
+    { name: 'came because of cannabis', share: 13, text: '13.0' },
+    { name: 'came for another reason', share: 8, text: '7.6' },
+  ],
+}
+export const VISITS = { paperId: 'han-2023-california-older-visits', first: { year: 2005, visits: 366 }, last: { year: 2019, visits: 12167 } }
+export const OLDER: RangeGroup[] = [
+  {
+    name: 'Side effects in trials, people 50 and older',
+    rows: [
+      { paperId: 'velayudhan-2021-safety-over-50', range: 0, who: 'Medicines with THC' },
+      { paperId: 'velayudhan-2021-safety-over-50', range: 1, who: 'THC and CBD together' },
+      { paperId: 'velayudhan-2021-safety-over-50', range: 2, who: 'Stopped because of them, THC and CBD together' },
+      { paperId: 'velayudhan-2021-safety-over-50', range: 3, who: 'CBD alone' },
+    ],
+  },
+  {
+    name: 'A fall, after emergency care because of cannabis',
+    rows: [
+      { paperId: 'myran-2026-falls-after-cannabis-visit', range: 0, who: 'Aged 50 or older' },
+      { paperId: 'myran-2026-falls-after-cannabis-visit', range: 1, who: 'Aged 65 or older' },
+    ],
+  },
+  {
+    name: 'Visits for cannabis poisoning, against the time before it was legal',
+    rows: [
+      { paperId: 'stall-2024-older-poisonings-edibles', range: 0, who: 'Once dried flower was sold' },
+      { paperId: 'stall-2024-older-poisonings-edibles', range: 1, who: 'Once edibles were sold too' },
+    ],
+  },
+  {
+    name: 'Together with illness and medicines',
+    rows: [
+      { paperId: 'berete-2025-older-medicine-interactions', range: 0, who: 'Poisoning from a medicine where the dose is critical' },
+      { paperId: 'berete-2025-older-medicine-interactions', range: 1, who: 'Bleeding with the blood thinner warfarin' },
+      { paperId: 'delaporte-2026-delirium-after-surgery', range: 0, who: 'Confusion after a major operation' },
+      { paperId: 'han-2026-older-use-disorder', range: 0, who: 'A cannabis use disorder, if it is smoked' },
+    ],
+  },
+]
+
+/* ---------- The liver ---------- */
+
+/** The same single dose of CBD, in the blood of people with a healthy and with a damaged liver. */
+export const LIVERS = {
+  paperId: 'taylor-2019-cbd-damaged-liver',
+  dose: 200,
+  rows: [
+    { name: 'Healthy liver', times: 1 },
+    { name: 'Moderate damage', times: 2.45 },
+    { name: 'Severe damage', times: 5.15 },
+  ],
+}
+export const LIVER: RangeGroup[] = [
+  {
+    name: 'CBD, compared with placebo',
+    rows: [
+      { paperId: 'lo-2023-cbd-liver-review', range: 0, who: 'Raised liver enzymes, in 12 trials' },
+      { paperId: 'lo-2023-cbd-liver-review', range: 1, who: 'A liver injury caused by it, none of them severe' },
+    ],
+  },
+  {
+    name: 'CBD in the blood, compared with a healthy liver',
+    rows: [
+      { paperId: 'taylor-2019-cbd-damaged-liver', range: 0, who: 'Moderate damage' },
+      { paperId: 'taylor-2019-cbd-damaged-liver', range: 1, who: 'Severe damage' },
+    ],
+  },
+  {
+    name: 'Fatty liver, in people who use cannabis',
+    rows: [
+      { paperId: 'farooqui-2019-liver-scarring-review', range: 2, who: 'Pooled studies' },
+      { paperId: 'hezode-2008-hepatitis-c-fatty-liver', range: 0, who: 'Daily smokers with hepatitis C, a very fatty liver' },
+    ],
+  },
+  {
+    name: 'Scarring of the liver, in people who use cannabis',
+    rows: [
+      { paperId: 'farooqui-2019-liver-scarring-review', range: 0, who: 'With hepatitis C' },
+      { paperId: 'farooqui-2019-liver-scarring-review', range: 1, who: 'Faster scarring, with hepatitis C and HIV' },
+      { paperId: 'brunet-2013-hiv-hepatitis-c-progression', range: 0, who: 'Marked scarring, per 10 joints more a week' },
+      { paperId: 'brunet-2013-hiv-hepatitis-c-progression', range: 1, who: 'Cirrhosis or liver failure, per 10 joints more a week' },
+    ],
+  },
+  {
+    name: 'In people who already have cirrhosis',
+    rows: [
+      { paperId: 'alvina-2026-cirrhosis-use-disorder', range: 0, who: 'Death within a year, with a cannabis use disorder' },
+      { paperId: 'alvina-2026-cirrhosis-use-disorder', range: 1, who: 'Intensive care' },
+      { paperId: 'alvina-2026-cirrhosis-use-disorder', range: 2, who: 'Pneumonia' },
+      { paperId: 'sobotka-2021-cirrhosis-hospital', range: 0, who: 'Death in hospital, with any recorded use' },
+      { paperId: 'sobotka-2021-cirrhosis-hospital', range: 1, who: 'In hospital for confusion caused by the liver' },
+    ],
+  },
+  {
+    name: 'In people with an alcohol use disorder',
+    rows: [
+      { paperId: 'fakhoury-2025-alcohol-liver-disease', range: 0, who: 'Liver disease, with a cannabis use disorder too' },
+      { paperId: 'fakhoury-2025-alcohol-liver-disease', range: 1, who: 'Death within 3 years' },
+    ],
+  },
+]
+
+/* ---------- Bipolar disorder ---------- */
+
+export const SHRINKS = {
+  paperId: 'denissoff-2022-finnish-cohort',
+  rows: [
+    { name: 'At first sight', times: 3.46 },
+    { name: 'With alcohol, smoking and other drugs counted in', times: 1.7 },
+  ],
+}
+export const LIFTED = { paperId: 'pinto-2024-cbd-bipolar-depression', people: 35, placebo: 14.56, given: 15.38 }
+export const BIPOLAR: RangeGroup[] = [
+  {
+    name: 'A later diagnosis of bipolar disorder',
+    rows: [
+      { paperId: 'sanjuan-ortiz-2027-onset-bipolar', range: 0, who: 'Pooled, 8 studies over time' },
+      { paperId: 'jefsen-2023-danish-registers', range: 0, who: 'Danish men with a cannabis use disorder' },
+      { paperId: 'jefsen-2023-danish-registers', range: 1, who: 'Danish women with a cannabis use disorder' },
+      { paperId: 'denissoff-2022-finnish-cohort', range: 0, who: 'Finnish teenagers, other drugs counted in' },
+    ],
+  },
+  { name: 'Later symptoms of mania', rows: [{ paperId: 'sanjuan-ortiz-2027-onset-bipolar', range: 1, who: 'Pooled, 6 studies over time' }] },
+]
+
+/* ---------- Teeth and gums ---------- */
+
+/** Out of a hundred New Zealanders, those with new loss of the tissue that holds the teeth. */
+export const TEETH = {
+  paperId: 'thomson-2008-gum-disease-dunedin',
+  people: 903,
+  rows: [
+    { name: 'never smoked cannabis', share: 6.5 },
+    { name: 'smoked some', share: 11.2 },
+    { name: 'smoked the most', share: 23.6 },
+  ],
+}
+export const TOOTHACHE = {
+  paperId: 'chrepa-2024-cbd-toothache',
+  lines: [
+    { name: 'Placebo', from: 63, to: 48 },
+    { name: 'One dose of CBD', from: 63, to: 21 },
+    { name: 'A larger dose', from: 69, to: 20 },
+  ],
+}
+export const MOUTH: RangeGroup[] = [
+  {
+    name: 'In people who use cannabis',
+    rows: [
+      { paperId: 'chisini-2019-gum-disease-review', range: 0, who: 'Gum disease, in 4 pooled studies' },
+      { paperId: 'thomson-2008-gum-disease-dunedin', range: 0, who: 'New loss of gum tissue, with the most use' },
+      { paperId: 'merrill-2026-tooth-loss', range: 0, who: '6 or more teeth lost but not all, with use on 20 to 30 days a month' },
+      { paperId: 'chaffee-2023-dry-mouth-teenagers', range: 0, who: 'A dry mouth in teenagers, with use on 6 or more days a month' },
+    ],
+  },
+  {
+    name: 'Cancer, after a diagnosed problem with cannabis',
+    rows: [
+      { paperId: 'gallagher-2024-head-neck-cancer', range: 0, who: 'Any cancer of the head and neck' },
+      { paperId: 'gallagher-2024-head-neck-cancer', range: 1, who: 'The mouth' },
+      { paperId: 'gallagher-2024-head-neck-cancer', range: 2, who: 'The middle throat' },
+      { paperId: 'gallagher-2024-head-neck-cancer', range: 3, who: 'The voice box' },
+    ],
+  },
+]
+
+/* ---------- Dogs and cats ---------- */
+
+export const SIGNS = {
+  paperId: 'binagia-2024-dogs-thc-poisoning',
+  dogs: 223,
+  rows: [
+    { name: 'walked unsteadily', share: 88.3 },
+    { name: 'were oversensitive to touch or sound', share: 75.3 },
+    { name: 'leaked urine', share: 45.7 },
+    { name: 'vomited', share: 26 },
+  ],
+}
+export const ALP = {
+  paperId: 'corsato-alvarenga-2024-dogs-long-term-cbd',
+  dogs: 18,
+  weeks: 36,
+  normal: 140,
+  rows: [
+    { name: 'Placebo', value: 61.14 },
+    { name: 'CBD every day', value: 284.5 },
+    { name: 'More CBD every day', value: 373.5 },
+  ],
+}
+export const CARRIER = { paperId: 'weller-2024-cats-carrier-cbd', cats: 40, placebo: 36.72, given: 36.92 }
+
+/* ---------- Sport and exercise ---------- */
+
+export const FINISH = { paperId: 'ewell-2022-thc-edible-cycling', people: 9, minutes: 20, placebo: 253, given: 251 }
+export const SORE = { paperId: 'stauffer-2026-cbd-muscle-injury', people: 29, placebo: 61.6, given: 47.8 }
+export const ACTIVE: RangeGroup[] = [
+  {
+    name: 'In people who use cannabis',
+    rows: [
+      { paperId: 'xue-2025-activity-meter', range: 0, who: 'Time spent sitting, against other adults' },
+      { paperId: 'elias-2026-daily-steps-heartbeat', range: 0, who: 'Extra heartbeats, on days with cannabis against days without' },
+    ],
+  },
+]
+
+/* ---------- Taking too much ---------- */
+
+/** When 20 people who rarely use cannabis felt it, in hours after the brownie or the vapour. */
+export const LATE = {
+  paperId: 'spindle-2021-eaten-vaped-thc',
+  people: 20,
+  rows: [
+    { name: 'Eaten', amount: 25, from: 1, to: 6, peak: 2, blood: 3.06 },
+    { name: 'Inhaled', amount: 20, from: 0, to: 5, peak: 0, blood: 37.24 },
+  ],
+}
+export const OVERSIZED = { paperId: 'monte-2019-edibles-emergency', sold: 0.32, visits: 10.7 }
+export const STRONG: RangeGroup[] = [
+  {
+    name: 'A severe outcome, among calls to US poison centers',
+    rows: [
+      { paperId: 'choi-2021-poison-centers-older', range: 0, who: 'Other products, against the plant itself' },
+      { paperId: 'choi-2021-poison-centers-older', range: 1, who: 'Synthetic cannabinoids, against the plant itself' },
+    ],
+  },
+  {
+    name: 'In the years after hospital care because of cannabis',
+    rows: [{ paperId: 'myran-2025-hospital-care-deaths', range: 0, who: 'Death from any cause' }],
+  },
+]
+
+/* ---------- Tobacco ---------- */
+
+/** How many out of a hundred users mostly mixed cannabis with tobacco. */
+export const JOINTS = {
+  paperId: 'hindocha-2016-joints-countries',
+  asked: 33687,
+  year: 2014,
+  rows: [
+    { name: 'European countries', low: 77.2, high: 90.9 },
+    { name: 'Australia', low: 51.6 },
+    { name: 'Canada', low: 16 },
+    { name: 'United States', low: 4.4 },
+  ] as { name: string; low: number; high?: number }[],
+}
+export const QUITTERS = { paperId: 'mcclure-2026-quitting-with-cannabis', people: 181, weeks: 12, without: 59, given: 33 }
+export const TOBACCO: RangeGroup[] = [
+  {
+    name: 'Quitting, people who use cannabis against others',
+    lessIsWorse: true,
+    rows: [
+      { paperId: 'costa-2027-quitting-tobacco-review', range: 0, who: 'Tobacco, 18 studies' },
+      { paperId: 'gilman-2025-cannabis-quitting-vapes', range: 0, who: 'Nicotine vapes, with use on 4 to 7 days a week' },
+    ],
+  },
+  {
+    name: 'Quitting, people without cannabis against users',
+    lessIsWorse: true,
+    rows: [{ paperId: 'mcclure-2026-quitting-with-cannabis', range: 0, who: 'Cigarettes, with medicine and counselling' }],
+  },
+  {
+    name: 'Planning to seek help with tobacco',
+    lessIsWorse: true,
+    rows: [{ paperId: 'hindocha-2016-joints-countries', range: 0, who: 'People who do not mix the two against those who do' }],
+  },
+  {
+    name: 'Starting the other one later',
+    rows: [
+      { paperId: 'yimer-2024-which-comes-first', range: 0, who: 'Cannabis, after nicotine' },
+      { paperId: 'yimer-2024-which-comes-first', range: 1, who: 'Nicotine, after cannabis' },
+    ],
+  },
+]

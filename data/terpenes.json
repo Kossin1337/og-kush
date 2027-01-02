@@ -290,6 +290,14 @@
           "meister-1999-terpenes-chronic-bronchitis"
         ],
         "mixture": true
+      },
+      {
+        "claim": "In a whitening toothpaste it helped to remove smoking stains from teeth, but not tea stains. The summary gives no sizes.",
+        "outcome": "mixed",
+        "evidenceLevel": "rct",
+        "paperIds": [
+          "xie-2010-limonene-toothpaste"
+        ]
       }
     ],
     "sources": [

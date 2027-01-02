@@ -15,8 +15,8 @@ interface Props {
   trials: Trial[]
   /** Trials told one at a time, in this order. */
   featured: string[]
-  /** The pages that answer one question each. */
-  topics: { href: string; name: string }[]
+  /** The pages that answer one question each, in groups. */
+  topics: { area: string; pages: { href: string; name: string }[] }[]
 }
 
 /** The same condition as the `pinned` mixin. Otherwise the trials simply follow each other, as drawings. */
@@ -319,13 +319,20 @@ export default function Crowd({ trials, featured, topics }: Props) {
             <Link href="/learn">New to this? Read the guides</Link> <Link href="/research">Browse all papers</Link>
           </p>
         </header>
-        <ul>
-          {topics.map(({ href, name }) => (
-            <li key={href}>
-              <Link href={href}>{name}</Link>
-            </li>
+        <div className={styles.areas}>
+          {topics.map(({ area, pages }) => (
+            <section key={area}>
+              <h4>{area}</h4>
+              <ul>
+                {pages.map(({ href, name }) => (
+                  <li key={href}>
+                    <Link href={href}>{name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )
