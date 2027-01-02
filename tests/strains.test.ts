@@ -519,7 +519,7 @@ describe('research on the main terpenes of a strain', () => {
   })
   it('takes the numbers on strain names from the paper', () => {
     const { finding } = papers.find(({ id }) => id === NAME_CHECK.paper)!
-    expect(finding).toContain(`${NAME_CHECK.samples} commercial samples`)
+    expect(finding).toContain(`${NAME_CHECK.samples} commercial flower samples`)
     expect(finding).toContain(`Most of the ${NAME_CHECK.names} strain names`)
   })
   it('marks only those who reacted as a safety finding, where the paper says how many', () => {

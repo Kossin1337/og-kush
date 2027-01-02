@@ -83,9 +83,9 @@
     "terpenes": [
       "limonene"
     ],
-    "finding": "In a double-blind study of 20 healthy adults, 30 mg vaporized THC plus 15 mg d-limonene gave lower 'anxious/nervous' ratings (4 vs 19 on a 100-point scale) and 'paranoid' ratings (6 vs 15) than 30 mg THC alone. Limonene at 1 or 5 mg made no significant difference.",
-    "limitations": "Only 12 people got the 15 mg dose, always in their last session, so getting used to THC may explain part of it. All had felt anxious on cannabis before. The STAI-S anxiety scale missed significance (p = 0.08). The abstract says blood THC did not change, but the results report more THC in the blood with 15 mg limonene. The authors say this dose is unlikely in ordinary flower.",
-    "interests": "Three authors are on a patent application for using limonene this way. They have also advised cannabis or terpene companies.",
+    "finding": "In a double-blind study of 20 healthy adults, 30 mg vaporized THC plus 15 mg d-limonene raised 'anxious/nervous' ratings less (by 4 vs 19 points on a 100-point scale) and 'paranoid' ratings less (by 6 vs 15) than 30 mg THC alone. Limonene at 1 or 5 mg made no significant difference to these ratings. Limonene did not change how high people felt, and limonene alone did nothing measurable.",
+    "limitations": "38 people were randomized, but only the 20 who finished were analyzed. Only 12 people got the 15 mg dose, always in their last session, so getting used to THC may explain part of it. All had felt anxious on cannabis before. The STAI-S anxiety scale missed significance (p = 0.08), and the analysis did not correct for the many ratings compared. The abstract says blood THC did not change, but the results report more THC in the blood with 15 mg limonene. The authors say this dose is unlikely in ordinary flower.",
+    "interests": "Paid for by the US National Institute on Drug Abuse. Three authors are on a patent application for using limonene this way, and one of them advises True Terpenes, the company the limonene came from. They have also advised or been funded by other cannabis companies.",
     "verification": "full-text",
     "topics": [
       "anxiety",
@@ -114,9 +114,9 @@
     "terpenes": [
       "alpha-pinene"
     ],
-    "finding": "NULL RESULT. In a double-blind, placebo-controlled study of 19 healthy adults, inhaled alpha-pinene (0.5, 5 or 15 mg) did not reduce the memory impairment caused by 30 mg THC. Alpha-pinene alone (15 mg) did not differ from placebo.",
-    "limitations": "The lower doses match the average (0.5 mg) and highest (5 mg) amounts the team found in a gram of flower. Small: 33 were randomized and 19 analysed, all occasional users. Two dropped out with side effects after THC plus 15 mg pinene. Pure compounds, single doses.",
-    "interests": "One author advises True Terpenes, which supplied the pinene.",
+    "finding": "NULL RESULT. In a double-blind, placebo-controlled study of 19 healthy adults, inhaled alpha-pinene (0.5, 5 or 15 mg) did not reduce the memory impairment caused by 30 mg THC. From a list of 12 words people recalled 7.4 with placebo, 5.3 with THC alone and 5.6 to 6.6 with THC plus pinene, a gap that could be chance. Alpha-pinene alone (15 mg) did not differ from placebo.",
+    "limitations": "The lower doses match the average (0.5 mg) and highest (5 mg) amounts the team found in a gram of flower. Small: 33 were randomized and 19 analysed, all occasional users. Six of those left out had only taken part in a pilot test. Two dropped out with side effects after THC plus 15 mg pinene. People breathed out through a filter to hide the vapour, so they may hardly have smelled the pinene. Pure compounds, single doses.",
+    "interests": "One author advises True Terpenes, which supplied the pinene. Two others have been consultants for cannabis companies. A US public agency, the National Institute on Drug Abuse, paid for the study.",
     "verification": "full-text",
     "topics": [
       "memory",
@@ -137,8 +137,8 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "In 10 men, a 15 mg oral capsule of pure beta-myrcene increased errors on a divided-attention task in a driving simulator, compared with placebo. Speed control was worse too, a borderline result.",
-    "limitations": "Pilot with n = 10, men only, and no power calculation. The speed result was borderline (p = 0.049). Lane position, following distance and reaction time did not differ significantly. Nobody was tested for recent cannabis use. It measured driving skills, not sleepiness.",
+    "finding": "In 10 men, a 15 mg oral capsule of pure beta-myrcene increased errors on a divided-attention task in a driving simulator, compared with placebo. They also kept less well to the speed limit, a borderline result. Four other measures, such as lane position and keeping pace with a vehicle ahead, did not differ significantly.",
+    "limitations": "Pilot with n = 10, men only, all occasional cannabis users, and no power calculation. The speed result was borderline (p = 0.049), and six measures were tested. Lane position, following distance and reaction time did not differ significantly. The first 20 minutes after the capsule were counted as before the drug, on the assumption that it had not dissolved yet. Nobody was tested for recent cannabis use. It measured driving skills, not sleepiness.",
     "verification": "full-text",
     "topics": [
       "driving",
@@ -160,9 +160,9 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "Pooling 5 placebo-controlled trials of oral lavender oil (Silexan 80 mg/day, 10 weeks), 52% of patients responded (at least a 50% drop in Hamilton Anxiety score) against 39% on placebo (rate ratio 1.34), with adverse events similar to placebo. In all, 1,213 people took part.",
-    "limitations": "Silexan is a standardized oral lavender oil (about 37% linalool, 34% linalyl acetate), so this is not evidence for linalool alone or for cannabis. Results varied a lot between trials.",
-    "interests": "The maker of the oil, Dr. Willmar Schwabe, ran all five trials and paid for this analysis. It employs one author and has paid fees to most of the others.",
+    "finding": "Pooling 5 placebo-controlled trials of oral lavender oil (Silexan 80 mg/day, 10 weeks), anxiety fell by 2.9 points more than with placebo on the Hamilton Anxiety scale. 52% of patients responded (at least a 50% drop in that score) against 39% on placebo (rate ratio 1.34), with adverse events similar to placebo. In all, 1,213 people took part, and 1,172 were counted for the effect.",
+    "limitations": "Silexan is a standardized oral lavender oil, a mixture of many substances, so this is not evidence for linalool alone or for cannabis. Results varied a lot between trials. Only two of the five trials were in people with generalized anxiety disorder. The others took people with unspecified anxiety, restlessness, or anxiety mixed with low mood. All trials were done in Germany and lasted 10 weeks. The analysis does not report a rating of the quality of the trials.",
+    "interests": "The maker of the oil, Dr. Willmar Schwabe, ran all five trials and paid for this analysis. It employs the author who did the statistics and has paid fees to most of the others.",
     "verification": "full-text",
     "topics": [
       "anxiety"
@@ -205,8 +205,8 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "Breathing linalool odor for 30 minutes reduced anxiety-like behaviour in mice, comparably to diazepam in one test, without motor impairment. The effect was absent in mice that could not smell and was blocked by flumazenil, pointing to smell-triggered GABA-A signalling.",
-    "limitations": "Male mice only, about 10 per group, in a closed box with strong linalool vapour; the amount they breathed was not measured. Public funding.",
+    "finding": "Breathing linalool odor for 30 minutes reduced anxiety-like behaviour in mice, about as much as injected diazepam in the light and dark box test, without motor impairment. More linalool gave more effect. The effect was absent in mice that could not smell and was blocked by flumazenil, pointing to smell-triggered GABA-A signalling.",
+    "limitations": "Male mice only, 10 per group, and only 6 and 7 in the motor test. They sat for 30 minutes in a closed box with filter paper soaked in up to 2 mL of linalool, and the amount they breathed was not measured. Anxiety was read from how much the mice explored lit and open places, which is not the same as anxiety in people. The sense of smell was destroyed with a chemical that may have other effects.",
     "verification": "full-text",
     "topics": [
       "anxiety",
@@ -286,8 +286,8 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "Animal and cell studies suggest anti-inflammatory, analgesic and sedative activity, but human evidence is lacking: the review found only two human studies, both of inhaled plant oils with less than 25% myrcene, one of them in five people. It calls for randomized trials of pure myrcene.",
-    "limitations": "Narrative review of mostly preclinical work. The sedation in mice came at high doses (200 mg per kg). Its introduction repeats the 'couch-lock' idea (more than 0.5% myrcene is 'likely' to sedate) without human trial evidence.",
+    "finding": "Animal and cell studies suggest anti-inflammatory, analgesic and sedative activity, but human evidence is lacking: the review found only two human studies of benefits, both of inhaled plant oils with less than 25% myrcene, one of them in five people. It calls for randomized trials of pure myrcene. In two-year studies, very high doses led to liver tumours in male mice and kidney tumours in male rats. The authors judge myrcene safe in the amounts normal in food.",
+    "limitations": "Narrative review of mostly preclinical work, without scores for study quality. The sedation in mice came at high doses (200 mg per kg), and one animal study it cites found no calming effect. Its introduction repeats the 'couch-lock' idea (more than 0.5% myrcene is 'likely' to sedate) without human trial evidence.",
     "interests": "Two authors work for a drinks company that uses plants containing myrcene, and the others have advised it.",
     "verification": "full-text",
     "topics": [
@@ -374,8 +374,8 @@
     "terpenes": [
       "alpha-pinene"
     ],
-    "finding": "In mice with drug-induced (scopolamine) memory loss, alpha-pinene (10 mg/kg, injected beforehand) improved performance in two mazes and an avoidance test.",
-    "limitations": "Male mice with an artificial memory deficit. Higher doses worked slightly less well, and that result is not shown. A human study of alpha-pinene against THC-induced memory impairment found no benefit.",
+    "finding": "In mice with drug-induced (scopolamine) memory loss, a single injection of alpha-pinene into the belly (10 mg/kg), an hour before the test, improved performance in two mazes and an avoidance test.",
+    "limitations": "Seven male mice per group, with an artificial memory deficit and one dose given before the test, so it does not show a lasting effect. The report is inconsistent on dose: higher doses are said to have worked slightly less well, without data, while the discussion reports a dose-dependent effect of 3 and 10 mg/kg. A human study of alpha-pinene against THC-induced memory impairment found no benefit.",
     "verification": "full-text",
     "topics": [
       "memory"
@@ -401,8 +401,8 @@
       "myrcene"
     ],
     "finding": "NULL RESULT. None of six common cannabis terpenes, alone or all together, activated human CB1 or CB2 receptors or changed the signalling of THC at them.",
-    "limitations": "Cells with one type of readout, so effects at other targets remain possible; the authors themselves say it does not settle the question.",
-    "interests": "Paid for by a cannabinoid research initiative. Two authors hold cannabinoid patents.",
+    "limitations": "Mouse pituitary cells carrying human CB1 or CB2 receptors, with one readout, a change in membrane voltage. Effects through other signalling routes or at other targets remain possible, and the authors say the study does not settle the question. Terpenes were tested up to 100 micromolar alone (myrcene 30 micromolar) and at 10 micromolar each in the mixture, limits set by the solvent. Each experiment was repeated at least five times. The known CB2 effect of beta-caryophyllene was also not seen here, so the test may miss weak activity.",
+    "interests": "The Lambert Initiative for Cannabinoid Therapeutics paid for the project. Two authors are inventors on cannabinoid patents, one consults for a drug company and one has advised the World Health Organization.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -427,8 +427,8 @@
       "limonene"
     ],
     "finding": "NULL RESULT. Five terpenes, alone or mixed, did not change the effects of THC and CBD at CB1 or CB2. Beta-caryophyllene bound to CB2 only weakly, and one mixture slightly lowered THC's binding there without changing its effect.",
-    "limitations": "Cell tests at a single terpene concentration.",
-    "interests": "A medical cannabis company that employed one of the authors paid for this and suggested the idea. The result went against the idea.",
+    "limitations": "Cell tests at a single terpene concentration (10 micromolar), each repeated about three times. Only binding and one signalling route were measured. Linalool was not among the five. The authors say that the study cannot rule out an entourage effect that works in some other way than through CB1 or CB2.",
+    "interests": "A medical cannabis company that employed one of the authors paid for this and suggested the idea. The paper says that the company had no part in the final design, the data or their interpretation.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -455,8 +455,8 @@
       "humulene"
     ],
     "finding": "NULL RESULT. Seven common cannabis terpenoids did not activate the TRPA1 or TRPV1 channels or change how THC and endocannabinoids act on them.",
-    "limitations": "Cells tested at a single concentration. A 2019 study reported the opposite for myrcene at TRPV1.",
-    "interests": "Two authors hold cannabinoid patents.",
+    "limitations": "Kidney cells made to carry the human channels, not nerve cells. Each terpenoid was tested at one concentration, 10 µM. In these cells CBD and the other cannabinoids did not act on TRPV1 at all, against earlier reports, so only THC and the body's own cannabinoids could be tested there. Another study found that myrcene did activate the rat form of TRPV1, and a third that linalool activated TRPA1, but only at a very high concentration.",
+    "interests": "Two authors are inventors on several cannabinoid patents and have served as expert witnesses in cannabis cases. The work was paid for by the Lambert Initiative, a privately funded cannabis research centre at the University of Sydney.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -479,8 +479,8 @@
       "linalool",
       "beta-pinene"
     ],
-    "finding": "SUPPORTS ENTOURAGE. In mice, injected alpha-humulene, geraniol, linalool and beta-pinene each produced at least 3 of 4 classic cannabinoid behaviours, and their effects added to those of a synthetic cannabinoid (WIN55,212). In cells, all activated CB1.",
-    "limitations": "Mice given 50-200 mg/kg by injection, and cells at concentrations far above anything measured in people. It was not tested with THC itself, and the authors could not say whether the effects merely add up or go beyond that. The CB1 result conflicts with Santiago 2019 and Finlay 2020.",
+    "finding": "SUPPORTS ENTOURAGE. In mice, injected alpha-humulene, geraniol, linalool and beta-pinene each produced at least 3 of 4 classic cannabinoid behaviours. All four added to the pain relief and the drop in body temperature from a synthetic cannabinoid (WIN55,212). For moving less and freezing still, only some of them added to it. In cells, all activated CB1, but in the mice only the pain relief clearly ran through CB1.",
+    "limitations": "Mice given 50-200 mg/kg by injection, and cells at high concentrations, for some terpenes up to 500 micromolar. Pain was tested only as a tail flick from hot water in healthy mice. Linalool did not boost the cannabinoid's pain relief in female mice. It was not tested with THC itself, and the authors could not say whether the effects merely add up or go beyond that. The CB1 result conflicts with Santiago 2019 and Finlay 2020.",
     "interests": "The senior author holds shares in a cannabidiol company.",
     "verification": "full-text",
     "topics": [
@@ -527,9 +527,9 @@
       "geraniol",
       "linalool"
     ],
-    "finding": "In mice with nerve pain, five terpenes (200 mg/kg, injected) peaked near 10 mg/kg morphine, but over the whole test only geraniol clearly beat the dummy injection. Repeated daily, the relief was gone by day 4, as with morphine. It ran through adenosine A2A receptors.",
-    "limitations": "Mice only, at high injected doses. Swallowed or vaporized, the terpenes gave almost no pain relief. Mice avoided the place where they got humulene or beta-caryophyllene, a sign of an unpleasant effect. Blocking the CB1 receptor changed nothing.",
-    "interests": "The senior author holds shares in a cannabidiol company.",
+    "finding": "In mice with nerve pain from a chemotherapy drug, five terpenes (200 mg/kg, injected) peaked near 10 mg/kg morphine, but over the whole test only geraniol clearly beat the dummy injection. Given twice a day, the relief at this dose was gone by day 4, as with morphine. It ran at least in part through adenosine A2A receptors.",
+    "limitations": "Mice only, at high injected doses. Swallowed or vaporized terpenes were tried only in a heat test on healthy mice, where they gave almost no pain relief. Mice avoided the place where they got humulene or beta-caryophyllene, a sign of an unpleasant effect. Blocking the CB1 receptor changed nothing in nerve pain. The comparisons with the dummy injection over the whole test were not corrected for the number of terpenes tested.",
+    "interests": "The senior author holds shares in Teleport Pharmaceuticals and in Botanical Results, a cannabidiol company. The paper says no company products were tested.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -552,8 +552,8 @@
       "limonene",
       "humulene"
     ],
-    "finding": "NULL RESULT. In rats trained to recognize THC, linalool, limonene, gamma-terpinene and alpha-humulene were not THC-like and did not make THC more potent; alpha-humulene made it slightly less potent at one dose.",
-    "limitations": "Seven male rats, with large doses injected under the skin. The test measures how recognizable THC's effect is, not medical benefit. Linalool and limonene did dull pain a little on their own.",
+    "finding": "NULL RESULT. In rats trained to recognize THC, linalool, limonene, gamma-terpinene and alpha-humulene were not THC-like and did not make THC more potent. At 32 mg/kg, alpha-humulene made THC about half as potent, and at 100 mg/kg it changed nothing. None of the four produced all four signs of a cannabinoid in rats.",
+    "limitations": "Seven of eight male rats learned the task, and some tests used as few as three of them. Rats that pressed no lever were left out, so the most affected animals drop out of the count. Doses were large and injected under the skin, because all four terpenes caused serious effects at 32 to 100 mg/kg when injected into the belly. The test measures how recognizable THC's effect is, not medical benefit. Linalool and limonene did dull pain a little on their own in a heat test on the tail.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -574,7 +574,7 @@
       "beta-caryophyllene"
     ],
     "finding": "NULL RESULT. Beta-caryophyllene and its oxide had negligible affinity for CB1 and CB2, while minor cannabinoids did bind. At up to 30 mg/kg neither felt like THC to trained mice or changed how they recognized it.",
-    "limitations": "Mice and receptor tests only. At 100 mg/kg beta-caryophyllene stopped all four mice from responding at all. Conflicts with the CB2 affinity reported by Gertsch 2008.",
+    "limitations": "Mice and receptor tests only. The terpenes were injected, and each dose was tested in about 6 to 8 mice per sex. At 100 mg/kg beta-caryophyllene made all four mice lethargic and stopped them from responding at all. The authors then stopped testing this dose because it might be toxic. The receptor test only shows binding at the main site of each receptor. Conflicts with the CB2 affinity reported by Gertsch 2008.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -619,9 +619,9 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "A PRISMA-based review concluded that terpenes enhancing cannabinoids, by addition or synergy, 'remains unproven' and needs clinical trials. It notes that topical myrcene plus CBD showed no significant extra effect, a result from rats.",
-    "limitations": "Titled a comprehensive review although it reports PRISMA methods, and it does not grade the quality of the studies. Nearly all of them are in animals or cells.",
-    "interests": "Partly paid for by SOMAÍ Pharmaceuticals, a cannabis medicine company that two authors advise.",
+    "finding": "A PRISMA-based review concluded that terpenes enhancing cannabinoids, by addition or synergy, 'remains unproven' and needs clinical trials. The authors know of no trial in people designed to test it. It notes that topical myrcene plus CBD showed no significant extra effect, a result from rats. In another study, THC with five cannabis terpenes did not fight tumours better than THC alone.",
+    "limitations": "Titled a comprehensive review although it reports PRISMA methods, and it does not grade the quality of the studies. It names 29 articles that answer its questions but gives no rules for choosing them. Nearly all of the studies are in animals or cells. The abstract and the main text contradict each other on one study of pinene.",
+    "interests": "Partly paid for by SOMAÍ Pharmaceuticals, a cannabis medicine company. Three authors give it as their address, and two others sit on its advisory board, without financial interest as they declare. Public money from Portugal also paid for the work.",
     "verification": "full-text",
     "topics": [
       "entourage",
@@ -641,13 +641,13 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "animals-and-cells",
     "terpenes": [],
-    "finding": "A PRISMA 2020 review of 24 preclinical studies (January 2015 to March 2026) found the evidence for a general entourage effect limited, preclinical and inconsistent. 16 of them could not show any interaction between compounds at all, and only one formally measured it.",
+    "finding": "A PRISMA 2020 review of 24 preclinical studies (January 2015 to March 2026) found the evidence for a general entourage effect limited, preclinical and inconsistent. 16 of them gave no evidence of any interaction between compounds, mostly because they did not test for one. Only one formally measured it, in breast cancer cells. There, one mix of THC and CBD worked better than the sum of its parts, the other mostly less well, and adding other plant compounds did not help.",
     "limitations": "Human trials were left out by design, so it says nothing about trials such as Spindle 2024. Covers whole extracts and THC with CBD far more than terpenes. The authors did not formally rate the risk of bias in each study.",
     "verification": "full-text",
     "topics": [
       "entourage"
     ],
-    "plain": "The evidence that the parts of cannabis work better together is thin, and the 24 lab studies do not agree."
+    "plain": "The evidence that the parts of cannabis work better together is thin. Of 24 studies in cells and animals, 16 gave no evidence on it at all."
   },
   {
     "id": "cogan-2026-entourage-clinical",
@@ -661,8 +661,8 @@
     "evidenceLevel": "review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "Reviewing 32 reports of randomized, blinded human trials since 2019, which came from only 19 sets of data, the author found no reliable entourage effect. CBD taken by mouth tended to raise THC in the blood and sometimes worsened its effects. Expectations may explain people's experiences better.",
-    "limitations": "Single-author critical review. Nearly all the trials tested CBD; only a handful tested terpenes, and limonene was the one that showed an effect. No study quality scores. The author reports no funding.",
+    "finding": "Reviewing 32 reports of randomized, blinded human trials since 2019, which came from only 19 sets of data, the author found no reliable entourage effect. CBD taken by mouth tended to raise THC in the blood and sometimes worsened its effects. Inhaled CBD gave mixed results: a few reports found milder THC effects, others no change or worse ones. Expectations may explain people's experiences better.",
+    "limitations": "Critical review by a single author, who had already questioned the entourage effect in an earlier review. It is not a systematic review and gives no study quality scores. Nearly all the trials tested CBD. Only a handful tested terpenes, and limonene was the one that showed an effect, in a last session of 12 people that was not randomized. Many trials were small, and blinding often fails because people notice THC, smell and taste.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -675,7 +675,8 @@
         "participants": null
       }
     ],
-    "plain": "Human trials show no reliable entourage effect. Expectations may explain people’s experiences better."
+    "plain": "Human trials show no reliable entourage effect. Expectations may explain people’s experiences better.",
+    "interests": "The author reports no funding and no conflicts of interest."
   },
   {
     "id": "wang-2025-cbd-terpenes-sleep",
@@ -709,15 +710,15 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119530/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Terpene tests on 42,843 commercial samples from six US states show three main chemical types, but \"Indica\", \"Hybrid\" and \"Sativa\" labels do not separate them. Most of the 41 strain names checked were more consistent than chance, some were not. Products high in terpinolene were labelled Sativa about twice as often as expected.",
-    "limitations": "Combines results from six laboratories with different methods, without growing conditions or genetics. It describes chemistry, not effects.",
-    "interests": "One author works for Leafly, the cannabis website the data came from.",
+    "finding": "Terpene tests on 42,843 commercial flower samples from six US states. The high-THC samples, nearly all of the market, fell into three main terpene types, but \"Indica\", \"Hybrid\" and \"Sativa\" labels do not separate them. Most of the 41 strain names checked were more consistent than chance, some were not. Products high in terpinolene were labelled Sativa about twice as often as expected.",
+    "limitations": "Combines results from six laboratories with different methods, without growing conditions or genetics. The Indica, Hybrid or Sativa label was looked up from the strain name, not read from each product. Three types is the number that fitted best, and the data could also be split in other ways. It describes chemistry, not effects.",
+    "interests": "One author works for Leafly, the cannabis website the data came from. Leafly let this author use some work time but gave no other funding. Another author owns a company, CGRI.",
     "verification": "full-text",
     "topics": [
       "labels",
       "chemistry"
     ],
-    "plain": "Lab tests from six US states show three main chemical types. “Indica”, “Hybrid” and “Sativa” labels do not match them."
+    "plain": "Lab tests from six US states show three main terpene types in high-THC cannabis. “Indica”, “Hybrid” and “Sativa” labels do not match them."
   },
   {
     "id": "watts-2021-labels-genetics",
@@ -733,8 +734,8 @@
       "myrcene"
     ],
     "finding": "Chemistry of 297 samples and DNA of 137 showed that 'Sativa' and 'Indica' labels did not mark genetically distinct groups. Labels tracked a small set of terpenes; myrcene, the strongest correlate of 'Indica', explained 21.2% of the variation in labelling. Samples with the same name were often as far apart as samples with different names.",
-    "limitations": "Samples from Dutch coffee shops, the pharmacy producer Bedrocan and a hemp company, labelled by the sources themselves. Shows how labels relate to chemistry, not to effects.",
-    "interests": "Bedrocan, a producer of medical cannabis, paid for the work and employs two of the authors. One of them helped design and write it.",
+    "limitations": "Of the 297 samples, 205 came from one hemp company, 55 from Dutch coffee shops and 37 from the pharmacy producer Bedrocan. They were labelled by the sources themselves. The chemistry had been measured for an earlier study, and usable DNA was available for fewer than half of the samples. Shows how labels relate to chemistry, not to effects.",
+    "interests": "Bedrocan, a producer of medical cannabis, paid for most of the work and employs two of the authors. Both helped design it, and one also took part in the analysis, the writing and the decision to publish. Public grants supported two other authors.",
     "verification": "full-text",
     "topics": [
       "labels",
@@ -754,8 +755,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "2,662 Nevada flower samples sold under 396 names fell into only two or three chemical groups, depending on which compounds were compared; by terpenes alone, three. The authors say the names imply 'a false sense of diversity'.",
-    "limitations": "One lab's data from the Las Vegas area, January 2016 to June 2017.",
-    "interests": "Paid for by GB Sciences, a cannabis company that employs two of the authors.",
+    "limitations": "One lab's data from the Las Vegas area, January 2016 to June 2017. The samples first had 637 names, which the authors merged and trimmed to 396. The groups are broad: by terpenes they held 59%, 33% and 8% of the samples, and samples in one group are not identical. A DNA test of 72 samples found twelve genetic groups that did not match the chemical ones, but the authors say their DNA markers may have been too few.",
+    "interests": "Paid for by GB Sciences, a cannabis company that employs two of the authors. Five other authors received research money from it.",
     "verification": "full-text",
     "topics": [
       "labels",
@@ -775,8 +776,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "233 high-THC samples sold under 30 names at one California dispensary, collected over a year, sorted into five major terpene groups and 13 classes. Some cultivars had distinct terpene types, while others fell along a continuum.",
-    "limitations": "One dispensary, so profiles may not represent the same strain name elsewhere. Age and storage of the samples were unknown. Chemistry only, not effects.",
-    "interests": "Paid for by the testing laboratory that did the work.",
+    "limitations": "One dispensary, so profiles may not represent the same strain name elsewhere. Only names tested at least five times were used, and most had 5 to 10 samples. The five groups were built from the average of each name, and two names varied too much to be given a class. Age and storage of the samples were unknown. Chemistry only, not effects.",
+    "interests": "Paid for by the testing laboratory that did the work. The only author works there.",
     "verification": "full-text",
     "topics": [
       "chemistry",
@@ -848,8 +849,8 @@
       "limonene",
       "linalool"
     ],
-    "finding": "SAFETY. Heating myrcene, limonene, linalool or a terpene mix under simulated dabbing conditions produced methacrolein. Benzene also formed at the highest temperature, about 500 °C, but not from linalool. For myrcene, no methacrolein was detected at about 320 °C.",
-    "limitations": "Laboratory simulation that did not measure health outcomes. The comparison of terpenes rests on one run each, and the authors think the amounts are underestimates.",
+    "finding": "SAFETY. Heating myrcene, limonene, linalool or a terpene mix under simulated dabbing conditions produced methacrolein, a lung irritant. For myrcene the amount rose with heat, from none at about 320 °C to 185 parts per billion in one draw at about 526 °C. Benzene formed only at the hottest setting, about 500 to 550 °C, and not from linalool. One dab then held about 15 parts per billion benzene, against about 0.3 in American outdoor air.",
+    "limitations": "Laboratory simulation with pure terpenes, not a real cannabis extract, on one water pipe with one ceramic nail. No health outcomes were measured. The comparison between the four terpenes rests on one run each, and the temperature series on three runs per setting. The authors think the amounts are underestimates, and they note that safe levels of methacrolein are not settled.",
     "verification": "full-text",
     "topics": [
       "safety",
@@ -869,7 +870,7 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "SAFETY. Adding about 10% terpenes to THC raised gas-phase breakdown products in a simulated dab: about four times the methacrolein and ten times the benzene. Modelled risk was still far lower for vaping and dabbing than for smoking cannabis.",
-    "limitations": "Laboratory measurement plus risk modelling, not health outcomes. Only gases were counted, not particles, so the risk may be underestimated; the authors call the comparison a first step.",
+    "limitations": "Laboratory measurement plus risk modelling, not health outcomes. The dab figures are averages of two dabs of each kind, and the vaping figures come from single puffs. Smoke was not measured here. Its values come from older papers and may include gases not looked for in dabs and vapes. Only gases were counted, not particles, so the risk may be underestimated. The modelled cancer risk of smoking cannabis does not match studies in people, which found a negligible link. The authors call the comparison a first step and say it is not definitive.",
     "interests": "One author had received fees from a would-be cannabis company.",
     "verification": "full-text",
     "topics": [
@@ -936,14 +937,14 @@
     "terpenes": [
       "humulene"
     ],
-    "finding": "A review of 340 articles up to July 2023 found no clinical studies of alpha-humulene. Most, 307, only reported how much can be extracted from plants; 32 tested effects in cells or animals.",
-    "limitations": "Scoping review that did not rate study quality. The cannabinoid-like effects it describes come from a single mouse study, Lavigne 2021.",
+    "finding": "A review of 340 articles up to July 2023 found no clinical studies of alpha-humulene. Most, 307, only reported how much can be extracted from plants. Another 32 tested effects in cells or animals.",
+    "limitations": "Scoping review that did not rate study quality. It mentions one pilot study in people that was under way but had no results yet. The studies used very different cells, animals and methods, so their results cannot be added up. The cannabinoid-like effects it describes come from a single study in mice and cells, Lavigne 2021.",
     "interests": "Two of the authors work for a medical cannabis company.",
     "verification": "full-text",
     "topics": [
       "inflammation"
     ],
-    "plain": "Nobody has tested humulene in people, a review of 340 articles found."
+    "plain": "A review of 340 articles up to July 2023 found no study that tested humulene in people."
   },
   {
     "id": "ito-2013-terpinolene",
@@ -981,7 +982,7 @@
       "nerolidol"
     ],
     "finding": "Nerolidol (12.5-50 mg/kg, injected) reduced anxiety-like behaviour in mice without impairing motor coordination.",
-    "limitations": "Male mice, six per group, with no mention of hidden group assignment. How it works was not tested.",
+    "limitations": "Male mice, six per group, with no mention of random or hidden group assignment. Nerolidol was mixed with an emulsifier, but the comparison mice got plain salt water. One of the two anxiety tests gave an unclear result: it reports more time both in the centre and at the edge of the box. How it works was not tested.",
     "verification": "full-text",
     "topics": [
       "anxiety"
@@ -1003,7 +1004,7 @@
       "bisabolol"
     ],
     "finding": "Cell and animal studies report anti-inflammatory, pain-relieving and organ-protective effects. The few human trials it lists used creams, sprays or a mouthwash containing bisabolol; one such cream reduced eczema severity in children.",
-    "limitations": "Narrative review that does not rate study quality. The human trials used mixtures, and the eczema cream was compared with the children's own starting point, so nothing can be credited to bisabolol alone. The authors say its clinical efficacy and safety are still undetermined.",
+    "limitations": "Narrative review that does not rate study quality. Almost all of the evidence comes from cells and animals. The human trials used mixtures, and the eczema cream was compared with the children's own starting point, so nothing can be credited to bisabolol alone. One eczema trial also had groups with each ingredient on its own, but the review reports only that bisabolol with heparin did better than those. The mouthwash trial had 30 patients, and the mouthwash did about as well as the standard one. The authors say its clinical efficacy and safety are still undetermined.",
     "verification": "full-text",
     "topics": [
       "inflammation"
@@ -1023,8 +1024,8 @@
     "terpenes": [
       "guaiol"
     ],
-    "finding": "Guaiol damaged DNA and triggered cell death in lung cancer cells in laboratory culture. Injected into mice (8 mg/kg, three times a week), it also slowed the growth of implanted tumours.",
-    "limitations": "High concentrations were needed in cells: half the growth was blocked at about 122-212 µM in cancer cells, and at 297 µM in normal lung cells, so the margin is narrow. Our search found no human studies. This is not evidence that guaiol or cannabis treats cancer.",
+    "finding": "Guaiol damaged DNA and triggered cell death in two kinds of lung cancer cells in laboratory culture. Injected into the belly of mice (8 mg/kg, three times a week), it also slowed the growth of implanted tumours.",
+    "limitations": "High concentrations were needed in cells: half the growth was blocked at about 122-212 µM in cancer cells, and at 297 µM in normal lung cells, so the margin is narrow. The mice were young males without a working immune system, and the text does not say how many were in each group. The paper says guaiol did not harm their liver and kidneys but does not show those data. Our search found no human studies. This is not evidence that guaiol or cannabis treats cancer.",
     "verification": "full-text",
     "topics": [
       "cancer-lab"
@@ -1044,8 +1045,8 @@
     "terpenes": [
       "ocimene"
     ],
-    "finding": "Beta-ocimene inhibited Leishmania amazonensis parasites in the laboratory at about 1-3 µM, well below the level toxic to mouse macrophages (114.5 µM). It did better than one standard medicine, meglumine antimoniate, and worse than another, amphotericin B.",
-    "limitations": "Laboratory culture only; not tested in animals or people. Public funding.",
+    "finding": "Beta-ocimene held back Leishmania amazonensis parasites in the laboratory at about 0.9 to 2.8 µM, well below the level toxic to a mouse macrophage cell line (114.5 µM). Meglumine antimoniate needed hundreds of times more. Amphotericin B worked at lower concentrations (0.13 to 0.51 µM) but also harmed the macrophages at 0.39 µM, so ocimene had the wider safety margin.",
+    "limitations": "Laboratory culture only, not tested in animals or people. One parasite strain, a mouse macrophage cell line and a monkey kidney cell line, and ocimene of at least 90% purity. Each test was repeated three times.",
     "verification": "full-text",
     "topics": [],
     "plain": "Ocimene held back a parasite that causes leishmaniasis, in the lab."
@@ -1063,8 +1064,8 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "In rats with an inflamed knee, myrcene injected near the joint (1 and 5 mg/kg) reduced pain and inflammation through cannabinoid receptors. Repeated doses changed neither joint damage nor inflammatory signals (cytokines). Adding a low dose of CBD worked no better than myrcene alone.",
-    "limitations": "Male rats only, 6-8 per group, and only one CBD dose was tried. Dosing at the joint is nothing like inhaling cannabis.",
+    "finding": "In rats with an inflamed knee, myrcene injected under the skin over the joint (1 and 5 mg/kg) reduced pain and inflammation through cannabinoid receptors. Repeated doses over 21 days also eased pain and calmed inflammation in the joint. They did not change joint damage or the inflammation signals in the blood (cytokines). Adding a low dose of CBD worked no better than myrcene alone.",
+    "limitations": "Male rats only, 6-8 per group, and only one CBD dose was tried. That CBD dose had no effect by itself. Joint damage was judged in only four knees per group. After a single dose, only one of three signs of inflammation improved. Dosing at the joint is nothing like inhaling cannabis.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -1078,7 +1079,7 @@
         "about": "inflamed knees"
       }
     ],
-    "plain": "Myrcene injected near an inflamed knee eased pain in rats, but repeated doses changed neither the joint damage nor signals of inflammation. Adding CBD worked no better."
+    "plain": "Myrcene injected over an inflamed knee eased pain and inflammation in rats, but did not prevent joint damage. Adding CBD worked no better."
   },
   {
     "id": "alayoubi-2025-myrcene-neuropathic",
@@ -1094,7 +1095,7 @@
       "myrcene"
     ],
     "finding": "In mice with nerve injury, injected myrcene reduced pain at 100 and 200 mg/kg, and at 10 mg/kg in females only; 1 mg/kg did nothing. A CB1 blocker stopped the effect, yet cell tests showed no direct activation of CB1. It did not change the mice's movement or body temperature.",
-    "limitations": "Mice only, by injection, 8 per group. Female mice came to avoid the place where they received it, a sign of an unpleasant effect. Funded by public and university sources.",
+    "limitations": "Mice only, by single injections, 8 per group, tested 30 minutes after the injection. Pain was measured as how hard the paw could be pressed before the mouse pulled it back. Female mice with nerve injury came to avoid the place where they received 100 mg/kg, a sign of an unpleasant effect. Males and uninjured mice did not. The CB1 blocker can also act on other receptors, so it is not certain that the effect ran through CB1.",
     "verification": "full-text",
     "topics": [
       "pain"
@@ -1143,7 +1144,7 @@
       "nerolidol"
     ],
     "finding": "NULL RESULT. In cultured nerve cells, four of five terpenoids had no notable effect on CB1 signalling. The fifth, nerolidol, weakened the body's own cannabinoid signalling, and not by blocking CB1.",
-    "limitations": "Cultured mouse and rat neurons only, at a concentration the authors chose as the most a cannabis user might reach. At a tenth of it, nerolidol did nothing.",
+    "limitations": "Cultured mouse and rat neurons only, at a concentration the authors chose as the most a cannabis user might reach (1 micromolar). At a tenth of it, nerolidol did nothing. Each test used only about 5 to 15 nerve cells, and the result for alpha-pinene only just missed significance, so small effects may have been overlooked. THC was not tested, so the study cannot say whether terpenes change the effect of THC.",
     "verification": "full-text",
     "topics": [
       "entourage"
@@ -1259,8 +1260,8 @@
       "humulene"
     ],
     "finding": "Identified nine genes in the resin glands of the hemp variety Finola that make most of the terpenes in its resin, including myrcene, limonene, alpha-pinene, beta-caryophyllene and humulene. Plants of this one variety still differed widely from each other in their terpenes.",
-    "limitations": "One hemp variety. How active a gene was matched the amount of terpene clearly only for limonene, so genes do not explain everything. Says how the plant makes terpenes, not what they do in people.",
-    "interests": "One author runs a cannabis testing company, Anandia Labs.",
+    "limitations": "One hemp variety, 22 plants. What each gene makes was tested with enzymes produced in bacteria, not in the plant itself. No gene was found for terpinolene, one of the main terpenes in the resin, and one of the nine genes did not seem to add to the resin. How active a gene was matched the amount of terpene clearly only for limonene, so genes do not explain everything. Says how the plant makes terpenes, not what they do in people.",
+    "interests": "One author runs a cannabis testing company, Anandia Labs, which supplied plant material. The senior author advises a cannabis company, CannaRoyalty. Paid for by a Canadian public research fund.",
     "verification": "full-text",
     "topics": [
       "genetics",
@@ -1301,15 +1302,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26308334/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Genetic markers from 81 marijuana and 43 hemp samples showed only a moderate link between reported indica or sativa ancestry and actual DNA. In 6 of 17 comparisons, a sample was closer to one with a different name than to its namesake. Hemp was genetically closer to indica-type marijuana than to sativa-type.",
-    "limitations": "Ancestry percentages came from seed sellers, producers and websites, not from checks, and sample mix-ups could not be ruled out.",
-    "interests": "Two authors worked for Anandia Labs, a cannabis testing company, which paid for the DNA sequencing.",
+    "finding": "Using 14,031 genetic markers in 81 marijuana and 43 hemp samples, hemp and drug cannabis differed across the whole genome, not only in the THC genes. Within marijuana, reported indica or sativa ancestry matched the DNA only moderately. In 6 of 17 comparisons, a sample was closer to one with a different name than to its namesake. Hemp was genetically closer to indica-type marijuana than to sativa-type.",
+    "limitations": "Ancestry percentages came from seed sellers, producers and websites, not from checks, and sample mix-ups could not be ruled out. No single marker told hemp from drug cannabis, and the two still share most of their variation. Only a few samples carried each strain name, and the method probably read some mixed sites as pure.",
+    "interests": "Two authors worked for Anandia Labs, a cannabis company, which paid for the DNA sequencing through a contract. The author who supplied the marijuana plants and the ancestry figures for 26 strains owns another cannabis company.",
     "verification": "full-text",
     "topics": [
       "genetics",
       "labels"
     ],
-    "plain": "Whether cannabis is called indica or sativa says only a little about its DNA. Names mislead too."
+    "plain": "Hemp and drug cannabis differ across the whole genome. Whether a plant is called indica or sativa says only a little about its DNA, and names mislead too."
   },
   {
     "id": "schwabe-2019-strain-reliability",
@@ -1322,8 +1323,8 @@
     "url": "https://doi.org/10.1186/s42238-019-0001-1",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "DNA tests on 122 dispensary samples of 30 strains found samples sold under the same name that were not genetically alike. No consistent genetic split matched the sativa and indica labels.",
-    "limitations": "Samples came from only three US states, most from Colorado, with ten genetic markers and as few as two samples per strain. Many strains looked consistent once clear outliers were set aside. University funding.",
+    "finding": "DNA tests on 122 dispensary samples of 30 strains found samples sold under the same name that were not genetically alike. Only 4 of the 30 strains looked consistent in every sample. No consistent genetic split matched the sativa and indica labels.",
+    "limitations": "Samples came from only three US states, most from Colorado, with ten genetic markers and as few as two samples per strain. Half of the strains looked consistent once one or two clear outliers were set aside. The study could not tell why samples differed, for example a wrong label or seed that varies. It did not measure THC, terpenes or effects.",
     "verification": "full-text",
     "topics": [
       "labels",
@@ -1342,15 +1343,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37043421/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "In 23 flower samples from 10 Colorado dispensaries, measured THC averaged 15.0%, against a lowest label value of 20.3% on average: 23% less. About 70% of samples were more than 15% below their label.",
-    "limitations": "Small, convenience sample from one state, tested at one lab.",
-    "interests": "A company, Headspace Sensory, paid for 13 of the samples, and two authors worked at the testing lab.",
+    "finding": "In 23 flower samples from 10 Colorado dispensaries, measured THC averaged 15.0%. The lowest value on the label averaged 20.3%. Worked out sample by sample, the THC was on average 23% below the lowest label value and 36% below the highest. About 70% of samples were more than 15% below the lowest value on their label.",
+    "limitations": "Small, convenience sample from three cities in one state, tested at one lab. Six of the 23 samples came from a single shop. The study was not built to find out why the numbers differed.",
+    "interests": "A company, Headspace Sensory, paid for 13 of the samples. Two authors worked at the testing lab, which paid their salaries. The first author took a job at a cannabis company after the paper was submitted.",
     "verification": "full-text",
     "topics": [
       "labels",
       "chemistry"
     ],
-    "plain": "Cannabis flower in Colorado held about a quarter less THC than its label said."
+    "plain": "In 23 samples of cannabis flower from Colorado, THC was on average about a quarter lower than the label said."
   },
   {
     "id": "giordano-2025-label-accuracy",
@@ -1363,9 +1364,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40592871/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Of 277 products from 52 Colorado dispensaries, 96.0% of concentrates but only 56.7% of flower came within 15% of the THC on the label. Of the flower, 30.3% had less THC than that and 12.9% had more.",
-    "limitations": "One state. Measures THC, not terpenes: we found no comparable study of terpene labels.",
-    "interests": "Two authors worked for a cannabis company, MedPharm, whose laboratory did the tests.",
+    "finding": "Of 277 products from 52 Colorado dispensaries (178 flower, 99 concentrates), 96.0% of concentrates but only 56.7% of flower came within 15% of the THC on the label. Of the flower, 30.3% had less THC than that and 12.9% had more. On average, flower labels said 22.5% THC and the test found 20.8%.",
+    "limitations": "One state, bought from November 2022 to October 2023. Tested in one laboratory, on average 20 days after purchase. Some labels gave a range instead of a single number. Measures THC, not terpenes: we found no comparable study of terpene labels.",
+    "interests": "Two authors worked for a cannabis company, MedPharm, whose laboratory did the tests. MedPharm also makes cannabis products for the Colorado market, but says it has no stake in those tested. Paid for by the Institute of Cannabis Research at Colorado State University Pueblo.",
     "verification": "full-text",
     "topics": [
       "labels"
@@ -1405,9 +1406,9 @@
     "url": "https://doi.org/10.3389/fpls.2020.583605",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "In whole and ground flowers, terpenes fell clearly within four months at every temperature tested, and ground flowers held less than whole ones. Deep freezing at -80 °C was generally the worst for terpenes, and 25 °C the worst for cannabinoids. The authors recommend 4 °C for whole flowers, or for an extract kept in olive oil.",
-    "limitations": "Laboratory storage in the dark of two varieties. Terpenes in flowers were measured in only one of them, and only for four months. In olive oil they could not be measured, so that advice rests on cannabinoids.",
-    "interests": "Two medical cannabis companies supplied the samples.",
+    "finding": "In whole and ground flowers, terpenes fell clearly within four months at every temperature tested, by more than half on average. Ground flowers held less than whole ones. Deep freezing at -80 °C was generally the worst for terpenes, and 25 °C the worst for cannabinoids. The authors found 4 °C the best overall, for whole flowers and for an extract kept in olive oil.",
+    "limitations": "Laboratory storage in the dark of two varieties, with three samples for each condition. Terpenes in flowers were measured in only one of them, and only for four months. In olive oil they could not be measured, so that advice rests on cannabinoids. The flowers had already been dried and cured for about five weeks, so losses before that are not counted.",
+    "interests": "The authors declare no conflict of interest. Two medical cannabis companies supplied the samples, and the company Cannasoul Analytics helped to analyze them.",
     "verification": "full-text",
     "topics": [
       "chemistry"
@@ -1428,12 +1429,12 @@
       "alpha-pinene"
     ],
     "finding": "Under strong UV light and heat, terpenes broke down at very different rates. In whole cannabis flowers myrcene was gone after about two weeks of UV light, in extracts after one week. In a test mix, alpha-pinene lasted far longer. Whole flowers were more stable than extracts.",
-    "limitations": "Deliberate laboratory stress at 42 °C and very bright light, not ordinary storage at home. Only three CBD-rich flower samples were tested this way. Some breakdown products were identified only tentatively.",
+    "limitations": "Deliberate laboratory stress at 42 °C and very bright light, not ordinary storage at home. Only three CBD-rich flower samples were tested this way. The extracts were thin solutions of flower in alcohol, not the oils or concentrates sold in shops. Some terpene may have evaporated rather than broken down. Some breakdown products were identified only tentatively.",
     "verification": "full-text",
     "topics": [
       "chemistry"
     ],
-    "plain": "Light and heat destroy myrcene quickly. Whole flowers keep their terpenes longer than extracts."
+    "plain": "Strong UV light in a laboratory destroyed the myrcene in cannabis within about two weeks. Whole flowers kept their terpenes longer than extracts in alcohol."
   },
   {
     "id": "ross-1996-drying-loss",
@@ -1467,13 +1468,13 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34272249/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Genomes of 110 plants from around the world indicate that cannabis was first domesticated in East Asia in the early Neolithic, about 12,000 years ago. Hemp and drug types split much later, about 4,000 years ago.",
+    "finding": "Genomes of 110 plants from around the world, 104 of them used in the analysis, indicate that cannabis was first domesticated in East Asia in the early Neolithic, about 12,000 years ago. Hemp and drug types split much later, about 4,000 years ago.",
     "limitations": "Inferred from living plants, not ancient remains, and the dating is rough: the early date could lie anywhere between about 6,500 and 15,700 years ago. It does not confirm the family tree of any modern strain.",
     "verification": "full-text",
     "topics": [
       "genetics"
     ],
-    "plain": "People first grew cannabis in East Asia about 12,000 years ago. Hemp and drug types split much later."
+    "plain": "DNA suggests that people first grew cannabis in East Asia, roughly 12,000 years ago. Hemp and drug types split much later."
   },
   {
     "id": "hillig-2004-chemotaxonomy",
@@ -1506,9 +1507,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34869990/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Found a new family of sulfur compounds in cannabis and tied the \"skunk\" smell to them, not to terpenes. Levels rose late in flowering, peaked during curing and dropped substantially within 10 days of storage.",
-    "limitations": "Thirteen samples, scored by a panel of four people. The growing test followed four plants of one variety. Says nothing about effects in people.",
-    "interests": "Three authors filed a related patent.",
+    "finding": "Found a new family of sulfur compounds in cannabis and tied the \"skunk\" smell to them, above all to one of them, not to terpenes. A copy of one flower's scent made from its ten main scent compounds did not smell of skunk until this sulfur compound was added. Levels rose late in flowering and peaked during curing. Within 10 days of storage all but one dropped substantially.",
+    "limitations": "Thirteen samples, scored by a panel of four people. Two of the samples were the same batch at different ages. Samples differed in age and packaging, which also changes the amount of sulfur compounds. The scent copy was made for one variety only. The growing test followed four plants of one variety. Says nothing about effects in people.",
+    "interests": "Five authors work for the company Abstrax Tech, and three of them filed a related patent. One author works for the maker of the measuring equipment. No outside funding.",
     "verification": "full-text",
     "topics": [
       "aroma",
@@ -1527,15 +1528,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37901519/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Varieties with very different smells had similar terpenes. Trace compounds made the difference: certain sulfur compounds for citrus notes, skatole for savoury and chemical notes.",
-    "limitations": "31 ice hash rosins, which are concentrates, not flower, chosen for their variety of smells and judged by seven untrained cannabis users.",
-    "interests": "The aroma company Abstrax Tech paid for this, and eight authors filed patents on the results.",
+    "finding": "Varieties with very different smells had similar terpenes. Trace compounds that are not terpenes followed the smell ratings more closely (correlation 0.58). Certain sulfur compounds were found in samples with a strong citrus smell, and skatole mostly in those that smelled savoury or chemical.",
+    "limitations": "31 ice hash rosins, which are concentrates, not flower, chosen for their variety of smells and judged by seven untrained cannabis users. The study shows links only. It did not test whether adding or removing a compound changes the smell of cannabis. Only one sample was rich in terpinolene, and the authors think its terpenes may well shape its smell. One sample, which seemed to be mislabelled, was left out of the key calculation.",
+    "interests": "The aroma company Abstrax Tech paid for this, and nine authors list it as their workplace. Eight authors filed patents on the results. Two authors from the cannabis company 710 Labs provided samples.",
     "verification": "full-text",
     "topics": [
       "aroma",
       "chemistry"
     ],
-    "plain": "Cannabis with similar terpenes can smell very different. Traces of other compounds make the difference."
+    "plain": "Cannabis with similar terpenes can smell very different. Traces of other compounds seem to make the difference."
   },
   {
     "id": "rice-2015-odor-impact",
@@ -1548,14 +1549,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26657499/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "How much of a compound is present did not predict how much it contributed to the smell. Minor compounds such as nonanal, decanol and benzaldehyde mattered.",
-    "limitations": "Seized cannabis, smelled by one trained person. Smell strength was calculated from published thresholds, which were missing for more than half of the compounds, and some compounds may have come from the packaging. It does not compare strains or effects.",
+    "finding": "The amount of a compound in the air above seized cannabis was a poor guide to how much it should add to the smell. Minor compounds such as nonanal, decanol and benzaldehyde scored high. Some common terpenes, such as myrcene, linalool and caryophyllene in dry cannabis, were also among the twelve highest.",
+    "limitations": "Two lots of seized cannabis, one fresh and one dry, each measured once per setting and smelled by one trained person. Smell strength was calculated from published thresholds, which were missing for more than half of the compounds, and some compounds may have come from the packaging. The compounds were identified only tentatively. It does not compare strains or effects.",
     "verification": "full-text",
     "topics": [
       "aroma",
       "chemistry"
     ],
-    "plain": "What smells strongest in cannabis is not what it holds most of. Minor compounds matter."
+    "plain": "What smells strongest in cannabis is not always what it holds most of. Minor compounds matter too."
   },
   {
     "id": "gilbert-2018-aroma-perception",
@@ -1568,8 +1569,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/29401526/",
     "evidenceLevel": "reaction-test",
     "terpenes": [],
-    "finding": "61 untrained volunteers smelled 11 strains, which fell into two groups: earthy, herbal and woody, or citrus, sweet and pungent. They expected the citrus group to be stronger and more expensive and wanted it more, but their strength ratings did not match measured THC.",
-    "limitations": "Measures expectations from smell, not effects: the samples were smelled, not used. All but one of the volunteers had smoked cannabis, and there was one bought sample of most strains.",
+    "finding": "61 untrained volunteers smelled 11 strains, which fell into two groups: earthy, herbal and woody, or citrus, sweet and pungent. They expected the citrus group to be a little stronger (7.8 against 6.6 out of 10) and more expensive (13.13 against 11.42 dollars a gram), and wanted it more. Their strength ratings did not match measured THC. At least 6 of 12 samples held less THC than the label said.",
+    "limitations": "Measures expectations from smell, not effects: the samples were smelled, not used. All but one of the volunteers had smoked cannabis, and there was one bought sample of most strains. An author chose the strains by smell to get a wide range, from two shops in one town, so other strains may not fall into the same two groups.",
     "interests": "Paid for by the first author’s own company, Headspace Sensory.",
     "verification": "full-text",
     "topics": [
@@ -1612,15 +1613,15 @@
     "terpenes": [
       "terpinolene"
     ],
-    "finding": "Trained smellers used a 25-word vocabulary on 91 samples. Neither terpenes nor sulfur compounds strongly predicted how a sample smelled. Terpinolene was the only compound with a consistent link, to citrus and chemical notes; the limonene-rich group did not smell of citrus.",
-    "limitations": "Measures smell, not effects. With 21-24 smellers and 91 samples, the authors say the set was too small to model smell from chemistry. Sulfur compounds were measured only in the 59 low-THC samples.",
-    "interests": "Paid for by a company, Vectura Fertin Pharma.",
+    "finding": "Trained smellers used a 25-word vocabulary on 91 samples. Neither terpenes nor sulfur compounds strongly predicted how a sample smelled. Terpinolene was the only compound with a consistent link, to citrus and chemical notes. The limonene-rich group did not smell strongly of citrus.",
+    "limitations": "Measures smell, not effects. With 21-24 smellers and 91 samples, the authors say the set was too small to model smell from chemistry. Sulfur compounds were measured only in the 59 low-THC samples. Other smell compounds, such as esters and aldehydes, were not measured. The link with terpinolene is a correlation and does not show that terpinolene causes the smell.",
+    "interests": "Paid for by a company, Vectura Fertin Pharma. The paper says the company had no role in the study. The authors declare no competing interests.",
     "verification": "full-text",
     "topics": [
       "aroma",
       "labels"
     ],
-    "plain": "Terpenes do not say much about how cannabis smells. Plants rich in limonene did not smell of citrus."
+    "plain": "Terpenes do not say much about how cannabis smells. Plants rich in limonene did not smell strongly of citrus."
   },
   {
     "id": "wang-2021-chronic-pain",
@@ -1752,9 +1753,9 @@
     "url": "https://doi.org/10.1200/JCO.23.01836",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "Among 147 patients still sick despite standard drugs, adding an oral THC and CBD capsule raised the share with no vomiting and no rescue medicine from 8% (6 of 74) to 24% (17 of 70).",
-    "limitations": "Stopped early at 147 of 250 planned. Most of the gain was in needing less rescue medicine; the share with no vomiting alone did not differ significantly (70% vs 58%). More sedation (18% vs 7%) and dizziness (10% vs 0%). More of the placebo group had chemotherapy that strongly causes vomiting (57% vs 49%). An add-on, not a replacement.",
-    "interests": "A cannabis company, Tilray, supplied the capsules. It has also paid for research at the institution of one author.",
+    "finding": "147 patients still sick despite standard drugs took a capsule with 2.5 mg of THC and 2.5 mg of CBD, or placebo, three times a day for six days, and could raise or lower the number. The share with no vomiting and no rescue medicine went from 8% (6 of 74) with placebo to 24% (17 of 70). Average nausea was also lower (2.8 against 4.3 on a 10-point scale). Three in four people on the capsules did not reach this full relief.",
+    "limitations": "Stopped early at 147 of 250 planned, because too few people joined. Most of the gain was in needing less rescue medicine. The share with no vomiting alone did not differ significantly (70% vs 58%). More moderate or severe sedation (18% vs 7%) and dizziness (10% vs 0%), and with mild cases counted, sedation was 56% vs 24%. More of the placebo group had chemotherapy that strongly causes vomiting (57% vs 49%). Only 10% also took olanzapine, a newer standard drug, and only one round of chemotherapy was analyzed. An add-on, not a replacement.",
+    "interests": "Paid for by the health department of New South Wales, Australia. A cannabis company, Tilray, supplied the capsules free of charge. It has also paid for research at the institutions of two authors, the first and the last.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine"
@@ -2059,8 +2060,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "A review of 101 meta-analyses. It concludes that the evidence supports avoiding cannabis in adolescence, in pregnancy, before driving, and for people prone to mental illness. From studies that compare people, it rates as convincing the links of cannabis in pregnancy with small babies (1.61) and low birth weight (1.43), and of cannabis with car crashes (1.27) and psychosis (1.71). CBD works for certain epilepsies. Cannabis-based medicines can reduce chronic pain (high certainty) but raise psychological distress. In pooled trials, people who got cannabis medicines had 3.07 times the odds of psychological side effects and 2.84 times those of the nervous system. CBD raised the odds of diarrhoea in epilepsy 2.25-fold. It also went with more pneumonia and more sleepiness, at moderate certainty.",
-    "limitations": "The two pregnancy figures do not allow for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant. For small babies that check was not possible. Most of the 215 links from studies that compare people rest on weak evidence or none. Pools many products, and older studies may understate the effect of today's stronger cannabis.",
+    "finding": "A review of 101 meta-analyses. It concludes that the evidence supports avoiding cannabis in adolescence, in pregnancy, before driving, and for people prone to mental illness. From studies that compare people, it rates as convincing the links of cannabis in pregnancy with small babies (1.61) and low birth weight (1.43). The links with psychosis in adolescents (1.71) and with car crashes (1.27) reached that top grade only in extra analyses. In the main grading they were one step lower for psychosis and weak for car crashes. CBD works for certain epilepsies. Cannabis-based medicines can reduce chronic pain (high certainty for a 30% drop in pain) but raise psychological distress. In pooled trials, people who got cannabis medicines had 3.07 times the odds of psychological side effects and 2.84 times those of the nervous system. CBD raised the odds of diarrhoea in epilepsy 2.25-fold. It also went with more pneumonia and more sleepiness, at moderate certainty.",
+    "limitations": "The two pregnancy figures do not allow for other factors. In an extra analysis of only the figures that did, the link with low birth weight was no longer significant. For small babies that check was not possible, and for psychosis the paper has no information on it. Most of the 215 links from studies that compare people rest on weak evidence or none. For chronic pain, another measure of pain relief showed no effect, also at high certainty, and the trials were short. Of the 187 trials behind the review, 79 had a high risk of bias. Pools many products, and older studies may understate the effect of today's stronger cannabis.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine",
@@ -2107,7 +2108,8 @@
         "participants": null
       }
     ],
-    "plain": "The evidence supports avoiding cannabis when young, pregnant or driving. CBD works for certain epilepsies. Cannabis medicines can ease chronic pain but raise distress."
+    "plain": "The evidence supports avoiding cannabis when young, pregnant or driving. CBD works for certain epilepsies. Cannabis medicines can ease chronic pain but raise distress.",
+    "interests": "The review had no outside funding. Several authors declare fees or grants from drug companies."
   },
   {
     "id": "narayan-2024-cbd-insomnia",
@@ -2141,8 +2143,8 @@
     "url": "https://doi.org/10.1111/jsr.70124",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In 20 adults with insomnia, a single dose of 10 mg THC with 200 mg CBD shortened sleep by about 25 minutes (borderline) and REM sleep by about 34 minutes. The next day people felt slightly sleepier, but tests of alertness, thinking and simulated driving did not change.",
-    "limitations": "Pilot, one dose, one night, and 16 of the 20 were women who rarely or never used cannabis. 70% guessed correctly when they had the THC and CBD dose. The high CBD dose may have made the THC stronger. First published online in 2025.",
+    "finding": "In 20 adults with insomnia, a single dose of 10 mg THC with 200 mg CBD shortened sleep by about 25 minutes (borderline) and REM sleep by about 34 minutes, compared with placebo. Time awake during the night did not change, and people did not rate their sleep as better or worse. The next day people felt slightly sleepier, but tests of alertness, thinking and simulated driving did not change. Mild side effects were reported more often: 55 with THC and CBD, 30 with placebo.",
+    "limitations": "Pilot, one dose and one night. 16 of the 20 were women, and nobody used cannabis regularly. 70% guessed correctly when they had the THC and CBD dose. The high CBD dose may have made the THC stronger. Sleep was limited to 8 hours in bed. The figures for thinking and driving are in an earlier paper on the same people. First published online in 2025.",
     "interests": "Several authors have been paid by cannabis companies or industry groups, and two hold cannabinoid patents.",
     "verification": "full-text",
     "topics": [
@@ -2176,9 +2178,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33730032/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "NULL RESULT. Eighty US veterans with PTSD smoked one of three kinds of cannabis or placebo for three weeks. Every group improved, and no cannabis type beat placebo: on an 80-point scale scores fell 15 points with high-THC cannabis, 13 with placebo and 8 with either CBD type.",
-    "limitations": "About 20 people per group, too few to detect a small effect. Everyone on THC guessed they had active cannabis. A second stage favoured THC with CBD, but had no placebo. Nearly half tested positive for THC at screening, so withdrawal may have played a part.",
-    "interests": "The sponsor of the trial, MAPS, analysed the data. The first author worked for a cannabis company, Canopy Growth.",
+    "finding": "NULL RESULT. Eighty US veterans with PTSD smoked one of three kinds of cannabis or placebo for three weeks. Every group improved, and no cannabis type beat placebo: on an 80-point scale scores fell 15 points with high-THC cannabis, 13 with placebo and 8 with either CBD type. Of the 60 people on cannabis, 37 had a side effect that was probably or possibly due to it, such as cough or a sore throat.",
+    "limitations": "About 20 people per group, too few to detect a small effect. Everyone on THC guessed they had active cannabis. A second stage favoured THC with CBD, but had no placebo. Nearly half tested positive for THC at screening, so withdrawal may have played a part. The high-THC group had more signs of problem cannabis use at the start than the others. Nine in ten were men.",
+    "interests": "The state of Colorado funded the trial. The sponsor, MAPS, paid a part, designed the trial and analysed the data, and seven authors are paid by it. The first author worked for a cannabis company, Canopy Growth.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine",
@@ -2211,8 +2213,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35302633/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. In 186 adults, getting a medical cannabis card right away led to more cannabis use disorder, mostly mild, within 12 weeks than waiting (17.1% vs 8.6%). Insomnia improved. Pain, anxiety and depression did not.",
-    "limitations": "No placebo: everyone knew their group and chose their own products, so expectations may have played a part. Each symptom was judged only in people who came for it (42 for insomnia). Of 269 people randomized, 186 were analysed, mainly because many in the card group never got a card.",
+    "finding": "SAFETY. In 186 adults, getting a medical cannabis card right away led to more cannabis use disorder, mostly mild, within 12 weeks than waiting (17.1% vs 8.6%). Most of it arose in people who came for anxiety or depression (28.3% vs 10.8%). Insomnia improved by 2.9 points more on a 24-point scale. Pain, anxiety and depression did not.",
+    "limitations": "No placebo: everyone knew their group and chose their own products, so expectations may have played a part. Each symptom was judged only in people who came for it: 42 for insomnia, 61 for pain and 83 for anxiety or depression. Of 269 people randomized, 186 were analysed, mainly because many in the card group never got a card. At the start, 36% of the waiting group already used cannabis at least weekly, against 22% of the card group. People rated their own symptoms, and there is no follow-up beyond 12 weeks.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine",
@@ -2232,19 +2234,19 @@
         "topic": "pain",
         "result": "null",
         "about": "pain",
-        "participants": null
+        "participants": 61
       },
       {
         "topic": "anxiety",
         "result": "null",
         "about": "anxiety",
-        "participants": null
+        "participants": 83
       },
       {
         "topic": "depression",
         "result": "null",
         "about": "depression",
-        "participants": null
+        "participants": 83
       }
     ],
     "plain": "Getting a medical cannabis card led to more cannabis use disorder. Insomnia improved, pain and mood did not.",
@@ -2282,8 +2284,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30902669/",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "SAFETY. Comparing 901 people with a first psychosis and 1,237 others at 11 sites, daily cannabis use went with about 3 times the odds of psychosis, and daily use of high-THC cannabis (10% or more) with nearly 5 times.",
-    "limitations": "A case-control study cannot prove cause. Cannabis use was self-reported, and its strength was estimated from national figures, not measured. About a quarter of the patients approached declined. The figures allow for tobacco, other drugs, education and work, but not for family history.",
+    "finding": "SAFETY. Comparing 901 people with a first psychosis and 1,237 others at 11 sites, daily cannabis use went with about 3 times the odds of psychosis, compared with never using. Daily use of high-THC cannabis (10% or more) went with nearly 5 times the odds, and daily use of weaker cannabis with 2.2 times.",
+    "limitations": "A case-control study cannot prove cause. Cannabis use was self-reported, and its strength was estimated from national figures, not measured. About a quarter of the patients approached declined. Six of the 17 sites were left out, most of them because too much data was missing. The figures allow for tobacco, other drugs, education and work, but not for family history.",
     "verification": "full-text",
     "topics": [
       "cannabis-harms"
@@ -2304,7 +2306,8 @@
         "low": 2.5,
         "high": 6.3
       }
-    ]
+    ],
+    "interests": "Public funds and a charity paid. Five authors declare fees from drug companies for other work."
   },
   {
     "id": "petrilli-2022-potency",
@@ -2526,9 +2529,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35080588/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. In 191 regular users, smoking cannabis worsened simulated driving compared with placebo, whatever its THC content. It was worse at 30 and 90 minutes and borderline at 3.5 hours, and had mostly worn off by 4.5 hours. At 90 minutes, while still impaired, 69% of the THC group said they would drive.",
-    "limitations": "A simulator, not a road, and the number of crashes did not differ. People smoked as much as they liked, and 92% of the THC group guessed correctly. Blood THC did not predict who drove worse. Says nothing about occasional users or edibles.",
-    "interests": "Two authors have had fees or support from cannabis companies for other work.",
+    "finding": "SAFETY. In 191 regular users, smoking cannabis worsened simulated driving compared with placebo, whatever its THC content. It was worse at 30 and 90 minutes and borderline at 3.5 hours, and had mostly worn off by 4.5 hours. By the study's own cut-off, 45.6% of the THC group counted as impaired at 30 minutes. At 90 minutes, while the group was still driving worse, 69% of the THC group said they would drive.",
+    "limitations": "A simulator, not a road, and the number of crashes did not differ. People smoked as much as they liked, and 92% of the THC group guessed correctly, while about half of the 63 people on placebo thought they had THC. Blood THC did not predict who drove worse. Each drive lasted about 25 minutes, and nothing was measured between 1.5 and 3.5 hours. Says nothing about occasional users or edibles.",
+    "interests": "Paid for by the State of California. Two authors have had fees or support from cannabis companies for other work.",
     "verification": "full-text",
     "topics": [
       "cannabis-harms",
@@ -2601,8 +2604,8 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "SAFETY. In nine observational studies of 49,411 people, driving soon after using cannabis went with about twice the odds of a crash (1.92). Other authors later reported errors in this analysis. Their own pooling gave 1.36, corrected to 1.32 in 2018. In this review the link was clear for fatal crashes but not for non-fatal ones.",
-    "limitations": "Studies disagreed strongly, and most did not fully account for other differences between drivers. It could not test whether more THC meant more risk. The lower figure comes from 21 studies (Rogeberg 2016).",
+    "finding": "SAFETY. In nine observational studies of 49,411 people, driving soon after using cannabis went with about twice the odds of a crash with serious injury or death (1.92). Other authors later reported errors in this analysis. Their own pooling gave 1.36, corrected to 1.32 in 2018. In this review the link was clear for fatal crashes but not for non-fatal ones.",
+    "limitations": "Studies disagreed strongly, and many probably did not account for all other differences between drivers. In six of the nine, both groups had crashed, and the comparison was who was at fault. One study supplied about two thirds of the people. It could not test whether more THC meant more risk. The lower figure comes from 21 studies (Rogeberg 2016).",
     "verification": "full-text",
     "topics": [
       "cannabis-harms",
@@ -2736,8 +2739,8 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 31 reports covering 889 people, THC, CBD and cannabis were linked to interactions with drugs where the dose is critical, most often warfarin, valproate, tacrolimus and sirolimus. In the seven warfarin cases, five needed a new dose and two people had side effects.",
-    "limitations": "Largely case reports. Of the 889 people, 603 used cannabis or a cannabinoid. The absence of a drug from the list does not make the combination safe.",
-    "interests": "Three authors worked for a cannabis company.",
+    "limitations": "Largely case reports: 18 of the 31 reports describe only one or a few people. Of the 13 larger studies, only three got a good quality rating. Of the 889 people, 603 used cannabis or a cannabinoid. With valproate the reports disagree: a trial of CBD in healthy people found no interaction, while in one study 9 of 26 young people who took both had too few blood platelets, against none of 57 who took CBD with other epilepsy medicines. The absence of a drug from the list does not make the combination safe.",
+    "interests": "Three authors worked for a cannabis company, PA Options for Wellness, which also supports research at the college of the other authors.",
     "verification": "full-text",
     "topics": [
       "safety",
@@ -2821,7 +2824,7 @@
     "reviewCovers": "people",
     "terpenes": [],
     "finding": "SAFETY. In 14 studies of 324 healthy people, one dose of THC, in most studies given into a vein, caused temporary psychosis-like symptoms with a large average effect. CBD caused none, and there was no consistent evidence that it softens THC's effects: only one of four studies, in six people, clearly found that it did. The review covers 15 studies with 331 people in all.",
-    "limitations": "Short-lived symptoms after a single dose, not a diagnosis of psychosis. Most studies gave THC into a vein, which had stronger effects than inhaling it, and most participants were young men. Studies with no effect may have gone unpublished.",
+    "limitations": "Short-lived symptoms after a single dose, not a diagnosis of psychosis. The review took the highest dose and the moment of the strongest symptoms from each study, so it shows the peak effect. Most studies gave THC into a vein, which had stronger effects than inhaling it, and most participants were young men. What it says on CBD alone rests on four studies. Studies with no effect may have gone unpublished.",
     "verification": "full-text",
     "topics": [
       "cannabis-harms",
@@ -2835,7 +2838,8 @@
         "about": "psychosis-like symptoms",
         "participants": 324
       }
-    ]
+    ],
+    "interests": "Paid for by public funders and charities. Three of the authors report grants or support from drug companies, outside this work."
   },
   {
     "id": "shim-2019-bcp-hpylori",
@@ -2893,8 +2897,8 @@
     "terpenes": [
       "limonene"
     ],
-    "finding": "In 43 women taking 2 g of limonene a day before breast surgery, limonene built up in breast tissue and one growth marker (cyclin D1) fell by 22%. Markers of cell growth and cell death changed little.",
-    "limitations": "No placebo group, two to six weeks of use, and no measure of whether anyone did better. The marker was measured in only 29 women, and the authors say different handling of the tissue samples could explain the change. 28% had diarrhoea and three stopped because of side effects. This is not evidence that limonene treats cancer.",
+    "finding": "In 43 women taking 2 g of limonene a day before breast surgery, limonene built up in breast tissue (41.3 micrograms per gram on average, against almost none in the blood). One growth marker in the tumour (cyclin D1) fell by 22%. Markers of cell growth and cell death changed little. A growth hormone in the blood that is linked with breast cancer risk (IGF-1) rose slightly.",
+    "limitations": "No placebo group, two to six weeks of use, and no measure of whether anyone did better. The marker was measured in only 29 women, and the authors say different handling of the tissue samples could explain the change. Three women stopped hormone therapy at the same time, and the marker fell most in them. Many markers were tested without allowing for chance findings. 28% had diarrhoea and three stopped because of side effects. This is not evidence that limonene treats cancer.",
     "verification": "full-text",
     "topics": [
       "cancer-lab"
@@ -3013,9 +3017,9 @@
     "terpenes": [
       "geraniol"
     ],
-    "finding": "In 56 people with irritable bowel syndrome, 52.0% (13 of 25) responded to four weeks of capsules with ginger powder and some geraniol, against 16.7% (4 of 24) on placebo. Inflammatory markers in the blood did not differ.",
-    "limitations": "Stopped early: 90 people were planned. The capsules were mostly ginger powder (360 mg, with 75 mg geraniol) and the placebo was corn starch, so geraniol cannot take all the credit. By subtype, the gain was significant only in mixed IBS. Registered after the fact. Not cannabis.",
-    "interests": "The maker, which two of the authors founded, paid for the trial.",
+    "finding": "Of 56 people with irritable bowel syndrome, 49 were counted after four weeks. 52.0% (13 of 25) responded to capsules with ginger powder and some geraniol, against 16.7% (4 of 24) on placebo. Inflammatory markers in the blood did not differ.",
+    "limitations": "90 people were planned, but the trial was stopped early after a first look at good results and trouble finding people. That can make an effect look bigger. Each capsule was mostly ginger powder (360 mg, with 75 mg geraniol in palmarosa oil), people took 2 to 4 a day, and the placebo was corn starch, so geraniol cannot take all the credit. By subtype, the gain was significant only in mixed IBS. Registered after the fact. Not cannabis.",
+    "interests": "The maker, which two of the authors founded, paid for the trial and helped to design it.",
     "verification": "full-text",
     "topics": [
       "inflammation",
@@ -3032,7 +3036,7 @@
         "topic": "pain",
         "result": "effect",
         "about": "irritable bowel symptoms",
-        "participants": 56
+        "participants": 49
       }
     ],
     "plain": "Half of people with irritable bowel syndrome felt better on capsules of ginger with some geraniol, against one in six on placebo."
@@ -3051,9 +3055,9 @@
       "myrcene",
       "limonene"
     ],
-    "finding": "In mice with nerve pain from chemotherapy, terpene blends extracted from three cannabis types reduced pain in males and hardly at all in females. Myrcene alone also did, but limonene alone did not. None of the blends eased sudden pain.",
-    "limitations": "Mice only, at 200 mg/kg by injection; myrcene and limonene alone were tested in males only. Two of the blends made the mice behave more anxiously. Blocking an adenosine receptor stopped the effect.",
-    "interests": "The senior author holds shares in companies developing terpene products.",
+    "finding": "In mice with nerve pain from chemotherapy, terpene blends extracted from three cannabis types reduced pain in males and hardly at all in females. Myrcene alone also did, but limonene alone did not. None of the blends eased sudden pain. At the same dose all three blends made the mice stiff, slow and cold, as cannabinoids do.",
+    "limitations": "Mice only, 8 to 10 per group, at 200 mg/kg by injection. Myrcene and limonene alone were tested in males only. A higher dose of the blends (320 mg/kg) did not help females either. Two of the blends made the mice behave more anxiously. Blocking an adenosine receptor stopped the effect.",
+    "interests": "The senior author holds shares in one company that develops terpene products and advises another. One author works at Terpene Belt Farms, which supplied the blends. Paid for by a US public research grant.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -3130,8 +3134,8 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "In a trial of 242 people with COPD, 28.2% of those taking 600 mg of eucalyptol a day over six winter months had flare-ups (31 of 110), against 45.5% on placebo (50 of 110). That is an average of 0.4 against 0.9 flare-ups per person.",
-    "limitations": "Taken on top of normal treatment. The abstract says that lung function, breathlessness and quality of life improved when counted together. In the results, lung function and overall quality of life did not differ significantly on their own. 22 people were left out of the analysis after randomization. Not cannabis.",
+    "finding": "In a trial of 242 people with COPD, 28.2% of those taking 600 mg of eucalyptol a day over six winter months had flare-ups (31 of 110), against 45.5% on placebo (50 of 110). That is an average of 0.4 against 0.9 flare-ups per person. The main measure, which combined the number, length and severity of flare-ups, was also better with eucalyptol (p = 0.0120). Side effects were similar in both groups.",
+    "limitations": "Taken on top of normal treatment. Flare-ups were taken from patients' diaries and included mild ones handled at home. The need for extra steroids during flare-ups did not differ significantly. The abstract says that lung function, breathlessness and quality of life improved when counted together. In the results, lung function and overall quality of life did not differ significantly on their own. 22 people were left out after randomization, so the results count 220. Not cannabis.",
     "interests": "Paid for by a drug company, Cassella-med.",
     "verification": "full-text",
     "topics": [
@@ -3142,13 +3146,13 @@
         "topic": "inflammation",
         "result": "effect",
         "about": "flare-ups of COPD",
-        "participants": 242
+        "participants": 220
       },
       {
         "topic": "lungs",
         "result": "effect",
         "about": "flare-ups of COPD, with eucalyptol",
-        "participants": 242
+        "participants": 220
       }
     ],
     "plain": "People with the lung disease COPD had fewer flare-ups in winter with eucalyptol than with placebo."
@@ -3166,8 +3170,8 @@
     "terpenes": [
       "borneol"
     ],
-    "finding": "In 122 patients after surgery, one application of 25% borneol to the skin lowered pain by 32 points on a 100-point scale, against 20 with placebo. At least half the pain went away in 66% against 35%. In mice, it worked through TRPM8, the body's cold sensor.",
-    "limitations": "Measured once, 30 to 60 minutes after a single application. On the skin only. Not evidence for borneol in cannabis.",
+    "finding": "In 122 patients two or three days after spinal surgery, one application of 25% borneol to the skin around the wound lowered pain by 32 points on a 100-point scale, against 20 with placebo. At least half the pain went away in 66% against 35%. No side effects were reported. In mice, it worked mainly through TRPM8, the body's cold sensor.",
+    "limitations": "Measured once, 30 to 60 minutes after a single application. 60 of the people got placebo, and all were treated in one hospital after one type of surgery. The authors call the trial preliminary. The placebo was plain alcohol, and the paper does not say whether the smell of borneol gave the treatment away. On the skin only. Not evidence for borneol in cannabis.",
     "verification": "full-text",
     "topics": [
       "pain"
@@ -3187,9 +3191,9 @@
     "terpenes": [
       "camphene"
     ],
-    "finding": "Rats injected with camphene one hour before a detergent that sends blood fats up ended with cholesterol about 55% lower and triglycerides about 35% lower than rats given the detergent alone. Alpha-pinene, beta-pinene, myrcene, linalool and beta-caryophyllene did nothing at the doses tried.",
-    "limitations": "Female rats, six per group, with an artificial rise in blood fats; camphene was given beforehand, not as a treatment. We found no human study of camphene alone. A medicine that mixes it with five other terpenes has been tested for ureter stones, with mixed results.",
-    "interests": "The authors hold a patent application on camphene.",
+    "finding": "Rats got one injection of camphene, then one hour later a detergent that sends blood fats up. A day later, at the highest dose (30 mg/kg), cholesterol was about 55% lower and triglycerides about 35% lower than in rats given the detergent alone. At the lowest dose both were about 20% lower. Alpha-pinene, beta-pinene, myrcene, linalool and beta-caryophyllene did nothing at the doses tried.",
+    "limitations": "Female rats, six per group, with an artificial rise in blood fats. Camphene was given once and beforehand, not as a treatment, and blood was taken only once, after 24 hours. Camphene alone was not tested in rats with normal blood fats. We found no human study of camphene alone. A medicine that mixes it with five other terpenes has been tested for ureter stones, with mixed results.",
+    "interests": "The data are part of a patent application on camphene for lowering blood fats. One author is a consultant for a drug company, ADNA.",
     "verification": "full-text",
     "topics": [],
     "plain": "Camphene kept blood fats lower in rats. Five other terpenes did not, at the doses tried."
@@ -3206,8 +3210,8 @@
     "evidenceLevel": "chemistry",
     "terpenes": [],
     "finding": "Measured 75 volatile compounds in 19 dried cannabis flower samples and sorted the samples into five groups by scent chemistry. Flowers sold as sativa, indica and hybrid fell into the same groups.",
-    "limitations": "Compounds were identified tentatively. Values are shares of the total signal, not amounts, so they cannot be compared directly with mg/g or percent of weight. One flower per strain name, tested five times, so it says nothing about how much a strain varies.",
-    "interests": "The lead author runs a company that supplied samples.",
+    "limitations": "Compounds were identified tentatively. Values are shares of the total signal, not amounts, so they cannot be compared directly with mg/g or percent of weight. One flower per strain name, tested five times, so it says nothing about how much a strain varies. One group held 11 of the 19 flowers, and two groups held a single flower each. The labels sativa, indica and hybrid came from the sellers and were not checked by genetic tests.",
+    "interests": "The senior author is the head of Leapdelab, a company that supplied some of the samples. Paid for by Thai public research funds.",
     "verification": "full-text",
     "topics": [
       "chemistry",
@@ -3247,9 +3251,9 @@
     "url": "https://doi.org/10.1021/acs.jafc.3c06616",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Profiled six commercial cultivars in detail; trans-caryophyllene ranged from 0.78 to 2.37 mg per gram of dry flower. Its public database lists 891 compounds detected in cannabis and 6,331 more that are only predicted from genes and from other plants.",
-    "limitations": "Six cultivars only, one sample of each. A 2024 correction adds that one author has a stake in a cannabis company. It changes no data.",
-    "interests": "One author is a board member, Chief Science Officer and shareholder of a cannabis company.",
+    "finding": "Six commercial cultivars were profiled in detail and differed clearly in their terpenes. Trans-caryophyllene ranged from 0.78 to 2.37 mg per gram of dry flower, and terpinolene was found in only one of them. The public database lists 891 compounds detected in cannabis and 6,331 more that are only predicted from genes and from other plants.",
+    "limitations": "Six popular cultivars only, one small sample of each, all bought from one distributor in Edmonton, Canada. With one sample each, a difference between varieties cannot be told apart from a difference between batches. The samples were kept at room temperature until they were analyzed.",
+    "interests": "The paper first declared no interest. A 2024 correction adds that one author is a board member, Chief Science Officer and shareholder of a cannabis company.",
     "verification": "full-text",
     "topics": [
       "chemistry"
@@ -3397,7 +3401,7 @@
       "farnesene"
     ],
     "finding": "In the lab, farnesene at a few µM made human immune cells (neutrophils) react and move less when they were stimulated, without killing them.",
-    "limitations": "Cells from healthy donors only. The farnesene was a commercial mix of forms, so the study does not show which form acted; the proposed targets come from a computer search, not from tests. This is not evidence of an effect in people.",
+    "limitations": "Cells from healthy donors only, and the paper does not say how many. The tests were repeated only two or three times. At about 28.5 µM, farnesene alone weakly activated the same cells. The farnesene was a commercial mix of forms, so the study does not show which form acted. The proposed targets come from a computer search, not from tests. This is not evidence of an effect in people.",
     "verification": "full-text",
     "topics": [
       "inflammation"
@@ -3456,9 +3460,9 @@
     "url": "https://doi.org/10.1186/s10194-018-0862-2",
     "evidenceLevel": "observational",
     "terpenes": [],
-    "finding": "Of 2,032 medical cannabis patients surveyed online, 24.9% used it for headache as a symptom. They named the strains they preferred, and the paper lists the cannabinoids and terpenes of those strains.",
-    "limitations": "A survey of customers who were paid $10 each by the cannabis producer Tilray. There was no comparison group, so it cannot show that cannabis or any strain helps. The paper does not describe how the strains were tested.",
-    "interests": "Two authors are executives of the cannabis producer that ran the survey, Tilray, and hold shares in it.",
+    "finding": "Of 2,032 medical cannabis patients surveyed online, 24.9% (505) used it for headache as a main symptom, and 3.7% (75) had headache as their main illness. They named the strains they preferred, and the paper lists the cannabinoids and terpenes of those strains.",
+    "limitations": "A survey of customers of the cannabis producer Tilray, who each got $10 of credit there. Only 12% of those asked took part. There was no comparison group, so it cannot show that cannabis or any strain helps. Many also used cannabis for other illnesses, so the strains they named may not have been chosen for headache. The paper does not describe how the strains were tested.",
+    "interests": "Two authors are executives of the cannabis producer that ran the survey, Tilray, and hold shares in it. One of them did the analysis of the strains.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -3477,13 +3481,13 @@
     "url": "https://doi.org/10.1007/s00216-022-04026-2",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Measured 15 cannabinoids in 18 cannabis varieties grown under the same conditions. Minor cannabinoids split the varieties into more groups than THC and CBD alone.",
-    "limitations": "One to three plants for most varieties, all from one greenhouse. Terpenes were not measured.",
+    "finding": "Measured 15 cannabinoids in 45 plants of 18 cannabis varieties grown under the same conditions. Looking at the minor cannabinoids together with THC and CBD split the varieties into more groups than THC and CBD alone. THC and CBD, mostly in their acid form, still set varieties apart the most. Two plants of one variety grown from seed held 11.5% and 20.8% THC.",
+    "limitations": "One to three plants for most varieties, all from one greenhouse. Fourteen varieties were high in THC and four held both THC and CBD, so none was mainly CBD. The groups were read from charts, and the sample was too small to test how certain they are. Terpenes were not measured.",
     "verification": "full-text",
     "topics": [
       "chemistry"
     ],
-    "plain": "The rarer cannabinoids tell cannabis varieties apart better than THC and CBD alone."
+    "plain": "Adding the rarer cannabinoids to THC and CBD tells cannabis varieties apart better than THC and CBD alone."
   },
   {
     "id": "richins-2018-metabolites",
@@ -3496,14 +3500,14 @@
     "url": "https://doi.org/10.1371/journal.pone.0201119",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Measured cannabinoids and terpenes in medical cannabis from licensed growers in New Mexico. Amounts changed with the age of the flower and its place on the plant, and terpenes sorted the strains into types.",
-    "limitations": "The number of samples behind each strain average is not stated.",
-    "interests": "Two cannabis businesses gave space and plants, but the authors say they had no part in the design or the results.",
+    "finding": "Measured cannabinoids and terpenes in medical cannabis from licensed growers in New Mexico. THC rose as the flowers matured. Flowers from the top of the plant held close to twice as much THC as those from the bottom. By their terpenes, 72 strains sorted into three main types: rich in myrcene and pinene, in terpinolene, or in limonene and caryophyllene.",
+    "limitations": "The change with age was followed closely in two strains, and the pattern by place on the plant was seen in four, with a single measurement for each place and time. Only THC was followed this way, not terpenes. The number of samples behind most strain averages is not stated. The authors had limited trust in the strain names, and high-CBD strains were left out of the terpene grouping.",
+    "interests": "The first author owns the testing laboratory Rio Grande Analytics, where the work was done. A cannabis grower gave the plants. The authors say these businesses gave no money and had no part in the design or the results.",
     "verification": "full-text",
     "topics": [
       "chemistry"
     ],
-    "plain": "What is in a cannabis flower changes with its age and its place on the plant."
+    "plain": "In a few cannabis strains, THC rose as the flower matured and was higher at the top of the plant than at the bottom."
   },
   {
     "id": "peterswald-2023-photoperiod",
@@ -3516,13 +3520,14 @@
     "url": "https://doi.org/10.3390/plants12051061",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "The same varieties held different amounts of THC and CBD depending on how many hours of light they got. In two THC varieties, 14 hours of light a day gave less THC than 12. In Cannatonic, starting with 14 hours gave more CBD.",
-    "limitations": "Three varieties only, grown at one site. Terpenes were not measured.",
+    "finding": "The same varieties held different amounts of THC and CBD depending on how many hours of light they got while flowering. In two THC varieties, 14 hours of light a day all through flowering gave less THC than 12 (about 7% instead of 12%, and 6% instead of 10%). The flowers grew heavier, so the total THC per plant did not fall. In Cannatonic, starting with 14 hours gave more CBD.",
+    "limitations": "Three varieties only, four or five plants of each per light schedule, grown indoors at one site. Only one of the three was rich in CBD, so it is unknown whether other CBD varieties react the same way. Terpenes were not measured.",
     "verification": "full-text",
     "topics": [
       "chemistry"
     ],
-    "plain": "Hours of light change how much THC and CBD a cannabis plant makes."
+    "plain": "Hours of light change how much THC and CBD a cannabis plant makes.",
+    "interests": "An Australian government grant paid for this, in an industry-led project headed by the cannabis company Cann Group. The company also supplied the plants and training. The authors declare no conflict of interest."
   },
   {
     "id": "twelves-2021-nabiximols-glioblastoma",
@@ -4439,9 +4444,9 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "242 adults with acute bronchitis took 600 mg of eucalyptol a day or placebo for 10 days. After 4 days a symptom score had dropped by 3.55 points with eucalyptol and by 2.91 with placebo. Most of that gap came from fewer coughing fits. After 10 days the groups no longer differed clearly (6.82 against 6.52).",
+    "finding": "242 adults with acute bronchitis took 600 mg of eucalyptol a day or placebo for 10 days. After 4 days a symptom score had dropped by 3.55 points with eucalyptol and by 2.91 with placebo. Most of that gap came from fewer coughing fits. After 10 days the groups no longer differed clearly (6.82 against 6.52). Side effects were rare in both groups.",
     "plain": "People with acute bronchitis had somewhat fewer coughing fits after 4 days on eucalyptol than on placebo. After 10 days there was no clear difference.",
-    "limitations": "The gap was small, less than one point on a score that started near 10. Breathlessness, mucus, chest pain and lung function did not differ on their own, and a second way of scoring the cough showed no clear difference. Bronchitis usually passes by itself. Not cannabis.",
+    "limitations": "121 of the people got placebo. The gap was small, less than one point on a score that started near 10. Breathlessness, mucus, chest pain and lung function did not differ on their own, and a second way of scoring the cough showed no clear difference. The paper does not say whether day 4 or day 10 was planned as the main test. People counted their own coughing fits, and the paper reports no check of whether the smell gave eucalyptol away. Bronchitis usually passes by itself. Not cannabis.",
     "interests": "Paid for by a drug company, Cassella-med.",
     "verification": "full-text",
     "topics": [
@@ -4533,9 +4538,9 @@
     "terpenes": [
       "eucalyptol"
     ],
-    "finding": "SAFETY. In two years, one hospital in South India saw 17 children who had a seizure soon after swallowing eucalyptus oil, usually as a home remedy for a cold. The seizure came after a median of 20 minutes. For 16 of them it was the first ever. None had another in 6 to 9 months of follow-up.",
+    "finding": "SAFETY. In two years, one hospital in South India saw 17 children who had a seizure soon after swallowing eucalyptus oil, usually as a home remedy for a cold. The seizure came after a median of 20 minutes and lasted from 30 seconds to 30 minutes, and 8 children were admitted to hospital. For 16 of them it was the first ever. None had another in 6 to 9 months of follow-up.",
     "plain": "One hospital in India saw 17 children who had a seizure after swallowing eucalyptus oil, mostly given for a cold. Eucalyptol is the main part of that oil.",
-    "limitations": "One hospital and no comparison group, so it cannot say how often this happens. The oil was swallowed, in amounts from 5 drops to 5 mL. Eucalyptus oil is a mixture, and its eucalyptol was not measured. It says nothing about eucalyptol capsules or about cannabis.",
+    "limitations": "One hospital and no comparison group, so it cannot say how often this happens. Only children who had taken the oil were included, so it cannot prove the cause in each case. The oil was swallowed, in amounts from 5 drops to 5 mL. Three children had taken it before, in smaller amounts. Eucalyptus oil is a mixture, and its eucalyptol was not measured. It says nothing about eucalyptol capsules or about cannabis.",
     "verification": "full-text",
     "topics": [
       "safety"
@@ -4641,9 +4646,9 @@
       "nerolidol",
       "geraniol"
     ],
-    "finding": "NULL RESULT. In Kinshasa, 327 women with early changes on the cervix got one treatment with a spray of nerolidol, geraniol, carvone and eugenol in olive oil, or a placebo spray. After 2 months the changes had shrunk or gone in 89.4% on the spray and 91.6% on placebo. The virus behind them, HPV, had cleared in about a third of both groups.",
+    "finding": "NULL RESULT. In Kinshasa, 327 women with early changes on the cervix got one treatment with a spray of nerolidol, geraniol, carvone and eugenol in olive oil, or a placebo spray. After 2 months, among the 273 women seen again, the changes had shrunk or gone in 89.4% on the spray and 91.6% on placebo. Among the women who had the virus HPV at the start, it had cleared in about a third of both groups.",
     "plain": "A spray with nerolidol, geraniol and two other plant oils did no better than placebo for early changes on the cervix.",
-    "limitations": "A single treatment with a mixture, so it cannot speak for nerolidol or geraniol alone. 54 women were not seen again at 2 months and 138 at 6 months. The placebo held citrus ingredients that may not have been inactive. The changes were judged by eye, and most women had no HPV. Not cannabis.",
+    "limitations": "A single treatment with a mixture, so it cannot speak for nerolidol or geraniol alone. 54 women were not seen again at 2 months and 138 at 6 months. The trial had planned for at least 380 women. The placebo held citrus ingredients that may not have been inactive. The changes were judged by eye, and most women had no HPV. Burning or irritation was common in both groups. Not cannabis.",
     "verification": "full-text",
     "topics": [],
     "outcome": "null"
@@ -4661,9 +4666,9 @@
     "terpenes": [
       "myrcene"
     ],
-    "finding": "40 women with lasting pain at the entrance of the vagina used a gel with 5% CBD and myrcene, or a gel without them, for 60 days. Both groups improved. Pain during sex fell by 3.3 points on a 10-point scale with the active gel and by 1.2 with placebo. General pain (2.8 against 2.1) and pain on touch did not differ clearly.",
+    "finding": "40 women with lasting pain at the entrance of the vagina used a gel with 5% CBD and myrcene, or a gel without them, for 60 days. Both groups improved. Pain during sex fell by 3.3 points on a 10-point scale with the active gel and by 1.2 with placebo. General pain (2.8 against 2.1) and pain on touch (3.1 against 1.6) did not differ clearly.",
     "plain": "In 40 women, a gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. Myrcene was not tested alone.",
-    "limitations": "Small, with 20 women in each group. The active group had more pain during sex at the start, so it had more room to improve. Measured as a percentage of the starting score, nothing differed clearly, not even pain during sex. The paper also gives a second pair of figures for pain during sex (3.1 against 1.6) without explaining it. There was no group with CBD alone or myrcene alone.",
+    "limitations": "Small, with 20 women in each group. The active group had more pain during sex at the start (7.3 against 5.9), so it had more room to improve. Measured as a percentage of the starting score, nothing differed clearly, not even pain during sex. The paper does not say which measure was the main one. In one place it gives the figures for the touch test as figures for pain during sex. There was no group with CBD alone or myrcene alone, and no follow-up after the 60 days.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -4677,7 +4682,8 @@
         "about": "pain during sex",
         "participants": 40
       }
-    ]
+    ],
+    "interests": "The authors report no outside funding and no conflicts of interest. The paper does not say who made or supplied the gel."
   },
   {
     "id": "jacob-2011-bisabolol-allergy-children",
@@ -4741,7 +4747,7 @@
     ],
     "finding": "In mice, camphene or bisabolol injected at the spine eased pain from inflammation, and in part the oversensitivity after a nerve injury. In the one pain test followed over time the effect was fading after about 90 minutes and gone after 3 hours. It was missing in mice without a certain calcium channel (Cav3.2), so the terpenes seem to work through that channel.",
     "plain": "In mice, camphene and bisabolol injected at the spine eased pain for a short time. Nothing was tested in people.",
-    "limitations": "Mice only, in small groups, with injections straight into the space around the spinal cord. That is far from smoking or swallowing a terpene. The nerve injury test used male mice.",
+    "limitations": "Mice only, in small groups of about 4 to 9, with injections straight into the space around the spinal cord. That is far from smoking or swallowing a terpene. The nerve injury test used male mice. The paper does not mention random assignment or whether the people scoring the pain knew which mice got the terpene. The role of the calcium channel was checked in only one pain test, in male mice.",
     "verification": "full-text",
     "topics": [
       "pain"
@@ -4833,7 +4839,7 @@
     ],
     "finding": "NULL RESULT. Thin slices of liver from 10 patients were bathed in nerolidol, humulene, beta-caryophyllene or related compounds. The amounts of four enzymes that break down medicines changed little or not at all. In a simpler test on lab-grown liver cells, all of them did switch on a sensor that can raise one of these enzymes. The authors think a clear effect on other medicines is unlikely.",
     "plain": "In slices of human liver, nerolidol, humulene and beta-caryophyllene hardly changed the amounts of enzymes that break down medicines.",
-    "limitations": "Liver tissue in a dish for one day. Each terpene was tested on only five livers, and single livers reacted quite differently. It measured how much enzyme there was, not how fast it worked: earlier laboratory work found that humulene and beta-caryophyllene slowed one of them, CYP3A. No one took the terpenes together with a medicine.",
+    "limitations": "Liver tissue in a dish for one day, from patients operated on for a liver tumour. Each terpene was tested on only five livers, and single livers reacted quite differently: in one, a form of nerolidol cut the gene message for the enzyme CYP3A4 by 61%. It measured how much enzyme there was, not how fast it worked. Earlier laboratory work found that nerolidol, humulene and beta-caryophyllene all slowed CYP3A. In mice, swallowed nerolidol raised the amount and activity of such enzymes. No one took the terpenes together with a medicine.",
     "verification": "full-text",
     "topics": [
       "safety"
@@ -4853,10 +4859,10 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "498 adults with mild or moderate depression took oral lavender oil (Silexan 80 mg a day), the antidepressant sertraline (50 mg a day) or placebo for 8 weeks. Depression scores fell 2.17 points more with the oil than with placebo (95% CI 0.58 to 3.76), and 2.59 points more with sertraline. Scores at least halved in 53.5% on the oil, 54.0% on sertraline and 41.5% on placebo. Burping was the most common side effect of the oil (16.5%).",
-    "plain": "Oral lavender oil eased mild to moderate depression somewhat more than placebo over 8 weeks. Many people on placebo improved too, and the oil made some people burp.",
-    "limitations": "The gap to placebo is only just above the 2 points that the authors call meaningful. Eight weeks, one trial. People with severe depression or suicidal thoughts were left out. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
-    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the trial and its publication and employs two of the authors. Most of the others have received fees or grants from it.",
+    "finding": "498 adults with mild or moderate depression took oral lavender oil (Silexan 80 mg a day), the antidepressant sertraline (50 mg a day) or placebo for 8 weeks. Scores given by an examiner fell 2.17 points more with the oil than with placebo (95% CI 0.58 to 3.76), and 2.59 points more with sertraline. They at least halved in 53.5% on the oil, 54.0% on sertraline and 41.5% on placebo. On two questionnaires that people filled in themselves, the oil was not clearly better than placebo. Burping was its most common side effect (16.5%).",
+    "plain": "Oral lavender oil eased mild to moderate depression somewhat more than placebo in examiners’ scores over 8 weeks. People’s own ratings showed no clear difference. Some people burped.",
+    "limitations": "157 of the people got placebo. The gap to placebo is only just above the 2 points that the authors call meaningful. The doctors' overall ratings did not differ clearly from placebo either, though people on the oil reported getting on better in daily life. Burping may have given the oil away, and the paper reports no check of this. Eight weeks, one trial. People with severe depression or suicidal thoughts were left out. Silexan is a standardized lavender oil, so this is not evidence for linalool alone or for cannabis.",
+    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the trial and its publication and employs two of the authors, one of whom did the analyses. All five other authors report fees, grants or other roles from it.",
     "verification": "full-text",
     "topics": [],
     "outcome": "effect"
@@ -4874,10 +4880,10 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "NULL RESULT. 40 healthy people who used sedating drugs for fun were tested, and 34 could be analysed. Each got single doses of oral lavender oil (Silexan, 80 and 640 mg), the sedative lorazepam (2 and 4 mg) and placebo. They rated liking the oil about the same as placebo at both doses, and it did not sedate them. They liked lorazepam more.",
+    "finding": "NULL RESULT. 40 healthy people who used sedating drugs for fun were tested, and 34 could be analysed. Each got single doses of oral lavender oil (Silexan, 80 and 640 mg), the sedative lorazepam (2 and 4 mg) and placebo. On a scale where 50 is neutral and 100 is strong liking, the middle score was 51 for placebo and for both doses of the oil, against 76 and 80.5 for lorazepam. The oil did not sedate them, but at the high dose they felt very slightly more \"high\" than with placebo.",
     "plain": "People who use sedatives for fun liked a lavender oil capsule no more than placebo, even at a high dose. They did like a real sedative.",
-    "limitations": "Single doses only, so it says nothing about long use. People rated how they felt; nobody was offered more of the drug to see if they would take it. Lavender oil, not linalool alone.",
-    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the study and for the writer of the first draft, and employs two of the authors. At least four of the others have received fees or grants from it.",
+    "limitations": "Single doses only, so it says nothing about long use. People rated how they felt. Nobody was offered more of the drug to see if they would take it. Only people who had liked lorazepam in a test beforehand took part, and three in four were men. Side effects came up in 60 to 64% of people after the oil and in 50% after placebo, none of them severe. Lavender oil, not linalool alone.",
+    "interests": "The maker of the oil, Dr. Willmar Schwabe, paid for the study and for the writer of the first draft, and employs two of the eight authors. Five of the others have received fees or grants from it.",
     "verification": "full-text",
     "topics": [
       "safety"
@@ -4922,9 +4928,9 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "Pooling 11 randomized trials with 628 adults, people given lavender oil to smell or on the skin scored better for sleep quality than people who were not (standardized mean difference -0.56, 95% CI -0.96 to -0.17). Results varied a lot between trials. In the 5 trials of no more than 2 weeks the difference was not significant.",
-    "plain": "People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. Most of the trials had no placebo.",
-    "limitations": "Sleep was rated on questionnaires. Most trials did not say clearly whether anyone was blinded, and only 4 of the 11 used a placebo; the rest compared with usual care or nothing. Lavender has a smell that people recognize. Whole lavender oil, not linalool alone.",
+    "finding": "Pooling 11 randomized trials with 628 adults, people given lavender oil to smell or on the skin scored better for sleep quality than people who were not (standardized mean difference -0.56, 95% CI -0.96 to -0.17). Results varied a lot between trials. The 4 trials with a placebo showed a clear difference (-0.87), the 7 without one did not (-0.39). In the 5 trials of no more than 2 weeks the difference was not significant.",
+    "plain": "People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. They could smell the oil, so expectation may explain part of it.",
+    "limitations": "Sleep was rated on questionnaires. Most trials did not say clearly whether anyone was blinded, and only 4 of the 11 used a placebo. The rest compared with usual care or nothing. Lavender has a smell that people recognize, and the placebos were things like water, plain oil or an empty container. The authors rate some of the trials as low in quality. Only papers in English were included. Whole lavender oil, not linalool alone.",
     "verification": "full-text",
     "topics": [
       "sleep",
@@ -4993,10 +4999,10 @@
     "terpenes": [
       "limonene"
     ],
-    "finding": "NULL RESULT. Four dental practices in Berlin filled the air with orange oil (about 95% limonene), Swiss pine oil, one of two oil blends, or plain water, a week at a time. Among 486 patients, anxiety scores were 38.4 with the oils and 40.7 with water, a difference that could be chance (p = 0.080). Pain ratings did not differ. Women, and people who were anxious by nature, scored a little lower with the oils.",
-    "plain": "Orange, pine and other plant oils in the air of dental practices did not clearly make patients less anxious than plain water did.",
-    "limitations": "The findings for women and for anxious people come from looking back at subgroups, and the authors say the gap is too small to matter in practice. Only 69% of the planned number took part, and everyone wore a mask. The oils were pooled for the main comparison, so it does not test limonene alone.",
-    "interests": "Primavera, a company whose oils and diffusers were used, supported the study with money and equipment. The paper says that it had no role in the design, analysis or writing.",
+    "finding": "NULL RESULT. Four dental practices in Berlin filled the air with orange oil (about 95% limonene), Swiss pine oil or one of two oil blends, a week at a time, or used no oil in the control week. Among 486 patients, anxiety scores were 38.4 with the oils (391 patients) and 40.7 without (95 patients), a difference that could be chance (p = 0.080). Pain ratings did not differ. Women, and people who were anxious by nature, scored a little lower with the oils.",
+    "plain": "Orange, pine and other plant oils in the air of dental practices did not clearly make patients less anxious than weeks without oils did.",
+    "limitations": "The findings for women and for anxious people come from looking back at subgroups. For anxious people, the authors say the gap is too small to matter in practice, and the abstract and the results give different numbers for it. Only 69% of the planned number took part, and everyone wore a mask. Patients had breathed the oils for only about 10 to 20 minutes. The control is called water, but the methods say the devices were switched off in that week. The oils were pooled for the main comparison, so it does not test limonene alone.",
+    "interests": "Primavera, a company whose oils and diffusers were used, supported the study with money and equipment. HAAL ROSA provided the diffusers for the waiting rooms. The paper says that neither had a role in the design, analysis or writing.",
     "verification": "full-text",
     "topics": [
       "anxiety",
@@ -5130,9 +5136,9 @@
     "terpenes": [
       "linalool"
     ],
-    "finding": "64 people with lasting nerve pain after shingles smelled lavender oil, linalool, linalyl acetate or plain almond oil once, for 5 minutes, and 58 were analysed. About 15 minutes later, pain on a 100 mm line had dropped by 23.20 mm in the 15 people who got linalool and by 3.64 mm with almond oil. Lavender oil did about as well (19.40 mm).",
+    "finding": "64 people with nerve pain after shingles smelled lavender oil, linalool, linalyl acetate (each 1% in almond oil) or plain almond oil once, for 5 minutes, and 58 were analysed. About 15 minutes later, pain on a 100 mm line had dropped by 23.20 mm in the 15 people who got linalool and by 3.64 mm with almond oil. Lavender oil did about as well (19.40 mm).",
     "plain": "Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once.",
-    "limitations": "Very small groups, with 14 people on almond oil, one session and one measurement the same day, so nobody knows if the relief lasts. Almond oil has no flowery scent, so people could notice what they got, and the researcher who handed it out knew. The trial was registered only afterwards. Most people also took pain medicine.",
+    "limitations": "Very small groups, with 14 people on almond oil, one session and one measurement the same day, so nobody knows if the relief lasts. Almond oil has no flowery scent, so people could notice what they got, and the researcher who handed it out knew. The trial was registered only afterwards. Most people also took pain medicine. The pain had lasted 11 weeks on average, so the results may not hold for pain that lasts for years. The paper gives no data on side effects.",
     "verification": "full-text",
     "topics": [
       "pain",
@@ -5172,9 +5178,9 @@
     "evidenceLevel": "systematic-review",
     "reviewCovers": "people",
     "terpenes": [],
-    "finding": "Pooling 11 observational studies with 670 people whose epilepsy resisted medicines, improvement was reported more often with CBD-rich cannabis extracts (71%) than with purified CBD (46%). By the usual standard, seizures cut by at least half, there was no difference: 37% against 42%. Side effects were reported less often with extracts, which were used at lower doses.",
+    "finding": "Pooling 11 observational studies with 670 people whose epilepsy resisted medicines, improvement was reported more often with CBD-rich cannabis extracts (71%) than with purified CBD (46%). By the usual standard, seizures cut by at least half, there was no difference: 37% against 42%. Severe side effects were reported less often with extracts (7% against 26%), which were used at about a quarter of the dose.",
     "plain": "Improvement was reported more often with CBD-rich extracts than with pure CBD. By the usual measure, seizures cut by half, there was no difference.",
-    "limitations": "People on extracts and people on pure CBD came from different studies and were never compared side by side. Three of the studies asked parents through online questionnaires. The extracts were not standardized. The authors' idea that other plant compounds explain the difference was not tested.",
+    "limitations": "People on extracts and people on pure CBD came from different studies and were never compared side by side. None of the studies had a placebo group. All the extract studies looked back at files or asked parents online, while all the pure CBD studies followed people forward. In the largest pure CBD study, the figure used for any improvement is the same as for seizures cut by half, so the 46% may be too low. The extracts were not standardized. The authors' idea that other plant compounds explain the difference was not tested.",
     "interests": "All three authors have ties to companies with cannabis products: one develops them at Entourage Phytolab, one was paid by that company for advice, and one works at Bedrocan.",
     "verification": "full-text",
     "topics": [
@@ -5201,9 +5207,9 @@
       "alpha-pinene",
       "geraniol"
     ],
-    "finding": "SAFETY. In a test chamber, vaping aerosol stood for an hour in air with ozone, at a level found in polluted cities. The particles became 2 to 11 times as reactive as fresh ones. The liquids held alpha-pinene, geraniol, a commercial mix of terpenes or no terpenes at all, and all four changed this way. Human airway cells given the aged particles with the terpene mix switched on genes that respond to oxidative stress.",
-    "plain": "In cells, exhaled-type vapour with terpenes set off stress signals after it had stood in air with ozone. Liquid without terpenes became more reactive too.",
-    "limitations": "A chamber and cells in a dish, not people. The cell test used only the terpene mix. The liquid without terpenes aged too, so not all of the change comes from terpenes. It concerns exhaled vapour left standing in a room. The liquids held no THC.",
+    "finding": "SAFETY. In a test chamber, vaping aerosol stood for an hour in air with ozone, at a level found in polluted cities. The particles became 2 to 11 times as reactive as fresh ones. This happened with alpha-pinene, geraniol, a commercial terpene mix and with no terpenes at all, but harmful peroxides rose far more with terpenes, and most with geraniol. In human airway cells, aged particles with the terpene mix switched on a main stress gene, and fresh ones did not.",
+    "plain": "In cells, vapour with terpenes set off stress signals after it had stood in air with ozone. Liquid without terpenes became more reactive too.",
+    "limitations": "A chamber and cells in a dish, not people. The vapour came from a puffing machine, so it only imitates exhaled vapour left standing in a room. Each test had only three or four repeats. The cell test used only the terpene mix. The liquid without terpenes aged too, so not all of the change comes from terpenes. The liquids held no THC.",
     "verification": "full-text",
     "topics": [
       "safety",
@@ -5242,9 +5248,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/23856559/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "NULL RESULT. In 493 people with progressive multiple sclerosis, three years of dronabinol, a THC medicine, did not slow the loss of function compared with placebo (hazard ratio 0.92, range 0.68 to 1.23). Dizziness was reported by 32% on dronabinol and 7% on placebo, and trouble with thinking or perception by 30% and 4%.",
+    "finding": "NULL RESULT. In 493 people with progressive multiple sclerosis, three years of dronabinol, a THC medicine (up to 28 mg a day), did not slow the loss of function compared with placebo (hazard ratio 0.92, range 0.68 to 1.23). It did not slow brain shrinkage on scans either. Moderate or severe dizziness was reported by 32% on dronabinol and 7% on placebo, and trouble with thinking or perception by 30% and 4%.",
     "plain": "Three years of a THC medicine did not slow progressive multiple sclerosis. Dizziness and trouble with thinking were far more common than with placebo.",
-    "limitations": "It asked whether the disease got worse, not whether stiff muscles eased. 164 of the people got placebo. The disease advanced more slowly than expected and more people dropped out of the dronabinol group, so an effect could have been missed.",
+    "limitations": "It asked whether the disease got worse, not whether stiff muscles eased. 164 of the people got placebo. The disease advanced more slowly than expected and more people dropped out of the dronabinol group, so an effect could have been missed. Of those followed to the end, 29% had stopped the capsules early. A possible benefit in less disabled people came from a small subgroup and was not tested further.",
     "interests": "Public funders and multiple sclerosis charities in the United Kingdom paid. A maker of cannabinoid medicines, Insys Therapeutics, supplied the capsules.",
     "verification": "full-text",
     "topics": [
@@ -5288,7 +5294,7 @@
     "terpenes": [],
     "finding": "In 7 pooled trials, extracts with THC and CBD lowered the stiffness that people with multiple sclerosis reported by 0.82 points more than placebo on a rating scale. The authors call the improvement modest. Muscle tone scored by examiners often did not change, and most trials showed no steady gain in walking or daily tasks. The review covers 27 studies with more than 3,000 people.",
     "plain": "Extracts with THC and CBD eased stiffness a little in multiple sclerosis, by patients' own ratings. Examiners' scores often did not change, and certainty is low.",
-    "limitations": "The authors rate the certainty as low. Patients may have guessed what they got, and 15 of the 27 studies were paid for or supplied, at least in part, by drug companies. Trials lasted from 2 weeks to 36 months. Only one tested smoked cannabis.",
+    "limitations": "The authors rate the certainty as low. Two of the 7 pooled trials took only people who had already responded to the extract, and one had an untreated group instead of placebo. Patients may have guessed what they got, and 15 of the 27 studies were paid for or supplied, at least in part, by drug companies. Trials lasted from 2 weeks to 36 months. Only one tested smoked cannabis.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine"
@@ -5393,10 +5399,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41469488/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial that enrolled 92 adults with migraine, 73 treated at least one attack with vaporized cannabis or placebo. Two hours later pain had eased in 67.2% of attacks with THC and CBD together, 68.9% with THC and 46.6% with placebo. The pain was gone in 34.5% with THC and CBD and 15.5% with placebo. Cannabis rich in CBD alone did not beat placebo after two hours.",
-    "plain": "In one trial, inhaled cannabis with THC and CBD eased more migraine attacks within two hours than placebo. CBD alone did not.",
-    "limitations": "Each kind was used for one attack, so it says nothing about regular use, overuse headache or dependence. An hour after use, 29% felt euphoric with THC and CBD, 36% with THC and 7% with placebo, so some may have guessed. The cannabis held no terpenes and only 6% THC, less than most on sale in the United States.",
-    "interests": "A migraine charity, the university and public funds paid. The first author has been paid by several drug companies. A maker of vaporizers gave the devices.",
+    "finding": "In a trial that enrolled 92 adults with migraine, 73 treated at least one attack with vaporized cannabis or placebo. Two hours later pain had eased in 67.2% of attacks with THC and CBD together, 68.9% with THC and 46.6% with placebo. The pain was gone in 34.5% with THC and CBD and 15.5% with placebo. THC alone did not beat placebo on that second measure. Cannabis rich in CBD alone did not beat placebo after two hours.",
+    "plain": "In one trial, inhaled cannabis with THC and CBD eased more migraine attacks than placebo did after two hours. CBD alone did not.",
+    "limitations": "Each kind was used for one attack, so it says nothing about regular use, overuse headache or dependence. Each group had only about 60 attacks, all from one center. An hour after use, 29% felt euphoric with THC and CBD, 36% with THC and 7% with placebo, but when asked, people mostly could not tell what they had been given. Side effects were reported by 20% with THC and CBD, 31% with THC and 5% with placebo, none of them serious. The cannabis held no terpenes and only 6% THC, less than most on sale in the United States.",
+    "interests": "A migraine charity, the university, public funds and private donors paid. Two authors have been paid by several drug companies, and the first author has also advised Syqe, a maker of cannabis inhalers. A maker of vaporizers gave the devices.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine"
@@ -6008,10 +6014,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33536055/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial of 150 children and young people aged 5 to 21 with autism, CBD with a little THC was tested against placebo for 12 weeks. On one of two main measures, a list filled in by parents, there was no difference. On the other, a doctor's rating of behaviour, 49% improved with the whole plant extract and 21% of 47 with placebo. Purified CBD and THC gave 38%, not clearly more than placebo. Extract and pure compounds did not differ significantly from each other. Sleepiness (28% against 8%) and less appetite (25% against 15%) were more common with the extract.",
+    "finding": "In a trial of 150 children and young people aged 5 to 21 with autism, CBD with a little THC was tested against placebo for 12 weeks. On one of two main measures, a list filled in by parents, there was no difference. On the other, a doctor's rating of behaviour, 49% of 45 improved with the whole plant extract and 21% of 47 with placebo. Purified CBD and THC gave 38%, not clearly more than placebo. Extract and pure compounds did not differ significantly from each other. Sleepiness was more common with the extract (28% against 8%). Less appetite was too (25% against 15%), but that could be chance.",
     "plain": "Children with autism who got a CBD extract behaved better by a doctor's rating, but not by the list their parents filled in. More of them were sleepy.",
-    "limitations": "The two main measures disagree, and the authors call the evidence mixed and insufficient. The same doctor rated every participant. The trial was not built to compare the extract with the pure compounds. The second half of the trial could not be used, because the order of the treatments changed the results. Ages and abilities varied widely, and the children kept their other medicines. Liver values were not tested.",
-    "interests": "Paid for in part by BOL Pharma, which makes the extract. Two authors declare fees and stock options from that company.",
+    "limitations": "The two main measures disagree, and the authors call the evidence mixed and insufficient. The same doctor rated every participant. Many items on the parents' list did not fit the children, so it could be scored for only about 40 of 50 in each group. The trial was not built to compare the extract with the pure compounds. The second half of the trial could not be used, because the order of the treatments changed the results. Ages and abilities varied widely, and the children kept their other medicines. Liver values were not tested.",
+    "interests": "Paid for in part by BOL Pharma, which makes the extract. Two authors declare fees and stock options from that company. One of them is the doctor who rated every participant.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine",
@@ -6030,9 +6036,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35617670/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial in Brazil, 60 children with autism aged 5 to 11 got a CBD-rich cannabis extract (31) or placebo (29) for 12 weeks. In an interview with the parents, social contact, anxiety and restlessness improved more with the extract. On the two standard autism scales in the results, the total scores did not differ. Three children on the extract (9.7%) had side effects, such as dizziness, sleeplessness or colic.",
+    "finding": "In a trial in Brazil, 60 children with autism aged 5 to 11 got a CBD-rich cannabis extract (31) or placebo (29) for 12 weeks. In an interview with the parents, 4 of 9 points improved more with the extract: social contact, anxiety, restlessness and number of meals. Aggression, sleep and speech did not. On the two standard autism scales in the results, the total scores did not differ. Side effects were noted in 4 children on the extract and 5 on placebo.",
     "plain": "Parents saw calmer, more social children with a CBD extract than with placebo. Standard autism scales showed no difference.",
-    "limitations": "The improvements come from an interview that the authors wrote themselves, and the abstract leaves out that the standard scales showed no difference. Small and short, and the pandemic changed the children's routine halfway. Blood tests were not repeated at the end, so effects on the liver are unknown. Children with hard-to-treat epilepsy were left out.",
+    "limitations": "The improvements come from an interview that the authors wrote themselves, and the abstract leaves out that the standard scales showed no difference. The paper names no main measure. It contradicts itself on the strength of the extract and on how many children had side effects (3 or 4 with the extract). Small and short, and the pandemic changed the children's routine halfway. Blood tests were not repeated at the end, so effects on the liver are unknown. Children with hard-to-treat epilepsy were left out.",
     "interests": "The association that supplies the extract, ABRACE, gave it for free. The authors declare no conflicts of interest.",
     "verification": "full-text",
     "topics": [
@@ -6051,10 +6057,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40410546/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "NULL RESULT. In a trial of 39 boys aged 7 to 14 with autism and severe behaviour problems, each was to get purified CBD for 8 weeks and placebo for 8 weeks. None of the three main measures was better with CBD than with placebo, and behaviour scores improved with both. Doctors who did not know the treatment saw improvement with CBD in 68% of those who finished. Side effects were about as many: 59 reports with CBD, 49 with placebo.",
+    "finding": "NULL RESULT. In a trial of 39 boys aged 7 to 14 with autism and severe behaviour problems, each was to get purified CBD for 8 weeks and placebo for 8 weeks. None of the three main measures was better with CBD than with placebo, and behaviour scores improved with both. Doctors who did not know the treatment picked the CBD phase correctly in 68% of those who finished, but took the others to be on CBD while they were on placebo. Side effects were about as many: 59 reports with CBD, 49 with placebo.",
     "plain": "Purified CBD did not beat placebo on the main measures in boys with autism and severe behaviour problems. Both groups improved.",
-    "limitations": "Only 30 boys finished, which is few for finding a modest difference. No girls, no mild autism and one dose only. Diarrhoea and raised liver values were more common with CBD and may have shown who got it. The trial ran during the pandemic, with masks and closed schools.",
-    "interests": "GW Pharmaceuticals gave the CBD and the placebo, but had no say in the research. The authors declare no conflicts of interest.",
+    "limitations": "44 boys were randomized, 39 got a dose and only 30 finished, which is few for finding a modest difference. No girls, no mild autism and one dose only. The doctors' impressions were not a main measure. Diarrhoea and raised liver values were more common with CBD and may have shown who got it. The trial ran during the pandemic, with masks and closed schools.",
+    "interests": "Two foundations paid for the trial, with some support from the US National Institutes of Health. GW Pharmaceuticals gave the CBD and the placebo, but had no say in the research. The authors declare no conflicts of interest.",
     "verification": "full-text",
     "topics": [
       "cannabis-medicine"
@@ -6104,9 +6110,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42561512/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "In a trial of 61 children with moderate to severe autism, 54 finished 8 weeks on a cannabis extract with almost no THC (26) or on placebo (28). On a 7-point scale of severity rated by doctors, the extract did better by 1.65 points (range 1.01 to 2.29). Daily skills and anxiety improved more as well. The total score for social behaviour just missed a clear difference, and sleep hardly changed. All side effects were mild.",
+    "finding": "In a trial of 61 children aged 8 to 17 with moderate to severe autism, 54 finished 8 weeks on a cannabis extract with almost no THC (26) or on placebo (28). On a 7-point scale of severity rated by doctors, the extract did better by 1.65 points (range 1.01 to 2.29). Daily skills and mood improved more as well. Anxiety did so on one scale, but just missed a clear difference on the other. The total score for social behaviour also just missed it, and sleep hardly changed. All side effects were mild.",
     "plain": "Children with autism were rated as less severely affected on a cannabis extract than on placebo. The trial was small and paid for by the companies behind it.",
-    "limitations": "One hospital, 8 weeks and few children. The results count only those who finished, not the 7 who stopped. The study did not check whether parents had guessed the treatment. The extract holds mainly CBDA, the raw form of CBD, so the result says nothing certain about other products.",
+    "limitations": "One hospital, 8 weeks and few children. The results count only those who finished, not the 7 who stopped. The study did not check whether parents had guessed the treatment. Many side measures were tested without correcting for chance hits. The extract holds mainly CBDA, the raw form of CBD, so the result says nothing certain about other products.",
     "interests": "Paid for by the companies behind the extract, Fenix Innovation Group and Neurotech International. Four of the authors declare ties to them.",
     "verification": "full-text",
     "topics": [
@@ -6625,8 +6631,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31708938/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Two fibre-type hemp varieties, Finola and Futura 75, were grown in the Italian Alps in 2018. Finola flowers held more ocimene and terpinolene, while Futura 75 was led by myrcene and the two pinenes. Both held less than 0.1% THC.",
-    "limitations": "One mountain area and one season, with five samples of each variety. The terpenes were estimated from the air above the flowers, so the amounts are rough. Chemistry only, not effects.",
+    "finding": "Two fibre-type hemp varieties, Finola and Futura 75, were grown in the Italian Alps in 2018. Finola flowers held more ocimene and terpinolene, while Futura 75 was led by myrcene and held more of the two pinenes. Myrcene was high in both. Both held less than 0.1% THC.",
+    "limitations": "One mountain area and one season, with five samples of each variety, all from one farm. Finola was harvested in early August and Futura 75 in late September, so part of the difference may come from the weather. The terpenes were estimated from the air above the flowers, so the amounts are rough. Chemistry only, not effects.",
     "verification": "full-text",
     "topics": [
       "chemistry"
@@ -6645,13 +6651,13 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30322208/",
     "evidenceLevel": "chemistry",
     "terpenes": [],
-    "finding": "Developed lab methods for cannabinoids, flavonoids and scent compounds and tried them on flowers of six hemp varieties. Myrcene and caryophyllene were the major terpenes, and the test picked out 44 scent compounds in all.",
-    "limitations": "One sample of each variety, so it says nothing about how much a variety differs from plant to plant. Terpenes are given as shares of the signal, not as amounts. Chemistry only, not effects.",
+    "finding": "Developed lab methods for cannabinoids, flavonoids and scent compounds and tried them on flowers of six hemp varieties. Myrcene, alpha-pinene and caryophyllene had the largest shares, and which one led differed by variety. The summary of the paper names only myrcene and caryophyllene, but its table shows more alpha-pinene than caryophyllene in four of the six. The test picked out 44 scent compounds in all.",
+    "limitations": "One sample of each variety, so it says nothing about how much a variety differs from plant to plant. Three of the six samples looked aged or badly dried or stored, which can change the scent compounds. Terpenes are given as shares of the signal, not as amounts. Chemistry only, not effects.",
     "verification": "full-text",
     "topics": [
       "chemistry"
     ],
-    "plain": "In flowers of six hemp varieties, myrcene and caryophyllene were the main terpenes.",
+    "plain": "In flowers of six hemp varieties, myrcene, pinene and caryophyllene were the main terpenes. Which one led differed by variety.",
     "outcome": "measured"
   },
   {
@@ -6665,9 +6671,9 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42065887/",
     "evidenceLevel": "rct",
     "terpenes": [],
-    "finding": "SAFETY. 25 healthy adults ate a brownie with 0, 10 or 25 mg of THC and then drank alcohol or placebo, in seven sessions in random order. In a driving simulator, 25 mg of THC with alcohol at 0.05% in the breath gave the worst score (2.5), worse than alcohol alone at 0.08%, the legal limit in most US states (1.6). Alcohol at 0.05% alone gave 1.3, 25 mg of THC alone 1.5, and placebo 0.2. Driving was worst 3.5 hours after the brownie and back to normal by 7.5 hours.",
+    "finding": "SAFETY. 25 healthy adults ate a brownie with 0, 10 or 25 mg of THC and then drank alcohol or placebo, in seven sessions in random order. In a driving simulator, 25 mg of THC with alcohol at 0.05% in the breath gave the worst score (2.5), worse than alcohol alone at 0.08%, the legal limit in most US states (1.6). Alcohol at 0.05% alone gave 1.3, 25 mg of THC alone 1.5, and placebo 0.2. 10 mg of THC alone (0.7) did not differ clearly from placebo, but with the same alcohol it matched the legal limit (1.6). Driving was worst 3.5 hours after the brownie and back to normal by 7.5 hours.",
     "plain": "A cannabis edible with a little alcohol made simulated driving worse than alcohol alone at the US legal limit.",
-    "limitations": "A simulator, not a road. 25 people finished, fewer than the 32 planned. They used cannabis about once a week and had all combined it with alcohol before, so heavy users and newcomers may differ. Only one kind of edible was tested, and alcohol always came an hour after it.",
+    "limitations": "A simulator, not a road. 30 people were randomized and 25 finished, fewer than the 32 planned, so the authors call the results supportive, not final. The combined score showed the gap to alcohol at 0.08%, but two other main measures, of weaving in the lane, did not show it clearly. The people used cannabis about once a week and had all combined it with alcohol before, so heavy users and newcomers may differ. Only one kind of edible was tested, and alcohol always came an hour after it.",
     "interests": "Paid for by the US National Institute on Drug Abuse. Some authors have been paid by cannabis companies for other work.",
     "verification": "full-text",
     "topics": [

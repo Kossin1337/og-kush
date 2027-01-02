@@ -75,8 +75,8 @@ export const studyTypeOf = ({ design, evidenceLevel }: Pick<Paper, 'design' | 'e
 /** Longer wording than VERIFICATION_LABEL, for places with room to explain. */
 export const VERIFICATION_NOTE: Record<Verification, { title: string; text: string }> = {
   'full-text': {
-    title: 'Opened and checked',
-    text: 'We opened the source itself and checked the tables or passages we cite, not every page.',
+    title: 'Read in full',
+    text: 'We read the text of the whole paper and compared what we say with it. We did not open extra files that come with it.',
   },
   abstract: {
     title: 'Abstract read',

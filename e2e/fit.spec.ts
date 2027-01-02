@@ -70,3 +70,18 @@ for (const width of [1100, 1180, 1290, 1340, 1440]) {
     expect(await clashes(page, `${SMELLS} a, div:has(> ${SMELLS}) > p`)).toEqual([])
   })
 }
+
+test('a finding taller than the window can be read to its end before the limits cover it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1280, height: 740 })
+  await page.goto('/research/solmi-2023-umbrella')
+  const top = await page.locator('article > section').first().evaluate((element) => element.getBoundingClientRect().top)
+  expect(top).toBeGreaterThan(740)
+  await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top - 740)
+  const link = page.getByRole('link', { name: 'Read the paper' })
+  await expect(link).toBeInViewport({ ratio: 1 })
+  // From here on the finding stays and the limits slide over it.
+  const before = (await link.boundingBox())!.y
+  await page.evaluate(() => scrollBy({ top: 20, behavior: 'instant' }))
+  await expect.poll(async () => Math.abs((await link.boundingBox())!.y - before)).toBeLessThan(2)
+})

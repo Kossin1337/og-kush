@@ -22,10 +22,20 @@
     min-height: 100svh;
   }
 
-  // The finding stays where it is while its limits slide over it. Only where the whole finding fits the window.
-  @media (min-width: $bp-md) and (min-height: 46rem) {
-    position: sticky;
-    top: 0;
+  // The finding stays where it is while its limits slide over it. A finding taller than the window first scrolls
+  // to its end: the exit starts only when its lower edge is in view, so nothing of it stays hidden.
+  @supports (animation-timeline: view()) {
+    @media (min-width: $bp-md) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
+      animation: stay linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+  }
+}
+
+@keyframes stay {
+  to {
+    transform: translateY(100svh);
   }
 }
 
@@ -126,6 +136,11 @@
     text-wrap: pretty;
   }
 
+  > div {
+    display: grid;
+    gap: 0.75rem;
+  }
+
   p[data-size] {
     @include display;
     max-width: none;
@@ -218,15 +233,44 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   }
 
+  // The heading and who paid stay in sight beside the limits, where both fit the window.
+  > div {
+    display: grid;
+    gap: 2rem;
+
+    @include from($bp-lg) {
+      align-self: start;
+
+      @media (min-height: 46rem) {
+        position: sticky;
+        top: 6.5rem;
+      }
+    }
+  }
+
   h2 {
     margin: 0;
     color: $limegreen;
     font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  }
 
-    @include from($bp-lg) {
-      position: sticky;
-      top: 6.5rem;
-      align-self: start;
+  aside {
+    max-width: 30rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-radius: 1.5rem;
+    background: $glow;
+    color: $leaf;
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+    }
+
+    p {
+      margin: 0;
+      font-weight: 500;
+      line-height: 1.45;
+      text-wrap: pretty;
     }
   }
 

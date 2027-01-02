@@ -25,6 +25,22 @@ export type FigureId =
 /** The sentences of a text. The words stay as they are. */
 export const sentencesOf = (text: string): string[] => text.split(/(?<=[.?!][”"]?)\s+(?=[“"]?[A-Z])/)
 
+/** What a sentence that starts like this is about stands in the one before it, so the two stay together. */
+const LEANS_ON = /^(They|It|These|Those|That|This|There|Its|Their|Both|Most of it|The same)\b/
+
+/** A long text in paragraphs of whole sentences. A short one stays in one piece, and the last paragraph is never a few lone words. */
+export function paragraphsOf(text: string, length = 190): string[] {
+  const paragraphs: string[] = []
+  let left = text.length
+  for (const sentence of sentencesOf(text)) {
+    const last = paragraphs.at(-1)
+    if (last === undefined || (last.length >= length && left >= length / 2 && !LEANS_ON.test(sentence))) paragraphs.push(sentence)
+    else paragraphs[paragraphs.length - 1] = `${last} ${sentence}`
+    left -= sentence.length + 1
+  }
+  return paragraphs
+}
+
 export type Block =
   /**
    * `pull` is the part set large: which item, and which of its sentences (all of them if left out).

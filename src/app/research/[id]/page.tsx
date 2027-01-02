@@ -11,7 +11,7 @@ import { glossaryFor, studyTypeOf, VERIFICATION_NOTE } from '@/components/resear
 import StudyScale from '@/components/research/StudyScale'
 import { litProps } from '@/components/terpenes/lit'
 import { guidesCiting } from '@/components/learn/guides'
-import { sentencesOf } from '@/components/learn/types'
+import { paragraphsOf, sentencesOf } from '@/components/learn/types'
 import { EVIDENCE_LABEL, papers, strains, terpeneName, terpenes } from '@/lib/data'
 import { parseFinding, type Subject, subjectOf, toLibraryEntry, topicLabel } from '@/lib/paperFilters'
 import { isFaint, resultLabel, verdictLabel } from '@/lib/paperResult'
@@ -105,9 +105,13 @@ export default async function PaperPage({ params }: Props) {
             <MentionText text={lead} ownId={paper.id} />
           </p>
           {paper.plain && (
-            <p>
-              <MentionText text={text} ownId={paper.id} />
-            </p>
+            <div>
+              {paragraphsOf(text).map((paragraph) => (
+                <p key={paragraph}>
+                  <MentionText text={paragraph} ownId={paper.id} />
+                </p>
+              ))}
+            </div>
           )}
         </div>
         <div className={styles.paper}>
@@ -123,11 +127,18 @@ export default async function PaperPage({ params }: Props) {
       </header>
 
       <section className={styles.limits}>
-        <h2>What it cannot tell you</h2>
-        {paper.limitations || paper.interests ? (
+        <div>
+          <h2>What it cannot tell you</h2>
+          {paper.interests && (
+            <aside aria-labelledby="money">
+              <h3 id="money">Money and interests</h3>
+              <p>{paper.interests}</p>
+            </aside>
+          )}
+        </div>
+        {paper.limitations ? (
           <ul>
-            {paper.interests && <li>{paper.interests}</li>}
-            {sentencesOf(paper.limitations ?? '').map((sentence) => (
+            {sentencesOf(paper.limitations).map((sentence) => (
               <li key={sentence}>
                 <MentionText text={sentence} ownId={paper.id} />
               </li>

@@ -187,8 +187,8 @@ export default function MethodologyPage() {
           })}
         </ul>
         <p className={styles.small}>
-          “Opened and checked” means that we opened the source itself and checked the tables or passages we cite, not
-          every page. For a Leafly or Wikipedia page, that confirms what the page says, not that it is true. Counted from
+          “Opened and checked” means that we opened the source itself. Papers we then read in full, without the extra files
+          that some have. For other pages we checked the passages we cite. For a Leafly or Wikipedia page, that confirms what the page says, not that it is true. Counted from
           our data when this page was built. A source is counted each time we use it.
         </p>
         <p className={styles.small}>

@@ -334,7 +334,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'wang-2025-cbd-terpenes-sleep',
         text: 'CBD with terpenes raised the share of deep and dream sleep by 1.3 percentage points, which is very little. People did not sleep longer. Nobody got CBD alone, so the terpenes cannot take the credit.',
       },
-      { id: 'shen-2026-lavender-sleep-meta', text: 'People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. Only 4 of the 11 trials used a placebo, and lavender has a smell that people recognize.' },
+      { id: 'shen-2026-lavender-sleep-meta', text: 'People who smelled lavender oil or had it on their skin rated their sleep better than people who did not. This also held in the 4 of 11 trials with a placebo, but lavender has a smell that people recognize.' },
       { id: 'seifritz-2019-silexan-sleep', text: 'Anxious people slept better on lavender oil capsules, but almost only because they were less anxious.' },
     ],
     lab: [
@@ -392,7 +392,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'The review is highly certain that cannabis-based medicines can reduce chronic pain, but they also raise psychological distress.',
+        text: 'The review is highly certain that more people get a 30% drop in chronic pain with cannabis-based medicines. Another measure of pain relief showed no effect, and they also raise psychological distress.',
       },
       {
         id: 'shim-2019-bcp-hpylori',
@@ -415,7 +415,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'baron-2018-headache-strains',
         text: 'A quarter of the medical cannabis patients in an online survey used it for headache. Nobody was compared with them, so it cannot show that it helps.',
       },
-      { id: 'schuster-2026-acute-migraine', text: 'Inhaled THC eased pain in more migraine attacks than placebo, 68.9% against 46.6% after two hours. Each kind was used for a single attack.' },
+      { id: 'schuster-2026-acute-migraine', text: 'Inhaled THC eased pain in more migraine attacks than placebo, 68.9% against 46.6% after two hours. It did not make the pain go away completely more often than placebo. Each kind was used for a single attack.' },
       { id: 'murina-2025-cbd-myrcene-gel', text: 'A gel of CBD and myrcene eased pain during sex more than placebo on one measure, but not on others. 40 women took part, and nobody got myrcene alone.' },
       { id: 'you-2024-shingles-pain', text: 'Nerve pain after shingles dropped more within minutes of smelling linalool than after plain almond oil. Only 15 people smelled it, once, and people could notice the scent.' },
       { id: 'walitt-2016-cochrane-fibromyalgia', text: 'This is about fibromyalgia. Two small trials of nabilone, a THC-like medicine, do not show convincingly that it helps. The review found no study of cannabis itself.' },
@@ -425,7 +425,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     lab: [
       {
         id: 'schwarz-2024-terpenes-pain',
-        text: 'Injected terpenes eased nerve pain in mice for a while, and only geraniol clearly beat a dummy injection over the whole test. Repeated daily, the relief was gone by day 4.',
+        text: 'Injected terpenes eased nerve pain in mice for a while, and only geraniol clearly beat a dummy injection over the whole test. Given twice a day, the relief was gone by day 4.',
       },
       {
         id: 'schwarz-2025-terpene-blends',
@@ -573,7 +573,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       { id: 'guo-2020-aromatherapy-surgery-meta', text: 'Before surgery, people had lower anxiety scores with lavender, citrus or other plant oils. Placebo, usual care and nothing at all were pooled as one comparison, so attention may explain part of it.' },
       { id: 'franco-2016-lavender-unscented', text: 'Before breast surgery, an oil without any scent eased negative feelings too. Lavender raised positive feelings only slightly more.' },
-      { id: 'czakert-2024-citrus-pine', text: 'Orange, pine and other plant oils in the air of dental practices did not clearly make 486 patients less anxious than plain water did.' },
+      { id: 'czakert-2024-citrus-pine', text: 'Orange, pine and other plant oils in the air of dental practices did not clearly make 486 patients less anxious than weeks without oils did.' },
       { id: 'kasper-2014-silexan-paroxetine', text: 'Lavender oil capsules eased an anxiety disorder more than placebo, and an antidepressant did so less clearly. Many people on placebo improved too.' },
       { id: 'woelk-2010-silexan-lorazepam', text: 'After six weeks of lavender oil capsules or a sedative, anxiety had fallen about equally. Nobody got a placebo.' },
     ],
@@ -626,7 +626,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'gobbi-2019-adolescent',
         text: 'Teenagers who used cannabis had higher odds of depression (1.37) and suicidal thoughts (1.50) as young adults. Other causes cannot be ruled out.',
       },
-      { id: 'kasper-2025-silexan-depression', text: 'No cannabis here: an oral lavender oil lowered depression scores 2.17 points more than placebo over 8 weeks, just above what its authors call meaningful. The maker of the oil paid. It is not evidence for linalool alone.' },
+      { id: 'kasper-2025-silexan-depression', text: 'No cannabis here: with an oral lavender oil, scores given by an examiner fell 2.17 points more than with placebo over 8 weeks, just above what its authors call meaningful. People’s own ratings showed no clear difference. The maker of the oil paid. It is not evidence for linalool alone.' },
       { id: 'kasper-2016-silexan-anxiety-depression', text: 'In people with a mix of anxiety and depression, depression scores fell by 9.2 points with lavender oil capsules and by 6.1 with placebo.' },
     ],
     lab: [
@@ -827,7 +827,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'nachnani-2024-interactions',
-        text: 'THC, CBD and cannabis were linked to interactions with valproate, a medicine for epilepsy, among others. We do not know how many of the people in this review took it.',
+        text: 'CBD was linked to interactions with valproate, a medicine for epilepsy. In one study, 9 of 26 young people who took both had too few blood platelets, against none of 57 who took CBD with other epilepsy medicines. We do not know how many of the people in this review took valproate.',
       },
       {
         id: 'vanlandingham-2020-cbd-clobazam',
@@ -918,7 +918,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       { note: 'Whether CBD helps adults with autism. Our library holds no trial of it.' },
     ],
     safety: [
-      { text: 'Sleepiness and less appetite were more common with an extract of CBD and a little THC than with placebo: 28% against 8%, and 25% against 15%.', cites: ['aran-2021-autism'] },
+      { text: 'Sleepiness and less appetite were more common with an extract of CBD and a little THC than with placebo: 28% against 8%, and 25% against 15%. The gap in appetite could be chance.', cites: ['aran-2021-autism'] },
       { text: 'In boys with autism, diarrhoea and raised liver values were more common with CBD than with placebo.', cites: ['trauner-2026-autism-boys'] },
       { text: 'CBD can change the level of other medicines in the blood, which many of these children take.', cites: ['nachnani-2024-interactions', 'aran-2021-autism'] },
     ],
@@ -1068,7 +1068,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'asbridge-2012-collision',
-        text: 'Driving soon after use went with about twice the odds of a crash, a figure that other authors later corrected to about a third higher. They had found errors in this analysis.',
+        text: 'Driving soon after use went with about twice the odds of a serious crash. Other authors later found errors in this analysis. They pooled more studies and put the odds about a third higher.',
       },
       {
         id: 'rogeberg-2016-crash-risk',
@@ -1080,11 +1080,11 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'This review of many pooled analyses rates the link with car crashes as convincing (1.27 times the odds). It says that the evidence supports avoiding cannabis before driving.',
+        text: 'This review of many pooled analyses links cannabis with car crashes (1.27 times the odds). It rates the evidence as weak in its main grading and as convincing in an extra analysis with a looser rule on the number of cases. It says that the evidence supports avoiding cannabis before driving.',
       },
       {
         id: 'johnson-2023-myrcene-driving',
-        text: 'After a capsule of myrcene alone, people made more errors when dividing their attention in a simulator. Their speed control was worse too, a borderline result. It was a pilot in men only.',
+        text: 'After a capsule of myrcene alone, people made more errors when dividing their attention in a simulator. They also kept less well to the speed limit, a borderline result. It was a pilot in ten men.',
       },
       { id: 'moller-2021-silexan-driving', text: 'An oral lavender oil did not make healthy people weave more than placebo in a simulator. A sedative did worse. Nobody got cannabis, so it does not show what linalool does together with THC.' },
       { id: 'di-ciano-2024-older-drivers', text: 'People of 68.7 years on average weaved more in a simulator 30 minutes after smoking cannabis. After 180 minutes that was no longer seen. Everyone knew that they had smoked.' },
@@ -1344,7 +1344,7 @@ export const TOPIC_PAGES: TopicPage[] = [
       },
       {
         id: 'solmi-2023-umbrella',
-        text: 'This review of many pooled analyses rates the link between cannabis and psychosis as convincing (1.71). It says that the evidence supports avoiding cannabis for people prone to mental illness.',
+        text: 'This review of many pooled analyses links cannabis with psychosis in adolescents (1.71 times the odds). It rates the evidence as highly suggestive, and as convincing when only studies that follow people over time are counted. It says that the evidence supports avoiding cannabis for people prone to mental illness.',
       },
     ],
     lab: [],
@@ -1556,7 +1556,7 @@ export const TOPIC_PAGES: TopicPage[] = [
         id: 'eddin-2022-bisabolol-review',
         text: 'A review reports anti-inflammatory effects of bisabolol in cells and animals. The few trials in people used mixtures.',
       },
-      { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles found no clinical study of humulene.' },
+      { id: 'dalavaye-2024-humulene-review', text: 'A review of 340 articles up to July 2023 found no clinical study of humulene.' },
       { id: 'macedo-2016-terpinolene-diclofenac', text: 'Terpinolene with a painkiller lowered swelling in the paws of rats.' },
       { id: 'laraib-2025-ocimene-arthritis', text: 'Swallowed ocimene lowered swelling in rats with arthritis, at very large doses.' },
       { id: 'wang-2024-nerolidol-asthma', text: 'Nerolidol lowered inflammation in the lungs of mice with asthma.' },

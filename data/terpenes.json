@@ -52,7 +52,7 @@
         ]
       },
       {
-        "claim": "In a pilot with 10 men, a 15 mg capsule impaired speed control, a borderline result, and divided attention in a driving simulator.",
+        "claim": "In a pilot with 10 men, a 15 mg capsule led to more errors in divided attention in a driving simulator. Keeping to the speed limit was worse too, a borderline result. Four other measures did not differ significantly.",
         "outcome": "safety",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -77,7 +77,7 @@
         ]
       },
       {
-        "claim": "Eased joint pain in rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. In one study, female mice avoided the place where they were given it, a sign of an unpleasant effect.",
+        "claim": "Eased joint pain in male rats and nerve pain in mice. In rats, adding CBD brought no extra benefit. In one study, female mice avoided the place where they were given it, a sign of an unpleasant effect.",
         "outcome": "effect",
         "about": "pain",
         "evidenceLevel": "animal",
@@ -241,7 +241,7 @@
         "mixture": true
       },
       {
-        "claim": "In 486 dental patients, orange oil (about 95% limonene) and other plant oils in the air did not clearly lower anxiety compared with water. The oils were pooled, so this does not test limonene alone.",
+        "claim": "In 486 dental patients, orange oil (about 95% limonene) and other plant oils in the air did not clearly lower anxiety compared with weeks without oils. The oils were pooled, so this does not test limonene alone.",
         "outcome": "null",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -470,7 +470,7 @@
     },
     "evidence": [
       {
-        "claim": "Oral lavender oil (Silexan, about 37% linalool) reduced anxiety versus placebo in five pooled trials, all run by its maker. This is not evidence for linalool alone or for cannabis.",
+        "claim": "Oral lavender oil (Silexan), a mixture that contains linalool, reduced anxiety versus placebo in five pooled trials, all run by its maker. This is not evidence for linalool alone or for cannabis.",
         "outcome": "effect",
         "evidenceLevel": "systematic-review",
         "paperIds": [
@@ -531,7 +531,7 @@
         "mixture": true
       },
       {
-        "claim": "In 498 adults with mild or moderate depression, oral lavender oil (Silexan) lowered depression scores 2.17 points more than placebo over 8 weeks. The maker paid for the trial. This is not evidence for linalool alone or for cannabis.",
+        "claim": "In 498 adults with mild or moderate depression, oral lavender oil (Silexan) lowered the scores given by examiners 2.17 points more than placebo over 8 weeks. On questionnaires people filled in themselves there was no clear difference. The maker paid for the trial. This is not evidence for linalool alone or for cannabis.",
         "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -558,7 +558,7 @@
         "mixture": true
       },
       {
-        "claim": "Across 11 trials with 628 adults, lavender oil on the skin or as a smell was linked to better sleep ratings. Only 4 trials used a placebo, and results varied a lot.",
+        "claim": "Across 11 trials with 628 adults, lavender oil on the skin or as a smell was linked to better sleep ratings. Only 4 trials used a placebo. Those showed a clear difference, but people could smell what they had. Results varied a lot.",
         "outcome": "effect",
         "evidenceLevel": "systematic-review",
         "paperIds": [
@@ -979,7 +979,7 @@
     },
     "evidence": [
       {
-        "claim": "A review of 340 articles found no clinical studies in people.",
+        "claim": "A review of 340 articles up to July 2023 found no clinical studies in people.",
         "outcome": null,
         "evidenceLevel": "review",
         "paperIds": [
@@ -1005,7 +1005,7 @@
         ]
       },
       {
-        "claim": "At one dose, made THC slightly less potent, not more, in rats trained to recognize it.",
+        "claim": "At 32 mg/kg, made THC about half as potent, not more, in rats trained to recognize it. A larger dose changed nothing.",
         "outcome": "effect",
         "about": "the strength of THC at one dose",
         "evidenceLevel": "animal",
@@ -1405,7 +1405,7 @@
         ]
       },
       {
-        "claim": "Weakened natural cannabinoid signalling in cultured nerve cells at a high concentration, the opposite of a boost. At a tenth of it, nothing happened.",
+        "claim": "Weakened natural cannabinoid signalling in cultured nerve cells at 1 micromolar, which the authors call the most a user is likely to reach, the opposite of a boost. At a tenth of it, nothing happened.",
         "outcome": "effect",
         "about": "nerolidol alone",
         "evidenceLevel": "in-vitro",
@@ -1423,7 +1423,7 @@
         "mixture": true
       },
       {
-        "claim": "In slices of human liver, nerolidol barely changed the amounts of enzymes that break down medicines. Nobody has tested it together with a medicine in people.",
+        "claim": "In slices of human liver, nerolidol changed the amounts of enzymes that break down medicines only a little in most samples, but clearly in single ones. Nobody has tested it together with a medicine in people.",
         "outcome": "null",
         "evidenceLevel": "in-vitro",
         "paperIds": [
@@ -1557,7 +1557,7 @@
     },
     "evidence": [
       {
-        "claim": "In a 4-week trial in 56 people with irritable bowel syndrome, 52% responded to capsules of geraniol with ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. The maker paid for the trial. This is not evidence for geraniol alone.",
+        "claim": "In a 4-week trial that counted 49 people with irritable bowel syndrome, 52% responded to capsules of geraniol with ginger powder and 17% to placebo. By subtype, the gain was statistically significant only in mixed IBS. The maker paid for the trial. This is not evidence for geraniol alone.",
         "outcome": "effect",
         "evidenceLevel": "rct",
         "paperIds": [
@@ -1566,7 +1566,7 @@
         "mixture": true
       },
       {
-        "claim": "Produced cannabinoid-like behaviour and pain relief in mice at high injected doses. Repeated daily, the relief was gone by the fourth day.",
+        "claim": "Produced cannabinoid-like behaviour and pain relief in mice at high injected doses. Given twice a day, the relief was gone by the fourth day.",
         "outcome": "effect",
         "about": "pain and cannabinoid-like behaviour",
         "evidenceLevel": "animal",
@@ -1593,7 +1593,7 @@
         "mixture": true
       },
       {
-        "claim": "Safety signal: vaping aerosol with geraniol became more reactive after an hour in air with ozone. Aerosol without terpenes did too.",
+        "claim": "Safety signal: vaping aerosol with geraniol became more reactive after an hour in air with ozone, the most of four liquids tested. Aerosol without terpenes did too.",
         "outcome": "safety",
         "evidenceLevel": "in-vitro",
         "paperIds": [

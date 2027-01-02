@@ -35,7 +35,7 @@ describe('the standard text about a kind of study', () => {
   })
   it('says next to a finding who paid and who could gain, and not among the limits', () => {
     const stake = /\b(shares in|funded by|paid for by|paid for the|employ(s|ees|ed)|worked? for a|patent|sponsored)\b/i
-    expect(papers.filter(({ limitations }) => stake.test(limitations ?? '')).map(({ id }) => id)).toEqual(['alayoubi-2025-myrcene-neuropathic'])
+    expect(papers.filter(({ limitations }) => stake.test(limitations ?? '')).map(({ id }) => id)).toEqual([])
   })
   it('keeps the standard text for everything else', () => {
     expect(studyTypeOf({ evidenceLevel: 'rct' })).toBe(STUDY_TYPES.rct)

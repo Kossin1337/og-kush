@@ -440,3 +440,27 @@ Drop seizures were counted in Lennox-Gastaut syndrome and convulsive ones in Dra
 | Heger-Mahn 2014 | The maker paid and employs two authors, and 22 women were analysed |
 
 **Lesson:** an abstract can be wrong about its own paper. At least two of the ten errors came from copying an abstract correctly.
+
+## Fifteenth round: the 92 papers opened earlier, read from start to finish
+
+**In short:** in earlier rounds we had opened 92 papers but checked only the tables and passages we cite. Eight agents have now read all of them in full, and compared every sentence of ours with the paper. With round fourteen, all 153 papers marked as read in full really are. 2 January 2027.
+
+**How it was checked:** as in round fourteen. Each proposed change came with an exact quote, a script confirmed the quotes, and every change was read before it went in. Two papers needed no change.
+
+**What came out:** no main result was wrong. One entry named the wrong money, a few said more than the paper does, and most lacked a number, a side effect or a limit.
+
+| Paper | What changed |
+|---|---|
+| Grimison 2024 | Tilray paid for research at the institutions of two authors, not one. The main funder, the health department of New South Wales, was missing |
+| Solmi 2023 | The top grade for psychosis and car crashes came only in extra analyses. A second measure of pain relief showed no effect |
+| Kasper 2025 | The gain in depression shows in examiners' scores, not clearly in what people reported themselves |
+| Nachnani 2024 | All reports on valproate tested CBD. None tested THC or cannabis |
+| Aran 2021 | The gap in appetite could be chance |
+| Shen 2026 | We stressed that only 4 of 11 trials had a placebo, but not that those 4 showed the clearer effect |
+| McDougall 2022 | Repeated doses of myrcene did ease pain and inflammation in the joint |
+| Dold 2023 | The paper does not give the share of linalool in the oil, so we took the figure out |
+| Gilman 2022, Ricci 2022, Worth 2009 | The numbers of people behind single outcomes were corrected |
+
+**Papers that contradict themselves:** Bonn-Miller 2021 (76 or 77 analysed), Silva-Junior 2024 (3 or 4 children with side effects), Pellati 2018 (main terpenes) and Lee 2017 (dose). Where it matters, the entry says so.
+
+**Who paid** now has its own place on each paper page and no longer stands among the limits.

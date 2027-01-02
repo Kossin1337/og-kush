@@ -14,6 +14,30 @@ export interface Correction {
 export const CORRECTIONS: Correction[] = [
   {
     date: '2027-01-02',
+    what: 'Psychosis, car crashes and “convincing” evidence',
+    before: 'Said that the big review from 2023 rates the links of cannabis with psychosis and with car crashes as convincing.',
+    after: 'That top grade came only in extra analyses. In its main grading the evidence is one step lower for psychosis and weak for car crashes. The pages now name both.',
+    paperIds: ['solmi-2023-umbrella'],
+    link: { href: '/research/about/psychosis', label: 'What we know about psychosis' },
+  },
+  {
+    date: '2027-01-02',
+    what: 'Lavender oil and depression',
+    before: 'Said that depression scores fell more with the oil than with placebo, without saying whose scores.',
+    after: 'They were scores given by an examiner. On two questionnaires that people filled in themselves, the oil was not clearly better than placebo.',
+    paperIds: ['kasper-2025-silexan-depression'],
+    link: { href: '/research/about/depression', label: 'What we know about depression' },
+  },
+  {
+    date: '2027-01-02',
+    what: 'Valproate and THC',
+    before: 'Said that THC, CBD and cannabis were all linked to interactions with this medicine for epilepsy.',
+    after: 'Every report on it in that review tested CBD. None tested THC or cannabis.',
+    paperIds: ['nachnani-2024-interactions'],
+    link: { href: '/research/about/epilepsy', label: 'What we know about epilepsy' },
+  },
+  {
+    date: '2027-01-02',
     what: 'Cannabis and lung cancer, a review from 2026',
     before: 'Said that two studies which followed people found about twice the risk.',
     after: 'One of the two, from 1997, had itself found no link. The review counts it as a tenfold risk, and we could not tell where that comes from. We now call the result mixed, and hold the study of 1997 as well.',
